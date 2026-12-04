@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  이비덴 (4062.T) FY2026 1분기 실적 리뷰 — 2026-08-04 설명회
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · ABF 패키지 기판 가격 인상 을 회사가 정면 확인
+  · 유리기판을 TSMC 와 공동개발, 부품 내장 방식과 두 갈래 병행
+  · ⚠ 3월 결산 — 회사 FY2026 1분기 = 2026년 4~6월 = 집계 Q1 2027
+════════════════════ -->
+<title>이비덴 (4062.T) FY2026 1분기 실적 리뷰 — 2026-08-04</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">이비덴</span>
+  <span class="tb-code">4062 · 도쿄증권거래소</span>
+  <span class="tb-price">분기 매출 ¥1,232억</span>
+  <span class="tb-chg">영업이익률 21.1% · 가격 인상</span>
+  <span class="tb-badge">연간 영업이익 전망 +41% 상향</span>
+  <span class="tb-date">발표일 <b>2026-08-04</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>이비덴 (4062.T) FY2026 1분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+반도체 패키지 기판 — 「기판 공급 부족으로 고객이 가격 인상을 받아들였다」는 진술이
+국내 기판 3사와 같은 업황임 |
+실적 이벤트 리포트 | 설명회 <b>2026-08-04</b> · 분기종료 <b>2026-06-30</b> |
+회계 <b>IFRS</b> · 통화 <b>JPY</b> · <b>3월 결산</b> |
+데이터: 회사 IR 설명회 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 매우 긍정</span>
+    <span class="badge b-green">연간 영업이익 전망 +41% 상향</span>
+    <span class="badge b-green">영업이익률 21.1%</span>
+    <span class="badge b-blue">가격 인상을 정면 확인</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출 ¥1,232억</b> · 그중 <b>전자 ¥755억</b> ·
+            <b>영업이익 ¥269억</b>(전자 <b>¥214억</b>)</li>
+        <li>집계 기준으로 <b>매출총이익률 36.4%</b>, <b>영업이익률 21.1%</b> —
+            <b>최근 다섯 분기 중 최고</b> 임</li>
+        <li><b>연간 전망을 크게 올렸음</b>: 매출 <b>¥5,000억 → 5,500억</b>(+10%),
+            <b>영업이익 ¥900억 → 1,270억</b>(<span class="up">+41%</span>),
+            영업이익률 <b>18% → 23%</b>, 순이익 <b>¥840억</b></li>
+        <li>상향의 최대 동인이 <b>판가와 제품 구성으로 ¥265억</b> 이며
+            회사는 <b>「그 대부분이 판가」</b> 라고 밝혔음</li>
+        <li>「기판 공급이 전반적으로 부족하고, 예상보다 더 고객이 가격 인상을 받아들이는
+            환경이었다」고 직접 말했음</li>
+        <li>인텔 Cell 5 를 빼면 거의 모든 공장이 완전 가동 중임 —
+            물량 증가분이 <b>¥30억</b> 에 그친 이유임</li>
+        <li><b>증설 결정을 회계연도 안으로 앞당겼음</b>. 이미 <b>¥5,000억</b> 투자를 정해 뒀음</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>물량이 아니라 가격이 만든 상향임</b> —
+            판가·구성 <b>+¥265억</b> 대 물량 <b>+¥30억</b> 임.
+            회사는 「인텔 Cell 5 를 빼면 사실상 전 공장이 완전 가동」 이라고 밝혔고
+            「ASP 를 두 배로 올릴 수 있으면 좋겠지만 현실적으로 매우 어렵다」고도 했음.
+            즉 여기서 더 늘리려면 증설밖에 없고 증설은 FY2028에야 기여함</li>
+        <li><b>Cell 6·Cell 8 을 앞당길 수 없음</b> —
+            설비 발주가 약 50% 나갔고 계획대로 가고는 있으나 시점을 당기기는 어렵다고 밝혔음.
+            FY2027 안에 가동, FY2028에 실적 기여 임.
+            그 사이의 공백을 <b>가격</b> 으로 메우는 구조임</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">분기 매출</div><div class="kpi-val">¥1,232억</div><div class="kpi-sub">전자 ¥755억</div></div>
+    <div class="kpi"><div class="kpi-lab">영업이익률</div><div class="kpi-val">21.1%</div><div class="kpi-sub"><span class="up">직전 14.1%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">판가·구성 효과</div><div class="kpi-val">+¥265억</div><div class="kpi-sub"><span class="up">대부분이 판가</span></div></div>
+    <div class="kpi"><div class="kpi-lab">물량 효과</div><div class="kpi-val">+¥30억</div><div class="kpi-sub"><span class="dn">완전 가동 탓</span></div></div>
+    <div class="kpi"><div class="kpi-lab">연간 영업이익 전망</div><div class="kpi-val">¥1,270억</div><div class="kpi-sub"><span class="up">+41% 상향</span></div></div>
+    <div class="kpi"><div class="kpi-lab">연간 영업이익률</div><div class="kpi-val">23%</div><div class="kpi-sub"><span class="up">기존 18%</span></div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — 반도체 패키지 기판이 「값을 올려도 팔리는」 국면에 들어섰음을
+    회사가 정면으로 확인한 분기임.
+    「계획에는 분기마다 가격 인하를 넣어 두는데, 5월 11일 이후 협상에서는
+    그 인하 곡선이 완만해졌고 어떤 경우에는 내리지 않아도 됐다」고 밝혔음.</div>
+  <p class="note">⚠ <b>연도 라벨이 두 갈래</b> 임 — 회사의 「FY2026 1분기」와 집계의 「Q1 2027」이
+    같은 2026년 4~6월임. 이 리포트는 <b>월 라벨</b> 로 통일했음.
+    ⚠ 회사가 말한 1분기 영업이익 <b>¥269억</b> 과 집계의 <b>¥260억</b> 이 조금 다름 — 기준 차이임.
+    컨센서스 수치는 확보하지 못해 「확인 불가」로 두었음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (2022.3기~2026.3기)</h2>
+<p class="sub">IFRS 기준. <b>각 회계연도는 3월에 끝남</b> — 「2026.3기」는 2025년 4월~2026년 3월임
+  (회사 표기로는 FY2025). <b>2024.3기의 골에서 되돌아오는 중</b> 임.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">400,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">600,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022.3기</text><rect x="88.17599999999999" y="114.15077333333335" width="34.016" height="181.84922666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="109.15077333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">401,138</text><rect x="126.19199999999998" y="263.89448" width="34.016" height="32.10552000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="258.89448" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">70,821</text><rect x="164.20799999999997" y="277.30816" width="34.016" height="18.691840000000013" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="272.30816" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">41,232</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023.3기</text><rect x="246.57600000000002" y="106.71112000000002" width="34.016" height="189.28887999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="101.71112000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">417,549</text><rect x="284.59200000000004" y="263.19498666666664" width="34.016" height="32.80501333333336" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="258.19498666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">72,364</text><rect x="322.608" y="272.34189333333336" width="34.016" height="23.65810666666664" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="267.34189333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">52,187</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024.3기</text><rect x="404.976" y="128.03501333333335" width="34.016" height="167.96498666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="123.03501333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">370,511</text><rect x="442.992" y="274.43538666666666" width="34.016" height="21.56461333333334" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="269.43538666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">47,569</text><rect x="481.008" y="281.72453333333334" width="34.016" height="14.27546666666666" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="276.72453333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">31,490</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025.3기</text><rect x="563.3760000000001" y="128.52234666666666" width="34.016" height="167.47765333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="123.52234666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">369,436</text><rect x="601.392" y="275.20152" width="34.016" height="20.798479999999984" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="270.20152" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">45,879</text><rect x="639.4080000000001" y="280.7208533333333" width="34.016" height="15.27914666666669" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="275.7208533333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">33,704</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2026.3기</text><rect x="721.7760000000001" y="107.32221333333334" width="34.016" height="188.67778666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="102.32221333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">416,201</text><rect x="759.792" y="269.6345866666667" width="34.016" height="26.365413333333322" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="264.6345866666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">58,159</text><rect x="797.8080000000001" y="267.11677333333336" width="34.016" height="28.883226666666644" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="262.11677333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">63,713</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,92.68 301.6,88.60000000000002 460,107.63999999999999 618.4000000000001,87.24000000000001 776.8000000000001,81.12" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="92.68" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="88.60000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="107.63999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="87.24000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="81.12" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익(¥백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022.3기</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023.3기</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024.3기</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025.3기</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2026.3기</text><polyline points="66,82.58000000000001 262,79.10000000000002 458,95.34 654,77.94 850,72.72" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="82.58000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="79.10000000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="95.34" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="77.94" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="72.72" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,153.34 262,155.66 458,181.76 654,184.07999999999998 850,174.8" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="153.34" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="155.66" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="181.76" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="184.07999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="174.8" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>2022.3기</th><th>2023.3기</th><th>2024.3기</th><th>2025.3기</th><th>2026.3기</th></tr></thead>
+<tbody>
+<tr><td>매출 (¥백만)</td><td>401,138</td><td>417,549</td><td>370,511</td><td>369,436</td><td class="hl"><b>416,201</b></td></tr>
+<tr><td>매출총이익 (¥백만)</td><td>120,079</td><td>127,516</td><td>102,471</td><td>113,328</td><td class="hl"><b>131,669</b></td></tr>
+<tr><td>영업이익 (¥백만)</td><td>70,821</td><td>72,364</td><td>47,569</td><td>45,879</td><td class="hl"><b>58,159</b></td></tr>
+<tr><td>순이익 (¥백만)</td><td>41,232</td><td>52,187</td><td>31,490</td><td>33,704</td><td class="hl"><b>63,713</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>29.9</td><td>30.5</td><td>27.7</td><td>30.7</td><td class="hl"><b>31.6</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>17.7</td><td>17.3</td><td>12.8</td><td>12.4</td><td class="hl"><b>14.0</b></td></tr>
+<tr><td>EPS (¥)</td><td>147.67</td><td>186.87</td><td>112.37</td><td>113.10</td><td class="hl"><b>214.92</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>2024.3기와 2025.3기가 골</b> 이었음 —
+  영업이익률이 <b>17%대에서 12%대</b> 로 내려앉았음.
+  2026.3기에 14.0%로 되돌아왔고 <b>이번 분기에는 21.1%</b> 까지 올라왔음.
+  ⚠ 다만 2026.3기 순이익 <b>¥637억</b> 에는 <b>주식 매각차익</b> 이 들어 있다고 회사가 밝혔음.</div>
+<p class="note"><b>출처</b>: 회사 IR 및 stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.
+  ⚠ 연간 전망 ¥5,500억·영업이익 ¥1,270억 이 실현되면
+  매출은 <b>사상 최고</b>, 영업이익률은 <b>23%</b> 로 표의 어느 해보다 높음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 가격</h2>
+<p class="sub">집계 기준 분기 시계열. ⚠ 26.6월기가 회사 표기로는 FY2026 1분기 임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">100,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.6월</text><rect x="88.17599999999999" y="163.44896" width="34.016" height="132.55104" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="158.44896" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">97,464</text><rect x="126.19199999999998" y="273.3288" width="34.016" height="22.6712" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="268.3288" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">16,670</text><rect x="164.20799999999997" y="278.68992000000003" width="34.016" height="17.31007999999997" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="273.68992000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,728</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.9월</text><rect x="246.57600000000002" y="162.69144" width="34.016" height="133.30856" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="157.69144" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">98,021</text><rect x="284.59200000000004" y="277.00352" width="34.016" height="18.99648000000002" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="272.00352" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13,968</text><rect x="322.608" y="283.29624" width="34.016" height="12.703759999999988" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="278.29624" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,341</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.12월</text><rect x="404.976" y="155.73504" width="34.016" height="140.26496" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="150.73504" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">103,136</text><rect x="442.992" y="281.05904" width="34.016" height="14.940960000000018" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="276.05904" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,986</text><rect x="481.008" y="283.85384" width="34.016" height="12.146160000000009" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="278.85384" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,931</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.3월</text><rect x="563.3760000000001" y="136.09120000000001" width="34.016" height="159.90879999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="131.09120000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">117,580</text><rect x="601.392" y="273.5124" width="34.016" height="22.487599999999986" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="268.5124" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">16,535</text><rect x="639.4080000000001" y="251.51032" width="34.016" height="44.48967999999999" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="246.51032" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">32,713</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.6월</text><rect x="721.7760000000001" y="128.42216000000002" width="34.016" height="167.57783999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="123.42216000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">123,219</text><rect x="759.792" y="260.57608" width="34.016" height="35.42392000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="255.57608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">26,047</text><rect x="797.8080000000001" y="271.63152" width="34.016" height="24.368479999999977" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="266.63152" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17,918</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,51.19999999999999 301.6,68.19999999999999 460,111.04000000000002 618.4000000000001,89.28 776.8000000000001,48.48000000000002" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="51.19999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="68.19999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="111.04000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="89.28" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="48.48000000000002" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익(¥백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.6월</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.9월</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.12월</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.3월</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.6월</text><polyline points="66,47.19999999999999 262,61.69999999999999 458,98.24000000000001 654,79.68 850,44.880000000000024" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="47.19999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="61.69999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="98.24000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="79.68" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="44.880000000000024" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,156.82 262,173.64 458,193.94 654,174.22 850,133.61999999999998" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="156.82" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="173.64" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="193.94" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="174.22" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="133.61999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.6월기</th><th>25.9월기</th><th>25.12월기</th><th>26.3월기</th><th>26.6월기</th></tr></thead>
+<tbody>
+<tr><td>매출 (¥백만)</td><td>97,464</td><td>98,021</td><td>103,136</td><td>117,580</td><td class="hl"><b>123,219</b></td></tr>
+<tr><td>매출총이익 (¥백만)</td><td>35,072</td><td>32,841</td><td>28,070</td><td>35,686</td><td class="hl"><b>44,874</b></td></tr>
+<tr><td>영업이익 (¥백만)</td><td>16,670</td><td>13,968</td><td>10,986</td><td>16,535</td><td class="hl"><b>26,047</b></td></tr>
+<tr><td>순이익 (¥백만)</td><td>12,728</td><td>9,341</td><td>8,931</td><td>32,713</td><td class="hl"><b>17,918</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>36.0</td><td>33.5</td><td>27.2</td><td>30.4</td><td class="hl"><b>36.4</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>17.1</td><td>14.2</td><td>10.7</td><td>14.1</td><td class="hl"><b>21.1</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 25.12월기의 영업이익률 10.7%에서 두 분기 만에 21.1% 가 됐음.
+  매출은 <b>¥1,031억 → 1,232억</b> 으로 19% 늘었는데 <b>영업이익은 2.4배</b> 임.
+  <b>가격이 만든 이익</b> 이라는 뜻임.
+  ⚠ 26.3월기 순이익 <b>¥327억</b> 은 영업이익 ¥165억보다 큰데 <b>주식 매각차익</b> 때문임.</div>
+
+<h3>전자 부문 영업이익 다리 (5월 11일 → 8월 4일)</h3>
+<div class="chart" id="ch-bridge" data-prerendered="1"><svg viewBox="0 0 920 290" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="246" y2="246" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="250" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="135" y2="135" stroke="#252d3a" stroke-width="1"></line><text x="56" y="139" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥억</text><text x="163" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">5월 전망</text><rect x="142" y="162.75" width="42" height="83.25" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="157.75" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">750</text><text x="361" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">판가·구성</text><rect x="340" y="216.585" width="42" height="29.414999999999992" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="211.585" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">265</text><text x="559" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">물량</text><rect x="538" y="242.67" width="42" height="3.3300000000000125" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="237.67" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">30</text><text x="757" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">8월 전망</text><rect x="736" y="123.89999999999999" width="42" height="122.10000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="118.89999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,100</text></svg></div><div class="legend" id="lg-bridge" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>전자 영업이익 다리</label></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>요소</th><th>금액</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr><td>5월 11일 전자 영업이익 전망</td><td>¥750억</td><td class="rel">—</td></tr>
+<tr class="hl"><td>판가와 제품 구성</td><td class="up"><b>+¥265억</b></td>
+  <td class="rel"><b>가장 큰 동인</b>. 회사는 <b>「그 대부분이 판가(ASP)」</b> 라고 밝혔음</td></tr>
+<tr><td>물량 증가</td><td class="up">+¥30억</td>
+  <td class="rel">⚠ <b>인텔 Cell 5 를 빼면 거의 완전 가동</b> 이라 여지가 작았음</td></tr>
+<tr><td>환율·원가 등</td><td class="up">나머지</td>
+  <td class="rel">⚠ 회사가 개별 금액을 밝히지 않아 <b>「확인 불가」</b> 임</td></tr>
+<tr class="hl"><td>8월 4일 전자 영업이익 전망</td><td><b>¥1,100억</b></td><td class="rel">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>가격에 대한 회사 발언 (원문 인용)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>대목</th><th class="rel">발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>가격 인하가 멎었음</td>
+  <td class="rel">「저희 사업계획에는 분기마다 가격 인하를 넣어 둡니다.
+    그런데 5월 11일 이후 협상에서는 그 가격 하락 곡선이 완만해졌고,
+    어떤 경우에는 협상 내내 가격을 내리지 않아도 됐습니다」</td></tr>
+<tr class="hl"><td>가격이 오르고 있음</td>
+  <td class="rel">「업계 전반에 공급 부족이 있고, 이 경쟁 환경에서 여러 모델의 가격이
+    실제로 시간이 갈수록 오르고 있습니다」</td></tr>
+<tr class="hl"><td>고객이 받아들였음</td>
+  <td class="rel">「기판 공급이 전반적으로 부족합니다.
+    예상보다 더, 고객이 가격 인상을 받아들이는 환경이었다고 봅니다」</td></tr>
+<tr><td>특정 고객에 쏠린 것이 아님</td>
+  <td class="rel">「GPU, CPU, 스위칭 IC, PC 를 아울러 여러 고객의 ASP 가 전방위로 오르고 있습니다.
+    ¥265억은 특정 고객에 몰린 것이 아닙니다」</td></tr>
+<tr class="hl"><td>원가 상승분도 즉시 전가</td>
+  <td class="rel">「유리섬유 직물과 동박적층판 원가 상승은 시차 없이 가격에 전가되고 있고
+    그것이 ¥265억 안에 들어 있습니다. 공급사에서 원가 인상을 받을 때마다 ASP 를 고쳐 잡습니다」</td></tr>
+<tr><td>내년 전망</td>
+  <td class="rel">「최소한 지금의 ASP 수준은 유지될 것으로 봅니다」.
+    기판이 <b>점점 커지고</b> 난도가 올라가고 있음</td></tr>
+<tr><td>⚠ 상한도 밝혔음</td>
+  <td class="rel">「ASP 를 두 배로 올릴 수 있다면 좋겠지만 현실적으로 매우 어렵습니다.
+    저희만 정하는 것이 아니라 고객과의 협상에서 정해집니다」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>제품 구성의 이동</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>구분</th><th class="rel">회사 설명</th></tr></thead>
+<tbody>
+<tr class="hl"><td>무엇이 자라고 있나</td>
+  <td class="rel">「AI 서버도 크고 있지만 스위칭 IC 와 범용 서버가 정말로 크고 있습니다」.
+    5월 11일 대비 AI 서버·스위칭 IC·범용 서버와 PC 세 갈래 모두 를 올렸음</td></tr>
+<tr class="hl"><td>구성이 어떻게 바뀌었나</td>
+  <td class="rel">「예전에는 거의 GPU 였는데 이제 AI 와 스위칭, 그리고 CPU 서버까지 입니다.
+    고객이 원하는 기판의 종류가 바뀌었고 제품 구성이 바뀌면서 ASP 가 올랐습니다」</td></tr>
+<tr><td>물량이 왜 안 늘었나</td>
+  <td class="rel">「가동률로 보면 인텔 Cell 5 를 빼고는 거의 전부가 완전 가동이었습니다.
+    이제 문제는 인텔 Cell 5 의 가동률을 얼마나 더 올릴 수 있느냐입니다」</td></tr>
+<tr><td>Arm 기반 CPU 기판</td>
+  <td class="rel">사양이 지금 공급하는 것과 비슷해 <b>공급할 역량이 있다</b>고 봄.
+    ⚠ 다만 「FY2027에 신규 사업이 전체의 20%가 되기에는 배분할 생산능력이 부족」 하다고 밝혔음.
+    난도는 <b>AI GPU 와 비슷</b> 함</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>세라믹과 기타</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr><td>세라믹</td>
+  <td class="rel">1분기에 <b>매연여과장치(DPF) 주문이 일시적으로 늘어</b> 매출과 이익이 늘었음.
+    ⚠ 다만 <b>자동차 관련은 여전히 예측하기 어렵고</b> 하반기에는 매출·이익 감소를 봄</td></tr>
+<tr><td>기타</td><td class="rel">하반기에 매출과 이익이 늘어날 것으로 봄</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 설명회</h2>
+<p class="sub">2026-08-04 · 4.1 발표 핵심 · 4.2 질의응답 전 문항.
+  <b>미야자키 신지 이사 겸 상무집행임원</b>, <b>미즈타니 다케히로 IR 그룹 매니저</b>.
+  발표 15분 · <b>질의응답 45분</b>. 애널리스트 7명.</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">1분기 실적과 상반기 상향</div>
+  1분기 매출이 <b>¥1,232억</b> 이고 전자가 <b>¥755억</b> 임.
+  이를 바탕으로 상반기 매출 전망을 <b>¥2,530억</b> 으로 <b>10%</b> 올림.
+  영업이익은 <b>¥269억</b>(전자 <b>¥214억</b>)이었고,
+  상반기 전망을 5월 11일의 <b>¥380억에서 545억</b> 으로 <b>43%</b> 올림.
+  전자는 <b>¥330억에서 470억</b> 으로 <b>44%</b> 올림.
+  순이익 전망도 <b>¥230억에서 340억</b> 으로 <b>48%</b> 올렸고 순이익률 <b>13.4%</b> 를 봄.
+</div>
+<div class="comment">
+  <div class="h">상향의 이유</div>
+  <b>GPU 와 고급 CPU 의 강한 수요</b> 가 이끌었음.
+  Cell 8 생산이 안정됐고 기존 공장 가동률이 개선돼 <b>판매량이 당초 계획을 넘었음</b>.
+  <b>판가도 강한 수요를 바탕으로 견조</b>했으며 특히 <b>고부가 제품</b> 에서 그러함.
+  이에 전자 부문 상반기 전망을 <b>¥20억</b> 더 올렸음.
+</div>
+<div class="comment">
+  <div class="h">연간 전망 대폭 상향</div>
+  매출을 <b>¥5,000억에서 5,500억</b> 으로 <b>10%</b> 올림.
+  전자는 <b>¥3,500억에서 3,750억</b> 으로 <b>14%</b> 올림.
+  영업이익은 전사 <b>¥900억</b>(영업이익률 18%)에서 <b>¥1,270억</b> 으로 <b>41%</b> 올렸고
+  <b>영업이익률 전망을 18%에서 23%</b> 로 높였음.
+  순이익은 FY2025의 <b>¥630억</b>(주식 매각차익 포함) 대비 <b>¥840억</b> 으로 크게 올렸음.
+</div>
+<div class="comment">
+  <div class="h">수요가 업계 공급능력을 넘어섬</div>
+  전자 부문 매출 내역을 <b>AI 서버, 스위칭 IC, 범용 서버와 PC</b> 로 나눠 보면
+  <b>세 갈래 모두 직전 공시 대비 올렸음</b>.
+  앞으로 <b>AI 서버와 범용 서버가 강하게</b> 가고 <b>스위칭 IC 수요가 더 높아질</b> 것으로 봄.
+  전반적으로 수요가 업계 공급 능력을 넘어서는 상황이 이어질 것으로 봄.
+  이를 배경으로 <b>고급 제품 중심의 판가가 강하게 흐를</b> 것으로 봄.
+</div>
+<div class="comment">
+  <div class="h">유리섬유 직물</div>
+  연초에 조달 위험이 얼마간 있었으나 <b>연초에 그 위험을 줄였음</b>.
+  기존 생산능력을 <b>최대한 유연하게 써서 고객 수요를 잡는 것</b> 이 앞으로의 방침임.
+</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">애널리스트 7명 · 17문항. 문항을 고르지 않고 전부 실음. 전문은 부록 참조.</p>
+
+<h3>다카야마 다이키 (골드만삭스)</h3>
+<div class="qa"><div class="q">Q1. 판가와 제품 구성 <b>¥265억</b> 인데 <b>불과 석 달 만에 많이 달라졌음</b>.
+  무슨 일이 있었는지. <b>판가(ASP)인지 제품 구성인지</b> 어느 쪽이 더 큰지.
+  GPU·CPU·스위치를 <b>고객별로</b> 보면 영향이 다른지.</div>
+<div class="a">(미야자키) 5월 11일 공시 이후 영업이익이 <b>¥260억</b> 올랐고 ASP 와 제품 구성이 좋아졌음.
+  ASP 와 제품 구성이라고 말했지만 <b>그 대부분이 ASP</b> 임.
+  구체적으로 말하면, 저희 사업계획에는 <b>분기마다 가격 인하를 넣어</b> 둠 —
+  과거 고객과의 관계 때문에 그 인하를 반영해 둠.
+  그런데 5월 11일 이후 협상에서는 이 가격 하락 곡선이 완만해졌고,
+  어떤 경우에는 협상 내내 가격을 내리지 않아도 됐음. 그것이 한 요인임.
+  또 하나는 <b>업계 전반의 공급 부족</b> 이고,
+  이 경쟁 환경에서 여러 모델의 가격이 시간이 갈수록 실제로 오르고 있음.
+  저희가 가격을 올리고 있으나 <b>공정하려고</b> 애쓰고 있음.
+  기판 공급이 전반적으로 부족함. 예상보다 더, 고객이 가격 인상을 받아들이는 환경이었다고 봄.
+  물론 가격 인하 협상도 있지만 <b>기판은 전반적으로 가격이 오르고</b> 있음.
+  GPU, CPU, 스위칭 IC, PC 를 아울러 특정 고객에 한정된 것이 아니라 전방위로 ASP 가 오르고 있음.
+  <b>¥265억은 특정 고객에 몰린 것이 아님</b>.</div></div>
+<div class="qa"><div class="q">Q2. 확인하고 싶음. 보수적인 계획을 세워 뒀는데 같은 제품 기준으로 가격 인하가 없었고,
+  또 새 모델은 더 높은 수준에서 가격을 다시 잡았다는 뜻인지.</div>
+<div class="a">(미야자키) <b>네, 그 이해가 맞음</b>.</div></div>
+<div class="interp"><span class="tag">🔎 의견</span> 「원래 넣어 두던 분기별 가격 인하를 안 해도 됐다」는 답이
+  이 콜에서 가장 값어치 있는 문장임.
+  반도체 기판은 <b>해마다 값이 깎이는 것이 관행</b> 인데 그 관행이 멈췄다는 뜻이며,
+  국내 기판 3사에도 같은 조건이 적용됨.</div>
+<div class="qa"><div class="q">Q3. <b>증설</b> 에 대해. 어제 어조가 바뀌어 <b>더 서두르는</b> 것으로 들림.
+  무엇을 얼마나 늘려야 하는지. <b>EMIB 인지 GPU 인지</b>. 이미 정한 <b>¥5,000억</b> 위에 얼마가 더 필요한지.</div>
+<div class="a">(미야자키) 말씀대로 <b>어조를 바꿨음</b>.
+  이제는 <b>「늦어도 이번 회계연도가 끝나기 전」</b> 이라고 말함. <b>결정을 앞당기려</b> 하고 있음.
+  증설은 GPU 나 EMIB 만을 위한 것이 아니라 사실상 전부 를 위한 것임.
+  <b>거의 모든 고객이 생산능력을 늘려 달라고 요청</b>해 왔음.
+  다만 부지로 보면 <b>가마와 오노 공장 옆에 빈 땅</b> 이 있음.
+  그 빈 땅에 들어설 이름이 <b>Cell 7 과 Cell 9</b> 가 될 것임.
+  그 빈 땅에서 어떻게 생산능력을 늘릴지 논의하고 있음.
+  <b>고객은 그보다 더 원하지만 저희 자원이 한정</b>돼 있어
+  <b>여러 공장을 동시에 지을 수는 없음</b>.
+  자원을 감안하면서 고객 요청에 최대한 빨리 응하려 함.</div></div>
+<div class="qa"><div class="q">Q4. 가마와 오노의 빈 땅을 <b>둘 다</b> 쓴다는 뜻인지.</div>
+<div class="a">(미야자키) <b>그렇음</b>. 부지로는 그 둘밖에 선택지가 없음.
+  <b>다른 공장 건물을 사는 것</b> 도 하나의 선택지로 보고 있음.
+  그것까지 포함해 <b>가마와 오노 둘 다를 동시에</b> 보고 있음.</div></div>
+
+<h3>나이토 다카유키 (씨티그룹 증권)</h3>
+<div class="qa"><div class="q">Q5. 판가가 강하게 유지되리라 본다는 것이 상향의 이유로 이해됨.
+  <b>이 흐름이 다음 회계연도까지 이어지는지</b>. <b>ASP 상승이 더 가속되는지</b>.</div>
+<div class="a">(미야자키) 패키지 기판은 <b>점점 커지고</b> 있고,
+  다음 회계연도나 그다음 회계연도로 가면서 <b>더 커질</b> 것으로 봄.
+  AI 서버 수요도 늘어날 것으로 봄.
+  수요가 업계 공급 능력을 넘어서는 상황이 얼마간 이어질 것으로 보고
+  그에 따라 <b>기판의 난도도 올라갈</b> 것임.
+  ASP 가 가속해서 오르겠느냐는 물음에는,
+  <b>최소한 지금의 ASP 수준은 유지</b>될 것으로 본다고 답하겠음.</div></div>
+<div class="qa"><div class="q">Q6. 다음 투자를 집행하면 <b>고정비가 일시적으로 늘어남</b>.
+  그것을 <b>ASP 인상으로 상쇄</b>하려는 것인지.</div>
+<div class="a">(미야자키) 다음 투자는 <b>가능한 한 고객에게서 선수금을 받아</b>
+  고정비 증가를 최대한 메우려 함.
+  그것까지 포함해 <b>적절한 판가를 정해 고정비 증가를 상쇄</b>하려 함.</div></div>
+<div class="qa"><div class="q">Q7. <b>유리섬유 직물</b> 의 가시성이 연초보다 좋아졌음. 무슨 일이 있었는지.</div>
+<div class="a">(미야자키) 업계 안에서의 배분으로 보면
+  유리섬유 직물 조달 능력에서 저희가 유리한 자리 에 있다고 보며 그것은 그대로임.
+  <b>유리섬유 직물 공급사 수가 늘어난 것</b> 이 큰 요인이기도 함.
+  예전에는 <b>일본과 대만의 두 회사</b> 였는데, 세 번째를 검토해 왔고
+  이제 <b>세 번째와 네 번째까지 눈에 들어옴</b>.
+  양산에 쓸 수 있다고 보는 유리섬유 직물 공급사가 네 곳 이 됨.
+  <b>일본 공급사가 생산능력을 늘릴</b> 것이고
+  유리섬유 직물의 빡빡한 공급이 앞으로 풀리거나 누그러질 것으로 봄.</div></div>
+
+<h3>사토 쇼지 (모건스탠리 증권)</h3>
+<div class="qa"><div class="q">Q8. <b>¥265억</b> 의 내역과 배경을 다시 설명해 달라.
+  유리섬유 직물과 동박적층판(CCL) 원가가 오르고 있는데 <b>시차 없이 전가</b>하는 것이 맞는지.
+  자재 조달 위험을 줄였다고 했는데 <b>물량을 늘리면 생산도 늘릴 수 있는지</b>.</div>
+<div class="a">(미야자키) 유리섬유 직물과 CCL 원가 상승은 <b>시차 없이 제때 가격에 전가</b>되고 있고
+  그것이 <b>¥265억 안에 들어</b> 있음.
+  고객과 계속 소통하며 공급사에서 원가 인상을 받을 때마다 ASP 를 고쳐 잡고 있음.
+  자재 위험에 대해서는 <b>위험이 전혀 없다고는 말하지 않겠음</b>.
+  저희만이 아니라 <b>경쟁사도 대규모 투자를 결정</b>했음.
+  <b>자재와 설비, 장비를 놓고 경쟁</b>해야 함.
+  다만 저희는 <b>오랜 관계를 맺어 온 일본 자재 제조사가 많아</b> 관계 면에서 유리하다고 봄.
+  <b>지금 특정 자재의 병목은 없음</b>.
+  올해와 내년, 그다음 해에 여러 회사가 더 투자할 것이므로
+  상황에 따라 <b>자재 공급 쪽에 생산능력 제약이 생길 가능성</b> 은 있음.</div></div>
+<div class="qa"><div class="q">Q9. FY2026 수정 계획에 대한 <b>자재 조달은 이미 확보</b>된 것인지.</div>
+<div class="a">(미야자키) 그렇음. FY2026 수정 계획에 대한 조달은 이미 확보돼 있음.</div></div>
+<div class="qa"><div class="q">Q10. <b>EMIB-T</b> 의 진행 상황과 과제는. 생산과 판매 시작 시점은.</div>
+<div class="a">(미야자키) EMIB-T 개발은 <b>이비덴을 포함해 세 곳</b> 이 하고 있고
+  저희가 <b>가장 앞서 있다</b>고 봄. <b>시험용 제품을 출하</b>했고 진행 중임.
+  과제는 <b>실리콘 브리지를 내장</b>해야 하고 <b>상호연결을 제대로 잡는 것</b> 이 여전히 어려움.
+  <b>전원 공급이 더 강해지고 코어 구조가 더 복잡</b>해짐.
+  저희는 <b>인쇄회로기판 경험</b> 이 있어 코어에 관해서는 경쟁사보다 유리하다고 봄.
+  다만 이런 것 때문에 <b>앞으로 수율이 과제가 될 수</b> 있음.
+  양산은 <b>가마 공장에서 2028년</b> 에 시작함.
+  그 전에 Cell 4 가 아니라 인텔용 Cell 5 를 소량 생산 에 쓰기를 바람.
+  출하 시점은 아직 유동적임.</div></div>
+<div class="qa"><div class="q">Q11. <b>Cell 5 소량 생산이 다음 회계연도 하반기</b> 라는 뜻인지.</div>
+<div class="a">(미야자키) <b>가마는 FY2028에 가동</b>함. 그 전에 하고 싶으므로
+  <b>2027년 후반</b> 이 저희 기대임.</div></div>
+<div class="qa"><div class="q">Q12. 전원 공급 강화 때문에 <b>수동 소자를 코어 층에 내장</b>해야 하는 것이 과제인지.</div>
+<div class="a">(미야자키) <b>정확히 그렇음</b>. EMIB-T 에만 국한된 것이 아니라
+  <b>내장이 새로운 흐름</b> 이고 그것이 복잡성을 한 겹 더함.</div></div>
+
+<h3>히라타 신고 (UBS)</h3>
+<div class="qa"><div class="q">Q13. <b>Arm 기반 CPU</b> 사업 기회를 어떻게 보는지.
+  기존 AI GPU 사업과 견주어 성능 요구와 ASP, 마진은 어떤지.</div>
+<div class="a">(미야자키) Arm 기반 기판은 <b>사양이 지금 공급하는 기판과 비슷</b>해
+  공급할 역량이 있다고 봄.
+  신규 사업도 늘리고 싶으나 FY2027에 신규 사업이 전체의 20%가 되기에는
+  배분할 생산능력이 충분치 않음.
+  일정한 수요는 생기겠으나 <b>대규모로 착수하기는 어려울</b> 수 있음.
+  난도는 지금 하고 있는 AI GPU 나 고급 CPU 와 비슷할 것임.</div></div>
+<div class="qa"><div class="q">Q14. 상향 동인 가운데 <b>생산성 개선</b> 의 몫은 어떤지.
+  <b>수율과 생산성에 더 올라갈 여지</b> 가 있는지.</div>
+<div class="a">(미야자키) Cell 4, Cell 5, 오노, 가마 같은 기존 공장의 수율은 성숙 단계 에 이르렀음.
+  <b>몇 퍼센트포인트 정도는</b> 더 올릴 수 있을 것임.
+  <b>Cell 8 과 오노 공장</b> 은 투자를 통해 올해도 생산능력을 늘릴 계획이며,
+  그것을 바탕으로 <b>수율이 아니라 생산능력</b> 을 늘리려 함. 생산 효율도 함께 높이려 함.</div></div>
+
+<h3>고토 후미히데 (미즈호 증권)</h3>
+<div class="qa"><div class="q">Q15. <b>물량이 ¥30억</b> 으로 크지 않음.
+  에이전틱 AI 로 CPU·네트워크 수요가 꽤 늘었을 텐데 물량에 어떻게 작용했는지.</div>
+<div class="a">(미야자키) 5월 11일에 말씀드린 내용을 보시면
+  AI 서버도 크고 있지만 스위칭 IC 와 범용 서버가 정말로 크고 있음.
+  말씀대로 제품 구성이며, AI 서버가 이제 AI 서버 GPU 만이 아니라
+  스위칭과 고급 CPU 까지 아우름.
+  고객이 원하는 기판의 종류가 바뀌었고 제품 구성이 바뀌면서 ASP 가 올랐음.
+  <b>물량 증가보다 제품 구성이 기여</b>하고 있음.
+  예전에는 거의 GPU 였는데 이제 AI 와 스위칭, 그리고 CPU 서버까지 임.</div></div>
+<div class="qa"><div class="q">Q16. 생산능력 제약 때문에 물량을 더 못 가져간 것인지.</div>
+<div class="a">(미야자키) <b>그렇음</b>. 가동률로 보면
+  인텔 Cell 5 를 빼고는 거의 전부가 완전 가동 이었음.
+  이제 문제는 인텔 Cell 5 의 가동률을 얼마나 더 올릴 수 있느냐 임.
+  개선되고 있고 그래서 판매량이 늘고 있음.
+  <b>기존 생산능력을 활용한다</b>는 말이 이런 뜻이고 물량 증가는 거기서 나옴.</div></div>
+<div class="qa"><div class="q">Q17. <b>EMIB-T 의 기술 과제</b> 는 얼마나 풀렸는지. 양산 규모로 감당할 수 있다고 보는지.</div>
+<div class="a">(미야자키) 실제 수율 숫자를 밝힐 수는 없으나
+  <b>개발 초기와 견주면 수율이 꽤 많이 좋아졌음</b>.
+  지금 숫자는 <b>고객에게 출하할 수 있다</b>는 것을 말해 주며 <b>개발은 계획대로</b> 임.
+  수율을 더 올리고 싶고 양산까지 <b>개선할 여지가 아직 있음</b>.
+  <b>넘지 못할 큰 장벽은 없음</b>. 꾸준히 수율을 개선해 나갈 것임.</div></div>
+
+<h3>아키즈키 마나부 (노무라 증권)</h3>
+<div class="qa"><div class="q">Q18. 코어에 <b>내장하는 부품</b> 이 바뀐 것인지.
+  <b>유리 코어</b> 와 부품 내장의 로드맵을 어떻게 봐야 하는지.</div>
+<div class="a">(미야자키) 코어에 대해서는 개발 초기부터 내장할 부품이 실제로 바뀌지는 않았다고 봄.
+  <b>유리 코어와 부품 내장</b> 에 대해 말하면,
+  설명드린 대로 <b>공동 개발</b> 을 하고 있고 <b>지금은 두 선택지를 동시에</b> 밀고 있음.
+  <b>언젠가 둘 중 하나에 집중할 수도</b> 있으나 지금은 전제 없이 둘 다 추진하고 있음.
+  <b>당분간 이 둘은 별개의 선택지</b> 이고 각각 로드맵이 있음.</div></div>
+<div class="qa"><div class="q">Q19. <b>고객 선수금</b> 을 받아 투자하고 싶다고 했음.
+  대만 업체가 공격적인데 <b>고객이 선수금을 낼 준비가 돼 있다</b>는 뜻인지,
+  아니면 <b>협상이 더 어려워졌다</b>는 뜻인지.</div>
+<div class="a">(미야자키) 고객의 태도는 <b>Cell 6 때와 달라지지 않았음</b>.
+  대만 업체가 사업을 키우려 아주 열심인 것은 알고 있음.
+  고객 쪽이 더 까다로워졌거나 선수금을 내기를 망설이는 것은 아님.
+  여전히 <b>강한 수요</b> 가 오고 있고 <b>가능한 한 생산능력을 지어 달라는 요청</b> 을 받고 있음.
+  그 어조나 뉘앙스는 그대로임.</div></div>
+<div class="qa"><div class="q">Q20. 공장 건설을 아직 발표하지 않은 것은 <b>내부 조정</b> 때문인지.</div>
+<div class="a">(미야자키) 고객과 물론 이야기하고 있음.
+  다만 <b>Cell 2 와 Cell 8 의 생산을 진행</b> 중이며,
+  <b>발주 같은 이정표를 지난 뒤에야</b> 신규 사업과 나머지에 대한 배분을 정할 수 있음.
+  <b>한꺼번에 다 정하면 잘 안 될</b> 수 있음.
+  Cell 8 과 Cell 6 의 가동 상황을 보면서 배분을 조정하려 함.
+  그래야 전체 운영을 최적화할 수 있고 그것이 지금 풀려는 과제임.</div></div>
+
+<h3>니시무라 미카 (오카산 증권)</h3>
+<div class="qa"><div class="q">Q21. 업계 전체의 생산능력이 빡빡해 <b>제품을 골라 배분</b>해야 함.
+  배분 개선으로 제품 구성이 예상보다 좋아져 중기계획 이익이 올라갈 여지 가 있는지.</div>
+<div class="a">(미야자키) FY2026은 이번에 대체로 고쳤고 <b>2027년 이후는 지금 말하기 어려움</b>.
+  <b>반기 실적 발표 때 중기계획을 다시 볼</b> 생각임.
+  ASP 가 올랐고 제품 구성도 바뀌고 있음.
+  수익성을 더 올릴 수 있을지는 <b>앞으로 몇 달 동안의 논의</b> 에 담아
+  반기 실적 발표 때 말씀드릴 수 있게 하겠음.</div></div>
+<div class="qa"><div class="q">Q22. 신규 사업도 늘리고 싶지만 기존 고객 안에서 고부가 제품을 앞세워
+  제품 구성을 개선하려는 것으로 이해하면 되는지.</div>
+<div class="a">(미야자키) <b>그렇음</b>. 신규 사업과 신규 고객도 얻고 싶음.
+  <b>FY2027의 20%가 지금 가정</b> 인데 <b>당분간 그보다 높이기는 어렵다</b>고 봄.
+  이것도 반기 실적 발표까지 내부에서 논의할 사안임.</div></div>
+<div class="qa"><div class="q">Q23. 지난 설명회에서 <b>자원이 병목</b> 이라고 했음. 석 달 전과 견주어 달라진 것이 있는지.</div>
+<div class="a">(미야자키) Cell 6 과 Cell 8 의 진척을 보고 배분하려 함.
+  <b>신입과 경력을 모두</b> 뽑되 특정 공장에 한정하지 않고 <b>전국에서 채용</b>하려 함.
+  경력 인력에 닿기 위해 <b>여러 경로</b> 를 쓰는 것도 생각하고 있음.
+  다음 투자에 필요한 인원을 확보하려는 구상임.</div></div>
+
+<h3>기요타 료스케 (도카이도쿄 인텔리전스)</h3>
+<div class="qa"><div class="q">Q24. 투자 결정을 앞당기면 Cell 6·Cell 8 의 가동 시점도 앞당길 수 있는지.</div>
+<div class="a">(미야자키) Cell 6 과 Cell 8 은 <b>설비 발주를 약 50% 냈고</b> 계획된 속도대로 가고 있으나
+  <b>시점을 앞당기기는 어려움</b>.
+  <b>FY2027 안에 가동</b>하고 <b>FY2028에 실적에 긍정적으로 기여</b>할 것으로 봄.
+  새 투자는 Cell 6 과 Cell 8 의 가동을 바탕으로 결정할 것임.</div></div>
+<div class="qa"><div class="q">Q25. <b>2분기 이후의 ASP 가정</b> 은 어떤지.
+  공급 부족이 이어지면 <b>연간 실적에 상방</b> 이 될 수 있는지.</div>
+<div class="a">(미야자키) FY2026은 <b>생산능력이 한정</b>된 가운데
+  전자 부문의 모든 공장과 Cell 5 가 완전 가동에 가깝게 돌고 있음.
+  <b>가동률을 더 올릴 수 있다면 판매량을 조금 더</b> 늘릴 수 있음.
+  다만 전반적으로 <b>거의 완전 가동에 가까워</b> 큰 기여를 기대하기는 어려움.
+  ASP 는 이번에 고쳐 잡았음.
+  ASP 를 두 배로 올릴 수 있다면 좋겠지만 현실적으로 매우 어려움.
+  저희만 정하는 것이 아니라 고객과의 협상에서 정해짐.
+  <b>¥265억이 예상하는 영향</b> 이고 <b>올해 안에 실현할 가시성</b> 이 있다고 이해해 주시면 됨.</div></div>
+
+<p class="note">발언 수치는 회사 발표자료로 교차검증했음. 확보하지 못한 항목(컨센서스, 수율,
+  증설 투자 규모, 다리의 개별 항목 등)은 지어내지 않고 「확인 불가」로 표기함.
+  ④ 는 압축해 다시 쓴 글이라 음/함 문체를 쓰고, <b>축어 전문은 부록</b> 에 실음.
+  ⚠ 설명회 도중 <b>음성이 끊긴 구간</b> 이 있었음 — 그 부분의 내용은 「확인 불가」임.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub"><b>반도체 패키지 기판의 가격 인상</b> 을 회사가 정면으로 확인했음.
+  국내 기판 3사와 <b>같은 시장·같은 조건</b> 임.</p>
+
+<h3>5.1 회사가 직접 밝힌 사실</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>주제</th><th class="rel">발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>가격 인하 관행이 멎었음</td>
+  <td class="rel">「사업계획에는 분기마다 가격 인하를 넣어 둡니다.
+    그런데 5월 11일 이후 협상에서는 그 하락 곡선이 완만해졌고,
+    어떤 경우에는 협상 내내 가격을 내리지 않아도 됐습니다」</td></tr>
+<tr class="hl"><td>가격이 오르고 있음</td>
+  <td class="rel">「기판 공급이 전반적으로 부족합니다.
+    예상보다 더, 고객이 가격 인상을 받아들이는 환경이었습니다」</td></tr>
+<tr><td>전방위</td>
+  <td class="rel">「GPU, CPU, 스위칭 IC, PC 를 아울러 여러 고객의 ASP 가 전방위로 오르고 있습니다」</td></tr>
+<tr class="hl"><td>원가 상승분도 즉시 전가</td>
+  <td class="rel">「유리섬유 직물과 CCL 원가 상승은 시차 없이 가격에 전가됩니다.
+    공급사에서 원가 인상을 받을 때마다 ASP 를 고쳐 잡습니다」</td></tr>
+<tr><td>수요가 공급 능력을 넘어섬</td>
+  <td class="rel">「수요가 업계 공급 능력을 넘어서는 상황이 이어질 것으로 봅니다」</td></tr>
+<tr class="hl"><td>유리 코어를 병행 중</td>
+  <td class="rel"><b>유리 코어</b> 를 <b>공동 개발</b> 중이며 <b>부품 내장 방식과 두 선택지를 동시에</b> 밀고 있음.
+    「언젠가 둘 중 하나에 집중할 수도 있으나 지금은 전제 없이 둘 다」</td></tr>
+<tr><td>유리섬유 직물 공급사가 늘었음</td>
+  <td class="rel">「예전에는 일본과 대만의 두 회사였는데
+    이제 양산에 쓸 수 있는 공급사가 네 곳이 됐습니다.
+    빡빡한 공급이 앞으로 풀릴 것으로 봅니다」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>삼성전기</td><td><span class="badge b-green">동종 · 업황 확인</span></td>
+  <td class="rel"><b>FC-BGA(ABF) 패키지 기판</b> 의 같은 시장 사업자임.
+    이비덴이 분기별 가격 인하 관행이 멎었고 고객이 인상을 받아들인다고 정면으로 확인했음.
+    <b>수요가 업계 공급 능력을 넘어선다</b>는 진단도 그대로 적용됨.
+    ⚠ 다만 이비덴은 <b>인텔 Cell 5 를 빼면 완전 가동</b> 이라 물량을 더 못 받고 있음 —
+    <b>남는 수요가 다른 공급사로 간다</b>는 뜻이기도 함</td>
+  <td>동종 업계 실적 대응 · 이번 발표에 업체명 없음</td></tr>
+<tr class="hl"><td>대덕전자 · 심텍</td><td><span class="badge b-green">업황 확인</span></td>
+  <td class="rel">패키지 기판의 같은 국면임.
+    특히 회사가 「스위칭 IC 와 범용 서버가 정말로 크고 있다」,
+    「예전에는 거의 GPU 였는데 이제 AI 와 스위칭, CPU 서버까지」 라고 밝힌 것은
+    <b>수요의 저변이 넓어졌다</b>는 뜻임</td>
+  <td>동종 업계 실적 대응 · 업체명 없음</td></tr>
+<tr class="hl"><td>유리기판 (SKC 앱솔릭스 등)</td><td><span class="badge b-blue">중기 · 주시</span></td>
+  <td class="rel">이비덴이 <b>유리 코어를 공동 개발</b> 중이고
+    <b>부품 내장 방식과 두 갈래를 동시에</b> 밀고 있다고 밝혔음.
+    업계 1위 사업자도 아직 어느 쪽인지 정하지 않았다는 뜻이며,
+    유리기판이 <b>확정된 미래가 아니라 두 후보 중 하나</b> 라는 신중한 읽기가 필요함.
+    ⚠ 공동 개발 상대와 일정은 이 자리에서 밝히지 않았음</td>
+  <td>회사가 병행 사실을 명시 · 상대·일정은 미공개</td></tr>
+<tr><td>CCL·유리섬유 직물 소재</td><td><span class="badge b-amber">양면</span></td>
+  <td class="rel">원가가 오르고 있으나 <b>기판사가 즉시 전가</b>하고 있음 — 소재사에 유리함.
+    ⚠ 다만 <b>공급사가 2곳에서 4곳으로 늘어</b> 빡빡함이 <b>풀릴 것</b> 이라고 회사가 밝혔음 —
+    <b>가격 결정력이 정점을 지날</b> 수 있음</td>
+  <td>회사가 공급 구조를 명시 · 국내 연결은 추정</td></tr>
+<tr><td>반도체 장비·자재</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel">이비덴이 Cell 7·Cell 9 증설 결정을 회계연도 안으로 앞당겼고
+    이미 <b>¥5,000억</b> 투자를 정해 뒀음.
+    「경쟁사도 대규모 투자를 결정했고 자재와 설비를 놓고 경쟁해야 한다」고 밝혔음</td>
+  <td>회사가 투자 계획을 명시 · 국내 연결은 추정</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ 이비덴 설명회에 <b>국내 기업 이름은 나오지 않음</b>.
+  ⑤는 같은 시장·같은 제품이라는 동종 관계와 회사가 밝힌 가격·수급 구조에 근거한 해석임.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>FC-BGA 패키지 기판</td><td>C. 가격·수급 확인</td><td>●●●</td>
+  <td class="rel"><b>분기별 가격 인하 관행이 멎음</b> ·
+    <b>「고객이 가격 인상을 받아들이는 환경」</b> · 판가 효과 <b>+¥265억</b></td></tr>
+<tr><td>기판 수요의 저변</td><td>C. 구성 변화</td><td>●●</td>
+  <td class="rel">「예전에는 거의 GPU. 이제 AI 와 스위칭, CPU 서버까지」.
+    스위칭 IC 와 범용 서버가 <b>정말로</b> 크고 있음</td></tr>
+<tr><td>유리기판</td><td>B. 기술 경로 미확정</td><td>●●</td>
+  <td class="rel"><b>유리 코어와 부품 내장을 두 갈래로 병행</b>.
+    업계 1위도 아직 하나로 정하지 않았음</td></tr>
+<tr><td>기판 소재 (CCL·유리섬유 직물)</td><td>D. 공급 완화(역방향)</td><td>●●</td>
+  <td class="rel">공급사가 <b>2곳 → 4곳</b>. 회사는 <b>빡빡함이 풀릴 것</b> 으로 봄</td></tr>
+<tr><td>기판 설비 투자</td><td>A. 전방 설비투자</td><td>●●</td>
+  <td class="rel"><b>Cell 7·Cell 9</b> 결정을 회계연도 안으로 앞당김. <b>¥5,000억</b> 이미 확정</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">패키지 기판: A. 전방 설비투자 / B. 기술 경로 / C. 가격·수급 확인 / D. 공급 완화(역방향).
+  시차: 증설 결정은 가동에 <b>2년</b>, 실적 기여에 <b>3년</b> 걸림(Cell 6·8 이 FY2027 가동, FY2028 기여).
+  그 사이의 공백을 <b>가격</b> 이 메움.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">석 달 만에 <b>영업이익 전망을 41% 올렸음</b>.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥억</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">매출</text><rect x="119" y="62.66666666666666" width="42" height="193.33333333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="57.66666666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,000</text><rect x="165" y="43.33333333333334" width="42" height="212.66666666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="38.33333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,500</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전자 매출</text><rect x="317" y="120.66666666666666" width="42" height="135.33333333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="115.66666666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,500</text><rect x="363" y="111" width="42" height="145" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="106" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,750</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">영업이익</text><rect x="515" y="221.2" width="42" height="34.80000000000001" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="216.2" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">900</text><rect x="561" y="206.89333333333332" width="42" height="49.10666666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="201.89333333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,270</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전자 영업이익</text><rect x="713" y="227" width="42" height="29" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="222" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">750</text><rect x="759" y="213.46666666666667" width="42" height="42.53333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="208.46666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,100</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>5월 전망</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(138, 180, 255);"></span>8월 수정</label></div>
+<p class="cap">막대 = FY2026 연간 전망의 5월 전망과 8월 수정 전망(¥억).</p>
+
+<h3>FY2026 연간 전망 (2026년 4월~2027년 3월)</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>항목</th><th>5월 11일 전망</th><th>8월 4일 수정</th><th>상향폭</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>¥5,000억</td><td><b>¥5,500억</b></td><td class="up">+10%</td>
+  <td class="rel">실현되면 <b>사상 최고</b></td></tr>
+<tr class="hl"><td>ㄴ 전자</td><td>¥3,500억</td><td><b>¥3,750억</b></td><td class="up">+14%</td>
+  <td class="rel">—</td></tr>
+<tr class="hl"><td>영업이익</td><td>¥900억</td><td><b>¥1,270억</b></td><td class="up"><b>+41%</b></td>
+  <td class="rel">—</td></tr>
+<tr class="hl"><td>영업이익률</td><td>18%</td><td><b>23%</b></td><td class="up">+5%p</td>
+  <td class="rel">—</td></tr>
+<tr><td>ㄴ 전자 영업이익</td><td>¥750억</td><td><b>¥1,100억</b></td><td class="up">+47%</td>
+  <td class="rel">판가·구성 <b>+¥265억</b> 이 최대 동인</td></tr>
+<tr class="hl"><td>순이익</td><td>—</td><td><b>¥840억</b></td><td>—</td>
+  <td class="rel">FY2025 <b>¥630억</b>(주식 매각차익 포함) 대비</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>상반기 전망 (2026년 4~9월)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>5월 11일</th><th>8월 4일</th><th>상향폭</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>—</td><td><b>¥2,530억</b></td><td class="up">+10%</td></tr>
+<tr class="hl"><td>영업이익</td><td>¥380억</td><td><b>¥545억</b></td><td class="up"><b>+43%</b></td></tr>
+<tr><td>ㄴ 전자</td><td>¥330억</td><td><b>¥470억</b></td><td class="up">+44%</td></tr>
+<tr class="hl"><td>순이익</td><td>¥230억</td><td><b>¥340억</b></td><td class="up"><b>+48%</b></td></tr>
+<tr><td>순이익률</td><td>—</td><td><b>13.4%</b></td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — <b>매출은 10% 올리고 영업이익은 41% 올렸음</b>.
+  이 격차가 <b>가격이 만든 이익</b> 이라는 것을 그대로 보여 줌.</div>
+<p class="note">⚠ 다만 회사는 「거의 완전 가동이라 물량에서 큰 기여를 기대하기 어렵다」,
+  「ASP 를 두 배로 올릴 수 있으면 좋겠지만 현실적으로 매우 어렵다」고 밝혔음 —
+  <b>여기서 더 올리려면 증설밖에 없음</b>.</p>
+
+<h3>증설 계획</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>결정 시점</td>
+  <td class="rel">⚠ 어조를 바꿔 「늦어도 이번 회계연도가 끝나기 전」 으로 앞당겼음.
+    기존에는 <b>「올해 아니면 내년」</b> 이었음</td></tr>
+<tr class="hl"><td>이미 확정된 투자</td><td class="rel"><b>¥5,000억</b></td></tr>
+<tr class="hl"><td>후보 부지</td>
+  <td class="rel"><b>가마와 오노 공장 옆의 빈 땅</b> 이며 이름은 <b>Cell 7 과 Cell 9</b> 가 될 것임.
+    <b>둘 다 동시에</b> 보고 있고 <b>다른 공장 건물을 사는 것</b> 도 선택지임</td></tr>
+<tr><td>대상</td>
+  <td class="rel">「GPU 나 EMIB 만이 아니라 사실상 전부」.
+    <b>거의 모든 고객이 증설을 요청</b>했음</td></tr>
+<tr><td>제약</td>
+  <td class="rel">⚠ <b>자원이 한정</b>돼 <b>여러 공장을 동시에 지을 수 없음</b>.
+    인력은 <b>전국에서 신입·경력을 함께</b> 뽑으려 함</td></tr>
+<tr class="hl"><td>Cell 6 · Cell 8</td>
+  <td class="rel"><b>설비 발주 약 50% 완료</b>. 계획대로이나 <b>앞당기기는 어려움</b>.
+    <b>FY2027 안에 가동</b>, <b>FY2028에 실적 기여</b></td></tr>
+<tr><td>자금 조달</td>
+  <td class="rel"><b>「가능한 한 고객에게서 선수금을 받아」</b> 고정비 증가를 메우려 함.
+    고객의 선수금 의사는 <b>Cell 6 때와 달라지지 않았음</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>EMIB-T 와 유리 코어 일정</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>EMIB-T</td>
+  <td class="rel"><b>이비덴 포함 세 곳</b> 이 개발 중이며 <b>이비덴이 가장 앞서 있다</b>고 봄.
+    <b>시험용 제품 출하</b> 완료. <b>넘지 못할 장벽은 없고</b> 수율을 꾸준히 개선 중임</td></tr>
+<tr><td>ㄴ 과제</td>
+  <td class="rel"><b>실리콘 브리지 내장</b>과 <b>상호연결</b>, <b>강해진 전원 공급</b> 에 따른
+    <b>코어 구조의 복잡화</b>. <b>수동 소자를 코어 층에 내장</b>해야 함</td></tr>
+<tr class="hl"><td>ㄴ 일정</td>
+  <td class="rel"><b>인텔용 Cell 5 소량 생산 2027년 후반</b> ·
+    <b>가마 공장 양산 FY2028</b></td></tr>
+<tr class="hl"><td>유리 코어</td>
+  <td class="rel"><b>공동 개발</b> 중이며 <b>부품 내장 방식과 두 선택지를 동시에</b> 밀고 있음.
+    ⚠ 언젠가 하나에 집중할 수도 있으나 지금은 전제 없이 둘 다 임</td></tr>
+<tr><td>Arm 기반 CPU 기판</td>
+  <td class="rel">공급 역량은 있으나 ⚠ FY2027에 신규 사업이 20%가 되기에는 생산능력이 부족 함.
+    난도는 AI GPU 와 비슷함</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>ASP 가 2분기에도 유지되는지</b> — <b>「최소한 지금 수준은 유지」</b> 라고 했음.
+  판가·구성 <b>¥265억</b> 은 <b>올해 안에 실현할 가시성</b> 이 있다고 밝혔음.</li>
+<li><b>인텔 Cell 5 가동률</b> — <b>유일하게 완전 가동이 아닌 곳</b> 이며 물량 증가의 유일한 여지임.</li>
+<li><b>증설 결정</b> — <b>회계연도가 끝나기 전</b> 에 나옴. <b>Cell 7·Cell 9</b> 의 규모와 시점.</li>
+<li><b>중기계획 재검토</b> — <b>반기 실적 발표</b> 때 다시 보겠다고 했음.
+  신규 사업 <b>20%</b> 가정도 이때 재검토함.</li>
+<li><b>EMIB-T 수율</b> — <b>「넘지 못할 장벽은 없다」</b>고 했으나 수치는 밝히지 않았음.</li>
+<li><b>유리섬유 직물</b> — 공급사가 <b>4곳</b> 이 됐고 빡빡함이 풀릴 것으로 봄.
+  풀리면 <b>원가 전가 논리도 약해짐</b>.</li>
+<li><b>세라믹</b> — 1분기 DPF 주문 증가는 <b>일시적</b> 이며 하반기에는 감소를 봄.</li>
+<li><b>자재 병목</b> — 「지금 특정 자재의 병목은 없으나 여러 회사가 투자하면
+  자재 공급 쪽에 제약이 생길 가능성」 을 언급했음.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 설명회</b>: 2026-08-04 「FY2026 1분기 실적 설명회」 전문.
+  <b>미야자키 신지 이사 겸 상무집행임원</b>, <b>미즈타니 다케히로 IR 그룹 매니저</b>.
+  발표 15분 · <b>질의응답 45분</b> · 애널리스트 7명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① ⚠ <b>연도 라벨이 두 갈래</b> 임 —
+  회사의 「FY2026 1분기」와 집계의 「Q1 2027」이 같은 2026년 4~6월임.
+  이 리포트는 <b>월 라벨</b> 로 통일했음.
+  ② 회사가 말한 1분기 영업이익(¥269억)과 집계(¥260억)가 조금 다름 — 기준 차이임.
+  ②③ 시계열은 집계 기준이고 ①④⑥은 회사 기준임.
+  ③ <b>컨센서스 수치를 확보하지 못했음</b>.
+  ④ 전자 부문 영업이익 다리의 개별 항목(환율·원가 등)을 회사가 금액으로 밝히지 않았음 —
+  <b>판가·구성 ¥265억</b> 과 <b>물량 ¥30억</b> 만 확실함.
+  ⑤ 증설(Cell 7·Cell 9)의 투자 규모와 시점을 밝히지 않았음 —
+  이미 확정된 <b>¥5,000억</b> 위에 얼마가 더 필요한지도 미공개임.
+  ⑥ <b>EMIB-T 수율 수치를 공개하지 않았음</b>.
+  ⑦ 유리 코어 공동 개발의 상대와 일정을 이 자리에서 밝히지 않았음.
+  ⑧ <b>설명회 도중 음성이 끊긴 구간</b> 이 있었음 — 그 부분의 내용은 「확인 불가」임.
+  ⑨ <b>이비덴 설명회에 국내 기업 이름은 나오지 않음</b> — ⑤는 동종 관계와
+  회사가 밝힌 가격·수급 구조에 근거한 해석임</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 설명회 전문</h2>
+<p class="sub">2026-08-04 · 발표 15분 · 질의응답 45분. 한국어 전문과 영문 원문을 나란히 실음.</p>
+<details class="src" open>
+<summary>A. 설명회 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 이비덴 FY2026 1분기 실적 설명회 — 2026년 8월 4일</p>
+<p>사회자: 바쁘신 가운데 시간을 내어 이비덴 2026 회계연도 1분기 실적 설명회에 참석해 주셔서 대단히 감사합니다. 이번 설명회에는 미야자키 신지 이사 겸 상무집행임원과 IR 그룹 매니저 미즈타니 다케히로가 함께합니다. 진행은 제가 맡겠습니다. 경영기획·IR 부문의 기타오카입니다. 참석과 성원에 감사드립니다. 먼저 미야자키 이사 겸 상무집행임원이 15분 동안 설명드리고, 이어서 질의응답을 하겠습니다. 질의응답에 45분을 두었고 오전 10시 45분에 마칠 예정입니다. 발표자료를 화면에 띄우겠습니다만 자료는 저희 웹사이트에서도 보실 수 있습니다. 사내 기록을 위해 이 자리를 녹음하겠습니다. 그러면 회사 측 발표부터 시작하겠습니다.</p>
+<p>■ 발표</p>
+<p>미야자키 신지: 이사 겸 상무집행임원 미야자키입니다. 2026 회계연도 1분기 실적을 말씀드리겠습니다.</p>
+<p>앞서 실적을 공시했고 여기 그래프로 정리해 두었습니다. 이번에는 슬라이드 세 장으로 FY2026 전망도 함께 말씀드립니다. 매출과 영업이익, 순이익은 어제 공시한 대로입니다.</p>
+<p>1분기 실적을 보면 매출이 1,232억 엔이고 그 가운데 전자가 755억 엔입니다. 이 실적을 바탕으로 상반기 실적 전망을 2,530억 엔으로 10% 올리고 전자 전망도 함께 올립니다. 영업이익은 269억 엔이고 전자가 214억 엔입니다. 상반기 전망을 5월 11일 전망의 380억 엔에서 545억 엔으로 올립니다. 43% 상향입니다. 전자는 330억 엔에서 470억 엔으로 올립니다. 영업이익 전망을 44% 올리는 것입니다. 순이익 전망도 230억 엔에서 340억 엔으로 올립니다. 48% 상향이고 순이익률은 13.4%가 될 것으로 봅니다.</p>
+<p>이 슬라이드 윗부분 제목에 있듯이 상향의 이유는 GPU 와 고급 CPU 의 강한 수요입니다. Cell 8 생산이 안정되었고 기존 공장 가동률이 좋아졌으며, 그에 힘입어 판매량이 당초 계획을 넘었습니다. 판가도 강한 수요를 바탕으로 견조했고 특히 고부가 제품에서 그러했습니다. 그래서 전자 부문 상반기 전망을 20억 엔 올렸습니다.</p>
+<p>세라믹은 매연여과장치 주문이 일시적으로 늘어 1분기 매출과 이익이 늘었습니다만, 자동차 관련은 여전히 예측하기 어렵습니다. 환율 가정은 왼쪽 아래에 있습니다.</p>
+<p>다음은 FY2026 연간 전망입니다. 숫자부터 말씀드리겠습니다. 매출을 5,000억 엔에서 5,500억 엔으로 올립니다. 10% 상향입니다. 전자는 상반기의 강한 실적을 바탕으로 3,500억 엔에서 3,750억 엔으로 14% 올립니다. 영업이익도 전사로 900억 엔에 영업이익률 18%를 보았습니다만, 상반기 전자의 강한 실적과 전자 전망 상향에 힘입어 연간 전망을 1,270억 엔으로 올립니다. 41% 상향입니다. 영업이익률 기대도 18%에서 23%로 올립니다. 순이익도 마찬가지입니다. FY2025에 주식 매각차익을 포함해 630억 엔을 냈습니다만, FY2026 연간 전망을 840억 엔으로 올립니다. 이 부분에서도 큰 폭의 상향을 했습니다.</p>
+<p>전체적으로 이 강한 실적의 배경은 특히 하반기 전자 부문의 고급 제품 중심입니다. 강한 수요가 이어질 것으로 봅니다. 판가도 하반기에 강한 수준이 유지될 것으로 봅니다. 강한 수요와 함께 공장 가동률도 높은 수준을 유지할 것으로 봅니다. 이것이 가장 강한 동인입니다.</p>
+<p>이런 동인을 바탕으로 연간 전망을 올렸습니다. 세라믹 사업은 상반기에서 하반기로 가면서 자동차 환경이 어려워 하반기에는 매출과 이익이 줄어들 것으로 봅니다. 기타 부문은 하반기에 매출과 이익이 늘어날 것으로 봅니다.</p>
+<p>마지막 슬라이드를 말씀드리겠습니다. 전자 부문에서 5월 11일 공시로부터의 변화를 폭포 그림으로 보여 드립니다. 오른쪽이 영업이익입니다. 영업이익이 750억 엔에서 1,100억 엔으로 늘어날 것으로 봅니다. 가장 큰 동인은 판가와 판매량입니다. 전체적으로 판가와 제품 구성이 265억 엔의 긍정적 영향을 줍니다. 그 밖에 판매량 증가와 환율 영향, 원가 상승이 영업이익을 좌우할 것으로 봅니다.</p>
+<p>매출에 대해서는 AI 서버, 스위칭 IC, 범용 서버와 PC 로 나누어 보여 드립니다. 직전 공시와 견주어 이 하위 부문 모두에서 성장을 예상합니다. 제목에 있듯이 앞으로의 기대는, AI 서버와 범용 서버가 강하게 갈 것으로 보고 스위칭 IC 수요도 더 높아질 것으로 봅니다. 스위칭 IC 의 강한 수요가 이어질 것으로도 봅니다. 전체적으로 수요가 업계의 공급 능력을 넘어서는 상황이 이어질 것으로 봅니다. 이런 배경에서 판가는, 주로 고급 제품에서 강하게 흐를 것으로 봅니다.</p>
+<p>유리섬유 직물에 대해서는 연초에 조달 위험이 얼마간 있었습니다만 연초에 그 위험을 줄였습니다. 기존 생산능력을 최대한 유연하게 써서 고객 수요를 잡을 수 있게 하는 것이 앞으로의 방침입니다. 이것으로 1분기 실적 설명을 마치겠습니다.</p>
+<p>■ 질의응답</p>
+<p>사회자: 감사합니다. 질의응답을 시작하겠습니다. 이해를 돕기 위해 기관투자자 전체의 관심을 잘 아시는 애널리스트를 우선하겠습니다. 질문이 있으시면 화면 가운데 버튼을 눌러 주시고, 성함이 불리면 이름과 소속을 말씀하신 뒤 질문해 주십시오. 가능한 한 많은 분의 질문을 받고 싶으니 한 번에 최대 두 개까지 부탁드립니다. 개별 IR 미팅도 따로 할 수 있습니다. 시장에 대한 시각과 사업 전략에 질문을 집중해 주시면 감사하겠습니다. 채팅은 쓸 수 없으니 질의응답 창을 이용해 주십시오. 그러면 질의응답을 시작하겠습니다. 다카야마 님, 질문해 주십시오.</p>
+<p>다카야마 다이키: 감사합니다. 골드만삭스의 다카야마입니다. 기회 주셔서 감사합니다. 먼저 5페이지의 판가와 제품 구성 265억 엔에 대해 여쭙겠습니다. 불과 석 달 만에 상황이 꽤 많이 달라졌습니다. 무슨 일이 있었습니까. 더 자세히 말씀드리면 판가, 즉 ASP 때문입니까, 제품 구성 때문입니까. 어느 쪽이 더 큰 동인입니까. 또 얼마나 영향이 큰지는 모르겠습니다만 GPU 와 CPU, 스위치를 고객별로 보면 영향이 다르다고 보십니까. 제 짐작으로는 에이전틱 AI 용 CPU 와 스위칭 쪽에서 배분과 고객 주문이 바뀌고 있고, 귀사가 어떤 것을 우선하고 싶어 하기 때문에 가격을 성공적으로 올릴 수 있었던 것 같습니다. 긴급 주문이 있거나 주문의 성격이 아주 빠르게 바뀌면 가격을 올릴 기회가 생긴다고 봅니다. 무슨 일이 있었는지 자세히 말씀해 주시겠습니까. 이것이 첫 질문입니다. 감사합니다.</p>
+<p>미야자키 신지: 먼저 5월 11일 공시 이후 영업이익이 260억 엔 올랐습니다. ASP 와 제품 구성도 좋아졌습니다. 그 배경에 무슨 일이 있었는가 하면, ASP 와 제품 구성이라고 말씀드리지만 그 대부분이 ASP 입니다.</p>
+<p>구체적으로 무슨 일이 있었는지는 가와시마와 제가 전에도 설명드린 바 있습니다. 저희 사업계획에는 분기마다 가격 인하를 넣어 둡니다. 고객과 쌓아 온 관계 때문에 그 가격 인하를 반영해 둡니다. 그런데 5월 11일 이후 협상에서는 이 가격 하락 곡선이 완만해졌고, 어떤 경우에는 협상 내내 가격을 내리지 않아도 됐습니다. 그것이 한 요인입니다.</p>
+<p>또 하나는 업계 전반에 공급 부족이 있고, 이 경쟁 환경에서 여러 모델의 가격이 시간이 갈수록 실제로 오르고 있다는 점입니다. 그것이 또 다른 요인입니다. 저희가 가격을 올리고 있습니다만 가와시마가 전에 설명드린 대로 공정하려고도 애쓰고 있습니다. 기판 공급이 전반적으로 부족합니다. 예상보다 더, 고객이 가격 인상을 받아들이는 환경이었다고 봅니다. 물론 가격을 내리자는 협상도 있습니다만, 기판은 전반적으로 가격이 오르고 있습니다. 그것도 한 요인입니다.</p>
+<p>GPU 와 CPU, 스위칭 IC 는 서로 다른 제품이고 PC 도 있습니다. 이것이 특정 고객에 한정된 이야기는 아니고, 여러 고객의 ASP 가 전방위로 오르고 있습니다. 265억 엔은 특정 고객에 몰린 것이 아닙니다.</p>
+<p>다카야마 다이키: 감사합니다. 제대로 이해하기 위해 이어서 여쭙겠습니다. 아주 보수적인 계획을 세워 두셨는데, 같은 제품 기준으로 보면 가격 인하가 없었다는 것이지요. 또 모델 가격에 대해서도 말씀하셨습니다. 새로운 시도를 두고 더 높은 수준에서 가격을 다시 잡을 수 있었다는 뜻입니까.</p>
+<p>미야자키 신지: 네. 그 이해가 맞습니다.</p>
+<p>다카야마 다이키: 알겠습니다. 두 번째 질문은 생산능력 확충에 대한 것입니다. 어제 실적 발표 뒤에 이번 회계연도부터 다음 회계연도 사이에 어떤 결정을 해야 하고, 이번 회계연도가 끝나기 전에 결정해야 한다고 말씀하셨습니다. 어조가 달라졌습니다. 더 서두르시는 것으로 들립니다. 그 안에서 무엇을 얼마나 늘려야 하십니까. 아직 정하지 않으셨을 수도 있습니다만 우선순위가 무엇입니까. EMIB 입니까 GPU 입니까. 규모를 말씀해 주시겠습니까. 이미 5,000억 엔 투자를 정하셨습니다만 그 위에 얼마가 더 필요하다고 보십니까. 필요한 것의 윤곽과 증설 시점을 말씀해 주시겠습니까.</p>
+<p>미야자키 신지: 다카야마 님 말씀대로 이번 회계연도 아니면 다음 회계연도라고 설명드렸습니다만 어조를 바꾼 것이 맞습니다. 이제는 늦어도 이번 회계연도가 끝나기 전이라고 말씀드립니다. 결정을 앞당기려 하고 있습니다. 그것을 논의하고 있고 이번 회계연도가 끝나기 전에 가능한 한 이르게 하고 싶습니다.</p>
+<p>생산능력 확충은 GPU 나 EMIB 만을 위한 것이 아닙니다. 사실상 전부를 위한 것입니다. 거의 모든 고객이 생산능력을 늘려 달라고 요청해 왔습니다. 다만 부지로 보면 가마와 오노 공장 옆에 빈 땅이 얼마간 있습니다. 그 빈 땅에 붙게 될 이름이 Cell 7 과 Cell 9 가 될 것입니다. 그 빈 땅에서 생산능력을 어떻게 늘릴지 고민해야 합니다. 그것을 논의하고 있습니다. 고객은 그보다 더 원하기 때문에 그것이 전부는 아닐 수도 있습니다. 저희 자원이 한정되어 있어 여러 공장을 동시에 지을 수는 없습니다. 그것을 뒷받침할 자원이 충분치 않습니다. 저희 자원을 감안하면서 동시에 고객의 요청에 가능한 한 빨리 응하려 하고, 그것을 내부에서 논의하고 있습니다.</p>
+<p>다카야마 다이키: 가마와 오노의 빈 땅을 온전히 써서 생산능력을 지으신다는 것이군요. 둘 다 생각하고 계시는 것입니까.</p>
+<p>미야자키 신지: 네. 부지 공간으로 보면 그 둘이 저희가 가진 유일한 선택지이기 때문입니다. 다른 공장 건물을 사는 것도 하나의 선택지로 검토하고 있습니다. 그런 선택지까지 포함해 지금 가마와 오노의 부지를 보고 있습니다. 둘 중 하나가 아니라 둘을 동시에 봅니다. 네, 맞습니다.</p>
+<p>다카야마 다이키: 아주 분명합니다. 대단히 감사합니다.</p>
+<p>사회자: 감사합니다. 나이토 님, 질문해 주십시오.</p>
+<p>나이토 다카유키: 발표 감사합니다. 씨티그룹 증권의 나이토입니다. 질문 받아 주셔서 감사합니다. 첫 질문도 판가, ASP 에 대한 것입니다. 연간 전망을 올리셨고 그 이유는 강한 판가가 유지될 것으로 보시기 때문이라고 이해합니다. 판가와 제품 구성에서 오는 긍정적 영향이 다음 회계연도까지 이어질까요. 다음 회계연도에는 이 영향이 더 커질 것으로 보십니까. 올해 제품 구성에서 GPU 를 보면, 앞으로 두 회계연도 동안 GPU 가 진화할 텐데 ASP 가 더 오를 것으로 보십니까. EMIB-T 가 도입되면 제품 구성이 좋아지겠지만 공급 제약이 있습니다. 기존 제품 가격이 더 오를 것으로 보십니까. ASP 의 긍정적 영향이 더 가속될 것으로 보십니까.</p>
+<p>미야자키 신지: 질문 감사합니다. 패키지 기판의 지금 상황은 기판이 점점 커지고 있다는 것이고, 다음 회계연도나 그다음 회계연도로 가면서 크기가 더 커지는 쪽으로 진화할 것으로 봅니다. AI 서버 수요도 늘어날 것으로 봅니다. 둘째 줄에서 보시듯 수요가 업계의 공급 능력을 넘어서고 있습니다. 이 상황이 얼마간 이어지리라 보고, 기판의 난도도 함께 올라갈 것입니다. 그에 맞춰 ASP 가 가속해서 오르겠느냐는 물음에 대해서는, 최소한 지금의 ASP, 즉 판가 수준은 유지될 것으로 본다고 말씀드리겠습니다.</p>
+<p>나이토 다카유키: 이어서 여쭙겠습니다. 다음 투자를 집행하시면 고정비가 일시적으로 늘어납니다. 그것을 ASP 인상으로 상쇄하려는 것이 의도이십니까.</p>
+<p>미야자키 신지: 다음 투자에 대해 저희가 어떻게 생각하느냐 하면, 가능한 한 고객에게서 선수금을 받아 고정비 증가를 최대한 메우고자 합니다. 그것까지 포함해 적절한 판가를 검토하고 고정비 증가를 확실히 상쇄하려 합니다.</p>
+<p>나이토 다카유키: 두 번째 질문은 유리 코어 기판에 대한 것입니다. 회계연도 초와 견주어 가시성이 좋아졌습니다. 실제로 무슨 일이 있었습니까. 고객 쪽에서 생산능력이 늘어나는 것입니까, 아니면 공급사 수가 늘어나는 것입니까.</p>
+<p>미야자키 신지: 업계 안의 배분에서 귀사가 유리한 자리에 있느냐는 말씀이시군요. 유리섬유 직물 공급 상황이 좋아졌는데 그 배경 요인이 무엇이냐는 것이지요. 업계 안에서 유리섬유 직물 조달 능력으로 보면 저희가 유리한 자리에 있다고 보며, 그것은 그대로입니다. 유리섬유 직물 공급사 수가 늘어난 것도 큰 요인입니다. 예전에는 일본과 대만의 두 곳이었고 세 번째를 검토해 왔는데, 이제 세 번째와 네 번째까지 눈에 들어옵니다. 앞으로 생산능력이 얼마나 늘어날지는 나중에 더 잘 가늠해 봐야 할 수도 있습니다. 저희가 양산에 쓸 수 있다고 어느 정도 가시성을 갖고 있는 유리섬유 직물 공급사가 네 곳입니다. 일본 유리섬유 직물 공급사가 생산능력을 늘릴 것이고, 유리섬유 직물의 빡빡한 공급 상황이 앞으로 풀리거나 누그러지리라 봅니다.</p>
+<p>나이토 다카유키: 대단히 감사합니다. 저는 이상입니다.</p>
+<p>사회자: 대단히 감사합니다. 사토 님, 질문해 주십시오.</p>
+<p>사토 쇼지: 네. 모건스탠리 증권의 사토입니다. 발표 대단히 감사합니다. 265억 엔, 판가와 제품 구성입니다. 그 내역과 배경을 다시 한번 설명해 주시겠습니까. 유리섬유 직물과 동박적층판 원가가 오르고 있습니다. 그 원가를 가격에 어떻게 전가하고 계십니까. 기본적으로 시차가 없거나 거의 없다고 이해하면 맞습니까. 또 이 폭포 그림에서 그것이 어디에 잡혀 있습니까. 자재 조달 위험에 대해서는 최소화하고 줄였다고 하셨습니다. 다만 조달 물량을 늘리면 생산도 늘릴 수 있다고 보십니까. 아니면 생산능력을 늘릴 때 완전 가동할 수 있도록 자재를 충분히 확보할 계획이 이미 마련되어 있습니까.</p>
+<p>미야자키 신지: 유리섬유 직물과 동박적층판 원가 상승 말씀이신데, 이 인상은 제때 원가에 반영되어 가격으로 전가되고 있고, 그것이 265억 엔의 판가와 제품 구성 안에 들어 있습니다. 저희는 고객과 계속 소통하고 있고 공급사에서 원가 인상을 받을 때마다 그때그때 ASP 를 고쳐 잡고 있습니다. 네, 원가 전가는 제때 이루어지고 있습니다.</p>
+<p>자재 위험에 대해서는 위험이 전혀 없다고 말씀드리지는 않겠습니다. 저희만의 문제도 아닙니다. 경쟁사도 대규모 투자를 결정했습니다. 저희는 자원, 다시 말해 자재와 설비, 장비를 놓고 경쟁해야 합니다. 저희에게는 오랜 관계를 맺어 온 일본 자재 제조사가 많습니다. 관계 측면에서는 저희가 유리한 자리에 있다고 말씀드리겠습니다. 현재 특정 자재에 병목은 없습니다. 올해와 내년, 그다음 해에 여러 회사가 더 투자할 것입니다. 상황에 따라 자재 공급 쪽에 생산능력 제약이 생길 가능성은 있습니다.</p>
+<p>사토 쇼지: 그렇군요. 지금 갖고 계신 자재와 설비 기준의 생산능력에 대해서는 조달 가시성을 이미 갖고 계시는 것이군요.</p>
+<p>미야자키 신지: 맞습니다. FY2026 수정 계획에 대해서는 조달이 이미 확보되어 있다고 이해해 주십시오.</p>
+<p>사토 쇼지: 알겠습니다. 감사합니다. 두 번째 질문은 EMIB-T 에 대한 것입니다. 지금 예산 편성을 향해 어떤 상황이고 과제는 무엇입니까. 또 지금 시점에서 생산과 판매 시작을 언제로 보십니까. Cell 4 와 가마 두 곳이 언급되었는데, 가마 공장이 완성되기 전에 Cell 4 가 먼저 시작한다고 이해하면 맞습니까.</p>
+<p>미야자키 신지: 네. EMIB-T 개발은 이비덴을 포함해 세 곳이 하고 있습니다. 다른 두 곳이 있고, 저희가 가장 앞서 있다고 봅니다. 시험용 제품을 출하했고 일이 진행되고 있습니다.</p>
+<p>과제를 물으셨습니다. 실리콘 브리지를 내장해야 하고 상호연결을 제대로 잡는 것이 여전히 어렵습니다. 그 점은 달라지지 않았습니다. 전원 공급이 더 강해지고 코어 구조가 더 복잡해졌습니다. 저희는 인쇄회로기판도 해 왔습니다. 코어에 관해서는 경쟁사보다 유리하다고 봅니다. 빌드업에 실리콘 브리지를 내장하는 것, 그리고 더 높은 전원 공급과 코어가 점점 어려워지고 있습니다. 앞으로 수율이 과제가 될 수 있다는 뜻입니다. 소리가 끊겼습니다. 실례합니다. 저희만 그런가요. 말씀이 들리지 않습니다. 저희 생각은 그렇습니다만 아직 꽤 유동적입니다. Cell 5 소량 생산을 하고 그다음 2028년에 가마 공장이 가동되면 양산으로 갈 수 있습니다. 그런 그림입니다.</p>
+<p>사토 쇼지: 실례합니다. Cell 5 소량 생산이 다음 회계연도부터 시작한다고 이해하면 맞습니까. 소리가 끊겨 죄송합니다. 처음부터 다시 여쭙겠습니다. 감사합니다.</p>
+<p>미야자키 신지: EMIB-T 가 무엇이 어려우냐 하면, 상호연결을 위해 빌드업에 실리콘 브리지를 내장해야 하고 그것이 어렵습니다. 여기에 더해 더 높은 전원 공급이 구조를 복잡하게 만들고 코어 구조가 점점 어려워지고 있습니다. 이비덴은 인쇄회로기판 경험이 있어 유리합니다. 그래도 어렵고, 이 제품의 수율이 낮을 것으로 봅니다. 양산은 가마 공장에서 2028년에 시작합니다. 그 전에, Cell 4 가 아니라 인텔용 Cell 5 를 소량 생산에 쓰기를 바랍니다. 출하 시점은 아직 유동적입니다. 지금으로서는 그런 그림입니다.</p>
+<p>사토 쇼지: 확인차 여쭙겠습니다. 설명 감사합니다. Cell 5 소량 생산이 다음 회계연도 하반기라고 이해하면 맞습니까.</p>
+<p>미야자키 신지: 가마는 FY2028에 가동합니다. 그 전에 하고 싶으므로 2027년 후반이 저희 기대입니다.</p>
+<p>사토 쇼지: 알겠습니다. 전원 공급이 강화되면서 일이 더 어려워진다고 하셨습니다. 수동 소자를 코어 층에 내장해야 하는 것이 말씀하신 과제입니까.</p>
+<p>미야자키 신지: 네, 정확히 그렇습니다. EMIB-T 에만 국한된 것이 아닙니다. 대체로 내장이 새로운 흐름이고 그것이 복잡성을 한 겹 더합니다.</p>
+<p>사토 쇼지: 알겠습니다. 감사합니다.</p>
+<p>사회자: 감사합니다. 히라타 님, 질문해 주십시오.</p>
+<p>히라타 신고: 감사합니다. UBS 의 히라타입니다. 오늘 질문 기회를 주셔서 감사합니다. 첫 질문은, 이번에 AI 추론용 CPU 수요가 부각되었습니다만 Arm 기반 CPU 사업 기회를 어떻게 보십니까. 과거에는 이 기회에 적극적이지 않으셨는데, 이번 회계연도와 중기적으로 어느 정도 기여를 기대하십니까. 성능 요구와 ASP, 이익률은 기존 AI GPU 사업과 견주어 어떻게 보십니까. 실마리를 주시면 감사하겠습니다.</p>
+<p>미야자키 신지: Arm 기반 기판에 대해 말씀드리면, 그 기판의 사양이 저희가 지금 공급하고 있는 기판의 사양과 비슷할 것이므로 공급할 역량이 있다고 봅니다. 신규 사업도 늘리고 싶습니다만, FY2027에 그 신규 사업이 전체의 20%를 차지하기에는 거기에 배분할 생산능력이 충분치 않습니다. 일정한 수요는 생기리라 봅니다만 대규모로 착수하거나 진행하기는 어려울 수 있습니다. 난도는 달라지지 않습니다. 지금 저희가 하고 있는 AI GPU 나 고급 CPU, GPU 와 난도가 비슷하리라는 뜻입니다.</p>
+<p>히라타 신고: 감사합니다. 두 번째 질문은 5페이지의 상향 동인에 대한 것입니다. 판가와 제품 구성이 크게 기여하고 있고 생산성 개선에서 오는 영향도 얼마간 있습니다. 수율과 생산성의 상승 여지가 클 수도 있습니다. 이 부분이 앞으로 더 올라갈 것으로 보십니까, 아니면 이미 일정 수준의 생산성을 이루셨습니까.</p>
+<p>미야자키 신지: 이번 회계연도와 중기계획 기간에 이 부분에서 어떤 기여를 기대하느냐는 말씀이시군요. Cell 4 와 Cell 5, 오노, 가마 같은 기존 공장의 수율은 성숙한 수준에 이르렀습니다. 몇 퍼센트포인트 정도는 수율을 더 올릴 수 있을지도 모릅니다. Cell 8 과 오노 공장은 투자를 통해 이번 회계연도에도 생산능력을 늘릴 계획입니다. 그것을 바탕으로 일정 수준의 생산성 향상을 이루고 싶습니다. 수율이 아니라 생산능력을 늘리려는 것입니다. 생산 효율도 함께 높이려 합니다.</p>
+<p>히라타 신고: 감사합니다.</p>
+<p>사회자: 대단히 감사합니다. 고토 님, 질문해 주십시오.</p>
+<p>고토 후미히데: 미즈호 증권의 고토입니다. 들리십니까.</p>
+<p>미야자키 신지: 네. 말씀하십시오.</p>
+<p>고토 후미히데: 두 가지 질문이 있습니다. 첫 질문은 이 슬라이드에 대한 것입니다. 판매량이 30억 엔입니다. 그리 크지 않습니다. FY2026부터 에이전틱 AI 때문에 CPU 와 네트워크 수요가 꽤 많이 늘었을 텐데요. 에이전틱 AI 의 영향이 판매량에 실제로 어떻게 작용합니까. 이번 수정에서 어떤 역할을 했습니까. 다른 용도로 예정되어 있던 것이 CPU 나 TPU 로 배분되었을 수도 있어서 판매량에는 큰 영향이 없고 제품 구성에 작용한 것이 아닌가 하는 것이 제 읽기입니다만, 실제로는 어떻습니까.</p>
+<p>미야자키 신지: 5월 11일에 말씀드린 내용의 세부를 보시면, AI 서버도 크고 있습니다만 스위칭 IC 와 범용 서버가 정말로 크고 있습니다. 이 정보에서 그 점을 읽어 주시면 좋겠습니다. 말씀하신 대로 제품 구성입니다. AI 서버가 이제 AI 서버 GPU 만이 아니라 스위칭과 고급 CPU 까지 아우릅니다. 고객이 원하는 기판의 종류가 바뀌었고 제품 구성이 바뀌면서 ASP 가 올랐습니다. 판매량 증가보다는 제품 구성이 기여하고 있습니다. 예전에는 거의 GPU 였는데 이제 AI 와 스위칭, 그리고 CPU 서버까지입니다.</p>
+<p>고토 후미히데: 알겠습니다. 이해했습니다. 시장 전체로 보면 물량이 크고 있어서 귀사가 더 잘하시기를 바랐습니다. 생산능력 제약 때문에 더 큰 물량을 가져가지 못하셨다는 것이 실제 상황입니까.</p>
+<p>미야자키 신지: 맞습니다. 가동률로 보면 인텔 Cell 5 를 빼고는 거의 전부가 완전 가동이었습니다. 이제 문제는 인텔 Cell 5 에서 가동률을 얼마나 더 올릴 수 있느냐입니다. 네, 좋아지고 있고 그래서 판매량이 늘고 있습니다. 기존 생산능력을 활용한다는 말이 이런 뜻입니다. 판매량 증가는 거기서 나옵니다.</p>
+<p>고토 후미히데: 알겠습니다. 이해했습니다. 두 번째 질문은 사토 님 질문에 이어지는 것입니다. EMIB-T 의 기술적 과제는 이미 설명해 주셨습니다. 그 과제를 개선하거나 해결하는 데 어느 정도 진척이 있었습니까. 지금 노력하고 계시리라 생각합니다만 어느 정도 진척을 보셨습니까. 지금 어느 정도 좋게 느끼십니까. 크기가 시간이 갈수록 커지고 있는데 현실적으로 양산 규모에서 감당할 수 있다고 보십니까.</p>
+<p>미야자키 신지: 실제 수율 숫자를 밝힐 수는 없습니다만, 개발 초기와 견주면 수율이 꽤 많이 좋아졌습니다. 지금 숫자는 저희가 고객에게 출하할 수 있으리라는 것을 말해 주고, 개발은 계획대로 가고 있습니다. 수율을 더 개선하고 싶습니다. 양산까지 개선할 여지가 아직 있고 그것을 마무리하는 데 집중하겠습니다.</p>
+<p>고토 후미히데: 알겠습니다. 넘지 못할 큰 장벽은 없고 기술을 다듬는 일만 남았다는 말씀이시군요.</p>
+<p>미야자키 신지: 네. 넘지 못할 장벽은 없습니다. 꾸준히 수율을 개선해 나갈 것입니다. 이 활동을 계속하겠습니다. 계속해야 합니다.</p>
+<p>고토 후미히데: 알겠습니다. 이해했습니다. 대단히 감사합니다.</p>
+<p>사회자: 감사합니다. 아키즈키 님, 질문해 주십시오.</p>
+<p>아키즈키 마나부: 노무라 증권의 아키즈키입니다. 질문 받아 주셔서 감사합니다. 몇 가지 있습니다. 코어와 전체 상황에 대해 여쭙고 싶습니다. 앞서 EMIB-T 에서 전원 공급 때문에 코어가 더 어려워졌다고 하셨습니다. 예를 들어 IPD 나 인덕터가 코어 기판에 내장되는 것이 사양입니다. 원래는 콘덴서만 넣으면 되었습니다. 다단자 콘덴서, 즉 커패시터처럼 기판에 내장되는 부품이 달라졌다는 그림으로 보면 맞습니까. 이것은 코어 질문 그리고 유리 코어와도 연결됩니다. TSMC 가 귀사와 유리 코어를 공동 개발하고 있는 것으로 아는데, 현실적으로 그것이 가까운 미래에 완성되지는 않으리라 봅니다. 유리 코어 로드맵과 부품 내장을 어떻게 생각해야 합니까. 이것이 첫 질문입니다.</p>
+<p>미야자키 신지: 코어에 대한 제 이해로는, 개발 초기부터 내장할 부품이 실제로 바뀌지는 않았습니다. 그것이 제 이해입니다. 내장할 부품에 대해 저희는 전과 같은 전제를 갖고 있습니다.</p>
+<p>전체적으로 유리 코어와 부품 내장에 대해 물으셨습니다. 설명드린 대로 저희는 공동 개발을 하고 있습니다. 함께 일하고 있고, 지금 시점에서는 두 선택지를 동시에 밀고 있습니다. 언젠가 둘 중 하나에만 집중할 수도 있습니다만, 어떤 전제도 두지 않고 유리 코어와 내장 구조 두 선택지를 지금은 함께 추진하고 있습니다. 유리 코어와 부품 내장은 당분간 별개의 선택지입니다. 각각에 로드맵이 있습니다. 그것이 저희 이해입니다. 당분간 두 선택지를 함께 추진하는 개발을 이어 가고 있습니다.</p>
+<p>아키즈키 마나부: 감사합니다. 두 번째 질문입니다. 미야자키 님께서 앞서 고객에게서 선수금을 받아 투자하고 싶다고 하셨습니다. 특히 EMIB-T 관련 사업에서요. 대만 업체가 아주 공격적이고 그 실현 가능성에 대한 의문도 있습니다. 그들이 손을 들고 공격적으로 나오고 있어서 고객 쪽이 선수금을 낼 준비가 되어 있다는 어조로 들립니다. 그 이해가 맞습니까. 아니면 협상하고 계신데 협상이 전보다 어려워졌다는 것입니까.</p>
+<p>미야자키 신지: 고객의 태도나 어조로 보면 고객의 자세는 Cell 6 때와 달라지지 않았습니다. 대만 업체가 사업을 키우려고 아주 열심히 하고 있습니다. 그것도 저희는 알고 있습니다. 고객 쪽이 더 까다로워졌거나 선수금을 내기를 망설이게 된 것은 아닙니다. 여전히 강한 수요가 오고 있고, 가능한 한 생산능력을 지어 달라는 요청을 받고 있습니다. 그 어조나 뉘앙스는 그대로입니다.</p>
+<p>아키즈키 마나부: 공장 건설을 아직 발표하지 않으신 것은, 건물을 어떻게 할지, 생산 배분과 자원 배분을 어떻게 할지 귀사 쪽에 이유가 있어서인가요. 조정해야 할 것이 있어서 아직 발표하지 않으신 것으로 이해하면 맞습니까.</p>
+<p>미야자키 신지: 물론 고객과 이야기하고 있습니다. 다만 Cell 2 와 Cell 8 에서 생산을 진행하고 있습니다. 발주 같은 어떤 이정표를 지난 뒤에야 신규 사업과 나머지 부분에 대한 배분을 정할 수 있을 것입니다. 한꺼번에 다 정하면 잘되지 않을 수도 있습니다. Cell 8 과 Cell 6 의 가동 상황을 보면서 배분을 조정하고자 합니다. 그래야 전체 운영을 최적화할 수 있고, 그것이 저희가 풀려고 하는 과제입니다.</p>
+<p>아키즈키 마나부: 감사합니다. 이해했습니다.</p>
+<p>사회자: 대단히 감사합니다. 니시무라 님, 질문해 주십시오.</p>
+<p>니시무라 미카: 네, 오카산 증권의 니시무라입니다. 기회 주셔서 감사합니다. 두 가지 질문이 있습니다. 첫 질문은 앞으로의 배분 계획에 대한 것입니다. 업계 전체의 생산능력이 아주 빡빡해서 배분할 때 특정 제품을 우선해야 합니다. 이번 분기에는 제품 구성이 큰 동인은 아니었던 것으로 보입니다만, 중기계획을 이어 가면서 배분 개선으로 제품 구성이 예상보다 좋아지고 중기계획에서 기대하는 이익이 올라갈 가능성이 있다고 보십니까.</p>
+<p>미야자키 신지: FY2026은 이번에 대체로 고쳤습니다. 2027년 이후에 대해서는 지금 말씀드리기 어렵습니다. 반기 실적 발표 때 중기계획을 다시 보고자 합니다. ASP 가 올랐고 제품 구성도 바뀌고 있습니다. 수익성을 개선할 수 있을지 없을지는 앞으로 몇 달 동안 이루어질 논의에 담기게 될 것이고, 그래서 반기 실적 발표 때 무언가 말씀드릴 수 있게 하겠습니다.</p>
+<p>니시무라 미카: 알겠습니다. 배분을 보시는 방식은, 신규 사업도 늘리고 싶지만 제품 구성을 개선하기 위해 기존 고객 안에서 고부가 제품을 우선하시겠다는 것으로 이해하면 맞습니까.</p>
+<p>미야자키 신지: 네. 그렇습니다. 신규 사업과 신규 고객도 얻고 싶습니다. FY2027의 20%가 지금의 가정입니다. 당분간 그보다 높이기는 어렵다고 봅니다. 그것도 반기 실적 발표까지 내부에서 논의할 또 하나의 사안입니다.</p>
+<p>니시무라 미카: 알겠습니다. 감사합니다. 두 번째 질문은 자원에 대한 것입니다. 지난 실적 발표 때 자원이 병목이라고 하셨습니다. 새로 가동하는 공장이나 새 생산능력으로 엔지니어를 옮기는 이야기를 하셨습니다. 석 달 전과 견주어 병목 위험과 자원 확보에 어떤 변화가 있었습니까. 인력도 채용하시리라 이해합니다. 그것이 계획대로 진행될까요. 계획대로 되리라 기대해도 되겠습니까.</p>
+<p>미야자키 신지: 앞서 설명드린 대로 Cell 6 과 Cell 8 의 진척을 보고 그에 맞춰 배분하고자 합니다. 신입과 경력을 모두 포함해서 말입니다. 특정 공장에 한정하지 않고 전국에서 채용하고자 합니다. 여러 접근을 검토하고 있고, 경력 인력에 닿기 위해 더 다양한 경로를 쓸 수도 있습니다. 다음 투자에 필요한 인원을 확보해야 한다는 구상입니다.</p>
+<p>니시무라 미카: 감사합니다. 이해했습니다.</p>
+<p>사회자: 감사합니다. 기요타 님, 질문해 주십시오.</p>
+<p>기요타 료스케: 감사합니다. 도카이도쿄 인텔리전스의 기요타입니다. 저도 몇 가지 질문이 있습니다. 새 설비투자에 대해 조금 더 자세히 말씀해 주시겠습니까. Cell 6 과 Cell 8 의 가동 속도를 보신다고 하셨는데, 투자 결정 시점을 앞당기시면 Cell 8 이나 Cell 6 의 가동 개시를 앞당길 수 있습니까. 투자 결정을 앞당기면 가동 시점도 앞당겨질 수 있습니까.</p>
+<p>미야자키 신지: Cell 6 과 Cell 8 은 설비 발주를 약 50% 냈습니다. 그래서 계획된 속도대로 가고 있습니다만 시점을 앞당기기는 어렵습니다. FY2027 안에 가동을 시작하고 FY2028에 실적에 긍정적으로 기여할 것으로 봅니다. 시점을 앞당기는 것은 어려울 수 있습니다. 새 투자는 Cell 6 과 Cell 8 의 가동을 바탕으로 이루어질 것이고, 추가 투자도 그것을 바탕으로 하게 됩니다.</p>
+<p>기요타 료스케: 두 번째는 판가와 제품 구성에 대한 것이고, 그것이 상향의 큰 동인입니다. 수정된 계획을 조금 더 자세히 말씀해 주시겠습니까. 공급 부족이 이어지고 있어 1분기에 ASP 가 올랐습니다. 2분기 이후는 어떻습니까. 2분기 이후에 어떤 ASP 가정을 넣으셨습니까. 공급 부족이 2분기 이후에도 이어질 것으로 봅니다. ASP 상승이 2분기 이후에도 이어진다면 연간 실적에 상방이 될 수 있습니까. 설명해 주시겠습니까.</p>
+<p>미야자키 신지: FY2026은 생산능력이 한정된 가운데, 전자 부문의 모든 공장과 Cell 5 가 완전 가동 수준으로 돌고 있습니다. 가동률을 더 올릴 수 있다면 판매량을 조금 더 늘릴 수 있습니다. 전체적으로 완전 가동에 가깝게 돌고 있어서 큰 기여를 기대하기는 어려울 수 있습니다. ASP 는 이번에 고쳐 잡았습니다. ASP 를 두 배로 올릴 수 있다면 기쁘겠습니다만 현실적으로 매우 어려울 수 있습니다. 이것은 저희만 정할 수 있는 것이 아닙니다. 고객과의 협상에서 정해져야 합니다. 265억 엔이 예상하는 영향입니다. 저희는 그 금액을 올해 안에 실현할 가시성을 어느 정도 갖고 있습니다. 그렇게 이해해 주시면 되겠습니다.</p>
+<p>기요타 료스케: 알겠습니다. 감사합니다.</p>
+<p>사회자: 대단히 감사합니다. 모든 질문에 감사드립니다. 질의응답을 마칠 시간입니다. 이것으로 FY2026 1분기 실적 설명회를 마칩니다. 화면의 설문에 응해 주십시오. IR 활동을 더 개선하기 위해 의견을 주시면 감사하겠습니다. 오늘 참석해 주셔서 대단히 감사합니다.</p>
+<p>미야자키 신지: 감사합니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Moderator: Thank you very much for taking the time out of your busy schedule to participate in this Ibiden&#x27;s financial results briefing for the first quarter of fiscal year 2026. In this financial results briefing, we have speakers, Shinji Miyazaki, Director and Senior Executive Officer, and Takehiro Mizutani, the Group Manager of IR. I am serving as a moderator for this session. I am Kitaoka from Corporate Planning and IR Division. Thank you for your participation and support. First, Miyazaki, the Director and Senior Executive Officer, would provide an explanation for 15 minutes, followed by Q&amp;A session. We have 45 minutes for Q&amp;A, and we are scheduled to end this session at 10:45 A.M. The presentation materials will be projected on the screen, but the materials are also available on our website. For internal recording purposes, we&#x27;d like to record this session. Now, we&#x27;d like to begin with the presentation from the company representative.
+
+Shinji Miyazaki: I am Miyazaki, the Director and Senior Executive Officer. Let me walk you through the financial results for the first quarter of fiscal year 2026. Earlier, we have disclosed the financial results, and these are visualized with graphs here. This time around, we are using three slides to talk about the forecast for FY 2026 as well. Revenue and operating profit and net profit are shown here as disclosed yesterday. As for the first quarter results, revenue came in at JPY 123.2 billion, and electronics representing JPY 75.5 billion. Based on this result, we are making upward revisions for the first half results to JPY 253 billion, 10% up, and also increasing the forecast for the electronics as well. Operating profit came in at JPY 26.9 billion, electronics JPY 21.4 billion. We are raising the first half forecast from JPY 38 billion, from May 11th forecast to JPY 54.5 billion. That is an upward revision of 43%. Electronics, we are increasing from JPY 33 billion to JPY 47 billion. That is a 44% increase for the operating profit forecast. Net profit as well, we have raised the forecast from JPY 23 billion to JPY 34 billion. That&#x27;s an upward revision, 48%, with the expectation of net profit margin to come in at 13.4%. As you can see in the heading on the top side of this slide, the reason for the upward revision is driven by the strong demand for the GPU and high-end CPU. Although Cell 8 production has been stabilized and existing plants utilization has improved, driven by this, the sales volume exceeded the initial plans. In terms of the selling prices as well. Selling prices have been strong based on the strong demand, especially for the high value-added products. Therefore, we have made upward revision of JPY 2 billion for electronics for the first half. Ceramics as well, there is a temporary increase in orders for DPFs, so there was an increase in revenue and profit for the first quarter, but the automotive related sector remains unpredictable. The Forex assumption are shown on the bottom left. Next, the full year forecast of FY 2026. Let me elaborate numbers first. The revenue has been raised from JPY 500 billion to JPY 550 billion. That&#x27;s a 10% upward revision. Electronics, based on the strong results in first half, we are raising the forecast for electronics from JPY 350 billion to JPY 375 billion, 14% increase. Operating profit as well, we forecasted JPY 90 billion as a whole with the operating margin of 18%, but with the strong results of electronics in the first half, with the upward revision for electronics, we have raised the forecast of full year to JPY 127 billion. That&#x27;s a 41% increase. Net profit as well. With the operating margin expectation now raised from 18% to 23%. Net profit in FY 2025, we recorded JPY 63 billion, including the gains on sales of stocks. For FY 2026, we have raised the forecast for full year to JPY 84 billion. A significant upward revision has been made on this front as well. Overall, the background of the strong performance is especially in the second half in the electronic segment, high-end products mainly. We are expecting strong demand to continue. Selling prices as well. The strong selling prices are expected to be kept in the second half as well. With the strong demand, the plant utilization rates are expected to be at high level. These are the strongest drivers. With these drivers, we have made the upward revisions for the full year forecast for the ceramics business from first half to second half. Automotive environment has been tough, so we are expecting lower revenue and profit in the second half. In the other segment, we are expecting higher sales revenues and profit in the second half. This is the last slide that I&#x27;d like to explain. In the electronic segment, we show the waterfall to show the changes from the May 11th disclosure. Right-hand side shows the operating profit. We are expecting the operating profit to increase from JPY 75 billion to JPY 110 billion. The biggest drivers are the ASP and sales volumes. Overall, ASP and product mix will have a positive impact of JPY 26.5 billion. Other than that, the sales volume increase, exchange impact, and cost increases are expected to drive the operating profit. For the revenue, we show the breakdown, AI server, switching IC, and general-purpose server and PC. Compared to the previous disclosure, in all of these sub-segments, we are expecting growth. As you can see in the heading, in terms of the expectation for the future, AI server and general-purpose servers are expected to perform strongly, and we are expecting higher demand for switching ICs. We are expecting the strong demand for switching ICs to continue as well. Overall, the situation where demand exceeds the industry supply capacity is expected to continue. Based on this background, selling price, mostly for the high-end products, are expected to trend strongly. In terms of glass cloth, we had some procurement risks in the beginning, but we mitigated those risks in the beginning of the year. The existing production capacity will be used flexibly as much as possible so that we can capture the customers&#x27; demands, and that is a policy that we have going forward. That concludes my Q1 earnings result.
+
+Moderator: Thank you very much. We would like to start with the Q&amp;A. In order to help your understanding, we would like to prioritize such analyst who really understands the interests of institutional investors as a whole. If you have a question, please press the button in the center of the screen, and when your name is called, please state your name and affiliation before asking the question. We would like to receive questions from as many people as possible, so please keep your questions to a maximum of two at a time. We can also do follow-up IR meetings as well. Please focus your questions on your market view and the business strategy as much as possible. We would like to do follow-up as much as possible for the institutional investors later. Chat is not available, please use the Q&amp;A box. Now we would like to start the Q&amp;A session. Takayama-san, please ask your question.
+
+Daiki Takayama: Thank you. Goldman Sachs, Takayama. Thank you for the opportunity. Thank you. First of all, on page five, selling price and also the product mix, JPY 26.5 billion. In just three months, things changed quite a lot. What happened? In greater details, is it about the selling price, ASP, or product mix? Which is the bigger driver? Also, I don&#x27;t know to what extent this is impactful, but the GPU, CPU, and also switch. By customer, do you think the impact is different? My estimation is agentic AI CPU and also switching. I think allocation and customer orders are changing, and you want to prioritize certain things, and this is how you have successfully increased the pricing. If there&#x27;s a rush order, or if the nature of the order changes very quickly, I think there&#x27;s an opportunity for you to increase the prices. Can you please elaborate on what has happened? That&#x27;s my first question. Thank you.
+
+Shinji Miyazaki: First of all, from May 11th disclosure, operating profit was up JPY 26 billion. Also the ASP and product mix improved. What happened in the background? Well, we&#x27;re talking about ASP and product mix, but majority of this is ASP. Specifically as to what has happened Kawashima and myself have explained this from before. According to our business plan, every quarter, we incorporate a price reduction. Because of our past engagement with the customers, we reflect that price reduction. However, in the negotiations since 11th of May, this price decline curve became less steep, or in some cases, we didn&#x27;t have to reduce the price throughout our negotiation. That&#x27;s one factor. Another factor is there is supply shortage in general for the whole industry, and the pricing for different models in this competitive environment is actually increasing over time. That&#x27;s another factor. We are increasing the prices, but we are trying to be fair as well, as Kawashima has explained to you before. The substrate supply is generally in shortage. More than our expectation, I think there was an environment where the customers were willing to accept a price increase. There is, of course, negotiation for price down, but there is a price increase in general for substrate. That&#x27;s a factor as well. GPU, CPU, and switching IC, there are different products, including PC. This is not very specific to a particular customer, but across the board, various customers&#x27; ASPs are increasing. JPY 26.5 billion, this is not really concentrated to a particular client or customer.
+
+Daiki Takayama: Thank you. In order to understand correctly, I have a follow-up question. You had a very conservative plan, but on an apple-to-apple basis within the same product, there was no price reduction. Also, you talked about pricing of a model. You&#x27;re talking about new initiatives, and you have been able to reset the price at a higher level. Is that what you meant?
+
+Shinji Miyazaki: Yes. Your understanding is correct.
+
+Daiki Takayama: I see. My second question is about capacity enhancement. Yesterday, post earnings call, you mentioned that from this fiscal year to next fiscal year, you will have to make some decisions, and before the end of this fiscal year, you will have to now make the decision. Your tone has changed. You are in more of a hurry. Within that, what do you need to increase, and by how much? Maybe you have not decided yet, but what are your priorities? Is it EMIB or GPU? Can you please talk about the size? You have already decided JPY 500 billion investment, but on top of that, how much additional investment do you think you&#x27;ll need? Can you please give us an outline of the needs? Timing of capacity enhancement.
+
+Shinji Miyazaki: As you said, Takayama-san, we explained this fiscal year or next fiscal year, but we have changed the tone. That&#x27;s true. At the latest, before the end of the fiscal year. That is what we say now. We are trying to accelerate our decision. We are discussing that, and we would like to do this as early as possible before the end of the current fiscal year. Capacity enhancement is not just for a GPU or EMIB. This is basically for everything. Almost all the customers have asked us to enhance our capacity. Having said that, though, if you look at the land capacity, Gama and Ono have some vacant space next to the plant. The Cell 7 and Cell 9 would be the names that would be given to those vacant land to be used. We have to figure out how to enhance the capacity on those vacant lots. We are discussing that. That is not maybe everything because customers want even more. Our resources are limited, and we cannot have many plants being built at the same time. We do not have sufficient resources to support that. Taking our resources into account, also at the same time, we will try to respond to our customers&#x27; requests as quickly as possible, and we discuss this internally.
+
+Daiki Takayama: Gama and Ono, these vacant lots, you used the full land to build the capacity. You are thinking about both.
+
+Shinji Miyazaki: Yes. Because in terms of land space, those are the only two options we have. Buying another plant building is also being considered as a potential option. Including those options, we are now looking at land for Gama and Ono. Not one of the two, but both at the same time. Right. Yes, that is correct.
+
+Daiki Takayama: That is very clear. Thank you very much.
+
+Moderator: Thank you. Naito-san, please go ahead with your questions.
+
+Takayuki Naito: Thank you for your presentation. Citigroup Securities. My name is Naito. Thank you for taking my questions. My first question is also about the selling prices, ASP. You made the upward revisions for the fiscal year, and the reason why is because the strong selling prices are expected to be maintained. That is my understanding. Will this trend continue into next fiscal year, the positive impact from ASP and product mix? Are you expecting a stronger impact from this in the next fiscal year? In terms of the product mix this fiscal year, GPU, and over the next two fiscal years, the GPUs will evolve, and are you expecting the ASP to further increase? EMIB‑T, once it is introduced, the product mix would enhance, but there is a certain supply constraint. Existing products prices, are you expecting them to further increase? Are you expecting further acceleration of the ASP positive impact?
+
+Shinji Miyazaki: Thank you for your question. The packaging substrate, the current situation is that the substrates are becoming larger in size, and towards next fiscal year or the fiscal year after next, we are expecting further evolution for the size to be bigger. The AI server demand is also expected to increase. As you can see with the second line, the demand is exceeding the industry&#x27;s supply capacity. I believe the situation would continue for some time, and the difficulty level of the substrates are going to increase. In line with that, ASP, when it comes to the question whether the ASP would increase at an accelerated pace. At least we are expecting the current ASP, the selling price level, to be maintained.
+
+Takayuki Naito: My follow-up question is regarding the next round of investment. When you execute the next round of investment, the fixed cost would increase temporarily. Are you offsetting that with the ASP increase? Is that your intention?
+
+Shinji Miyazaki: Well, the next round of investment, how we think about this is that as much as possible, we&#x27;d like to receive the advance payments to compensate for the increase in the fixed costs as much as possible. Including that as well, we&#x27;d like to consider the appropriate selling price and to make sure that we offset the increase in fixed cost.
+
+Takayuki Naito: My second question is the glass core substrate. The visibility has increased from the beginning of the fiscal year. What is actually happening here? On the customer side, the production capacity would increase, or the number of suppliers would increase?
+
+Shinji Miyazaki: In terms of the allocation among the industry, are you in the advantageous position? Glass cloth supply situation has improved, and what are the factors behind them? Well, in the industry, we believe that we are in the advantageous position when it comes to our supply capacity of the glass cloth. That remains unchanged. The number of suppliers of glass cloth has increased. That is a big factor as well. In the past, the two companies are in Japan and Taiwan, and the third company we have been considering, and third and fourth supplier is now visible for us. How much capacity would increase in the future, we might have to assess better in the future. There are four glass cloth suppliers that we now have certain visibility for us to use their products in our mass production. The Japanese glass cloth supplier is going to increase their capacity, and I believe that the tight supply situation of glass cloth would be resolved or would simmer down in the future.
+
+Takayuki Naito: Thank you very much. That&#x27;s all from my side. Thank you.
+
+Moderator: Thank you very much. Sato-san, please ask your question.
+
+Shoji Sato: Yes. This is Sato, Morgan Stanley Securities. Thank you very much for your presentation.
+
+Moderator: Thank you.
+
+Shoji Sato: JPY 26.5 billion. This is ASP and product mix. Can you please explain the breakdown and the background once again to me? Glass cloth CCL costs are increasing. How are you passing through the cost to the price? Is it basically zero time lag or almost zero time lag? Is that the correct understanding? Also looking at this waterfall, where is that captured? In terms of material sourcing risks, you mentioned that it has been minimized, mitigated. However, if you increase the volume of sourcing, do you think production can be increased? Or do you already have a plan in place to secure enough materials when you increase the production capacity so that you can do full production?
+
+Shinji Miyazaki: Well, glass cloth and CCL cost increase. These increases are passed through to the cost in a timely manner, and that is included in the JPY 26.5 billion ASP and product mix. We are in constant communication with our customers, and we are revising the ASP as we go every time we get a cost increase from our suppliers. Yes, cost pass-through is happening in a timely manner. With regard to the materials risks, we would not say that there is zero risk. It&#x27;s not just our company, though. Our competitors as well have made the decisions to make huge investments. We have to compete for resources, in other words, materials and facilities as well, equipments as well. We have many Japanese material manufacturers with long-standing relationships with us. In terms of relationship, we would say we&#x27;re in an advantageous position. Currently, we don&#x27;t have any bottleneck for specific material. This year, next year, and the following year, various companies will be investing more. Depending on the situation, there is a possibility that there would be a capacity constraint on the material supply side.
+
+Shoji Sato: Right. For the capacity, the current capacity that you have in terms of material and equipment, you already have visibility in terms of sourcing.
+
+Shinji Miyazaki: Right. For the revised plan for FY 2026, please understand that the sourcing has already been secured.
+
+Shoji Sato: I understand. Thank you. My second question is about EMIB-T. Right now, what is the status toward budgeting and what are the challenges? Also, at this point in time, when do you estimate the production as well as sales to start? The Cell 4 and Gama, two locations have been suggested, but Cell 4 will start in advance before the Gama plant is completed. Is that the correct understanding?
+
+Shinji Miyazaki: Yes. EMIB-T development, this is done by three players, including Ibiden. Two other companies, and we believe that we are at the leading edge. A test vehicle has been shipped and things are progressing. You asked about the challenges. silicon bridge needs to be embedded, and getting the interconnection right is still challenging. It hasn&#x27;t changed. Power supply will be stronger, and the core structure has become more complicated. We did a Printed Circuit Board as well. As far as the core is concerned, we believe that we have an advantage over our competitions. Embedding a silicon bridge in the buildup and also higher power supply and the core is becoming more challenging. This means that in the future, yield could be challenging. The sound has been disrupted. Excuse me. Is it just us? We cannot hear what is being said. That&#x27;s what we think, but it&#x27;s still quite fluid. Cell 5 small lot, and then in 2028, Gama plant will launch, and then we can go into mass production. That&#x27;s the story.
+
+Shoji Sato: Excuse me. Cell 5 small lot is going to start from next fiscal year. Is that the correct understanding? I do apologize that the voice was disrupted. Let me go back to the beginning. Thank you. I appreciate that.
+
+Shinji Miyazaki: EMIB-T, what&#x27;s difficult? silicon bridge has to be embedded in the buildup for the interconnection, and that is challenging. In addition to that, higher power supply complicates the structure of the core structure is becoming more challenging. Ibiden has a Printed Circuit Board experience, and therefore, we have an advantage. Still challenging, and we expect this product to have lower yield. As for mass production, Gama plant mass manufacturing will start in 2028. Before that, not Cell 4, but Cell 5 for Intel will be used for small lot production, hopefully. The timing of shipment is still fluid. That&#x27;s the story for now.
+
+Shoji Sato: Just to double-check, thank you for your explanation. Cell 5 small lot production is second half of next fiscal year. Is that the correct understanding?
+
+Shinji Miyazaki: Gama will launch in FY 2028. We want to do it before that, which means latter half of 2027 is our expectation.
+
+Shoji Sato: Okay. Power supply is going to be enhanced, and that will make things more difficult. That&#x27;s what you said. Passive devices will need to be embedded into the core layer. Is that the challenge you&#x27;re talking about?
+
+Shinji Miyazaki: Yes, exactly. It&#x27;s not limited to EMIB-T. Generally, this is a new trend to embed, and that adds another layer of complication.
+
+Shoji Sato: I see. Thank you.
+
+Moderator: Thank you. Hirata-san, please go ahead.
+
+Shingo Hirata: Thank you. This is Hirata from UBS. Thank you for the opportunity to ask questions today. My first question is regarding, while demand for CPU for AI inference has been highlighted this time around, ARM-based CPU business opportunities, how do you assess that? In the past, you haven&#x27;t been proactive to work on that opportunity, this fiscal year and over the medium term, what contributions are you expecting to come from this? The performance requirement and ASP and the profit margin, what are your expectations compared to those with the existing AI GPU business? If you could give us a clue, that would be appreciated.
+
+Shinji Miyazaki: ARM-based substrates, when it comes to that, while the specs of those substrates will be similar to the specs of substrates we are currently supplying, we believe that we have the capability to supply those. We&#x27;d like to increase the new businesses as well, while for that new business to represent 20% of the overall in FY 2027, there is no room for us to allocate capacity to that enough. We&#x27;re expecting a certain level of demand to arise, we may not be able to initiate or undertake a large-scale initiative. The difficulty level remains unchanged. That means the difficulty level will be similar with the AI GPU or high-end CPU, the GPU. The difficulty level will be similar with the AI GPU that we are currently working on.
+
+Shingo Hirata: Thank you. My second question is regarding page 5, the drivers for upward revisions. The ASP and product mix is contributing largely, there is certain impact to come from the productivity improvement. Yield and productivity upside may be material. Are you expecting this portion to go up in the future, or you have achieved certain level of productivity already?
+
+Shinji Miyazaki: For this fiscal year as well as for that midterm plan period, what sort of contributions are you expecting from this? Cell 4, Cell 5, Ono, Gama, the existing plants&#x27; yield has come to a matured level. We may be able to increase the yield by several percentage points. Cell 8, Ono plant, with the investments, we are planning to increase the production capacity for this fiscal year as well, we would like to achieve certain level of productivity enhancement based on that, not the yield, but the production capacity we are expecting to enhance. Production efficiency as well, we are looking to increase that as well.
+
+Shingo Hirata: Thank you.
+
+Moderator: Thank you very much. Gotoh-san, please ask your question.
+
+Fumihide Gotoh: This is Gotoh, Mizuho Securities. Can you hear me?
+
+Shinji Miyazaki: Yes. Please go ahead.
+
+Fumihide Gotoh: I have two questions. First question is about this particular slide. Sales volume, this is JPY 3 billion. It is not that big. Since FY 2026, because of agentic AI, CPU network demand should have increased quite a lot. Agentic AI impact, how does it actually impact your sales volume? How did it play a role in this revision? Something that is intended for other applications may be allocated to CPU or TPU, so maybe it does not have a big impact on volume, but it is working on the product mix. That would be my read, but what is the reality?
+
+Shinji Miyazaki: If you look at the details of what we discussed on 11th of May, AI server is growing, but the switching IC and general purpose servers are the ones that are really growing. I hope that you can get that from this information. As you have said, the product mix, AI server is not just the AI server GPU now, we have a switching and also high-end CPU. The type of substrates that customers want are changing, and the product mix has changed, and the ASP has increased. Rather than the volume increase, it is the product mix that is contributing. It used to be mostly GPU, but now AI and switching, and CPU server as well.
+
+Fumihide Gotoh: I see. I understand. The volume is growing for the whole market, so I wanted to see you do better. Maybe because of capacity constraints, you could not get a bigger volume. Is that the reality?
+
+Shinji Miyazaki: Right. In terms of utilization rate, apart from Intel Cell 5, almost everything was at full capacity utilization. The question now is, how much capacity utilization increase can we see in Intel Cell 5? Yes, it is improving, and this is why the sales volume is increasing. This is what we mean by utilizing existing capacity. The volume increase is coming from that.
+
+Fumihide Gotoh: I see. Understand. My second question is about follow-up on Sato-san&#x27;s question. EMIB-T, technological challenges, you have already explained that. What is the progress on improvement of those challenges or addressing those challenges? I am sure that you are trying right now, but how much progress have you seen? How good do you feel right now? Size is getting larger over time, so realistically speaking, do you think you can actually handle this at a mass manufacturing scale?
+
+Shinji Miyazaki: I cannot really disclose the actual yield number, but compared to the beginning of the development, yield has improved quite a lot. The numbers now tell us that we will be able to ship to our customers, development is actually on track. We want to further improve the yield. There is still room for improvement leading up to mass production, we will be focusing on completing that.
+
+Fumihide Gotoh: I see. You&#x27;re saying that there are no big barriers that you may not be able to overcome. You&#x27;re just working on honing the technologies.
+
+Shinji Miyazaki: Yes. There is no showstopper. We will be just doing steady yield improvement. We will continue on these activities. We will have to continue on those activities.
+
+Fumihide Gotoh: I see. I understand. Thank you very much.
+
+Moderator: Thank you. Akizuki-san, please go ahead.
+
+Manabu Akizuki: This is Akizuki from Nomura Securities. Thank you for taking my questions. There are a couple of questions, I&#x27;d like to ask a question about the core as well as the overall situation. Earlier you mentioned the EMIB-T, the power supply core has become more challenging. For instance, IPD or inductor is embedded in the core substrate. That is the spec. Originally it was just the condenser that had to be included. The multi-terminal condenser or capacitor, the components that are embedded into the substrates have changed. Is that the right image? This is also related to the core question and glass core. TSMC is jointly developing that with you and glass core, I believe that realistically speaking, that would not be completed in the near future. Glass core roadmap and the component embedding, how should we think about that? That was my first question.
+
+Shinji Miyazaki: In my understanding regarding the core, from the beginning of the development, the components to be embedded haven&#x27;t changed, really. That&#x27;s my understanding. The components to be embedded, we have the same assumption as before. Overall, the glass core and component embedding, that was your question. As explained, we are doing the joint development effort. We are working with them, and at this point in time, the two options are pursued simultaneously, while at some point in the future, we may focus on just one of the two, but without any preassumption, glass core and the embedding structures, we are pursuing both options right now. The glass core and component embedding, for the time being, these are two separate options. There is a roadmap for each of these. That&#x27;s our understanding. We are proceeding with the developmental efforts to pursue both options for the time being.
+
+Manabu Akizuki: Thank you. My second question. Miyazaki-san, earlier you said that you wish to have the advance payments from the customers and make investments, especially EMIB-T related business. Taiwanese company is being very aggressive and there are certain questions regarding the feasibility of that. They are raising their hands and have become aggressive, and it seems like the customer side is ready to make advance payments. Is that the tone? Is that the right understanding? Or you are negotiating with them and negotiation has become tougher than before. Is that the case?
+
+Shinji Miyazaki: In terms of customers&#x27; attitude tone, customers&#x27; stance hasn&#x27;t changed from the Cell 6 situation. Taiwanese company is working very hard to grow their businesses. We understand that as well. At the customer side, it&#x27;s not that customers have become tougher and has become hesitant to pay the advance payments. We still see strong demand coming from them, we are asked to build the capacity as much as possible. That tone or nuance has remained the same.
+
+Manabu Akizuki: The fact that you haven&#x27;t made any announcement about building the factory is because there are certain reasons at your side what to do with the building, what to do with the production allocations and resource allocations. There are certain adjustments that have to be made at your site, that&#x27;s why you haven&#x27;t made any announcement. Is that the right understanding?
+
+Shinji Miyazaki: We are talking to customers, of course, but Cell 2 and Cell 8, we are progressing with the production at them. After passing certain milestones, such as placing orders, we may be able to decide allocations for new businesses and other portions. If we decide all of them all at once, it may not work as well. While looking at the operation status at Cell 8 and Cell 6, we&#x27;d like to adjust the allocations. That way we can optimize the overall operations and that is a challenge that we are trying to address.
+
+Manabu Akizuki: Thank you. Understood.
+
+Moderator: Thank you very much. Nishimura, please go ahead.
+
+Mika Nishimura: Yes, this is Nishimura, Okasan Securities. Appreciate the opportunity. I have two questions. My first question is about your plan for allocation going forward. Capacity is very tight for the whole industry, and you have to prioritize certain products when you allocate your capacity. Product mix was not really a big driver, I can see, for the quarter, but as we continue with the midterm plan, maybe allocation improvement can improve the product mix more than expected and the profit expected for the midterm plan could be pushed up. What do you think about this possibility?
+
+Shinji Miyazaki: FY 2026 was approximately revised, and from 2027 and beyond, we cannot really say. At the time of the mid-year earnings call, we want to revisit the midterm plan. ASP has increased, product mix also changing. Whether we can improve our profitability or not will be included in the discussion that will take place in the next several months so that we can say something in the mid-year earnings call.
+
+Mika Nishimura: I see. The way you view allocation, you want to increase new business as well, but you want to prioritize value-added products within existing customers in order to improve the product mix. Is that the correct understanding?
+
+Shinji Miyazaki: Yes. Yes, we want to get new business, new customers as well. The 20% in FY 2027, that is the current assumption. I don&#x27;t think we can go any higher than that for the time being. That&#x27;s another aspect that we will discuss internally leading up to the mid-year earnings call.
+
+Mika Nishimura: Okay. Thank you. Second question is about resources. In the last earnings call, you mentioned that resource is a bottleneck. You are talking about shifting your engineers to the newly launched plant or new capacity. Compared to three months ago, risk for bottleneck as well as resource securing, have you seen any changes? I understand that you&#x27;ll be hiring people as well. Is that going to progress according to your plan? Can we expect that it will progress according to plan?
+
+Shinji Miyazaki: As I explained before, Cell 6 and Cell 8, we want to see the progress then allocate accordingly, including new graduates and mid-career. We want to hire across the nation, not limited to certain plants. We are considering various approaches and maybe using more different channels to access mid-career resources. That&#x27;s the concept that we have to secure the headcounts for the next round of investments.
+
+Mika Nishimura: Thank you. Understand.
+
+Moderator: Thank you. Kiyota-san, please go ahead with your questions.
+
+Ryosuke Kiyota: Thank you. This is Tokai Tokyo Intelligence. My name is Kiyota. I have a couple of questions as well. Well, in terms of the CapEx, the new CapEx, can you elaborate on that more? Cell 6 and Cell 8, you look at the pace of the operations at these two cells, but when it comes to accelerating the timing of investment decisions, the ramp-up of Cell 8 or Cell 6, are you able to accelerate the timing of operations at Cell 6 or Cell 8? The timing of the operation commencement, could it be moved forward as well if the investment decision is moved forward?
+
+Shinji Miyazaki: Cell 6 and Cell 8, we have made approximately 50% orders for the equipment, so we are on track with the pace planned, but it is difficult to accelerate the timing. Within FY 2027, we will commence the operations, and we are expecting positive contribution to business performance in FY 2028. It could be challenging to move forward the timing. For the new investments, the new investments will be made based on the operations of the Cell 6 and Cell 8, and the additional investment will be based on that as well.
+
+Ryosuke Kiyota: The second is regarding the ASP and product mix, and that is a large driver for upward revisions. Can you elaborate more on the revised plans? The supply shortage is continuing, so in the first quarter, ASP increased. What about the situation in the second quarter and onwards? What ASP assumption have been factored into Q2 and onwards? Supply shortage is expected to continue in second quarter or beyond. If the ASP increase continues in Q2 onwards, could it be an upside potential for the full-year performance? Can you elaborate on that, please?
+
+Shinji Miyazaki: For FY 2026, with the limited production capacity, while we are operating at full capacity in all of the plants for electronics and Cell 5, if we are able to increase the utilization rate, the sales volume could be increased a little more. Overall, we are operating close to at the full level, so it could be difficult to expect huge contributions. ASP has been revised. We are happy if we can double the ASP, but that could be very challenging realistically. This is not only us that can determine the ASP. It has to be determined in our negotiation with the customers. JPY 26.5 billion is the expected impact. We have certain visibility to realize this amount within the year. That way you can understand this.
+
+Ryosuke Kiyota: Understood. Thank you.
+
+Moderator: Thank you very much. Thank you very much for all the questions. It&#x27;s time to close the Q&amp;A session. That concludes Q1 earnings call for FY 2026. Please find the questionnaire on the screen. In order to further improve our IR activities, we appreciate your kind feedback. Thank you very much for your participation today.
+
+Shinji Miyazaki: Thank you.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 4062 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['2022.3기','2023.3기','2024.3기','2025.3기','2026.3기'];
+const QS=['25.6월','25.9월','25.12월','26.3월','26.6월'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'¥M',
+  series:[
+    {name:'매출',color:PAL[0],data:[401138,417549,370511,369436,416201]},
+    {name:'영업이익',color:PAL[1],data:[70821,72364,47569,45879,58159]},
+    {name:'순이익',color:PAL[4],data:[41232,52187,31490,33704,63713]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[29.9,30.5,27.7,30.7,31.6]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[29.9,30.5,27.7,30.7,31.6]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[17.7,17.3,12.8,12.4,14.0]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'¥M',
+  series:[
+    {name:'매출',color:PAL[0],data:[97464,98021,103136,117580,123219]},
+    {name:'영업이익',color:PAL[1],data:[16670,13968,10986,16535,26047]},
+    {name:'순이익',color:PAL[4],data:[12728,9341,8931,32713,17918]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[36.0,33.5,27.2,30.4,36.4]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[36.0,33.5,27.2,30.4,36.4]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[17.1,14.2,10.7,14.1,21.1]}
+  ]});
+
+createToggleBarChart($('ch-bridge'),{labels:['5월 전망','판가·구성','물량','8월 전망'],
+  legendId:'lg-bridge',h:290,unit:'¥억',
+  series:[
+    {name:'전자 영업이익 다리',color:PAL[0],unit:'¥억',data:[750,265,30,1100]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['매출','전자 매출','영업이익','전자 영업이익'],
+  legendId:'lg-guide',h:300,unit:'¥억',
+  series:[
+    {name:'5월 전망',color:PAL[2],unit:'¥억',data:[5000,3500,900,750]},
+    {name:'8월 수정',color:PAL[0],unit:'¥억',data:[5500,3750,1270,1100]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='IBIDEN_FY26Q1_20260804_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

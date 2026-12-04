@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  마벨 테크놀로지 (MRVL) FY2027 1분기 실적 리뷰 — 2026-05-27 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 엔비디아와 협력 확대 + 엔비디아의 투자 — 광학·NVLink 퓨전·AI RAN
+  · 「메모리 국면을 둘러싼 걱정이 CXL 기반 설계 채택을 더 이끈다」
+  · FY2028 전망 $150억 → $165억 · 데이터센터 46% → 50% → 55% 가속
+  · ⚠ 클라우드 설비투자 성장률이 30%대로 누그러진다는 전제
+  · 인터커넥트 FY2027 +70% 초과(이전 50%) · DCI FY2028 연 환산 $10억
+  · 커스텀 FY2028 두 배 초과 · FY2029 $100억 초과 목표 유지
+  · ⚠ 선급금 약 $10억 집행 · 회계기준 EPS $0.04(인수 매수회계 영향)
+  · ⚠ 이 통화에 한국 기업 이름이 나오지 않았음
+════════════════════ -->
+<title>마벨 테크놀로지 (MRVL) FY2027 1분기 실적 리뷰 — 2026-05-27</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">마벨</span>
+  <span class="tb-code">MRVL · 나스닥</span>
+  <span class="tb-price">매출 $24.2억</span>
+  <span class="tb-chg">전년 +28%</span>
+  <span class="tb-badge">엔비디아 협력·투자</span>
+  <span class="tb-date">발표일 <b>2026-05-27</b> · <b>1월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>마벨 테크놀로지 (MRVL) FY2027 1분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+맞춤 반도체·광 인터커넥트 — 엔비디아와 협력 확대 + 투자가 동시에 이루어졌고,
+「메모리 국면을 둘러싼 걱정이 CXL 기반 설계의 채택을 더 이끌고 있다」 |
+실적 이벤트 리포트 | 컨퍼런스콜 <b>2026-05-27</b> · <b>1월 결산</b> |
+회계 <b>US-GAAP</b>(회사 강조 지표는 비회계기준) · 통화 <b>USD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 두 진영을 잇는 자리</span>
+    <span class="badge b-green">데이터센터 +27%</span>
+    <span class="badge b-green">FY2028 $165억</span>
+    <span class="badge b-amber">설비투자 둔화 전제</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>1분기 매출 사상 최고 $24.18억</b> — 직전 분기 <b>+9%</b> · 전년 <b>+28%</b>.
+            <b>비회계기준 주당순이익 $0.80</b>(전년 +29%)</li>
+        <li><b>데이터센터 $18.3억</b>(직전 분기 +11% · 전년 +27%) ·
+            <b>총매출의 76%</b>. <b>2분기는 직전 분기 10%대 중후반 가속 전망</b></li>
+        <li>FY2027 전사 약 +40% → 거의 $115억 ·
+            <b>데이터센터 약 +50%</b> ·
+            <b>인터커넥트 +70% 초과</b>(이전 전망 50%)</li>
+        <li>FY2028 전망을 $150억 → 약 $165억으로 올렸음(약 $15억 상향) ·
+            <b>전사 약 +45%</b> · <b>데이터센터 약 +55%</b>.
+            데이터센터 성장이 46% → 50% → 55%로 가속하는 그림임</li>
+        <li>⚠ 그 전망이 클라우드 설비투자 둔화를 전제로 깔았음 —
+            「클라우드 설비투자 성장률이 30%대로 누그러지는 것을 전제로 계획하고 있습니다」</li>
+        <li><b>엔비디아와 협력 확대 + 투자</b> — 세 축은
+            ① 실리콘 포토닉스 협업 ② NV링크 퓨전 통합 ③ AI 무선 접속망(옥테온 + GPU).
+            「마벨은 이 두 구조 사이를 잇는 다리를 남다르게 제공합니다」</li>
+        <li>커스텀 FY2027 +20% 초과 → FY2028 두 배 초과 ·
+            <b>FY2029 $100억 초과 목표 유지</b></li>
+        <li>⚠ <b>회계기준 주당순이익이 $0.04로 떨어졌음</b> —
+            셀레스티얼 AI·XConn 인수의 매수 회계와 언아웃 의무 때문이며
+            <b>2분기 정상화 전망</b>(회계기준 $0.32~0.42)</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li>메모리 가격이 구조 변화를 만든다는 두 번째 확인임 —
+            「저희가 지나고 있는 메모리 국면을 둘러싼 걱정이 CXL 기반 설계의 채택을
+            더 이끌고 있다고 봅니다. 이 시점에 메모리 구조가 다음 세대 기반 배치를 어떻게
+            생각하느냐에 본질적이고 결정적이라는 것은 이제 비밀이 아닙니다」.
+            아스테라랩스(08-04)의 「CXL 이 되살아난 원인은 메모리 값」과 같은 진단이며,
+            이번에는 설계 수주로 확인됐음</li>
+        <li>맞춤 반도체 회사가 GPU 진영에 붙는 구조가 열렸음 —
+            NV링크 퓨전 통합으로 「하이퍼스케일러는 자기 플랫폼 전반에서 맞춤과 상용
+            제품을 골라 섞을 온전한 유연함을 갖게 됩니다」.
+            ⚠ XPU 대 GPU 라는 대립 구도가 섞이는 방향임</li>
+        <li>확장 스위칭이 $165억 전망에 거의 안 들어 있음 —
+            「확장 쪽과 스위칭 쪽에서 그것은 지금 제가 말씀드리는 어떤 숫자에도 사실상
+            들어 있지 않습니다. 165억 달러 안에는 거의 없고, 없다고 보시면 됩니다」.
+            협력 하나하나가 생애 매출 수십억 달러 기회라고 밝혔음</li>
+        <li>⚠ 공급 확보에 선급금 약 $10억을 이번 회계연도에 집행함 —
+            「핵심 공급사에 장기 수요 전망을 공유하고 생산능력을 확보하려고 전략적
+            선급금을 내는 것」. <b>공급사에 다섯 해 전망을 준다고 밝혔음</b></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2023~FY2026 · 12개월 이동)</h2>
+<p class="sub">1월 결산 · 단위 $백만 · <b>회계기준</b> 이라 회사가 강조한 비회계기준과 다름</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-3,000</text><line x1="64" x2="856" y1="228" y2="228" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">9,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="88.17599999999999" y="93.81333333333333" width="34.016" height="134.18666666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="88.81333333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,920</text><rect x="126.19199999999998" y="159.41066666666666" width="34.016" height="68.58933333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="154.41066666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,026</text><rect x="164.20799999999997" y="218.97866666666667" width="34.016" height="9.021333333333331" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="213.97866666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">398</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="246.57600000000002" y="103.15200000000002" width="34.016" height="124.84799999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="98.15200000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,508</text><rect x="284.59200000000004" y="176.00266666666667" width="34.016" height="51.99733333333333" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="171.00266666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,294</text><rect x="322.608" y="228" width="34.016" height="9.905333333333346" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="250.90533333333335" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-437</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="404.976" y="97.28133333333332" width="34.016" height="130.71866666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="92.28133333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,767</text><rect x="442.992" y="165.89333333333335" width="34.016" height="62.106666666666655" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="160.89333333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,740</text><rect x="481.008" y="228" width="34.016" height="0.20400000000000773" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="241.204" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-9.0</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><rect x="563.3760000000001" y="42.24666666666667" width="34.016" height="185.75333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="37.24666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,195</text><rect x="601.392" y="133.23066666666665" width="34.016" height="94.76933333333335" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="128.23066666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,181</text><rect x="639.4080000000001" y="197.64933333333335" width="34.016" height="30.350666666666655" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="192.64933333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,339</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><rect x="721.7760000000001" y="30.414666666666676" width="34.016" height="197.58533333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="25.414666666666676" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,717</text><rect x="759.792" y="126.22666666666666" width="34.016" height="101.77333333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="121.22666666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,490</text><rect x="797.8080000000001" y="195.564" width="34.016" height="32.43600000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="190.564" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,431</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="143.2,64.34666666666666 301.6,107.41333333333333 460,80.66666666666669 618.4000000000001,64.80000000000001 776.8000000000001,62.53333333333336" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="64.34666666666666" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="107.41333333333333" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="80.66666666666669" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="64.80000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="62.53333333333336" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-20</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><polyline points="66,49.81 262,77.35999999999999 458,60.25 654,50.10000000000002 850,48.64999999999998" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="49.81" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="77.35999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="60.25" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="50.10000000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="48.64999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,178.57 262,220.91 458,198.29000000000002 654,150.73000000000002 850,150.44" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="178.57" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="220.91" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="198.29000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="150.73000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="150.44" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>12개월 이동</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>5,920</td><td class="dn">5,508</td><td class="up">5,767</td><td class="up">8,195</td><td class="hl up"><b>8,717</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>3,026</td><td class="dn">2,294</td><td class="up">2,740</td><td class="up">4,181</td><td class="hl up"><b>4,490</b></td></tr>
+<tr><td>영업이익 ($백만) ⚠</td><td>398</td><td class="dn">-437</td><td class="up">-9</td><td class="up">1,339</td><td class="hl up"><b>1,431</b></td></tr>
+<tr><td>순이익 ($백만) ⚠</td><td>-164</td><td class="dn">-933</td><td class="up">-885</td><td class="up">2,670</td><td class="hl dn"><b>2,527</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>51.1</td><td class="dn">41.6</td><td class="up">47.5</td><td class="up">51.0</td><td class="hl up"><b>51.5</b></td></tr>
+<tr><td>영업이익률 (%) ⚠</td><td>6.7</td><td class="dn">-7.9</td><td class="up">-0.1</td><td class="up">16.3</td><td class="hl up"><b>16.4</b></td></tr>
+<tr><td>EPS ($) ⚠</td><td>-0.19</td><td class="dn">-1.08</td><td class="up">-1.02</td><td class="up">3.07</td><td class="hl dn"><b>2.89</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>1,083</td><td class="dn">1,034</td><td class="up">1,397</td><td class="dn">1,396</td><td class="hl up"><b>1,665</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>FY2026에 흑자 전환이 이뤄졌음</b> —
+  회계기준 영업이익이 −$9백만 → +$1,339백만.
+  ⚠ 다만 FY2026 순이익 $2,670백만이 영업이익을 크게 웃도는 것은 이연법인세 등 일회성 영향 임.</div>
+<p class="note">⚠ 이 회사의 회계기준 순이익·주당순이익은 인수 회계와 세무 항목으로 크게 흔들려
+  그대로 이어 읽으면 안 됨.
+  추세를 읽을 수 있는 줄은 매출·매출총이익·잉여현금흐름 셋임.
+  회계기준 영업이익률 16.4%와 회사가 강조한 비회계기준 35%의 간극이 19%포인트이며,
+  주식보상과 인수 무형자산 상각임.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 사업 부문</h2>
+<p class="sub">단위 $백만 · <b>회계기준</b> · FY27.1Q 는 2026년 2~4월</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.1Q</text><rect x="88.17599999999999" y="124.18666666666667" width="34.016" height="171.81333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="119.18666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,895</text><rect x="126.19199999999998" y="209.68533333333335" width="34.016" height="86.31466666666665" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="204.68533333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">952</text><rect x="164.20799999999997" y="272.608" width="34.016" height="23.391999999999996" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="267.608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">258</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.2Q</text><rect x="246.57600000000002" y="114.12266666666667" width="34.016" height="181.87733333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="109.12266666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,006</text><rect x="284.59200000000004" y="204.336" width="34.016" height="91.66399999999999" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="199.336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,011</text><rect x="322.608" y="268.8906666666667" width="34.016" height="27.109333333333325" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="263.8906666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">299</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.3Q</text><rect x="404.976" y="107.86666666666667" width="34.016" height="188.13333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="102.86666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,075</text><rect x="442.992" y="198.98666666666668" width="34.016" height="97.01333333333332" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="193.98666666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,070</text><rect x="481.008" y="262.63466666666665" width="34.016" height="33.36533333333335" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="257.63466666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">368</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.4Q</text><rect x="563.3760000000001" y="94.81066666666666" width="34.016" height="201.18933333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="89.81066666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,219</text><rect x="601.392" y="191.91466666666668" width="34.016" height="104.08533333333332" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="186.91466666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,148</text><rect x="639.4080000000001" y="258.464" width="34.016" height="37.536" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="253.464" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">414</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.1Q</text><rect x="721.7760000000001" y="76.76799999999997" width="34.016" height="219.23200000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="71.76799999999997" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,418</text><rect x="759.792" y="181.66933333333333" width="34.016" height="114.33066666666667" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="176.66933333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,261</text><rect x="797.8080000000001" y="264.26666666666665" width="34.016" height="31.73333333333335" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="259.26666666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">350</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="143.2,67.97333333333336 301.6,67.52000000000001 460,62.08000000000001 618.4000000000001,61.626666666666665 776.8000000000001,59.813333333333304" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="67.97333333333336" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="67.52000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="62.08000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="61.626666666666665" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="59.813333333333304" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.1Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.2Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.3Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.4Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.1Q</text><polyline points="66,61.50666666666669 262,61.120000000000005 458,56.47999999999999 654,56.093333333333334 850,54.54666666666665" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="61.50666666666669" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="61.120000000000005" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="56.47999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="56.093333333333334" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="54.54666666666665" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,203.41333333333333 262,198.38666666666666 458,187.56 654,183.69333333333333 850,199.93333333333334" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="203.41333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="198.38666666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="187.56" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="183.69333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="199.93333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY26.1Q</th><th>FY26.2Q</th><th>FY26.3Q</th><th>FY26.4Q</th><th>FY27.1Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>1,895</td><td class="up">2,006</td><td class="up">2,075</td><td class="up">2,219</td><td class="hl up"><b>2,418</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>952</td><td class="up">1,011</td><td class="up">1,070</td><td class="up">1,148</td><td class="hl up"><b>1,261</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>258</td><td class="up">299</td><td class="up">368</td><td class="up">414</td><td class="hl dn"><b>350</b></td></tr>
+<tr><td>순이익 ($백만) ⚠</td><td>178</td><td class="up">195</td><td class="up">1,901</td><td class="dn">396</td><td class="hl dn"><b>35</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>50.3</td><td class="up">50.4</td><td class="up">51.6</td><td class="up">51.7</td><td class="hl up"><b>52.1</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>13.6</td><td class="up">14.9</td><td class="up">17.7</td><td class="up">18.7</td><td class="hl dn"><b>14.5</b></td></tr>
+<tr><td>EPS ($) ⚠</td><td>0.20</td><td class="up">0.22</td><td class="up">2.20</td><td class="dn">0.47</td><td class="hl dn"><b>0.04</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>214</td><td class="up">414</td><td class="up">509</td><td class="dn">259</td><td class="hl up"><b>483</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ 회계기준 주당순이익 $0.04를 실적 악화로 읽으면 안 됨 —
+  회사가 원인을 밝혔음. 「셀레스티얼 AI 와 XConn 인수의 매수 회계와 그에 딸린
+  언아웃 의무의 영향」 이며 <b>2분기 정상화 전망</b>.</div>
+<p class="note"><b>같은 분기에 매출총이익률은 오히려 올랐음</b>(51.7% → 52.1%) 이며
+  <b>영업활동 현금흐름이 사상 최고 $6.39억</b> 임.
+  ⚠ <b>FY26.3Q 순이익 $1,901백만도 일회성</b> 이므로 <b>분기 순이익 시계열은 그대로 못 읽음</b>.
+  <b>재무 안정성</b> — 총부채 $49.6억 · 총부채 대비 EBITDA 1.44배 · 순부채 대비 0.32배.
+  <b>자사주 $2억 · 배당 $5,400만</b>.</p>
+
+<h3>사업별 전망 · 회사가 밝힌 수치</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>사업</th><th class="rel">FY2027</th><th class="rel">FY2028 이후</th></tr></thead>
+<tbody>
+<tr class="hl"><td>인터커넥트</td>
+  <td class="rel"><b>+70% 초과</b>(이전 50%) — <b>데이터센터에서 가장 큰 부분</b>.
+    800기가 강세 · 200기가/레인 1.6테라비트 증산</td>
+  <td class="rel"><b>1.6테라비트가 또 한 번 크게 올라섬</b> ·
+    <b>클라우드 설비투자 성장을 계속 앞지름</b></td></tr>
+<tr class="hl"><td>데이터센터 간 연결</td>
+  <td class="rel"><b>미국 5대 하이퍼스케일러 모두에 공급</b> ·
+    2나노 코히런트 DSP 기반 업계 최초 보안 1.6테라비트 ZR·ZR+ 모듈 올해 샘플링</td>
+  <td class="rel"><b>FY2028 연 환산 $10억 시야</b>(FY2026 약 $5억의 두 배).
+    ⚠ 데이터센터 간 총 대역폭 요구가 <b>현 프런트엔드의 10배 초과</b> 전망</td></tr>
+<tr class="hl"><td>확장 광학</td>
+  <td class="rel">3세대 6.4테라비트 라이트 엔진으로 최상위 고객 다수와 협력 ·
+    셀레스티얼 AI 해법이 한 최상위 하이퍼스케일러의 차세대 XPU 확장 네트워크에 채택</td>
+  <td class="rel"><b>이전 전망 약 $1.5억의 두 배 초과</b>(약 <b>$3억</b>) —
+    이전 전망은 셀레스티얼 AI 만 기준이었음</td></tr>
+<tr><td>확산 스위칭</td>
+  <td class="rel"><b>$6억 초과</b>(FY2026의 두 배) · 12.8T · 51.2T 증산 · 100T 신규</td>
+  <td class="rel"><b>FY2028 연 환산 $10억 초과 궤도</b> · 200T 로드맵</td></tr>
+<tr class="hl"><td>확장 스위칭</td>
+  <td class="rel"><b>XConn 인수로 진입</b> · <b>UA링크 · ESUN · NV링크</b> 모두 지원</td>
+  <td class="rel">「165억 달러 안에는 거의 없고, 없다고 보시면 됩니다」 —
+    <b>협력 하나하나가 생애 매출 수십억 달러 기회</b></td></tr>
+<tr><td>커스텀</td>
+  <td class="rel"><b>+20% 초과</b> — 대표 XPU 과제가 앞장</td>
+  <td class="rel"><b>두 배 초과</b> — 세 축이 <b>각각 약 3분의 1</b>
+    (기존 과제 · XPU 어태치 10건 초과 · 새 최상위 XPU).
+    <b>FY2029 $100억 초과 목표 유지</b></td></tr>
+<tr><td>TIA·구동 IC</td>
+  <td class="rel">—</td>
+  <td class="rel">「앞으로 몇 분기 안에 연 환산 10억 달러를 넘을 것」</td></tr>
+<tr><td>능동 전기 케이블·리타이머</td>
+  <td class="rel"><b>합산 매출 두 배 초과</b> ·
+    골든 케이블이 미국 최상위 하이퍼스케일러 3곳 설계 수주</td>
+  <td class="rel"><b>FY2028에도 빠르게 계속 성장</b></td></tr>
+<tr><td>통신·기타</td>
+  <td class="rel"><b>약 +10%</b> · 1분기 $5.85억(전년 +29%)</td>
+  <td class="rel"><b>한 자릿수 초반</b> · <b>「고객의 재고 조정에서 대체로 회복」</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 회사의 전망에서 가장 큰 숫자가 아직 안 들어 있음.
+  <b>확장 스위칭이 $165억에 거의 없다</b> 고 밝혔고,
+  확장 광학도 이전 전망의 두 배로 막 올라온 단계임.</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026-05-27 · 매트 머피 회장 겸 최고경영자 · 빌럼 메인체스 최고재무책임자 ·
+크리스 쿠프먼스 사장 겸 최고운영책임자 · 산디프 바라티 데이터센터 그룹 사장 ·
+아시시 사란 투자자관계 수석 부사장 · 애널리스트 10명 (질의응답 전 문항과 축어 전문은 부록)</p>
+
+<h3>엔비디아 협력 · 세 축</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>① 광학</td>
+  <td class="rel">「마벨은 오랫동안 DSP 와 TIA, 구동 IC의 핵심 공급사였고, 이제 이 관계를
+    넓혀 실리콘 포토닉스 기술에서 협업합니다. 이는 확장 네트워킹을 여는 핵심 요소가 될
+    것으로 봅니다」</td></tr>
+<tr class="hl"><td>② NV링크 퓨전</td>
+  <td class="rel">「이로써 마벨은 엔비디아 기반과 매끄럽게 이어지는 맞춤 칩과 네트워킹
+    반도체를 만들 수 있습니다. 이제 하이퍼스케일러는 자기 플랫폼 전반에서 맞춤과 상용 제품을
+    골라 섞을 온전한 유연함을 갖게 되며 선택이 넓어집니다. 마벨은 이 두 구조 사이를 잇는
+    다리를 남다르게 제공합니다」</td></tr>
+<tr><td>③ AI 무선 접속망</td>
+  <td class="rel">「기존 옥테온 기지국 프로세서를 개선해 엔비디아 그래픽처리장치와 곧장
+    함께 돌아가도록 … 통신 사업자가 5G 와 6G 무선 작업과 고성능 인공지능 응용을 같은
+    하드웨어에서 동시에 돌릴 수 있게 됩니다」</td></tr>
+<tr><td>투자</td>
+  <td class="rel"><b>「엔비디아의 협력과 투자에 깊이 감사드립니다」</b> ·
+    <b>주식 발행이 2분기 희석 주식수 증가에 반영됨</b>(셀레스티얼 AI·XConn 인수 주식과 함께)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 「XPU 대 GPU」라는 대립 구도가 섞이는 방향임.
+  맞춤 반도체 2위가 GPU 진영의 연결 규약에 직접 붙었고, 엔비디아가 투자까지 했음.</div>
+
+<h3>메모리 · CXL 채택을 밀어 올린 요인</h3>
+<ul class="blt">
+<li>「저희가 지나고 있는 메모리 국면을 둘러싼 걱정이 CXL 기반 설계의 채택을 더
+  이끌고 있다고 봅니다. 이 시점에 메모리 구조가 다음 세대 기반 배치를 어떻게 생각하느냐에
+  본질적이고 결정적이라는 것은 이제 비밀이 아닙니다」</li>
+<li><b>XPU 어태치의 수요 원인을 추론으로 특정했음</b> —
+  「수요가 계속 이전 전망을 웃돌고 특히 네트워크 카드와 CXL 메모리 어태치 쓰임에서
+  그렇습니다. 추론의 키-값 캐싱 요구가 커지는 것이 이끕니다」</li>
+<li>에이전트형 인공지능이 메모리 양을 늘린다고 밝혔음 —
+  「사용자 요청 하나가 … 대리자가 인공지능 모델에 여러 번 질의하게 만들 수 있습니다 …
+  이는 … 필요한 메모리 양도 크게 늘립니다」</li>
+<li><b>중앙처리장치 증가가 부품 수요로 이어짐</b> —
+  「중앙처리장치가 늘면 네트워크 카드와 PCIe 스위치, 리타이머가 더 필요하고,
+  중앙처리장치 중심 프런트엔드 망의 대역폭도 더 필요합니다」</li>
+<li><b>XPU 어태치 목표</b> — 「XPU 어태치라는 맞춤 항목만으로 앞으로 두어 해 안에
+  10억 달러 매출을 넘기는 것」</li>
+</ul>
+
+<h3>광학 기술 · 검증 이력을 무기로 내세움</h3>
+<ul class="blt">
+<li>「마벨은 지난 십 년 동안 자사 실리콘 포토닉스로 돌아가는 데이터센터 간 모듈을
+  100만 개 넘게 출하했습니다. 네 세대의 실리콘 포토닉스 배치에 걸쳐 150억 시간이 넘는
+  현장 자료를 쌓았고」</li>
+<li>「사실 저희에게는 검증된 기술이 있습니다. 발표 자료가 아닙니다. 개념이
+  아닙니다 … 224기가 서데스를 양산하고 있습니다. 다이 대 다이를 양산하고 있습니다.
+  여러 세대에 걸쳐 레티클 크기의 스위치를 높은 수율로 만들었습니다」</li>
+<li><b>폴라리톤 인수</b> — <b>플라즈모닉스 기반 실리콘 포토닉스</b> ·
+  「이미 1테라헤르츠를 넘는 플라즈모닉 변조기 대역폭을 보여 주었으며, 현재의 실리콘
+  포토닉스와 박막 리튬 니오베이트 기반 해법보다 최대 열 배 높습니다」 ·
+  <b>3.2테라비트와 그 너머로 확장</b></li>
+<li><b>변조 기술 세 갈래를 모두 보유</b> — <b>MZM · EAM · MRM</b> ·
+  마이크로LED 와 마이크로 수직공진 표면발광 레이저 도 투자 중 ·
+  <b>MRM 은 TSMC CoWoS 협업</b></li>
+<li><b>전략을 스스로 규정했음</b> —
+  「어떤 경우에는 여러 표준이나 여러 기술에 걸고 있는 것을 보시는 것입니다.
+  놓치고 싶지 않고, 적절한 때에 방향을 틀 것입니다」</li>
+</ul>
+
+<h3>⚠ 공급 확보 · 선급금과 다섯 해 전망</h3>
+<ul class="blt">
+<li>⚠ 「저희는 이 회계연도에 약 10억 달러의 선급금을 볼 것으로 보며 첫 지급은 2분기에
+  시작됩니다. 이 선급금은 앞으로의 자재 구매에 상계됩니다」</li>
+<li><b>방식</b> — 「소수의 핵심 공급사와 아주 긴밀한 관계를 쌓고, 저희가 필요한 것에
+  대한 다섯 해 전망을 주고, 그때그때 필요한 것을 맞추며, 말한 것을 지키는 것」</li>
+<li>⚠ <b>제약 환경에 대한 진단</b> —
+  「저는 2020년, 2021년부터 운영 쪽을 다뤄 왔는데, 그 뒤로 제약 없는 환경에 있어 본
+  적이 없다고 봅니다. 인공지능에 닿는 모든 것이 사실상 이것이 시작된 뒤로 계속 제약을
+  받아 왔습니다」</li>
+</ul>
+
+<h3>질의응답 전 문항 · 애널리스트 10명</h3>
+
+<h3>비벡 아리아 (뱅크오브아메리카 증권)</h3>
+<div class="qa"><div class="q">Q1. 맞춤 XPU 가 <b>FY2029 $100억</b> 궤도인지, 그 큰 고객 과제를 언제 더 말할 수 있는지.</div>
+<div class="a">(머피 CEO) <b>「제대로 들으셨습니다」</b>.
+  근거를 되짚었음 — 2024년 4월 장기 목표(참여 가능 시장의 20% 기준 약 $80억) → 2025년 6월
+  맞춤 반도체 행사에서 참여 가능 시장 $550억으로 커져 $110억 언저리.
+  「두 해 전에는 아주 가파른 언덕으로 보였습니다. 저희는 분명히 거기서 진전을
+  내고 있습니다」.
+  ⚠ 새 과제 비중은 「내년에 저희가 보는 맞춤 사업 성장 전체의 여전히 약 3분의 1」 ·
+  ⚠ <b>독점 여부에는 답하지 않았음</b>.</div></div>
+
+<h3>할런 서 (JP모건)</h3>
+<div class="qa"><div class="q">Q2. <b>SRAM 기반 XPU 오프로드</b> 에 관심이 커지는지, 설계 수주가 있는지.</div>
+<div class="a">(머피 CEO) 「저희 업계 최고 수준의 SRAM 설계 능력과 지식재산에 대한 별도 발표를
+  통째로 했습니다」(2025년 6월) ·
+  유산은 「아베라 인수, 그리고 그 이전에 팀이 글로벌파운드리스와 IBM에 있던 때까지」.
+  「그것이 저희가 XPU 어태치에서 설계를 따내는 이유의 하나입니다」.
+  ⚠ <b>구체적 수주 건은 밝히지 않았음</b>.
+  더 큰 전략은 「고급 패키징부터 업계 최고 수준의 고속 입출력 … 제조 전문성과
+  생산능력 활용까지 온전한 해법 묶음」.</div></div>
+
+<h3>티머시 아르쿠리 (UBS)</h3>
+<div class="qa"><div class="q">Q3. <b>고객 기반의 폭</b> 이 어떤지, 연산 참여 가능 시장 진입이 전망에 들어 있는지.</div>
+<div class="a">(머피 CEO) 「저희는 모든 미국 하이퍼스케일러에 걸쳐 맞춤 협력을 하고 있고
+  한동안 그래 왔습니다」.
+  전망의 성격을 못 박았음 — 「모두 이미 따내고 잠근 설계를 바탕으로 한 것」 이며
+  새 수주는 <b>「보험 증서처럼 생각해 주십시오」</b>.
+  최근 변화를 짚었음 — 「지난 여섯 달쯤에 꽤 뚜렷했던 것은 저희 고속 입출력의 성능,
+  서데스 성능, 다이 대 다이 … 이 정도 성능 통합을 이 수준으로 할 수 있는 것이 정말 저희와
+  아마 몇 곳뿐이라는 것을 사람들이 깨닫고 있다고 봅니다」.</div></div>
+
+<h3>마이클 츠베타노프 (웰스파고 · 에런 레이커스 대신)</h3>
+<div class="qa"><div class="q">Q4. 새로 따낸 <b>맞춤 소켓</b> 의 종류를 설명해 달라.</div>
+<div class="a">(머피 CEO) ⚠ <b>「지금은 추가로 드릴 자세한 내용이 없습니다」</b>.
+  대신 파이프라인의 변화를 밝혔음 —
+  「지난 6월에 저희가 펼쳐 놓은 50건 남짓의 기회 … 그 기회 파이프라인은 소켓 수로도,
+  덧붙이면 금액으로도 계속 커지고 있습니다. 한 해 전에 본 모든 과제가 한 해 뒤에 보면 더
+  큽니다」.</div></div>
+
+<h3>블레인 커티스 (제프리스)</h3>
+<div class="qa"><div class="q">Q5. 가속기 옆에 붙는 <b>CXL 기회</b> 가 얼마나 실질적인지, 가속기당 콘텐츠는.</div>
+<div class="a">(머피 CEO) <b>메모리 국면이 채택을 밀고 있다고 밝혔음</b> —
+  「메모리 국면을 둘러싼 걱정이 CXL 기반 설계의 채택을 더 이끌고 있다고 봅니다 …
+  메모리 구조가 … 본질적이고 결정적이라는 것은 이제 비밀이 아닙니다」.
+  성장 요인 셋 — 설비투자 · 메모리 문제에 따른 침투 상승 · 추론으로의 이동.
+  ⚠ <b>가속기당 콘텐츠 수치는 주지 않았음</b>.</div></div>
+
+<h3>크리스 카소 (울프 리서치)</h3>
+<div class="qa"><div class="q">Q6. <b>생산능력 제약</b> 을 어떻게 다루는지, 전망 상향이 공급 확보 때문인지 고객 전망에 대한 확신 때문인지.</div>
+<div class="a">(쿠프먼스 COO) 「2020년, 2021년부터 … 그 뒤로 제약 없는 환경에 있어 본 적이
+  없다고 봅니다」.
+  방식은 「소수의 핵심 공급사와 … 다섯 해 전망을 주고 … 말한 것을 지키는 것」
+  이며 「저희 전망을 자신과 현금으로 뒷받침하려고 공급사에 내는 선급금」.
+  ⚠ <b>두 원인 가운데 어느 쪽인지는 가르지 않았음</b>.</div></div>
+
+<h3>로스 시모어 (도이체방크)</h3>
+<div class="qa"><div class="q">Q7. 인터커넥트 성장이 <b>30% → 50% → 70%</b> 로 빨라졌는데 내년에 느려진다고 보는 것이 보수적인 것인지.</div>
+<div class="a">(머피 CEO) <b>사실상 보수적」임을 인정했음</b> —
+  「아래에서부터 모형을 쌓기 시작하시면 위쪽으로 치우칠 여지가 많다는 것을 분명히
+  보실 수 있습니다」.
+  근거로 1.6테라비트 콘텐츠 상승 · 데이터센터 간 연결 증산 · 리타이머·능동 전기 케이블 ·
+  확장 광학 약 $3억 을 들었음.
+  「이것은 저희에게 큰 성장 주기의 시작 같은 것입니다 … 선택지가 많다」.</div></div>
+
+<h3>토레 스반베리 (스티펠)</h3>
+<div class="qa"><div class="q">Q8. <b>확장 인터커넥트</b> 에서 지난 몇 달 동안 놀란 것과 상승 여지가 큰 제품.</div>
+<div class="a">(머피 CEO) 셀레스티얼 통합을 <b>「그야말로 만루 홈런」</b> 이라고 표현했음.
+  강점을 <b>처음부터 끝까지</b> 로 규정 —
+  「XPU 에서 스위치까지, 고객이 그릴 수 있는 어떤 종류의 접속이나 광·구리 연결이든
+  담아 … 최적화할 수 있습니다」.
+  이유는 「이 1세대에서는 이 해법을 양끝에서 맞춰야 하며, XPU 가 스위치 쪽과 같은
+  포토닉 요소를 통합하기를 원하게 됩니다」.
+  현재 단계는 「이것은 1세대, 원점 같은 것입니다. 갈 길이 많이 남았습니다」.</div></div>
+
+<h3>스리니 파주리 (RBC 캐피털 마켓)</h3>
+<div class="qa"><div class="q">Q9. <b>확장 스위칭</b> 이 더 큰 시장일 수 있는데 2028년 이후를 어떻게 보는지.</div>
+<div class="a">(머피 CEO) 확산 쪽 이력을 먼저 들었음 —
+  「다섯 해 전 이노비움 팀을 들여왔을 때 … 사실상 매출이 없거나 아주 적은 회사였고
+  … $1억~1.5억 매출에 대한 시야였다는 것을 생각하면, 내년에 10억 달러 매출에 대한 시야를
+  갖는 것은 큰 이정표」.
+  <b>확장 쪽이 더 큰 기회라고 밝혔음</b> —
+  「시장 점유율이 아직 자리 잡히지 않았다는 점에서 더 큰 기회 … 판돈이 더 크다」.
+  「165억 달러 안에는 거의 없고, 없다고 보시면 됩니다 … 그것은 모두 앞에 놓여
+  있고 모두 상승 여지이며, 시간이 가면서 아주 뜻있을 수 있다고 봅니다」.</div></div>
+
+<h3>사이먼 리오폴드 (레이먼드 제임스)</h3>
+<div class="qa"><div class="q">Q10. 커스텀 두 배의 세 축 가운데 <b>어느 것이 가장 큰지</b>.</div>
+<div class="a">(머피 CEO) 「지난 분기에 … 3분의 1, 3분의 1, 3분의 1이었습니다. 지금도
+  대체로 같습니다」.
+  「그 모두가 커졌습니다 … 모든 것이 더 커지기를 바라고 있고 저희가 그렇게 할
+  것입니다」.
+  ⚠ 「올해를 지나면서 내년 양산 계획과 저희 배정을 잠그면 더 알게 될 것」.</div></div>
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>메모리 값이 CXL 을 밀어 올림</b> — 「메모리 국면을 둘러싼 걱정이 CXL 기반 설계의 채택을 더 이끌고 있다」.
+  값이 오르니 <b>메모리를 늘리는 대신 잘 나눠 쓰는 설계</b>로 간다는 뜻임.
+  국내 메모리 2社에는 <b>값 상승의 부산물이 커지는 축</b>이고, CXL 컨트롤러·모듈 쪽에는 새 자리임. <span class="to">→ ⑤ 첫째 축</span></li>
+<li><b>에이전트형 인공지능이 메모리 양 을 늘림</b> — 「필요한 메모리 양도 크게 늘립니다」.
+  뿌리는 <b>추론의 키-값 캐싱</b>이며 「수요가 계속 이전 전망을 웃돌고」 있다고 했음.
+  <b>값이 아니라 물량이 느는 근거</b>라 국내 메모리에 더 오래가는 축임. <span class="to">→ ⑤ 둘째 축</span></li>
+<li><b>광부품은 「이력이 자격」이라고 못 박음</b> — 「십 년」 · 모듈 「100만 개」 초과 출하 ·
+  「150억 시간」 현장 자료를 들며 「발표 자료가 아닙니다. 개념이 아닙니다」라고 했음.
+  ⚠ 국내 광모듈·부품에는 <b>기술이 아니라 검증 이력이 진입 장벽</b>이라는 경고임.
+  다만 확장 광학은 「1세대, 원점」이라 자리가 아직 정해지지 않았음. <span class="to">→ ⑤ 셋째 축</span></li>
+<li>강점을 「고급 패키징 + 고속 입출력 + 다이 대 다이」로 규정함 —
+  「이 정도 성능 통합을 이 수준으로 할 수 있는 것이 정말 저희와 아마 몇 곳뿐」.
+  맞춤 반도체가 늘수록 <b>고급 패키징 수요가 함께 늚</b>. 국내 후공정·기판에 우호적임. <span class="to">→ ⑤ 넷째 축</span></li>
+<li>⚠ 다만 이 회사는 클라우드 설비투자가 누그러지는 것을 전제로 깔았음 —
+  「클라우드 설비투자 성장률이 30%대로 누그러지는 것을 전제로 계획」.
+  엔비디아가 같은 분기에 말한 「상위 5개 hyperscaler 2027년 1조 3,000억 달러」와 어긋나 보임.
+  <b>어느 쪽 전제로 국내 전방을 잡을지가 갈림.</b> <span class="to">→ ⑤ 다섯째 축</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">⚠ <b>이 통화에 한국 기업 이름이 나오지 않았음</b>.
+다만 메모리와 CXL, 광부품 세 축이 국내에 직접 걸림</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th>방향</th><th class="rel">근거와 🔎 해석</th></tr></thead>
+<tbody>
+<tr class="hl"><td>CXL·메모리 확장</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">메모리 가격이 CXL 채택을 밀어 올린다는 두 번째 확인임 —
+    「메모리 국면을 둘러싼 걱정이 CXL 기반 설계의 채택을 더 이끌고 있다」.
+    아스테라랩스(08-04)의 진단이 이번에는 설계 수주와 매출 목표로 확인됐음
+    (XPU 어태치만으로 두어 해 안에 $10억 목표).
+    국내 메모리 2社에는 가격 상승의 부산물이 커지는 축임</td></tr>
+<tr class="hl"><td>메모리 물량</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">에이전트형 인공지능이 메모리 양을 늘린다고 못 박았음 —
+    <b>「필요한 메모리 양도 크게 늘립니다」</b>.
+    수요의 뿌리는 <b>추론의 키-값 캐싱</b> 이며,
+    「수요가 계속 이전 전망을 웃돌고 특히 네트워크 카드와 CXL 메모리 어태치 쓰임에서」.
+    마이크론(06-24)의 소캠·저전력 D램 확대와 같은 방향임</td></tr>
+<tr class="hl"><td>광부품</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel"><b>이 회사가 검증 이력을 진입 장벽으로 내세웠음</b> —
+    「십 년 … 모듈 100만 개 초과 출하 … 네 세대 … 150억 시간이 넘는 현장 자료」,
+    <b>「발표 자료가 아닙니다. 개념이 아닙니다」</b>.
+    ⚠ <b>국내 광모듈·부품에는 이력이 자격이라는 뜻임</b>.
+    다만 확장 광학은 「1세대, 원점」이라 자리가 아직 정해지지 않았음</td></tr>
+<tr><td>후공정·기판</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">강점을 고급 패키징 + 고속 입출력 + 다이 대 다이로 규정했음 —
+    「이 정도 성능 통합을 이 수준으로 할 수 있는 것이 정말 저희와 아마 몇 곳뿐」.
+    맞춤 반도체가 늘수록 고급 패키징 수요가 늘어나는 구조이며
+    브로드컴의 「다중 다이」 발언과 같은 방향임</td></tr>
+<tr><td>⚠ 설비투자 전제</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">⚠ 이 회사가 클라우드 설비투자 둔화를 전제로 깔았음 —
+    「클라우드 설비투자 성장률이 30%대로 누그러지는 것을 전제로 계획」.
+    ⚠ 엔비디아(08-26)의 상위 5개 하이퍼스케일러 설비투자 2027년 $1.3조와 어긋나 보임.
+    다만 마벨의 전망은 보수적 전제 위의 숫자라는 뜻이며 상향 여지가 있다는 신호임</td></tr>
+<tr><td>⚠ 경쟁 구도</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">⚠ <b>「XPU 대 GPU」 구도가 섞이는 방향임</b> —
+    NV링크 퓨전 통합으로 「맞춤과 상용 제품을 골라 섞을 온전한 유연함」.
+    국내 부품사에는 어느 진영에 붙느냐보다 양쪽에 다 들어가는지가 기준이 됨</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 국내에 가장 값진 것은 메모리 가격이 구조를 바꾼다는
+  두 번째 확인임.
+  비싼 메모리가 CXL 이라는 새 수요를 만들고 있고, 이번에는 설계 수주로 나타났음.</div>
+<p class="note">⚠ 다만 클라우드 설비투자 30%대 둔화 전제를 함께 봐야 함 —
+  이 회사의 $165억 전망은 그 전제 위의 숫자임.
+  엔비디아·브로드컴의 전망과 견주면 가장 보수적인 전제이며, 그만큼 상향 여지가 큼.
+  ⚠ 세 회사가 클라우드 설비투자를 서로 다르게 보고 있다는 사실 자체가 이번 라운드의 정보임.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">⚠ 회사 강조 지표는 <b>비회계기준</b> 임 · <b>회계기준과 함께 제시했음</b></p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="196" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.4Q</text><rect x="175" y="84.39733333333334" width="42" height="171.60266666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="196" y="79.39733333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,219</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.1Q</text><rect x="439" y="69.00799999999998" width="42" height="186.99200000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="64.00799999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,418</text><text x="724" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.2Q(E)</text><rect x="703" y="47.19999999999999" width="42" height="208.8" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="724" y="42.19999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,700</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="182.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="105.33333333333334" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="196,56.093333333333334 460,54.54666666666665 724,52.613333333333316" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="196" cy="56.093333333333334" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="54.54666666666665" r="3.5" fill="#fbbf24"></circle><circle cx="724" cy="52.613333333333316" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 분기 매출, 선은 매출총이익률(우축)</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">FY2027 2분기</th><th class="rel">연간</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td>
+  <td class="rel"><b>$27억 ±5%</b> — 직전 분기 <b>+12%</b> · 전년 <b>+35%</b></td>
+  <td class="rel"><b>FY2027 거의 $115억</b>(약 +40%) ·
+    <b>FY2028 약 $165억</b>(약 +45%)</td></tr>
+<tr><td>매출총이익률</td>
+  <td class="rel">회계기준 <b>52.1~53.1%</b> · 비회계기준 <b>58.25~59.25%</b></td>
+  <td class="rel">⚠ 「전체 매출 수준과 제품 구성이 핵심 결정 요인」</td></tr>
+<tr><td>영업비용</td>
+  <td class="rel">회계기준 <b>약 $9.6억</b> · 비회계기준 <b>약 $6억</b></td>
+  <td class="rel">FY2027 비회계기준 <b>약 $24.5억</b> ·
+    <b>FY2028 10%대 중후반 성장</b>(매출 +45% 대비)</td></tr>
+<tr class="hl"><td>영업이익률</td>
+  <td class="rel">—</td>
+  <td class="rel">FY2028을 지나면서 목표 모형 38~40%의 상단에 이를 것</td></tr>
+<tr><td>주당순이익</td>
+  <td class="rel">회계기준 <b>$0.32~0.42</b> · 비회계기준 <b>$0.88~0.98</b></td>
+  <td class="rel">—</td></tr>
+<tr><td>세율 · 주식수</td>
+  <td class="rel">비회계기준 세율 <b>11%</b> · 희석 <b>9.15억 주</b></td>
+  <td class="rel">⚠ 증가는 셀레스티얼 AI·XConn 인수 주식 + 엔비디아 투자 주식</td></tr>
+<tr><td>⚠ 선급금</td>
+  <td class="rel">⚠ <b>2분기부터 지급 시작</b></td>
+  <td class="rel">⚠ <b>이 회계연도에 약 $10억</b> — 앞으로의 자재 구매에 상계</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>분기별 궤적 · 이전 전망보다 한 분기 앞당김</h3>
+<ul class="blt">
+<li>「이제 저희는 2분기 매출이 직전 분기 대비 두 자릿수로 자란다고 안내하며,
+  3분기와 4분기도 직전 분기 대비 최소 10%씩 자랄 것으로 봅니다」</li>
+<li>「그 결과 이제 3분기에 분기 매출 30억 달러를 볼 것으로 보며 이전 전망보다
+  한 분기 앞당겨진 것입니다」</li>
+<li>「4분기에 약 50%에 이를 것으로 계속 봅니다」(전년 대비 성장률)</li>
+</ul>
+
+<div class="judge">💡 <b>핵심 판단</b> — 영업비용 증가율(10%대 중후반)이 매출 증가율(45%)의 3분의 1 남짓임.
+  그래서 회사가 목표 영업이익률의 상단을 이야기할 수 있는 구조임.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>확장 스위칭</b> — $165억 밖에 있는 이 사업이 숫자로 들어오는지.</li>
+<li><b>CXL</b> — XPU 어태치 $10억 목표의 진도와 메모리 국면과의 연동.</li>
+<li><b>엔비디아 협력</b> — <b>NV링크 퓨전 기반 첫 설계 수주가 나오는지</b>.</li>
+<li><b>인터커넥트</b> — <b>+70%가 더 올라가는지</b>(회사가 상향 여지를 시사했음).</li>
+<li><b>회계기준 이익</b> — 2분기에 $0.32~0.42로 실제 정상화되는지.</li>
+<li><b>확장 광학</b> — <b>약 $3억 전망이 다시 올라가는지</b>.</li>
+<li><b>새 최상위 XPU</b> — <b>양산 증산이 일정대로 가는지</b>.</li>
+<li>⚠ <b>선급금</b> — $10억이 실제로 집행되고 현금흐름에 어떻게 걸리는지.</li>
+<li>⚠ <b>클라우드 설비투자</b> — <b>30%대 둔화 전제가 유지되는지 상향되는지</b>.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-05-27 「마벨 2027 회계연도 1분기 실적 통화」 전문.
+  <b>매트 머피 회장 겸 최고경영자</b>, <b>빌럼 메인체스 최고재무책임자</b>,
+  <b>크리스 쿠프먼스 사장 겸 최고운영책임자</b>, <b>산디프 바라티 데이터센터 그룹 사장</b>,
+  <b>아시시 사란 투자자관계 수석 부사장</b>. 애널리스트 10명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음.
+  <b>1월 결산</b> 이라 <b>FY2027 1분기는 2026년 2~4월</b> 임</li>
+<li><b>제약</b>: ① ⚠ 회계기준 순이익·주당순이익이 인수 회계와 세무 항목으로 크게 흔들림 —
+  <b>FY26.3Q $1,901백만</b>(일회성)과 <b>FY27.1Q $35백만</b>(매수 회계)이 대표적이며
+  <b>시계열을 그대로 이어 읽으면 안 됨</b>.
+  ② ⚠ <b>회사 강조 지표는 비회계기준</b> 이며 영업이익률 <b>35% 대 14.5%</b> 로 크게 다름.
+  ③ ⚠ <b>새 최상위 XPU 고객의 이름을 밝히지 않았음</b> · <b>독점 여부에도 답하지 않았음</b>.
+  ④ ⚠ 새로 따낸 맞춤 소켓의 종류와 건수를 밝히지 않았음.
+  ⑤ ⚠ <b>가속기당 CXL 콘텐츠 수치를 주지 않았음</b>.
+  ⑥ ⚠ 엔비디아 투자의 금액과 지분율을 이 통화에서 밝히지 않았음.
+  ⑦ ⚠ <b>확장 스위칭이 $165억 전망 밖</b> 이라 <b>전망과 기회가 다른 층위에 있음</b>.
+  ⑧ ⚠ 전망 상향이 공급 확보 때문인지 고객 전망 확신 때문인지 가르지 않았음.
+  ⑨ ⚠ 클라우드 설비투자 30%대 둔화는 회사의 전제이며 실측이 아님.
+  ⑩ ⚠ 셀레스티얼 AI 해법을 채택한 최상위 하이퍼스케일러의 이름을 밝히지 않았음.
+  ⑪ <b>컨센서스 수치를 확보하지 못했음</b>.
+  ⑫ ⚠ <b>이 통화에 한국 기업 이름이 나오지 않았음</b> — ⑤ 는 간접 추론임</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 마벨 테크놀로지 2027 회계연도 1분기 컨퍼런스콜 — 2026년 5월 27일</p>
+<p>사회자: 이 행사는 녹음되고 있음을 알려 드립니다. 이제 투자자관계 수석 부사장 아시시 사란 님께 넘기겠습니다. 시작하셔도 좋습니다.</p>
+<p>아시시 사란: 고맙습니다. 여러분, 안녕하십니까. 마벨 2027 회계연도 1분기 실적 통화에 오신 것을 환영합니다.</p>
+<p>오늘 저와 함께하는 분은 회장 겸 최고경영자 매트 머피, 최고재무책임자 빌럼 메인체스, 사장 겸 최고운영책임자 크리스 쿠프먼스, 그리고 데이터센터 그룹 사장 산디프 바라티입니다.</p>
+<p>오늘 하는 말씀 가운데 일부는 미래 예측 진술이며, 실제 결과가 경영진의 현재 기대와 크게 다를 수 있는 상당한 위험과 불확실성을 안고 있음을 알려 드립니다. 오늘 증권거래위원회에 제출하고 웹사이트에 올린 실적 보도자료, 그리고 최근 수시·연간·분기 보고서를 비롯한 제출 서류의 주의 문구와 위험 요인을 살펴봐 주십시오. 저희는 미래 예측 진술을 갱신할 뜻이 없습니다.</p>
+<p>오늘 통화에서 일부 비회계기준 재무 지표를 다룹니다. 회계기준과 비회계기준의 대조는 실적 보도자료에 있습니다.</p>
+<p>그럼 이번 분기에 대한 말씀을 위해 매트에게 넘기겠습니다.</p>
+<p>매트 머피: 아시시, 고맙습니다. 여러분, 안녕하십니까.</p>
+<p>2027 회계연도 1분기에 마벨은 사상 최고인 24억 1,800만 달러의 매출을 냈으며 직전 분기 대비 9%, 전년 대비 28% 성장했습니다. 매출이 전망 중간값을 넘어섰고, 그 결과 비회계기준 주당순이익 0.80달러가 전망 중간값을 0.01달러 앞질렀습니다.</p>
+<p>저희는 데이터센터 묶음 전체에서 강한 수요와 남다른 수주를 보고 있습니다. 이 튼튼한 수요는 2027 회계연도 2분기 전망에 나타나며, 전사 매출이 중간값 기준으로 직전 분기 대비 12%, 전년 대비 35% 자라 27억 달러가 될 것으로 봅니다.</p>
+<p>지난 분기 실적 통화에서 저희는 2분기부터 2027 회계연도 내내 분기 매출 성장이 직전 분기 대비 한 자릿수 후반 범위로 갈 것이고, 회계연도를 마치는 4분기 매출이 약 30억 달러가 될 것이라고 말씀드렸습니다. 이제 저희는 2분기 매출이 직전 분기 대비 두 자릿수로 자란다고 안내하며, 3분기와 4분기도 직전 분기 대비 최소 10%씩 자랄 것으로 봅니다. 그 결과 이제 3분기에 분기 매출 30억 달러를 볼 것으로 보며 이전 전망보다 한 분기 앞당겨진 것입니다.</p>
+<p>또 2027 회계연도 내내 분기마다 전년 대비 성장률이 빨라져 4분기에 약 50%에 이를 것으로 계속 봅니다.</p>
+<p>그 결과 이제 마벨 테크놀로지의 2027 회계연도 전체 매출이 전년 대비 약 40% 자라 거의 115억 달러가 될 것으로 봅니다. 매출 전망 상향은 계속 데이터센터 사업이 이끌고 있으며, 이 회계연도에 약 50% 자랄 것으로 봅니다. 특히 인터커넥트 사업이 전년 대비 70% 넘게 자랄 것으로 보며, 이전에 보던 50% 성장을 크게 웃돕니다. 인터커넥트 사업에 대해서는 오늘 통화 뒤에서 더 설명드리겠습니다.</p>
+<p>통신 및 기타 최종시장에 대해서는 2027 회계연도에 약 10% 매출 성장을 계속 봅니다.</p>
+<p>2028 회계연도를 내다보면, 저희는 클라우드 설비투자 성장률이 30%대로 누그러지는 것을 전제로 계획하고 있습니다만, 마벨의 데이터센터 매출은 계속 강하게 자랄 것으로 봅니다. 인터커넥트 사업은 확산 네트워킹에서 나오는 강한 1.6테라비트 수요와, 확장 및 데이터센터 간 네트워킹의 더 뜻있는 기여를 담아 클라우드 설비투자 성장을 계속 앞지를 것으로 봅니다. 이제 저희는 맞춤 사업이 2028 회계연도에 전년 대비 두 배가 넘게 자랄 것으로 보며 이전 전망보다 높습니다. 이더넷 스위칭 사업도 계속 증산될 것으로 봅니다.</p>
+<p>그 결과 2028 회계연도 데이터센터 매출이 전년 대비 약 55% 자라 2027 회계연도 전망 성장률보다 빨라질 것으로 봅니다. 통신 최종시장은 2028 회계연도에 한 자릿수 초반의 매출 성장을 계속 보며 이전 시각과 같습니다.</p>
+<p>모두 합쳐 이제 전사 매출이 2028 회계연도에 약 45% 자랄 것으로 보며, 더 높아진 2027 회계연도 기반 위에서입니다. 그 결과 이제 마벨의 2028 회계연도 매출이 약 165억 달러에 이를 것으로 보며, 지난 분기 실적 통화에서 드린 전망보다 약 15억 달러 높습니다. 이 전망은 오늘 저희가 보고 있는 수요 흐름과 이미 실행 중인 과제로 뒷받침됩니다.</p>
+<p>공급을 확보하려는 저희 투자가 결실을 맺어 분기마다 사업 규모를 키울 수 있게 하고 있습니다. 회계연도를 지나면서 저희는 고객이 인공지능 기반에 적극적으로 계속 투자하는 가운데 그들과 긴밀히 발을 맞출 것으로 봅니다.</p>
+<p>이제 저희가 알린 엔비디아와의 협력 확대로 넘어가겠습니다. 이는 인공지능을 키우는 데 고속 연결과 광 인터커넥트, 가속 기반이 갈수록 중요해지는 것을 보여 줍니다. 이 협업은 마벨의 맞춤 반도체와 광 네트워킹 능력을 방대한 엔비디아 생태계에 곧장 이어, 규모를 키울 수 있고 대단히 효율적인 인공지능 데이터센터와 통신망을 짓도록 돕습니다.</p>
+<p>이 알림에는 세 기둥이 있습니다.</p>
+<p>첫째는 광학 협력입니다. 마벨은 오랫동안 DSP 와 TIA, 구동 IC의 핵심 공급사였고, 이제 이 관계를 넓혀 실리콘 포토닉스 기술에서 협업합니다. 이는 확장 네트워킹을 여는 핵심 요소가 될 것으로 봅니다.</p>
+<p>둘째는 NV링크 퓨전 통합입니다. 이로써 마벨은 엔비디아 기반과 매끄럽게 이어지는 맞춤 칩과 네트워킹 반도체를 만들 수 있습니다. 이제 하이퍼스케일러는 자기 플랫폼 전반에서 맞춤과 상용 제품을 골라 섞을 온전한 유연함을 갖게 되며 선택이 넓어집니다. 마벨은 이 두 구조 사이를 잇는 다리를 남다르게 제공합니다. 저희는 이것이 앞으로 마벨과 엔비디아 모두에게 새 시장 기회를 만들 것으로 봅니다.</p>
+<p>셋째는 인공지능 무선 접속망입니다. 마벨은 기존 옥테온 기지국 프로세서를 개선해 엔비디아 그래픽처리장치와 곧장 함께 돌아가도록 하며, 인공지능과 무선 기반을 하나의 소프트웨어 정의 연산 플랫폼에 통합합니다. 이로써 통신 사업자가 5G 와 6G 무선 작업과 고성능 인공지능 응용을 같은 하드웨어에서 동시에 돌릴 수 있게 됩니다.</p>
+<p>알린 뒤로 두 팀이 곧바로 달리기 시작했고, 이 협업의 이득을 실현하려고 긴밀히 함께 일하고 있습니다. 엔비디아의 협력과 투자에 깊이 감사드립니다.</p>
+<p>이제 현재 사업을 데이터센터부터 더 설명드리겠습니다.</p>
+<p>데이터센터 최종시장에서 저희는 1분기 사상 최고인 18억 3,000만 달러의 매출을 냈으며 직전 분기 대비 11%, 전년 대비 27% 성장입니다. 광 인터커넥트와 맞춤 반도체, 스위칭을 비롯한 여러 제품군에서 직전 분기 대비, 전년 대비 성장을 이뤘습니다. 2분기를 내다보면 데이터센터 매출 성장이 직전 분기 대비 10%대 중후반으로, 전년 대비 40%대 중반으로 빨라질 것으로 봅니다.</p>
+<p>인터커넥트와 스위칭을 비롯한 저희 네트워킹 제품이 강한 매출 성장을 이끌고 있으며, 인공지능 기반의 새 세대마다 네트워킹이 갈수록 결정적이 되고 있기 때문입니다. 생성형 인공지능의 이른 단계에서는 연산과 메모리 병목을 푸는 데 초점이 있었습니다. 추론 모델과 전문가 혼합 같은 더 복잡한 구조가 배치되기 시작하면서 네트워킹의 역할이 크게 중요해졌고, 오늘 저희가 확산 네트워킹 제품에서 보는 수요 증가의 핵심 축이 되었습니다.</p>
+<p>앞에 온전히 놓여 있는 것은 확장 네트워크의 거대한 확대입니다. 이 영역이 크게 커지면서 높은 라딕스와 낮은 지연의 스위치, 그리고 고대역 광 인터커넥트가 필요합니다. 여기에 더해 이 새 인공지능 모델은 메모리 구조에서도 혁신을 이끌고 있으며, 저희 XPU 어태치 사업에 이득이 될 것으로 봅니다.</p>
+<p>에이전트형 인공지능의 등장이 저희 확산, 확장, XPU 어태치 사업의 수요를 더 크게 밀어 올릴 것으로 봅니다. 에이전트형 인공지능에서는 사용자 요청 하나가, 전통적인 단발 추론처럼 한 번이 아니라 대리자가 인공지능 모델에 여러 번 질의하게 만들 수 있습니다. 이 질의는 하나의 일을 끝내려고 인공지능 묶음의 서로 다른 부분으로 보내질 수도 있습니다. 이는 아주 낮은 지연으로 더 먼 거리에 걸쳐 전송되고 교환되어야 하는 자료 양을 크게 늘리며, 필요한 메모리 양도 크게 늘립니다.</p>
+<p>에이전트형 인공지능은 인공지능 기반에 배치되는 중앙처리장치 수도 크게 늘릴 것으로 봅니다. 중앙처리장치가 늘면 네트워크 카드와 PCIe 스위치, 리타이머가 더 필요하고, 중앙처리장치 중심 프런트엔드 망의 대역폭도 더 필요합니다. 그 결과 에이전트형 인공지능이 저희 인터커넥트와 스위칭, XPU 어태치 사업에 또 하나의 큰 순풍이 될 수 있다고 봅니다.</p>
+<p>광학이 데이터센터 연결의 앞날이라는 것이 갈수록 분명해지고 있으며, 저희는 이 빠르게 커지는 시장에서 선도를 넓히려고 기술 플랫폼에 적극적으로 계속 투자하고 있습니다. 가장 최근에 더한 것은 폴라리톤 인수입니다. 고속 저전력 플라즈모닉스 기반 실리콘 포토닉스 소자 개발사입니다. 플라즈모닉스는 변조기 대역폭을 크게 높여 전통적인 실리콘 포토닉스보다 뜻있는 이점을 주며, 이는 더 빠른 광 전송 속도를 받치는 데 결정적입니다. 폴라리톤은 이미 1테라헤르츠를 넘는 플라즈모닉 변조기 대역폭을 보여 주었으며, 현재의 실리콘 포토닉스와 박막 리튬 니오베이트 기반 해법보다 최대 열 배 높습니다. 저희는 이 돌파 기술을 데이터센터 간 연결과 코히런트 라이트 로드맵에 넣어 기술 플랫폼을 3.2테라비트와 그 너머로 넓히게 되어 설렙니다.</p>
+<p>이제 가까운 앞날로 돌아와 기존 데이터센터 사업과 새 성장 과제 전반의 흐름을 말씀드리겠습니다. 인터커넥트, 스위칭, 맞춤 셋으로 나눠 말씀드리겠습니다.</p>
+<p>인터커넥트부터 시작하겠습니다. 데이터센터 사업에서 가장 큰 부분입니다. 저희 인터커넥트 제품 수요가 계속 빨라지고 있고, 그 결과 이 사업의 2027 회계연도 매출 성장 기대를 전년 대비 70% 초과로 올렸습니다. 인터커넥트는 오늘 드린 더 높은 2028 회계연도 전사 매출 전망의 주된 축이기도 합니다.</p>
+<p>저희는 확산과 데이터센터 간, 확장 네트워킹을 아우르는 업계에서 가장 넓은 고속 연결 해법 묶음에서 선도 위치의 덕을 보고 있습니다.</p>
+<p>확산 PAM 영역에서는 800기가 제품 수요가 계속 튼튼해지고 있고, 레인당 200기가의 1.6테라비트 해법이 2026 회계연도 하반기 양산 출시 뒤 이 회계연도에 빠르게 증산되고 있습니다. 1.6테라비트 매출이 2028 회계연도에 또 한 번 크게 올라설 것으로 봅니다. 저희는 잇따른 PAM4 세대에서 유지해 온 시장 최초 속도의 덕을 계속 보고 있습니다. 2025년 4월 광섬유 컨퍼런스에서 처음 보여 준 레인당 400기가 기술로 다음 PAM4 세대에서도 선도를 지킬 것으로 봅니다.</p>
+<p>DSP 영역에 더해 저희는 광대역과 아날로그, TIA, 구동 IC에서도 만만찮은 자리를 쌓았습니다. 이 사업이 빠르게 커지고 있으며, TIA 와 구동 IC의 분기 매출이 앞으로 몇 분기 안에 연 환산 10억 달러를 넘을 것으로 봅니다.</p>
+<p>전통적인 PAM 해법보다 더 먼 거리를 요구하는 캠퍼스 전체 데이터센터 구조를 받치기 위해 저희는 코히런트 라이트 제품을 시장에 처음 내놓았습니다. 이 해법은 전통적인 코히런트 DSP 대비 대단히 낮은 전력 범위 안에서 2킬로미터에서 20킬로미터 구간에 최적화되어 있습니다. 시간이 가면서 속도가 계속 오르면 코히런트 라이트가 데이터센터 안으로 더 깊이 들어와, 더 짧은 거리를 위한 PAM 기반 해법을 보완할 것으로 봅니다. 저희는 이미 레인당 200기가의 1.6테라비트 코히런트 라이트 1세대 제품을 출하하기 시작했습니다. 이제 통합 맥섹 보안과 더 높은 속도 능력을 담은 차세대 코히런트 라이트 제품을 내놓고 있습니다.</p>
+<p>데이터센터 간 연결로 넘어가면, 이 시장은 데이터센터 간 네트워크의 등장이 이끄는 큰 구조 전환을 지나고 있으며, 앞으로 여러 해 동안 착탈식 데이터센터 간 모듈의 기회를 크게 넓힐 것으로 봅니다.</p>
+<p>마벨은 착탈식 데이터센터 간 연결 시장을 처음 열었습니다. 원래 쓰임은 하이퍼스케일러가 착탈식 모듈로 거점 간 연결의 공중망 회선을 대체하는 것이었고, 데이터센터 사이 트래픽은 주로 전통적인 프런트엔드 망에서 나왔습니다. 이는 마벨에 아주 성공적인 사업이 되었고, 오늘 저희는 미국 5대 하이퍼스케일러 모두에 데이터센터 간 해법을 출하합니다.</p>
+<p>지금 바뀌고 있는 것은 훨씬 큰 인공지능 묶음을 지으려는 흐름이며, 전력과 공간 제약 때문에 갈수록 여러 데이터센터에 걸쳐야 합니다. 이런 구조에서는 백엔드 인공지능 망도 데이터센터 사이로 뻗어야 하며, 인공지능 작업 처리 동안 XPU 사이로 엄청난 양의 자료가 계속 오가는 데이터센터 간 쓰임이 생깁니다. 이 망의 총 대역폭 요구는 현재 프런트엔드 데이터센터 간 망의 열 배가 넘을 것으로 전망됩니다.</p>
+<p>그 결과 업계 전망은 착탈식 데이터센터 간 참여 가능 시장이 빠르게 오르는 속도와 통합 맥섹 보안을 비롯한 기능 복잡도 상승으로 크게 자랄 것으로 봅니다. 오늘 전통적인 데이터센터 간 망은 주로 400기가 해법을 쓰고 800기가로 넘어가는 중이지만, 데이터센터 간 구조는 1.6테라비트 연결을 빠르게 채택할 것으로 봅니다.</p>
+<p>마벨은 올해 초 알린 새 2나노 코히런트 DSP 로 돌아가는 업계 최초의 보안 1.6테라비트 ZR 및 ZR+ 데이터센터 간 모듈로 이 전환을 이끌 아주 좋은 자리에 있습니다. 이 모듈은 올해 샘플링을 시작할 것으로 봅니다.</p>
+<p>저희 선도 위치가 데이터센터 간 모듈 사업의 강한 매출 흐름으로 옮겨지고 있으며, 2028 회계연도에 연 환산 10억 달러의 시야를 갖게 되었습니다. 이는 그 사업이 약 5억 달러 매출을 낸 2026 회계연도의 대략 두 배입니다. 데이터센터 간 배치가 시장에서 더 큰 부분이 되면 이 사업의 성장이 더 빨라질 것으로 봅니다.</p>
+<p>이제 확장 광학으로 넘어가겠습니다. 확장 인터커넥트는 인공지능 기반에서 떠오르는 가장 새롭고 전략적으로 가장 중요한 기회의 하나입니다. 마벨은 MZM 과 EAM, MRM 이라는 세 주류 변조 기술을 모두 아우르는 넓은 실리콘 포토닉스 플랫폼으로 근접 광학과 코패키지 광학 구현을 모두 가능하게 하는 남다른 자리에 있으며, 시장을 선도하는 광대역 아날로그 TIA 와 구동 IC가 온전히 받칩니다. 저희는 마이크로LED 와 마이크로 수직공진 표면발광 레이저 기반 해법 같은 떠오르는 접근에도 투자하고 있습니다.</p>
+<p>마벨은 지난 십 년 동안 자사 실리콘 포토닉스로 돌아가는 데이터센터 간 모듈을 100만 개 넘게 출하했습니다. 네 세대의 실리콘 포토닉스 배치에 걸쳐 150억 시간이 넘는 현장 자료를 쌓았고 세계 최고 수준의 신뢰성을 보여 주었습니다. 저희는 이 경험을 실리콘 포토닉스 기반 라이트 엔진 개발에 활용했으며, 근접 광학과 코패키지 광학 구현을 위한 3세대 6.4테라비트 라이트 엔진으로 여러 최상위 고객과 깊이 협력하고 있습니다.</p>
+<p>셀레스티얼 AI 인수로 EAM 변조기와 업계 선도의 저전력 아날로그 서데스를 비롯한 포토닉 패브릭 기술을 더했습니다. 이 해법은 이미 한 최상위 하이퍼스케일러의 차세대 XPU 확장 네트워크에 채택되었습니다. 마벨 엔지니어링과 운영 조직의 온 힘이 셀레스티얼의 1세대 칩렛을 대량 양산에 넣는 데 집중되어 있습니다.</p>
+<p>MRM 기반 확장 인터커넥트 해법에서도 큰 진전을 내고 있습니다. 지난해 MRM 소자 시연을 마쳤고 TSMC 의 CoWoS 플랫폼에서 긴밀히 협업을 이어 가고 있습니다.</p>
+<p>저희는 확장 인터커넥트가 여러 포토닉 기술과 구조가 함께 다룰 거대한 새 참여 가능 시장이라고 보며, 그 모두에서 선도를 세우려고 적극적으로 투자하고 있습니다. 여러 코패키지 광학과 근접 광학 협력에서 시장 채택이 빨라지는 것을 보고 있으며, 그 결과 저희 확장 광학 사업이 다음 회계연도에 크게 증산될 것으로 보고 매출이 이전 전망인 약 1억 5,000만 달러의 두 배가 넘을 것으로 봅니다. 그 이전 전망은 당시 셀레스티얼 AI 만을 바탕으로 한 것이었습니다.</p>
+<p>데이터센터 스위칭으로 넘어가면, 12.8테라비트에 대한 이어지는 수요와 차세대 51.2테라비트 스위치의 강한 증산의 덕을 계속 보고 있습니다. 51.2테라비트 플랫폼에 대해 기존 고객과 새 고객 모두에서 강한 협력을 보고 있으며, 새 100테라비트 플랫폼도 그렇습니다. 이 플랫폼은 업계 선도의 전력 효율과 낮은 지연을 낸다고 보며, 인공지능 기반에 갈수록 결정적인 속성입니다. 저희 엔지니어링 팀은 이미 200테라비트 이더넷 스위칭과 그 너머를 향한 로드맵을 실행하고 있습니다.</p>
+<p>이 흐름을 볼 때 2027 회계연도 확산 스위치 매출이 6억 달러를 넘어 2026 회계연도의 두 배가 될 것으로 보며, 지금은 이 사업이 2028 회계연도에 연 환산 10억 달러가 넘는 궤도로 보입니다.</p>
+<p>확장 스위칭은 떠오르는 시장이며 저희는 자체적으로도, XConn 인수를 통해서도 투자를 크게 늘렸습니다. 팀과 능력을 크게 넓혔습니다. 일부 고객은 현세대 확장 네트워킹에 PCIe 스위치를 배치하고 있습니다만, PCIe 의 라딕스와 대역폭 한계 때문에 목적에 맞게 지어진 큰 라딕스, 고대역의 UA링크와 ESUN, NV링크 해법으로 빠르게 옮겨 갈 것으로 봅니다.</p>
+<p>마벨은 자체 개발한 UA링크와 ESUN 스위치, 그리고 NV링크 퓨전을 둘러싼 엔비디아와의 확대된 협력을 통해 이 확장 규약을 모두 받칠 수 있는 남다른 자리에 있습니다. 저희는 확장 스위치 묶음에 대해 최상위 고객과 여러 협력을 진행하고 있습니다. 확장 참여 가능 시장의 크기를 볼 때 이 협력 하나하나가 생애 매출로 수십억 달러 기회를 뜻합니다. 저희는 큰 레티클 크기의 스위치 반도체를 개발해 온 수십 년의 폭넓은 경험과 업계 최고 수준의 자체 고성능 서데스 기술을 활용해 이 시장에서 대단히 좋은 자리에 있다고 봅니다.</p>
+<p>데이터센터의 몇 가지 추가 성장 기회를 말씀드리겠습니다. 능동 전기 케이블 시장에서 저희 골든 케이블 과제에 강한 관심을 보고 있으며, 이미 미국 최상위 하이퍼스케일러 세 곳에서 설계 수주를 확보했고 다른 고객도 여럿 있습니다. 리타이머 제품에서도 강한 반응을 보고 있습니다. 능동 전기 케이블과 리타이머 모두 지금 증산 중이며, 합산 매출이 2027 회계연도에 전년 대비 두 배가 넘게 자라고 2028 회계연도에도 빠르게 계속 자랄 것으로 봅니다.</p>
+<p>XConn 인수로 PCIe 와 CXL 스위치 해법도 묶음에 더했으며, PCIe 6세대와 CXL 3.1 해법에 강한 관심을 보고 있습니다. 마벨은 두 시장 모두에서 PCIe 스위치와 리타이머를 짝짓고, CXL 스위치와 메모리 확장기를 짝짓는 처음부터 끝까지의 온전한 해법과 참조 설계를 고객에게 줄 좋은 자리에 있습니다.</p>
+<p>이제 맞춤 사업으로 넘어가겠습니다. 맞춤 매출은 2027 회계연도에 전년 대비 20% 넘게 자랄 궤도에 있으며, 여러 세대에 걸쳐 여러 해 성장을 이끌 것으로 보는 대표 XPU 과제가 앞장서고 있습니다. CXL 과 네트워크 카드 제품을 비롯한 여러 XPU 어태치 과제도 2027 회계연도에 증산 중입니다.</p>
+<p>2028 회계연도를 내다보면 이제 맞춤 매출이 전년 대비 두 배가 넘게 자랄 것으로 보며 이전 전망보다 높습니다. 성장은 주로 세 가지가 이끌 것으로 봅니다. 첫째, 대표 XPU 를 비롯한 기존 맞춤 과제의 이어지는 성장입니다. 둘째, 열 개가 넘는 XPU 어태치 과제가 더 높은 양산 물량에 이르는 것이며, 수요가 계속 이전 전망을 웃돌고 특히 네트워크 카드와 CXL 메모리 어태치 쓰임에서 그렇습니다. 추론의 키-값 캐싱 요구가 커지는 것이 이끕니다. 셋째, 새 최상위 XPU 과제가 양산으로 증산되는 것입니다. 이 과제는 개발을 아주 잘 지나고 있으며, 다음 회계연도 전체에 대한 확정 요구가 이미 자리 잡혀 있습니다.</p>
+<p>지난 분기 이후 저희는 고객이 맞춤 반도체 채택을 계속 넓히면서 새 설계를 여럿 따냈습니다. 이 새 소켓은 대략 두 해의 통상 개발 주기를 지난 뒤 추가 매출에 보태기 시작할 것으로 봅니다.</p>
+<p>핵심 고객과의 맞춤 협력 수준은 여전히 유례가 없으며, 저희는 상당한 추가 기회의 넓은 묶음에 계속 깊이 관여하고 있습니다. 저희 맞춤 사업이 2029 회계연도에 100억 달러가 넘는 매출을 낸다는 목표 모형을 이룰 것에 계속 자신 있습니다.</p>
+<p>통신 및 기타 최종시장으로 넘어가면, 1분기 매출 5억 8,500만 달러를 냈으며 직전 분기 대비 3%, 전년 대비 29% 올랐습니다. 2분기에는 매출이 직전 분기 대비 한 자릿수 중반 범위로 줄고, 전년 대비로는 한 자릿수 후반 범위로 자랄 것으로 봅니다. 통신 및 기타 최종시장은 이제 고객의 재고 조정에서 대체로 회복했으며, 앞으로 이 최종시장 매출은 저희 기업 네트워킹과 통신사, 소비자 사업의 바탕 흐름을 대체로 반영할 것으로 봅니다.</p>
+<p>정리하면 저희 사업은 계속 빨라지고 있고 지난 몇 분기 동안 매출 전망을 여러 번 올렸습니다. 오늘 다시 전망을 올려, 지난 분기에 드린 전망 대비 2027 회계연도 매출 전망을 5억 달러 넘게, 2028 회계연도 전망을 약 15억 달러 올립니다.</p>
+<p>저희 데이터센터 매출은 2026 회계연도에 전년 대비 46% 자랐고, 이제 2027 회계연도에 약 50%로 빨라지고 2028 회계연도에 다시 55%로 빨라질 것으로 전망합니다. 고객은 올해뿐 아니라 앞으로 여러 해에 대해서도 튼튼한 수요를 계속 신호로 보내고 있습니다.</p>
+<p>저희 결과와 전망은 마벨이 앞으로 갈 길이 많이 남은 강한 다년 성장 주기에 있다는 자신을 더 굳혀 줍니다. 오늘 저희는 네 가지를 동시에 할 수 있는 남다른 자리에 있습니다. 하나, 대단히 강한 매출 성장을 이끄는 것. 둘, 가장 빠르게 크는 인공지능 기회에 연구개발 투자를 전략적으로 늘리면서도 운영 지렛대를 계속 미는 것. 셋, 다음 성장 물결을 위한 필요한 생산능력 투자를 하는 것. 넷, 주주에게 강한 자본 환원을 이어 가는 것입니다.</p>
+<p>마벨 팀이 모든 엔진을 돌리고 있으며 사업 전반에서 강한 흐름이 이어질 것으로 봅니다. 저희는 여러 큰 기존 영역을 뼈대로 하고 여러 떠오르는 성장 엔진이 더해진, 잘 다변화된 회사를 지었습니다. 차세대 인공지능 기반의 핵심 조력자로서 이 설레는 여정을 이어 가며 진행 상황을 계속 알려 드리기를 기대합니다.</p>
+<p>그럼 최근 결과와 전망에 대한 자세한 내용을 위해 빌럼에게 넘기겠습니다.</p>
+<p>빌럼 메인체스: 매트, 고맙습니다. 여러분, 안녕하십니까.</p>
+<p>2027 회계연도 1분기 재무 결과부터 말씀드리겠습니다. 매출은 24억 1,800만 달러로 전년 대비 28%, 직전 분기 대비 9% 자랐습니다. 데이터센터가 가장 큰 최종시장으로 총매출의 76%를 보탰습니다.</p>
+<p>회계기준 매출총이익률은 52.1%였습니다. 비회계기준 매출총이익률은 58.9%였습니다.</p>
+<p>영업비용으로 넘어가면, 회계기준 영업비용은 9억 2,100만 달러였고 주식보상과 인수 무형자산 상각, 구조조정 비용, 인수 관련 비용이 들어 있습니다. 비회계기준 영업비용은 5억 7,700만 달러였습니다. 회계기준 영업이익률은 14%였고 비회계기준 영업이익률은 35%였습니다.</p>
+<p>1분기 회계기준 희석 주당순이익은 0.04달러로 저희 전망보다 낮았으며, 셀레스티얼 AI 와 XConn 인수의 매수 회계와 그에 딸린 언아웃 의무의 영향을 담고 있습니다. 저희는 이것이 2분기에 정상으로 돌아올 것으로 보며 강한 회계기준 순이익 전망에 그것이 나타납니다. 저희는 이제 여섯 분기 연속 회계기준 순이익 흑자를 냈고 앞으로도 강한 회계기준 수익성을 계속 낼 것으로 봅니다. 비회계기준 희석 주당순이익은 0.80달러로 전망 중간값을 웃돌았고 전년 대비 29% 성장입니다.</p>
+<p>현금흐름과 재무상태표로 넘어가겠습니다. 1분기 영업활동 현금흐름은 사상 최고인 6억 3,900만 달러였습니다. 분기 말 재고는 14억 달러로 직전 분기와 거의 같았습니다. 이번 분기에 이어지는 자본 환원 프로그램으로 자사주 2억 달러를 되샀고 현금 배당으로 5,400만 달러를 주주에게 돌려줬습니다. 1분기 말 총부채는 49억 6,000만 달러였고, 총부채 대비 EBITDA 비율은 1.44배, 순부채 대비 EBITDA 비율은 0.32배였습니다.</p>
+<p>2027 회계연도 2분기 전망으로 넘어가겠습니다. 매출은 27억 달러 ±5% 범위로 봅니다. 회계기준 매출총이익률은 52.1%에서 53.1% 사이로 봅니다. 비회계기준 매출총이익률은 58.25%에서 59.25% 사이로 봅니다. 앞을 보면 어느 분기든 전체 매출 수준과 제품 구성이 매출총이익률의 핵심 결정 요인으로 남을 것으로 봅니다.</p>
+<p>회계기준 영업비용은 약 9억 6,000만 달러로 봅니다. 비회계기준 영업비용은 2분기에 약 6억 달러로 봅니다. 부채 이자를 담은 회계기준 영업외 손익은 약 6,800만 달러의 비용으로 봅니다. 비회계기준 영업외 손익은 약 3,500만 달러의 비용으로 봅니다. 비회계기준 세율은 11%로 봅니다. 기본 가중평균 주식수는 8억 9,900만 주, 희석 가중평균 주식수는 9억 1,500만 주로 봅니다. 직전 분기 대비 증가는 셀레스티얼 AI 와 XConn 인수로 발행한 주식, 그리고 엔비디아 투자의 일부로 발행한 주식의 온전한 영향을 담은 것입니다.</p>
+<p>회계기준 희석 주당순이익은 0.32달러에서 0.42달러 범위로 봅니다. 비회계기준 희석 주당순이익은 0.88달러에서 0.98달러 범위로 봅니다.</p>
+<p>앞을 보면 저희는 운영 지렛대를 밀면서 사업을 키우는 데 계속 투자할 뜻입니다. 2027 회계연도 비회계기준 영업비용은 약 24억 5,000만 달러로 보며, 이 회계연도 1분기에 마무리한 셀레스티얼 AI 와 XConn 인수가 들어 있습니다. 2028 회계연도에는 비회계기준 영업비용이 전년 대비 10%대 중후반으로 자랄 것으로 봅니다. 이는 매트가 그해에 대해 말씀드린 45% 매출 성장 전망보다 크게 낮습니다. 그 결과 2028 회계연도를 지나면서 목표 영업이익률 모형 38~40%의 상단에 이를 것으로 봅니다.</p>
+<p>저희가 확보한 설계 수주와 이어지는 고객 수요에 대한 자신을 바탕으로, 저희는 성장을 확실히 하려고 추가 생산능력을 적극적으로 잠그고 있습니다. 저희는 지난 큰 공급 부족 때 세운 같은 성공 방식을 따르고 있으며, 여기에는 핵심 공급사에 장기 수요 전망을 공유하고 생산능력을 확보하려고 전략적 선급금을 내는 것이 들어갑니다. 이 접근이 저희에게 잘 통해, 업계 전반이 공급에 제약을 받는 기간에 마벨이 매출을 크게 키울 수 있게 했습니다.</p>
+<p>저희는 이 회계연도에 약 10억 달러의 선급금을 볼 것으로 보며 첫 지급은 2분기에 시작됩니다. 이 선급금은 앞으로의 자재 구매에 상계됩니다. 저희는 이 선급금을 강한 재무상태표와 튼튼한 영업 현금흐름 창출로 댈 것으로 봅니다. 동시에 희석을 관리하려고 자사주 매입을 이어 갈 계획입니다.</p>
+<p>저는 강한 매출 성장과 운영 지렛대, 튼튼한 현금흐름 창출과 이어지는 자사주 매입을 이끄는 저희 실행에 아주 만족합니다. 주주에게 강한 이익 성장을 계속 내기를 기대합니다.</p>
+<p>그럼 질의응답을 시작하겠습니다. 사회자님, 회선을 열고 안내해 주십시오. 고맙습니다.</p>
+<p>사회자: 고맙습니다. 이제 질의응답을 시작하겠습니다. 질문하실 분은 전화기의 별표 1을 눌러 주십시오. 시간 때문에 한 분당 한 개로 제한해 주십시오. 추가 질문이 있으시면 다시 순서에 들어와 주십시오. 첫 질문은 뱅크오브아메리카 증권의 비벡 아리아 님입니다.</p>
+<p>비벡 아리아: 질문 받아 주셔서 고맙습니다.</p>
+<p>매트, 발표 끝 무렵에 맞춤 XPU 가 2029 회계연도에 100억 달러에 이를 궤도라고 말씀하신 것 같습니다. 제대로 들었는지 확인하고 싶습니다. 그렇다면 2028 회계연도에 XPU 가 40억 달러 남짓이고 거기서 100억 달러로 간다면 전년 대비 최소 50억에서 60억 달러 증가를 뜻하기 때문입니다.</p>
+<p>그리고 매트, 그 큰 고객과 이 새 과제의 진행 상황을 언제쯤 더 편하게 말씀하실 수 있겠습니까. 여기서 독점을 기대하십니까. 그들의 설비투자 규모가 아주 크기 때문입니다. 투자자가 내년에 시작될 그 새 XPU 과제에 대해 언제부터 마벨을 더 인정해야 한다고 보십니까.</p>
+<p>매트 머피: 예, 비벡, 고맙습니다. 제대로 들으셨습니다.</p>
+<p>2029 회계연도의 100억 달러 초과에 대한 맥락을 말씀드리면, 2024년 4월에 저희는 달력 2028년, 곧 저희 2029 회계연도까지의 장기 목표를 세웠습니다. 그때 저희는 데이터센터 맞춤 시장 전체, 곧 맞춤 반도체 시장 전체를 짚었고, 그 시점 시장 규모의 20%를 가정하면 저희에게 약 80억 달러의 매출을 낼 것이었습니다. 2025년 6월 지난여름 저희 맞춤 반도체 행사에서 저희는 참여 가능 시장이 더 크다고 말씀드렸습니다. 다시 2029 회계연도에 저희 점유율 목표를 이룬다면 100억 달러가 넘는다는 뜻이었습니다. 550억 달러 참여 가능 시장 같은 것이었습니다. 거기에 20%면 110억 달러입니다. 그 범위라고 보시면 됩니다.</p>
+<p>예, 저희는 여전히 그 궤도에 있습니다. 그것이 저희 전제의 핵심입니다. 두 해 전에는 아주 가파른 언덕으로 보였습니다. 저희는 분명히 거기서 진전을 내고 있습니다. 예, 기존 과제와 새 증산, 그리고 수주 이후 크게 커진 수많은 XPU 어태치 과제 사이에서 그 목표에 이를 시야가 분명히 보입니다. 이는 진행 상황을 투자자께 계속 알려 드리는 것입니다.</p>
+<p>두 번째 질문에 대해서는, 과제가 궤도에 있습니다. 모든 이정표를 맞추고 있다고 봅니다. 준비된 말씀에 담았습니다만 내년에 대해 저희가 가진 모든 맞춤 과제에서 전반적으로 수요가 더 필요하다는 신호를 보고 있습니다. 저희는 그것을 꽤 크게 낮춰 잡았었습니다. 올해를 지나면서 그 증산의 크기에 대해 저희 모두가 자신을 얻게 되리라고 봅니다. 궤도에 있고 내년 계획의 핵심입니다. 유일한 조각은 아닙니다. 아마 내년에 저희가 보는 맞춤 사업 성장 전체의 여전히 약 3분의 1일 것입니다. 예, 맞춤 쪽 전체로 2027 회계연도에서 2028년, 2029년과 그 너머로 아주 강한 궤적에 있습니다. 여기에는 XPU 와 XPU 어태치가 들어갑니다. 고맙습니다.</p>
+<p>사회자: 다음 질문은 JP모건의 할런 서 님입니다.</p>
+<p>할런 서: 안녕하십니까. 질문 받아 주셔서 고맙습니다.</p>
+<p>매트, 추론 연산 작업이 적극적으로 진화하면서 LPU 프로세서나 STX 프로세서 같은 XPU 오프로드 엔진에 큰 기회가 열렸습니다. 예를 들어 엔비디아가 그록이라는 신생 기업을 인수하게 만든 것도 그것입니다. 그들은 남다른 SRAM 기반 메모리 구조를 갖고 있어 아주 효율적인 저지연 추론 엔진인 LPU 를 설계할 수 있었습니다. 마벨 팀이 실제로 그 신생 기업의 1세대 LPU 추론 칩을 함께 설계한 것으로 기억합니다.</p>
+<p>마벨이 늘 메모리, 특히 SRAM 기반 지식재산에 초점을 두어 왔고 밀도가 가장 높고 전력이 가장 낮은 것을 만들어 왔다는 것을 모두 압니다. 실제로 지난해 업계 최초의 2나노 SRAM 지식재산을 시장에 내놓으신 것으로 압니다. 마벨 팀이 이 차별점을 활용하고 계십니까. SRAM 기반 XPU 오프로드 주문형 반도체에 관심이 더 커지는 것을 보고 계십니까. SRAM 기반 오프로드 구조에 대한 XPU 어태치 설계 수주가 이미 있습니까.</p>
+<p>매트 머피: 할런, 질문 고맙습니다. 우선 확실히 잘 보고 계십니다.</p>
+<p>저희는 2025년 6월 맞춤 반도체 행사에서 실제로 이것을 꽤 자세히 다뤘습니다. 저희 업계 최고 수준의 SRAM 설계 능력과 지식재산에 대한 별도 발표를 통째로 했습니다. 덧붙이면 그것은 아베라 인수, 그리고 그 이전에 팀이 글로벌파운드리스와 IBM 에 있던 때까지 거슬러 올라가는 유산이자 역사적인 투자 영역입니다. 오랜 유산이 있습니다.</p>
+<p>그 기술은 네트워킹 제품에서 인공지능 제품으로 발전했고, 추론이 일어나면서 시장에서 그 흐름을 보실 수 있습니다. 그것은 저희가 설계를 따내는 과정에서 확실히 계속 핵심 지식재산 묶음의 한 부분이며, 저희가 XPU 어태치에서 설계를 따내는 이유의 하나입니다.</p>
+<p>사실 더 큰 전략의 한 조각입니다. 고급 패키징부터 업계 최고 수준의 고속 입출력, 그리고 아주 공격적인 시장 진입 일정으로 고객과 함께 이 해법을 정말 파고들어 개발하는 능력, 제조 전문성과 생산능력 활용까지 온전한 해법 묶음을 갖는 것 말입니다. 퍼즐의 한 조각이지만 확실히 중요한 조각이며, 저희는 그것이 시장의 흐름이라고 분명히 봅니다, 할런. 계속 알려 드리겠습니다.</p>
+<p>할런 서: 고맙습니다.</p>
+<p>사회자: 다음 질문은 UBS 의 티머시 아르쿠리 님입니다.</p>
+<p>티머시 아르쿠리: 대단히 고맙습니다.</p>
+<p>매트, 고객 기반의 폭에 대해 여쭙고 싶습니다. 기존 XPU 를 이야기해 왔고, 이 새 XPU 고객이 있고, 세 번째 고객과 XPU 어태치도 하고 계십니다. 실제로 연산 참여 가능 시장으로 들어가실 수 있다는 추측이 있고, 그것이 밖에 있는 맞춤 연산 지갑 가운데 단연 가장 큽니다. 그것이 전망에 들어 있습니까, 아니면 여기에 더해지는 것입니까. 협력이 넓어진다고 말씀하셨으니 고객 기반의 폭을 여쭙는 것입니다. 고맙습니다.</p>
+<p>매트 머피: 두어 가지를 말씀드리겠습니다.</p>
+<p>첫째, 저희는 한동안 이렇게 말해 왔습니다. 저희는 모든 미국 하이퍼스케일러에 걸쳐 맞춤 협력을 하고 있고 한동안 그래 왔습니다. 어떤 곳은 XPU, 어떤 곳은 XPU 와 XPU 어태치, 어떤 곳은 XPU 어태치만입니다. 지난여름 저희가 한 인공지능 맞춤 반도체 행사의 일부가 그 넓은 기회와 소켓 파이프라인을 알린 것입니다.</p>
+<p>저희가 펼쳐 놓은 모든 것, 곧 올해 20% 초과 성장, 내년 두 배 초과, 그러고도 장기 목표에 대한 시야가 있다는 것은 모두 이미 따내고 잠근 설계를 바탕으로 한 것이며, 사실 지난여름까지 거슬러 올라갑니다. 이 과제 가운데 일부, 다시 시점 문제입니다만, 지난여름 이후 따낸 새 과제를 두 해 안에 끝낼 수 있다면 2029 회계연도에 얼마간 기여를 얻을 수 있습니다. 다만 그것이 필요하지는 않습니다. 그것을 보험 증서처럼 생각해 주십시오. 좋은 일이며, 그 가운데 일부가 맞으면 기존 과제 가운데 일부가 목표에 못 미칠까 걱정하실 때 도움이 됩니다. 전체 그림을 볼 때 저희는 맞춤 사업의 궤적에 아주 편안하게 느끼며, 추가로 무엇이 필요하지 않습니다.</p>
+<p>넓게 말하면 저희 기술 플랫폼은 아주 경쟁력이 있고, 저희는 세계에서 가장 중요한 소켓을 두고 날마다 겨루고 있습니다. 다시 말씀드리면 그것은 나중에 보탤 것입니다. 저희 2나노 플랫폼과 그 너머에서 로드맵이 아주 설득력 있으며, 지난여름 맞춤 반도체 행사 이후 더 튼튼해졌을 뿐입니다. 이 사업은 꺾여 올라가고 있고 분명히 옳은 길에 있습니다.</p>
+<p>할런의 질문에서 여러 이유를 짚었습니다만, 솔직히 말씀드리면 저희가 정말로 본 것, 그리고 지난 여섯 달쯤에 꽤 뚜렷했던 것은 저희 고속 입출력의 성능, 저희 서데스 성능, 다이 대 다이, 그리고 그것을 XPU 스위칭 응용과 XPU 어태치 응용에 아주 조밀하게 통합하는 능력입니다. 그것에 대한 수요와 활동의 양을 보면, 이 정도 성능 통합을 이 수준으로 할 수 있는 것이 정말 저희와 아마 몇 곳뿐이라는 것을 사람들이 깨닫고 있다고 봅니다. 솔직히 그것이 완전히 새로운 기회 묶음을 이끌고 있습니다. 마벨의 설계 활동은 전반적으로 지붕을 뚫었고 맞춤 반도체에서도 그렇습니다.</p>
+<p>사회자: 다음 질문은 웰스파고의 에런 레이커스 님입니다.</p>
+<p>마이클 츠베타노프: 안녕하십니까. 에런을 대신한 마이클 츠베타노프입니다. 질문 고맙습니다.</p>
+<p>발표에서 새 XPU 또는 맞춤 소켓 수주가 몇 건 있었다고 말씀하신 것으로 압니다. 그 XPU 나 XPU 어태치, 또는 가속기 종류나 칩 종류에 대해 조금 더 설명해 주시겠습니까. 큰 도움이 되겠습니다. 고맙습니다.</p>
+<p>매트 머피: 예, 지금은 추가로 드릴 자세한 내용이 없습니다. 지난 6월에 저희가 펼쳐 놓은 50건 남짓의 기회를 바탕으로 계속 그것을 닫아 가고 있다는 자료점을 하나 더 드리려는 것입니다. 그 기회 파이프라인은 소켓 수로도, 덧붙이면 금액으로도 계속 커지고 있습니다. 한 해 전에 본 모든 과제가 한 해 뒤에 보면 더 큽니다. 지금은 추가로 드릴 자세한 내용이 없습니다. 적절한 때에 더 종합적으로 되돌아보며 진행 상황을 알려 드리겠습니다. 지금은 적어도 저희가 가진 현재 사업에서 매출 선이 분명히 옳은 방향으로 움직이고 있고, 저희가 가진 능력에 대한 강한 검증입니다.</p>
+<p>마이클 츠베타노프: 고맙습니다.</p>
+<p>사회자: 다음 질문은 제프리스의 블레인 커티스 님입니다.</p>
+<p>블레인 커티스: 안녕하십니까. 질문 받아 주셔서 고맙습니다. 매트, 가속기 옆에 붙는 CXL 기회를 구체적으로 여쭙고 싶습니다. 그 기회가 얼마나 실질적입니까. 가속기당 콘텐츠를 어떻게 봐야 합니까.</p>
+<p>매트 머피: 예, 아주 실질적인 기회입니다.</p>
+<p>하나는, 저희가 몇 해 전에 실제로 이 사업에 들어갔고 그때는 응용이 정말 x86 연산을 위한 전통적인 서버 구도가 이끌었습니다. 그것이 분명히 인공지능 쪽으로 방향을 틀었습니다.</p>
+<p>이 영역에 계획이 있었다고 말씀드렸습니다. XPU 어태치라는 맞춤 항목만으로 앞으로 두어 해 안에 10억 달러 매출을 넘기는 것입니다. 그것이 계속 커지고 있습니다. 고객 기반을 계속 넓히고 있기 때문이며 아주 설득력 있습니다. 또 저희가 지나고 있는 메모리 국면을 둘러싼 걱정이 CXL 기반 설계의 채택을 더 이끌고 있다고 봅니다. 이 시점에 메모리 구조가 다음 세대 기반 배치를 어떻게 생각하느냐에 본질적이고 결정적이라는 것은 이제 비밀이 아닙니다.</p>
+<p>CXL 에 대해 이제 아주 검증된 해법을 들고 들어가는 것이 저희에게 정말 유리하게 작용하고 있다고 봅니다. 흐름선이 계속 이어지고, 설비투자 때문에도, 메모리 문제 때문에 침투가 높아져서도, 그리고 이런 해법이 갈수록 추론으로 옮겨 가면서도 계속 커집니다. 저희가 보고 있는 흐름이 그런 것입니다, 블레인.</p>
+<p>사회자: 다음 질문은 울프 리서치의 크리스 카소 님입니다.</p>
+<p>크리스 카소: 예, 고맙습니다. 안녕하십니까.</p>
+<p>지금 생산능력 제약을 어떻게 다루고 계신지 조금 더 설명해 주십시오. 선급금을 말씀하셨습니다. 질문의 첫 부분은 그 추가 생산능력을 어떻게 얻고 계신가입니다. 이어서, 전망 상향이 공급 기반에서 생산능력을 더 얻어 낸 결과입니까, 아니면 고객이 이미 준 전망에 더 편안해진 것이고 처음부터 고객이 전망에 넣은 것을 다 안내하지는 않으셨던 것입니까.</p>
+<p>매트 머피: 예, 고맙습니다. 이 질문은 여기 깊이 관여해 온 크리스에게 넘기겠습니다.</p>
+<p>저희 팀에게 감사를 전하자면, 저희 공급망 운영이 뛰어나게 해내고 있고 공급사도 수요의 상향 변화에 뛰어나게 계속 대응하고 있습니다. 아주 만족하고 있으며, 방금 말씀드린 것을 내놓기에 전반적으로 아주 좋은 상태입니다. 어떻게 하고 있는지 크리스가 더 설명하겠습니다.</p>
+<p>크리스 쿠프먼스: 예, 고맙습니다, 매트.</p>
+<p>매트가 말한 대로 저는 2020년, 2021년부터 운영 쪽을 다뤄 왔는데, 그 뒤로 제약 없는 환경에 있어 본 적이 없다고 봅니다. 인공지능에 닿는 모든 것이 사실상 이것이 시작된 뒤로 계속 제약을 받아 왔습니다.</p>
+<p>결국 저희가 이것을 다뤄 온 방식은 소수의 핵심 공급사와 아주 긴밀한 관계를 쌓고, 저희가 필요한 것에 대한 다섯 해 전망을 주고, 그때그때 필요한 것을 맞추며, 말한 것을 지키는 것입니다. 그것이 가면서 필요한 것을 다 받아 갈 때 필요한 것을 얻는 데 크게 도움이 됩니다.</p>
+<p>저희는 모든 핵심 고객, 그리고 핵심 공급사와 아주 긴밀히 일하며 그 전망을 줍니다. 이 인공지능 기반 참여 가능 시장 구축을 이끄는 회사는 정말 몇 곳뿐입니다. 그렇게 하려면 그 일부가 빌럼이 말한, 저희 전망을 자신과 현금으로 뒷받침하려고 공급사에 내는 선급금입니다. 결국 그것이 저희가 가진 매출 능력을 내놓게 하는 것입니다.</p>
+<p>사회자: 다음 질문은 도이체방크의 로스 시모어 님입니다.</p>
+<p>로스 시모어: 안녕하십니까. 고맙습니다, 매트.</p>
+<p>인터커넥트 쪽으로 가고 싶습니다. 매트, 성장률이 올해 70% 초과로 간다고 하셨습니다. 제 기억이 맞다면 올해 초에 30%였다가 50%, 이제 70%이니 분명히 빨라지고 있습니다. 질문은, 보수적으로 잡으신 것 말고 다른 이유가 있어서, 내년에 그것이 하이퍼스케일러 설비투자 증가율에 가깝지만 여전히 그보다 높은 수준으로 느려진다고 보시는 것입니까. 앞서 쭉 말씀하신 데이터센터 간 연결과 능동 전기 케이블, 1.6테라비트, 확장 등이 모두 아주 강한 순풍으로 들립니다. 그 사업의 2028 회계연도에 대해 어떻게 보시는지 조금 더 설명해 주십시오.</p>
+<p>매트 머피: 사실은 지금 저희가 있는 자리가 여기라는 것입니다, 로스. 아마 지난해 9월쯤부터 지금까지 오면서, 설비투자가 오르고 저희 인터커넥트 제품의 붙는 비율도 오르면서 성장률이 계속 조금씩 올라가는 것을 보게 되어 아주 고무적입니다. 새 과제, 그 사업들이 증산되고 있습니다. 전반적으로 성공이 많았습니다만 이것이 여기서 주인공이었습니다.</p>
+<p>내년을 내다볼 때 이것이 오늘 저희가 있는 자리입니다. 아래에서부터 모형을 쌓기 시작하시면 위쪽으로 치우칠 여지가 많다는 것을 분명히 보실 수 있습니다. DSP 의 전통적인 사업에서 내년에 1.6테라비트로 크게 올라선다고 말씀드렸습니다. 콘텐츠가 더 높습니다. 데이터센터 간 연결이 증산되고 있습니다. 리타이머와 능동 전기 케이블 같은 새 과제도 있고, 확장 광학도 있습니다. 그것을 지금 시점에 사실상 약 3억 달러로 부르고 있는데, 진짜 근접 광학과 코패키지 광학 기반 해법입니다. 이것은 저희에게 큰 성장 주기의 시작 같은 것입니다.</p>
+<p>지금은 선택지가 많다고 말씀드리겠습니다, 로스. 오늘 전체로 보면 165억 달러가 전반적으로 저희가 편안한 자리입니다만, 분명히 위쪽으로 치우칠 여지가 있다고 봅니다. 흐름이 이어지고 있습니다.</p>
+<p>사회자: 다음 질문은 스티펠의 토레 스반베리 님입니다.</p>
+<p>토레 스반베리: 예, 고맙습니다. 사상 최고 분기를 축하드립니다.</p>
+<p>매트, 인터커넥트 사업, 특히 확장 쪽을 조금 더 파고들고 싶습니다. 분명히 그 상당 부분이 앞에 놓여 있습니다. 구리든 광학이든 근접 광학이든 코패키지 광학이든 여러 상황이 있습니다. 지난 몇 달 동안 놀라셨던 것은 무엇입니까. 두세 가지 제품 가운데 어디서 더 큰 상승 여지를 보고 계십니까. 아주 역동적인 시장이니 새 성장 전망을 볼 때 짚어 둘 만한 것이 몇 있을 것 같습니다. 고맙습니다.</p>
+<p>매트 머피: 예. 위에서부터 시작하겠습니다.</p>
+<p>좋은 소식은 말씀하신 대로 여러 기술을 쭉 열거하셨는데 말씀 안 하신 것도 그만큼 더 있다는 것입니다. 저희는 그 모두에 들어가 있습니다. 그것이 저희가 가져오는 남다른 이점의 하나라고 봅니다. 저희는 인터커넥트에서 업계에서 절대적으로 가장 넓은 연결과 확장, 확산 해법 범위를 갖고 있습니다.</p>
+<p>로스에게 말씀드린 대로 모든 것이 위쪽으로 치우칠 여지가 있다고 봅니다. 가장 강한 활동이 나타난 영역은, 셀레스티얼 팀을 들여와 저희 자체의 아주아주 강하고 유능한 광학 팀과 합친 것이 그야말로 만루 홈런이었다고 봅니다. 그 합쳐진 팀으로 저희는 이제 고객에게 들어가 XPU 에서 스위치까지, 고객이 그릴 수 있는 어떤 종류의 접속이나 광·구리 연결이든 담아 처음부터 끝까지의 온전한 해법을 펼쳐 놓고 그것을 중심으로 정말 최적화할 수 있습니다. 그래서 내년에 확장 광학에서 셀레스티얼 제품만이 아니라 마벨 제품도 증산되는 것을 본다고 말씀드린 것입니다. 그 영역이 위쪽으로 치우칠 수 있다고 봅니다.</p>
+<p>그것은 저희가 아주 종합적인 전체 시스템 해법을 제시한다는 맥락 안에 있습니다. 결국 특히 이 1세대에서는 이 해법을 양끝에서 맞춰야 하며, XPU 가 스위치 쪽과 같은 포토닉 요소를 통합하기를 원하게 됩니다. 저희는 스위치에서의 능력, XPU 에 통합하거나 XPU 를 만드는 능력, 그리고 그 사이의 모든 광학을 들고 들어가 보여 드릴 수 있습니다. 아주아주 강력한 결합이며, 처음부터 끝까지가 큰 주목을 받고 있다고 봅니다.</p>
+<p>사실 저희에게는 검증된 기술이 있습니다. 발표 자료가 아닙니다. 개념이 아닙니다. 예를 들어 저희는 이미 네 세대의 실리콘 포토닉스에서 150억 시간의 소자 자료를 갖고 있습니다. 224기가 서데스를 양산하고 있습니다. 다이 대 다이를 양산하고 있습니다. 여러 세대에 걸쳐 레티클 크기의 스위치를 높은 수율로 만들었습니다. 이것은 반도체 업계에서 하게 될 가장 복잡한 것이며, 저희는 그것을 동시에 다 해내어 고객에게 가져갈 수 있습니다.</p>
+<p>흐름 하나를 짚으라면, 곧 물으신 것에 가깝게 말씀드리면, 지금 그 흐름은 고객이 앞날의 확장 네트워크를 여는 것을 저희가 어떻게 도울 것인가입니다. 이것은 1세대, 원점 같은 것입니다. 갈 길이 많이 남았습니다. 저희가 가장 뜨겁게 논의하고 있는 곳이 그것이라고 하겠습니다.</p>
+<p>저희는 여기서 이기려고 아주 많이 투자하고 있습니다. 그래서 어떤 경우에는 여러 표준이나 여러 기술에 걸고 있는 것을 보시는 것입니다. 놓치고 싶지 않고, 적절한 때에 방향을 틀 것입니다. 고객을 따르고 시장을 따르겠습니다만, 오늘 저희에게는 얼마간 백지가 있고, 저희가 가진 한 조각만 들고 들어가 「저희에게 있는 것이 이것입니다, 저희가 드릴 수 있는 것이 이것입니다」라고 말하지 않기 때문에 고객에게 아주 신선합니다. 저희는 「당신에게 필요한 기술이 이것입니다」로 들어갑니다. 진짜 엔지니어링입니다. 진짜 검증된 실리콘입니다. 저희가 보여 드릴 수 있는 진짜 개념 증명입니다. 이 건은 더 나올 것이 많다고 봅니다.</p>
+<p>사회자: 다음 질문은 RBC 캐피털 마켓의 스리니 파주리 님입니다.</p>
+<p>스리니 파주리: 고맙습니다. 매트, 스위칭 쪽을 파고들고 싶습니다. 확산 스위칭이 올해 두 배가 되고 내년에 연 환산 10억 달러에 이를 수 있다고 하신 것으로 압니다. 큰 시장이고 그 시장에서 점유율이 비교적 작다는 것을 압니다. 확산에서 확장으로 가면서 ESUN 과 NV링크, UA링크 셋을 말씀하셨습니다. 그것은 더 큰 시장일 수 있고 분명히 저희에게 완전한 신규 시장입니다. 2028년과 그 너머의 그 기회를 어떻게 보고 계신지 궁금합니다. 고맙습니다.</p>
+<p>매트 머피: 스리니, 고맙습니다. 확산 쪽에 대해서는 맞습니다. 크고 자리 잡은 시장이고, 저희는 거기서 떠오르는 회사입니다.</p>
+<p>다만 다섯 해 전 이노비움 팀을 들여왔을 때 그것이 사실상 매출이 없거나 아주 적은 회사였고 그때는 1억에서 1억 5,000만 달러 매출에 대한 시야였다는 것을 생각하면, 내년에 10억 달러 매출에 대한 시야를 갖는 것은 큰 이정표라고 봅니다. 지난 다섯 해를 보면 아주 잘된 일이며, 저희가 가는 방향이 그렇습니다.</p>
+<p>거기서 얻은 자산과 능력의 상당 부분이 이제 확장 네트워킹, 특히 이더넷 쪽, ESUN 에 곧장 활용되고 있습니다. 저희가 보기에 그것은 시장 점유율이 아직 자리 잡히지 않았다는 점에서 더 큰 기회입니다. 토레의 질문에서 앞서 말씀드린 것이 그것입니다. 아주 중요한 구조 논의가 워낙 많이 벌어지고 있고, 스위치만이 아니라 고객이 여기서 여러분에게 걸려면 아주 넓은 능력 묶음과 이력이 정말 필요합니다.</p>
+<p>판돈이 더 크다고 봅니다. 코패키지 광학과 근접 광학 기술의 채택이 확장 네트워크 안에서 훨씬 튼튼하고 끈끈해지는 것을 계속 보고 있기 때문이며, 그것은 마벨에게 참여 가능 시장이 훨씬 더 커진다는 뜻입니다. 스위치 판매 단가는 대체로 같은데, 아무도 아직 선도 위치를 세우지 않은 완전히 새로 떠오르는 시장 부문이 있습니다. 저희 자산 묶음과 전략을 볼 때 거기서 아주 잘할 것으로 봅니다.</p>
+<p>제가 여러분께 쭉 늘어놓은 모든 숫자, 많은 것을 압니다만, 그 뜻은 여러분이 생각하지 못하실 수 있는 마벨의 여러 조각에 대한 가시성을 드리려는 것입니다.</p>
+<p>확장 쪽과 스위칭 쪽에서 그것은 지금 제가 말씀드리는 어떤 숫자에도 사실상 들어 있지 않습니다. 165억 달러 안에는 거의 없고, 없다고 보시면 됩니다. 그다음 해에는 아마 얼마간 기여를 얻을 것입니다만, 그것은 저희가 한 어떤 애널리스트의 날에도, 어떤 논의에도 나온 적이 없습니다. 그것은 모두 앞에 놓여 있고 모두 상승 여지이며, 시간이 가면서 아주 뜻있을 수 있다고 봅니다. 지켜보겠습니다.</p>
+<p>사회자님, 하나만 더 받고 마무리 말씀을 드린 뒤 통화를 마치겠습니다.</p>
+<p>사회자: 좋습니다. 마지막 질문은 레이먼드 제임스의 사이먼 리오폴드 님입니다.</p>
+<p>사이먼 리오폴드: 질문 받아 주셔서 대단히 고맙습니다.</p>
+<p>2028 회계연도 맞춤 사업이 두 배가 된다는 전망과 짚어 주신 세 축을 볼 때, 어느 것이 가장 큰지, 기존 고객 확대와 XPU 어태치, 그리고 새 최상위 고객 사이의 기여를 어떻게 봐야 하는지 조금 더 설명해 주시겠습니까. 각각의 상대적 크기를 가늠하려는 것입니다. 고맙습니다.</p>
+<p>매트 머피: 예, 문제없습니다. 질문 고맙습니다.</p>
+<p>지난 분기에 그것을 이야기했을 때 그 세 갈래, 곧 기존 과제와 XPU 어태치, 그리고 새 과제가 대략 3분의 1씩이었습니다. 지금도 대체로 같습니다.</p>
+<p>벌어진 일은 저희가 말씀드린 대로 두 배가 넘게 된다는 것입니다. 그 모두가 커졌습니다. 전반적으로 말씀드리면, XPU 어태치를 더하면 꽤 여럿이라고 말씀드린 저희 여러 맞춤 과제 하나하나가 모두 커졌고 내년에 더 커지기를 바랍니다. 두 배 플러스이고 훌륭한 일이며, 성장 면에서 대략 같은 비율이라고 하겠습니다.</p>
+<p>물론 올해를 지나면서 내년 양산 계획과 저희 배정을 잠그면 더 알게 될 것입니다. 지금은 모든 것이 더 커지기를 바라고 있고 저희가 그렇게 할 것입니다. 올해에서 내년으로 사업을 두 배 넘게 키울 것이며 성장의 크기 면에서 대략 같은 몫으로 갈 것입니다. 질문 고맙습니다.</p>
+<p>사회자님, 마무리 말씀을 하시겠습니까. 제가 먼저 할까요.</p>
+<p>사회자: 아닙니다. 끝내시면 제가 마무리하겠습니다.</p>
+<p>매트 머피: 좋습니다. 오늘 도와주셔서 고맙습니다.</p>
+<p>모두 함께해 주셔서 고맙습니다. 회사에 관심 가져 주셔서 감사합니다. 마벨은 정말 놀라운 성장 기간 한가운데에 있습니다. 사상 최고 수요를 보고 있고 지난 몇 분기 동안 사상 최고 수주를 보고 있습니다. 저희 데이터센터 사업이 불붙었고, 이미 강한 기반에서 올해와 내년의 매출 성장 가속을 전망하고 있습니다. 기본적으로 지난해 데이터센터 성장이 46%였고, 올해는 50%, 내년은 55%로 보입니다. 나아지기만 하고 있습니다.</p>
+<p>팀이 새 설계를 따내는 데 훌륭히 해내고 있어 내다볼 수 있는 앞날 동안 성장 엔진을 계속 돌릴 수 있습니다. 이 회사는 사실 거의 열 해 전으로 거슬러 올라가 이 지점에 이르려고 짜이고 목적에 맞게 지어졌습니다. 눈에 띄는 인수합병을 많이 했고 잘 통합했으며, 마벨 엔지니어의 놀랍도록 강한 자체 투자로 정말 전반적으로 업계 최고 수준의 앞서가는 묶음을 지었습니다.</p>
+<p>질문에서도 나왔으니 짚겠습니다. 고객에게 정말 통하는 것은 저희에게 모든 조각이 있다는 것입니다. 저희에게는 고객이 온전히 최적화된 인공지능 기반을 설계하도록 도울 조각이 있고, 그것은 마벨 기술로 처음부터 끝까지 지어질 수 있습니다. 맞춤을 한 지붕 아래 두고, 고속 광 인터커넥트, 스위칭, 선단 서데스와 입출력, 그리고 앞서 말씀드린 저희 생산능력과 규모, 대량으로 만들고 수율을 내는 능력, 고객이 저희를 믿고 맡길 수 있는 능력까지 말입니다.</p>
+<p>회사에 아주 설레는 때입니다. 지난 한 해가 좀 롤러코스터였습니다. 매출은 오른쪽 위로 갔습니다. 오가는 일이 있었고, 저희에게는 아주 헌신적이고 충실하며 다짐한 임직원이 있습니다. 듣고 계신 모든 마벨 임직원, 이 회사의 모든 엔지니어, 그리고 여기까지 오려고 날마다 뼈 빠지게 일하고 있는 모든 부서의 모든 분께 감사드립니다. 여러분의 집중과 다짐에 깊이 감사드립니다.</p>
+<p>저희는 이 인공지능 주기의 큰 승자 가운데 하나가 될 길에 잘 들어서 있습니다. 저희가 무엇을 잘하는지 알고, 그것을 계속하고, 고개를 숙이고 계속 실행하며 계속 밀고 나가겠습니다.</p>
+<p>여러분을 뵙기를 기대합니다. 여러 투자자 행사와 버스 투어가 있고 아주 많은 분이 마벨에 오시는 것을 압니다. 저도 그 만남에 많이 참석하겠지만 크리스와 빌럼, 산디프, 아시시, 그리고 저를 만나실 기회도 있을 것입니다.</p>
+<p>이것으로 통화를 마치겠습니다. 사회자님 고맙고, 마벨에 관심 가져 주신 모든 분께 고맙습니다. 안녕히 계십시오.</p>
+<p>사회자: 고맙습니다. 여러분, 참여해 주셔서 고맙습니다. 이것으로 오늘 원격 회의를 마칩니다. 회선을 끊으시고 좋은 하루 보내십시오.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Please note this event is being recorded. I would now like to turn the conference over to Mr. Ashish Saran, Senior Vice President of Investor Relations. Thank you. You may begin.
+
+Ashish Saran: Thank you. Good afternoon, everyone. Welcome to Marvell&#x27;s first fiscal quarter 2027 earnings call. Joining me today are Matt Murphy, Marvell&#x27;s Chairman and CEO, Willem Meintjes, CFO, Chris Koopmans, President and COO, and Sandeep Bharathi, President, Data Center Group. Let me remind everyone that certain comments made today include forward-looking statements, which are subject to significant risks and uncertainties that could cause our actual results to differ materially from management&#x27;s current expectations. Please review the cautionary statements and risk factors contained in our earnings press release, which we filed with the SEC today and posted on our website, as well as our most recent 8-K, 10-K, 10-Q, and other documents filed by us from time to time with the SEC. We do not intend to update our forward-looking statements. During our call today, we will refer to certain non-GAAP financial measures. A reconciliation between our GAAP and non-GAAP financial measures is available in our earnings press release. Let me now turn the call over to Matt for his comments on the quarter. Matt?
+
+Matt Murphy: Thanks, Ashish, good afternoon, everyone. For the first quarter of fiscal 2027, Marvell delivered record revenue of $2.418 billion, reflecting 9% sequential and 28% year-over-year growth. Revenue exceeded the midpoint of guidance, as a result, non-GAAP earnings per share of $0.80 exceeded the midpoint of guidance by $0.01. We are seeing strong demand and exceptional bookings across our entire data center portfolio. This robust demand is reflected in our guidance for the second quarter of fiscal 2027, where we expect total company revenue to grow 12% sequentially and 35% year-over-year at the midpoint to $2.7 billion. On our earnings call last quarter, we indicated that beginning in Q2, we expected quarterly revenue growth throughout fiscal 2027 to trend in the high single-digit range sequentially on a percentage basis. Q4 revenue exiting the fiscal year at approximately $3 billion. We are now guiding Q2 revenue to grow double digits sequentially, and we expect Q3 and Q4 revenue to also grow by at least 10% sequentially. As a result, we now expect $3 billion in quarterly revenue in Q3, one full quarter ahead of our prior outlook. We also continue to expect year-over-year revenue growth rate to accelerate each quarter throughout fiscal 2027, reaching approximately 50% by Q4. As a result, we now expect overall Marvell Technology revenue in fiscal 2027 to grow approximately 40% year-over-year to nearly $11.5 billion. The increase in our revenue outlook continues to be driven by our data center business, which we now expect to grow approximately 50% this fiscal year. Notably, we expect our interconnect business to grow more than 70% year-over-year, well above our prior expectation of 50% growth. I will provide additional color on our interconnect business later in today&#x27;s call. For our communications and other end market, we continue to expect revenue growth of approximately 10% in fiscal 2027. Looking ahead to fiscal 2028, while we are planning for the rate of cloud CapEx growth to moderate into the 30%+ range, we expect strong data center revenue growth for Marvell to continue. We expect our interconnect business to continue to outpace cloud CapEx growth, reflecting strong 1.6 T demand from scale-out networking and more meaningful contributions from scale-up and scale-across networking. We now expect our custom business to more than double year-over-year in fiscal 2028, higher than our prior outlook, and expect our Ethernet switching business to continue ramping. As a result, we expect data center revenue in fiscal 2028 to grow approximately 55% year-over-year, accelerating from fiscal 2027&#x27;s projected growth rate. For our communications end market, we continue to expect low single-digit percentage revenue growth in fiscal 2028, consistent with our prior view. In aggregate, we now expect overall company revenue to grow approximately 45% in fiscal 2028, off a higher fiscal 2027 base. As a result, we now expect Marvell&#x27;s fiscal 2028 revenue to reach approximately $16.5 billion, roughly $1.5 billion higher than the outlook we provided on our earnings call last quarter. This outlook is supported by demand trends we are seeing today and by programs already in execution. Our investments in securing supply are paying off, enabling us to scale the business every quarter. As we move through the fiscal year, we expect to remain closely aligned with our customers as they continue investing aggressively in AI infrastructure. Now let me turn to the expanded partnership we announced with NVIDIA, which reflects the growing importance of high-speed connectivity, optical interconnect, and accelerated infrastructure in scaling AI. The collaboration connects Marvell&#x27;s custom silicon and optical networking capabilities directly into the massive NVIDIA ecosystem to help build scalable, highly efficient AI data centers and telecommunications networks. There are three core pillars of this exciting announcement. First is our optics partnership. Marvell has long been a key supplier of DSPs, TIAs, and drivers, and we are now extending this relationship to collaborate on silicon photonics technology, which is expected to be a key enabler of scale-up networking. Second, NVLink Fusion integration. This allows Marvell to build custom chips and networking semiconductors that can seamlessly interface with NVIDIA infrastructure. It increases choice for hyperscalers who will now have complete flexibility to mix and match custom and merchant capabilities across their platforms, with Marvell uniquely providing the bridge between these two architectures. We expect this to create new market opportunities for both Marvell and NVIDIA going forward. Third is AI RAN. Marvell will enhance its existing OCTEON base station processors to work directly with NVIDIA GPUs, integrating AI with wireless infrastructure on a single software-defined computing platform. This will enable telecommunications operators to run both 5G and 6G radio workloads and high-performance AI applications concurrently on the same hardware. Since the announcement, both teams are off to the races, and we are working closely together to realize the benefits of this collaboration. We deeply appreciate the partnership and the investment from NVIDIA. Okay, let me provide more color on our current business, beginning with data center. In our data center end market, we delivered record first quarter revenue of $1.83 billion, representing 11% sequential growth and 27% year-over-year growth. We achieved sequential and year-over-year growth across multiple product lines, including optical interconnect, custom silicon, and switching. Looking ahead to the second quarter, we expect data center revenue growth to accelerate into the mid to high teens sequentially on a percentage basis and into the mid 40% range year-over-year. Our networking products, including interconnect and switching, are driving strong revenue growth as networking becomes increasingly critical with each new generation of AI infrastructure. In the early stages of generative AI, the primary focus was on addressing compute and memory bottlenecks. As more complex architectures such as reasoning models and mixture of experts have begun to deploy, the role of networking has become significantly more important and is the key driver of the increased demand we are seeing today for our scale-out networking products. What is completely in front of us is the massive expansion expected in scale-up networks as these domains become significantly larger, requiring high radix, low latency switches, as well as high bandwidth optical interconnects. In addition, these new AI models are also driving innovation in memory architecture, which we expect will benefit our XPU attach business. We expect the emergence of agentic AI to further supercharge demand for our scale-out, scale-up and XPU attach businesses. In agentic AI, a single user request may require agents to query AI models many times rather than just once, as in traditional one-shot inferencing. These queries may also be routed to different parts of the AI cluster to complete a single task. This substantially increases the volume of data traffic that must be transmitted and switched with very low latency across longer reaches, as well as the amount of memory required. Agentic AI is also expected to drive a significant increase in the number of CPUs deployed in AI infrastructure. More CPUs require more NICs, PCIe switches and retimers, as well as greater bandwidth and CPU-centric front-end networks. As a result, we believe agentic AI can provide another significant tailwind for our interconnect switching and XPU attach franchises. It is increasingly clear that optics is the future of data center connectivity, and we continue to invest aggressively in our technology platform to extend our leadership in this rapidly expanding market. Our latest addition is the acquisition of Polariton, a developer of high-speed, low-power plasmonics-based silicon photonics devices. Plasmonics offer meaningful advantages over traditional silicon photonics by enabling substantially higher modulator bandwidth, which is critical for supporting faster optical transmission speeds. Polariton has already demonstrated plasmonic modulator bandwidth exceeding 1 THz , up to 10x higher than current silicon photonics and thin-film lithium niobate-based solutions. We are excited to incorporate this breakthrough technology into our DCI and coherent -lite roadmaps, extending our technology platform to 3.2 T and beyond. Let me now pivot back to the near-term and discuss trends we are seeing across both our established data center businesses and our newer growth initiatives. I&#x27;ll organize the discussion into three categories: interconnect, switching, and custom. I&#x27;ll start with interconnect, which represents the largest portion of our data center business. Demand for our interconnect products continues to accelerate, and as a result, we have increased our fiscal 2027 revenue growth expectations for this business to more than 70% year-over-year. Interconnect is also a major driver of the higher fiscal 2028 company revenue outlook we provided today. We are benefiting from our leadership position across the industry&#x27;s broadest portfolio of high speed connectivity solutions, spanning scale-out, scale-across, and scale-up networking. Within our scale-out PAM franchise, demand continues to strengthen for our 800 G products, while our 200 G per lane 1.6 T solutions are ramping quickly this fiscal year, following their production launch in the second half of fiscal 2026. We expect 1.6 T revenue to take another substantial step up in fiscal 2028. We continue to benefit from the first to market cadence we have maintained across successive PAM4 generations. We also expect to maintain leadership into the next PAM4 generation with 400 G per lane technology, which we demonstrated first at the Optical Fiber Conference in April 2025. In addition to our DSP franchise, we have also built a formidable position in broadband, analog, TIAs and drivers. This business is scaling rapidly, and we expect quarterly revenue from TIAs and drivers to exceed a $1 billion annualized run rate in the next few quarters. To support campus-wide data center architectures requiring longer reach than traditional PAM solutions, we were the first to introduce coherent light products to the market. These solutions are optimized for applications spanning 2- 20 km within an extremely low power envelope as compared to traditional coherent DSPs. Over time, as speeds continue to rise, we expect coherent light to penetrate deeper inside data centers, complementing PAM-based solutions for shorter reach applications. We&#x27;ve already begun shipping the first generation of our coherent light 200 G per lane 1.6 T products. We are now introducing next generation coherent light products featuring integrated MACsec security as well as higher speed capabilities. Turning to DCI, this market is undergoing a major architectural transition driven by the emergence of scale-across networks, which we believe will significantly expand the opportunity for pluggable DCI modules over the next several years. Marvell pioneered the pluggable DCI market, where the original use case was driven by hyperscalers replacing public WAN connections for intersite connectivity using pluggable modules, with traffic between data centers originating primarily from traditional front-end networks. This has become a highly successful business for Marvell, and today we ship DCI solutions to all five major U.S. hyperscalers. What is now changing is the push to build significantly larger AI clusters, which increasingly must span multiple data centers due to power and space constraints. In these architectures, the back-end AI network must also extend between the data centers, creating the scale-across use case, where massive amounts of data move continuously between XPUs during AI workload processing. Aggregate bandwidth requirements for scale-across networks are projected to be more than 10x higher than those of current front-end DCI networks. As a result, industry forecasts project the pluggable DCI TAM to grow significantly by rapidly increasing speeds and rising feature complexity, including integrated MACsec security. While traditional DCI networks today primarily deploy 400 G solutions and are now transitioning to 800 G, scale-across architectures are expected to rapidly adopt 1.6 T connectivity. Marvell is exceptionally well positioned to lead this transition with the industry&#x27;s first secure 1.6 T ZR and ZR+ DCI modules, powered by our new 2 nm coherent DSP announced earlier this year. These modules are expected to begin sampling this year. This positions Marvell to extend our technology leadership into the emerging scale-across market, supported by our proven expertise in high volume manufacturing of these highly specialized and complex modules. Our leadership position here is translating into strong revenue momentum for our DCI module business, giving us line of sight to a $1 billion annualized revenue during fiscal 2028. This would represent approximately double the revenue we achieved in fiscal 2026, when the business generated roughly $500 million in revenue. As scale-across deployments become a larger portion of the market, we expect growth in our DCI business to accelerate further. Let me now transition to scale-up optics. Scale-up interconnect represents one of the newest and most strategically important opportunities emerging in AI infrastructure. Marvell is uniquely positioned to enable both NPO and CPO implementations with a broad silicon photonics platform spanning all three mainstream modulator technologies, including MZM, EAM, and MRM, fully supported by our market-leading broadband analog TIAs and drivers. We are also investing in emerging approaches such as microLED and microVCSEL-based solutions. Marvell has already shipped more than 1 million DCI modules powered by our silicon photonics over the past decade. Across four generations of silicon photonics deployments, we have accumulated more than 15 billion hours of field data with demonstrated world-class reliability. We have leveraged this experience in developing our silicon photonics-based light engines, and we are deeply engaged with multiple Tier 1 customers with our third generation 6.4 T light engine for NPO and CPO implementations. Our acquisition of Celestial AI added photonic fabric technology, including EAM modulators and the industry&#x27;s leading low power analog SerDes. The solution has already been selected by a Tier 1 hyperscaler for its next generation of XPU scale-up networks. The full strength of Marvell&#x27;s engineering and operations organization is focused on bringing Celestial&#x27;s first generation chiplet into high volume manufacturing. We are also making significant progress with MRM-based scale-up interconnect solutions. We completed our MRM device demonstrations last year and continue to collaborate closely with TSMC on its CoWoS platform. We believe scale-up interconnect represents a massive new TAM that will likely be served by multiple photonic technologies and architectures, and we are investing aggressively to establish leadership across all of them. We are seeing market adoption accelerate from multiple CPO and NPO engagements, as a result, we expect our scale-up optics business to ramp significantly next fiscal year, with revenue forecasted to more than double our prior outlook of approximately $150 million, which was based at that time solely on Celestial AI. Turning to data center switching, we continue to benefit from sustained demand for our 12.8 T and strong ramp of our next generation 51.2 T switches for scale-out networking. We are seeing strong engagement for both existing and new customers for our 51.2 T platform, as well as our new 100 T platform, which we believe delivers industry-leading power efficiency and low latency, attributes that are increasingly critical for AI infrastructure. Our engineering teams are already executing the roadmap towards 200 T Ethernet switching and beyond. Given this momentum, we expect scale-out switch revenue in fiscal 2027 to exceed $600 million, doubling from fiscal 2026, and we currently see the business tracking to more than $1 billion in annualized revenue in fiscal 2028. Scale-up switching is an emerging market where we have significantly increased our investment, both organically and through the acquisition of XConn. We substantially expanded our team and capabilities. While some customers are currently deploying PCIe switches for their current generation of scale-up networking, the radix and bandwidth limitations of PCIe are expected to drive a rapid transition towards purpose-built, large radix, high bandwidth UALink, ESUN, and NVLink solutions. Marvell is uniquely positioned to support all of these scale-up protocols through our internally developed UALink and ESUN switches, as well as our expanded partnership with NVIDIA around NVLink Fusion. We currently have multiple engagements with Tier 1 customers for our scale-up switch portfolio. Given the size of the scale-up TAM, each of these engagements represents a multi-billion dollar lifetime revenue opportunity. We believe we are exceptionally well-positioned in this market, leveraging decades of extensive experience developing large reticle size switch silicon, as well as our in-house best in class high performance SerDes technology. Now let me touch on a few additional growth opportunities in data center. In the AEC market, we are seeing strong interest in our Golden Cable program, and we have already secured design wins with three Tier 1 U.S. hyperscalers, along with several other customers. We are also seeing strong traction for our retimer products. Both AECs and retimers are now ramping, and we expect combined revenue to more than double year-over-year in fiscal 2027 and continue growing rapidly in fiscal 2028. The acquisition of XConn also advanced PCIe and CXL switch solutions to our portfolio, and we are seeing strong interest in our PCIe Gen 6 and CXL 3.1 solutions. Marvell is well-positioned in both of these markets to provide customers with complete end-to-end solutions and reference designs consisting of our PCIe switches paired with retimers, as well as our CXL switches paired with our memory expanders. Okay, turning now to our custom business. Custom revenue remains on track to grow more than 20% year-over-year in fiscal 2027, led by our flagship XPU program, which we expect to drive multiple years of growth across multiple generations. Several XPU attach programs are also ramping in fiscal 2027, including our CXL and NIC products. Looking ahead to fiscal 2028, we now expect custom revenue to more than double year-over-year, which is higher than our prior outlook. The growth is expected to be driven by three primary factors, including, first, continued growth from our existing custom programs, including our flagship XPU. Second, over 10 XPU attach programs reaching higher production volumes, with demand continuing to exceed prior forecasts, particularly in NIC and CXL memory attach use cases, driven by increasing inference KV caching requirements. Third, the ramp of our new Tier 1 XPU program into volume production. This program continues to progress very well through development, and we already have firm requirements in place for all of next fiscal year. Since last quarter, we have won several new designs as customers continue to expand their adoption of custom silicon. We expect these new sockets to begin contributing incremental revenue following their typical development cycle of approximately two years. The level of custom engagement with key customers remains unprecedented, and we continue to be deeply involved in a broad set of significant additional opportunities. We remain confident in achieving our target model for our custom business to deliver on over $10 billion in revenue in fiscal 2029. Turning to our communications and other end market. We delivered first quarter revenue of $585 million, up 3% sequentially and 29% year-over-year. For the second quarter, we expect revenue to decline in the mid-single digit range sequentially on a percentage basis, while growing in the high single digit range year-over-year on a percentage basis. The communications and other end market has now largely recovered from inventory corrections at our customers, and going forward, we expect revenue in this end market to broadly reflect the underlying trends in our enterprise networking carrier and consumer businesses. In summary, our business continues to accelerate and we have increased our revenue outlook multiple times over the past several quarters. Today, we are again raising our outlook, increasing our fiscal 2027 revenue forecast by more than $500 million and our fiscal 2028 outlook by approximately $1.5 billion, versus the projections we provided last quarter. Our data center revenue grew 46% year-over-year in fiscal 2026, and we are now projecting growth to accelerate to approximately 50% in fiscal 2027 and accelerate again to 55% in fiscal 2028. Our customers continue to signal robust demand, not only for this year, but for the next several years. Our results and outlook reinforce our confidence that Marvell is in a strong multi-year growth cycle with substantial runway ahead. Today, we sit here in a unique position to simultaneously, one, drive incredibly strong top-line growth. Two, increase R&amp;D investment strategically in the highest growth AI opportunities while continuing to drive operating leverage. Three, make necessary capacity investments to fuel the next wave of growth. Four, continue strong capital returns to shareholders. The Marvell team is firing on all cylinders with strong momentum expected to continue across the business. We have built a well-diversified company anchored by multiple large existing franchises and complemented by several emerging growth engines. I look forward to updating you on our progress as we continue this exciting journey as a key enabler of next generation AI infrastructure. With that, I&#x27;ll turn the call over to Willem for more details on our recent results and outlook.
+
+Willem Meintjes: Thank you, Matt, good afternoon, everyone. Let me start with our financial results for the first quarter of fiscal 2027. Revenue was $2.418 billion, growing 28% year-over-year and 9% sequentially. Data center was our largest end market, contributing 76% of total revenue. GAAP gross margin was 52.1%. Non-GAAP gross margin was 58.9%. Moving on to operating expenses. GAAP operating expenses were $921 million, including stock-based compensation, amortization of acquired intangible assets, restructuring costs, and acquisition-related costs. Non-GAAP operating expenses came in at $577 million. Our GAAP operating margin was 14%, while our non-GAAP operating margin was 35%. For the first quarter, GAAP earnings per diluted share was $0.04, lower than our guidance, reflecting the impact of purchase accounting for the Celestial AI and Xconn acquisitions and the related earn-out obligation. We expect this to normalize in the second quarter, as reflected in our strong GAAP net income guide. We have now delivered six consecutive quarters of positive GAAP net income and expect to continue to drive strong GAAP profitability going forward. Non-GAAP earnings per diluted share was $0.80, above the midpoint of guidance, reflecting year-over-year growth of 29%. Turning to our cash flow and balance sheet. In the first quarter, cash flow from operations was a record $639 million. Our inventory at the end of the fourth quarter was $1.4 billion, almost flat from the prior quarter. During the quarter, we repurchased $200 million of our stock through our ongoing capital return program and returned $54 million to shareholders through cash dividends in the quarter. As of the end of the first quarter, our total debt was $4.96 billion, with a gross debt-to-EBITDA ratio of 1.44x and a net debt-to-EBITDA ratio of 0.32 x. Turning to our guidance for the second quarter of fiscal 2027. We are forecasting revenue to be in the range of $2.7 billion ±5%. We expect our GAAP gross margin to be between 52.1% and 53.1%. We expect our non-GAAP gross margin to be between 58.25% and 59.25%. Looking forward, we anticipate that the overall level of revenue and product mix will remain key determinants of our gross margin in any given quarter. We project our GAAP operating expenses to be approximately $960 million. We anticipate our non-GAAP operating expenses to be approximately $600 million in the second quarter. We expect our GAAP other income expense, including interest on our debt, to be an expense of approximately $68 million. We expect our non-GAAP other income and expense, including interest on our debt, to be an expense of approximately $35 million. We expect a non-GAAP tax rate of 11%. We expect our basic weighted average shares outstanding to be 899 million and our diluted weighted average shares outstanding to be 915 million. The increase from the prior quarter reflects the full impact of shares issued for the Celestial AI and XConn acquisitions, as well as the shares issued as part of the NVIDIA investment. We anticipate GAAP earnings per diluted share in the range of $0.32-$0.42. We expect non-GAAP earnings per diluted share in the range of $0.88-$0.98. As we look ahead, we intend to continue to invest in growing our business while driving operating leverage. For fiscal 2027, we expect non-GAAP operating expense of approximately $2.45 billion, which includes the acquisition of Celestial AI and XConn, both of which close in the first quarter of this fiscal year. For fiscal 2028, we expect non-GAAP operating expense to grow year-over-year approximately in the mid to high teens on a percentage basis. This is significantly below the 45% revenue growth outlook Matt provided in his remarks for that year. As a result, we expect to achieve the upper end of our target operating margin model of 38%-40% as we progress through fiscal 2028. Based on the design wins we have secured and our confidence in sustained customer demand, we are aggressively locking in additional capacity to ensure our growth. We are following the same successful playbook we established during the last major supply crunch, which includes sharing our long-term demand outlook with key suppliers and making strategic prepayments to ensure capacity. This approach has served us well, enabling Marvell to scale revenue significantly during a period when the broader industry has remained supply constrained. We are forecasting approximately $1 billion in prepayments during this fiscal year, with the first payments beginning in the second quarter. These prepayments will be applied against future material purchases. We expect to fund these prepayments through our strong balance sheet and robust operating cash flow generation. In parallel, we plan to continue to repurchase shares to manage dilution. I am very pleased with our execution, driving strong revenue growth and operating leverage, as well as robust cash flow generation and ongoing stock buybacks. We are looking forward to continuing to deliver strong earnings growth to our stockholders. With that, we are ready to start our Q&amp;A session. Operator, please open the line and announce Q&amp;A instructions. Thank you.
+
+Operator: Thank you. We will now be conducting a question and answer session. If you would like to ask a question, please press star one on your telephone keypad. A confirmation tone will indicate your line is in the question queue. You may press star two if you would like to remove your question from the queue. In the interest of time, please restrict yourself to one question only. If you have additional questions, please rejoin the queue. At this time, we&#x27;ll pause momentarily to assemble our roster. Participants who use a speaker equipment, it may be necessary to pickup your handset before pressing the star keys. Thank you. Our first question comes from the line of Vivek Arya with Bank of America Securities. Please proceed.
+
+Vivek Arya: Thank you for taking my question. Matt, towards the end of your presentation, you mentioned something along the lines of your custom XPU is on target to hit $10 billion in fiscal 2029. I just wanted to make sure that we heard that correctly, because that would mean that fiscal 2028, if your XPU is a little over $4 billion and then it gets to $10 billion, that&#x27;s an increase of at least $5 billion-$6 billion year-over-year in sales. I just wanted to make sure that I heard that. Then, Matt, at what point will you feel more comfortable talking about that large customer and the progress in this new program? Do you expect to be exclusive in this? Because they have a really large CapEx profile. When do you think investors should start to give Marvell more credit for that new XPU program that should start next year?
+
+Matt Murphy: Yeah, thanks, Vivek. Yeah, you heard it right. Just for context on the $10 billion+ for fiscal 2029, the context for that is, back in April 2024, we set long-term targets out through calendar 2028, which would be our fiscal 2029. At that time, we had identified a data center custom overall market, overall custom silicon market, which would generate about $8 billion in revenue for us, was sort of what you if you assume 20% of our market sizing at that time for fiscal 2029. At our custom silicon event last summer in June of 2025, we then said basically the TAM is bigger. The implied, again, if we achieved our share targets in fiscal 2029, would indicate something over $10 billion. It was like a $55 billion TAM. Take 20% on that&#x27;s $11 billion. Call it in that range. Yeah, we&#x27;re still tracking to it. That&#x27;s a key part of our assumption. Two years ago, it looked like a very steep hill to climb. We&#x27;re clearly making progress there. Yeah, between our existing programs, our new ramp, and just a plethora of XPU attach programs, all of which have sized up significantly since we won them. We definitely see line of sight to hit those targets. Again, this is just updating investors along the way about how we&#x27;re progressing. On your second question, program remains on track. I think we&#x27;re hitting all of our milestones. We see for next year, I think it&#x27;s stated in my prepared remarks, kind of across the board on all of the custom programs we have, we&#x27;re seeing indications of greater need for demand. We had judged that one down pretty significantly. I think as we progress through the year, to answer your questions, I think we&#x27;ll all gain confidence in the magnitude of that ramp. It&#x27;s on track, and it&#x27;s a key part of our plan for next year. It&#x27;s not the only piece. It&#x27;s probably still about 1/3 of the total growth we&#x27;re expecting in our custom business next year. Yeah, it&#x27;s on a very strong trajectory, Vivek, from fiscal 2027 to 2028 to 2029 and beyond on the custom side overall, which includes XPU and XPU attach. Thanks.
+
+Operator: Thank you. Our next question comes from the line of Harlan Sur with JP Morgan. Please proceed.
+
+Harlan Sur: Good afternoon. Thanks for taking my question. Matt, with the aggressive evolution of inferencing compute workloads, this has really opened up a lot of opportunity for these XPU offload engines like an LPU processor, an STX processor, right? That&#x27;s what motivated NVIDIA, for example, to acquire that startup Groq, right? That has this unique SRAM-based memory architecture that&#x27;s enabled them to design a very efficient sort of low latency inferencing engine called LPU. I seem to recall that the Marvell team actually co-designed the startup&#x27;s first generation LPU inferencing chip. We all know that Marvell has always focused on memory and in particular SRAM-based IP, like highest density, lowest power. In fact, I think you guys brought the industry&#x27;s first 2 nm SRAM IP to the market last year. Is the Marvell team leveraging this differentiation? Are you seeing more interest in SRAM-based XPU offload ASICs, and do you already have XPU attached design wins for SRAM-based offload architectures?
+
+Matt Murphy: Thanks for the question, Harlan. First, you definitely pay attention. We talked about this actually quite extensively in June of 2025 at our custom silicon event. We had a whole dedicated presentation actually on our best-in-class SRAM design capability and IP. That&#x27;s, by the way, a legacy and a history investment area that goes all the way back to the Avera acquisition and prior to that, the team being in GlobalFoundries and IBM. There&#x27;s a long legacy there. That technology has evolved from networking products into AI products, and you can see that trend in the market as inferencing is happening. That continues to be a key part of our IP portfolio for sure as we go win designs, and it&#x27;s one of the reasons why we are winning our designs in XPU attach. It&#x27;s part of the bigger strategy really, which is, I think having the full suite of solutions, right, from advanced packaging, best-in-class high speed I/O, and just the ability to really dive in and get to develop these solutions with our customers in very aggressive time to market time frames, leveraging our manufacturing expertise and our capacity, et cetera. It&#x27;s one piece of the puzzle, but it is an important piece for sure, and we definitely see that as a trend out there, Harlan. We&#x27;ll keep you updated.
+
+Harlan Sur: Thanks.
+
+Operator: Thank you. Our next question comes from the line of Timothy Arcuri with UBS. Please proceed.
+
+Timothy Arcuri: Thanks a lot. Matt, I wanted to ask about the breadth of the customer base. I know we&#x27;ve talked about the existing XPU you have. There&#x27;s this new customer on the XPU, and then you do have some XPU attach with a third customer as well. There&#x27;s some speculation that you actually might be moving into the compute TAM, and that&#x27;s by far the biggest custom compute wallet out there. Is that included in the forecast, or would that be incremental to this? I guess I&#x27;m just trying to ask about the breadth of the customer base, because I know you mentioned about the engagements broadening. Wondering if you could talk about that. Thanks.
+
+Matt Murphy: Well, I think a couple of things. The first is, we&#x27;ve said this for some time, we have custom engagements across the board at all the U.S. hyperscalers, and we&#x27;ve had that for some time. Some XPU, some XPU and XPU attach, some just XPU attach. That&#x27;s part of the AI custom silicon event we did last summer, is indicating that broad pipeline of opportunities and sockets. Everything we&#x27;ve laid out, which is the greater than 20% growth this year, more than doubling next year, then still having line of sight to our long-term targets. That&#x27;s all based on the designs we&#x27;ve already won and locked and even going back, really, the last summer. If some of these programs, again, the timing on them, the newer ones we&#x27;ve won since last summer, if you can get them done in a two-year timeframe, then you might get some contribution from that in fiscal 2029, but that&#x27;s not needed. Think of that as like an insurance policy. Great, if some of those hit, then if you&#x27;re worried about some of the existing programs not quite getting there. When we look at the whole picture net-net, we feel very comfortable with the trajectory of our custom business, and it&#x27;s not requiring anything incremental. I would just say broadly across the board, our technology platform is very competitive, and we&#x27;re out there competing every day for the most important sockets in the world. Again, those would contribute later. At our 2 nm platform and then beyond, our roadmap is very compelling, and it&#x27;s only strengthened since our custom silicon event last summer. This business is inflecting, and it&#x27;s definitely on the right track. Again, I highlighted a number of reasons why that is with Harlan&#x27;s question, but I&#x27;ll just tell you that what we&#x27;ve really seen, and it&#x27;s been pretty pronounced, I would say, in the last six months or so, is that the performance of our high-speed I/O, our SerDes performance, our die-to-die, and our ability to integrate that very densely in XPU switching applications, XPU attach applications, is the amount of activity we&#x27;re seeing on demand for that, I think people realizing that really it&#x27;s us and just maybe a couple other people that can do this at the level that&#x27;s needed for this level of performance integration. It&#x27;s driving a whole new set of opportunities, quite frankly. Again, design activity is through the roof at Marvell across the board, but including on custom silicon.
+
+Operator: Thank you. Our next question comes from the line of Aaron Rakers with Wells Fargo. Please proceed.
+
+Michael Tsvetanov: Hi, guys. This is Michael Tsvetanov on behalf of Aaron. Thank you for the question. I think you mentioned in your script that you had a few, I think, new XPU or custom, I guess, socket wins. Could you just provide any additional color on, I guess, those XPUs or XPU attach or maybe the type accelerator or just type of chip? That&#x27;d be really helpful. Thank you.
+
+Matt Murphy: Yeah, no additional details at this time. I think it&#x27;s just another data point we&#x27;re trying to give people that based on the 50+ type of opportunities we outlined last June, we continue to close on those. That opportunity pipeline continues to grow in terms of sockets and dollars, by the way. I think every program we looked at a year ago is larger when we look a year later. No additional details at this time. At the right time, we&#x27;ll do a more comprehensive look back and update you on our progress. Right now, at least from the current business we have, the revenue line is definitely moving in the right direction and strong validation for the capabilities that we have.
+
+Michael Tsvetanov: Thanks.
+
+Operator: Thank you. Our next question comes to the line of Blayne Curtis with Jefferies. Please proceed.
+
+Blayne Curtis: Hey, guys. Thanks for taking my question. Matt, I wanted to ask about specifically the CXL opportunity alongside accelerators. How real is that opportunity? Is there a way to think about the content for accelerator for that?
+
+Matt Murphy: Well, yeah, it&#x27;s a very real opportunity. One, is we engaged in this business actually a few years back, and this was when the applications were really driven by traditional server dynamics for x86 compute, and that&#x27;s obviously vectored over into AI. I think we had a plan in this area, which we&#x27;ve talked about, getting that sort of custom line item of XPU attach alone over $1 billion in revenue in the next couple of years. That continues to expand both because we continue to expand the customer base, which is very compelling. Also, I think the concerns around the memory cycle we&#x27;re in are driving additional adoption of CXL-based design. It&#x27;s sort of no secret at this point that I think the memory architectures are endemic and critical on how people think about deploying their next generation infrastructure. I think us coming in with these very proven solutions now for CXL are really playing in our favor. I think it&#x27;s just the trend line continues and just it continues to size up both because of the CapEx, higher penetration due to some of the memory issues, and then just more and more of these solutions moving into inferencing. Those are some of the trends that we&#x27;re seeing, Blayne.
+
+Operator: Thank you. Our next question comes from the line of Chris Caso with Wolfe Research. Please proceed.
+
+Chris Caso: Yes, thank you. Good evening. Question is about some more color on how you&#x27;re addressing capacity constraints right now. You spoke about some of the prepayments. First part of the question is how you&#x27;re managing to get that additional capacity. As a follow-on to that, with the increase in guidance, is that a function of you managing to get more capacity out of your supply base, or is it really more of a factor of becoming more comfortable with the forecast your customers already given you and know that you didn&#x27;t guide us to everything your customers had put in their forecast in the first place?
+
+Matt Murphy: Yeah, thanks. Hey, I&#x27;ll hand this one over to Chris, who&#x27;s been knee-deep in this. Just to give a shout-out to our team, our supply chain operation&#x27;s been doing an outstanding job, and our suppliers have been doing an outstanding job continuing to react to the changes upward in demand. We&#x27;ve been very pleased with that, we are in great shape overall to deliver on what we just talked about. I&#x27;ll have Chris give some more color on how we&#x27;re going about that.
+
+Chris Koopmans: Sure. Thanks, Matt. Yeah, I think as Matt mentioned, I&#x27;ve been dealing with the operations side since 2020, 2021, and I don&#x27;t think we&#x27;ve been in an unconstrained environment since then. Everything that touches AI has been constrained basically since the beginning of this. Ultimately, the way we&#x27;ve been able to manage this is by building very tight relationships with a small number of key suppliers, giving them a five-year forecast of what we need and hitting what we need each time along the way and doing what we said we were going to do. That goes a long ways towards getting what you need when you take everything that you need as you go along. We work very closely with all of our key customers and with our key suppliers to give them that forecast. Yeah, there&#x27;s really only a handful of companies that are driving this AI infrastructure TAM build-out. In order to do that, part of that is the prepayments that Willem mentioned that we&#x27;re making with our suppliers to back our forecast with confidence and cash. Ultimately, that&#x27;s what helps us deliver the revenue capabilities we have.
+
+Operator: Thank you. Our next question comes from the line of Ross Seymore with Deutsche Bank. Please proceed.
+
+Ross Seymore: Hi, guys. Thanks, Matt. Question, I wanted to go to the interconnect side of things. Matt, you talked about the growth rate going to, I think, over 70% this year. If I recall right, it was the beginning of this year, 30%, then 50%, and now 70%, so it&#x27;s clearly accelerating. I guess the question is why would you think, other than just conservatism, that that would slow to kind of closer to, but still above the hyperscaler CapEx rate next year? Is that just conservatism or because everything that you rattled off before about the DCI side of things, AEC, 1.6 T, the scale up, et cetera, all sounds like those are still very, very strong tailwinds. I just wanted to get a little more color as to what you&#x27;re thinking in fiscal 2028 for that business.
+
+Matt Murphy: I think the fact is this is where we are right now, Ross, and very encouraged to see as we&#x27;ve progressed, as you mentioned, from where we were starting probably around last September to now with the growth rate continuing to inch up as CapEx has gone up and also the attach rate of our interconnect products have gone up. The new initiatives, those businesses are ramping. We&#x27;ve had a lot of success across the board here, but this has been the star of the show here. I think when you look out to next year, I think this is where we are today. If you start building a bottoms-up model, you can see that there&#x27;s definitely a possibility for a lot of upward bias because our traditional business in DSPs, obviously we talked about a big step up next year in 1.6 T. That&#x27;s higher content. You have DCI ramping. You have the new initiatives, things like retimers and AECs, but also you have scale-up optics, which we&#x27;re effectively calling at this point to be about $300 million, which is true NPO and CPO-based solutions. This is like the beginning of a major growth cycle for us. I think there&#x27;s a lot of optionality is what I would say at the moment, Ross. I think today, net -net, you look overall $1`6.5 billion is where we&#x27;re comfortable overall, but I think there&#x27;s upward bias for sure. The trends continue.
+
+Operator: Thank you. Our next question comes from the line of Tore Svanberg with Stifel. Please proceed.
+
+Tore Svanberg: Yes. Thank you, and congrats on the record quarter. Matt, I was hoping to zoom in a little bit more on the interconnect business and specifically scale -up. Obviously, a lot of that is in front of you. There&#x27;s also a lot of different dynamics there, right? Whether it&#x27;s copper, optical, MPO, CPO, copper. What has been surprising to you the last few months as far as what two or three products are you seeing the bigger upside from? Because obviously, it&#x27;s a very dynamic market. Given your new growth forecast here, there must be a few that are worth highlighting. Thank you.
+
+Matt Murphy: Yeah. Well, I&#x27;ll start at the top. The good news is, as you said, you just rattled off a number of different technologies and there&#x27;s an equal number more you didn&#x27;t mention. We&#x27;re in all of them. I think that&#x27;s one of the unique advantages that we bring to the table is we have the absolute broadest range of connectivity and scale -up and scale-out solutions for interconnect in the industry. I think as I was indicating to Ross, I think everything&#x27;s got an upward bias to it. The area where I think the most intense activity has sort of emerged is, and I think it&#x27;s been just a home run getting the Celestial team in here and combining them with our own very, very strong and capable optics team. That combined team, we&#x27;re able to go into customers now and outline full end-to-end solutions from XPU to switch with any type of interface and optical or copper connection between that the customer can envision and really optimize around that. That&#x27;s why we mentioned we&#x27;re seeing for next year not just the Celestial products ramping on scale-up optics, but also Marvell products as well. I think that&#x27;s an area that could bias upward. That&#x27;s in the context of us presenting a very comprehensive total system solution. In the end, especially for this first generation, you&#x27;re going to want to have these solutions bookended, Tore, and you&#x27;re going to want to have the XPU integrate the same photonic element as the switch side. We are able to walk in and show our capability on switches, our ability to integrate into XPUs or build the XPU, and then all the optics in between. It&#x27;s a very, very powerful combination, and I think the end-to-end is getting a lot of attention. The fact is, we have the proven technology. It&#x27;s not a PowerPoint. It&#x27;s not a concept. I mean, we have 15 billion hours as an example of device data on four generations of silicon photonics already. We have 224 G SerDes in production. We have die-to-die in production. We built switches for multiple generations that are reticle sized with high yield. This is like the most complex stuff you&#x27;re going to do in the semiconductor industry, and we&#x27;re able to simultaneously do it all and bring it to our customers. If I were to point out a trend, which is kind of what you&#x27;re getting at, it&#x27;s that trend right now is how do we help our customers enable their scale up network for the future? This is like Gen 1, ground zero. I mean, there&#x27;s a lot of room to go here. That&#x27;s what I&#x27;d say the most sort of intense discussions we&#x27;re having in. We&#x27;re very much investing to win here. That&#x27;s why you see us, in some cases, betting on multiple standards or multiple technologies. We don&#x27;t want to miss out, and we will pivot at the right time. We&#x27;ll follow our customers, we&#x27;ll follow the market, but today we have a little bit of a blank sheet, and it&#x27;s very refreshing to our customers because we don&#x27;t just go in there with our agenda based on the one piece that we have and say, well, this is what we have. This is what we can offer you. We go in with, here&#x27;s the technology that you need. It&#x27;s real engineering. It&#x27;s real proven silicon. It&#x27;s real proof of concept that we can show. I think more to come on this one.
+
+Operator: Thank you. Our next question comes from the line of Srini Pajjuri with RBC Capital Markets. Please proceed.
+
+Srini Pajjuri: Thank you. Matt, I want to zoom in on the switching side. I think you talked about scale-out switching doubling this year and potentially reaching $1 billion annualized run rate next year. I know it&#x27;s a large market and you have relatively small share in that market. As you go from scale-out to scale -up, you mentioned three different, I guess, ESUN, NVLink, and also UALink. It seems to me that could be even larger market and obviously it&#x27;s all greenfield market for you. I&#x27;m just curious as to how you&#x27;re thinking about that opportunity in 2028 and beyond. Thank you.
+
+Matt Murphy: Thanks, Srini. You&#x27;re right on the scale-out side. It&#x27;s a large and established market. We&#x27;re an emerging company there. I would just say though, I think it&#x27;s a huge milestone to look out to next year and have line of sight to $1 billion of revenue here when if I go back five years ago when we were able to bring the Innovium team in, it was effectively a pre-revenue company or very little with, at that time, line of sight to $100 million, $150 million of revenue. That&#x27;s gone really well if you look over the last five years, right? Just where we&#x27;re heading. A lot of those assets and capabilities that we got from that are now directly being leveraged into scale-up networking, particularly obviously on the Ethernet side, on ESUN. That, in our mind is a bigger opportunity from the standpoint that the market share isn&#x27;t established yet. That&#x27;s what I was referring to earlier in Tore&#x27;s question. There&#x27;s so many important architectural discussions going on, it&#x27;s not just the switch, it really requires a very broad set of capabilities and track record for customers to bet on you here. I think the stakes are higher because we do continue to see the adoption of CPO and NPO technologies being much more robust and sticky inside the scale-up networks, which is just a lot more TAM for Marvell as well. You&#x27;ve got switch ASPs that are roughly the same, you&#x27;ve got a whole new emerging market segment where nobody&#x27;s quite established the leadership position there. We think based on our set of assets and our strategy, we should do really well there. All the numbers I&#x27;ve rattled off to everybody here, which is a lot, I get it, the concept is trying to give people visibility onto the different pieces of Marvell that you might not think of. On the scale up and on the switching side, that is not really in any numbers I&#x27;m talking about right now. Very little, nothing in the $16.5 billion. Then the year after, we&#x27;ll probably get some contribution, but that&#x27;s never showed up in an Analyst Day we&#x27;ve done or any kind of discussion. That&#x27;s all in front of us, and that&#x27;s all upside, and I think it can be very meaningful over time. We&#x27;ll see. Operator, we&#x27;ll do one more question, and then I&#x27;ll give some closing remarks, and we&#x27;ll end the call.
+
+Operator: Sounds good. Our last question comes from the line of Simon Leopold with Raymond James. Please proceed.
+
+Simon Leopold: Thank you very much for taking the question. I am wondering, if we look at the fiscal 2028 outlook for the custom to double and the three drivers that you outlined, can you give us a little bit more color as to which of these is the biggest, or how to think about the contributions between existing customer expansion, the XPU attach, and then the new Tier 1? Just trying to get a sense of relative size of each. Thanks.
+
+Matt Murphy: Yeah. No problem. Thanks for the question. Last quarter, when we talked about it was about 1/3 , 1/3 , 1/3 in those different buckets, the existing programs, XPU attach, and our new program. It&#x27;s about the same. What&#x27;s happened is what we said, it&#x27;s going to more than double. All of those have sized up. I think across the board, I would say, all of our different custom programs, which again, I mentioned was quite a few when you add the XPU attach in there, every one of those has sized up and wants to be bigger for next year. It&#x27;s a double plus, which is great, and I&#x27;d say it&#x27;s roughly the same ratio. We&#x27;ll know more, obviously, as we get through the year here and lock the production plan for next year and our allocation. At the moment, everything wants to be more, and we will do that. We&#x27;ll more than double the business from this year to next year in about the same increments in terms of growth. Thanks for the question. Operator, do you want to give some closing comments? You want to close the call first, then I&#x27;ll do it? How do you want to do it?
+
+Operator: No. I&#x27;ll just close it out once you&#x27;re finished.
+
+Matt Murphy: Excellent. Okay. Thanks for your help today. All right, thanks everybody for joining. I appreciate it, appreciate the interest in the company. Marvell is in the middle of really an incredible growth period. We&#x27;re seeing record demand, we&#x27;re seeing record bookings the last few quarters. Our data center business is on fire, we&#x27;re projecting accelerating revenue growth for this year and next year, already from a strong base. Basically, we were 46% data center growth last year. This year is 50%, next year is looking like 55%. It&#x27;s only getting better. Team is doing an excellent job winning new designs, we can keep the growth engine humming for the foreseeable future. This is a company that was put together and purpose-built and going back almost 10 years, actually, in the making to get to this point. We&#x27;ve had a lot of high-profile M&amp;A and integrated that well, incredibly strong organic investment by Marvell engineers as well to build really a best-in-class leading portfolio across the board. This came up in some of the questions, I&#x27;ll just touch on it. What really is resonating with our customers is we have all the pieces. We have the pieces that can help our customers architect their fully optimized AI infrastructure, that can be built on Marvell end-to-end technology. Having custom under one roof, high-speed optical interconnect, switching, leading edge SerDes and I/O, all the things we talked about earlier in terms of our capacity, our scale, our ability to manufacture and yield in high volume, customers&#x27; ability to trust us to do that. Very exciting time for the company. It&#x27;s been a little roller coaster over the last year. The revenue&#x27;s been up and to the right. There&#x27;s been ups and downs along the way, and we have a very dedicated and loyal and committed employee base in this company. I want to thank all the Marvell employees that are listening and all the engineers in this company and everybody in every function who&#x27;s working your butts off every day to get to where we&#x27;ve gotten to. Your focus and commitment is highly appreciated. Look, we&#x27;re well on the way to be one of the big winners in this AI cycle. We know what we&#x27;re good at, and we&#x27;re going to keep doing that, keep our head down, keep executing, and keep driving it forward. We look forward to seeing all of you. I know there&#x27;s a whole bunch of different investor events, bus tours, huge amount of people coming through here at Marvell. I&#x27;ll be in a lot of those meetings, but you&#x27;ll also get a chance to see Chris and Willem, Sandeep, Ashish, and me. With that, I want to conclude the call. Thanks, operator, and thanks everybody for your interest in Marvell. Take care.
+
+Operator: Thank you. Ladies and gentlemen, thank you for your participation. This does conclude today&#x27;s teleconference. Please disconnect your lines and have a wonderful day.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 마벨 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2023','FY2024','FY2025','FY2026','12개월 이동'];
+const QS=['FY26.1Q','FY26.2Q','FY26.3Q','FY26.4Q','FY27.1Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[5920,5508,5767,8195,8717]},
+    {name:'매출총이익',color:PAL[2],data:[3026,2294,2740,4181,4490]},
+    {name:'영업이익',color:PAL[1],data:[398,-437,-9,1339,1431]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[51.1,41.6,47.5,51.0,51.5]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[51.1,41.6,47.5,51.0,51.5]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[6.7,-7.9,-0.1,16.3,16.4]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[1895,2006,2075,2219,2418]},
+    {name:'매출총이익',color:PAL[2],data:[952,1011,1070,1148,1261]},
+    {name:'영업이익',color:PAL[1],data:[258,299,368,414,350]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[50.3,50.4,51.6,51.7,52.1]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[50.3,50.4,51.6,51.7,52.1]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[13.6,14.9,17.7,18.7,14.5]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['FY26.4Q','FY27.1Q','FY27.2Q(E)'],
+  legendId:'lg-guide',h:300,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[2219,2418,2700]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[51.7,52.1,52.6]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='MRVL_FY27Q1_20260527_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

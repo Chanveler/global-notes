@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  울타뷰티 (ULTA) FY2027 2분기 실적 리뷰 — 2026-08-27 컨퍼런스콜
+  · 스켈레톤_V0.html 복제본 · 빌더 빌드/build_ulta.py
+  · 1월 말 결산. 집계 표기 FY27Q2 = 회사 표기 「2026 회계연도 2분기」
+  · 분기종료 2026-08-01 (트랜스크립트 미기재 · 소매 회계력 계산값)
+  · 순매출 $30.36억 +8.9% · 동일점포 +3.8%(객단가 · 거래 건수 제자리)
+  · 매출총이익률 39.1% · 영업이익률 12.5% · 희석 주당순이익 $6.55 +13.3%
+  · 연간 전망 상향 — 주당순이익 $28.70~29.00
+  · K뷰티 브랜드 5개 추가 · 두 자릿수 성장 · 거의 절반이 단독
+════════════════════ -->
+<title>울타뷰티 (ULTA) FY2027 2분기 실적 리뷰 — 2026-08-27</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">울타뷰티</span>
+  <span class="tb-code">ULTA · 나스닥</span>
+  <span class="tb-price">순매출 $30.36억</span>
+  <span class="tb-chg">전년 대비 +8.9% · 동일점포 +3.8%</span>
+  <span class="tb-badge">연간 전망 상향</span>
+  <span class="tb-date">콜 <b>2026-08-27</b> · 분기종료 2026-08-01</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>울타뷰티 (ULTA) FY2027 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+미국 최대 화장품 전문 유통 — <b>K뷰티 브랜드를 미국 매대에 올리는 관문</b> 이 어디까지 열렸는지를 분기마다 재는 회사 |
+실적 이벤트 리포트 | 콜 <b>2026-08-27</b> · 분기종료 <b>2026-08-01</b> |
+회계 <b>US GAAP</b> · 통화 <b>USD</b> · <b>1월 말 결산</b> |
+데이터: 컨퍼런스콜 전문 · stockanalysis 재무 집계
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">동일점포 +3.8%</span>
+    <span class="badge b-amber">거래 건수는 제자리</span>
+    <span class="badge b-green">연간 전망 상향</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적 (FY27Q2 · 분기종료 2026-08-01 · US GAAP)</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>순매출 $30.36억</b> (<span class="dn">−4.0%</span> 전분기 대비,
+            <span class="up">+8.9%</span> 전년 대비) — 스페이스NK 를 빼면
+            <b>한 자릿수 중반</b> 성장이라고 회사가 밝혔음. 컨센서스는 확보하지 못했음</li>
+        <li><b>동일점포 매출 +3.8%</b> — <b>객단가가 끌었고 거래 건수는 지난해와 대체로 같았음</b>.
+            전자상거래 <b>10%대 후반</b>, 동일점포 매장은 <b>소폭</b> 성장</li>
+        <li><b>매출총이익률 39.1%</b> (<span class="dn">−0.1%p</span> 전년 대비) —
+            <b>스페이스NK 구성 효과</b> 이며, 울타뷰티 본체만 보면 소폭 개선이라고 회사가 밝혔음</li>
+        <li><b>희석 주당순이익 $6.55</b> (<span class="up">+13.3%</span> 전년 대비) —
+            순이익은 <b>+8.1%</b> 이므로 차이만큼이 <b>자사주 매입</b> 의 몫임</li>
+        <li><b>영업이익 $3.80억</b> (<span class="up">+10.1%</span>), 영업이익률 <b>12.5%</b>
+            (전년 12.4%). 판매관리비율 <b>26.4%</b> 로 <b>20bp</b> 개선</li>
+        <li><b>가이던스: 상향</b> — 연간 순매출 <b>+6.7~7.2%</b>, 동일점포 <b>+3.2~3.7%</b>,
+            희석 주당순이익 <b>$28.70~29.00</b>(<b>+11.9~13.1%</b>, 직전 <b>+10.6~12.3%</b>)</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>성장의 얼굴이 객단가임</b> — 회사가 동일점포 성장을 <b>객단가</b> 로 돌렸고
+            <b>거래 건수는 지난해와 대체로 같다</b> 고 밝혔음. 범주 구성이 바뀌어
+            비싼 물건이 팔린 것이지 <b>오는 사람이 늘어난 것이 아님</b></li>
+        <li><b>하반기를 스스로 낮춰 잡았음</b> — 상반기 동일점포가 두 분기 모두 좋았는데도
+            하반기 동일점포를 <b>+2~3%</b> 로 뒀음. 회사가 든 이유는
+            <b>지난해 하반기 기준이 6%대로 높다</b> 는 것과 <b>거시 환경의 신중함</b> 임</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">순매출</div><div class="kpi-val">$30.36억</div><div class="kpi-sub"><span class="up">전년 대비 +8.9%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">동일점포</div><div class="kpi-val">+3.8%</div><div class="kpi-sub">객단가 주도</div></div>
+    <div class="kpi"><div class="kpi-lab">매출총이익률</div><div class="kpi-val">39.1%</div><div class="kpi-sub"><span class="dn">−0.1%p</span></div></div>
+    <div class="kpi"><div class="kpi-lab">영업이익률</div><div class="kpi-val">12.5%</div><div class="kpi-sub"><span class="up">+0.1%p</span></div></div>
+    <div class="kpi"><div class="kpi-lab">주당순이익</div><div class="kpi-val">$6.55</div><div class="kpi-sub"><span class="up">+13.3%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">로열티 활동 회원</div><div class="kpi-val">약 4,700만</div><div class="kpi-sub"><span class="up">+3%</span></div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — <b>매출·이익·전망이 모두 위로 갔지만 사람 수는 늘지 않았음</b>.
+    거래 건수가 제자리인 채 객단가로 낸 3.8% 이므로, 다음 분기의 관건은
+    <b>범주 구성이 계속 위로 밀리는가</b> 임.</div>
+  <p class="note"><b>회계연도 표기</b>: 울타뷰티는 <b>1월 말 결산</b> 임. 집계(stockanalysis) 표기로는
+    <b>FY2027 2분기</b> 이고 <b>회사 스스로는 「2026 회계연도 2분기」</b> 라고 부름 — 같은 분기이며
+    본 리포트는 파일·표에서 집계 표기를 쓰고 회사 표기를 함께 적었음.
+    <b>분기 종료일이 트랜스크립트에 없어</b> 소매 회계력으로 계산한 <b>2026-08-01</b> 을 적었고 회사 공시로 대조하지 못했음.
+    회계기준은 <b>US GAAP 단일</b> 이며 별도 비회계기준(non-GAAP) 실적을 내지 않음.
+    <b>컨센서스 수치는 확보하지 못했음</b> — 상회·하회 판정을 하지 않았고 억지로 만들지 않았음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2022~FY2026)</h2>
+<p class="sub">US GAAP · <b>1월 말 결산</b>. 집계 표기 FY2026 = 2026년 1월에 끝난 해.
+  울타뷰티는 <b>수주잔고 개념이 없는 소매업</b> 이므로 수주·백로그 표를 두지 않았음.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="88.17599999999999" y="178.6184" width="34.016" height="117.38159999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="173.6184" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,631</text><rect x="126.19199999999998" y="278.3608" width="34.016" height="17.639200000000017" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="273.3608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,297</text><rect x="164.20799999999997" y="282.5904" width="34.016" height="13.409600000000012" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="277.5904" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">986</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="246.57600000000002" y="157.1576" width="34.016" height="138.8424" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="152.1576" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,209</text><rect x="284.59200000000004" y="273.7096" width="34.016" height="22.290399999999977" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="268.7096" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,639</text><rect x="322.608" y="279.1088" width="34.016" height="16.891200000000026" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="274.1088" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,242</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="404.976" y="143.5848" width="34.016" height="152.4152" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="138.5848" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,207</text><rect x="442.992" y="273.1792" width="34.016" height="22.82080000000002" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="268.1792" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,678</text><rect x="481.008" y="278.4424" width="34.016" height="17.55759999999998" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="273.4424" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,291</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="563.3760000000001" y="142.3744" width="34.016" height="153.6256" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="137.3744" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,296</text><rect x="601.392" y="274.716" width="34.016" height="21.283999999999992" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="269.716" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,565</text><rect x="639.4080000000001" y="279.6664" width="34.016" height="16.33359999999999" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="274.6664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,201</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><rect x="721.7760000000001" y="127.45519999999999" width="34.016" height="168.5448" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="122.45519999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,393</text><rect x="759.792" y="275.1512" width="34.016" height="20.848799999999983" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="270.1512" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,533</text><rect x="797.8080000000001" y="280.3192" width="34.016" height="15.680799999999977" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="275.3192" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,153</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="164" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="143.2,92 301.6,77.03999999999999 460,92 618.4000000000001,106.95999999999998 776.8000000000001,127.36000000000001" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="92" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="77.03999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="92" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="106.95999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="127.36000000000001" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($백만) / 우축 점선 = 영업이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><polyline points="66,87.80000000000001 262,87.41333333333333 458,89.73333333333332 654,90.50666666666669 850,89.73333333333332" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="87.80000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="87.41333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="89.73333333333332" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="90.50666666666669" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="89.73333333333332" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,198 262,193.74666666666667 458,198 654,202.25333333333333 850,208.05333333333334" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="198" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="193.74666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="198" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="202.25333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="208.05333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,211.92000000000002 262,208.82666666666668 458,211.53333333333333 654,215.01333333333332 850,220.04" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="211.92000000000002" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="208.82666666666668" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="211.53333333333333" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="215.01333333333332" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="220.04" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>8,631</td><td>10,209</td><td>11,207</td><td>11,296</td><td><b>12,393</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>1,297</td><td>1,639</td><td>1,678</td><td>1,565</td><td>1,533</td></tr>
+<tr><td>순이익 ($백만)</td><td>986</td><td>1,242</td><td>1,291</td><td>1,201</td><td>1,153</td></tr>
+<tr><td>매출총이익률 (%)</td><td>43.5</td><td>43.6</td><td>43.0</td><td>42.8</td><td>43.0</td></tr>
+<tr><td>영업이익률 (%)</td><td>15.0</td><td>16.1</td><td>15.0</td><td>13.9</td><td><b>12.4</b></td></tr>
+<tr><td>순이익률 (%)</td><td>11.4</td><td>12.2</td><td>11.5</td><td>10.6</td><td>9.3</td></tr>
+<tr><td>주당순이익 ($)</td><td>17.98</td><td>24.01</td><td>26.03</td><td>25.34</td><td>25.64</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출이 다섯 해 동안 44% 늘었는데 영업이익은 FY2023 을 꼭짓점으로 줄었음</b>.
+  영업이익률 <b>16.1% → 12.4%</b> 로 <b>3.7%p</b> 깎였고, 주당순이익이 버틴 것은 자사주 매입의 몫임.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.
+  ⚠ <b>연간 매출총이익률 43%대는 회사 발표와 대조하지 못했음</b> —
+  분기 합산에서 <b>4분기 칸이 50%대로 튀어</b> 만들어진 값이며,
+  회사가 콜에서 밝힌 분기 매출총이익률(39.1%)과는 성격이 다름. ③ 각주에 자세히 적었음.
+  ⚠ FY2026 에는 <b>스페이스NK 인수분</b> 이 들어 있어 앞의 해와 구성이 다름.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (최근 6개 분기)</h2>
+<p class="sub">FY2026 1분기부터 FY2027 2분기까지. <b>회계연도가 1월 말에 끝나므로 FY2027 2분기 = 2026년 5~7월</b> 임.
+  회사 표기로는 「2026 회계연도 2분기」임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 1Q</text><rect x="84.48" y="102.33600000000001" width="27.679999999999996" height="193.664" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="97.33600000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,848</text><rect x="116.16" y="268.664" width="27.679999999999996" height="27.336000000000013" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="263.664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">402</text><rect x="147.84" y="275.26" width="27.679999999999996" height="20.74000000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="270.26" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">305</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 2Q</text><rect x="216.48000000000002" y="106.41600000000003" width="27.679999999999996" height="189.58399999999997" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="101.41600000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,788</text><rect x="248.16000000000003" y="272.54" width="27.679999999999996" height="23.45999999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="267.54" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">345</text><rect x="279.84000000000003" y="278.252" width="27.679999999999996" height="17.74799999999999" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="273.252" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">261</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 3Q</text><rect x="348.48" y="101.656" width="27.679999999999996" height="194.344" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="96.656" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,858</text><rect x="380.16" y="274.988" width="27.679999999999996" height="21.012" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="269.988" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">309</text><rect x="411.84000000000003" y="280.292" width="27.679999999999996" height="15.708000000000027" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="275.292" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">231</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 4Q</text><rect x="480.48" y="30.93599999999998" width="27.679999999999996" height="265.064" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="25.93599999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,898</text><rect x="512.1600000000001" y="263.564" width="27.679999999999996" height="32.43599999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="258.564" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">477</text><rect x="543.84" y="271.724" width="27.679999999999996" height="24.27600000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="266.724" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">357</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27 1Q</text><rect x="612.48" y="80.84799999999998" width="27.679999999999996" height="215.15200000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="75.84799999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,164</text><rect x="644.16" y="265.536" width="27.679999999999996" height="30.464" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="260.536" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">448</text><rect x="675.84" y="272.88" width="27.679999999999996" height="23.120000000000005" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="267.88" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">340</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27 2Q</text><rect x="744.48" y="89.55199999999999" width="27.679999999999996" height="206.448" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="84.55199999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,036</text><rect x="776.16" y="270.16" width="27.679999999999996" height="25.839999999999975" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="265.16" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">380</text><rect x="807.84" y="276.824" width="27.679999999999996" height="19.175999999999988" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="271.824" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">282</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="164" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="130,104.24000000000001 262,127.36000000000001 394,149.12 526,130.08 658,102.88 790,126" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="104.24000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="127.36000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="149.12" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="130.08" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="102.88" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="126" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($백만) / 우축 점선 = 영업이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 1Q</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 2Q</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 3Q</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 4Q</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27 1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27 2Q</text><polyline points="66,104.81333333333333 222.8,104.42666666666665 379.6,99.78666666666666 536.4000000000001,60.346666666666664 693.2,100.94666666666666 850,104.81333333333333" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="104.81333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="104.42666666666665" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="99.78666666666666" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="60.346666666666664" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="100.94666666666666" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="104.81333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,201.48000000000002 222.8,208.05333333333334 379.6,214.24 536.4000000000001,208.82666666666668 693.2,201.09333333333333 850,207.66666666666666" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="201.48000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="208.05333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="214.24" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="208.82666666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="201.09333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="207.66666666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,214.62666666666667 222.8,219.65333333333334 379.6,224.68 536.4000000000001,220.42666666666668 693.2,214.24 850,220.04" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="214.62666666666667" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="219.65333333333334" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="224.68" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="220.42666666666668" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="214.24" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="220.04" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY26 1Q</th><th>FY26 2Q</th><th>FY26 3Q</th><th>FY26 4Q</th><th>FY27 1Q</th><th>FY27 2Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>2,848</td><td>2,788</td><td>2,858</td><td>3,898</td><td>3,164</td><td><b>3,036</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>402</td><td>345</td><td>309</td><td>477</td><td>448</td><td><b>380</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>305</td><td>261</td><td>231</td><td>357</td><td>340</td><td><b>282</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>39.1</td><td>39.2</td><td>40.4</td><td>50.6</td><td>40.1</td><td><b>39.1</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>14.1</td><td>12.4</td><td>10.8</td><td>12.2</td><td>14.2</td><td><b>12.5</b></td></tr>
+<tr><td>주당순이익 ($)</td><td>6.70</td><td>5.78</td><td>5.14</td><td>8.01</td><td>7.74</td><td><b>6.55</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>전년 동기와 견주면 여섯 줄이 모두 위</b> 임 —
+  매출 +8.9%, 영업이익 +10.1%, 주당순이익 +13.3%. 다만 <b>매출총이익률만 0.1%p 내려</b>,
+  이익 증가가 마진이 아니라 <b>매출과 판매관리비 절제</b> 에서 나왔음을 보여 줌.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계. <b>회사가 콜에서 밝힌 값과 정확히 맞음</b> —
+  매출총이익률 39.1%(전년 39.2%), 영업이익률 12.5%(전년 12.4%), 판매관리비율 26.4%(전년 26.6%),
+  순매출 +8.9% · 영업이익 +10.1% · 순이익 +8.1% · 주당순이익 +13.3% 가 모두 일치함.
+  ⚠ <b>다만 FY26 4분기 칸의 매출총이익률 50.6% 는 앞뒤 분기(39~40%)와 어긋남</b> —
+  집계의 연간 값에서 3개 분기를 뺀 산정 방식 차이로 보이며, <b>회사 발표와 대조하지 못해 「확인 불가」로 남겼음</b>.
+  판정과 본문 서술에는 쓰지 않았음.</p>
+</div>
+</section>
+<section id="s-mix">
+<div class="card">
+<h2>🧩 범주·채널 구성</h2>
+<p class="sub">회사는 <b>범주별 금액을 공개하지 않고 동일점포 성장의 「폭」만</b> 말함.
+  아래 표는 콜에 나온 표현을 그대로 옮긴 것임.</p>
+<div class="chart" id="ch-growth" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">순매출</text><rect x="122.19999999999999" y="152.76" width="42" height="103.24000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="147.76" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8.9</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">동일점포</text><rect x="280.6" y="211.92000000000002" width="42" height="44.079999999999984" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="206.92000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.8</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">영업이익</text><rect x="439" y="138.84" width="42" height="117.16" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="133.84" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">순이익</text><rect x="597.4000000000001" y="162.04000000000002" width="42" height="93.95999999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="157.04000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8.1</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">주당순이익</text><rect x="755.8000000000001" y="101.72" width="42" height="154.28" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="96.72" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13</text></svg></div><div class="legend" id="lg-growth" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>전년 대비 증감</label></div>
+<p class="cap">FY27 2분기 주요 지표의 전년 대비 증감(%). 회사 발표 수치임.</p>
+
+<h3>매스와 프레스티지 비중</h3>
+<div class="chart" id="ch-share" data-prerendered="1"><svg viewBox="0 0 920 260" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="216" y2="216" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="220" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="168" y2="168" stroke="#252d3a" stroke-width="1"></line><text x="56" y="172" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="120" y2="120" stroke="#252d3a" stroke-width="1"></line><text x="56" y="124" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="64" x2="856" y1="72" y2="72" stroke="#252d3a" stroke-width="1"></line><text x="56" y="76" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="262" y="234" text-anchor="middle" font-size="11.5" fill="#e6eaf2">프레스티지</text><rect x="241" y="48" width="42" height="168" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="43" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">70</text><text x="658" y="234" text-anchor="middle" font-size="11.5" fill="#e6eaf2">매스</text><rect x="637" y="144" width="42" height="72" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="139" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">30</text></svg></div><div class="legend" id="lg-share" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출 비중</label></div>
+<p class="cap">회사가 콜에서 밝힌 대략의 매출 구성(%). 「매스 약 30%, 프레스티지 약 70%」.</p>
+
+<h3>범주별 동일점포 성장</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>범주</th><th>이번 분기</th><th class="rel">회사 발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>향수</td><td class="up">10%대 후반</td>
+  <td class="rel">가장 강한 범주. 어머니날·아버지날 행사와 신제품. 프라다·캐롤리나 헤레라·입생로랑,
+    단독 브랜드 <b>NOYZ</b> 와 메건 디 스탤리언 출시. <b>향수 점유율 확대</b></td></tr>
+<tr><td>헤어케어</td><td class="up">한 자릿수 후반</td>
+  <td class="rel">프레스티지 헤어케어와 헤어 기기가 이끎. 아미카·모로칸오일·세크레드, 기기는 샤크·T3</td></tr>
+<tr class="hl"><td>메이크업</td><td>대체로 제자리</td>
+  <td class="rel">프레스티지 <b>10%대 초반 성장</b> ↔ 매스 <b>한 자릿수 초반 감소</b>.
+    매스 감소 이유를 <b>주요 브랜드의 신제품 공백</b> 으로 돌렸음</td></tr>
+<tr class="hl"><td>스킨케어 + 웰니스</td><td class="dn">소폭 감소</td>
+  <td class="rel">웰니스는 <b>두 자릿수</b>. 스킨케어에서 <b>메디큐브·아누아·피치앤릴리</b> 같은
+    K뷰티와 타차·라로슈포제가 이끌었으나, <b>바디케어 감소</b> 가 그것을 넘어섰음</td></tr>
+<tr><td>서비스</td><td class="up">한 자릿수 중반</td>
+  <td class="rel">살롱과 귀 뚫기·메이크업 서비스. 회사는 <b>「지금의 조건 안에서 조금 더 수익성 있게
+    만들기 시작했다」</b> 고 밝혔음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>채널과 신규 성장 축</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>이번 분기</th><th class="rel">숫자</th></tr></thead>
+<tbody>
+<tr><td>전자상거래</td><td class="up">10%대 후반</td>
+  <td class="rel"><b>여섯 분기 연속 두 자릿수</b>. 주문의 <b>50% 넘는 물량을 1,500곳 넘는 매장</b> 에서 처리.
+    앱이 온라인 매출의 <b>60% 초과</b></td></tr>
+<tr><td>동일점포 매장</td><td class="up">소폭</td>
+  <td class="rel">순증 <b>13곳</b> 개점. 지난해 가장 좋았던 분기와 맞붙었음. 매장 안 행사 <b>4만 건 초과</b></td></tr>
+<tr><td>마켓플레이스</td><td class="up">확대</td>
+  <td class="rel">일곱 개 중점 영역 · 브랜드 <b>450개 초과</b> · 품목 <b>1만 2,000개 초과</b></td></tr>
+<tr><td>UB 미디어</td><td class="up">두 자릿수</td>
+  <td class="rel">커넥티드 TV 등 신상품 · 본진과 마켓플레이스 양쪽의 브랜드 광고비</td></tr>
+<tr><td>스페이스NK (영국·아일랜드)</td><td class="up">튼튼한 성장</td>
+  <td class="rel">인수 <b>1년</b>. 점유율 확대 지속. ⚠ <b>매출총이익률을 끌어내린 구성 요인</b> 이기도 함</td></tr>
+<tr><td>틱톡숍</td><td class="up">확대</td>
+  <td class="rel">시작 이후 노출 <b>1억 회 초과</b>. 아이스 스파이스의 <b>틱톡 첫 유명인 향수 라이브 출시</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>출처</b>: 2026-08-27 컨퍼런스콜. ⚠ 회사는 <b>범주별·채널별 매출 금액을 공개하지 않음</b> —
+  위 표의 성장 폭은 발언에 나온 표현(10%대 후반·한 자릿수 중반 등)이며 금액은 「확인 불가」임.
+  ⚠ <b>K뷰티 매출의 금액과 동일점포 기여도 역시 회사가 밝히지 않았음</b> —
+  질문이 나왔으나 수치로 답하지 않았음.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 · 주요 코멘트 + 주요 Q&amp;A</h2>
+<p class="sub">2026-08-27 · 발언자 케이샤 스틸먼(최고경영자) · 크리스 델오레피스(최고재무책임자).
+  <b>질의응답 9문항 전부</b> 를 실었음. 원문 전문은 부록에 있음.</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언 핵심)</h3>
+<div class="comment">
+  <div class="h">순매출 $30.36억 · 동일점포 +3.8% — 객단가가 낸 성장</div>
+  순매출이 <b>8.9%</b> 늘어 30억 달러가 됐고, <b>스페이스NK 를 빼면 한 자릿수 중반</b> 성장임.
+  동일점포 <b>3.8%</b> 는 <b>객단가</b> 가 끌었고 그 안에는 <b>범주 구성 변화</b> 의 영향이 큼.
+  <b>거래 건수는 지난해와 대체로 같았음</b>. 채널로는 전자상거래가 <b>10%대 후반</b>,
+  동일점포 매장이 <b>소폭</b> 성장했음. 기타 매출은 약 <b>2%</b> 늘어 <b>$5,400만</b> 임.
+  울타뷰티 매장을 <b>순증 13곳</b>, 스페이스NK 매장을 <b>1곳</b> 열었음.
+</div>
+<div class="comment">
+  <div class="h">K뷰티 브랜드 다섯 개 추가 — 절반이 단독</div>
+  <b>닥터멜라신 · 넘버즈인 · 닥터레오 · 클리어디아 · 센텔리안24</b> 를 이름으로 들였고,
+  K뷰티 매출이 전년 대비 <b>튼튼한 두 자릿수</b> 로 자랐음.
+  결정적인 것은 <b>「이번 분기 K뷰티 매출의 거의 절반이 단독 브랜드나 단독 제품에서 나왔다」</b> 는 대목임.
+  회사는 이를 <b>점유율 확대</b> 와 <b>「K뷰티 브랜드가 오래갈 것이라는 낙관」</b> 의 근거로 들었음.
+  스킨케어 범주 실적을 이끈 브랜드로도 <b>메디큐브 · 아누아 · 피치앤릴리</b> 를 이름으로 짚었음.
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>미국 최대 화장품 전문 유통이 한국 브랜드를 여덟 개나 이름으로 부른 통화</b> 임.
+  다만 <b>제조사·위탁생산 언급은 한 번도 없었음</b> — 국내 위탁개발생산으로 넘어가는 통로는 이 콜에서 확인되지 않음.</div>
+<div class="comment">
+  <div class="h">매출총이익률 39.1% — 내려간 몫이 스페이스NK 구성</div>
+  전년 <b>39.2%</b> 에서 <b>39.1%</b> 로 소폭 내려갔고, 회사는 그 원인을 <b>스페이스NK 사업 구성</b> 으로 돌렸음.
+  <b>울타뷰티 본체만 보면 소폭 개선</b> 이라고 밝혔고, 개선의 요인으로
+  <b>도난·분실 손실 감소, 공급망 생산성, 상품 마진 방어</b> 를 들었음.
+  같은 문장에서 흡수한 부담으로 <b>채널 구성 변화</b> 와 <b>더딘 기타 매출 성장</b> 을 들었음.
+</div>
+<div class="comment">
+  <div class="h">판매관리비 26.4% — 성과급 감소와 본사 간접비 지렛대</div>
+  판매관리비는 <b>8.2%</b> 늘어 <b>$8.03억</b> 이며 <b>주로 스페이스NK 인수</b> 때문임.
+  매출 대비로는 <b>20bp</b> 낮아진 <b>26.4%</b> 임. 낮아진 요인은 <b>성과급 비용 감소</b> 와
+  <b>본사 간접비 지렛대</b> 이고, 반대로 <b>광고 투자 증가</b> 가 일부를 상쇄했음.
+  영업이익은 <b>10.1%</b> 늘어 <b>$3.80억</b>, 영업이익률 <b>12.5%</b> 임.
+</div>
+<div class="comment">
+  <div class="h">자사주 매입 목표를 $18억으로 상향</div>
+  분기에 <b>$2.36억</b> 을 사들여 <b>연초 이후 $7.91억</b> 이 됐고, 승인 잔액이 <b>$10억</b> 남았음.
+  회사는 <b>지금의 이사회 승인분을 이번 회계연도 안에 다 쓸 것</b> 으로 보고 연간 목표를 <b>$18억</b> 으로 올렸음.
+  이를 뒷받침하려고 <b>회전 대출</b> 을 계속 써서 이자비용이 분기 <b>$400만</b> 발생했고
+  연간으로 <b>$1,400만~1,600만</b> 을 봄. 주당순이익 <b>+13.3%</b> 와 순이익 <b>+8.1%</b> 의 차이가 여기서 나옴.
+</div>
+<div class="comment">
+  <div class="h">소비자 — 하향 구매를 부인하되 「연료비」를 두 번 지목</div>
+  회사는 <b>「이번 분기에 소비자 행동에서 눈에 띄는 변화를 보지 못했다」</b> 며
+  <b>나이와 소득 구간 모두에서 지출이 늘고 있고 하향 구매 행동은 보지 못했다</b> 고 밝혔음.
+  다만 준비발언에서는 <b>「값어치가 있다고 느끼는가」가 구매 결정에 계속 영향을 준다</b> 고 했고
+  <b>높아진 생활비, 특히 높은 연료비</b> 를 짚었음. 연료비는 <b>공급망 원가</b> 쪽에서도 역풍으로 한 번 더 나옴.
+</div>
+<div class="comment">
+  <div class="h">인공지능 — 검색 관문과 사내 생산성 양쪽</div>
+  소비자가 검색·발견에 인공지능을 더 쓰게 되면서 <b>오픈AI 챗GPT 같은 플랫폼에 맞춰 콘텐츠와 제품 정보를 채웠고</b>,
+  <b>구글 제미나이와 손잡아 여러 품목을 한 번에 사는 기능</b> 을 시장에서 처음 내놓았음.
+  자체 쇼핑 도우미 <b>「울타 AI」</b> 도 넓혔고 <b>사이트 방문 증가와 구매 전환 개선</b> 이 나왔다고 밝혔음.
+  공급망에서는 <b>인공지능 기반 소싱</b> 이 거점별 재고를 최적화해 <b>할인 판매를 줄였음</b>.
+</div>
+<div class="comment">
+  <div class="h">연간·하반기 전망 상향 — 다만 하반기는 스스로 낮춰 잡음</div>
+  연간 순매출 <b>+6.7~7.2%</b>, 동일점포 <b>+3.2~3.7%</b>, 영업이익 <b>+8.3~9.3%</b>,
+  희석 주당순이익 <b>$28.70~29.00</b>(<b>+11.9~13.1%</b>, 직전 +10.6~12.3%)로 올렸음.
+  반면 <b>하반기</b> 는 순매출 <b>+4~5%</b>, 동일점포 <b>+2~3%</b>, 주당순이익 <b>+9~12%</b> 임.
+  이유로 <b>지난해 하반기 동일점포가 6%대로 상반기 4.5%대보다 높다</b> 는 기준 차이와
+  <b>거시 환경의 신중함</b> 을 들었고, <b>2년 누적 동일점포는 8% 초과</b> 라고 밝혔음.
+</div>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전 9문항)</h3>
+
+<div class="qa">
+<div class="q">Q1. 루페시 파리크 (오펜하이머) — 메이크업 동일점포가 제자리였는데 업계 상황은 어떤지, 하반기에 새싹이 보이는지.</div>
+<div class="a">A1. <b>매스 메이크업 부진을 「주요 브랜드의 신제품 공백」으로 돌렸음</b>.
+  지난해 강세와 맞붙는 기준 효과도 있었음. 하반기에 대해서는
+  <b>얼굴 전체를 채우는 연출과 더 표현이 강한 눈매</b> 라는 유행 변화, 그리고
+  <b>매스와 프레스티지 양쪽의 신제품</b> 을 근거로 들며
+  <b>「올해 하반기 메이크업에서 새싹이 얼마간 있을 수 있다」</b> 고 답했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q2. 로레인 허친슨 (뱅크오브아메리카) — 울타뷰티와 경쟁사의 판촉 흐름은 어땠는지, 하반기 전망에 무엇이 들어가 있는지.</div>
+<div class="a">A2. <b>시장 전체의 판촉 강도가 올랐고 회사도 전년보다 더 판촉했음을 인정했음</b>.
+  다만 <b>「빅 서머 뷰티 세일」·어머니날·아버지날</b> 에 전략적으로 참여했고
+  <b>점유율을 지키려는 표적 판촉</b> 의 예로 <b>프라임데이</b> 를 들었음.
+  값어치의 중점 영역 셋으로 <b>개인화로 판촉 효율 극대화, 마케팅으로 값어치 메시지 강화,
+  판촉과 수익성의 균형</b> 을 들었고, 판촉을 <b>객단가·회원 참여·핵심 구성 매출까지 통합해서 본다</b> 고 밝혔음.
+  하반기 예측에는 <b>유연하게 대응할 여지</b> 를 넣어 뒀다고 답했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q3. 크리스토퍼 호버스 (JP모건) — 2분기가 2년 누적 계산보다 좋았던 이유와, 하반기 동일점포 2~3%가 뜻하는 바.</div>
+<div class="a">A3. <b>「분기가 지나가면서 매출이 계속 살아나는 것을 봤다」</b> 고 답했음.
+  1분기 통화 때 갖고 있던 정보로 전망을 줬다는 점을 앞세웠고,
+  좋아진 요인으로 <b>판촉 자체가 아니라 매장에서 브랜드를 살려 낸 360도 실행</b> 을 들었음.
+  하반기에 대해 크리스 델오레피스는 <b>2025년 하반기 동일점포가 6% 초과, 상반기가 4.5% 초과</b> 라
+  <b>기준이 뜻깊게 올라간다</b> 고 설명했고 <b>「상반기와 하반기 사이에 큰 차이가 있다고 보지 않는다」</b>,
+  <b>「확신을 갖는 예측을 드리고 싶다」</b> 고 답했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q4. 앤서니 추쿰바 (루프캐피털마켓) — 예전 협력사가 뷰티 숍인숍을 여는데, 점유율을 지키려 판촉을 더 할 뜻이 있는지.</div>
+<div class="a">A4. <b>「경쟁사를 쫓아다니지 않겠다」</b> 는 답이었음. 견줄 데 없는 선택지 → 고객 → 최고 브랜드 →
+  신제품·단독 상품으로 이어지는 <b>자기 강화 해자</b> 를 근거로 들었고, 그 예로
+  <b>향수와 K뷰티</b> 를 직접 꼽으며 <b>「K뷰티만 봐도 두 자릿수 성장 가운데 50%가 단독 구성에서 나왔다」</b> 고 답했음.
+  <b>전망 안에 필요할 때 판촉을 이어 갈 여지</b> 를 넣어 뒀다고 밝혔음.
+  크리스 델오레피스는 <b>매출총이익률·판매관리비 양쪽의 생산성</b> 이 투자 여력을 만들었다고 덧붙였음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q5. 크리스티나 카타이 (도이체방크) — K뷰티가 널리 팔리게 되면 경쟁 우위와 권위를 어떻게 지킬지, 그리고 동일점포 기여도를 수치로 줄 수 있는지.</div>
+<div class="a">A5. <b>「지난 18개월 동안 미국에서 K뷰티의 선두였다」</b> 는 자기 규정으로 시작했음.
+  이어 <b>중국 스킨케어 1위 브랜드 프로야 도입</b> 을 밝히며 <b>「이제 K뷰티만의 이야기가 아니다.
+  C뷰티도 아주 중요하다」</b> 고 했음. 방어 논리는 <b>선별</b> 임 —
+  <b>「K뷰티가 패스트패션 같다는 소란에 휩쓸리기 쉽다」</b>, <b>「바깥에 잡음이 많다」</b> 며
+  처방·효능·품질로 고른다고 밝혔음. 확장 방향으로 <b>스킨케어를 넘어 메이크업·헤어케어</b> 를 들었음.
+  ⚠ <b>동일점포 기여도는 수치로 답하지 않았음</b>.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>같은 답변 안에 「한국 선두」와 「중국 1위 브랜드 도입」과 「선별하겠다」가 함께 있음</b>.
+  매대는 넓어지되 <b>들어갈 자격의 문턱과 단독 조건</b> 이 함께 올라가는 구도임.</div>
+
+<div class="qa">
+<div class="q">Q6. 시드니 와그너 (제프리스) — 매장 주문 처리가 전자상거래의 50%를 넘어선 지금 디지털과 매장의 수익성 격차를 좁히는 진척은.</div>
+<div class="a">A6. <b>매장망 자체를 운송비 격차를 관리하는 장치로 규정했음</b>.
+  이번 분기에 <b>강한 성장 덕분에 매장 고정비에서도 지렛대 효과</b> 를 얻었고
+  그것이 <b>연료비 상승 역풍을 흡수한 채</b> 나온 결과라고 밝혔음.
+  앞으로의 개선 요인으로 <b>마켓플레이스와 UB 미디어처럼 이익률을 높이는 성장 축</b>,
+  그리고 <b>본사 고정비 지렛대</b> 를 들었고 <b>「올해를 생산성 과제의 본보기로 삼을 수 있다」</b> 고 답했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q7. 수전 앤더슨 (캐나코드제뉴이티) — 하반기 신제품의 힘, 매스와 프레스티지의 투자 균형, 그리고 매스 쪽 경쟁 심화 여부.</div>
+<div class="a">A7. <b>매출 구성을 처음으로 수치로 밝혔음 — 매스 약 30%, 프레스티지 약 70%</b>.
+  그래서 <b>매스에서는 훨씬 작은 참여자</b> 이며, 신제품이 적었던 분기에 <b>매스 점유율을 지킨 것</b> 을
+  선방으로 규정했음. 프레스티지에서는 <b>오프라인과 전자상거래 양쪽에서 점유율을 가져왔음</b>.
+  매스 전략은 <b>「발견이 일어나는 곳」</b> 이며, 예로 <b>로레알 인팔리블 쿠션 파운데이션의 출시 선봉·단독 채널</b>
+  역할을 들었음. <b>「순전히 가격과 전체 구성만의 싸움이라면 지금 사업의 30%도 되지 않는다」</b> 고 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q8. 올리비아 통 (레이먼드제임스) — 하향 구매나 가격을 따지는 행동이 관찰되는지, 그리고 스페이스NK·해외·마켓플레이스에서 배운 것.</div>
+<div class="a">A8. <b>하향 구매를 정면으로 부인했음</b> — <b>「이번 분기에 소비자 행동에서 눈에 띄는 변화를 보지 못했다」</b>,
+  나이와 소득 <b>넓은 구간 전반에서 지출이 늘고 있다</b> 고 답했음.
+  스페이스NK 에 대해서는 <b>고객 관리·로열티·두 번째 구매</b> 를 배워 울타뷰티에 적용 중이고,
+  반대로 <b>규모와 운영 효율</b> 을 넘겨줬다고 밝혔음. 인수를 <b>「1 더하기 1 은 3」</b> 으로 표현했고
+  <b>「아직 초반」</b> 이라면서도 <b>영국에서 점유율을 계속 가져오는 동일점포 성장</b> 과
+  <b>「큰 놀라움은 없었다」</b> 를 근거로 만족을 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q9. 에이드리엔 이 (바클레이스) — 웰니스의 정의와 구성 선별 방법, 그리고 헤어케어를 넘어선 서비스 확장 계획.</div>
+<div class="a">A9. <b>웰니스를 네 축으로 못 박았음</b> — <b>영양·보충제, 여성 위생 관리, 휴식과 이완, 필수 루틴</b> 임.
+  <b>「모든 사람에게 모든 것이 되려 하지 않는다」</b> 며 범위를 좁혔고,
+  <b>「저희의 다음 큰 성장 축 범주 가운데 하나가 될 수 있다」</b>,
+  <b>「기존 매출을 갉아먹지 않고 방문 빈도도 높여 준다」</b> 고 밝혔음.
+  서비스에 대해서는 <b>귀 뚫기는 고객 요청으로 도입했고 피부 서비스에서는 물러섰다</b> 고 하며
+  <b>「아직 풀지 못한 무언가가 피부 쪽에 남아 있다」</b> 고 답했음. ⚠ <b>새 서비스 계획은 「지금 나눌 것이 없다」</b> 임.</div>
+</div>
+
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>K뷰티 매대 확대</b> — <b>닥터멜라신 · 넘버즈인 · 닥터레오 · 클리어디아 · 센텔리안24</b> 다섯 브랜드를
+  이름으로 들였고 K뷰티 매출이 <b>튼튼한 두 자릿수</b> 로 자랐음.</li>
+<li><b>단독 조건</b> — <b>「이번 분기 K뷰티 매출의 거의 절반이 단독 브랜드나 단독 제품에서 나왔다」</b>.
+  매대에 들어가는 값이 <b>단독 공급</b> 이라는 뜻임.</li>
+<li><b>선별의 문턱</b> — <b>「K뷰티가 패스트패션 같다는 소란에 휩쓸리기 쉽다」</b> 며
+  처방·효능·품질로 고르겠다고 밝혔음. 브랜드 사이의 격차가 벌어짐.</li>
+<li><b>C뷰티 진입</b> — <b>중국 스킨케어 1위 브랜드 프로야</b> 도입을 같은 답변에서 발표하며
+  <b>「이제 K뷰티만의 이야기가 아니다」</b> 라고 했음. 매대 경쟁의 상대가 늘어남.</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">이번 통화는 <b>국내 화장품 브랜드가 미국 최대 전문 유통의 매대에서 어디까지 왔는지</b> 를
+  회사 입으로 확인해 준 자리임. 다만 <b>제조 쪽 언급은 한 번도 없었음</b>.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>화장품 브랜드 — 우호적</b>: 미국 최대 화장품 전문 유통이 한 분기에 <b>K뷰티 브랜드 다섯 개</b> 를
+  새로 들이고 <b>기존 세 브랜드</b> 를 범주 실적의 견인으로 이름을 불렀음.
+  K뷰티 매출은 <b>두 자릿수</b> 로 자랐고 회사는 <b>점유율 확대</b> 와 <b>「오래갈 것」</b> 을 함께 밝혔음.
+  ★ <b>「지난 18개월 동안 미국에서 K뷰티의 선두였다」</b> 는 자기 규정은 유통사가 K뷰티를
+  <b>일시적 유행이 아니라 자기 전략의 기둥</b> 으로 다룬다는 뜻임.</li>
+<li><b>다만 값이 붙어 있음 — 단독 공급</b>: <b>K뷰티 매출의 거의 절반이 단독 브랜드·단독 제품</b> 이고,
+  경쟁 질문에도 <b>「두 자릿수 성장 가운데 50%가 단독 구성」</b> 을 방어 논리로 들었음.
+  국내 브랜드사에는 <b>미국 채널 다변화를 포기하는 대가로 매대를 얻는</b> 구조임.</li>
+<li><b>브랜드 사이의 격차 확대 — 선별</b>: <b>「패스트패션 같다는 소란에 휩쓸리지 않겠다」</b>,
+  <b>「바깥에 잡음이 많다」</b> 며 <b>처방·효능·품질</b> 로 고르겠다고 밝혔음.
+  ⚠ 성분 하나와 유행으로 올라온 브랜드에는 부담이고, <b>임상·처방 근거를 갖춘 쪽에 유리</b> 함.</li>
+<li><b>경쟁 상대가 늘어남 — C뷰티</b>: 같은 답변에서 <b>중국 스킨케어 1위 프로야</b> 도입을 발표하며
+  <b>「이제 K뷰티만의 이야기가 아니다」</b> 라고 했음.
+  ⚠ 매대는 늘지만 <b>「아시아 뷰티」 칸을 나눠 갖는</b> 구도로 바뀜.</li>
+<li><b>위탁개발생산 — 이번 콜에서는 확인되지 않음</b>: ⚠ 통화 전체에 <b>제조사·위탁생산·조달 언급이 없었음</b>.
+  바이어스도르프(08-05)가 <b>「한국의 제조사에서 그냥 사 왔다」</b> 고 말한 것과 달리,
+  울타뷰티는 <b>브랜드를 들이는 유통사</b> 이므로 제조 통로가 콜에 나올 자리가 아님.
+  국내 위탁개발생산은 <b>브랜드 물량이 늘면 뒤따르는 간접 경로</b> 로만 걸림.</li>
+<li><b>국내 유통·의류 — 거의 무관</b>: 울타뷰티는 미국·영국·멕시코·중동에서 영업하며
+  <b>한국 진출이나 국내 유통 협력에 대한 언급이 전혀 없었음</b>.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<p class="sub" style="font-size:12.5px">⚠ <b>이번 작업은 웹 검색을 하지 않았음</b> — 외부 링크를 지어내지 않으려고
+  출처 링크 대신 <b>근거 등급</b> 을 달았음.
+  <b>A</b> = 울타뷰티가 콜에서 브랜드·제품을 이름으로 불렀음 ·
+  <b>B</b> = 브랜드와 상장 법인의 관계가 널리 알려진 사실 ·
+  <b>C</b> = 콜에 근거가 없는 밸류체인 추정.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>동국제약 (086450)</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel"><b>센텔리안24 를 보유·운영하는 상장사</b> 임. 울타뷰티가 이번 분기 새로 들인
+    <b>K뷰티 브랜드 다섯 개 가운데 하나로 센텔리안24 를 이름으로 불렀음</b>.
+    관계 성격은 <b>브랜드 공급(직접 납품)</b> 임. ⚠ 매대 수·물량·계약 조건은 미공개</td>
+  <td><b>A + B</b></td></tr>
+<tr class="hl"><td>에이피알 (278470)</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel"><b>메디큐브를 보유·운영하는 상장사</b> 임. 울타뷰티가
+    <b>스킨케어 범주 실적을 이끈 K뷰티 브랜드로 메디큐브를 첫 번째로 지목</b> 했음.
+    관계 성격은 <b>브랜드 공급(직접 납품)</b> 임. ⚠ 금액·기여도는 미공개</td>
+  <td><b>A + B</b></td></tr>
+<tr><td>코스맥스 (192820) · 한국콜마 (161890)</td><td><span class="badge b-gray">중립 · 간접</span></td>
+  <td class="rel">국내 브랜드 물량을 받는 <b>화장품 위탁개발생산</b> 임.
+    ⚠ <b>울타뷰티 통화에 제조사·위탁생산 언급이 한 번도 없었음</b> —
+    브랜드 매출이 늘면 뒤따르는 <b>간접 경로</b> 이고, 어느 브랜드를 누가 만드는지는
+    이 자료로 확인할 수 없음. <b>관계의 성격은 「경쟁·읽기」에 가깝고 직접 계약이 아님</b></td>
+  <td><b>C</b></td></tr>
+<tr><td>넘버즈인 · 닥터레오 · 클리어디아 (비상장 또는 확인 불가)</td><td><span class="badge b-gray">확인 불가</span></td>
+  <td class="rel">울타뷰티가 <b>이름으로 부른 K뷰티 브랜드</b> 이나,
+    <b>국내 상장 법인과의 연결을 이 자료만으로 확인하지 못했음</b>.
+    지어내지 않고 「확인 불가」로 남겼음</td>
+  <td><b>A</b> (브랜드만)</td></tr>
+<tr><td>아누아 · 피치앤릴리</td><td><span class="badge b-gray">확인 불가</span></td>
+  <td class="rel">스킨케어 실적을 이끈 브랜드로 거명됐고 <b>피치앤릴리는 울타뷰티 단독 브랜드</b> 임.
+    ⚠ <b>국내 상장 법인과의 연결은 확인하지 못했음</b></td>
+  <td><b>A</b> (브랜드만)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ <b>거론하지 않은 것</b>: 아모레퍼시픽·LG생활건강·클리오·실리콘투 등은
+  <b>이번 통화에 이름이 나오지 않았고</b>, 웹 검색을 하지 않아 울타뷰티 취급 여부를 확인하지 못해 넣지 않았음.
+  근거 없는 나열보다 빈 자리가 낫다고 보았음.
+  ⚠ <b>국내 위탁개발생산으로 넘어오는 통로는 이 콜에서 열리지 않았음</b> —
+  울타뷰티는 브랜드를 들이는 유통사이고 <b>제조는 브랜드사가 정함</b>.
+  ⚠ 위 종목의 실제 매출 기여도는 각사 사업보고서로 따로 확인해야 함.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 강도 판정 근거</th></tr></thead>
+<tbody>
+<tr><td>K뷰티 브랜드사 (상장)</td><td>A. 전방 매대 확대</td><td>●●●</td>
+  <td class="rel">회사가 <b>브랜드를 이름으로</b> 불렀고 <b>K뷰티 매출 두 자릿수 성장·점유율 확대</b> 를 밝혔음.
+    직접 연동임. ⚠ 다만 <b>금액을 공개하지 않아</b> 폭은 확인 불가</td></tr>
+<tr><td>단독 공급 계약</td><td>B. 조건·사양 강도 상승</td><td>●●</td>
+  <td class="rel"><b>K뷰티 매출의 거의 절반이 단독</b> 이고 회사가 그것을 경쟁 방어의 근거로 씀.
+    매대를 얻는 대신 <b>다른 미국 채널을 포기</b> 하는 교환이 붙음</td></tr>
+<tr><td>임상·처방 근거를 갖춘 더마</td><td>B. 선별 기준 상승</td><td>●●</td>
+  <td class="rel"><b>「처방이 좋은 최고의 브랜드를 골라낸다」</b>, <b>「효능과 효과가 확실하고 품질이 높은 제품」</b>.
+    유행으로 올라온 쪽에는 역방향임</td></tr>
+<tr><td>화장품 위탁개발생산</td><td>A. 전방 물량 확대(간접)</td><td>●</td>
+  <td class="rel">브랜드 물량이 늘면 뒤따르나 <b>콜에 제조 언급이 전혀 없어</b> 간접에 그침.
+    <b>자료 직접 명시 아님 · 밸류체인 추정</b></td></tr>
+<tr><td>C뷰티 진입 (역방향)</td><td>C. 경쟁 구도 변화</td><td>●●</td>
+  <td class="rel"><b>중국 스킨케어 1위 프로야 도입</b> 과 <b>「이제 K뷰티만의 이야기가 아니다」</b>.
+    같은 매대 칸을 나눠 갖게 됨</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">엔진: A. 전방 매대·물량(넓고 얕게) / B. 조건·선별 기준 상승(좁고 깊게) / C. 경쟁 구도 변화.
+  <b>시차</b>: 유통사의 브랜드 도입은 <b>매대 입점 → 판매 실적 → 발주 확대</b> 순서로 나타나므로,
+  이번에 들인 다섯 브랜드의 실제 물량은 <b>2~3개 분기 뒤</b> 에 국내 브랜드사 실적으로 넘어옴.</p>
+<div class="note"><b>다음 분기 체크포인트</b>:
+  ① <b>K뷰티 매출의 금액이나 동일점포 기여도를 회사가 공개하는가</b> — 이번에는 질문이 나왔는데 답하지 않았음.
+  ② <b>단독 비중이 절반에서 더 올라가는가</b> — 올라가면 국내 브랜드사의 미국 채널 선택지가 좁아짐.
+  ③ <b>프로야 도입 뒤 C뷰티 브랜드가 더 늘어나는가</b>, 그리고 스킨케어 범주가 감소에서 벗어나는가.</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">회사는 <b>연간과 하반기를 함께</b> 제시함. 분기별 수치는 주지 않고
+  <b>3분기 주당순이익 성장이 4분기보다 작다</b> 는 방향만 밝혔음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">순매출 성장</text><rect x="119" y="178.28" width="42" height="77.72" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="173.28" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6.7</text><rect x="165" y="172.48000000000002" width="42" height="83.51999999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="167.48000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7.2</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">동일점포 성장</text><rect x="317" y="218.88" width="42" height="37.120000000000005" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="213.88" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.2</text><rect x="363" y="213.07999999999998" width="42" height="42.920000000000016" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="208.07999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.7</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">영업이익 성장</text><rect x="515" y="159.72" width="42" height="96.28" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="154.72" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8.3</text><rect x="561" y="148.12" width="42" height="107.88" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="143.12" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9.3</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">주당순이익 성장</text><rect x="713" y="117.96000000000001" width="42" height="138.04" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="112.96000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12</text><rect x="759" y="104.03999999999999" width="42" height="151.96" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="99.03999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>연간 하한</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>연간 상한</label></div>
+<p class="cap">2026 회계연도(집계 표기 FY2027) 연간 전망의 하한과 상한(%).</p>
+
+<h3>하반기 전망</h3>
+<div class="chart" id="ch-guide2" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">순매출 성장</text><rect x="119" y="209.6" width="42" height="46.400000000000006" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="204.6" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4.0</text><rect x="165" y="198" width="42" height="58" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="193" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5.0</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">동일점포 성장</text><rect x="317" y="232.8" width="42" height="23.19999999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="227.8" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2.0</text><rect x="363" y="221.2" width="42" height="34.80000000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="216.2" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.0</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">영업이익 성장</text><rect x="515" y="186.4" width="42" height="69.6" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="181.4" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6.0</text><rect x="561" y="163.2" width="42" height="92.80000000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="158.2" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8.0</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">주당순이익 성장</text><rect x="713" y="151.6" width="42" height="104.4" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="146.6" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9.0</text><rect x="759" y="116.80000000000001" width="42" height="139.2" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="111.80000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12</text></svg></div><div class="legend" id="lg-guide2" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(52, 211, 153);"></span>하반기 하한</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(34, 211, 238);"></span>하반기 상한</label></div>
+<p class="cap">하반기 전망의 하한과 상한(%). 연간보다 낮은 것은 지난해 기준이 높기 때문임.</p>
+
+<h3>연간 전망 상세</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>항목</th><th>직전 전망</th><th>이번 전망</th><th>방향</th></tr></thead>
+<tbody>
+<tr class="hl"><td>희석 주당순이익</td><td>+10.6~12.3%</td>
+  <td><b>$28.70~29.00 (+11.9~13.1%)</b></td><td class="up"><b>상향</b></td></tr>
+<tr class="hl"><td>순매출 성장</td><td>미제공</td><td><b>+6.7~7.2%</b></td><td class="up"><b>상향</b></td></tr>
+<tr class="hl"><td>동일점포 성장</td><td>미제공</td><td><b>+3.2~3.7%</b></td><td class="up"><b>상향</b></td></tr>
+<tr><td>영업이익 성장</td><td>미제공</td><td>+8.3~9.3%</td><td class="up">상향</td></tr>
+<tr><td>영업이익률</td><td>—</td><td>소폭 개선 · 최대 <b>+20bp</b></td><td class="up">개선</td></tr>
+<tr><td>매출총이익률</td><td>대체로 지난해 수준</td><td>대체로 지난해 수준</td><td>유지</td></tr>
+<tr><td>판매관리비</td><td>매출 성장률보다 덜 증가</td><td>매출 성장률보다 덜 증가</td><td>유지</td></tr>
+<tr><td>이자비용</td><td>—</td><td>$1,400만~1,600만</td><td class="dn">회전 대출 사용</td></tr>
+<tr><td>자사주 매입</td><td>—</td><td><b>$18억</b> (연초 이후 $7.91억)</td><td class="up">상향</td></tr>
+<tr><td>가중평균 주식 수 · 세율</td><td>—</td><td>약 4,300만 주 · 약 24.5%</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>하반기 전망 상세</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>하반기 전망</th><th class="rel">회사가 든 근거</th></tr></thead>
+<tbody>
+<tr><td>순매출 성장</td><td><b>+4~5%</b></td>
+  <td class="rel">지난해 하반기 실적이 더 강했음. <b>2년 누적 동일점포는 8% 초과</b> 로 봄</td></tr>
+<tr><td>동일점포 성장</td><td><b>+2~3%</b></td>
+  <td class="rel"><b>2025년 하반기 6% 초과 ↔ 상반기 4.5% 초과</b> 로 기준이 뜻깊게 올라감</td></tr>
+<tr><td>영업이익 성장</td><td>+6~8%</td>
+  <td class="rel">직전 전망과 같음. 판매관리비 증가는 <b>한 자릿수 초반</b> 으로 계획</td></tr>
+<tr><td>희석 주당순이익 성장</td><td><b>+9~12%</b></td>
+  <td class="rel">⚠ <b>3분기 성장이 4분기보다 작을 것</b> — 연말 대목을 준비하는 투자가 3분기에 들어감</td></tr>
+<tr><td>매출총이익률</td><td class="dn">압박</td>
+  <td class="rel">⚠ <b>지난해 3분기에 일부 브랜드의 시장 전반 가격 조치가 시점상 도움</b> 을 줬고
+    올해는 되풀이되지 않음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>회사 발언의 뉘앙스</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>「올린 전망 안에 신중함을 넣었다」고 스스로 밝혔음</b> —
+  <b>「저희 수정 전망은 강한 상반기 실적을 반영한 것이면서, 동시에 변해 가는 거시 환경을 고려해
+  하반기에 적절한 신중함을 담았습니다」</b>. 상향과 보수가 한 문장에 함께 있음.</li>
+<li><b>확신의 근거를 「기준 차이」로 좁혔음</b> — 크리스 델오레피스는
+  <b>「상반기와 하반기 사이에 큰 차이가 있다고 보지 않는다」</b>, <b>「확신을 갖는 예측을 드리고 싶다」</b>
+  고 답했음. 사업이 꺾인다는 뜻이 아니라 비교 대상이 높다는 뜻임.</li>
+<li><b>판촉 여력을 전망 안에 넣어 뒀다고 두 번 밝혔음</b> —
+  <b>「필요할 때 판촉을 이어 갈 여지를 넣어 두었다」</b>, <b>「요동치는 환경에 유연하게 대응할 여지」</b>.
+  경쟁이 세지면 마진이 아니라 <b>이 여지</b> 가 먼저 쓰임.</li>
+<li><b>자본 배분을 앞세웠음</b> — 승인 잔액 $10억을 <b>이번 회계연도 안에 소진</b> 하고
+  연간 매입을 <b>$18억</b> 으로 올렸으며, <b>다음 매입 프로그램을 이사회와 정하겠다</b> 고 밝혔음.</li>
+<li><b>다음 실적 통화는 12월 3일</b> 임.</li>
+</ul>
+<p class="note">⚠ <b>직전 전망의 매출·동일점포·영업이익 범위를 콜에서 되짚지 않았음</b> —
+  <b>「연간 전망을 뜻깊게 올렸다」</b> 는 말만 있고 옛 범위를 밝히지 않아 「미제공」으로 두었음.
+  주당순이익만 <b>직전 +10.6~12.3%</b> 를 회사가 함께 밝혔음.
+  ⚠ <b>배당 언급이 콜에 없었음</b>. ⚠ <b>관세 언급도 전혀 없었음</b> — 지어내지 않고 그대로 두었음.</p>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜 전문</b>: 2026-08-27 울타뷰티 2분기 실적 컨퍼런스콜.
+  발언자는 카일리 롤린스(투자자 관계 담당 수석부사장) · 케이샤 스틸먼(최고경영자) ·
+  크리스 델오레피스(최고재무책임자)이며 애널리스트 <b>9명</b> 이 질문했음</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진과 증감률은 원자료에서 직접 계산·검산했음</li>
+<li><b>회사 IR</b>: <a href="https://www.ulta.com/investor" target="_blank" rel="noopener">ulta.com/investor</a>
+  (통화에서 발표 자료 위치로 회사가 직접 밝힌 주소임)</li>
+<li><b>제약</b>:
+  ① <b>컨센서스 수치를 확보하지 못했음</b> — 매출·주당순이익의 시장 예상 대비 상회·하회를
+  판정하지 않았고 억지로 만들지 않았음.
+  ② <b>분기 종료일이 트랜스크립트에 없음</b> — 소매 회계력으로 계산한 <b>2026-08-01</b> 을 썼으며
+  회사 공시로 대조하지 못했음.
+  ③ <b>회계연도 표기가 둘임</b> — 집계는 <b>FY2027 2분기</b>, 회사는 <b>「2026 회계연도 2분기」</b> 임.
+  같은 분기이며 본 리포트는 두 표기를 함께 적었음.
+  ④ <b>집계 FY26 4분기 매출총이익률 50.6% 가 앞뒤 분기(39~40%)와 어긋남</b> —
+  산정 방식 차이로 보이나 회사 발표와 대조하지 못해 <b>「확인 불가」</b> 로 두고 판정에 쓰지 않았음.
+  연간 매출총이익률 43%대도 같은 이유로 회사 값과 대조하지 못했음.
+  ⑤ <b>회사가 범주별·채널별 매출 금액을 공개하지 않음</b> — 향수·헤어케어·메이크업 등의 증감은
+  발언 표현(10%대 후반·한 자릿수 중반 등)뿐이며 금액은 「확인 불가」임.
+  ⑥ <b>K뷰티 매출 금액과 동일점포 기여도를 밝히지 않았음</b> — 질문이 나왔으나 수치로 답하지 않았음.
+  ⑦ <b>직전 매출·동일점포·영업이익 가이던스 범위를 콜에서 되짚지 않아 「미제공」</b> 으로 두었음.
+  ⑧ <b>배당·관세 언급이 콜에 전혀 없었음</b>.
+  ⑨ <b>이번 작업은 웹 검색을 하지 않았음</b> — ⑤ 의 국내 종목에 출처 링크를 달지 않고
+  <b>근거 등급(A·B·C)</b> 으로 대신했으며, 콜에 이름이 나오지 않은 국내 종목은 넣지 않았음.
+  ⑩ <b>울타뷰티 자료에 국내 「기업」 이름은 나오지 않음</b> — 나온 것은 <b>브랜드 이름</b> 이며,
+  브랜드와 상장 법인의 연결은 널리 알려진 사실로 이었고 그 등급을 표에 적었음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 컨퍼런스콜 전문</h2>
+<p class="sub">2026-08-27 통화의 <b>한국어 축어 전문</b>과 영문 원문을 나란히 실음. 준비발언과 질의응답 9문항을 모두 담았음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>운영자: 여러분, 안녕하십니까. 저는 오늘 통화를 진행할 라이언입니다. 지금부터 울타뷰티의 2026 회계연도 2분기 실적 발표 통화를 시작하겠습니다. 이 통화는 녹음되고 있으며, 배경 소음을 막기 위해 모든 회선을 음소거해 두었습니다. 발표자의 준비발언이 끝나면 질의응답 시간이 있겠습니다. 그럼 투자자 관계 담당 수석부사장 카일리 롤린스 님께 넘기겠습니다. 롤린스 님, 시작해 주십시오.</p>
+<p>카일리 롤린스: 고맙습니다, 라이언. 여러분 안녕하십니까. 울타뷰티의 2026 회계연도 2분기 실적을 살펴보는 이 자리에 함께해 주셔서 감사합니다. 오늘 통화는 케이샤 스틸먼 최고경영자와 크리스 델오레피스 최고재무책임자가 진행합니다. 오늘 웹캐스트에서는 발표 자료를 함께 띄우고 있으며, 같은 자료를 저희 웹사이트 ulta.com/investor 에 올려 두었습니다. 늘 말씀드리듯, 오늘 실적 보도자료와 이 통화에서 경영진이 하는 발언에는 미래 예측 진술이 들어 있습니다. 이런 진술에는 위험과 불확실성이 따르고, 그 때문에 실제 결과가 저희 기대나 전망과 크게 달라질 수 있습니다. 그 위험과 불확실성에는 이번 실적 보도자료와 가장 최근 10-K 에 적힌 요인이 포함되나 그것만은 아닙니다. 회사는 미래 예측 진술을 고쳐 밝힐 의무를 지지 않습니다. 한 시간으로 잡힌 이 통화에서 되도록 많은 질문을 받기 위해, 질문은 하나로, 이어지는 보충 질문도 하나까지로 부탁드립니다. 늘 그렇듯 통화가 끝난 뒤에도 투자자 관계 팀이 추가 질문을 받겠습니다. 그럼 케이샤에게 넘기겠습니다. 케이샤?</p>
+<p>케이샤 스틸먼: 고맙습니다, 카일리. 여러분 안녕하십니까. 울타뷰티 팀이 이번 분기에도 인상적인 성과를 냈습니다. 순매출 8.9% 성장, 영업이익 10.1% 성장, 희석 주당순이익 13.3% 성장입니다. 이 결과는 한결같은 운영 실행력과 절제된 재무 관리에서 나온 것입니다. 저희는 고객 곁에 바짝 붙어 있었고, 기본기를 엄격하게 관리했으며, 장기 성장을 밀어 줄 역량에 계속 투자했습니다.</p>
+<p>케이샤 스틸먼: 저희의 차별화된 모형은 고객에게 계속 통하고 있습니다. 이번 분기에는 여러 핵심 지표에서 힘이 보였습니다. 동일점포 매출은 3.8% 늘었고, 로열티 프로그램의 활동 회원 수는 3% 늘었으며, 회원 한 사람당 평균 지출도 올랐습니다. 새 브랜드 15개를 들여왔고, 언드 미디어 가치와 비보조 인지도는 사상 최고 수준까지 올라갔습니다. 동시에 저희는 판촉을 전략적으로 활용해 방문과 매출을 끌어올렸고, 개인화로 추가 매출을 만들었으며, 앱 이용도 늘렸습니다. 이제 앱이 온라인 매출의 60% 넘게 차지합니다. 중요한 것은, 이렇게 요동치는 환경에서도 저희 매출이 미국 뷰티 시장보다 빨리 자랐다는 점입니다. 서카나 자료 기준으로 프레스티지 뷰티에서는 점유율을 올렸고 매스에서는 점유율을 지켰습니다. 분기가 거듭될수록 저희는 전략을 결과로 바꿔 내고 있고, 약속을 지키고 있으며, 사업을 더 단단하게 만들면서 저희 모형의 지속력과 저희 팀이 함께 해낼 수 있는 것을 다시 확인시켜 드리고 있습니다. 상반기 실적을 반영해 올해 매출과 이익 전망을 올렸습니다. 자세한 것은 잠시 뒤 크리스가 말씀드리겠습니다.</p>
+<p>케이샤 스틸먼: 이제 2분기 실적과 저희 「울타뷰티 언리시드」 축을 따라 어디까지 왔는지 더 자세히 말씀드리겠습니다. 첫 번째 축인 본업 성장부터 보겠습니다. 미국 사업이 회사 전체 실적을 계속 끌고 있습니다. 고객과 만나는 모든 접점에서 즐거움을 주고, 시장 접근 방식을 다듬고, 설득력 있는 상품 혁신을 내놓고, 마케팅 리더십을 다진 것이 그 바탕입니다. 저희 옴니채널 생태계의 심장인 매장부터 말씀드리겠습니다. 이번 분기에 울타뷰티 매장을 순증 13곳 열었고, 지난해 가장 좋았던 분기와 맞붙는 자리였음에도 매장 동일점포 매출이 소폭 늘었습니다. 주요 판촉과 행사를 잘 치러 낸 것, 그리고 눈길을 끄는 신제품이 실적을 밀어 올렸습니다. 매장 직원들은 「빅 서머 뷰티 세일」, 어머니날, 아버지날 같은 주요 행사에서 판매 기회를 최대한 살렸고 고객의 흥미와 매출을 함께 끌어올렸습니다. 이번 분기에 저희는 굵직한 브랜드 출시와 브랜드 행사를 뒷받침하기 위해 매장 안 행사를 4만 건 넘게 열었습니다. 열기가 넘치는 이 행사는 브랜드 교육을 곁들여 매장 방문과 고객 참여, 매출을 함께 끌어올렸습니다.</p>
+<p>케이샤 스틸먼: 전자상거래의 기세도 2분기에 이어졌습니다. 여섯 분기 연속으로 두 자릿수 매출 성장을 냈습니다. 고객 경험, 옴니채널 역량, 새로 열리는 채널에 계속 투자한 결과입니다. 고객에게 잘 맞아떨어진 상품·마케팅 판촉 계획과, 「어디서든 사고 어디서든 채운다」는 역량이 주는 편리함이 매출을 밀었습니다. 2분기에 저희는 전자상거래 주문의 50% 넘는 물량을 1,500곳이 넘는 매장망에서 처리했습니다. 울타뷰티의 틱톡숍도 이번 분기에 계속 자리를 넓혔습니다. 공식 개장 캠페인이 뒷받침했고, 여러 새 브랜드를 틱톡숍에 들였습니다. 그 가운데는 래퍼 아이스 스파이스가 선보인, 틱톡에서 처음 열린 유명인 향수 라이브 출시도 있습니다. 또 새로 연 뉴욕 첼시 매장을 틱톡숍 라이브 쇼핑 스튜디오로 썼는데, 매장 안 고객의 흥미와 온라인 노출을 함께 끌어올렸습니다. 시작한 뒤로 저희 틱톡 사업이 만들어 낸 노출은 1억 회를 넘었습니다. 눈여겨볼 것은, 저희 틱톡숍 구성에 들어오고 싶어 하는 브랜드 협력사와 울타뷰티 브랜드와 함께 일하고 싶어 하는 창작자의 관심이 상당히 쏠리고 있다는 점입니다. 틱톡이라는 시도가 잘 굴러가는 것도, 그것이 울타뷰티에 만들어 주는 경쟁 차별점도 기쁘게 보고 있습니다.</p>
+<p>케이샤 스틸먼: 상품 쪽에서 저희가 집중하는 것은 「계속되는 발견의 감각」을 만드는 일입니다. 고객이 울타뷰티에 다시 올 이유를 갖도록 제품과 브랜드, 유행, 경험을 끊임없이 가져다 놓는 것입니다. 저희 상품 담당자들은 자리 잡은 브랜드, 떠오르는 브랜드, 단독 상품, 새로운 뷰티 유행을 두루 엮어 문화적으로 지금 통하는 것을 고객이 편하게 다가갈 수 있고 설레는 경험으로 바꿔 내고 있습니다. 그 출발점이 브랜드를 키우는 일입니다. 먼저 향수에서 이기겠다는 저희 목표를 밀어 주는 시장 접근과 브랜드 육성 활동 몇 가지를 말씀드리겠습니다. 향수는 울타뷰티의 중요한 성장 요인으로 남아 있습니다. 든든한 신제품 흐름과 문화적으로 통하는 브랜드 출시가 이 범주에 설렘과 발견을 가져다주고 있습니다. 2분기에 저희는 새롭고 단독으로 파는 향수를 여럿 내놓았습니다. 드레이크의 베터월드 프래그런스하우스가 만든 클라우다, 클로이 카다시안의 XO 블루, 메건 디 스탤리언의 핫걸 서머, 빅토앤롤프의 봉봉 컬렉션 같은 것들입니다. 저희 마케팅 팀은 눈길을 끄는 신제품을 앞세워 파급력 큰 캠페인을 여러 편 돌리며 울타뷰티가 향수를 사러 오는 곳이라는 자리를 다졌습니다. 매장과 전자상거래 팀은 이렇게 나온 신제품을 매장에서도 온라인에서도 눈에 잘 띄고 몰입되는 경험으로 살려 냈습니다. 이런 노력이 함께 작용해 향수에서 뜻깊은 점유율 확대를 만들어 냈습니다.</p>
+<p>케이샤 스틸먼: 향수 말고도 K뷰티의 기세가 이어졌습니다. 저희는 이미 앞서 있는 구성에 K뷰티 브랜드 다섯 개를 더 들였습니다. 닥터멜라신, 넘버즈인, 닥터레오, 클리어디아, 센텔리안24 입니다. K뷰티 매출이 지난해 같은 기간보다 튼튼한 두 자릿수로 자란 것을 보면 저희 K뷰티 구성에 확신이 생깁니다. 중요한 것은, 이번 분기 K뷰티 매출의 거의 절반이 단독 브랜드나 단독 제품에서 나왔다는 점입니다. 이런 노력이 점유율 확대로 이어졌고, K뷰티 브랜드가 오래갈 것이라는 저희 낙관을 더 굳혔습니다.</p>
+<p>케이샤 스틸먼: 신제품을 더 넓게 보면, 새로 들인 레어뷰티와 아미카, 모로칸오일 같은 브랜드가 실적에 좋은 몫을 했습니다. 이번 분기에 저희는 배스앤바디웍스, 프렌시, 주노코를 비롯해 새 브랜드 15개를 들였습니다. 새 브랜드를 들이는 것 말고도, 저희 상품 담당자들은 기존 브랜드와 바짝 붙어 일하며 혁신 흐름을 채우고 비어 있는 자리를 메우고 있습니다. 이번 분기에는 기존 브랜드 협력사와 함께 단독 신제품을 내놓았습니다. 로레알의 인팔리블 쿠션 파운데이션, 샬롯틸버리의 이그재저아이즈 워터프루프 아이섀도 스틱, 솔테어의 시머링 바디오일 같은 것들입니다.</p>
+<p>케이샤 스틸먼: 저희는 마케팅 전략도 계속 밀고 나가면서, 뷰티와 문화와 공동체가 만나는 자리에 울타뷰티를 더 단단히 세우고 있습니다. 여름 캠페인 「리라이트 더 룰스」는 자기표현을 응원하는 캠페인인데, 슈퍼걸 및 밀리 알콕과 손잡고 극장과 매장, 소셜에서 파급력 큰 경험으로 넓혔습니다. 뷰티를 사랑하는 모든 사람에게 「자기 스타일을 즐기고 자기 힘을 찾으라」고 권한 것입니다. 저희는 보틀록과 롤라팔루자에서 행사를 열어 문화의 한복판에 섰고, 뷰티와 음악을 울타뷰티를 가운데 두고 이었습니다. 소셜 여러 곳의 영향력 있는 목소리와 저희 창작자 모임 「UB 컬렉티브」, 울타뷰티의 브랜드 협력사, 유명인 창업자를 아우르는 창작자 생태계로 저희가 닿는 범위도 넓혔습니다. 틱톡숍과 틱톡 라이브로 소셜 커머스도 넓혀, 영감과 발견에서 참여와 구매로 이어지는 새 길을 만들었습니다. 이런 노력이 함께 작용해 브랜드 인지도와 구매 고려도를 크게 끌어올렸고, 언드 미디어 가치와 노출은 사상 최고에 이르렀습니다.</p>
+<p>케이샤 스틸먼: 이제 활동 회원이 약 4,700만 명에 이르는 저희의 든든한 로열티 프로그램은, 개인화된 경험과 뜻있는 보상, 단독 혜택으로 회원에게 영감을 주고 울타뷰티와 오래가는 관계를 쌓는 중심으로 남아 있습니다. 저희는 개인화 역량을 계속 끌어올리며, 자사 데이터의 힘과 기술 투자를 더 잘 맞는 경험으로 바꿔 내고 있습니다. 저희 팀은 고객 여정의 중요한 순간마다 고객이 무엇을 필요로 할지 미리 알아채는 데 점점 더 집중하고 있고, 고객 통찰로 행동과 의도를 읽어 냅니다. 다시 살 때가 언제인지 예측하는 것부터 장바구니 구매 전환을 높이는 것까지, 저희는 참여와 추가 매출을 만들 기회를 늘리면서 고객 한 사람 한 사람에게 더 잘 맞는 경험을 내놓고 있습니다.</p>
+<p>케이샤 스틸먼: 두 번째 축인 신규 사업 키우기로 넘어가겠습니다. 저희 해외 사업은 계속 규모를 키우고 있습니다. 얼마 전 스페이스NK 인수 1주년을 맞았습니다. 영국과 아일랜드에서 매장을 운영하는 회사입니다. 실적이 계속 좋고, 이번 분기에도 스페이스NK 팀은 튼튼한 매출 성장과 점유율 확대를 이어 갔습니다. 멕시코에서는 치아파스에 새 매장을 열어 계속 발을 넓혔고, 분기 말 기준 매장이 12곳이 됐습니다. 현지 팀은 월드컵의 열기를 활용해 캄포마르테 국제 축구 팬 축제를 후원하면서 체험형 뷰티 행사를 열었고, 인지도와 고객의 관심을 함께 끌어올렸습니다. 또 중동의 프랜차이즈 협력사인 알샤야 그룹은 올해 안에 열 새 매장 여러 곳을 준비하고 있습니다. 저희는 알샤야 그룹과 함께 지금의 지정학적 환경을 헤쳐 나가고 있으며, 길게 보면 그 지역의 확장 기회를 낙관합니다.</p>
+<p>케이샤 스틸먼: 저희는 울타뷰티의 마켓플레이스로 구성을 넓혀 고객에게 더 많은 선택지를 드리고 있습니다. 이번 분기에도 마켓플레이스의 일곱 개 중점 영역마다 새 브랜드와 품목을 계속 더했고, 분기를 마칠 때 마켓플레이스 구성은 브랜드 450개, 품목 1만 2,000개를 넘었습니다. 마켓플레이스는 저희 모형에서 각 요소가 그다음 요소를 더 좋게 만든다는 것을 잘 보여 주는 예입니다. 마켓플레이스는 새 로열티 회원을 데려오고 떠났던 회원을 되살리며, 잠재력 있는 브랜드로 저희 구성을 끌어올리는 신선함의 원천이 되고, 더 많은 마켓플레이스 브랜드가 저희 광고망을 써서 인지도와 매출을 올리면서 UB 미디어의 추가 성장까지 밀어 줍니다.</p>
+<p>케이샤 스틸먼: UB 미디어 전체 실적으로 넘어가겠습니다. 흐름이 탄탄합니다. 팀이 2025년 2분기 대비 두 자릿수 성장을 냈습니다. 커넥티드 TV 를 비롯한 새 상품의 힘과, 본진 브랜드와 마켓플레이스 브랜드 양쪽에서 들어온 새 브랜드 투자가 성장과 수익성을 함께 밀었습니다. 저희는 브랜드 협력사의 광고 효과와 매출 성장을 뒷받침할 도구를 두루 갖추기 위해 새 상품을 계속 시험하고 넓히고 있습니다. 웰니스에서는 저희 구성이 고객에게 계속 잘 통하고 있고, 이 중요한 영역에서 추가 성장을 만들어 내고 있습니다. 첫 웰니스 행사 「파인드 유어 필굿」을 열어 고객의 참여와 인지도를 뜻깊게 끌어올렸습니다. 1분기의 성과를 이어받아 「빅 서머 뷰티 세일」 같은 굵직한 행사에 웰니스를 녹여 넣었고, 새 브랜드 네 개를 더해 구성을 끌어올렸습니다. 그 가운데는 울타뷰티에서만 파는 「굿데이 바이 패치올로지」, 그리고 안에서부터 활력을 깨우는 웰니스 도구 브랜드 하이어도즈가 있습니다. 저희 팀이 웰니스에서 자리를 신중하게 쌓아 올리는 방식이 자랑스럽습니다. 배운 것을 계속 적용해 접근 방식을 다듬고, 달라지는 고객의 필요에 더 잘 맞춰 가고 있습니다.</p>
+<p>케이샤 스틸먼: 마지막으로 세 번째 전략 축인 미래를 위한 기반 정비입니다. 공급망에서는 그동안 해 온 기술·자동화·망 최적화 투자를 효과적으로 활용해 고객에게 닿는 속도를 높이고 효율을 끌어올리며, 오르는 연료비의 영향을 얼마간 상쇄하고 있습니다. 여기에 인공지능 기반 소싱 역량이 모든 거점의 옴니채널 재고를 최적화해, 늘어나는 고객 수요를 더 효율적으로 맞추고 할인 판매를 줄이고 있습니다. 공급망을 넘어서도 저희는 인공지능 역량을 사업 전반으로 넓혀 고객 경험을 끌어올리고 뜻깊은 운영 효율을 만들어 내고 있습니다. 소비자가 검색과 발견에 인공지능을 점점 더 많이 쓰게 되면서, 저희는 오픈AI 의 챗GPT 같은 인공지능 플랫폼에 맞춰 콘텐츠 제작을 키우고 제품 정보를 풍부하게 채워, 울타뷰티를 뷰티의 발견과 영감과 전문성의 권위 있는 출처로 세웠습니다. 또 구글 제미나이와 손잡고 여러 품목을 한 번에 사는 기능을 비롯해 시장에서 처음 나오는 기능을 내놓았습니다. 동시에 저희 사이트 안의 쇼핑 도우미 「울타 AI」에도 새 기능을 넣고 더 넓은 자리에 배치해, 성과가 좋은 발견 경험으로 만들었습니다. 이런 노력이 힘을 내고 있어서, 사이트 방문이 뜻깊게 늘고 구매 전환도 좋아졌습니다. 동시에 저희는 일하는 방식을 개선하고 생산성과 효율을 높이기 위해 회사 업무 곳곳에 인공지능을 적용하는 초기 단계에 있습니다. 이 역량이 무르익으면 조직 전체로 인공지능을 차근차근 넓혀 시간이 갈수록 추가 가치를 낼 기회가 보입니다.</p>
+<p>케이샤 스틸먼: 영업 환경으로 넘어가면, 뷰티와 웰니스의 회복력은 이어지고 있고 소비자의 관심과 참여도 강합니다. 동시에 「값어치가 있다고 느끼는가」가 구매 결정에 계속 영향을 주고 있고, 소비자는 거시 불확실성과 높아진 생활비, 특히 높은 연료비를 헤쳐 나가면서 신중하게 고릅니다. 이런 배경에서 저희는 고객이 어디에 있든 그 자리에서 맞이할 수 있는 남다른 자리에 있습니다. 저희는 값어치를 전하는 여러 방법을 앞세우면서 고객과의 관계를 더 깊게 하는 데 집중하고 있습니다. 모든 가격대를 아우르는 구성으로 어떤 예산에서도 살 수 있는 선택과 유연함을 드리고, 편하게 사고 받을 수 있는 매끄러운 옴니채널 경험을 드리며, 개인화된 판촉과 알맞은 제안과 단독 혜택으로 회원에게 보답하는 강력하고 값어치 있는 로열티 프로그램을 운영합니다.</p>
+<p>케이샤 스틸먼: 앞을 보면, 저희는 변해 가는 영업 환경을 절제 있게, 그리고 기민하게 다루면서 고객을 섬기고 매출을 키우며 울타뷰티가 꾸준히 점유율을 가져오도록 자리를 잡아 갈 것입니다. 하반기로 넘어가면서, 「울타뷰티 언리시드」 전략 안의 핵심 과제를 실행해 본업 성장을 더 밀고 새 성장 축을 키우면서 미래를 위한 기반을 함께 다지는 일이 기대됩니다. 마무리하면, 강한 매출·이익 성장과 이어지는 점유율 확대를 포함한 저희의 올해 실적은 울타뷰티의 차별화된 모형이 그 어느 때보다 잘 통한다는 것, 그리고 「울타뷰티 언리시드」 전략이 작동한다는 것을 설득력 있게 보여 줍니다. 저희 모형을 남다르게 만드는 것은 생태계 전체의 힘입니다. 앞서 있는 구성, 서비스, 로열티, 옴니채널의 편리함, 뷰티 전문성, 쇼핑 경험이 모두 함께 굴러갑니다. 이 조합이 더 많은 고객과 더 깊은 충성도, 더 많은 데이터와 통찰, 더 많은 브랜드 협력을 끌어오는 플라이휠을 만들고, 그것이 다시 울타뷰티를 뷰티를 발견하는 최고의 목적지로 만듭니다. 따라 하기 몹시 어려운 전략적 강점입니다. 고객과 뷰티 시장에 대한 저희만의 이해를 활용해 신뢰를 다지고 충성도를 깊게 해, 늘어나는 고객이 울타뷰티를 거듭 고르게 만들겠습니다. 요동치는 영업 환경 속에서도 이런 좋은 실적을 내고 장기 전략 과제를 밀어 준 저희 모든 직원에게 감사드립니다. 저희는 계속되는 진전에 힘을 얻고 있고, 뷰티라는 산업의 변함없는 값어치와 고객·직원이 울타뷰티와 맺은 강한 유대, 그리고 앞에 놓인 큰 성장 기회를 확신합니다. 저희에게는 뷰티에서 계속 이기고 수익성 있는 성장과 모든 이해관계자를 위한 뜻깊은 장기 가치를 만들어 낼 팀과 전략과 모형이 갖춰져 있다고 자신합니다. 그럼 재무 내용을 다룰 크리스에게 넘기겠습니다.</p>
+<p>크리스 델오레피스: 고맙습니다, 케이샤. 여러분 안녕하십니까. 먼저 2분기 실적을 말씀드리고 이어서 올해 수정 전망을 나누겠습니다. 울타뷰티 팀이 이번 분기에도 강하고 수익성 있는 성장을 냈습니다. 이번 실적은 「울타뷰티 언리시드」 전략의 힘을 보여 줍니다. 건강한 매출과 영업이익, 이익 성장을 함께 이끌었습니다. 경쟁이 치열한 환경에서 매출총이익률을 효과적으로 관리했고, 판매관리비에서는 성장을 뒷받침할 투자를 하면서도 비용 절제와 생산성에 집중하는 균형 잡힌 접근을 한 것이 이 실적을 가능하게 했습니다. 이런 좋은 결과를 만들기까지 흔들림 없이 집중하고 사려 깊게 실행해 준 모든 팀에 진심으로 감사드립니다.</p>
+<p>크리스 델오레피스: 이번 분기 실적을 짚어 보겠습니다. 매출부터 말씀드립니다. 분기 순매출은 8.9% 늘어 30억 달러가 됐습니다. 지난해에는 28억 달러였습니다. 중요한 것은, 스페이스NK 영향을 빼도 전체 매출이 한 자릿수 중반의 튼튼한 성장을 냈다는 점입니다. 이번 분기에 울타뷰티 매장을 순증 13곳, 스페이스NK 매장을 1곳 열었습니다. 기타 매출은 약 2% 늘어 5,400만 달러가 됐습니다. 이 기간 동일점포 매출은 3.8% 늘었는데, 주로 객단가가 끌었고 그 안에는 범주 구성 변화의 영향이 큽니다. 거래 건수는 지난해와 대체로 비슷했습니다. 채널로 보면 매장과 디지털이 둘 다 동일점포 성장에 기여했습니다. 전자상거래는 10%대 후반 매출 성장을 냈고, 동일점포 매장은 소폭 성장했습니다.</p>
+<p>크리스 델오레피스: 이제 범주별 매출입니다. 향수가 이번 분기에도 가장 강한 범주였습니다. 어머니날과 아버지날 행사를 잘 치른 것과 눈길을 끄는 신제품에 힘입어 10%대 후반의 동일점포 성장을 냈습니다. 향수의 중요한 순간마다 마케팅을 더 얹은 것, 그리고 새로 터진 단독 신제품과 오랫동안 사랑받은 럭셔리 향수를 함께 신중하게 골라 담은 구성이 계속 기세를 밀어 주고 있습니다. 고객은 새로운 것을 발견하는 설렘에 반응하면서도, 선물이 필요한 순간에는 여전히 울타뷰티를 찾습니다. 이 실적은 저희 핵심 럭셔리 브랜드인 프라다, 캐롤리나 헤레라, 입생로랑의 힘과 메건 디 스탤리언의 단독 신규 브랜드 출시가 뒷받침했습니다. 단독 브랜드 NOYZ 는 「밀크 드 퍼퓸」이라는 새로운 향 형태와 상을 받은 싱어송라이터 엘라 랭글리와의 눈에 띄는 협업으로 화제를 만들었고 고객 참여도 강했습니다.</p>
+<p>크리스 델오레피스: 헤어케어는 이번 분기에도 한 자릿수 후반의 동일점포 성장을 냈습니다. 주로 프레스티지 헤어케어와 헤어 기기의 강세가 이끌었습니다. 새로 들인 아미카와 모로칸오일, 그리고 단독 브랜드 세크레드가 프레스티지 헤어케어에서 건강한 성장을 계속 밀고 있습니다. 두피 관리 같은 헤어 트리트먼트가 소비자에게 계속 통하고 있기 때문입니다. 헤어 기기에서는 샤크와 T3 의 혁신적인 제품이 성장에 보탬이 됐습니다.</p>
+<p>크리스 델오레피스: 메이크업 범주의 동일점포 매출은 대체로 제자리였습니다. 프레스티지 메이크업의 성장을 매스 메이크업의 감소가 상쇄했습니다. 샬롯틸버리의 이른 선전과 하프매직과의 단독 출시, 그리고 새 브랜드 레어뷰티의 이어지는 실적 같은 눈길 끄는 신제품이 고객의 설렘을 만들었고 프레스티지 메이크업은 10%대 초반 성장을 냈습니다. 매스 메이크업은 한 자릿수 초반 감소했습니다. 로레알의 단독 신제품과 밀라니의 강세, 모피의 꾸준한 성장이 있었지만, 지난해에 굵직한 신제품을 냈던 일부 매스 브랜드가 그 기저에 부딪히면서 그것을 넘어서는 감소가 났습니다.</p>
+<p>크리스 델오레피스: 스킨케어와 웰니스를 합친 범주의 동일점포 매출은 이번 분기에 소폭 줄었습니다. 웰니스는 이번 분기에도 두 자릿수 성장을 냈습니다. 레미, 메리루스, 심비오티카 같은 영양·보충제와 테라바디, 사제 같은 셀프케어 브랜드가 범주 실적을 이끌었습니다. 프레스티지와 매스 스킨케어도 성장에 계속 보탬이 됐습니다. 메디큐브, 아누아, 단독 브랜드 피치앤릴리 같은 K뷰티 브랜드와 타차, 라로슈포제 같은 기존 브랜드의 신제품이 범주 실적과 강한 고객 참여를 이끌었습니다. 다만 지난해 주요 브랜드를 크게 넓혔던 기저 때문에 바디케어 매출이 줄면서 이 성장을 넘어섰습니다. 마지막으로 서비스는 한 자릿수 중반의 동일점포 성장을 냈습니다. 살롱과 귀 뚫기, 메이크업 서비스 같은 전문 서비스에서 회원의 참여가 강했던 덕분입니다.</p>
+<p>크리스 델오레피스: 매출총이익률은 매출의 39.1% 로 소폭 낮아졌습니다. 지난해에는 39.2% 였습니다. 주로 스페이스NK 사업이 섞이면서 생긴 영향입니다. 울타뷰티 사업만 보면 저희는 매출총이익률을 계속 효과적으로 관리하고 있습니다. 도난·분실 손실을 줄이고 공급망 생산성을 높이며 상품 마진을 지켜, 채널 구성 변화와 더딘 기타 매출 성장의 영향을 흡수하면서도 이번 분기에 소폭 개선을 냈습니다.</p>
+<p>크리스 델오레피스: 판매관리비로 넘어가면, 저희는 비용 최적화 계획을 계속 실행하며 재무 절제를 지키고 효율을 높이면서도 표적 투자에는 우선순위를 두고 있습니다. 이번 분기 판매관리비는 8.2% 늘어 8억 300만 달러가 됐습니다. 주로 스페이스NK 인수 때문입니다. 매출 대비로는 20bp 낮아진 26.4% 였습니다. 지난해에는 26.6% 였습니다. 성과급 비용이 줄고 본사 간접비에서 지렛대 효과가 난 것이 크고, 스페이스NK 의 영향과 성장·점유율 확대를 뒷받침할 광고 투자 증가가 일부를 상쇄했습니다. 영업이익은 두 자릿수인 10.1% 늘어 3억 8,000만 달러가 됐습니다. 매출 대비 영업이익률은 12.5% 로 지난해 12.4% 보다 올랐습니다. 손익 전반에서 실행이 잘된 결과입니다. 이자비용은 400만 달러였는데, 앞서 말씀드린 자사주 매입 확대를 뒷받침하려고 회전 대출을 계속 쓴 것이 주된 이유입니다. 2분기 손익을 마무리하면, 순이익은 8.1% 늘어 2억 8,200만 달러, 희석 주당순이익은 두 자릿수인 13.3% 늘어 6.55달러가 됐습니다.</p>
+<p>크리스 델오레피스: 재무상태표와 자본 배치 쪽으로 넘어가겠습니다. 저희는 현금과 설비투자에 절제된 접근을 이어 가며, 장기 성장 과제에 투자하면서도 단기 현금 효율을 높이고 있습니다. 분기 말 현금과 단기투자는 2억 1,300만 달러, 단기 차입은 3억 4,000만 달러였습니다. 총재고는 24억 달러로 지난해와 같았습니다. 재고 관리가 좋아진 것을 새 브랜드 출시와 신규 매장을 뒷받침할 재고가 상쇄했습니다. 매장당 재고는 4.1% 줄었습니다. 설비투자는 분기에 8,100만 달러였고, 주로 신규·기존 매장과 기술에 들어갔습니다. 이번 분기에도 저희는 남는 자본을 주주에게 돌려드렸습니다. 현금과 회전 대출을 함께 써서 2억 3,600만 달러어치 자사주를 사들였고, 올해 들어 누적 7억 9,100만 달러가 됐습니다. 2분기 말 기준 지금의 자사주 매입 프로그램에는 10억 달러가 남아 있습니다. 저희는 이제 지금의 이사회 승인분을 2026 회계연도 안에 다 쓸 것으로 보고, 올해 자사주 매입 목표를 18억 달러로 올렸습니다. 앞으로도 자사주 매입은 저희 자본 배분 전략의 핵심으로 남을 것이며, 다음 매입 프로그램의 모습을 이사회와 함께 정해 나가겠습니다.</p>
+<p>크리스 델오레피스: 이제 2026 회계연도 수정 전망입니다. 저희는 올해 점유율을 넓히고 설득력 있는 수익성 있는 성장을 내려 하고 있으며, 저희 팀은 2026 회계연도 상반기 동안 손익 전반에서 강하게 실행하며 그 목표를 향해 나아갔습니다. 이 좋은 실적을 반영해 매출과 이익의 연간 전망을 함께 올렸습니다. 이제 2026 회계연도 순매출 성장률을 6.7~7.2%, 동일점포 매출 성장률을 3.2~3.7% 로 봅니다. 연간 영업이익 성장률은 8.3~9.3% 로 봅니다. 저희는 계속 강한 영업현금흐름을 낼 것으로 보며, 그 현금이 미래 성장을 위한 재투자와 2026 회계연도에 자사주 매입으로 18억 달러를 주주에게 돌려드리겠다는 늘어난 계획을 함께 뒷받침할 것입니다. 희석 주당순이익도 이제 28.70~29.00달러로 봅니다. 각각 11.9~13.1% 성장에 해당하며, 앞서 밝힌 10.6~12.3% 성장 전망보다 높습니다. 참고로 저희 추정치는 가중평균 주식 수 약 4,300만 주와 세율 약 24.5% 를 전제로 합니다.</p>
+<p>크리스 델오레피스: 모형을 짜실 때 참고하시라고 말씀드리면, 저희는 이제 연간 영업이익률이 소폭 좋아지고 최대 20bp 까지 오를 여지가 있다고 봅니다. 저희는 점유율 확대와 강한 수익성 있는 성장을 뒷받침하기 위해 매출원가와 판매관리비 양쪽의 투자 균형을 계속 잡아 가겠습니다. 연간 매출총이익률은 대체로 지난해와 비슷할 것으로 계속 봅니다. 성장과 생산성을 활용해 채널 구성과 연료비, 그리고 변해 가는 환경에서 경쟁해야 하는 필요를 함께 감당해야 하기 때문입니다. 연간 판매관리비는 매출 성장률보다 덜 늘 것으로 계속 봅니다. 지난해에 한 「울타뷰티 언리시드」 투자와 스페이스NK 인수의 기저를 넘어서고 효율을 높이면서도, 점유율 확대와 수익성 있는 성장을 극대화하기 위한 투자는 절제 있게 이어 가기 때문입니다. 자사주 매입을 뒷받침하려고 회전 대출을 계속 쓰겠다는 뜻을 반영해, 연간 이자비용은 1,400만~1,600만 달러로 봅니다.</p>
+<p>크리스 델오레피스: 저희 수정 전망은 강한 상반기 실적을 반영한 것이면서, 동시에 변해 가는 거시 환경을 고려해 하반기에 적절한 신중함을 담았습니다. 하반기에는 이제 순매출이 4~5% 늘고 그 안에 동일점포 매출 성장 2~3% 가 들어 있다고 봅니다. 지난해 같은 기간의 더 강한 실적과 맞붙기 때문입니다. 이 전망을 바탕으로 하면 하반기 2년 누적 동일점포 성장률은 8% 를 넘을 것으로 봅니다. 앞선 전망과 마찬가지로 하반기 영업이익은 6~8% 늘 것으로 봅니다. 판매관리비 증가는 한 자릿수 초반으로 계획하고 있으며, 그것이 계획된 매출총이익률 압박을 충분히 상쇄할 것입니다. 지난해 3분기 매출총이익률에는 일부 브랜드의 시장 전반 가격 조치가 시점상 도움을 준 부분이 있었고, 올해는 그것이 되풀이되지 않을 것이라는 점을 기억해 주십시오. 이런 전망을 반영해 하반기 희석 주당순이익은 지난해 같은 기간 대비 9~12% 늘 것으로 봅니다. 모형을 검토하실 때 한 가지 더 말씀드리면, 저희는 3분기와 4분기 사이에 통상의 계절성이 있을 것으로 봅니다. 연말 대목을 준비하느라 3분기에 투자하기 때문이며, 따라서 주당순이익 성장은 4분기보다 3분기에 적을 것으로 보시면 됩니다.</p>
+<p>크리스 델오레피스: 마무리하겠습니다. 울타뷰티는 주주를 위해 설득력 있는 장기 가치를 만들어 낼 좋은 자리에 계속 있습니다. 저희는 계획을 절제 있게 실행하는 데 집중하고 있으며, 여기에는 점유율을 높이기 위한 표적 투자와 강하고 수익성 있는 매출 성장, 그리고 주주를 위한 두 자릿수 연간 이익 성장이 들어갑니다. 그럼 질의응답을 진행할 운영자에게 넘기겠습니다.</p>
+<p>운영자: 이제 질의응답을 시작하겠습니다. 질문 대기열에 들어가시려면 전화기에서 별표와 5 를 눌러 주십시오. 다시 말씀드립니다. 질문하시려면 별표와 5 입니다. 질문은 하나만 하시고 다시 대기열로 돌아와 주시기 바랍니다. 감사합니다. 잠시 대기열을 정리하겠습니다. 첫 질문은 오펜하이머의 루페시 파리크 님입니다. 음소거를 풀어 주십시오. 이제 말씀하실 수 있습니다.</p>
+<p>루페시 파리크: 안녕하세요. 질문 받아 주셔서 감사하고, 좋은 분기 축하드립니다. 메이크업 범주부터 여쭙고 싶습니다. 이번 분기 동일점포 매출이 제자리였는데요. 업계 관점에서 이 범주에서 무엇을 보고 계신지, 하반기는 어떻게 보시는지 궁금합니다. 회계연도 하반기에 들어가면서 새싹이 보일 것으로 기대하시는지도 궁금합니다. 감사합니다.</p>
+<p>케이샤 스틸먼: 질문 고맙습니다, 루페시. 매스 메이크업 실적은 대체로 몇몇 주요 브랜드에서 신제품이 없었던 것이 반영된 결과입니다. 지난해의 강세와 맞붙는 자리이기도 했고요. 저희는 이 범주에서 고무적인 움직임을 얼마간 보고 있습니다. 하반기에 들어가면서 보이는 것을 말씀드리면, 얼굴 전체를 채우는 연출, 더 표현이 강한 눈매 같은 흐름입니다. 하반기에 이 범주로 들어오는 신제품에도 저희는 아주 낙관적입니다. 하반기로 갈수록 메이크업 파우치를 조금 더 두툼하게 쓰는 유행이 보이고, 매스와 프레스티지 양쪽에서 신제품도 보이니, 이 둘을 합쳐 보면 저희가 보고 있는 그림이 나옵니다. 새싹 이야기를 하셨는데요. 올해 하반기 메이크업에서는 저희에게 새싹이 얼마간 있을 수 있다고 봅니다.</p>
+<p>루페시 파리크: 좋습니다. 감사합니다. 다음 분께 넘기겠습니다.</p>
+<p>운영자: 다음 질문은 뱅크오브아메리카의 로레인 허친슨 님입니다. 음소거를 풀었습니다.</p>
+<p>로레인 허친슨: 감사합니다. 안녕하세요. 경쟁 환경이 계속 거세지고 있습니다. 울타뷰티와 경쟁사 양쪽에서 판촉의 흐름이 어땠는지 말씀해 주실 수 있을까요? 하반기 전망에는 무엇이 들어가 있습니까?</p>
+<p>케이샤 스틸먼: 질문 고맙습니다, 로레인. 준비발언에서도 말씀드렸듯, 고객이 경제 불확실성을 크게 느끼고 다들 지갑을 살피고 있어서 「값어치」가 점점 더 중요한 고려 요소가 되고 있습니다. 시장 전체의 판촉 강도가 얼마간 올라갔고, 저희도 지난해보다 조금 더 판촉을 했습니다. 다만 저희는 판촉 계획을 아주 전략적으로 짰고, 어디에 참여할지도 아주 신중하게 정했습니다. 「빅 서머 뷰티 세일」과 어머니날, 아버지날이 그것입니다. 점유율을 지키려고 표적 판촉을 한 것도 있는데, 프라임데이가 좋은 예입니다. 저희도 참여했고 이번 분기에 그렇게 하기로 계획해 두었습니다. 값어치와 관련해 저희가 크게 보고 있는 중점 영역이 셋입니다. 제게는 이것이 단지 판촉의 문제가 아니라 값어치의 문제, 그리고 고객에게 어떤 값어치를 드리는가의 문제이기 때문입니다. 저희는 그동안 해 온 투자를 활용해 개인화 역량을 밀어 주고 판촉 효율을 최대로 끌어올리고 있습니다. 또 마케팅을 활용해 매장과 온라인 양쪽에서 값어치 메시지를 강조하고 다시 각인시키고 있습니다. 그리고 환경이 계속 변하는 만큼 판촉과 수익성 사이의 균형을 계속 잡아 가고 있습니다. 저희가 내부에서 요즘 이야기하는 것 하나는, 판촉 전략을 발전시켜 수익성 있는 성장을 이끌자는 것입니다. 그 말은 판촉을 통째로 본다는 뜻입니다. 저희는 그 순간 하나만 보지 않습니다. 이 판촉이 객단가와 회원 참여, 핵심 구성의 매출 상승에 어떻게 이어지는지도 함께 봅니다. 판촉 활동에 투자할 때 저희가 보는 것은 그저 한 번의 기간이 아닙니다. 훨씬 더 통합적이고 조금 더 전략적입니다. 하반기에 대해 말씀드리면, 저희 예측 안에는 요동치는 환경에 유연하게 대응할 여지를 넣어 두었고, 저희는 계속 점유율을 가져오고 수익성 있는 성장을 내는 데 집중하고 있습니다.</p>
+<p>로레인 허친슨: 감사합니다.</p>
+<p>운영자: 다음 질문은 JP모건의 크리스토퍼 호버스 님입니다. 음소거를 풀었습니다.</p>
+<p>크리스토퍼 호버스: 감사합니다. 여러분 안녕하세요. 2분기 매출이 2년 누적 계산으로 나오는 값보다 좋게 나왔습니다. 1분기 통화 때보다 어느 정도 가속됐다는 뜻으로 보이는데, 맞습니까? 전반적으로 예상보다 무엇이 좋았습니까? 신제품이었나요, 아니면 계획했던 판촉 행사에 대한 반응이었나요? 그리고 하반기 동일점포 매출 2~3% 를 볼 때, 2분기에만 있었고 이어지지 않는 무언가가 있었다는 뜻입니까? 아니면 어느 정도까지가 그것인지, 아니면 그냥 「세상이 워낙 불확실하고 개학과 연말 대목이 앞에 있으니 앞서가지 말자」는 뜻입니까? 감사합니다.</p>
+<p>케이샤 스틸먼: 질문 고맙습니다, 크리스. 앞부분은 제가 답하고 뒷부분은 크리스에게 넘기겠습니다. 제가 말씀드릴 것은, 저희가 전망을 드렸을 때는 지난 통화 시점에 갖고 있던 정보를 바탕으로 드렸다는 점입니다. 분기가 지나가면서 매출이 계속 살아나는 것을 봤습니다. 앞서 로레인 님께 답하면서 말씀드린, 판촉에 어떻게 접근하고 있는지, 그것이 어떻게 굴러가고 있는지, 소비자가 어떻게 반응하고 있는지, 그리고 저희가 360도 접근으로 어떤 수단을 쓰고 있는지에 대해 저는 만족하고 있습니다. 판촉 하나의 문제가 아니라, 그것을 매장에서 어떤 경험으로 살려 내는지, 브랜드를 어떻게 사려 깊게 생생히 보여 주는지의 문제입니다. 그것이 분기 내내 이어진 모습에 저희는 만족했습니다. 크리스, 숫자와 누적 계산 이야기를 조금 해 주시겠어요?</p>
+<p>크리스 델오레피스: 네. 질문 고맙습니다. 우선 전체 매출 전망부터 말씀드리면, 저희는 연간 전망을 뜻깊게 올려 이제 6.7~7.2%, 전체 동일점포는 3.2~3.7% 입니다. 하반기를 생각하실 때, 저희는 하반기에도 점유율이 늘어난다는 전제를 이어 가고 있습니다. 여기서 나오는 하반기 전체 성장률이 4~5%, 동일점포 성장률이 2~3% 입니다. 아마 상반기와 하반기를 2년 누적으로 보시는 편이 더 쉬울 것 같습니다. 하반기는 8% 를 넘을 것으로 말씀드렸습니다. 상반기와 하반기를 견줘 보면 2025년의 동일점포 기준이 뜻깊게 올라갑니다. 2025년 하반기가 6% 를 조금 넘었고 2025년 상반기가 4.5% 를 조금 넘었습니다. 그러니 기준이 뜻깊게 올라가는 것입니다. 상반기와 하반기 사이에 큰 차이가 있다고는 보지 않습니다. 말씀하신 대로 저희는 요동치는 거시 환경에서 신중함을 지키고 싶습니다. 저희가 확신을 갖는 예측을 드리고 싶습니다. 전체적으로 저희는 이번 전망이 아주 강하다고 보고, 그것이 강한 이익과 아주 좋은 두 자릿수 주당순이익으로 이어지는 모습도 보고 있습니다. 올해 남은 기간이 잘 짜였다고 보며, 지금까지의 실행에 만족합니다.</p>
+<p>크리스토퍼 호버스: 정말 감사합니다.</p>
+<p>운영자: 다음 질문은 루프캐피털마켓의 앤서니 추쿰바 님입니다. 음소거를 풀었습니다.</p>
+<p>앤서니 추쿰바: 질문 받아 주셔서 정말 감사합니다. 또 한 번의 아주 좋은 분기 축하드립니다. 경쟁 환경으로 조금 더 돌아가 보겠습니다. 아시다시피 예전 협력사가 이제 뷰티 숍인숍을 열고 있습니다. 이 범주가 아주 경쟁적이고 아주 매력적이라고 늘 말씀해 오셨는데요. 올해 하반기와 다가오는 연말 대목을 생각하실 때, 점유율을 계속 가져오기 위해 필요하다면 판촉을 더 강하게 할 뜻이 어느 정도 있으십니까? 감사합니다.</p>
+<p>케이샤 스틸먼: 앤서니, 제가 드릴 말씀은 뷰티는 늘 경쟁이 치열한 범주였고 점유율 싸움도 계속 치열할 것으로 본다는 것입니다. 저희 일은 경쟁사를 쫓아다니는 것이 아니라 울타뷰티를 남다르게 만드는 것에 더 기대고 그것을 더 잘 실행하는 것입니다. 저희는 뷰티를 발견하는 최고의 목적지이고, 그 뷰티 여정을 처음부터 끝까지 저희가 갖고 있습니다. 저희의 경쟁 해자는 스스로를 강화합니다. 견줄 데 없는 선택지가 고객을 끌어오고, 저희 고객이 최고의 브랜드를 끌어오며, 그 브랜드가 더 많은 신제품과 단독 상품을 가져옵니다. 그 차별화가 충성도를 깊게 하고 고객을 저희 생태계 안으로 더 들어오게 하며, 브랜드에게 울타뷰티를 더 값진 곳으로 만듭니다. 준비발언에서 브랜드를 키우는 일이 얼마나 중요한지, 저희가 향수와 K뷰티에 어떻게 기대고 있는지 말씀드렸는데, 단독 상품이 아주 중요합니다. K뷰티만 봐도 저희가 낸 두 자릿수 성장 가운데 50% 가 저희에게만 있는 단독 구성에서 나왔습니다. 저희는 저희가 잘하는 것에 계속 기대겠습니다. 어떤 요동치는 환경에도 대응하겠지만, 저희에게 유리하게 작동하는 수단은 다 갖고 있다고 느끼고, 저희 전망에도 필요할 때 판촉을 이어 갈 여지를 넣어 두었습니다.</p>
+<p>크리스 델오레피스: 네. 한 가지 덧붙이면, 저희 팀이 매출총이익률과 판매관리비 양쪽에서 생산성을 아주 잘 끌어올렸습니다. 그 덕분에 저희는 수익이 좋은 곳에 투자할 수 있었습니다. 매출원가에 들어가는 시장 접근 계획도 그렇고, 보신 것처럼 마케팅·광고비를 늘린 것도 그렇습니다. 그것이 성장을 함께 밀어 주었습니다. 손익을 관리하는 방식, 낼 곳에서 생산성과 효율을 뽑아내고 성장을 밀 곳에는 투자를 되돌려 넣으면서도 올린 전망을 지킬 유연함을 남겨 둔 방식에 아주 만족합니다.</p>
+<p>앤서니 추쿰바: 도움이 됐습니다. 정말 감사합니다.</p>
+<p>운영자: 다음 질문은 도이체방크의 크리스티나 카타이 님입니다. 음소거를 풀어 주십시오. 이제 말씀하실 수 있습니다.</p>
+<p>크리스티나 카타이: 안녕하세요, 케이샤, 크리스. 좋은 실적 축하드립니다. K뷰티에 대해 질문드리고 싶습니다. 케이샤 님께서 두 자릿수 성장을 냈다고 하셨고, 매출의 거의 절반이 단독 브랜드나 단독 제품에서 나온다고 하셨는데요. K뷰티가 점점 더 여기저기에서 팔리게 되면, 이 영역에서 울타뷰티의 경쟁 우위와 권위를 어떻게 지켜 갈 생각이신지요? 그리고 이 범주가 동일점포 성장에 얼마나 기여했는지 수치로 말씀해 주시거나 감을 잡게 해 주실 수 있을까요? 감사합니다.</p>
+<p>케이샤 스틸먼: 크리스티나, 저희는 지난 18개월 동안 미국에서 K뷰티의 선두였고 계속 속도를 올려 왔습니다. 저희는 세계 최고의 뷰티를 미국 시장과 세계 여러 시장에 가져오는 구성 혁신에 계속 기대고 있습니다. 이번에 중국 스킨케어 1위 브랜드인 프로야의 도입도 발표했습니다. 이제 K뷰티만의 이야기가 아닙니다. C뷰티도 저희에게 아주아주 중요하다고 봅니다. 저희가 울타뷰티에서 꼭 지키려는 것 하나는 이것입니다. K뷰티가 아주 빠른 패스트패션 같다는 소란에 휩쓸리기 쉽다고 봅니다. 저희 상품 담당자들은 아주 책임감 있게, 아주 신중하게 처방이 좋은 최고의 브랜드를 골라내고 고객을 가장 앞에 두면서, 저희가 소비자 앞에 내놓는 것이 효능과 효과가 확실하고 품질이 높은 제품이 되도록 합니다. 저희는 K뷰티의 이 패스트패션식 흐름에 휩쓸리지 않겠습니다. 바깥에 잡음이 많기 때문입니다. 저희는 구성 가운데 정말 좋은 것만 내놓고, 매장에 오시는 고객이 믿을 수 있는 경험을 하시게 하고 싶습니다. 앞으로도 K뷰티, 그리고 C뷰티, 또 다른 세계적 흐름을 아주 가까이에서 보고 있습니다. 세계적인 혁신 흐름에 대해 좋게 보고 있습니다. 상품 구성 전반으로 들어오는 새 제품과 범주가 많고, 저희는 그 브랜드의 이야기를 짜고 살려 내는 데 아주 능합니다. 이 범주는 어떻게 골라 사야 할지 조금 헷갈릴 수 있어서, 저희는 미국에서 아직 비교적 새로운 이 범주를 계속 단순하게 만들어 소비자가 잘 고르실 수 있도록 잘 도와드릴 것입니다. 그리고 저희 규모와 차별화된 모형을 계속 활용해 브랜드를 소개하겠습니다. 저희는 고객 반응에서 빠르게 배우고 있고, 가장 강한 콘셉트를 저희 생태계 전체에 폭넓게 계속 키워 나갈 것입니다. 스킨케어만의 이야기가 아닙니다. 메이크업도 있고 헤어케어도 있습니다. 저희는 울타뷰티의 더 넓은 상품군 전반에서 여기에 기대고 있습니다.</p>
+<p>크리스티나 카타이: 좋습니다. 감사합니다. 잘되시길 바랍니다.</p>
+<p>케이샤 스틸먼: 감사합니다.</p>
+<p>운영자: 다음 질문은 제프리스의 시드니 와그너 님입니다. 음소거를 풀었습니다.</p>
+<p>시드니 와그너: 안녕하세요. 질문 받아 주셔서 감사합니다. 매장을 통한 주문 처리가 전자상거래 주문의 50% 를 넘어섰고 디지털 채널 성장도 계속 강한데요. 디지털과 매장 사이의 수익성 격차를 좁히는 진척을 알려 주실 수 있을까요? 주문 처리 말고도 여기에 뜻깊게 기여하는 다른 수단이 있습니까? 감사합니다.</p>
+<p>크리스 델오레피스: 네. 질문 고맙습니다. 우선 올해 채널 이동이 계속 진행되는 가운데 저희가 매출총이익률을 잘 관리하는 모습을 보고 계실 겁니다. 저희에게는 아주 강한 공급망 생산성 과제가 있습니다. 이번 분기에는 강한 성장 덕분에 매장 고정비에서도 지렛대 효과를 얻었습니다. 연료비 상승 같은 역풍을 흡수하면서 낸 결과입니다. 팀 전체가 훌륭한 일을 해냈습니다. 말씀하신 대로 저희 매장망의 지렛대 효과는 운송비의 차이를 관리하는 효과적인 장치가 되고, 저희는 추가 생산성과 함께 이 수단을 계속 밀어붙일 것입니다. 저희는 올해를 저희 생산성 과제의 본보기로 삼을 수 있다고 자신하며, 강한 성장을 계속 내면서 매출총이익률 전반에서 지렛대 효과를 얻어 이 균형을 계속 잡아 갈 것입니다. 저희는 모든 것을 옴니채널로 다루고 있습니다. 물론 성장이 강한 덕분에 본사 전체의 더 넓은 고정비 구조에서도 지렛대 효과를 얻고 있습니다. 앞을 보면 저희는 마켓플레이스와 UB 미디어 같은 새 가치 축에서 이익률을 높이는 성장의 도움도 계속 받을 것입니다. 그것도 매출총이익률을 끌어올리는 요소가 될 것입니다. 그래서 올해 저희가 일을 관리하는 방식에 만족하고, 이것이 앞으로도 좋은 밑그림이 된다고 봅니다.</p>
+<p>시드니 와그너: 좋습니다. 감사합니다. 좋은 분기 축하드립니다.</p>
+<p>케이샤 스틸먼: 감사합니다.</p>
+<p>운영자: 다음 질문은 캐나코드제뉴이티의 수전 앤더슨 님입니다. 음소거를 풀었습니다.</p>
+<p>수전 앤더슨: 안녕하세요. 질문 받아 주셔서 감사합니다. 신제품에 대해 여쭙고 싶은데요. 하반기에 어떤 것이 오는지 말씀해 주실 수 있을까요? 상반기에 본 것과 견줘 하반기에 오는 신제품의 힘이 어떤지 궁금합니다. 향수나 스킨케어처럼 다른 것보다 더 강할 범주가 있습니까? 그리고 매스와 프레스티지를 볼 때 두 범주 사이의 투자 균형은 어떻게 잡으십니까? 지금은 프레스티지가 더 강해 보이는데요. 특히 월마트 같은 곳이 뷰티에 다시 집중하기 시작하면서 매스 쪽 경쟁이 더 세졌다고 느끼시는지 궁금합니다. 감사합니다.</p>
+<p>케이샤 스틸먼: 수전, 두 갈래로 물어보셨습니다. 먼저 하반기에 들어오는 신제품을 어떻게 보느냐입니다. 신제품에 대해 아주 좋게 보고 있고, 아주 균형이 잘 잡혀 있다고 봅니다. 로렌과 상품 팀이 아주 잘해 낸 것 하나가, 지난해 우리 신제품 흐름에 무엇이 있었는지, 올해 계획에는 무엇이 있는지 제대로 내다보고, 생길 수 있는 빈틈을 어떻게 메울지 챙긴 것입니다. 하반기에 대해 아주 좋게 보고 있고, 그것이 전망과 계획에 들어가 있습니다. 매스에 대해 말씀드리면, 프레스티지와는 다릅니다. 매스에서 저희는 유통이 아주 넓게 퍼진 시장에 참여하고 있고, 여기서의 기회는 계속 존재감과 점유율을 키우는 것입니다. 다만 저희 사업 구성을 보면 대략 30% 가 매스에서, 70% 가 프레스티지에서 나옵니다. 그러니 저희는 뷰티 시장에서 프레스티지보다 매스에서 훨씬 작은 참여자입니다. 그래서 일부 매스 범주에 신제품이 많지 않았던 상황에서 매스 점유율을 대체로 지킨 것은, 지난 분기 저희 사업의 힘을 꽤 잘 보여 준 결과라고 봅니다. 프레스티지에 대해 말씀드리면, 이번 분기에 오프라인과 전자상거래 양쪽에서 프레스티지 점유율을 가져왔습니다. 저희 사업의 대부분이 나오는 곳이 바로 거기입니다. 다만 저희가 어디에 집중하는지 보시면, 저희는 매스에서 「발견이 일어나는 곳」이 되는 데 기대고 싶습니다. 좋은 예가 이번 인팔리블 쿠션 파운데이션입니다. 저희가 로레알의 출시 선봉이자 단독 채널이었고, 그 브랜드를 저희 매장에서 살려 내며 다른 유통으로 넓어지기 전에 신뢰를 만들어 주었습니다. 저희가 매스에서 노는 방식은 앞으로도 그런 쪽일 것입니다. 그러고 나면 다음 신제품 출시로 넘어가는 식입니다. 다만 매스 전체의 경쟁 환경을 보면, 저희는 단독 상품과 시장 최초 출시에 계속 기대어 다른 매스 사업자와 저희를 정말로 다르게 만들 것입니다. 순전히 가격과 전체 구성만의 싸움이라면, 그것은 지금 저희 사업의 30% 도 되지 않습니다. 그러니 저희가 온전히 기대는 자리는 아닙니다.</p>
+<p>수전 앤더슨: 네, 이해됩니다. 정말 감사합니다. 남은 한 해도 잘되시길 바랍니다.</p>
+<p>케이샤 스틸먼: 감사합니다.</p>
+<p>운영자: 다음 질문은 레이먼드제임스의 올리비아 통 님입니다. 음소거를 풀었습니다.</p>
+<p>올리비아 통: 감사합니다. 두 가지 여쭙겠습니다. 하나는 전반적인 환경인데요. 눈에 띄게 관찰되는 하향 구매나 가격을 따지는 행동이 보이십니까? 매스 메이크업의 어려움은 이야기했습니다만, 그것은 분명히 신제품과 경쟁의 문제로 들립니다. 그리고 전체 사업 구성 쪽인데요. 스페이스NK 를 1년 갖고 계셨고 해외 확장과 마켓플레이스도 하셨습니다. 이런 시도에서 무엇을 배우셨는지 조금 더 듣고 싶습니다. 감사합니다.</p>
+<p>케이샤 스틸먼: 네. 질문 고맙습니다, 올리비아. 제가 드릴 말씀은, 요동치는 환경에서 저희 팀이 실행해 온 방식에 계속 만족한다는 것입니다. 이번 분기에 소비자 행동에서 눈에 띄는 변화는 보지 못했습니다. 나이로 본 인구 구성에서도 그렇고 소득으로 본 구성에서도 그렇습니다. 넓은 구간 전반에서 지출이 늘어나는 것을 보고 있습니다. 그러니 하향 구매 행동은 보지 못했습니다. 그리고 저희가 하반기 전망을 올린 것 자체가, 저희가 갖고 있는 것에 확신이 있고 사업을 계속 밀어붙일 수 있다는 뜻이기도 합니다. 사업 구성을 넓힌 스페이스NK 에서 무엇을 배웠는지에 대해 말씀드리면, 이제 막 스페이스NK 와 1년을 채웠습니다. 정말 빨리 지나갔습니다. 저희가 보고 있는 것에 아주 만족합니다. 고객 관리와 로열티, 두 번째 구매에 대해 배운 것이 많습니다. 저희는 그 배움을 가져다 울타뷰티 생태계에 실제로 적용하고 있습니다. 반대로 저희가 그들에게 가져다줄 수 있었던 것은 저희의 규모와 크기, 그리고 운영의 효율과 효과 쪽이라고 봅니다. 그 인수를 할 때 제게 그것은 「1 더하기 1 은 3」이었습니다. 각자 따로 굴러가는 것보다 함께할 때 훨씬 강하고 좋아질 수 있다고 느꼈습니다. 그래서 지금 보이는 모습이 마음에 듭니다. 그들의 자체 상표와 자체 브랜딩, 그리고 매장에서 이야기를 더 잘 살려 내는 방식에서도 많이 배우고 있다고 봅니다. 아직 초반이라고 보지만, 그들의 동일점포 성장과 영국에서 여전히 점유율을 가져오며 잘해 내는 모습에도 정말 만족합니다. 큰 놀라움은 없었고, 전반적인 실적에 아주 만족해 왔습니다.</p>
+<p>운영자: 다음 질문은 바클레이스의 에이드리엔 이 님입니다. 음소거를 풀었습니다.</p>
+<p>에이드리엔 이: 감사합니다. 저도 축하드립니다. 꽤 만만찮은 환경에서 정말 잘하셨습니다. 케이샤 님, 조금 더 긴 시야에서 성장 기회에 대해 이야기하고 싶습니다. 헬스·웰니스, 그리고 K뷰티가 새 범주일 텐데요. 지금은 아주 작습니다. 웰니스를 어떻게 정의하십니까? 아주 넓은 말인데요. 앞서 말씀하신 「믿을 수 있는」 구성을 어떻게 골라내서 그것을 더 빠르게 키우시겠습니까? 두 번째로, 기회로 보이는 또 하나가 서비스 사업입니다. 고객을 매장으로 데려오는 힘이 있으니까요. 헤어케어 중심을 넘어서 키울 만한 것으로 지금 생각하시거나 전략적으로 검토 중인 것이 있습니까? 감사합니다.</p>
+<p>케이샤 스틸먼: 네, 질문 고맙습니다, 에이드리엔. 웰니스부터 말씀드리겠습니다. 저희가 웰니스를 도입하면서 해 온 것은 네 가지 전략 축에 집중하는 것이었습니다. 첫째는 영양과 보충제, 둘째는 여성 위생 관리, 셋째는 휴식과 이완, 넷째는 필수 루틴입니다. 저희는 모든 사람에게 모든 것이 되려 하지 않습니다. 이 네 가지 주요 범주에 집중해 그 범주의 최고를 소비자에게 살려 내려 합니다. 지금 확장한 매장에서 얻은 통찰과 마켓플레이스 온라인에서 넓힌 구성에서 아주 빠르게 배우고 있습니다. 저는 이것이 저희의 다음 큰 성장 축 범주 가운데 하나가 될 수 있다고 믿습니다. 기존 매출을 갉아먹지 않고, 저희 서비스나 매장이 그렇듯 방문 빈도도 높여 줄 수 있습니다. 서비스와 새 서비스에 대해 말씀드리면, 저희는 고객이 어떻게 변해 가는지, 어떤 필요가 있는지에 늘 기대고 있습니다. 지난 몇 해 사이에 매장에 귀 뚫기를 더했습니다. 고객이 요청해서 한 것입니다. 피부 서비스에서는 물러섰지만, 아직 저희가 풀지 못한 무언가가 피부 쪽에 남아 있고 앞으로는 풀 수 있을지도 모릅니다. 서비스에서 크고 새로운 것이 있느냐고 물으시면, 지금 나눌 만한 것은 없습니다. 다만 저희 살롱 사업이 내고 있는 실적이 자랑스럽다고 말씀드리겠습니다. 지금의 조건 안에서 그것을 조금 더 수익성 있게 만들기 시작한 것도 아주 자랑스럽습니다. 앞으로 더 나올 것이라고 말씀드리겠습니다. 저희는 늘 발전하고 바뀌면서 고객이 있는 자리에서 고객을 만나고, 고객이 찾는 서비스를 모두 갖추도록 아주 가까이 붙어 있겠습니다.</p>
+<p>에이드리엔 이: 훌륭합니다. 정말 감사합니다.</p>
+<p>케이샤 스틸먼: 감사합니다.</p>
+<p>카일리 롤린스: 라이언, 시간이 다 된 것 같습니다. 케이샤, 마무리해 주시겠어요?</p>
+<p>케이샤 스틸먼: 네, 그러겠습니다. 오늘 함께해 주셔서 감사하다는 말씀을 드리고 싶습니다. 마무리하면서, 저희 고객과 믿음직한 브랜드 협력사, 그리고 헌신적인 직원들이 보내 준 변함없는 참여와 지지에 감사드립니다. 저희는 한결같은 실적과 계속 이어지는 진전이 자랑스럽습니다. 이번에 올린 전망은 앞으로 갈 길에 대한 저희의 확신과 지속 가능한 장기 성장, 그리고 모든 이해관계자를 위한 가치 창출 능력을 뒷받침합니다. 12월 3일 다음 실적 통화에서 진행 상황을 말씀드리겠습니다. 감사합니다. 좋은 저녁 보내십시오. 여러분 고맙습니다.</p>
+<p>운영자: 함께해 주셔서 감사합니다. 이것으로 오늘 통화를 마칩니다. 이제 회선을 끊으셔도 됩니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good afternoon, everyone. My name is Ryan, and I will be your conference operator today. At this time, I would like to welcome you all to Ulta Beauty&#x27;s second quarter and fiscal 2026 earnings call. This conference is being recorded, and all lines have been placed on mute to prevent any background noise. After the speakers&#x27; prepared remarks, there will be a question and answer session. At this time, I would like to turn the call over to Ms. Kiley Rawlins, Senior Vice President of Investor Relations. Ms. Rawlins, please proceed.
+
+Kiley Rawlins: Thank you, Ryan. Good afternoon, everyone, and thank you for joining us for a discussion of Ulta Beauty&#x27;s results for the second quarter of fiscal 2026. Hosting our call today are Kecia Steelman, Chief Executive Officer, and Chris DelOrefice, Chief Financial Officer. During today&#x27;s webcast, a presentation is being displayed live and has been posted to our website, ulta.com/investor. As a reminder, today&#x27;s earnings release and the comments made by management during this call include forward-looking statements. These statements are subject to risks and uncertainties that could cause our actual results to differ materially from our expectations and projections. These risks and uncertainties include, but are not limited to, factors identified in this earnings release and in our most recent 10-K. The company undertakes no obligation to revise any forward-looking statements. To allow us to accommodate as many questions as possible during the hour scheduled for this call, we respectfully ask that you limit your time to one question with no more than one follow-up question. As always, the IR team will be available for any follow-up questions after the call. Now I would like to turn the call over to Kecia. Kecia?
+
+Kecia Steelman: Thank you, Kiley, and good afternoon, everyone. The Ulta Beauty team delivered another quarter of impressive results, including 8.9% net sales growth, 10.1% operating profit growth, and 13.3% diluted earnings per share growth. Our results reflect consistent operational execution and disciplined financial management. We stayed close to our guests, managed the fundamentals with rigor, and continued to invest in capabilities that will drive long-term growth. Our differentiated model continues to resonate with guests. This quarter, we saw strength across a number of key performance metrics. We delivered 3.8% comparable sales growth, expanded the number of active members in our loyalty program by 3%, drove an increase in average spend per member, launched 15 new brands, and increased earned media value and unaided awareness to record levels. At the same time, we strategically leveraged promotions to drive traffic and sales, fueled incremental sales through personalization, and increased app engagement, with the app now accounting for more than 60% of online sales. Importantly, our sales outpaced the U.S. beauty market in a dynamic environment. We increased our share of prestige beauty while holding mass share flat, according to Circana. Quarter after quarter, we continue to translate strategy into results, delivering on our commitments, strengthening our business, and reinforcing the durability of our model and what our teams can achieve together. As a result of our first half performance, we have raised our sales and earnings guidance for the year, which Chris will cover more in detail shortly. Let me now share more details on our second quarter performance and the progress we are making across our Ulta Beauty Unleashed pillars. Beginning with our core business growth pillar, our U.S. business continues to power the company&#x27;s overall performance, supported by our focus on delighting guests at every interaction, advancing our go-to-market approach, delivering compelling merchandising innovation, and strengthening our marketing leadership. Starting with the heart of our omni-channel ecosystem, our stores. We fueled growth with the addition of 13 net new Ulta Beauty stores during the quarter and drove modest comp growth in stores as we lapped our strongest quarter from last year. Performance was driven by effective execution of key promotions and events, along with the impact of compelling newness. Our store associates maximized key selling opportunities and drove guest excitement and sales during key events like the Big Summer Beauty Sale, Mother&#x27;s Day, and Father&#x27;s Day. During the quarter, we held more than 40,000 in-store events to support significant brand launches and brand activations. These high-energy events featured brand education and drove in-store traffic, strong guest engagement, and sales. E-commerce momentum continued in Q2 as we delivered our sixth consecutive quarter of double-digit sales growth, driven by ongoing investments in our guest experience, omni-channel capabilities, and emerging channels. Sales were fueled by planned merchandise and marketing promotions that resonated with guests, along with the enhanced convenience of our buy anywhere, fill anywhere capabilities. During Q2, we fulfilled more than 50% of our e-commerce orders through our vast network of more than 1,500 convenient store locations. Ulta Beauty&#x27;s TikTok Shop continued to gain traction during the quarter, supported by the official grand opening campaign and the addition of several new brands to the shop, including TikTok&#x27;s first live celebrity fragrance launch by rapper Ice Spice. We also used our new Chelsea, New York store as a TikTok Shop live shopping studio, driving in-store guest excitement and online impressions. Since the launch, our TikTok initiative has driven over 100 million impressions. Notably, we are attracting significant attention from brand partners who are interested in joining our TikTok Shop assortment and from creators who are interested in collaborating with the Ulta Beauty brand. We are pleased with the ongoing success of TikTok, the initiative, and the competitive differentiation that is enabling for Ulta Beauty. From a merchandising perspective, we are focused on creating a continuous sense of discovery, bringing guests products, brands, trends, and experiences to give them reasons to keep coming back to Ulta Beauty. Our merchants are curating innovation across established brands, emerging brands, exclusive offerings, and fresh beauty trends, effectively translating what is culturally relevant into a guest experience that feels accessible and exciting. This starts with our focus on brand building. First, let me highlight some of the exciting go-to-market and brand-building efforts underway to advance our ambition to win in fragrance. Fragrance continues to be an important growth driver for Ulta Beauty, supported by a strong pipeline of newness and culturally relevant brand launches that are bringing excitement and discovery to the category. During the second quarter, we launched several new and exclusive fragrances, including Cloudar by Drake&#x27;s Better World Fragrance House, XO Blue by Khloé Kardashian, Hot Girl Summer by Megan Thee Stallion, and Viktor&amp;Rolf&#x27;s Bonbon collection, among several others. Bringing compelling newness to our assortment, our marketing team reinforced Ulta Beauty as a destination for fragrance through a number of high-impact campaigns. Our store and e-commerce teams brought these launches to life through prominent, engaging experiences, both in store and online. Together, these efforts help drive meaningful market share expansion in fragrance. Beyond fragrance, K-beauty momentum continued. We expanded our leading assortment with the addition of five new K-beauty brands, including Dr. Melaxin, numbuzin, Dr. Leo, ClearDea, and Centellian24. A robust double-digit growth in K-beauty sales compared to the same period last year gives us confidence in our K-beauty assortment. Importantly, nearly half of our K-beauty sales during the quarter came from exclusive brands or products. Our efforts contributed to continued share gains and reinforced our optimism in the longevity of the K-beauty brands over time. From a broader newness perspective, newly launched brands like Rare Beauty, Amika, and Moroccanoil contributed nicely to performance. During the quarter, we launched 15 new brands, including Bath &amp; Body Works, Frenshe, JUNOCO, and others. In addition to new brand launches, our merchants are collaborating in close partnership with existing brands to fuel the innovation pipeline and address key white space opportunities. During the quarter, we launched exclusive newness from our existing brand partners, including L&#x27;Oréal&#x27;s Infallible Cushion Foundation, Charlotte Tilbury&#x27;s Exagger-Eyes Waterproof Eyeshadow Stick, and Saltair&#x27;s Shimmering Body Oil. We continue to advance our marketing strategy, strengthening Ulta Beauty&#x27;s position at the intersection of beauty, culture, and community. Our Rewrite the Rules summer campaign champions self-expression, amplified through our partnership with Supergirl and Millie Alcock across high-impact theater, store, and social experiences that invited every beauty lover to rock your look and find your power. We showed up at the center of culture with activations at BottleRock and Lollapalooza, bringing beauty and music together with Ulta Beauty at the center. We amplified our reach through a powerful creator ecosystem, spanning influential voices across social platforms, the UB Collective, our own Ulta Beauty&#x27;s brand partners, and celebrity founders. We also expanded social commerce through TikTok Shop and TikTok Live, creating new pathways from inspiration and discovery to engagement and purchase. Together, these efforts drove strong growth in brand awareness and consideration, with earned media value and impressions reaching record levels. Our robust loyalty program, which now encompasses about 47 million active members, remains central to inspiring members through personalized experiences, meaningful rewards, and exclusive benefits that deepen engagement and build lasting relationships with Ulta Beauty. We are advancing our personalization capabilities, turning the strength of our first-party data and technology investments into even more relevant and impactful guest experiences. Our teams are increasingly focused on anticipating guest needs across key moments in their journey, using customer insights to identify behaviors and intent. From predicting replenishment needs to improving cart conversion, we are creating more opportunities to drive engagement and incremental sales while delivering greater relevance for every guest. Moving to our second pillar, scaling new businesses. Our international operations continue to scale. We recently celebrated the one-year anniversary of our acquisition of Space NK, which operates stores in the U.K. and Ireland. Performance continues to be strong, and during the quarter, the Space NK team drove robust sales growth and continued market share expansion. In Mexico, we continue to expand our footprint with the opening of a new store in Chiapas, bringing total stores to 12 at the end of the quarter. The team leaned into the excitement of the World Cup as a sponsor of Campo Marte&#x27;s international soccer fan festival, where they held an experiential beauty activation, driving awareness and guest excitement. In addition, our franchise partner in the Middle East, Alshaya Group, is making progress on several new store openings planned for later this year. We are navigating the ongoing geopolitical environment in partnership with Alshaya Group, and remain optimistic about the expansion opportunities in the region over the long term. We are expanding our assortment and giving guests even more choice through Ulta Beauty&#x27;s marketplace initiative. During the quarter, we continued to add new brands and SKUs across each of the seven marketplace assortment focus areas, closing the quarter with more than 450 brands and over 12,000 SKUs in our marketplace assortment. Our marketplace is an excellent example of how each element of our model makes the next better. Marketplace is attracting new and reactivating lapsed loyalty members, serving as a source of newness that elevates our assortment with high potential brands, and fueling incremental UB Media growth as more marketplace brands leverage our media network to drive awareness and sales. Moving to overall UB Media performance. We are seeing solid momentum as the team drove double-digit growth compared to the second quarter in 2025. The strength of new products, including connected TV, along with new brand investment from both core and marketplace brands, fueled growth and profitability. We continue to test and expand new product offerings to round out our suite of tools to support brand partner advertising effectiveness and sales growth. In wellness, our assortment continues to resonate with guests, and we are fueling incremental growth through this important element of our business. We held our inaugural Find Your Feel- Good wellness event, which sparked meaningful guest engagement and awareness. We built on our first quarter success, incorporating wellness into our strategic tentpole events like Big Summer Beauty Sale, and continued to elevate our assortment with the addition of four new brands, including the exclusive only at Ulta Beauty brand, good day by Patchology, and HigherDOSE, a wellness tools brand designed to ignite vitality from the inside out. I am proud of how our teams are thoughtfully building our position in wellness, continuously applying what we learn to strengthen our approach and better serve the evolving needs of our guests. And finally, our third strategic pillar, aligning our foundation for the future. Within supply chain, we are effectively leveraging prior investments in technology, automation, and network optimization to improve speed to guest, improve efficiency, and help offset the impact of rising fuel costs. In addition, our AI-powered sourcing capabilities continue to optimize omnichannel inventory across all nodes, allowing us to meet greater guest and customer demand more efficiently and reduce markdowns. Beyond just supply chain, we are advancing our AI capabilities across the business to elevate the guest experience and unlock meaningful operational efficiencies. As consumers increasingly turn to AI for search and discovery, we have scaled content creation and enriched product information across AI platforms like OpenAI&#x27;s ChatGPT, positioning Ulta Beauty as an authoritative source for beauty discovery, inspiration, and expertise. We also leveraged our partnership with Google Gemini to launch first-to-market capabilities, including multi-SKU purchases. At the same time, we enhanced our on-site shopping agent, Ulta AI, with new features and broader placement as a high-performing discovery experience. These efforts are delivering encouraging results, driving meaningful increases in site traffic and improved conversion. At the same time, we&#x27;re in the early stages of applying AI across key corporate uses to enhance how we work, improve productivity, and drive greater efficiency. As these capabilities mature, we see opportunities to scale AI thoughtfully across the organization and deliver incremental value over time. Turning to the operating landscape, we see continued beauty and wellness resilience and strong consumer interest and engagement. At the same time, perceived value continues to influence purchase decisions, and consumers are being choiceful as they navigate macro uncertainty and higher everyday expenses, including elevated fuel costs. Against this backdrop, we are uniquely positioned to meet our guests wherever they are. We are focused on emphasizing the multiple ways we deliver meaningful value while continuing to deepen engagement with their brand, including an assortment that spans all price points, giving guests choice and flexibility to shop on any budget, a seamless omnichannel experience for convenient shopping and fulfillment options, and a powerful, value-rich loyalty program that rewards members with personalized promotions, relevant offers, and exclusive perks. Looking ahead, we will remain disciplined and responsive as we manage the evolving operating landscape with a focus on serving our guests, driving sales growth, and positioning Ulta Beauty to consistently capture market share. As we move into the second half of the year, we&#x27;re excited about our ability to execute on our key strategic priorities within our Ulta Beauty Unleashed strategy to further fuel core business growth and scale new growth vectors while aligning our foundation for sustained, profitable growth. In closing, our year-to-date performance, including strong sales and earnings growth, as well as continued share gains, is a compelling demonstration that Ulta Beauty&#x27;s differentiated model is more relevant than ever, and that our Ulta Beauty Unleashed strategy is working. What sets our differentiated model apart is the power of our entire ecosystem, leading assortment, services, loyalty, omnichannel convenience, beauty expertise, and shopping experience all working together. This combination creates a flywheel that attracts more guests, more loyalty, more data and insights, and more brand partnerships, which in turn makes Ulta Beauty the ultimate beauty discovery destination and represents a strategic advantage that is very difficult to replicate. By leveraging our unique understanding of our guests and the beauty landscape, we are strengthening trust and deepening loyalty to ensure Ulta Beauty is the beauty destination our growing number of guests choose again and again. I want to thank all of our associates for delivering these strong results in advancing our long-term strategic priorities amidst a dynamic operating environment. We are energized by our continued progress and confident in the enduring relevance of beauty, the powerful connection our guests and associates have with Ulta Beauty, and the significant growth opportunities ahead. I am confident that we have the right team, strategy, and model to continue to win in beauty and drive profitable growth and meaningful long-term value for all of our stakeholders. With that, I will turn it over to Chris to cover the financials.
+
+Chris DelOrefice: Thanks, Kecia, and good afternoon, everyone. I will begin with a discussion of our second quarter results and then share our updated expectations for the year. The Ulta Beauty team delivered strong, profitable growth again this quarter. Our performance reflects the power of our Ulta Beauty Unleashed strategy, which drove healthy revenue, operating profit, and earnings growth. This performance was enabled by effective management of gross margin in a competitive environment and a balanced approach to SG&amp;A, including investing to support growth, complemented by a focus on expense discipline and delivering productivity. I want to express my sincere appreciation to all our teams for their continued focus and thoughtful execution in driving these strong results. Highlighting our performance in the quarter. Beginning with sales. Net sales for the quarter increased 8.9% to $3 billion, compared to $2.8 billion last year. Importantly, excluding the impact of Space NK, total sales increased in the strong mid-single-digit range. During the quarter, we opened 13 net new Ulta Beauty stores and one new Space NK store. Other revenue grew approximately 2% to $54 million. Comparable sales for the period increased 3.8%, driven by average ticket, primarily reflecting the impact of category mix shifts with transactions roughly flat to last year. From a channel perspective, both store and digital channels contributed to comp growth, with e-commerce delivering high teen sales growth and comp stores delivering modest growth. Turning now to sales by category. Fragrance continued to be our strongest category this quarter, delivering high teen comp growth driven by successful Mother&#x27;s Day and Father&#x27;s Day activations and compelling newness. Incremental marketing support for key fragrance moments and a thoughtfully curated assortment of both breakthrough exclusive newness and beloved luxury fragrance icons continue to drive momentum. Guests responded to the excitement of discovering what is new while continuing to turn to Ulta Beauty for key gifting occasions. This performance was supported by strength in our core luxury brands, Prada, Carolina Herrera, and YSL, as well as the exclusive new brand launch of Megan Thee Stallion. Exclusive brand NOYZ, through its innovative Mylk De Parfum scent format and standout newness in collaboration with award-winning singer-songwriter Ella Langley, drove virality and strong guest engagement. The haircare category delivered high single-digit comp growth again this quarter, driven primarily by strong performance in prestige haircare and hair tools. Newer brands Amika and Moroccanoil, as well as exclusive brand Cécred, continue to drive healthy growth in prestige haircare as hair treatments such as scalp regimens continue to resonate with consumers. Innovative offerings from Shark and T3 contributed to growth within hair tools. Comp sales in the makeup category were approximately flat, with growth in prestige makeup offset by a decrease in mass makeup. Compelling newness, including an early lead from Charlotte Tilbury and an exclusive launch with Half Magic, as well as ongoing performance of new brand Rare Beauty, drove guest excitement and low double-digit growth for prestige makeup. Mass makeup declined in the low single-digit range with exclusive newness from L&#x27;Oréal, strength from Milani, and sustained growth from Morphe, which was more than offset by select mass brands, which lapped meaningful newness from last year. Comp sales in the total skincare and wellness category declined modestly this quarter. Wellness delivered another quarter of double-digit growth with nutrition and supplements, including Lemme, MaryRuth&#x27;s, and Cymbiotika, as well as self-care brands, including Therabody and Saje, driving category performance. Prestige and mass skincare continue to contribute to growth as K-beauty brands, including medicube, Anua, and exclusive brand Peach &amp; Lily, and newness from existing brands, including Tatcha and La Roche-Posay, drove category performance and strong guest engagement. This growth was more than offset by lower sales in body care as we lapped meaningful expansions of key brands last year. Finally, services delivered mid-single-digit comp growth driven by strong member engagement in salon and specialty services, including ear piercing and makeup services. Gross margin decreased modestly to 39.1% of sales, compared to 39.2% of sales last year, primarily due to the impact of the Space NK business mix. Regarding the Ulta Beauty business, we continue to effectively manage gross margin, delivering modest improvement in the quarter through shrink reductions, increased supply chain productivity, and preservation of merchandise margin while absorbing the impact of channel mix and slower other revenue growth. Moving to SG&amp;A, we continue to execute against our expense optimization plan, maintaining financial discipline and driving efficiencies while prioritizing targeted investments. For the quarter, SG&amp;A increased 8.2% to $803 million, primarily due to the acquisition of Space NK. As a percent of sales, SG&amp;A decreased 20 basis points to 26.4% compared to 26.6% last year, largely due to lower incentive compensation and leverage of corporate overhead, partially offset by the impact of Space NK and increased investments in advertising to support growth and market share gains. Operating profit grew double digits at 10.1% to $380 million. As a percent of sales, operating margin was 12.5% of sales compared to 12.4% last year, reflecting strong execution across the P&amp;L. Interest expense was $4 million, primarily reflecting the continued utilization of our revolver to support our previously communicated increase in share buybacks. Wrapping up the second quarter P&amp;L, net income increased 8.1% to $282 million, and diluted earnings per share increased double digits at 13.3% to $6.55 per share. Turning to the balance sheet and our capital deployment strategies, we continue to maintain a disciplined approach to cash and capital expenditures, driving improved near-term cash efficiency while investing against our long-term growth priorities. We ended the quarter with $213 million in cash and short-term investments and $340 million in short-term debt. Total inventory was flat at $2.4 billion, reflecting improved inventory management offset by inventory to support new brand launches and the addition of new stores. On a per store basis, inventory decreased 4.1%. Capital expenditures were $81 million for the quarter, primarily driven by investments in new and existing stores and technology. In the quarter, we continued to return excess capital to shareholders, deploying cash and leveraging our revolver to support $236 million of stock repurchases, bringing the year-to-date total to $791 million. At the end of the second quarter, $1 billion remained available under our current share repurchase program, and we now expect to complete the current board authorization in fiscal 2026, increasing our stock buyback target to $1.8 billion for the year. We expect stock repurchases to remain a core part of our capital allocation strategy in the future as we work with our board to define the next iteration of our buyback program. Turning now to our updated outlook for fiscal 2026. We intend to expand market share and drive compelling profitable growth this year, and our teams delivered against these goals with strong execution across the P&amp;L through the first half of fiscal 2026. Reflecting this strong performance, we have raised our full year expectations for both sales and earnings. We now expect fiscal 2026 net sales growth to be between 6.7% and 7.2%, with comp sales growth between 3.2% and 3.7%. We expect operating profit growth to be between 8.3% and 9.3% for the year. We continue to expect to generate strong operating cash flow, which will enable reinvestment to support future growth and also support our increased plan to return $1.8 billion in capital to shareholders through our stock repurchase program in fiscal 2026. We also now expect diluted EPS to be between $28.70 and $29 per share, representing growth between 11.9% and 13.1% respectively, compared to previously announced growth expectations of 10.6% to 12.3%. Note, our estimates assume a weighted average share count of approximately 43 million shares and a tax rate of approximately 24.5%. For modeling purposes, we now expect modest improvement in operating margin for the year, with opportunity to increase margin up to 20 basis points. We intend to continue to balance investments across cost of sales and SG&amp;A to support market share expansion and strong profitable growth. We continue to expect gross margin for the year will be roughly flat as we leverage growth and productivity to balance channel mix, fuel costs, and the need to compete in an evolving environment. We continue to expect SG&amp;A expenses will increase less than revenue growth for the year as we lap Ulta Beauty Unleashed investments made last year, including the acquisition of Space NK, and drive efficiencies while continuing to invest with discipline to support market share gains and maximize profitable growth. Reflecting our intent to continue to leverage our revolver to support our stock buyback program, we expect interest expense will be between $14 million and $16 million for the year. In addition to reflecting a strong first-half performance, our updated guidance reflects appropriate prudence for the second half given the evolving macro landscape. For the second half, we now expect net sales to increase 4%-5%, inclusive of comp sales growth of between 2% and 3% as we lap stronger performance during the same period last year. Based on this expectation, we anticipate our two-year stacked comp for the second half will be greater than 8%. Consistent with our prior guidance, we expect operating profit will increase between 6% and 8% for the second half. We continue to plan SG&amp;A growth in the low single-digit range, which will more than offset planned pressure from gross margin. Recall that gross margin in Q3 last year benefited from the timing of market-wide price actions from select brands, which are not expected to repeat this year. Reflecting these expectations, we expect to deliver diluted EPS growth between 9% and 12% for the second half of the year versus the same period last year. One final comment as you review your models. We expect normal seasonality between Q3 and Q4 as we invest in Q3 to prepare for the holiday season, and therefore, would expect less EPS growth in Q3 versus Q4. In closing, Ulta Beauty continues to be well-positioned to deliver compelling long-term value creation for shareholders. We remain focused on executing with discipline against our plans, including focused investments to increase market share and deliver strong, profitable sales growth and double-digit annual earnings growth for shareholders. I&#x27;ll turn the call over to our operator to moderate the Q and A session.
+
+Operator: We will now begin Q and A. To join the queue to ask a question, please press star five on your telephone. Again, that&#x27;s star five on your telephone to ask a question. Please limit to one question before jumping back in the queue. Thank you. We will now pause a moment to assemble the queue. Our first question will come from Rupesh Parikh with Oppenheimer. Please unmute your line. You are now unmuted. Please ask your question.
+
+Rupesh Parikh: Good afternoon. Thanks for taking my question, and also congrats on a nice quarter. I wanted to kick it off with the makeup category. Comps were flat during the quarter. I was just curious from an industry perspective what you&#x27;re seeing in the category, and then how you&#x27;re thinking about the back half, and just curious if you expect any green shoots as we enter the back half of the fiscal year. Thank you.
+
+Kecia Steelman: Thanks, Rupesh, for the question. Mass makeup performance was mostly a reflection of lack of newness from some of the major brands as they lapped some strength from last year. We are seeing some encouraging activity in the category. When you are looking at what we are seeing going into the second half, this fuller face look, more expressive eye, et cetera. We are also very optimistic at some of the newness that we are seeing that is coming into the category in the back half. I would say between what we are seeing with trends, with a little bit more of a heavier used makeup case going into the back half of the year, along with some newness that we are seeing in both mass and prestige, it gives us what we see. You mentioned about green shoots. We see that potentially there is some green shoots for us in the back half of this year in regards to makeup.
+
+Rupesh Parikh: Great. Thank you. I will pass along.
+
+Operator: Our next question will come from Lorraine Hutchinson with Bank of America. Your line is unmuted.
+
+Lorraine Hutchinson: Thank you. Good afternoon. The competitive environment continues to intensify. Can you comment on how the promotional cadence has been for both Ulta Beauty and the competition? What is included in your outlook for the second half?
+
+Kecia Steelman: Thanks, Lorraine, for the question. As we shared in the remarks, value is an increasingly important consideration for the guest as they are facing some heightened economic uncertainty and everybody is watching their pocketbook. The overall promotional environment did tick up a little bit in both the market, and we were a little bit more promotional year-over-year. What I would say is that we were really strategic in our promotional plan, and we were very thoughtful in how we participated. The Big Summer Beauty Sale, Mother&#x27;s Day, and Father&#x27;s Day. We did also target some promotions to protect market share, and a good example of that is Prime Day. We did participate in that, and we had planned in doing that in this quarter. There are three focus areas that we are really looking at with value, because to me, it is not just about the promotionality, but it is also about value and the value you are bringing to the guest. We are utilizing our investments that we have made to really power our personalization capabilities and maximize our promo efficiency. We are also leveraging our marketing to really highlight and reinforce that value message, both in stores and online. We are continuing to balance promotionality with profitability as that environment continues to evolve. One of the things that we have been talking about here internally is that we want to evolve our promotional strategies to really drive profitable growth. What that really means is that we are looking at a promo holistically. We are not just looking at that specific moment in time. We are also looking at how does this promo potentially drive AOV, member engagement, a core assortment lift. It is not just a standalone one-time period that we are looking at when we are investing in promotional activity. It is really more holistic, and it is a little bit more strategic in nature. What I would say is for the back half, we have got built into our forecast the ability to be flexible and really respond in a dynamic environment, and we are focused on continuing to take share and to drive profitable growth.
+
+Lorraine Hutchinson: Thank you.
+
+Operator: Our next question will come from Christopher Horvers with JPMorgan. Your line is now unmuted.
+
+Christopher Horvers: Thanks. Good evening, everybody. Your sales came in better than the two-year stack math for the second quarter. That would seem to imply some sort of acceleration from the time of the first quarter call. Is that fair? What came in just overall better than expected, whether that was the newness or was it the engagement around some of these planned promotional events? Then as you look at that back half, that 2%-3% same-store sales, is the message that there was something unique in the second quarter that doesn&#x27;t persist, or to what extent, or is it just, &quot;Hey, we don&#x27;t know. The world is very uncertain, and you&#x27;ve got back to school and holiday ahead of us, so let&#x27;s not get ahead of ourselves.&quot; Thanks very much.
+
+Kecia Steelman: Thanks, Chris, for the question. I&#x27;ll take the first part, then I&#x27;ll kick it over to Chris. What I will say is that when we gave guidance, we gave guidance based on the information that we had at the time when we had our last call. We did see sales continue to pick up as the quarter went through. What I would say is that I&#x27;m pleased, I was just answering the question earlier with Lorraine around our review of how we&#x27;re attacking promotionality and how it&#x27;s playing out and how the consumer is responding, and really the levers that we&#x27;re pulling on in more of a 360 approach. It&#x27;s not just about a promo, it&#x27;s about how are we activating it in store with experience and being really thoughtful in how we&#x27;re bringing the brands to life. We were pleased with how that continued to play out throughout the quarter. Maybe you could talk a little bit about the numbers and the stack, Chris.
+
+Chris DelOrefice: Yeah. Thanks for the question. Look for first overall our sales guidance, we did increase it meaningfully for the full year, now at 6.7%-7.2% and total comp 3.2%-3.7%. As you think of the second half of the year, we continue to make an assumption on growing share as we move into the second half of the year. The implied second half growth in total is 4%-5%, comp growth of 2%-3%. I think it is probably easier to look at maybe a first half, second year, two-year stack. We did say that the second half we expect to be above 8%. When you look at the first half of the year versus the second half of the year, there is a meaningful step up in the comp from 2025. We are a little over 6% in the back half of 2025 versus a little over 4.5% in the first half of 2025. So there is a meaningful step up there. I would say there is not a significant difference between first half, second half. I do think to your point, we want to remain prudent in a dynamic macro environment. We want to provide a forecast we have conviction in. Overall, we just see the guidance as very strong, and we see how that is also flowing through from strong profit and a really nice double-digit EPS portfolio. We think it sets up the balance of the year nicely, and we are pleased with the execution to date.
+
+Christopher Horvers: Thank you so much.
+
+Operator: Your next question will come from Anthony Chukumba with Loop Capital Markets. Your line is now unmuted.
+
+Anthony Chukumba: Thank you so much for taking my question. Congrats on another really strong quarter. Going back just a little bit to the competitive landscape. Obviously, your former partner is now opening some beauty shop and shops. I know you have always said this is a very competitive category and a very attractive category. But as you think about the back half of this year and the upcoming holiday selling season, what is your appetite for, if necessary, getting more promotional to continue to gain market share? Thank you.
+
+Kecia Steelman: Well, Anthony, what I would say is that beauty has always been a competitive category, and we expect the battle for share to remain intense. Our job is not to chase competitors, it is to really lean into what differentiates Ulta Beauty and execute it even better. We are the ultimate beauty discovery destination, and we really own that beauty journey end to end. Our competitive mode is really self-reinforcing. Unmatched choices attract guests, our guests attract the best brands, and those brands bring greater newness and exclusivity. That differentiation really deepens the loyalty and brings guests more into our ecosystem and makes Ulta Beauty even more valuable to those brands. I was talking in my prepared comments about brand building and how important that is and how we are leaning into fragrance and K-beauty, and exclusives are very important. When you think about even K-beauty and our double-digit growth there, 50% of that was exclusive to us and our assortment. We are just going to continue to lean into what it is that we do well. We will respond to any kind of dynamic environment that is out there, but we feel like we have got all of the levers that are playing to our advantage, and our guidance has built in the ability for us to remain promotional as needed.
+
+Chris DelOrefice: Yeah. I would just add that the team&#x27;s done a really nice job of driving productivity, both in gross margin and in SG&amp;A. That&#x27;s enabled us to make sure that we&#x27;re investing for strong returns. Again, both as you think of go-to-market plans that may be in COGS, but also you saw an increase in marketing advertising, which has helped fuel growth as well. So really pleased with how we&#x27;re managing the P&amp;L, getting productivity efficiency out of the areas we should, putting investment back in the business to fuel growth while preserving that flexibility to deliver on our increased guidance.
+
+Anthony Chukumba: Helpful. Thank you so much.
+
+Operator: Our next question will come from Krisztina Katai with Deutsche Bank. Please unmute your line. Your line is now unmuted.
+
+Krisztina Katai: Hi, good afternoon, Kecia and Chris, and congrats on a nice set of results here. I had a question on K-beauty. Kecia, you said it delivered double-digit growth. I think nearly half of the sales are coming from exclusive brands or products. As K-beauty becomes more widely available, just how are you thinking about maintaining Ulta&#x27;s competitive advantage and authority within the space? Then if you could help quantify or maybe contextualize for us just the contribution that category has had on your comp growth. Thank you.
+
+Kecia Steelman: Well, Krisztina, as the U.S. leader in K-beauty for the last 18 months, we have been continuing to accelerate. We continue to lead into this assortment innovation of bringing the best of global beauty to the U.S. market and our international markets around the world. This also announced the launch of Proya, the number one skincare brand in China. It is not just about K-beauty anymore. I think C-beauty is also very, very important to us. One of the things that we are going to really hold true here at Ulta Beauty is I think you can get really caught up into this K-beauty hoopla about it being very fast fashion. Our merchants are very responsible and very thoughtful of curating the best brands that have great formulations and putting our guests first and making sure that they have strong efficiency and efficacy and are high-quality products that we are putting in front of our consumers. We are not going to get caught up into this fast fashion of K-beauty, because there is a lot of noise out there. We want to put the very best of the assortment and have that trusted experience from our guests that are coming into the store. Going forward, I mentioned K-beauty, it is C-beauty, and there are other global trends that we are staying really close to. We feel good about the global innovation pipeline. We have got a lot of new products and categories that are coming across the broader assortment in merchandising, and we are really good at the storytelling and bringing those brands to life. It can be a little confusing on how do you shop this category specifically, and we are going to do a really nice job of continuing to simplify and be able to help that consumer shop a category that is still relatively new in the U.S. Then we are just going to continue to leverage our scale and our differentiated model and introduce brands. We are learning quickly from the guest response, and we are just going to continue to scale the strongest concepts across our ecosystem in a broad-based way. It is not just about skincare, there is also makeup, and there is also haircare. We are really leaning in it across the broader Ulta Beauty portfolio.
+
+Krisztina Katai: Great. Thank you. Best of luck.
+
+Kecia Steelman: Thank you.
+
+Operator: Our next question will come from Sydney Wagner with Jefferies. Your line is now unmuted.
+
+Sydney Wagner: Hi. Thanks for taking our question. As store fulfillment climbs past 50% of e-commerce orders and digital channel growth remains strong, can you just update us on the progress of closing the profitability gap between digital and store sales? Are there any other levers beyond fulfillment that are meaningfully contributing there? Thank you.
+
+Chris DelOrefice: Yeah. Thanks for the question. One, look, you see us this year as channel shifts continue to play out for us to nicely manage gross margin. We have a really strong supply chain productivity agenda. We actually got some leverage this quarter on strong growth from our store fixed costs. This is inclusive of absorbing headwinds like increased fuel costs as well. The team across the board has done an outstanding job. To your point, the leverage of our store footprint becomes an effective mechanism to manage the delta between the transportation costs, and we&#x27;re going to continue to drive that lever in addition to additional productivity. We feel confident using this year as sort of a proxy for our productivity agenda, and just continuing to drive strong growth and get leverage across gross margin to continue to be able to balance this. We&#x27;re treating things as omni-channel. Obviously, with strong growth too, we are getting leverage from our broader fixed cost in our overall overhead structure within corporate. As you think of going forward, we will continue to benefit from accretive growth from new value vectors like Marketplace and UB Media. That will also be enhancing to gross margin. So we feel good about how we are managing things this year. I think it sets up nicely for the future as well.
+
+Sydney Wagner: Great. Thank you, and congrats on the quarter.
+
+Kecia Steelman: Thank you.
+
+Operator: Our next question will come from Susan Anderson with Canaccord Genuity. Your line is now unmuted.
+
+Susan Anderson: Good evening. Thanks for taking my questions. I guess maybe just looking at the newness, I do not know if you could talk about what you see coming for the back half. I guess just the strength of newness you see coming versus what we saw in the first half. Are there any certain categories that you think will be stronger than others, such as fragrance or skincare? Then also, I guess, just when you look at mass versus prestige, how do you balance the investment between the two categories? It definitely seems like prestige has been stronger maybe now. I guess, just curious if you feel like the competition has increased at all in the mass area, particularly as Walmart and stuff starts to refocus back on their beauty. Thanks.
+
+Kecia Steelman: Susan, you asked a two-part question here. The first part would be around how do I feel about the newness coming through in the back half. We feel great about the newness, and we feel like it is very balanced. It is one of the things that Lauren and the merchant team have done a fantastic job with, is really forecasting what newness we had in the pipeline last year, what do we have in the plan this year, and how are we looking at making sure that we are bridging potentially any gaps that could be out there. We feel really good about the back half, and that is built into the guidance, into the plan. In regards to mass, it is different than in prestige. In mass, we participate in a largely highly distributed market where the opportunity is continuing to gain relevance and share. But when you look at the mix of our business, about roughly 30% of it is coming from mass and 70% is coming from prestige. So we are a much smaller player in the beauty space in mass than what we are in prestige. So while we held share roughly flat in mass, especially with there not being a lot of newness in some of that mass category, I feel like that was a pretty good representation of the strength of our business in this last quarter. In regards to prestige, we gained share in prestige in the quarter in both brick and mortar and e-commerce, which that is really where the majority of our business is coming from. But when you look at where our focus is, we really want to lean into being where you find discovery in mass. A great example of that is this Infallible Cushion Foundation, where we were the launch lead and exclusive for L&#x27;Oréal, where we are bringing that brand to life in our stores, giving it credibility before it expands in other modes of distribution. I think you will see us playing in mass more in that way. Then we will go on to the next new launch that could be playing. But I think when you look at the competitive environment for mass as a whole, I feel that we are going to continue to lean into exclusives, first to market, that really differentiate us versus the other mass players. Because if it is just purely about price and total assortment, it is less than 30% of our business right now today. So it is not really where we are totally leaning in.
+
+Susan Anderson: Yeah. That makes sense. Thanks so much. Good luck the rest of the year.
+
+Kecia Steelman: Thank you.
+
+Operator: Our next question will come from Olivia Tong with Raymond James. Your line is now unmuted.
+
+Olivia Tong: Great, thanks. Two questions. One on the overall environment, and whether you&#x27;re seeing any noticeable or observable trade down or affordability behavior. We obviously talked about the challenges in mass makeup, although it clearly sounds like it&#x27;s more newness and competition. Then on the overall portfolio, you&#x27;ve now had Space NK for a year, international rollout marketplace. Would just love to hear a little more about your learnings from these endeavors. Thanks.
+
+Kecia Steelman: Sure. Thanks, Olivia, for the question. What I will say is that we remain pleased with how our teams are executing in a dynamic environment. We have not seen any notable changes in consumer behavior in the quarter. That means both the demographics from an age perspective and also from an income perspective, is that we are seeing increases in spend across the broader segmentation. So we have not seen trade down behavior happening. Again, us raising our guidance for the back half of the year does share that we are confident in what we have got out there, that we will be able to continue to drive the business. In regards to what we have learned from the portfolio enhancements of Space NK, we have just now cycled on a year of having Space NK. It has gone really fast. We are really pleased with what we are seeing. There has been a lot of learnings for us in regards to clienteling, loyalty, second purchase. We are taking some of those learnings, and we are really applying them into our Ulta Beauty ecosystem. On the flip side, I think some of the things that we have been able to bring to them is a little bit more around the scale, the size that we have, our operational efficiencies and effectiveness. Again, when we made that acquisition, it was to me a one plus one equals three, where I felt like we could be much stronger and better together than we would be as operating as independent companies. So I like what I am seeing. I think we are learning a lot about their private label and their private branding there, the way that they are bringing their storytelling to life even more in stores. I think that we are still in the early innings, but I am really pleased with what I am seeing also from their comp growth and how they are really performing and taking share still in the U.K., which is great. There has been no big surprises, and we have been really pleased with the overall performance.
+
+Operator: Our next question will come from Adrienne Yih with Barclays, your line is now unmuted.
+
+Adrienne Yih: Great. Thank you very much, and I will add my congratulations. Well done in a pretty darn tough environment. Kecia, I wanted to talk a little bit more about the growth opportunities over the longer term horizon. Health and wellness, that is obviously and then K-beauty, those being sort of the new categories. They are very small today. How do you define wellness? It is very broad. How do you curate an assortment that is trustworthy, as you said earlier, to grow that at an accelerated pace? Secondarily, another area that seems like an opportunity is also your services business. It drives them into the stores. Is there anything that you are contemplating or strategically thinking about that might grow beyond the haircare, primarily haircare? Thank you.
+
+Kecia Steelman: Yeah, thanks, Adrienne, for the question. I will start with wellness first. What we have done is, over the course of our introduction of wellness, is that we have really focused on four strategic pillars. The first one is around nutrition and supplements, the second one is intimate care, third is rest and relax, and the fourth is essential routine. We are trying to not be everything to everyone. We are really focused on these four primary categories and bringing the best of these categories to life for a consumer. We are learning very quickly from the insights that we have gained from the stores that we have expanded in right now, and also our expanded assortment in our marketplace online. I do believe that this could be one of our next big pillar categories of continued growth. It does not cannibalize on the existing sales, and it also could help a trip frequency purchase, very similar to how our services does and our stores too. In regards to the services and any type of new services that we are looking at, we are continuing to always lean in in how the guest is continuing to evolve, what needs they have. We have added the ear piercing in stores in the last few years. That was due to the guest asking for it. While we backed away from skin, I think there is still something there that we have not maybe cracked the code with in skin that we could maybe in the future. In regards to anything that is big and new in regards to services, we do not have anything to share at this point in time. I would just say that we are proud of how our salon business has been performing. We are very proud of how we have actually started to make it a little bit even more profitable within the walls that we are working in right now. I would say more to come. We are always continuing to evolve and change and meeting the guests where they are at and staying very close to them and making sure that we are offering all the services that they are looking for.
+
+Adrienne Yih: Fantastic. Thank you very much.
+
+Kecia Steelman: Thank you.
+
+Kiley Rawlins: Ryan, I think that we&#x27;re out of time, so Kecia, do you want to take us home?
+
+Kecia Steelman: Yes. Absolutely. I would just like to thank you for joining us today. To wrap up, I want to thank our guests, our trusted brand partners, and our dedicated associates for their continued engagement and support. We&#x27;re proud of the consistency of our results and the progress we continue to make. Our increased guidance underscores our confidence in the path ahead and our ability to drive sustainable long-term growth and value creation for all of our stakeholders. We look forward to updating you on our progress on our next earnings call on December 3rd. Thank you, and have a great evening. Thanks, everyone.
+
+Operator: Thank you for joining. This concludes today&#x27;s call. You may now disconnect.</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 울타뷰티 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2022','FY2023','FY2024','FY2025','FY2026'];
+const QS=['FY26 1Q','FY26 2Q','FY26 3Q','FY26 4Q','FY27 1Q','FY27 2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[8631,10209,11207,11296,12393]},
+    {name:'영업이익',color:PAL[1],data:[1297,1639,1678,1565,1533]},
+    {name:'순이익',color:PAL[4],data:[986,1242,1291,1201,1153]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[15.0,16.1,15.0,13.9,12.4]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[43.5,43.6,43.0,42.8,43.0]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[15.0,16.1,15.0,13.9,12.4]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[11.4,12.2,11.5,10.6,9.3]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[2848,2788,2858,3898,3164,3036]},
+    {name:'영업이익',color:PAL[1],data:[402,345,309,477,448,380]},
+    {name:'순이익',color:PAL[4],data:[305,261,231,357,340,282]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[14.1,12.4,10.8,12.2,14.2,12.5]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[39.1,39.2,40.4,50.6,40.1,39.1]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[14.1,12.4,10.8,12.2,14.2,12.5]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[10.7,9.4,8.1,9.2,10.8,9.3]}
+  ]});
+
+createToggleBarChart($('ch-growth'),{labels:['순매출','동일점포','영업이익','순이익','주당순이익'],
+  legendId:'lg-growth',h:300,unit:'%',
+  series:[
+    {name:'전년 대비 증감',color:PAL[0],unit:'%',data:[8.9,3.8,10.1,8.1,13.3]}
+  ]});
+
+createToggleBarChart($('ch-share'),{labels:['프레스티지','매스'],
+  legendId:'lg-share',h:260,unit:'%',
+  series:[
+    {name:'매출 비중',color:PAL[2],unit:'%',data:[70,30]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['순매출 성장','동일점포 성장','영업이익 성장','주당순이익 성장'],
+  legendId:'lg-guide',h:300,unit:'%',
+  series:[
+    {name:'연간 하한',color:PAL[0],unit:'%',data:[6.7,3.2,8.3,11.9]},
+    {name:'연간 상한',color:PAL[2],unit:'%',data:[7.2,3.7,9.3,13.1]}
+  ]});
+
+createToggleBarChart($('ch-guide2'),{labels:['순매출 성장','동일점포 성장','영업이익 성장','주당순이익 성장'],
+  legendId:'lg-guide2',h:300,unit:'%',
+  series:[
+    {name:'하반기 하한',color:PAL[1],unit:'%',data:[4,2,6,9]},
+    {name:'하반기 상한',color:PAL[4],unit:'%',data:[5,3,8,12]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='ULTA_FY27Q2_20260827_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

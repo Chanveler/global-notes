@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  하니웰 테크놀로지스 (HON) 2026년 2분기 실적 리뷰 — 2026-07-23 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 인플레이션에 「전자·메모리·구리」 지목 + 「가격으로 덮을 수 있다」 → 전가 확인
+  · 액화천연가스 열교환기 「앞으로 3년치 다 팔렸다」
+  · 데이터센터 세 번째 다리 = 액랭 감지 · 산업 자동화 수주에 「반도체 팹」 거명
+  · ⚠ 에어로스페이스 분사(06-29) · 주식 병합 · 집계 시계열 불일치
+════════════════════ -->
+<title>하니웰 테크놀로지스 (HON) 2026년 2분기 실적 리뷰 — 2026-07-23</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">하니웰 테크놀로지스</span>
+  <span class="tb-code">HON · 나스닥</span>
+  <span class="tb-price">유기적 매출 +4%</span>
+  <span class="tb-chg">수주 +16%</span>
+  <span class="tb-badge">액화천연가스 3년치 매진</span>
+  <span class="tb-date">발표일 <b>2026-07-23</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>하니웰 테크놀로지스 (HON) 2026년 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+산업 자동화 — 에어로스페이스 분사를 마치고 순수 자동화 회사로 시작한 첫 분기 |
+실적 이벤트 리포트 | 컨퍼런스콜 <b>2026-07-23</b> |
+회계 <b>US-GAAP</b>(회사 강조 지표는 조정 기준) · 통화 <b>USD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">수주 +16%</span>
+    <span class="badge b-green">가이던스 상향</span>
+    <span class="badge b-amber">시계열 불일치</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>유기적 매출 +4%</b>, <b>유기적 수주 +16%</b>,
+            <b>기말 수주잔고 +9%</b>, <b>수주 대 매출 비율 1.1</b>.
+            <b>모든 부문에서 짧은 주기 수주가 두 자릿수</b> 로 늘었음</li>
+        <li><b>부문 마진 19%</b>(<span class="up">+100bp</span>),
+            <b>조정 주당순이익 $1.95</b>(<span class="up">+10%</span>).
+            <b>세율 역풍 $0.16 을 빼면 +20%</b> 였음</li>
+        <li><b>공정 자동화·기술 수주 +24%</b>,
+            <b>수주 대 매출 비율 1.2 초과</b>,
+            <b>공정 기술만 약 +50%</b> — 매출은 <span class="dn">−1%</span> 였으나
+            <b>3분기부터 날카롭게 꺾여 올라간다</b> 고 밝혔음</li>
+        <li><b>빌딩 자동화 +9%</b>, 마진 <b>27.1%</b>(<span class="up">+90bp</span>),
+            <b>높은 성장 분야 수주 +50%·매출 +30%</b>, <b>화재 수주 +30%</b></li>
+        <li><b>산업 자동화 +4%</b>(매각 제외 핵심 +2%), 마진 <b>17.2%</b>(<span class="up">+90bp</span>),
+            <b>감지·산업 계측 수주 +20% 초과</b></li>
+        <li><b>가이던스 상향</b> — 연간 유기적 성장 <b>2~3% → 3~4%</b>,
+            하반기 <b>3~5% → 4~6%</b>, 부문 마진 확대 <b>250~290bp</b>,
+            조정 주당순이익 <b>$8.10 → $8.20</b>(<span class="up">+27%</span>)</li>
+        <li><b>존슨 매티 촉매 기술 인수</b> 를 7월 17일 완료(<b>EBITDA 13배</b>, 원가 시너지만 반영).
+            <b>생산성·창고 사업 매각</b> 은 8월 초(<b>2026년 매출 $4억 감소</b>)</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li>인플레이션 항목을 이름으로 지목하면서 「가격으로 덮을 수 있다」고 밝혔음 —
+            「인플레이션이 끈질길 것이라 보았고 …
+            가격은 2분기에 3.5%, 3.7% 정도였습니다.
+            하반기를 보면 4% 정도가 될 것이고, 그것이 저희가 보는 인플레이션 수준입니다.
+            요컨대 저희는 가격으로 인플레이션을 덮을 수 있습니다만, 인플레이션이 완강합니다.
+            전자와 메모리, 물론 구리에서 인플레이션이 많이 보이고,
+            인건비에서도 인플레이션이 보입니다」.
+            메모리 원가 상승을 산업재가 그대로 전가하고 있다 는 직접 증거임</li>
+        <li><b>액화천연가스 열교환기가 3년치 다 팔렸음</b> —
+            「저희가 앞으로 3년치 액화천연가스가 다 팔렸다는 점을 덧붙이겠습니다」,
+            <b>「3년입니다, 예. 완전히 다 팔렸습니다」</b>.
+            액화천연가스는 라이선스가 아니라 고유 설비(열교환기) 로 팔며
+            <b>인도 기간이 2~3년</b> 임 — <b>2026년 수주는 2028년 매출</b> 임</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">유기적 매출</div><div class="kpi-val">+4%</div><div class="kpi-sub">하반기 +4~6%</div></div>
+    <div class="kpi"><div class="kpi-lab">유기적 수주</div><div class="kpi-val">+16%</div><div class="kpi-sub"><span class="up">잔고 +9%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">부문 마진</div><div class="kpi-val">19%</div><div class="kpi-sub"><span class="up">+100bp</span></div></div>
+    <div class="kpi"><div class="kpi-lab">조정 주당순이익</div><div class="kpi-val">$1.95</div><div class="kpi-sub"><span class="up">+10%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">공정 수주</div><div class="kpi-val">+24%</div><div class="kpi-sub">기술만 +50%</div></div>
+    <div class="kpi"><div class="kpi-lab">연간 조정 EPS 전망</div><div class="kpi-val">$8.20</div><div class="kpi-sub"><span class="up">+27%</span></div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — <b>데이터센터를 세 갈래로 나누어 설명했음</b>.
+    <b>① 빌딩 자동화</b>(화재·보안·빌딩 관리) 는 <b>이미 이익</b> 을 보고 있고,
+    <b>② 현장 발전</b> 으로 <b>공정 자동화가 새로 참여</b> 하는데 <b>아직 수주에 하나도 없음</b>,
+    <b>③ 액랭 감지</b> 는 <b>「장기적으로 떠오르는 세 번째 다리」</b> 임.</div>
+  <p class="note">「저희 감지기는 액랭에 결정적인 투입으로 필요합니다.
+    그 모든 완성품 업체가 액랭을 어떻게 실행할지 새 전략을 짜기 위해
+    저희와 활발히 일하고 있습니다」</p>
+  <div class="judge">💡 <b>핵심 판단</b> — 산업 자동화 수주 성장의 원천으로 「반도체 팹」을 이름으로 들었음 —
+    「산업 자동화에서는 반도체 팹에서 많은 성장을 보았습니다.
+    이것은 이야기만이 아니라 실제 현실이 되고 있고」.
+    어플라이드 머티어리얼즈(08-13)의 <b>「새 팹 사업 10건 넘게」</b> 와 <b>같은 방향</b> 임.</div>
+  <p class="note">⚠ <b>6월 29일 에어로스페이스 분사</b> 를 마쳤고 <b>퀀티넘 기업공개</b>(지분 47%)도 있었으며
+    <b>2주를 1주로 합치는 주식 병합</b> 을 했음.
+    ⚠ 연금 수익과 퀀티넘 실적을 과거와 앞으로의 모든 기간에서 조정 실적에서 제외 했음.
+    ⚠ 그 결과 ②③ 의 집계 시계열은 회사가 말하는 「하니웰 테크놀로지스」 기준과 다름 —
+    연도·분기 사이 직접 비교가 어렵고, 그 원인은 「확인 불가」 로 둠.
+    ⚠ <b>부문별 절대 매출을 공개하지 않았음</b> — <b>증감률과 마진만</b> 밝혔음.
+    ⚠ <b>컨센서스 수치는 확보하지 못했음</b>.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~FY2025)</h2>
+<p class="sub">US-GAAP 기준 집계 시계열.
+  ⚠ 이 시계열은 에어로스페이스 분사·매각 전의 옛 회사 범위가 섞여 있음 —
+  FY2022 → FY2023 에 매출이 줄었다가 다시 느는 등 연도 간 범위가 일관되지 않음.
+  <b>원인은 확인 불가</b> 이며, <b>회사 기준 실적은 ③ 의 부문 표</b> 를 볼 것.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="88.17599999999999" y="62.1344" width="34.016" height="233.8656" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="57.1344" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">34,392</text><rect x="126.19199999999998" y="245.1836" width="34.016" height="50.81639999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="240.1836" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,473</text><rect x="164.20799999999997" y="258.3144" width="34.016" height="37.68560000000002" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="253.31439999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,542</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="246.57600000000002" y="54.831199999999995" width="34.016" height="241.1688" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="49.831199999999995" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">35,466</text><rect x="284.59200000000004" y="247.924" width="34.016" height="48.07599999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="242.924" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,070</text><rect x="322.608" y="262.2312" width="34.016" height="33.7688" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="257.2312" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,966</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="404.976" y="71.53880000000001" width="34.016" height="224.4612" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="66.53880000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">33,009</text><rect x="442.992" y="251.29680000000002" width="34.016" height="44.70319999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="246.29680000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,574</text><rect x="481.008" y="257.5256" width="34.016" height="38.4744" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="252.5256" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,658</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="563.3760000000001" y="59.92440000000002" width="34.016" height="236.07559999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="54.92440000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">34,717</text><rect x="601.392" y="246.6796" width="34.016" height="49.32040000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="241.6796" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,253</text><rect x="639.4080000000001" y="257.206" width="34.016" height="38.79399999999998" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="252.20600000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,705</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="721.7760000000001" y="41.39439999999999" width="34.016" height="254.6056" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="36.39439999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">37,442</text><rect x="759.792" y="247.856" width="34.016" height="48.144000000000005" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="242.856" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,080</text><rect x="797.8080000000001" y="263.8428" width="34.016" height="32.15719999999999" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="258.8428" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,729</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,51.879999999999995 301.6,44.39999999999998 460,41 618.4000000000001,34.19999999999999 776.8000000000001,45.08000000000001" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="51.879999999999995" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="44.39999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="41" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="34.19999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="45.08000000000001" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><polyline points="66,47.78 262,41.39999999999998 458,38.5 654,32.69999999999999 850,41.97999999999999" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="47.78" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="41.39999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="38.5" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="32.69999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="41.97999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,130.14 262,140.58 458,140.58 654,134.78 850,146.38" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="130.14" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="140.58" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="140.58" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="134.78" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="146.38" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>34,392</td><td>35,466</td><td class="dn">33,009</td><td>34,717</td><td class="hl up"><b>37,442</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>12,331</td><td>13,119</td><td>12,372</td><td>13,357</td><td class="hl up"><b>13,829</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td class="up">7,473</td><td>7,070</td><td>6,574</td><td>7,253</td><td class="hl dn"><b>7,080</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>5,542</td><td>4,966</td><td class="up">5,658</td><td>5,705</td><td class="hl dn"><b>4,729</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>35.9</td><td>37.0</td><td>37.5</td><td class="up">38.5</td><td class="hl dn"><b>36.9</b></td></tr>
+<tr><td>영업이익률 (%)</td><td class="up">21.7</td><td>19.9</td><td>19.9</td><td>20.9</td><td class="hl dn"><b>18.9</b></td></tr>
+<tr><td>EPS ($)</td><td>15.82</td><td>14.54</td><td>16.94</td><td class="up">17.40</td><td class="hl dn"><b>14.72</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>5,143</td><td>4,508</td><td>4,599</td><td>5,226</td><td class="hl up"><b>5,422</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ 이 표는 옛 하니웰 전체를 담고 있어 지금 회사와 범위가 다름.
+  그래도 읽히는 것은 영업이익률이 FY2021 21.7% 에서 FY2025 18.9% 로 내려왔다 는 점임.
+  회사가 3년 목표로 24% 를 내걸었으니, 여기서 5%p 를 되찾겠다는 뜻 임.</div>
+<p class="note">회사는 <b>3년 목표</b> 로 <b>조정 주당순이익 약 $12</b>(연 10% 초과 성장),
+  <b>부문 마진 24%</b>, <b>잉여현금흐름 전환율 90% 초과</b> 를 제시했음.
+  마진 확대의 절반은 잔여 비용 제거·포트폴리오 조치·에어로스페이스 상표 계약에서 오는 200bp 초과,
+  <b>나머지는 해마다 60bp 의 운영 개선</b> 이라고 밝혔음.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 부문 실적</h2>
+<p class="sub">⚠ <b>집계 분기 시계열도 분사 전후가 섞여 있음</b>.
+  26.2분기 순이익 $56.8억·주당순이익 $17.83 은 영업이익과 무관하게 튀었음 —
+  <b>분사와 관련한 영업 밖 항목</b> 으로 보이나 <b>내역은 확인 불가</b> 임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="99.19999999999999" y="169.2208" width="42" height="126.7792" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="120.19999999999999" y="164.2208" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,322</text><rect x="145.2" y="269.5344" width="42" height="26.465599999999995" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="166.2" y="264.5344" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,946</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="257.6" y="154.4512" width="42" height="141.5488" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="278.6" y="149.4512" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,408</text><rect x="303.6" y="269.8064" width="42" height="26.193600000000004" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="324.6" y="264.8064" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,926</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="416" y="163.2912" width="42" height="132.7088" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="158.2912" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,758</text><rect x="462" y="275.5456" width="42" height="20.45440000000002" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="270.5456" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,504</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="574.4000000000001" y="171.65519999999998" width="42" height="124.34480000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="595.4000000000001" y="166.65519999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,143</text><rect x="620.4000000000001" y="269.888" width="42" height="26.112000000000023" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="641.4000000000001" y="264.888" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,920</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="732.8000000000001" y="163.8216" width="42" height="132.1784" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="753.8000000000001" y="158.8216" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,719</text><rect x="778.8000000000001" y="269.2352" width="42" height="26.76479999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="799.8000000000001" y="264.2352" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,968</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,28.75999999999999 301.6,64.12 460,53.91999999999999 618.4000000000001,32.839999999999975 776.8000000000001,40.31999999999999" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="28.75999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="64.12" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="53.91999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="32.839999999999975" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="40.31999999999999" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익($백만) / 우축 점선 = 매출총이익률(%).
+  ⚠ 순이익은 26.2분기가 튀어 막대에서 뺐음.</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><polyline points="66,28.060000000000002 262,58.22 458,49.52000000000001 654,31.539999999999992 850,37.91999999999999" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="28.060000000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="58.22" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="49.52000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="31.539999999999992" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="37.91999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,134.78 262,148.7 458,166.68 654,134.2 850,138.84" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="134.78" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="148.7" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="166.68" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="134.2" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="138.84" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.2분기</th><th>25.3분기</th><th>25.4분기</th><th>26.1분기</th><th>26.2분기</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>9,322</td><td class="up">10,408</td><td>9,758</td><td>9,143</td><td class="hl"><b>9,719</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>3,664</td><td>3,547</td><td>3,470</td><td>3,539</td><td class="hl"><b>3,653</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>1,946</td><td>1,926</td><td class="dn">1,504</td><td>1,920</td><td class="hl up"><b>1,968</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>1,570</td><td>1,825</td><td class="dn">295</td><td>821</td><td class="hl"><b>5,682</b> ⚠</td></tr>
+<tr><td>매출총이익률 (%)</td><td class="up">39.3</td><td>34.1</td><td>35.6</td><td>38.7</td><td class="hl"><b>37.6</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>20.9</td><td>18.5</td><td class="dn">15.4</td><td class="up">21.0</td><td class="hl"><b>20.2</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>1,093</td><td class="up">2,914</td><td>898</td><td class="dn">−873</td><td class="hl"><b>961</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ 26.2분기 순이익 $56.8억은 영업이익 $19.7억의 세 배 가까움 —
+  <b>사업에서 난 이익이 아님</b>.
+  회사가 제시한 <b>조정 주당순이익 $1.95</b>(+10%)가 <b>실제 사업 실적</b> 임.</div>
+<p class="note"><b>세율 역풍 $0.16 을 빼면 +20%</b> 였음.
+  <b>26.1분기 잉여현금흐름이 −$8.73억</b> 이었다가 <b>26.2분기 $9.61억</b> 으로 돌아섰음.</p>
+
+<h3>회사 기준 부문 실적 (하니웰 테크놀로지스)</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>부문</th><th>유기적 매출</th><th>수주</th><th>부문 마진</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td><b>빌딩 자동화</b></td><td class="up"><b>+9%</b></td><td class="up"><b>+13%</b></td>
+  <td class="up"><b>27.1%</b>(+90bp)</td>
+  <td class="rel">높은 성장 분야에서 수주 +50%·매출 +30%,
+    <b>화재 수주 약 +30%</b>. <b>제품 두 자릿수</b>, <b>화재·서비스 각각 두 자릿수</b>.
+    <b>아시아태평양·중동·미주</b> 가 이끎.
+    <b>일곱 분기 연속 높은 한 자릿수</b> 성장.
+    동인은 <b>데이터센터·숙박·의료</b></td></tr>
+<tr class="hl"><td><b>공정 자동화·기술</b></td><td class="dn"><b>−1%</b></td><td class="up"><b>+24%</b></td>
+  <td class="dn"><b>22.1%</b>(−180bp)</td>
+  <td class="rel"><b>수주 대 매출 비율 1.2 초과</b>, <b>공정 기술 수주 약 +50%</b>.
+    <b>프로젝트 +5%</b>(가스·액화천연가스·석유화학),
+    ⚠ <b>애프터마켓 −6%</b>(전년의 큰 촉매 출하 탓).
+    <b>마진 하락은 낮은 촉매 물량 구성</b> 임.
+    <b>3분기부터 성장이 날카롭게 꺾여 올라간다</b> 고 밝혔음</td></tr>
+<tr class="hl"><td><b>산업 자동화</b></td><td class="up"><b>+4%</b></td><td class="up"><b>+11%</b></td>
+  <td class="up"><b>17.2%</b>(+90bp)</td>
+  <td class="rel"><b>매각 제외 핵심은 +2%</b>. <b>감지·산업 계측 수주 +20% 초과</b>.
+    수주 성장의 원천으로 <b>반도체 팹</b> 을 거명했음.
+    <b>유럽·중동·중국</b> 이 강했고 <b>미국도 회복</b>(국내 회귀 효과).
+    <b>적기 인도가 40%대 중반 → 80%대 후반</b> 으로 가는 중.
+    <b>4분기 마진 22%</b> 를 목표로 함</td></tr>
+<tr><td><b>전사</b></td><td class="up"><b>+4%</b></td><td class="up"><b>+16%</b></td>
+  <td class="up"><b>19%</b>(+100bp)</td>
+  <td class="rel"><b>수주잔고 +9%</b>, <b>수주 대 매출 비율 1.1</b>.
+    <b>모든 부문에서 짧은 주기 수주 두 자릿수</b>.
+    <b>잉여현금흐름 약 $5억</b>, <b>배당 약 $8억 + 설비투자 약 $2억</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>지역·전략 세부</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>중동</td>
+  <td class="rel"><b>수주 +50% 초과</b>, <b>연간 매출 높은 한 자릿수·수주 약 40%</b> 전망.
+    ⚠ <b>3~4월에 수금 문제</b> 가 있었으나 <b>정상으로 돌아왔고 중대하지 않음</b>.
+    「저희는 수십 년 동안 중동에서 가장 현지화된 회사 가운데 하나였습니다.
+    이번 분쟁 동안 저희는 한 사람도 대피시키지 않았습니다」.
+    투자가 물류 기반시설(배관 터미널)로 방향을 트는 것 도 봤음</td></tr>
+<tr class="hl"><td>중동 밖 다변화</td>
+  <td class="rel">「분쟁 때문에 중동 밖으로 투자가 다변화되는 것이 보이느냐에 대한 답은 그렇습니다」.
+    <b>아프리카의 큰 프로젝트</b> 일부를 이미 수주했음.
+    「우리 모두 보고 겪었듯 연료 값이 대단히 높았고,
+    경유와 항공유의 원가가 200%, 300% 올랐기 때문입니다.
+    연료와 하류 석유화학 제품을 더 국내에서 생산하는 쪽을 보는 고객과 나라들이 있습니다」</td></tr>
+<tr class="hl"><td>액화천연가스</td>
+  <td class="rel">「저희가 앞으로 3년치 액화천연가스가 다 팔렸다는 점을 덧붙이겠습니다」.
+    <b>사업 모델이 다름</b> — 「액화천연가스의 경우 저희는 기술을 라이선스하지 않고
+    고유 설비, 즉 열교환기를 제공합니다. 통상적인 인도 기간은 설계에 따라 2~3년」.
+    <b>2026년 수주는 2028년 전환</b> 이며 <b>공사진행 기준</b> 으로 일부 먼저 쌓임</td></tr>
+<tr class="hl"><td>데이터센터</td>
+  <td class="rel"><b>① 미국 밖 확산</b> — 「데이터센터 구축이 이제 미국을 넘어 유럽과 아시아 전반으로」.
+    <b>② 현장 발전</b> — 「더 많은 데이터센터가 현장 발전을 두는 것도 보고 있습니다.
+    그 덕분에 공정 자동화 사업이 데이터센터에 참여해 …
+    그 발전소로 들어오는 배관의 가스를 자동화할 수 있습니다.
+    그 가운데 어느 것도 아직 저희 수주에 들어 있지 않습니다」.
+    <b>③ 액랭 감지</b> — 「장기적으로 떠오르는 세 번째 다리가 액랭…
+    저희 감지기는 액랭에 결정적인 투입으로 필요합니다」.
+    서너 해 전 빌딩 자동화의 5% → 앞으로 하니웰 전체에서 더 높은 수치 로 봄</td></tr>
+<tr><td>소프트웨어</td>
+  <td class="rel"><b>포지 플랫폼 연간 반복 매출 +15%</b>, <b>약 $9억 → $10억 초과</b>.
+    「저희가 포지에서 소프트웨어를 팔 때 그것은 모두 인공지능 기반 제품군」.
+    「저희 제품군은 점점 더 자율에 가까워지고 …
+    저희 진전을 재는 가장 좋은 방법은 연간 반복 매출 성장을 보는 것」</td></tr>
+<tr><td>인수·매각</td>
+  <td class="rel"><b>존슨 매티 촉매 기술</b> 7월 17일 완료 — <b>2027년 이익 기준 EBITDA 13배</b>,
+    <b>원가 시너지만 반영</b>(<b>매출 시너지는 넣지 않았음</b>).
+    <b>수소·메탄올·암모니아</b> 기술이 UOP 와 보완적임.
+    <b>생산성 솔루션·창고 사업 매각</b> 은 8월 초로 두 달 앞당겨져 <b>2026년 매출 $4억 감소</b>.
+    ⚠ <b>인수합병은 2027년 이후</b> 이며 <b>2026년은 부채 상환에 집중</b>.
+    $12 이익 전망에 인수합병은 하나도 가정되지 않았음</td></tr>
+<tr><td>잔여 비용</td>
+  <td class="rel">연말 $8,500만 예상에서 $2,000만 개선.
+    2027년을 $6,000만~6,500만 으로 시작해 <b>내년 초에 계속 제거</b>.
+    <b>재배치 비용은 연간 $1억~1억 1,000만</b>(공정 사업 발자국 통합)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026-07-23 · 4.1 발표 핵심 · 4.2 질의응답 전 문항.
+  <b>비말 카푸르 회장 겸 최고경영자</b>, <b>마이크 스텝니악 수석 부사장 겸 최고재무책임자</b>,
+  <b>마크 마칼루소 투자자관계 담당 수석 부사장</b>. 애널리스트 11명.
+  ⚠ 진행자가 <b>질문 하나와 관련 후속 하나</b> 로 제한했음.</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">순수 자동화 회사로 시작한 첫 분기</div>
+  「2분기는 하니웰 테크놀로지스가 순수 자동화 회사로서 다음 장을 시작한,
+  중요한 이정표가 된 분기였습니다」.
+  <b>유기적 매출 +4%</b>, <b>유기적 수주 +16%</b>, <b>수주잔고 +9%</b>,
+  <b>부문 마진 +100bp</b>. <b>모든 부문에서 짧은 주기 수주가 두 자릿수</b> 로 늘었음.
+</div>
+<div class="comment">
+  <div class="h">전략은 설치 기반을 키우고 수익화하는 것</div>
+  「저희 전략은 두 기둥에 집중합니다.
+  설치 기반을 키우는 것, 그리고 그 방대한 설치 기반을
+  혁신적인 소프트웨어와 서비스, 성과 기반 해법으로 수익화하는 것입니다」.
+  「핵심 분야에서 앞선 자리를 지키면서, 저희는
+  데이터센터와 액화천연가스, 전력망 기반시설, 생명과학처럼
+  더 높은 성장 분야에 대한 노출도 늘리고」 있음.
+</div>
+<div class="comment">
+  <div class="h">3년 목표</div>
+  <b>조정 주당순이익 약 $12</b>(연 10% 초과), <b>부문 마진 24%</b>,
+  <b>잉여현금흐름 전환율 90% 초과</b>.
+  「마진에서는 잔여 비용 제거와 산업 자동화의 포트폴리오 조치,
+  에어로스페이스 상표 계약의 이익에서 오는 200bp 넘는 마진 확대가 빠르게 옵니다.
+  그 위에 … 해마다 60bp의 운영 마진 확대」.
+  <b>「이 수익을 곧바로 낸다」</b> 고 밝혔음.
+</div>
+<div class="comment">
+  <div class="h">공정 자동화·기술의 하반기 꺾임</div>
+  <b>2분기 매출은 −1%</b> 였으나 <b>수주는 +24%</b>, <b>수주 대 매출 1.2 초과</b>,
+  <b>공정 기술 수주 약 +50%</b>.
+  「공정 기술이 이끌고 수주잔고 전환과 훨씬 강한 촉매 출하가 이끄는
+  성장의 날카로운 꺾임이 3분기부터 시작될 것」.
+  <b>촉매는 하반기가 상반기 대비 25~30%</b> 늘어남.
+</div>
+<div class="comment">
+  <div class="h">가이던스 상향</div>
+  <b>연간 유기적 성장 3~4%</b>(이전 2~3%), <b>하반기 4~6%</b>(이전 3~5%),
+  <b>부문 마진 확대 250~290bp</b>, <b>연말 부문 마진 22% 초과</b>,
+  <b>조정 주당순이익 $8.20</b>(+27%, 이전 $8.10),
+  <b>잉여현금흐름 약 $20억</b>(전환율 95%).
+  공정 자동화·기술과 산업 자동화의 연간 전망을 「보합」 → 「낮은 한 자릿수 증가」 로 올렸음.
+</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">애널리스트 11명 · 21문항. 문항을 고르지 않고 전부 실음. 전문은 부록 참조.</p>
+
+<h3>딘 드레이 (캐나다왕립은행 캐피털 마켓)</h3>
+<div class="qa"><div class="q">Q1. <b>중동</b> 의 수금 문제에 <b>불가항력 위험</b> 이 있는지.</div>
+<div class="a">(카푸르 CEO) 「저희는 군데군데에서 수금 문제를 보았습니다.
+  크지 않고 중대하지 않습니다. …
+  큰 분쟁 같은 것에 이를 위험은 없습니다. …
+  한 예로 2분기 수주 성장 50%는 주로 공정 기술 사업의 큰 계약 몇 건이 이끌었습니다」.
+  <br>(스텝니악 CFO) 「수금 문제의 대부분은 중동에서 3월과 4월에 일어났습니다.
+  … 여전히 올해 중동 매출이 높은 한 자릿수 정도, 수주는 약 40% 정도가 될 것으로 봅니다」.</div></div>
+<div class="qa"><div class="q">Q2. <b>존슨 매티</b> 를 낮은 가격에 다시 협상한 사정과 통합 계획은 무엇인지.</div>
+<div class="a">(카푸르 CEO) 「이 사업은 세계가 더 많은 에너지를 필요로 하고
+  에너지 구성이 바뀔 것이라는 저희의 근본적 믿음 위에 세워졌습니다. …
+  저희는 원가 시너지만으로 EBITDA 약 13배에 거래를 마쳤고,
+  매출 시너지는 넣지 않았습니다」.
+  <br>(스텝니악 CFO) 「저희가 이 사업을 바닥에서 잡았다고 봅니다. …
+  저희 자체 촉매 사업에서도 하반기는 상반기 대비 25~30% 늘어납니다」.</div></div>
+
+<h3>나이절 코 (울프 리서치)</h3>
+<div class="qa"><div class="q">Q3. 6~7월에 무엇을 보고 <b>자신이 커졌는지</b>,
+  <b>산업 자동화</b> 의 미국 상황은 어떤지.</div>
+<div class="a">(스텝니악 CFO) 「모든 사업이 2분기에 두 자릿수 짧은 주기 수주를 찍었고,
+  그것이 3분기와 4분기에 대해 저희에게 큰 자신을 줍니다. …
+  중국과 유럽을 포함해 성장과 힘이 넓게 퍼져 있습니다.
+  미국도 잘 회복하고 있으며, 이 사업은 국내 회귀에서 이익을 보고 있습니다. …
+  올린 가이던스마저 넘어설 여지가 더 있다고도 봅니다」.</div></div>
+<div class="qa"><div class="q">Q4. 3분기에서 4분기로 가는 부문 마진 2%p 확대 를 풀어 달라.</div>
+<div class="a">(마칼루소 IR) 「꽤 넓게 퍼져 있습니다. …
+  산업 자동화는 4분기를 포함해 계속 상당한 단계 상승을 합니다.
+  공정 자동화·기술은 … 촉매 쪽으로 구성이 조금 더 기울기 시작하는 것도 보입니다. …
+  분기 사이로 보면 아마 가장 큰 증가는 산업 자동화」.
+  <br>(카푸르 CEO) 「마진 확대의 절반쯤은 운영에서 오고
+  절반쯤은 포트폴리오 조치에 따른 구조적인 것… 저는 팀이
+  운영으로 100~120bp의 마진 확대를 내고 있다고 봅니다」.</div></div>
+
+<h3>스콧 데이비스 (멜리우스 리서치)</h3>
+<div class="qa"><div class="q">Q5. <b>인수합병 파이프라인</b> 이 부문 사이에 고르게 나뉘어 있는지.</div>
+<div class="a">(카푸르 CEO) 「가장 높은 우선순위는 산업 자동화의 감지·계측 포트폴리오를
+  튼튼하게 하는 것입니다. … 첫 우선순위입니다.
+  두 번째 갈래는 … 여덟 개의 높은 성장 시장… 숙박이나 반도체, 마이크로그리드 같은 분야 …
+  끝으로 기술 쪽의 끼워 넣기 인수… 화재 감지에 몇 가지, 사이버 보안에 몇 가지」.</div></div>
+<div class="qa"><div class="q">Q6. <b>데이터센터</b> 기회의 크기와 품목 목록을 짚어 달라.</div>
+<div class="a">(카푸르 CEO) 「저희는 데이터센터를 두 갈래로 보고 있습니다.
+  하나는 미국 밖의 성장입니다. … 유럽과 아시아 전반으로 커진 것을 분명히 볼 수 있고 …
+  저희는 세계적으로 더 나은 자리에 있습니다」.
+  「저희는 또 더 많은 데이터센터가 현장 발전을 두는 것도 보고 있습니다.
+  그 덕분에 저희 공정 자동화 사업이 데이터센터에 참여해
+  현장의 유틸리티와 에너지 저장, 그 발전소로 들어오는 배관의 가스를 자동화할 수 있습니다.
+  … 그 가운데 어느 것도 아직 저희 수주에 들어 있지 않습니다」.
+  「끝으로 저는 하니웰에 장기적으로 떠오르는
+  세 번째 다리가 액랭이라고도 하겠습니다.
+  액랭에 필요한 감지가 저희에게 좋은 놀이터입니다.
+  저희 감지기는 액랭에 결정적인 투입으로 필요합니다.
+  그 모든 완성품 업체가 액랭을 어떻게 실행할지
+  새 전략을 짜기 위해 저희와 활발히 일하고 있습니다」.
+  「서너 해 전에는 빌딩 자동화 사업의 5% 정도였는데,
+  시간이 지나면서 하니웰 전체에서 더 높은 수치가 될 것」.</div></div>
+
+<h3>앤드루 오빈 (뱅크오브아메리카)</h3>
+<div class="qa"><div class="q">Q7. <b>40% 수주 성장</b> 이 무엇에 관한 것이었는지.</div>
+<div class="a">(카푸르 CEO) 「제가 촉매에 대해 말씀드린 것은
+  하반기가 상반기 대비 25~30% 늘어난다는 틀이었습니다.
+  이번 분기 저희 수주는 16% 늘었습니다. …
+  공정 자동화·기술의 이번 분기 수주가 24% 늘었다는 말씀을 드리려던 것입니다」.</div></div>
+<div class="qa"><div class="q">Q8. 사람들이 <b>중동 노출의 위험을 줄이려</b> 하고 있는지,
+  그것이 언제 나타나는지.</div>
+<div class="a">(카푸르 CEO) 「2분기 공정 자동화·기술 수주의 힘에서
+  가장 큰 원동력은 세계 액화천연가스 수요였습니다. …
+  다변화되는 것이 보이느냐에 대한 답은 그렇습니다. …
+  저희가 활발히 일하고 있는 아프리카의 큰 프로젝트가 있습니다. 일부는 이미 수주했습니다」.
+  「연료 값이 대단히 높았고, 경유와 항공유의 원가가 200%, 300% 올랐기 때문입니다.
+  연료와 하류 석유화학 제품을 더 국내에서 생산하는 쪽을 보는 고객과 나라들이 있습니다」.</div></div>
+<div class="qa"><div class="q">Q9. <b>산업 자동화</b> 개선의 핵심 지표는 무엇인지.</div>
+<div class="a">(카푸르 CEO) 「우선 인도 실적이 어떻게 나아지고 있느냐입니다. …
+  올해가 지나면서 80%대 후반의 실적을 목표로 … 저희는 40%대 중반이었고,
+  지금 40에서 80을 향해 가고 있습니다. …
+  또 다른 결정적인 핵심 지표는 신제품 실적입니다. …
+  무성장에서 낮은 한 자릿수 성장으로, 어느 시점에는 중간 한 자릿수 성장으로」.</div></div>
+
+<h3>니콜 드블레이즈 (도이체방크)</h3>
+<div class="qa"><div class="q">Q10. <b>빌딩 자동화</b> 의 높은 한 자릿수 성장이 2027년까지 이어지지 못할 이유가 있는지.</div>
+<div class="a">(카푸르 CEO) 「증거로 보면 맞는 말씀입니다.
+  일곱 분기 연속 높은 한 자릿수인데 왜 그것이 더 낮은 한 자릿수가 되어야 하겠습니까.
+  실질적인 논리는 없습니다. 새 회사이다 보니 … 얼마간의 신중함이 들어 있습니다. …
+  저희는 데이터센터와 숙박, 의료에서 순풍을 분명히 봅니다. …
+  경쟁사가 대응할 수 있으니 저희는 늘 조심스럽고 조심해야 합니다」.</div></div>
+<div class="qa"><div class="q">Q11. <b>잔여 비용</b> 감축 일정에 어떤 변화가 있는지.</div>
+<div class="a">(스텝니악 CFO) 「투자자의 날에 연말에 $8,500만 정도의 잔여 비용을 말씀드린 것으로 압니다.
+  지금은 그보다 $2,000만 정도 낫습니다.
+  저희는 2027년을 $6,000만~6,500만 정도의 잔여 비용으로 시작해
+  내년 초에 그것을 계속 없애 나갈 것입니다」.</div></div>
+
+<h3>제프 스프레이그 (버티컬 리서치 파트너스)</h3>
+<div class="qa"><div class="q">Q12. 존슨 매티의 매출이 <b>UOP 와 같은 박자</b> 로 움직였는지.</div>
+<div class="a">(카푸르 CEO) 「그들의 기술 라이선싱은 UOP 와 다릅니다.
+  그것이 저희가 그 사업을 인수한 이유입니다. …
+  그들은 수소와 메탄올, 암모니아처럼 저희에게 능력이 없는 영역에 더 들어가 있습니다. …
+  촉매 쪽으로는 흐름이 대단히 비슷합니다」.</div></div>
+<div class="qa"><div class="q">Q13. <b>매출 시너지</b> 를 어떻게 얼마나 빨리 거두는지.</div>
+<div class="a">(카푸르 CEO) 「존슨 매티가 목적 생산 수소에 대해 가져오는 능력이 있습니다.
+  저희는 그것을 저탄소 수소로 만드는 이산화탄소 제거 능력이 있습니다. …
+  지속가능 항공연료에도 … 보완적인 기술의 예가 있습니다. …
+  그것이 여기서 1 더하기 1이 4가 되는 이유입니다. …
+  고객이 이 결합된 제안을 살 수 없었습니다. 계약 두 건에 서명해야 했고 복잡했습니다」.
+  「저희는 원가 시너지를 위해 이 사업을 인수하지 않았습니다.
+  매출 시너지로 값어치를 더하기 위해 인수했습니다」.</div></div>
+
+<h3>조 리치 (골드만삭스)</h3>
+<div class="qa"><div class="q">Q14. <b>중동의 교란이 실제로 도움</b> 이 되고 있는지,
+  <b>애프터마켓</b> 이 그 지역에서 영향을 받는지.</div>
+<div class="a">(카푸르 CEO) 「분쟁 초기 몇 달인 3월과 4월에 저희가 매출을 잃은 쪽이 더 컸습니다.
+  … 어떻게 출하할지 몰랐고, 많은 고객 현장이 닫혀 있었으며 …
+  상황이 정상으로 돌아왔고 … 큰 그림에서 중대하지 않습니다. …
+  큰 계약 하나가 중동의 액화천연가스 설비였습니다. 그들의 투자 주기가 돌아왔습니다. …
+  끝으로 아직 이르지만 저희는 중동의 투자가 물류 기반시설로 방향을 트는 것을 분명히 봅니다」.</div></div>
+<div class="qa"><div class="q">Q15. 지금 보는 수주 가운데 얼마나가 <b>2027년</b> 을 뒷받침하는지.</div>
+<div class="a">(스텝니악 CFO) 「둘 다라고 하겠습니다. …
+  저희 2027년은 지난달 이야기했을 때보다도 점점 더 강해 보입니다」.
+  <br>(카푸르 CEO) 「빌딩 자동화는 … 데이터센터와 숙박, 의료에서 왔습니다.
+  공정은 … 액화천연가스와 저탄소 에너지, 즉 재생연료에서 얻었고 …
+  산업 자동화에서는 반도체 팹에서 많은 성장을 보았습니다.
+  이것은 이야기만이 아니라 실제 현실이 되고 있고」.</div></div>
+
+<h3>앤드루 캐플로위츠 (씨티그룹)</h3>
+<div class="qa"><div class="q">Q16. <b>가격 대 원가</b> 를 어떻게 보는지.</div>
+<div class="a">(스텝니악 CFO) 「저희는 인플레이션이 끈질길 것이라 보았고,
+  하반기로 가면서도 계속 그렇게 보고 있습니다.
+  가격은 2분기에 3.5%, 3.7% 정도였습니다.
+  하반기를 보면 4% 정도가 될 것이고, 그것이 저희가 보는 인플레이션 수준입니다.
+  요컨대 저희는 가격으로 인플레이션을 덮을 수 있습니다만, 인플레이션이 완강합니다.
+  전자와 메모리, 물론 구리에서 인플레이션이 많이 보이고,
+  인건비에서도 인플레이션이 보입니다」.
+  「여기서 보시는 마진 확대의 많은 부분은 사실 가격 대 원가가 이끈 것이 아니라,
+  저희 생산성과 잔여 비용 제거… 가 이끈 것」.</div></div>
+<div class="qa"><div class="q">Q17. 하반기에 <b>제품 쪽이 성장을 이끄는</b> 역학을 설명해 달라.</div>
+<div class="a">(카푸르 CEO) 「솔루션 쪽 사업은 더 작은 부분입니다만 아주 잘 크고 있고,
+  기본적으로 저희 제품 설치 기반에 대한 애프터마켓 서비스입니다. …
+  가스 감지 쪽을 보시면 저희에게 큰 설치 기반이 있고 …
+  가격이 분명 얼마간 도움이 되었습니다」.
+  <br>(마칼루소 IR) 「2분기 솔루션 성장의 일부는 인텔리그레이티드와 관련되었다는 점도 덧붙이겠습니다. …
+  매각 뒤에는 이어지지 않습니다. 핵심 산업 자동화 사업은 …
+  낮은 한 자릿수, 2% 정도로 크는 것으로 생각하시면 되겠습니다」.</div></div>
+
+<h3>알렉산더 버고 (에버코어 ISI)</h3>
+<div class="qa"><div class="q">Q18. <b>소프트웨어 연간 반복 매출 +15%</b> 의 동인과,
+  <b>재배치 비용</b>, <b>촉매 물량</b> 의 마진 영향은 어떤지.</div>
+<div class="a">(카푸르 CEO) 「두 가지입니다. 첫째는 기존 제품군이 더 깊이 침투하는 것입니다. …
+  둘째는 새 제품군을 내놓는 것입니다. … 포지 플랫폼에서 …
+  2027년에도 15%라는 기준을 지킬 수 있게 합니다」.
+  <br>(스텝니악 CFO) 「저희가 2분기에 공정 사업 안에서 발자국을 통합하기로 결정했습니다. …
+  연간 재배치를 $1억~1억 1,000만 정도로 추정하고 있고 … 꽤 빠르게 회수될 것입니다」.
+  <br>(카푸르 CEO) 「저희가 파는 촉매에 두 종류가 있습니다.
+  하나는 다른 동종업체와 경쟁하는 것이라 가격이 시장 선에 맞춰집니다.
+  둘째 종류는 저희가 고유한 지적재산을 가진 촉매라, 더 나은 마진을 얻을 능력이 그보다 낫습니다. …
+  설비를 아주 세게 돌리면 촉매가 더 필요합니다. …
+  연 단위로는 더 고르고 분기 안에서는 덜 고릅니다」.</div></div>
+
+<h3>크리스 스나이더 (모건스탠리)</h3>
+<div class="qa"><div class="q">Q19. <b>중동에서 다른 산업재보다 나은 이유</b> 가 무엇인지.</div>
+<div class="a">(카푸르 CEO) 「핵심은 저희 포트폴리오라고 봅니다. …
+  중동 시장을 보시면 그 시장이 바로 그런 곳입니다. 큰 에너지 시장입니다. …
+  저희를 두드러지게 하는 것은 심하게 현지화된 방식이라고 봅니다.
+  저희는 수십 년 동안 중동에서 가장 현지화된 회사 가운데 하나였습니다.
+  이번 분쟁 동안 저희는 한 사람도 대피시키지 않았습니다. 단 한 사람도입니다」.</div></div>
+<div class="qa"><div class="q">Q20. 하반기에 <b>뜻있는 규모의 인수합병</b> 을 할 여력이 있는지.</div>
+<div class="a">(카푸르 CEO) 「2026년에 저희는 부채를 갚는 데 대단히 집중하고 있습니다. …
+  인수합병 활동은 2027년 이후의 눈으로 보시는 것이 맞다고 하겠습니다. …
+  기업가치 $10억~50억 규모의 거래를 할 힘은 있다고 하겠습니다. …
+  2029년까지 $12라는 저희 이익 전망은 모두 유기적 성장에 근거합니다.
+  거기에는 인수합병이 하나도 가정되어 있지 않습니다」.</div></div>
+
+<h3>앤드루 부스카글리아 (BNP 파리바)</h3>
+<div class="qa"><div class="q">Q21. <b>액화천연가스 프로젝트</b> 의 전환 일정과,
+  <b>물리 인공지능</b> 이 하드웨어 투자를 늘리는 것이 보이는지.</div>
+<div class="a">(카푸르 CEO) 「여러 해입니다. …
+  액화천연가스의 경우 저희는 기술을 라이선스하지 않고 고유 설비, 즉 열교환기를 제공합니다.
+  통상적인 인도 기간은 설계에 따라 2~3년쯤 됩니다. …
+  2026년에 수주하는 것은 2028년에 전환될 것입니다」.
+  <br>(스텝니악 CFO) 「저희가 앞으로 3년치 액화천연가스가 다 팔렸다는 점을 덧붙이겠습니다」.
+  <br>(카푸르 CEO) 「3년입니다, 예. 완전히 다 팔렸습니다. 이 사업에는 순풍이 많습니다」.
+  <br>인공지능에 대해 — 「저희가 포지 플랫폼에서 소프트웨어를 팔 때 그것은 모두 인공지능 기반 제품군입니다.
+  … 기반이 작다는 것은 인정합니다. 올해 … $9억에서 $10억을 조금 넘는 수준으로 …
+  저희 진전을 재는 가장 좋은 방법은 연간 반복 매출 성장을 보는 것입니다.
+  다른 지표를 드릴 수 없습니다. 다른 제품에 다 묶여 들어가기 때문입니다」.</div></div>
+
+<p class="note">발언 수치는 회사 발표자료로 교차검증했음. 확보하지 못한 항목(컨센서스,
+  부문별 절대 매출, 데이터센터 매출 비중, 액화천연가스 수주 금액 등)은
+  지어내지 않고 「확인 불가」로 표기함.
+  ④ 는 압축해 다시 쓴 글이라 음/함 문체를 쓰고, <b>축어 전문은 부록</b> 에 실음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">메모리 원가 상승을 산업재가 그대로 전가하고 있다는 직접 증거 가 나왔음.
+  액랭 감지·액화천연가스 3년치 매진·반도체 팹 수주 가 국내 밸류체인과 맞물림.
+  ⚠ <b>한국 기업·기관 이름은 나오지 않았음</b>.</p>
+
+<h3>5.1 회사가 직접 밝힌 사실</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>주제</th><th class="rel">발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>메모리 원가 전가</td>
+  <td class="rel">「전자와 메모리, 물론 구리에서 인플레이션이 많이 보이고,
+    인건비에서도 인플레이션이 보입니다」.
+    「요컨대 저희는 가격으로 인플레이션을 덮을 수 있습니다만, 인플레이션이 완강합니다」.
+    가격 2분기 3.5~3.7% → 하반기 약 4%</td></tr>
+<tr class="hl"><td>액화천연가스</td>
+  <td class="rel"><b>「앞으로 3년치 액화천연가스가 다 팔렸다」</b>,
+    <b>「완전히 다 팔렸습니다」</b>.
+    <b>열교환기 인도 2~3년</b>, <b>2026년 수주 = 2028년 매출</b>.
+    공정 수주의 가장 큰 원동력이 세계 액화천연가스 수요</td></tr>
+<tr class="hl"><td>데이터센터 액랭</td>
+  <td class="rel">「장기적으로 떠오르는 세 번째 다리가 액랭…
+    저희 감지기는 액랭에 결정적인 투입으로 필요합니다.
+    그 모든 완성품 업체가 … 저희와 활발히 일하고 있습니다」.
+    서너 해 전 빌딩 자동화의 5% → 하니웰 전체에서 더 높은 수치 로 봄</td></tr>
+<tr class="hl"><td>반도체 팹</td>
+  <td class="rel">「산업 자동화에서는 반도체 팹에서 많은 성장을 보았습니다.
+    이것은 이야기만이 아니라 실제 현실이 되고 있고」.
+    <b>감지·산업 계측 수주 +20% 초과</b>.
+    <b>인수합병 대상 분야로도 「반도체」를 거명</b>했음</td></tr>
+<tr class="hl"><td>데이터센터 현장 발전</td>
+  <td class="rel">「더 많은 데이터센터가 현장 발전을 두는 것도 보고 있습니다. …
+    그 발전소로 들어오는 배관의 가스를 자동화할 수 있습니다. …
+    그 가운데 어느 것도 아직 저희 수주에 들어 있지 않습니다」.
+    <b>데이터센터 구축이 미국을 넘어 유럽·아시아로</b> 확산</td></tr>
+<tr><td>⚠ 연료 가격</td>
+  <td class="rel">⚠ 「연료 값이 대단히 높았고, 경유와 항공유의 원가가 200%, 300% 올랐기 때문입니다.
+    연료와 하류 석유화학 제품을 더 국내에서 생산하는 쪽을 보는 고객과 나라들이 있습니다」.
+    <b>중동 밖 다변화</b> — <b>아프리카 프로젝트 일부 수주</b>, <b>아시아 하류 정유·석유화학 투자</b></td></tr>
+<tr><td>중동</td>
+  <td class="rel"><b>수주 +50% 초과</b>, <b>연간 매출 높은 한 자릿수·수주 약 40%</b>.
+    <b>3~4월 수금 문제는 정상화</b>. <b>「한 사람도 대피시키지 않았습니다」</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>SK하이닉스 · 삼성전자</td><td><span class="badge b-green">전가 확인</span></td>
+  <td class="rel"><b>산업재 대기업이 인플레이션 항목에 「메모리」를 이름으로 지목하고,
+    <b>「가격으로 인플레이션을 덮을 수 있다」</b> 고 밝혔음.
+    메모리 값 상승이 최종 수요를 깨는 것이 아니라 그대로 전가되고 있다는
+    <b>산업재 쪽에서의 확인</b> 임.
+    이는 히타치·파나소닉·이비덴의 전가 확인에 이은 <b>네 번째 사례</b> 이며,
+    ⚠ 반대로 <b>NXP·ARM·애플이 겪은 물량 훼손</b> 과는 <b>다른 쪽</b> 임 —
+    <b>경계선은 최종 제품의 가격 탄력성</b> 에 있음</td>
+  <td>회사가 항목과 전가를 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>액랭 부품 · 냉각 밸류체인</td><td><span class="badge b-green">시장 개화</span></td>
+  <td class="rel">「저희 감지기는 액랭에 결정적인 투입으로 필요합니다.
+    그 모든 완성품 업체가 액랭을 어떻게 실행할지 새 전략을 짜기 위해
+    저희와 활발히 일하고 있습니다」.
+    파커하니핀(08-07)이 <b>액랭 부품을 매출의 1% → 1.5%</b> 로 올린 것과
+    <b>같은 방향의 두 번째 확인</b> 임.
+    ⚠ 다만 <b>둘 다 「아직 작다」</b> 고 밝혔음 — <b>본격 매출은 앞으로</b> 임</td>
+  <td>회사가 역할을 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>한국가스공사 · 조선 3사 · 플랜트</td><td><span class="badge b-green">수요 확인</span></td>
+  <td class="rel">액화천연가스 열교환기가 앞으로 3년치 다 팔렸음.
+    <b>액화 설비의 핵심 기자재가 3년 매진</b> 이라는 것은
+    세계 액화 프로젝트가 실제로 착공 단계에 들어갔다 는 뜻임.
+    <b>액화천연가스선 발주와 국내 플랜트 기자재</b> 에 <b>선행 신호</b> 임.
+    ⚠ 다만 <b>인도까지 2~3년</b> 이라 <b>2026년 수주는 2028년 매출</b> 임</td>
+  <td>회사가 매진을 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>반도체 팹 설비·계측</td><td><span class="badge b-green">전방 확인</span></td>
+  <td class="rel">「산업 자동화에서는 반도체 팹에서 많은 성장을 보았습니다」.
+    <b>감지·산업 계측 수주 +20% 초과</b>.
+    어플라이드 머티어리얼즈(08-13)의 <b>「이번 분기에만 새 팹 사업 10건 넘게」</b> 와
+    <b>같은 방향</b> 임 — 팹 건설이 장비뿐 아니라 계측·감지·자동화 수요 로 번짐</td>
+  <td>회사가 거명 · 국내 연결은 추정</td></tr>
+<tr><td>정유·석유화학</td><td><span class="badge b-amber">양면</span></td>
+  <td class="rel">⚠ 「경유와 항공유의 원가가 200%, 300% 올랐다」 —
+    <b>정제 마진에 유리</b> 하나 <b>수요 파괴 위험</b> 이 함께 있음.
+    「더 국내에서 생산하는 쪽을 보는 고객과 나라들」 이 늘어
+    <b>아시아 하류 정유·석유화학 신증설</b> 이 일어남 —
+    ⚠ <b>중장기로는 국내 정유·화학의 경쟁 심화</b> 요인임</td>
+  <td>회사가 흐름을 명시 · 국내 연결은 추정</td></tr>
+<tr><td>산업용 감지·계측</td><td><span class="badge b-green">업황 회복</span></td>
+  <td class="rel"><b>감지·산업 계측 수주 +20% 초과</b>,
+    「중국과 유럽을 포함해 성장과 힘이 넓게 퍼져」 있고
+    <b>「미국도 잘 회복… 국내 회귀에서 이익」</b>.
+    <b>짧은 주기 수주가 모든 부문에서 두 자릿수</b> 라는 것은
+    <b>산업재 업황 전반의 바닥 통과 신호</b> 임</td>
+  <td>회사가 수치를 명시 · 국내 연결은 추정</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>메모리 판가</td><td>B. 원가 전가</td><td>●●●</td>
+  <td class="rel"><b>「전자와 메모리 … 인플레이션」</b> + <b>「가격으로 덮을 수 있다」</b></td></tr>
+<tr><td>액화천연가스 기자재</td><td>A. 전방 수요</td><td>●●●</td>
+  <td class="rel"><b>열교환기 3년치 매진</b> · <b>공정 수주의 최대 동인</b></td></tr>
+<tr><td>액랭 부품·감지</td><td>A. 시장 개화</td><td>●●</td>
+  <td class="rel"><b>「결정적인 투입」</b> · <b>모든 완성품 업체와 협업</b> · 파커와 2중 확인</td></tr>
+<tr><td>반도체 팹 감지·계측</td><td>A. 전방 설비투자</td><td>●●</td>
+  <td class="rel"><b>「반도체 팹에서 많은 성장」</b> · <b>감지·계측 수주 +20% 초과</b></td></tr>
+<tr><td>산업용 자동화 전반</td><td>C. 업황 회복</td><td>●●</td>
+  <td class="rel"><b>짧은 주기 수주 전 부문 두 자릿수</b> · <b>중국·유럽·미국 동반</b></td></tr>
+<tr><td>⚠ 정유·석유화학</td><td>B. 원가 · D. 경쟁</td><td>●</td>
+  <td class="rel">⚠ <b>경유·항공유 원가 200~300%</b> · <b>아시아 하류 신증설</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">산업재: A. 전방 수요·시장 개화 / B. 원가 전가 / C. 업황 회복 / D. 경쟁 심화.
+  시차: <b>짧은 주기 수주는 3~4분기에 매출로</b>, <b>액화천연가스는 2~3년</b>,
+  <b>데이터센터 현장 발전은 아직 수주 전</b>, <b>액랭은 「장기적으로 떠오르는」</b> 단계임.
+  ⚠ 이 통화에 한국 기업·기관 이름은 한 번도 나오지 않았음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">분사 뒤 첫 분기에 곧바로 모든 주요 지표의 전망을 올렸음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">중동</text><rect x="122.19999999999999" y="62.66666666666666" width="42" height="193.33333333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="57.66666666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">50</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">공정 자동화·기술</text><rect x="280.6" y="163.2" width="42" height="92.80000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="158.2" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">24</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전사</text><rect x="439" y="194.13333333333333" width="42" height="61.866666666666674" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="189.13333333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">16</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">빌딩 자동화</text><rect x="597.4000000000001" y="205.73333333333335" width="42" height="50.26666666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="200.73333333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">산업 자동화</text><rect x="755.8000000000001" y="213.46666666666667" width="42" height="42.53333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="208.46666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>26.2분기 유기적 수주 성장률</label></div>
+<p class="cap">막대 = 2분기 부문별 유기적 수주 성장률(%).</p>
+
+<h3>2026년 가이던스</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>이전</th><th>갱신</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>유기적 매출 성장</td><td>2~3%</td><td class="up"><b>3~4%</b></td>
+  <td class="rel"><b>하반기 4~6%</b>(이전 3~5%) — <b>장기 목표에 부합</b></td></tr>
+<tr class="hl"><td>부문 마진 확대</td><td>—</td><td class="up"><b>250~290bp</b></td>
+  <td class="rel"><b>중간값 기준 25bp 상향</b>. <b>연말 22% 초과</b> 로 마침</td></tr>
+<tr class="hl"><td>조정 주당순이익</td><td>$8.10</td><td class="up"><b>$8.20</b></td>
+  <td class="rel"><b>전년 대비 약 +27%</b>. <b>매각 조기 완료로 잃는 이익을 넘어섬</b></td></tr>
+<tr><td>잉여현금흐름</td><td>—</td><td><b>약 $20억</b></td>
+  <td class="rel"><b>대부분 하반기</b>, <b>전환율 약 95%</b></td></tr>
+<tr class="hl"><td>빌딩 자동화</td><td>—</td><td class="up"><b>중간 한 자릿수 이상</b></td>
+  <td class="rel"><b>의료·숙박·데이터센터</b> 가 이끎</td></tr>
+<tr class="hl"><td>공정 자동화·기술</td><td>대략 보합</td><td class="up"><b>낮은 한 자릿수 증가</b></td>
+  <td class="rel"><b>하반기 높은 한 자릿수</b> 로 빨라짐 —
+    세계 에너지 프로젝트 재개·수주잔고 전환·촉매 출하 급증</td></tr>
+<tr class="hl"><td>산업 자동화</td><td>대략 보합</td><td class="up"><b>낮은 한 자릿수 증가</b></td>
+  <td class="rel"><b>4분기 마진 22%</b> 목표. <b>매각 뒤 핵심은 2% 정도</b></td></tr>
+<tr><td>중동</td><td>—</td><td><b>매출 높은 한 자릿수 · 수주 약 40%</b></td>
+  <td class="rel">⚠ <b>「상황이 오늘과 같이 유지된다」</b> 는 가정임</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3년 목표 (투자자의 날)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>목표</th><th class="rel">구성</th></tr></thead>
+<tbody>
+<tr class="hl"><td>조정 주당순이익</td><td class="up"><b>약 $12</b> (2029년)</td>
+  <td class="rel"><b>연 10% 초과 성장</b>. ⚠ <b>인수합병이 하나도 가정되지 않았음</b></td></tr>
+<tr class="hl"><td>부문 마진</td><td class="up"><b>24%</b></td>
+  <td class="rel"><b>200bp 초과</b>(잔여 비용 제거·포트폴리오 조치·상표 계약)
+    <b>+ 해마다 60bp</b>(가격·구성·신제품·생산성)</td></tr>
+<tr><td>잉여현금흐름 전환율</td><td class="up"><b>90% 초과</b></td>
+  <td class="rel"><b>올해 하반기에 이미 95% 에 이를 길</b> 이 보임</td></tr>
+<tr><td>소프트웨어 연간 반복 매출</td><td class="up"><b>+15%</b></td>
+  <td class="rel"><b>약 $9억 → $10억 초과</b>. <b>2027년에도 15% 유지</b> 목표</td></tr>
+<tr><td>인수합병</td><td><b>기업가치 $10억~50억</b></td>
+  <td class="rel">⚠ <b>2027년 이후</b>. 우선순위는 ① 산업 자동화 감지·계측
+    ② 여덟 개 높은 성장 시장 ③ 기술 끼워 넣기</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — <b>수주가 매출보다 네 배 빠르게 늘었음</b>
+  (<b>수주 +16% vs 매출 +4%</b>).
+  <b>수주잔고 +9%</b>, <b>수주 대 매출 1.1</b>, <b>공정은 1.2 초과</b> 임.
+  <b>실적이 아니라 수주에서 먼저 바뀌는 구간</b> 이며,
+  그 수주의 원천이 데이터센터·액화천연가스·반도체 팹 이라고 회사가 짚었음.</div>
+<div class="judge">💡 <b>핵심 판단</b> — ⚠ 공정 자동화·기술의 하반기 꺾임이 이번 이야기의 전부임.
+  <b>2분기 매출 −1%</b> 를 <b>하반기 높은 한 자릿수</b> 로 되돌리겠다는 것이고,
+  근거는 수주 +24%·공정 기술 +50%·촉매 하반기 25~30% 증가 임.
+  <b>3분기에 이것이 실제로 나오는지가 판정 지점</b> 임.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>공정 자동화·기술</b> — <b>3분기부터 「날카롭게 꺾여 올라간다」</b> 고 했음.
+  <b>높은 한 자릿수</b> 가 실제로 나오는지가 핵심임.</li>
+<li><b>액화천연가스</b> — <b>3년치 매진</b>. <b>추가 수주가 어디까지 가는지</b>.</li>
+<li><b>데이터센터 현장 발전</b> — <b>아직 수주에 하나도 없음</b>.
+  <b>첫 수주가 언제 나오는지</b>.</li>
+<li><b>액랭 감지</b> — <b>「장기적으로 떠오르는 세 번째 다리」</b>.
+  <b>매출 기여가 언제 드러나는지</b>.</li>
+<li><b>산업 자동화 마진</b> — <b>4분기 22%</b> 목표.
+  <b>적기 인도 80%대 후반</b> 도달 여부.</li>
+<li>⚠ <b>가격 대 원가</b> — <b>하반기 가격 약 4%</b> 로 <b>메모리·구리·인건비</b> 인플레이션을 덮음.
+  <b>덮지 못하는 시점이 오는지</b>.</li>
+<li><b>존슨 매티 통합</b> — <b>매출 시너지는 전망에 넣지 않았음</b>.</li>
+<li><b>퀀티넘 지분 47%</b> — <b>내년 초까지 처리 계획</b> 을 밝힌다고 했음.</li>
+<li>⚠ <b>중동</b> — <b>「상황이 오늘과 같이 유지된다」</b> 는 가정 위에 선 전망임.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-07-23 「하니웰 테크놀로지스 2026년 2분기 컨퍼런스콜」 전문.
+  <b>비말 카푸르 회장 겸 최고경영자</b>, <b>마이크 스텝니악 수석 부사장 겸 최고재무책임자</b>,
+  <b>마크 마칼루소 투자자관계 담당 수석 부사장</b>. 애널리스트 11명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① ⚠ <b>2026년 6월 29일 에어로스페이스 분사</b>, <b>퀀티넘 기업공개</b>,
+  <b>생산성·창고 사업 매각</b>, <b>존슨 매티 인수</b>, <b>2주→1주 주식 병합</b> 이 겹쳤음.
+  ② ⚠ 그 결과 ②③ 의 집계 시계열이 지금 회사의 범위와 다르며 연도 사이도 일관되지 않음 —
+  <b>원인은 확인 불가</b> 로 두었음.
+  ③ ⚠ 26.2분기 순이익 $56.8억·주당순이익 $17.83 은 영업이익과 무관하게 튄 값 이며
+  <b>내역은 확인 불가</b> 임. <b>회사 기준 조정 주당순이익은 $1.95</b> 임.
+  ④ ⚠ <b>부문별 절대 매출을 공개하지 않았음</b> — <b>증감률과 마진만</b> 밝혔음.
+  ⑤ <b>컨센서스 수치를 확보하지 못했음</b>.
+  ⑥ ⚠ 데이터센터·액랭·반도체 팹의 매출 금액이나 비중을 밝히지 않았음 —
+  <b>「빌딩 자동화의 5%」는 서너 해 전 수치</b> 임.
+  ⑦ ⚠ <b>액화천연가스 수주잔고 금액을 밝히지 않았음</b> — <b>「3년치 매진」이라고만</b> 했음.
+  ⑧ ⚠ 중동 전망은 「상황이 오늘과 같이 유지된다」는 가정 위에 서 있음.
+  ⑨ ⚠ 이 통화에 한국 기업·기관 이름이 한 번도 나오지 않았음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 하니웰 테크놀로지스 2026년 2분기 실적 컨퍼런스콜 — 2026년 7월 23일</p>
+<p>사회자: 안녕하십니까. 기다려 주셔서 고맙습니다. 하니웰 2026년 2분기 실적 컨퍼런스콜에 오신 것을 환영합니다. 지금은 모든 참가자가 듣기 전용으로 연결되어 있습니다. 발표가 끝나면 질의응답 시간이 있겠습니다. 오늘 통화는 녹음되고 있음을 알려 드립니다. 이제 투자자관계 담당 수석 부사장 마크 마칼루소 님께 넘기겠습니다. 말씀해 주십시오.</p>
+<p>마크 마칼루소: 고맙습니다. 안녕하십니까. 하니웰 테크놀로지스 2026년 2분기 실적 컨퍼런스콜에 오신 것을 환영합니다. 오늘 저와 함께 하니웰 테크놀로지스 회장 겸 최고경영자 비말 카푸르와 수석 부사장 겸 최고재무책임자 마이크 스텝니악이 자리했습니다.</p>
+<p>이 웹캐스트와 비회계기준 조정표를 포함한 발표 자료는 저희 투자자관계 웹사이트에서 보실 수 있습니다. 저희는 투자자에게 관심이 있거나 중요할 수 있는 새 정보를 수시로 투자자관계 웹사이트에 올립니다. 오늘 논의에는 저희가 오늘 보는 세계와 사업에 대한 최선의 시각에 근거한 미래 예측 진술이 들어 있으며, 최근 증권거래위원회 제출 서류에 적힌 것을 포함한 일정한 위험과 불확실성의 영향을 받습니다.</p>
+<p>오늘 아침에는 하니웰 테크놀로지스의 2026년 2분기 재무 실적을 살펴보고 갱신된 가이던스를 말씀드리겠습니다. 늘 그렇듯 마지막에 질문 시간을 두겠습니다.</p>
+<p>잠시 시간을 내어 청취자 여러분께 다시 알려 드리고 싶은 것이 있습니다. 오늘 말씀드릴 2026년 실적과 가이던스는 6월 29일 분사 이후 하니웰 에어로스페이스의 실적을 제외합니다. 또한 가이던스에는 7월 17일자로 완료된 존슨 매티 촉매 기술 사업 인수와, 이제 8월 초로 예상하는 생산성 사업과 창고 사업 매각의 완료가 모두 반영되어 있습니다. 연금 수익과 퀀티넘의 실적도 과거와 앞으로의 모든 기간에서 조정 실적에서 제외했습니다. 끝으로 하니웰 테크놀로지스의 조정 주당순이익은 이제 2주를 1주로 합치는 주식 병합의 영향을 반영합니다. 이 변경 사항의 요약은 3번 슬라이드에 있습니다.</p>
+<p>그럼 4번 슬라이드부터 시작할 비말에게 넘기겠습니다.</p>
+<p>비말 카푸르: 고맙습니다, 마크. 안녕하십니까.</p>
+<p>2분기는 하니웰 테크놀로지스가 순수 자동화 회사로서 다음 장을 시작한, 중요한 이정표가 된 분기였습니다. 투자자의 날에 저희는 성과 기반 서비스와 소프트웨어, 신제품 혁신을 통해 설치 기반을 키우고 수익화하겠다는 앞으로의 전략을 내놓았습니다. 또한 앞으로 3년 넘게 저희의 지도가 될 하니웰 테크놀로지스의 장기 목표도 소개했습니다. 보시다시피 저희는 그 약속을 지킬 바탕을 오늘 깔고 있습니다.</p>
+<p>이번 분기 실적은 새 하니웰 테크놀로지스 포트폴리오의 힘을 보여 주었습니다. 저희는 유기적 매출 성장 4%를 냈습니다. 빌딩 자동화의 이어지는 힘과, 공정 자동화·기술 사업과 산업 자동화 사업 양쪽의 예상보다 나은 실적이 이끌었습니다. 수주는 유기적으로 16% 늘었고 모든 부문에 걸쳐 수요가 넓게 퍼져, 기말 수주잔고가 9% 늘어나는 결과가 되었습니다. 특히 짧은 주기 수주가 모든 부문에서 두 자릿수로 늘었습니다. 공정 자동화·기술에서는 수주가 유기적으로 24% 늘었고, 공정 기술에서 대략 50%의 수주 성장이 이끌었습니다. 하반기에 성장이 꺾여 올라갈 것이라는 저희 예상에 더 큰 자신을 줍니다.</p>
+<p>저희는 또 부문 마진을 100bp 넓혔습니다. 상당한 원가 인플레이션의 역풍과 불리한 구성을 생산성과 물량 지렛대의 조합으로 이겨 냈습니다. 이 덕분에 2분기 이익이 6월 초 저희 예상을 넘어섰고, 하반기로 들어가는 자신이 커졌습니다. 그 결과 오늘 저희는 유기적 성장과 부문 마진, 조정 주당순이익에 대한 연간 전망을 올립니다.</p>
+<p>저희는 여전히 하반기에 공정 자동화·기술에서 성장이 날카롭게 꺾여 올라가고 산업 자동화에서 힘이 이어질 것으로 봅니다. 빌딩 자동화의 이어지는 초과 실적과 합쳐, 이제 하반기에 유기적으로 4~6% 성장할 것으로 봅니다. 저희 장기 목표에 부합합니다. 저희는 또 조정 주당순이익 전망을 중간값에서 $0.10 올립니다. 2분기의 초과 실적과 나아진 하반기 전망을 반영한 것이고, 매각 두 건이 예상보다 일찍 완료되면서 잃는 이익을 그것이 넘어서고도 남습니다.</p>
+<p>저희는 이번 분기에 장기 성장을 뒷받침하도록 포트폴리오를 튼튼하게 하는 중요한 일도 했습니다. 포트폴리오에서는 7월 17일 존슨 매티 촉매 기술 사업 인수를 마쳤습니다. 이 사업으로 저희는 설치 기반을 넓히고 정유와 석유화학, 재생연료 전반에서 공정 자동화·기술의 포트폴리오를 튼튼하게 할, 차별화된 기술 포트폴리오를 더합니다. 켄과 그의 지도부는 이미 새 동료들과 온전히 함께하고 있으며, 첫 주만에 세계 주요 사업장에서 직원의 90% 넘는 인원을 만났습니다. 그들은 이 거래의 모든 면에 관여했고 고객과 주주를 위해 곧바로 뛸 준비가 되어 있습니다. 존슨 매티 촉매 기술 팀을 하니웰 테크놀로지스에 맞이하게 되어 이보다 더 기쁠 수 없습니다.</p>
+<p>포트폴리오 전환의 마지막 단계로 저희는 하니웰 에어로스페이스의 분리를 마쳤고, 6월에 퀀티넘 팀의 성공적인 기업공개도 도왔습니다. 퀀티넘에 대해서는 저희가 가진 47% 지분을 어떻게 할지 내년 초까지 더 자세히 말씀드리겠습니다. 저희는 라지와 그의 팀을 굳게 지지하며, 이런 획기적인 양자 컴퓨팅 회사의 주주가 되어 기쁩니다.</p>
+<p>팀의 훌륭한 일 덕분에 저희는 생산성 솔루션·서비스 사업과 창고·업무흐름 솔루션 사업의 매각도 이제 8월 초까지 마칠 것으로 봅니다. 처음 계획 가정보다 약 두 달 이른 것이고, 그 때문에 2026년 매출 예상이 약 $4억 줄었습니다. 저희는 또 이것이 산업 자동화 포트폴리오를 더 집중시키고 더 단순하게 만들 것이라 확신합니다. 그 사업은 이미 재무 실적이 나아지기 시작했습니다. 두 사업과 그 팀들이 다음 장에서 계속 잘되기를 바랍니다.</p>
+<p>바뀌고 단순해진 저희 포트폴리오는 긴 주기와 짧은 주기 수주 양쪽의 힘과, 활발해지는 파이프라인, 앞으로 여러 해 이어질 뜻있는 거시 순풍을 안고 앞서 나갈 좋은 자리에 있습니다.</p>
+<p>5번 슬라이드로 넘어가 지난달 뉴욕에서 여러분 많은 분과 시간을 보낸 최근 투자자의 날을 되짚어 보겠습니다. 6월 11일 저희는 새 하니웰 테크놀로지스의 투자자의 날에 투자자와 매도 측 애널리스트, 언론 등을 모셨습니다. 저희는 고객에게 값어치를 높여 주는 해법을 만들고 집중 시장에서 앞서 나가게 할, 새로 짜고 집중한 전략을 내놓으며 하루를 열었습니다. 각 사업 대표가 차별화된 제품군과 연결된 전략, 성장의 틀, 3년 목표를 짚어 드렸습니다. 손님들은 엑슨과 단고테, 구글, 에퀴닉스, 듀크 에너지 등 저희 주요 고객과 협력사에게서 저희가 내는 차별화된 성과와 수십 년에 걸쳐 쌓은 오랜 관계에 대해 직접 들으셨습니다.</p>
+<p>저와 저희 팀은 3년 약속을 지킬 능력에 큰 자신이 있습니다. 저희는 주요 최종시장에서 강한 자리와 차별화된 기술, 세계적 발자국, 높은 성장 분야에서의 분명한 경쟁 우위를 갖고 있습니다. 저희 팀은 하니웰의 오랜 사람들과 재능 있는 새 인재, 다른 곳에서 성공적으로 일하다 다시 합류한 이들로 이뤄져 있습니다. 이 모든 것에 검증된 하니웰 테크놀로지스 액셀러레이터 운영 체계가 더해져, 하니웰 테크놀로지스로서 성장과 수익성의 새 장을 열 자리에 저희를 놓습니다.</p>
+<p>행사는 6번 슬라이드에서 보실 수 있는 새 3년 목표를 내놓으며 끝났습니다. 지난 3년 동안 저희는 인수와 분사, 매각을 통해 포트폴리오를 바꾸어, 가동 시간과 안전, 생산성, 효율이 무엇보다 중요한 임무 필수 환경에서 혁신하는 데 집중하는 순수 자동화 회사가 되었습니다. 이것이 이 약속을 지킬 자리에 저희를 놓았습니다.</p>
+<p>저희 전략은 두 기둥에 집중합니다. 설치 기반을 키우는 것, 그리고 그 방대한 설치 기반을 혁신적인 소프트웨어와 서비스, 성과 기반 해법으로 수익화하는 것입니다. 핵심 분야에서 앞선 자리를 지키면서, 저희는 데이터센터와 액화천연가스, 전력망 기반시설, 생명과학처럼 더 높은 성장 분야에 대한 노출도 늘리고 있습니다. 모두 설득력 있는 큰 흐름과 이어져 있습니다. 저희가 내다보는 매출 성장과 마진 확대는 서비스와 소프트웨어, 연간 반복 매출로의 더 뜻있는 이동으로도 뒷받침됩니다.</p>
+<p>마진에서는 잔여 비용 제거와 산업 자동화의 포트폴리오 조치, 에어로스페이스 상표 계약의 이익에서 오는 200bp 넘는 마진 확대가 빠르게 옵니다. 그 위에 가격과 나아지는 구성, 신제품 도입, 생산성을 통해 해마다 60bp의 운영 마진 확대를 낼 것으로 봅니다. 6월에 저희 최고재무책임자에게서 들으신 대로, 저희는 24% 목표가 이룰 수 있는 것이며 전략을 실행하면서 뜻있는 여지도 준다고 자신합니다. 이 모두가 합쳐 조정 주당순이익 약 $12를 낼 것이고, 이는 해마다 10%가 넘는 성장을 뜻합니다. 여기서 중요한 점은 저희가 에어로스페이스 분사에 앞서 조직을 준비시키려고 한 모든 조치 덕분에, 이 수익을 곧바로 낸다는 것입니다.</p>
+<p>끝으로 현금에서는 전환율을 90% 넘게 개선할 것으로 보며, 올해 하반기에 이미 95%에 이를 길이 보입니다.</p>
+<p>공정 자동화·기술 부문의 일부가 될 존슨 매티 촉매 기술 사업 인수에 대해 조금 더 말씀드리고 싶습니다. 공정 기술에 이 사업이 더해지면 기존 설치 기반이 늘고 촉매와 공정 기술에 걸쳐 더 통합된 제품군이 만들어져 전략적 성장이 열립니다. 또한 7번 슬라이드에서 보실 수 있듯, 보완적인 제품군과 능력으로 하니웰 UOP의 능력을 정유와 석유화학, 재생연료 전반으로 넓힙니다.</p>
+<p>이 인수를 특별히 매력적으로 만드는 것은 저희 기존 사업과의 전략적 맞음새입니다. 저희는 이미 같은 고객 다수에게 서로 보완하는 공정 설비로 들어가 있고, 이 사업은 저희 핵심 분야에 완벽하게 맞습니다. 이 인수는 또 촉매와 공정 기술, 그리고 하니웰 테크놀로지스 포지가 이끄는 디지털 능력을 합쳐 저희의 처음부터 끝까지 이어지는 해법을 강화합니다. 저희는 상업적 시너지와 원가 시너지 양쪽에 분명한 가시성이 있으며, 하니웰 테크놀로지스의 일부로서 이 사업에 대한 저희 장기 전망은 바뀌지 않았습니다.</p>
+<p>이제 8번 슬라이드로 넘어가 각 사업의 수주 힘을 말씀드리겠습니다. 보시다시피 저희 수주 성장은 강한 수요 창출과 신제품 도입, 이어지는 점유율 확대가 이끌면서 회사 전반에서 빨라지고 있습니다. 그 결과 2분기에 유기적 수주가 16% 늘었고, 모든 짧은 주기 사업에 걸쳐 넓게 퍼진 성장이 있었으며, 그 결과 최근 12개월 기준으로 상당한 힘이 붙었습니다.</p>
+<p>공정 자동화·기술은 수주가 거의 25% 느는 대단히 강한 분기를 보냈고, 그 결과 이 부문의 수주 대 매출 비율이 1.2를 넘었습니다. 존슨 매티 촉매 기술 사업이 더해져 새로워진 저희 포트폴리오는 에너지 상승 국면에서 이익을 볼 좋은 자리에 있습니다. 특히 고객의 설비투자 전망이 액화천연가스와 재생연료로의 이어지는 전환을 우선순위로 뒷받침하기 때문입니다. 개보수와 재건, 중간 임대에서 늘어나는 파이프라인 활동을 포함해 긴 주기와 짧은 주기 수주 양쪽의 힘이 앞으로 여러 해 뜻있는 거시 순풍을 줄 것입니다.</p>
+<p>산업 자동화에서는 유럽과 중동, 중국 전반에서 강한 수요를 보았습니다. 매각 뒤 남는 핵심 사업에서 수주가 11% 늘었고 전분기 대비로는 7% 늘었으며, 감지와 산업 계측 수주가 20% 넘게 늘었습니다. 피트와 그의 팀은 점유율을 되찾고 핵심 사업을 키우기 위한 전환 전략을 계속 실행하고 있습니다.</p>
+<p>끝으로 빌딩 자동화에서는 팀이 점유율 확대를 이끄는 혁신적 신제품을 계속 내놓으면서 높은 성장 분야에서 저희 자리를 키우고 있습니다. 이번 분기에 저희는 높은 성장 분야에서 50% 넘는 수주 성장과 30%의 유기적 매출 성장을 냈고, 화재 사업에서 약 30%의 수주 성장으로 핵심에서 강한 자리도 지켰습니다.</p>
+<p>중동 수주는 저희 공정 기술 사업이 이끌어 이번 분기에 50% 넘게 늘었습니다. 분쟁과 관련해 저희는 상황이 오늘과 같이 유지되어, 지금의 긴장에서 나아지지도 않지만 전쟁의 큰 확대나 공급망의 추가 교란도 없다고 가정합니다. 물론 대단히 유동적인 상황입니다만, 그 지역의 저희 팀은 직원의 안전을 지키면서 사업에 대한 영향을 최소로 줄이고 고객을 계속 지원할 수 있도록 대단한 일을 해 주었습니다.</p>
+<p>끝으로 회사 전체 수주 대 매출 비율은 1.1이었고 기말 수주잔고는 9% 늘었습니다. 이것과 모든 부문에서 보이는 이어지는 힘이 하반기와 중기의 4~6% 성장 전망을 뒷받침합니다.</p>
+<p>오늘 아침 말씀드리게 되어 기뻤습니다. 이제 2분기 실적과 2026년 전망을 더 자세히 말씀드릴 마이크에게 넘기겠습니다.</p>
+<p>마이크 스텝니악: 고맙습니다, 비말. 안녕하십니까.</p>
+<p>2분기에 하니웰 테크놀로지스는 예상을 뛰어넘는 강한 실적을 냈습니다. 매출은 유기적으로 4% 늘었고, 빌딩 자동화의 이어지는 힘과 산업 자동화의 예상보다 강한 성장이 이끌었습니다. 공정 자동화·기술 매출은 유기적으로 1% 줄었습니다만, 이번 분기에 대한 처음 전망보다는 여전히 크게 앞섰습니다.</p>
+<p>부문별로 보면 빌딩 자동화는 유기적으로 9% 성장했고, 제품의 두 자릿수 성장과 솔루션의 이어지는 힘이 이끌었습니다. 팀은 화재 사업과 서비스 사업에서 각각 두 자릿수 성장을 냈고, 아시아태평양과 중동, 미주가 이끌면서 모든 지역에서 힘을 보았습니다. 요컨대 빌랄과 빌딩 자동화 팀의 또 한 번의 강한 분기였습니다.</p>
+<p>산업 자동화 매출은 2분기에 4% 늘어 저희 예상을 넘어섰고 솔루션의 힘이 이끌었습니다. 제품은 감지와 산업 계측의 이어지는 힘으로 조금 늘었고, 유틸리티가 그것을 일부 상쇄했습니다. 매각 예정 사업을 뺀 핵심 산업 자동화 사업은 2분기에 유기적으로 2% 성장했습니다.</p>
+<p>공정 자동화·기술 매출은 2분기에 유기적으로 1%만 줄었습니다. 에너지 최종시장의 상승 국면과 세계 프로젝트 활동이 실제로 나타나기 시작하면서 저희 이전 예상보다 앞섰습니다. 프로젝트는 5% 늘었고 가스와 액화천연가스, 석유화학의 힘이 이끌었습니다. 이 힘은 2025년 2분기의 큰 촉매 출하라는 어려운 전년 비교 탓에 애프터마켓이 6% 줄면서 상쇄되었습니다. 투자자의 날에 드린 말씀과 마찬가지로, 저희는 공정 기술이 이끌고 수주잔고 전환과 훨씬 강한 촉매 출하가 이끄는 성장의 날카로운 꺾임이 3분기부터 시작될 것으로 봅니다.</p>
+<p>수익성에서는 부문 이익이 9% 늘었고 부문 마진이 100bp 넓어져 19%가 되었습니다. 빌딩 자동화와 산업 자동화에서 강한 마진 확대가 있었습니다. 이어지는 물량 지렛대와 생산성 조치에 더해, 잔여 비용 제거도 계획보다 앞서 가고 있습니다. 빌딩 자동화 부문 마진은 물량 지렛대와 가격으로 90bp 넓어져 27.1%가 되었고, 인플레이션이 그것을 일부 상쇄했습니다. 산업 자동화의 부문 마진도 가격과 생산성 조치가 인플레이션과 불리한 구성을 넘어서면서 90bp 넓어져 17.2%가 되었습니다. 공정 자동화·기술 부문에서는 예상대로 낮은 촉매 물량에서 온 불리한 구성이 주로 이끌어 마진이 180bp 좁아져 22.1%가 되었습니다. 다만 이 또한 이번 분기에 대한 저희 처음 마진 전망보다는 앞섰습니다.</p>
+<p>조정 주당순이익 $1.95는 10% 늘었고 주로 높아진 부문 이익이 이끌었습니다. 저희는 부채 상환에서 오는 낮아진 순이자비용을 냈고, 높아진 재배치 비용이 그것을 일부 상쇄했습니다. 1분기에 미리 말씀드린 대로 높아진 조정 실효세율이 $0.16의 역풍이 되었는데, 저희는 더 강한 운영 실적으로 그것을 이겨 냈습니다. 부문 실적에 대한 추가 정보는 발표 자료의 부록에서 보실 수 있습니다.</p>
+<p>실적을 마무리하면, 잉여현금흐름이 전년 대비와 전분기 대비 양쪽으로 이번 분기에 상당히 늘어 대략 $5억이 되었습니다. 주로 높아진 이익과 운전자본의 개선이 이끌었고, 그것이 중동의 이어지는 수금 역풍을 넘어섰습니다. 이번 분기에 저희는 약 $8억의 배당과 약 $2억의 고부가 설비투자를 통해 $10억의 자본을 썼습니다. 연초 이후 저희는 자사주 매입과 배당, 미래 성장 투자에 $28억 넘게 썼습니다.</p>
+<p>이제 10번 슬라이드로 넘어가 2분기 조정 주당순이익 다리를 짧게 말씀드리겠습니다. 보시다시피 저희는 2분기에 질 높은 실적을 냈습니다. 잔여 비용 제거를 포함한 강한 부문 이익 성장과 이자비용 덕분에 낮아진 영업 밖 비용, 줄어든 주식 수가 높아진 세율을 이겨 내게 해 주었습니다.</p>
+<p>11번 슬라이드로 넘어가 갱신된 2026년 가이던스를 말씀드리겠습니다. 오늘 저희는 연간 유기적 매출 성장 전망을 이전 가이던스 2~3%에서 3~4%로 올리고, 하반기는 이전 3~5%에서 4~6% 성장할 것으로 봅니다.</p>
+<p>빌딩 자동화는 계속 잘 실행하고 있어 중간 한 자릿수 이상의 유기적 성장 전망으로 이어집니다. 2분기의 대단히 강한 수주 성장, 특히 의료와 숙박, 데이터센터를 포함한 저희 집중 분야에서의 성장이 뒷받침합니다.</p>
+<p>저희는 공정 자동화·기술의 성장이 세계 에너지 프로젝트가 다시 시작되고 수주잔고 전환이 올라가며 촉매 출하 물량이 크게 늘면서 하반기에 높은 한 자릿수로 빨라질 것으로 봅니다.</p>
+<p>끝으로 산업 자동화의 성장은 산업 계측과 감지의 탄탄한 짧은 주기 수요, 유럽과 중국의 이어지는 성장, 튼튼해지는 미주 수요가 이끌어 하반기에도 이어질 것입니다.</p>
+<p>공정 자동화·기술과 산업 자동화의 힘 덕분에 저희는 두 사업의 연간 유기적 성장 예상을 대략 보합에서 낮은 한 자릿수 증가로 올립니다. 올해 들어올 때의 처음 예상에서 뜻있게 나아진 것입니다.</p>
+<p>저희는 이제 연간 부문 마진 확대를 250~290bp로 봅니다. 이전 가이던스에서 중간값 기준 25bp 올린 것입니다. 이는 2분기 공정 자동화·기술과 산업 자동화의 초과 실적과, 잔여 비용 제거의 큰 진전, 생산성 솔루션·서비스와 창고·업무흐름 솔루션 매각의 앞당겨진 시점과 관련된 이익 증가 효과를 반영합니다. 중요한 것은 하니웰 테크놀로지스가 부문 마진 22%를 넘겨 올해를 마칠 것으로 본다는 점입니다.</p>
+<p>저희는 이제 연간 조정 주당순이익을 중간값에서 $8.20으로 봅니다. 전년 대비 약 27% 늘어난 것이고 이전 중간값 $8.10에서 올린 것입니다.</p>
+<p>끝으로 저희는 여전히 2026년 잉여현금흐름을 대략 $20억으로 보며, 그 대부분이 하반기에 들어오고 전환율은 약 95%가 될 것입니다. 2026년 전망에 대한 추가 정보는 발표 자료의 부록에서 보실 수 있고, 거기에 본사와 영업 밖 항목의 추정치가 들어 있습니다.</p>
+<p>12번 쪽에는 6월 8일 가이던스 통화에서 오늘 갱신까지의 다리가 있습니다. 보시다시피 저희는 연간 조정 주당순이익이 중간값에서 $8.20이 될 것으로 보며, 이전 중간값 $8.10에서 올린 것입니다.</p>
+<p>이제 질의응답에 앞서 마무리할 비말에게 통화를 다시 넘기겠습니다.</p>
+<p>비말 카푸르: 고맙습니다, 마이크.</p>
+<p>저희는 모든 주요 지표에서 2026년 전망을 올릴 수 있게 해 준 하니웰 테크놀로지스의 2분기 실적에 만족합니다. 저희는 탄탄한 사업 모델의 힘과 하니웰 테크놀로지스 액셀러레이터 운영 체계의 엄격함으로 불확실한 지정학적 배경을 성공적으로 헤쳐 나갔습니다.</p>
+<p>포트폴리오 전환을 마친 지금, 단순해진 순수 자동화 포트폴리오는 인공지능의 확산과 늘어나는 세계 에너지 수요, 고령화하는 인구와 늘어나는 소비를 포함한 장기 거시 순풍에서 이익을 볼 좋은 자리에 있습니다. 이것이 높은 성장 분야에 대한 노출을 늘리고, 성과 기반 서비스와 소프트웨어에서 연간 반복 매출 성장을 이끌며, 혁신 엔진을 지키는 데 대한 저희 집중과 합쳐져, 90%가 넘는 잉여현금흐름 전환율로 두 자릿수 연간 조정 주당순이익 성장을 이루게 해 줄 것입니다. 저희는 이 새 사업에 대한 3년 목표를 이룹니다.</p>
+<p>앞으로 분기마다 진전을 알려 드리기를 기대합니다. 오늘은 그 여정의 시작일 뿐입니다. 시작한 방식에 만족합니다만, 앞으로 해야 할 일과 기회가 훨씬 많습니다.</p>
+<p>그럼 마크, 질문을 받겠습니다.</p>
+<p>마크 마칼루소: 비말과 마이크, 저는 이제 질문에 답할 준비가 되었습니다. 대기 중인 다른 분들을 배려하시어 질문 하나와 관련된 후속 하나만 해 주시기를 정중히 부탁드립니다. 사회자님, 질의응답을 시작해 주십시오.</p>
+<p>■ 질의응답</p>
+<p>사회자: 고맙습니다. 질문 대기줄에 들어오시려면 전화기에서 별표와 1을 눌러 주십시오. 첫 질문은 캐나다왕립은행 캐피털 마켓의 딘 드레이 님입니다. 말씀해 주십시오.</p>
+<p>【Q1】 딘 드레이 (캐나다왕립은행 캐피털 마켓): 고맙습니다. 안녕하십니까. 먼저 비말과 지도부 전체에 성공적인 분사를 축하드리고 싶습니다. 모두 제때 마치셨습니다. 잘 알려 주셨고요. 시작부터 가이던스를 올리시는 것도 보기 좋습니다. 축하드립니다.</p>
+<p>비말 카푸르: 고맙습니다.</p>
+<p>마이크 스텝니악: 고맙습니다, 딘.</p>
+<p>딘 드레이: 시의성이 있으니 중동의 영향으로 돌아가고 싶습니다. 여전히 두 자릿수 수주를 내셨고 그곳에서 힘을 유지하고 계십니다. 수금 문제가 있다는 말씀이 궁금합니다. 불가항력의 위험이나 그런 종류의 교란 위험이 있습니까.</p>
+<p>비말 카푸르: 딘, 중동에 대해서는 저희가 하반기를 안내한 방식대로, 준비된 말씀에서 드린 대로 오늘 존재하는 정상 상태입니다. 지난 넉다섯 달 동안 일이 어떻게 자리 잡았는지 보면, 저희는 현장의 역학을 이해했습니다. 안내드린 대로 1분기와 2분기에 매출을 얼마간 잃었습니다. 이제 저희는 상황이 크게 바뀌지 않는 한 오늘 조건이 이어진다는 것을 바탕으로 앞으로의 상태를 세웁니다.</p>
+<p>질문하신 것에 답하면, 저희는 군데군데에서 수금 문제를 보았습니다. 크지 않고 중대하지 않습니다. 저희는 위험이 제한된 고객군을 다루기 위해 신중한 결정을 내렸습니다. 큰 분쟁 같은 것에 이를 위험은 없습니다. 사업은 좋은 상태라고 봅니다. 한 예로 2분기 수주 성장 50%는 주로 공정 기술 사업의 큰 계약 몇 건이 이끌었습니다. 그곳에서 일어나고 있는 개보수가 분명 저희에게 순풍을 줍니다. 전체적으로 저희는 좋은 자리에 있다고 봅니다. 이 지역이 더 투자하고, 주로 운송과 물류 관련 투자에서 상황이 자리 잡으면서 얼마간의 회복력에서도 이익을 볼 것입니다.</p>
+<p>마이크 스텝니악: 딘, 하나 덧붙이면 저희 수금 문제의 대부분은 중동에서 3월과 4월에 일어났습니다. 그것이 정상으로 돌아가기 시작했습니다. 저희는 여전히 올해 중동 매출이 높은 한 자릿수 정도, 수주는 약 40% 정도가 될 것으로 봅니다. 중동이 하반기와 내년에 어떻게 하는지 정말 기대됩니다.</p>
+<p>딘 드레이: 다행입니다. 후속으로, 존슨 매티 거래를 마치신 것을 축하드립니다. 그 뜻을 말씀해 주시겠습니까. 가격을 낮춰 다시 협상하셨는데, 어떤 사정이 있었고 어떤 조건에서 낮은 가격을 얻으셨는지, 그리고 통합의 가까운 계획은 어떤지요.</p>
+<p>비말 카푸르: 예. 저희는 이 사업을 갖게 되어 기쁩니다. 이 사업은 세계가 더 많은 에너지를 필요로 하고 에너지 구성이 바뀔 것이라는 저희의 근본적 믿음 위에 세워졌습니다. 그것이 근본 원칙입니다. 액화천연가스에서 인수 두 건을 한 이유이고, 존슨 매티 촉매 기술 인수를 한 이유입니다. 주로 저희는 세계가 석유화학과 재생연료에 더 많은 투자를 필요로 할 것이라 믿고, 존슨 매티 인수가 그 주변에서 저희 포트폴리오를 튼튼하게 합니다. 저희는 설치 기반도 더 얻고 그것을 서비스할 능력도 얻습니다.</p>
+<p>협상은 제가 보기에 그저 통상적인 과정의 일부입니다. 어떤 거래에서든 일어나는 일입니다. 몇 가지 이정표가 있고, 사업이 어떻게 흘러왔는지에 따라 저희는 상대방과 함께 이 사업의 값어치를 어떻게 매겨야 할지 살폈습니다. 그 이야기를 길게 하고 싶지는 않습니다. 저희는 원가 시너지만으로 EBITDA 약 13배에 거래를 마쳤고, 매출 시너지는 넣지 않았습니다. 저희가 이 사업을 상업적 시너지를 근본에 두고 인수했다는 데 동의하실 것입니다. 초기에는 그것을 셈에 넣지 않고, 그 위에 쌓아 가겠습니다.</p>
+<p>마이크 스텝니악: 하나만 덧붙이면 저희가 이 사업을 바닥에서 잡았다고 봅니다. 하반기가 좋아 보입니다. 저희 자체 촉매 사업에서도 하반기는 상반기 대비 25~30% 늘어납니다. 이 사업을 직접 다루게 되기를 기대합니다.</p>
+<p>비말 카푸르: 딘, 은퇴를 축하드립니다. 다음 이닝도 좋으시기를 바라고 계속 연락드리겠습니다.</p>
+<p>딘 드레이: 고맙습니다. 모두 잘되시기를 바랍니다. 고맙습니다.</p>
+<p>마이크 스텝니악: 고맙습니다, 딘.</p>
+<p>비말 카푸르: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 다음 질문은 울프 리서치의 나이절 코 님입니다. 말씀해 주십시오.</p>
+<p>【Q2】 나이절 코 (울프 리서치): 고맙습니다. 안녕하십니까. 질문 기회를 주셔서 고맙습니다. 마이크, 가이던스가 올라가는 것을 보니 분명 좋은 소식입니다. 6월에 여지가 있다고 말씀하시기는 했습니다만, 6월과 7월에 무엇을 보시고 더 자신이 생겼는지, 최종시장에서 2분기를 어떻게 마치고 3분기로 들어갔는지 궁금합니다. 그 이야기 안에서 산업 자동화도 짚어 주시겠습니까. 상승분이 미국 밖에서 온 것으로 들립니다. 미국에서 힘이 붙는 것이 보이는지 궁금합니다.</p>
+<p>마이크 스텝니악: 물론입니다. 오늘 새 회사를 막 띄우는 시점에서, 2분기에 본 것을 두고 저희는 하반기에 대단히 자신 있다고 하겠습니다. 보셨듯 수주가 전반적으로 강했습니다. 모든 사업이 2분기에 두 자릿수 짧은 주기 수주를 찍었고, 그것이 3분기와 4분기에 대해 저희에게 큰 자신을 줍니다.</p>
+<p>산업 자동화에 대해서는 중국과 유럽을 포함해 성장과 힘이 넓게 퍼져 있다고 하겠습니다. 미국도 잘 회복하고 있으며, 이 사업은 국내 회귀에서 이익을 보고 있습니다. 전반적으로 하반기 전망이 정말 좋아 보인다고 하겠습니다. 보셨듯 저희는 가이던스를 올렸고, 3분기와 4분기로 가면서 올린 가이던스마저 넘어설 여지가 더 있다고도 봅니다.</p>
+<p>비말 카푸르: 한 가지만 덧붙이면, 나이절, 피트와 그의 팀이 사업 회복이 어떻게 일어날지 저희 예상보다 빠르게 실행하고 있다고 봅니다. 알려 드린 대로 산업 자동화 사업의 수주 성장은 약 10%이고, 이는 하반기 저희 실적을 알려 줍니다. 저희는 알맞은 힘을 갖고 있고, 그것이 하반기에 이 사업의 가이던스를 낮은 한 자릿수로 올린 이유였습니다.</p>
+<p>마이크 스텝니악: 피트가 4분기에 22%의 마진율을 낼 것이라 자신합니다. 팀이 오랫동안 그 일을 해 왔고 저희는 여기에 정말 좋은 시야를 갖고 있습니다.</p>
+<p>나이절 코: 마이크, 제 후속으로 넘어가기에 딱 좋은 말씀입니다. 3분기에서 4분기로 가는 부문 마진의 순차적 가속, 아니 확대 2%p 이야기입니다. 포트폴리오와 창고·생산성 솔루션 사업 매각, 그리고 하반기에 줄어드는 비용까지 여러 일이 겹쳐 있습니다. 3분기에서 4분기로 가는 그 2%p 확대를 풀어 주실 수 있는지 궁금합니다.</p>
+<p>마크 마칼루소: 예, 물론입니다. 나이절, 마크입니다. 안녕하십니까. 몇 가지만 말씀드리면, 꽤 넓게 퍼져 있다고 봅니다. 빌딩 자동화는 계속 강한 물량 지렛대와 생산성을 냅니다. 예측에 이를 것이고 올라갈 것입니다. 마이크가 말한 대로 산업 자동화는 4분기를 포함해 계속 상당한 단계 상승을 합니다. 공정 자동화·기술은 특히 성장이 다시 시작되면서 계속 나아질 것이고, 촉매 쪽으로 구성이 조금 더 기울기 시작하는 것도 보입니다. 넓게 보아 모든 부문에서 일어나는 일입니다만, 분기 사이로 보면 아마 가장 큰 증가는 산업 자동화일 것입니다.</p>
+<p>비말 카푸르: 하나만 덧붙이면, 저희가 연초와 투자자의 날에 마진 확대의 절반쯤은 운영에서 오고 절반쯤은 포트폴리오 조치에 따른 구조적인 것이라고 말씀드렸습니다. 오늘 시점에서 저는 팀이 운영으로 100~120bp의 마진 확대를 내고 있다고 봅니다.</p>
+<p>나이절 코: 좋습니다. 고맙습니다.</p>
+<p>비말 카푸르: 고맙습니다, 나이절.</p>
+<p>사회자: 고맙습니다. 다음 질문은 멜리우스 리서치의 스콧 데이비스 님입니다. 말씀해 주십시오. 데이비스 님, 연결되었습니다.</p>
+<p>【Q3】 스콧 데이비스 (멜리우스 리서치): 아, 음소거였습니다. 죄송합니다. 어쨌든 다시 시작하겠습니다. 안녕하십니까.</p>
+<p>비말 카푸르: 안녕하십니까, 스콧.</p>
+<p>스콧 데이비스: 저도 딘에게 축하를 보냅니다. 딘이 없으면 아쉬울 것입니다. 오랫동안 좋은 동료였습니다. 여러분, 몇 가지 작은 것을 여쭙겠습니다. 하나는 인수합병 파이프라인을 보실 때 부문 사이에 고르게 나뉘어 있습니까. 더 무게를 실을 만한 특정 부문이 있습니까. 조금만 설명해 주십시오.</p>
+<p>비말 카푸르: 스콧, 인수합병을 저희가 보는 방식으로 세 가지 뚜렷한 갈래로 생각해 보시면 좋겠습니다. 가장 높은 우선순위는 산업 자동화의 감지·계측 포트폴리오를 튼튼하게 하는 것입니다. 이언과 피트가 여러 선택지를 보고 있습니다. 그것이 여전히 저희 첫 우선순위, 우선순위 1번입니다.</p>
+<p>두 번째 갈래는, 저희가 더 높은 성장 분야에서 사업을 빠르게 키우는 것을 생각하면서 그 영향을 수주 성장률에서 분명히 볼 수 있다는 점입니다. 저희는 그것이 하니웰에 알맞은 전략이라는 확신이 점점 커지고 있습니다. 이런 최종시장 몇 곳에서 포트폴리오를 더해 성장을 더 빠르게 할 수 있을까요. 저희는 그 여덟 개의 높은 성장 시장을 짚어 두었습니다. 인수합병 기회를 보고 있습니다. 결국 저희는 액화천연가스에서 두 사업을 인수했듯 제품군만 인수하는 것도 좋아합니다. 숙박이나 반도체, 마이크로그리드 같은 분야에서 같은 방식으로 무엇을 더 할 수 있을지 보고 있습니다. 그러니 넓게 퍼져 있습니다.</p>
+<p>끝으로 기술 쪽의 끼워 넣기 인수입니다. 저희는 늘 최전선 기술을 보아 왔습니다. 화재 감지에 몇 가지, 사이버 보안에 몇 가지가 있습니다. 계속 보고 눈여겨보겠습니다. 물론 훨씬 작은 것들입니다. 다만 저희 유기적 성장을 밀어 줍니다.</p>
+<p>스콧 데이비스: 알겠습니다. 도움이 됩니다. 데이터센터 안에서의 기회를 크기로 가늠하거나 이해하도록 도와주시겠습니까. 화재와 보안 쪽은 그리기 쉽습니다만, 그곳에서 갖고 계신 더 긴 품목 목록과 기회를 짚어 주시겠습니까.</p>
+<p>비말 카푸르: 예. 저희는 데이터센터를 두 갈래로 보고 있습니다. 하나는 미국 밖의 성장입니다. 데이터센터 구축이 이제 미국을 넘어 유럽과 아시아 전반으로 커진 것을 분명히 볼 수 있고, 하니웰의 상표와 세계적 참여를 감안하면 저희는 세계적으로 더 나은 자리에 있습니다. 그것이 분명 저희에게 순풍입니다. 분명 저희에게 이익이 됩니다.</p>
+<p>저희는 또 더 많은 데이터센터가 현장 발전을 두는 것도 보고 있습니다. 그 덕분에 저희 공정 자동화 사업이 데이터센터에 참여해 현장의 유틸리티와 에너지 저장, 그 발전소로 들어오는 배관의 가스를 자동화할 수 있습니다. 그것이 새 사업 기회라는 것을 분명히 볼 수 있습니다. 그 가운데 어느 것도 아직 저희 수주에 들어 있지 않습니다. 공정 자동화 팀이 여러 제안을 내고 있습니다. 말씀하신 대로 빌딩 자동화는 데이터센터로 들어가는 화재 감지와 보안, 빌딩 관리 시스템에서 이미 크게 이익을 보았습니다.</p>
+<p>끝으로 저는 하니웰에 장기적으로 떠오르는 세 번째 다리가 액랭이라고도 하겠습니다. 액랭에 필요한 감지가 저희에게 좋은 놀이터입니다. 저희 감지기는 액랭에 결정적인 투입으로 필요합니다. 그 모든 완성품 업체가 액랭을 어떻게 실행할지 새 전략을 짜기 위해 저희와 활발히 일하고 있습니다.</p>
+<p>다른 조건이 같다면 저희는 데이터센터에서의 자리를 계속 넓힐 것입니다. 서너 해 전에는 빌딩 자동화 사업의 5% 정도였는데, 시간이 지나면서 하니웰 전체에서 더 높은 수치가 될 것으로 봅니다.</p>
+<p>스콧 데이비스: 좋습니다. 고맙습니다. 잘되시기를 바랍니다.</p>
+<p>마이크 스텝니악: 고맙습니다.</p>
+<p>마크 마칼루소: 고맙습니다, 스콧.</p>
+<p>비말 카푸르: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 다음 질문은 뱅크오브아메리카의 앤드루 오빈 님입니다. 말씀해 주십시오.</p>
+<p>【Q4】 앤드루 오빈 (뱅크오브아메리카): 예, 안녕하십니까. 축하드립니다.</p>
+<p>마이크 스텝니악: 안녕하십니까.</p>
+<p>비말 카푸르: 안녕하십니까.</p>
+<p>앤드루 오빈: 질문 하나입니다. 제가 제대로 들었습니까. 수주 성장 40%를 말씀하셨는데 그 숫자가 무엇에 관한 것이었습니까. 하반기 공정 자동화였습니까, 아니면 개보수였습니까. 죄송합니다.</p>
+<p>비말 카푸르: 아닙니다. 제가 촉매에 대해 말씀드린 것은 하반기가 상반기 대비 25~30% 늘어난다는 틀이었습니다. 이번 분기 저희 수주는 16% 늘었습니다.</p>
+<p>앤드루 오빈: 알겠습니다. 죄송합니다.</p>
+<p>비말 카푸르: 그리고—</p>
+<p>앤드루 오빈: 말씀해 주시겠—, 아, 죄송합니다.</p>
+<p>비말 카푸르: 아닙니다, 공정 자동화·기술의 이번 분기 수주가 24% 늘었다는 말씀을 드리려던 것입니다.</p>
+<p>앤드루 오빈: 알겠습니다. 정말 고맙습니다. 중동에서, 그리고 중동 밖에서 공정 자동화 수주를 보신다고 말씀하셨습니다. 이 흐름을 짚어 주시겠습니까. 정확히 무엇이 보이십니까. 사람들이 중동 노출의 위험을 줄이려 하고 있습니까. 그리고 그것이 수주에, 또 실제 작업에 얼마나 빨리 나타날 수 있습니까. 고맙습니다.</p>
+<p>비말 카푸르: 예. 앤드루, 2분기 공정 자동화·기술 수주의 힘에서 가장 큰 원동력은 세계 액화천연가스 수요였습니다. 물론 미국이 큰 몫이지만 미국 밖에서도 그렇습니다. 액화천연가스의 큰 계약 몇 건이 공정 부문 수주 성장의 큰 동인입니다.</p>
+<p>질문하신 것, 분쟁 때문에 중동 밖으로 투자가 다변화되는 것이 보이느냐에 대한 답은 그렇습니다. 프로젝트가 들어오는 것을 분명히 보고 있습니다. 저희가 활발히 일하고 있는 아프리카의 큰 프로젝트가 있습니다. 일부는 이미 수주했습니다. 일부 수주는 공정 사업의 기술 쪽에서 일어날 것입니다. 그곳에서 투자가 보입니다.</p>
+<p>저희는 또 아시아에서 하류 정유·석유화학 쪽 투자가 일어나는 것도 봅니다. 우리 모두 보고 겪었듯 연료 값이 대단히 높았고, 경유와 항공유의 원가가 200%, 300% 올랐기 때문입니다. 연료와 하류 석유화학 제품을 더 국내에서 생산하는 쪽을 보는 고객과 나라들이 있습니다. 전체적으로 공정 시장은 중동 분쟁 상황의 위험을 줄이기 위해 더 많은 자본 투자를 볼 것입니다. 그것이 저희 예상입니다.</p>
+<p>앤드루 오빈: 정말 고맙습니다. 산업 자동화에 대해 말씀해 주시겠습니까. 나아지는 실적에 대한 핵심 지표를 주실 수 있을지요. 적기 인도 같은 것 말입니다. 이 부문에서 실행을 개선해 이 개선을 이끌고 계신 진행 상황에 대해 나누고 싶으신 것이 있으면 말씀해 주십시오. 고맙습니다.</p>
+<p>비말 카푸르: 예. 저희가 보는 핵심 지표는 우선 인도 실적이 어떻게 나아지고 있느냐입니다. 대단히 유통 채널 중심의 사업입니다. 인도 실적에 대한 민감도가 높습니다. 저희는 올해가 지나면서 80%대 후반의 실적을 목표로 일하고 있고, 그것이 저희 추세선입니다. 피트가 연초 통화에서 말한 대로 저희는 40%대 중반이었고, 지금 말씀드리는 이 시점에 40에서 80을 향해 가고 있습니다.</p>
+<p>저희에게 또 다른 결정적인 핵심 지표는 신제품 실적입니다. 저희는 작년 말과 올해 초에 여러 신제품을 내놓았고, 2분기 수주 성장률 10%가 보여 주듯 그것들이 저희 성장의 원동력이 되고 있습니다. 저희는 하반기에도 이 부문에서 수주율의 이어지는 힘을 봅니다. 혁신과 운영 실적에서 저희가 하고 있는 조치가 이 사업이 어떻게 돌아설지의 바탕입니다. 저희는 무성장에서 낮은 한 자릿수 성장으로, 그리고 어느 시점에는 중간 한 자릿수 성장으로 이 사업을 바꿀 만큼 개선 추세가 이어질 것으로 봅니다.</p>
+<p>앤드루 오빈: 정말 고맙습니다. 훌륭합니다.</p>
+<p>마이크 스텝니악: 고맙습니다. 고맙습니다, 앤드루.</p>
+<p>비말 카푸르: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 다음 질문은 도이체방크의 니콜 드블레이즈 님입니다. 말씀해 주십시오.</p>
+<p>【Q5】 니콜 드블레이즈 (도이체방크): 예, 고맙습니다. 안녕하십니까.</p>
+<p>비말 카푸르: 안녕하십니까.</p>
+<p>마이크 스텝니악: 안녕하십니까.</p>
+<p>니콜 드블레이즈: 빌딩 자동화에 대해 여쭙고 싶었습니다. 계속 아주 좋은 높은 한 자릿수 성장을 보이고 2분기 수주도 13% 늘었습니다. 제가 보기에는 그 높은 한 자릿수가 하반기에도 이어질 만해 보입니다. 그 모두를 염두에 두면, 어떤 이유로든 여기에 동의하지 않으십니까. 수주가 계속 버텨 준다면 왜 이것이 2027년까지 이어지는 높은 한 자릿수 성장이 되지 못하겠습니까.</p>
+<p>비말 카푸르: 예, 니콜, 증거로 보면 맞는 말씀입니다. 일곱 분기 연속 높은 한 자릿수인데 왜 그것이 더 낮은 한 자릿수가 되어야 하겠습니까. 실질적인 논리는 없습니다. 새 회사이다 보니 저희는 새 예측을 찍고 있습니다. 당연히 저희 목표는 그것을 맞추거나 넘어서는 것이고, 그래서 저희 가이던스에는 얼마간의 신중함이 들어 있습니다.</p>
+<p>근본적으로 이 사업의 전략은 높은 성장 분야로 방향을 트는 것입니다. 저희는 데이터센터와 숙박, 의료에서 순풍을 분명히 봅니다. 그것들이 분명 훨씬 많은 수주 성장을 이끌고 있고, 신제품의 힘 위에서 기본 사업의 가속으로 점점 더 기울고 있습니다. 실제로 하반기로 가면서 신제품을 더 내놓을 것입니다.</p>
+<p>예, 근본적으로 논리는 없습니다만, 지난 두 해 동안 저희가 한 일에 경쟁사가 대응할 수 있으니 저희는 늘 조심스럽고 조심해야 합니다. 저는 하반기 이 사업의 실적으로 모두를 놀라게 하고 싶습니다.</p>
+<p>니콜 드블레이즈: 훌륭합니다. 고맙습니다, 비말. 저희 모두 상회와 상향을 좋아합니다. 잔여 비용에 대해 여쭙겠습니다. 예상보다 진전이 크다고 말씀하셨습니다. 투자자의 날이나 그 이전에 들은 것과 견주어 잔여 비용 감축 일정에 어떤 변화가 있는지 더 정확히 말씀해 주시겠습니까. 고맙습니다.</p>
+<p>마이크 스텝니악: 잔여 비용은 대단히 잘 진행되고 있습니다. 투자자의 날에 저희가 연말에 $8,500만 정도의 잔여 비용을 말씀드린 것으로 압니다. 지금은 그보다 $2,000만 정도 낫습니다. 저희는 2027년을 $6,000만~6,500만 정도의 잔여 비용으로 시작해 내년 초에 그것을 계속 없애 나갈 것입니다. 좋은 이야기입니다. 말씀드린 것보다 $2,000만 정도 더 낫습니다.</p>
+<p>니콜 드블레이즈: 고맙습니다, 마이크. 다음 분께 넘기겠습니다.</p>
+<p>마이크 스텝니악: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 다음 질문은 버티컬 리서치 파트너스의 제프 스프레이그 님입니다. 말씀해 주십시오.</p>
+<p>【Q6】 제프 스프레이그 (버티컬 리서치 파트너스): 안녕하십니까, 고맙습니다. 존슨 매티로 돌아가서, 비말, 두 가지 여쭙겠습니다. 하나는 그 사업을 오랫동안 지켜보셨는데 그 매출이 UOP에서 일어나는 일과 비교적 같은 박자로 움직였습니까. 다시 말해 이것이 같은 종류의 분기별 변동성을 더하는 것인지, 아니면 그들이 하는 일과 여러분이 하는 일의 시점이 달라서 촉매 매출의 분기 변동성을 얼마간 걷어 내는 것인지 궁금합니다.</p>
+<p>비말 카푸르: 예. 그들의 기술 라이선싱은 UOP와 다르다고 하겠습니다. 저희가 그 사업을 인수한 이유가 바로 기술의 보완성입니다. 그들이 가진 차이를 보면 그들은 수소와 메탄올, 암모니아처럼 저희에게 능력이 없는 영역에 더 들어가 있습니다. 그들이 서비스하는 최종시장이 UOP가 서비스하는 최종시장, 즉 정유·석유화학과 석유·액화천연가스에 더 가까운 것과 다르기 때문에 일대일 비교가 되지 않습니다. 그 비교는 맞지 않습니다. 그 사이에 차이가 있습니다.</p>
+<p>촉매 쪽으로는 흐름이 대단히 비슷하다고 하겠습니다. 저희 각자가 제품군과 고객 기반을 갖고 있습니다. 촉매 실적에는 큰 차이가 없습니다만, 기술 라이선싱에는 차이가 있습니다.</p>
+<p>제프 스프레이그: 말씀하신 대로 전망에 매출 시너지를 넣고 싶지 않으시겠지만, 그것을 어디서 어떻게 좇으실지, 얼마나 빨리 얼마간 거두실 수 있을지 조금만 말씀해 주십시오.</p>
+<p>비말 카푸르: 예. 존슨 매티와 저희 공정 기술 사업의 결합된 제품군이 고객 문제를 더 잘 푼다는 것이 원동력이라고 봅니다. 저희 자료의 7번 표를 보시면 그렇습니다. 예를 들어 저희는 수소 같은 영역에서 능력을 합칠 수 있습니다. 존슨 매티가 목적 생산 수소에 대해 가져오는 능력이 있습니다. 저희는 그것을 저탄소 수소로 만드는 이산화탄소 제거 능력이 있습니다. 그것이 한 예입니다. 지속가능 항공연료에도, 존슨 매티가 가져오는 것과 저희가 쌓은 것 사이에 보완적인 기술의 예가 있습니다. 두 기술을 합치면 저희 제안이 나아집니다. 가스 처리 쪽에도 존슨 매티 촉매 기술 사업이 가져오는 핵심 기술과 저희가 가져오는 것 사이에 비슷한 예가 있습니다.</p>
+<p>그것이 여기서 1 더하기 1이 4가 되는 이유입니다. 더 높은 제안을 만들 수 있기 때문에 시장에서 더 나은 수주율을 얻을 수 있습니다. 지금까지는 그럴 수 없었습니다. 두 회사가 서로 달랐습니다. 고객이 이 결합된 제안을 살 수 없었습니다. 계약 두 건에 서명해야 했고 복잡했습니다. 이제 하나의 우산 아래에서, 그리고 기술 라이선싱 사업에서 저희 평판과 함께 시너지가 날 것으로 봅니다.</p>
+<p>저희는 하니웰의 값어치 제안을 가져오는 더 분명한 두 영역에서도 시너지를 봅니다. 첫째는 존슨 매티의 대단히 큰 설치 기반을 이어 서비스와 소프트웨어 포트폴리오를 쌓는 것입니다. 이것이 저희 핵심입니다. 저희는 자동화 회사이고 그 일을 할 줄 압니다. 둘째로 저희 공정 자동화 사업이 존슨 매티의 설치 기반에서 이익을 볼 것입니다. 저희가 없을 수 있는 그 고객 관계를 이해하면 공정 자동화 사업에 기회를 만들 수 있는 추가적인 문이 열립니다.</p>
+<p>여기 여러 기회가 있습니다. 저희는 대단히 기쁘고, 그래서 제프, 지금 겉으로 드러난 숫자는 2027년 이익 기준 EBITDA의 13배지만, 그해가 이 사업을 온전히 갖는 첫해이기 때문이고, 그것은 순전히 원가 시너지에 근거한 것이라고 말씀드린 것입니다. 저희는 원가 시너지를 위해 이 사업을 인수하지 않았습니다. 매출 시너지로 값어치를 더하기 위해 인수했습니다. 저희가 여기 기회를 다 마쳤을 때 훨씬 나은 숫자를 찍을 것이라 대단히 자신합니다.</p>
+<p>제프 스프레이그: 좋습니다. 추가로 짚어 주셔서 고맙습니다.</p>
+<p>비말 카푸르: 고맙습니다, 제프.</p>
+<p>사회자: 고맙습니다. 다음 질문은 골드만삭스의 조 리치 님입니다. 말씀해 주십시오.</p>
+<p>【Q7】 조 리치 (골드만삭스): 안녕하십니까.</p>
+<p>비말 카푸르: 안녕하십니까.</p>
+<p>마이크 스텝니악: 안녕하십니까.</p>
+<p>조 리치: 중동을 조금 더 파고들고 싶습니다. 이번 분기 수주가 50% 넘게 늘었습니다. 그곳의 교란이 실제로 도움이 되고 있는지 궁금합니다. 반대로 애프터마켓의 어려운 전년 비교로 1년 전 큰 촉매 출하를 짚어 주신 것은 압니다만, 애프터마켓이 줄었습니다. 그 지역에서 애프터마켓 관점으로 영향을 받고 계십니까. 두 가지 모두에 대해 짚어 주시면 도움이 되겠습니다.</p>
+<p>비말 카푸르: 말씀드린 대로, 조, 상황이 자리를 잡고 있습니다. 분쟁 초기 몇 달인 3월과 4월에 저희가 매출을 잃은 쪽이 더 컸다고 하겠습니다. 새로운 일이 다 그렇듯 어떻게 출하할지 몰랐고, 많은 고객 현장이 닫혀 있었으며, 저희 서비스 계약 등을 수행할 수 없었습니다. 1분기와 2분기에 매출을 얼마간 잃은 뒤 상황이 정상으로 돌아왔고, 저희는 더 잃을 것으로 보지 않습니다. 현재 매출 예상에는 얼마간의 매출 손실이 들어 있습니다만, 큰 그림에서 중대하지 않습니다.</p>
+<p>오늘 저희가 보는 바로는 사업 활동이 더 정상으로 돌아왔다고 봅니다. 큰 수주도 몇 건 봅니다. 그것이 저희가 공정 기술 사업에서 받은 큰 계약 하나가 중동의 액화천연가스 설비였던 이유입니다. 그들의 투자 주기가 돌아왔습니다.</p>
+<p>저희는 또 고객들이 회복력을 높일 길과 방법을 찾는 것도 봅니다. 이런 상황에도 어떻게 운영을 이어 갈 수 있을까. 원격 운영이나 운영의 디지털화를 더 하는 것 같은, 대응책을 취할 수 있게 저희가 무엇을 할 수 있을까 하는 것입니다.</p>
+<p>끝으로 아직 이르지만 저희는 중동의 투자가 물류 기반시설로 방향을 트는 것을 분명히 봅니다. 배관 터미널과 제품을 나르는 다른 방식 같은 것으로, 우리 모두 언론에서 읽고 보는 대로입니다. 분명 그 방향이 있습니다.</p>
+<p>요컨대 상황은 자리를 잡았습니다. 여기서 더 전쟁이 없기를 바라며, 저희는 투자가 점점 정상으로 돌아오고 큰 프로젝트 몇 건이 파이프라인으로 돌아오는 것을 봅니다.</p>
+<p>조 리치: 알겠습니다. 도움이 됩니다, 비말. 가이던스에 대해 조금 넓은 질문을 드리면, 하반기에 넣으신 4~6% 말입니다. 분명 최근 12개월 수주가 두 자릿수로 늘어난 것이 그 가이던스를 아주 잘 뒷받침합니다. 하반기에 얼마간 보수적인 여지도 있는 것으로 들립니다. 제 질문은 오늘 수주 관점에서 보시는 것 가운데 얼마나가 더 긴 주기의 것이고, 이미 2027년에도 꽤 좋은 전망을 뒷받침하기 시작했느냐는 것입니다.</p>
+<p>마이크 스텝니악: 둘 다라고 하겠습니다. 투자자의 날에 2027년에 대해 안내한 것과 견주어, 그리고 저희가 하반기에 들어가는 자리와 상황이 어떻게 흘러가는지를 보면, 짧은 주기의 전반적 힘과 긴 주기의 이어지는 수주를 감안할 때 말씀이 맞습니다. 저희 2027년은 지난달 이야기했을 때보다도 점점 더 강해 보입니다. 내년 전망에 대해 정말 좋게 봅니다.</p>
+<p>비말 카푸르: 덧붙이면, 조, 수주 성장은 투자자의 날에 말씀드린 대로 높은 성장 분야로 점점 더 방향을 트는 저희 전략의 힘 위에 있습니다. 빌딩 자동화는 지난 분기 13% 수주 성장을 보았습니다. 그 성장의 많은 부분이 데이터센터와 숙박, 의료에서 왔습니다. 공정은 성장의 많은 부분을 액화천연가스와 저탄소 에너지, 즉 재생연료에서 얻었고, 저희가 높은 성장 분야로 짚었던 것들입니다. 산업 자동화에서는 반도체 팹에서 많은 성장을 보았습니다. 이것은 이야기만이 아니라 실제 현실이 되고 있고, 저희는 이 힘을 지킬 것으로 봅니다. 그것이 저희 하반기 가이던스의 바탕이 되고, 물론 2027년에도 이어집니다.</p>
+<p>조 리치: 좋습니다. 고맙습니다.</p>
+<p>마이크 스텝니악: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 다음 질문은 씨티그룹의 앤드루 캐플로위츠 님입니다. 말씀해 주십시오.</p>
+<p>【Q8】 앤드루 캐플로위츠 (씨티그룹): 안녕하십니까.</p>
+<p>마이크 스텝니악: 안녕하십니까, 앤디.</p>
+<p>비말 카푸르: 안녕하십니까, 앤디.</p>
+<p>앤드루 캐플로위츠: 비말, 마이크, 가격 대 원가에 대해 말씀해 주시겠습니까. 아시다시피 원자재 인플레이션이 사방에서 일어나고 있습니다만, 마진은 예상보다 조금 낫게 가고 있다고 하셨습니다. 무엇이 보이시는지, 2026년 하반기 가격 대 원가에 대해 갱신된 생각이 있으시면 말씀해 주십시오.</p>
+<p>마이크 스텝니악: 물론입니다. 저희가 연초에 그것을 이야기했다고 봅니다. 저희는 인플레이션이 끈질길 것이라 보았고, 하반기로 가면서도 계속 그렇게 보고 있습니다. 가격은 2분기에 3.5%, 3.7% 정도였습니다. 하반기를 보면 4% 정도가 될 것이고, 그것이 저희가 보는 인플레이션 수준입니다. 요컨대 저희는 가격으로 인플레이션을 덮을 수 있습니다만, 인플레이션이 완강합니다. 전자와 메모리, 물론 구리에서 인플레이션이 많이 보이고, 인건비에서도 인플레이션이 보입니다.</p>
+<p>이것이 저희가 놓인 환경이라고 봅니다. 저희는 계속 그 수준으로 가격을 매기고 고객과 함께 상황을 관리해 나가겠습니다. 예, 전반적으로 2분기 말로 들어갈 때 가정한 것과 아주 비슷하다고 하겠습니다. 여기서 보시는 마진 확대의 많은 부분은 사실 가격 대 원가가 이끈 것이 아니라, 저희 생산성과 잔여 비용 제거, 그리고 팀이 원가에서 훨씬 나은 지렛대를 얻고 신제품을 도입한 것이 이끈 것이라고 하겠습니다.</p>
+<p>앤드루 캐플로위츠: 도움이 됩니다. 핵심 산업 자동화로 돌아가면, 제품 쪽 사업의 개선이 하반기 성장으로 이어질 것이라 말씀하셨는데, 솔루션이 성장을 이끈 2분기와는 조금 다른 것으로 압니다. 짧은 주기 수요의 이어지는 회복과, 아마 신제품 자구책의 순풍이 조금 더 세게 들어오는 것이겠지요. 그 역학을 짚어 주시겠습니까.</p>
+<p>비말 카푸르: 예. 솔루션 쪽 사업은 더 작은 부분입니다만 저희에게 아주 잘 크고 있고, 기본적으로 저희 제품 설치 기반에 대한 애프터마켓 서비스입니다. 특히 산업 자동화의 가스 감지 쪽을 보시면 저희에게 큰 설치 기반이 있고, 그것이 전통적인 서비스 계약 등을 통해 아주 잘 서비스되고 있습니다. 그것이 대단히 잘 크고 있습니다. 물론 매출 기준으로 보면 마이크가 말한 대로 하니웰 전 부문에 걸친 높은 인플레이션을 감안할 때 가격이 분명 얼마간 도움이 되었습니다.</p>
+<p>마크 마칼루소: 예. 2분기 솔루션 성장의 일부는 인텔리그레이티드와 관련되었다는 점도 덧붙이겠습니다.</p>
+<p>비말 카푸르: 예, 맞습니다.</p>
+<p>마크 마칼루소: 그것이 조금 있습니다만, 당연히 매각 뒤에는 이어지지 않습니다. 핵심 산업 자동화 사업은 매각 뒤 세계에서 출발점으로 낮은 한 자릿수, 2% 정도로 크는 것으로 생각하시면 되겠습니다.</p>
+<p>앤드루 캐플로위츠: 도움이 됩니다.</p>
+<p>비말 카푸르: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 다음 질문은 에버코어 ISI의 알렉산더 버고 님입니다. 말씀해 주십시오.</p>
+<p>【Q9】 알렉산더 버고 (에버코어 ISI): 예, 정말 고맙습니다. 안녕하십니까. 안녕하십니까, 여러분.</p>
+<p>비말 카푸르: 안녕하십니까.</p>
+<p>알렉산더 버고: 통화를 열어 주셔서 고맙습니다. 소프트웨어 연간 반복 매출의 15% 성장을 조금 더 설명해 주시면 좋겠습니다. 그 힘을 이끄는 특별한 것이 있습니까. 그리고 정리성 질문 몇 가지를 드리면, 재배치 비용 가이던스를 올리셨는데 이번 분기에 제가 예상한 것보다 조금 높았습니다. 무엇이 그것을 이끄는지, 그리고 그것이 그렇지 않았다면 내년에 났을 비용을 앞당기는 것인지 궁금합니다. 그리고 이번 분기에 촉매 물량이 줄어 마진에 미친 영향의 크기와, 하반기에 그에 상응해 생길 이익을 가늠할 수 있게 말씀해 주시면 좋겠습니다. 고맙습니다.</p>
+<p>비말 카푸르: 알겠습니다. 소프트웨어에 대한 앞부분은 제가 답하고 마이크에게 넘기겠습니다. 저희는 2026년 연간 반복 매출 성장이 15% 정도가 될 것으로 봅니다. 물론 해가 여섯 달 남았으니 정확한 수치를 드릴 수는 없습니다만, 저희는 그 목표를 향해 일하고 있고 그 목표에서 크게 다르지 않을 것입니다.</p>
+<p>무엇이 그것을 이끄느냐가 질문이시겠습니다. 두 가지입니다. 첫째는 기존 제품군이 더 깊이 침투하는 것입니다. 기존 제품군을 더 많은 새 고객에게 파는 것입니다. 저희 제품군이 시장에서 점점 더 받아들여지고 있기 때문에 빌딩 자동화와 공정 자동화 쪽 모두에서 전반적으로 강한 데이터를 보고 있습니다. 둘째는 새 제품군을 내놓는 것입니다. 저희는 고객 필요에 맞춰 포지 플랫폼에서 새 제품군을 계속 내놓습니다. 그것이 파이프라인을 계속 늘려 2027년에도 15%라는 기준을 지킬 수 있게 합니다. 그러려면 그쪽에 제품이 더 필요할 뿐입니다. 근본적으로 저희는 포지 기반 전략의 실적에 여전히 낙관적이며, 그것이 앞으로 저희 이익 산식의 중요한 부분이 됩니다.</p>
+<p>마이크 스텝니악: 재배치에 대해서는, 저희가 2분기에 공정 사업 안에서 발자국을 통합하기로 결정했습니다. 그래서 재배치 비용이 튀어 오른 것입니다. 저희는 지금 연간 재배치를 $1억~1억 1,000만 정도로 추정하고 있고, 그 정도를 보시게 될 것입니다. 그 재배치는 감가상각 등, 그리고 통합 공급망 관점에서 발자국을 어떻게 흡수하느냐에서 하반기와 내년에 얼마간의 이익을 얻게 해 줍니다. 결국 긍정적일 것이라고 봅니다. 이 재배치는 저희에게 꽤 빠르게 회수될 것입니다.</p>
+<p>비말 카푸르: 촉매 질문에 대해서는, 하반기 촉매 물량이 상반기에 견주어 더 정상에 가깝다고 봅니다. 상반기에 대해서는 1월경 실적 가이던스에서 촉매 물량에 압박이 있을 것이라고 말씀드렸고, 그대로 되었습니다. 이제 저희는 상황이 보통 해처럼 정상으로 돌아오는 것을 봅니다. 하반기 물량은 상반기보다 훨씬 큽니다.</p>
+<p>촉매의 마진 쪽으로는, 기본적으로 저희가 파는 촉매에 두 종류가 있습니다. 하나는 다른 동종업체와 경쟁하는 것이라 가격이 시장 선에 맞춰집니다. 둘째 종류는 저희가 고유한 지적재산을 가진 촉매라, 더 나은 마진을 얻을 능력이 그보다 낫습니다. 어느 분기든 그 구성이 촉매의 순마진을 실제로 좌우합니다. 어떤 때는 고유 지적재산 촉매를 훨씬 많이 팔 수 있어 마진이 대단히 유리합니다. 어떤 때는 그것이 연초에 일어나기도 하는데, 그것은 실제 설비 상태에 따른 실제 소비가 이끌기 때문에 쉽게 예측되지 않습니다. 설비를 아주 세게 돌리면 촉매가 더 필요합니다. 더 낮은 가동률로 돌리면 촉매가 더 오래 갑니다. 그것이 언제 일어나느냐에 변동성이 있고, 그것이 분기마다 공정 기술의 마진에 이런 변동을 만듭니다. 연간으로 보면 마진은 대단히 예측 가능합니다. 연 단위로는 더 고르고 분기 안에서는 덜 고릅니다.</p>
+<p>사회자: 고맙습니다. 다음 질문은 모건스탠리의 크리스 스나이더 님입니다. 말씀해 주십시오.</p>
+<p>【Q10】 크리스 스나이더 (모건스탠리): 고맙습니다. 저도 중동에 대해 여쭙고 싶었습니다. 연간으로 높은 한 자릿수 증가라고 하신 것으로 압니다. 하반기는 더 강할 것으로 짐작합니다. 활동이 안정된 것은 알겠습니다만, 여러분의 전망이 그 지역의 미국 산업재 전반과 견주어 훨씬 건설적으로 보입니다. 제 질문은 물량을 뒷받침하기 위해 그곳에서 특별히 하시는 것이 있느냐는 것입니다. 여전히 그곳의 상황이 어려운데도 그런 성장을 보이실 수 있게 하는, 제품이나 서비스하는 시장에 특별한 것이 있습니까. 고맙습니다.</p>
+<p>비말 카푸르: 핵심은 저희 포트폴리오라고 봅니다. 하니웰의 포트폴리오를 보시면 빌딩 자동화와 공정 자동화에서 큽니다. 중동 시장을 보시면 그 시장이 바로 그런 곳입니다. 큰 에너지 시장입니다. 저희는 공정 기술 부문과 공정 자동화 부문으로 앞선 자리를 갖고 있습니다. 분명 저희는 그곳의 모든 나라를 서비스합니다. 숙박이든 의료 체계든 공항이든 여러 종류의 기반시설이 지어지고 있는 큰 기반시설 시장이고, 빌딩 자동화 사업은 그런 상황에서 대단히 잘합니다.</p>
+<p>저희를 두드러지게 하는 것은 심하게 현지화된 방식이라고 봅니다. 저희는 수십 년 동안 중동에서 가장 현지화된 회사 가운데 하나였습니다. 이번 분쟁 동안 저희는 한 사람도 대피시키지 않았습니다. 단 한 사람도입니다. 저희 사람들은 모두 현지인이기 때문에 모두 현장에 있습니다. 크게 빠져나올 필요가 없었습니다. 저희 포트폴리오와 고객이 투자하는 곳, 그리고 그쪽에 유리한 저희 포트폴리오의 조합이 저희와 다른 산업재 회사를 갈라놓고, 심하게 현지화된 발자국이 아마도 동종업체와 견주어 저희를 더 유리한 자리에 놓는다고 봅니다.</p>
+<p>크리스 스나이더: 고맙습니다, 비말. 정말 도움이 됩니다. 인수합병에 대해 이어서 여쭈면, 인수합병을 할 뜻이 있다고 알려 주셨습니다. 2026년 하반기에 뜻있는 규모의 거래를 할 재무 여력과 조직의 여유가 있습니까. 아니면 이것은 2027년 이후, 아마 퀀티넘 현금화로 실탄이 더 생긴 뒤의 이야기입니까. 고맙습니다.</p>
+<p>비말 카푸르: 2026년에 저희는 부채를 갚는 데 대단히 집중하고 있습니다. 저희가 약속했고 반드시 실행하겠습니다. 인수합병 활동은 2027년 이후의 눈으로 보시는 것이 맞다고 하겠습니다. 이런 일에는 시간이 걸립니다. 저희는 파이프라인을 활발히 다루고 있습니다. 하니웰의 재무 상태 자체가 투자자의 날에 말씀드린 기업가치 $10억~50억 규모의 거래를 할 힘은 있다고 하겠습니다. 퀀티넘 현금화는 필요할 경우 추가적인 순풍을 줄 것이고, 저희는 알맞게 계획하겠습니다.</p>
+<p>전체적으로 저희는 알맞은 기회가 있다면 포트폴리오를 계속 다듬겠습니다. 2029년까지 $12라는 저희 이익 전망은 모두 유기적 성장에 근거합니다. 거기에는 인수합병이 하나도 가정되어 있지 않습니다. 우리 모두 그것이 예측 불가능하다는 것을 알기 때문이고, 저희에게 무엇이 오는지 지켜보겠습니다.</p>
+<p>크리스 스나이더: 고맙습니다, 비말. 감사합니다.</p>
+<p>비말 카푸르: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 마지막 질문은 BNP 파리바의 앤드루 부스카글리아 님입니다. 말씀해 주십시오.</p>
+<p>【Q11】 앤드루 부스카글리아 (BNP 파리바): 안녕하십니까, 여러분. 끼워 주셔서 고맙습니다.</p>
+<p>비말 카푸르: 안녕하십니까.</p>
+<p>앤드루 부스카글리아: 공정 이야기에 이어 여쭙겠습니다. 액화천연가스 활동이 살아나는 것을 보니 고무적입니다. 통상적인 액화천연가스 프로젝트의 전환 일정을 다시 말씀해 주시겠습니까. 6~12개월이라고 보십니까, 아니면 여러 해입니까.</p>
+<p>비말 카푸르: 물론입니다. 여러 해입니다. 저희 고유 설비를 만드는 데 그렇습니다. 액화천연가스에서 저희 사업 모델에는 작은 차이가 있습니다. 보통 저희는 기술을 라이선스하고 고객이 설계·조달·시공 회사를 고용해 설비를 짓습니다. 액화천연가스의 경우 저희는 기술을 라이선스하지 않고 고유 설비, 즉 열교환기를 제공합니다. 통상적인 인도 기간은 설계에 따라 2~3년쯤 됩니다.</p>
+<p>전환을 말씀하시는데, 저희가 2024년에 무언가를 수주했다면 오늘 전환되고 있습니다. 2026년에 수주하는 것은 2028년에 전환될 것입니다. 또한 매출 인식의 많은 부분이 진행률 기준, 즉 공사진행 기준이라는 점도 잊지 마십시오. 매출이 얼마간 쌓입니다. 0은 아닙니다만, 큰 매출 증가는 대체로 2년 창에서 일어납니다.</p>
+<p>마이크 스텝니악: 저희가 앞으로 3년치 액화천연가스가 다 팔렸다는 점을 덧붙이겠습니다.</p>
+<p>비말 카푸르: 3년입니다, 예. 완전히 다 팔렸습니다. 이 사업에는 순풍이 많습니다.</p>
+<p>앤드루 부스카글리아: 예. 알겠습니다. 제가 짐작한 대로입니다.</p>
+<p>비말 카푸르: 예.</p>
+<p>앤드루 부스카글리아: 아직 질의응답에서 인공지능이 나오지 않았고 다른 것은 대부분 다뤄졌으니, 물리 인공지능이 수요나 관심을 이끈다는 이야기에 대해 큰 틀의 질문을 하나 드리고 싶습니다. 고객이 장기적으로 인공지능을 수익화할 수 있도록 미리 나서서, 인공지능이 하드웨어 투자를 늘리게 하는 것이 보이기 시작하는지 궁금합니다. 대화에서 그런 이야기를 들으십니까. 아마 산업 자동화의 수주 어딘가에서 그것이 보이십니까. 무엇이 보이시는지 큰 틀에서 조금 말씀해 주십시오.</p>
+<p>비말 카푸르: 말씀드린 대로 저희가 하니웰 포지 플랫폼에서 소프트웨어를 팔 때 그것은 모두 인공지능 기반 제품군입니다. 분명 매출이 15% 성장합니다. 기반이 작다는 것은 인정합니다. 저희는 올해 그 부문, 그 제품군에서 연간 반복 매출을 약 $9억에서 $10억을 조금 넘는 수준으로 조금씩 올릴 것입니다. 그것이 어느 정도 제품을 끌어당깁니다. 그것이 저희 핵심 전략입니다. 저희는 계속 새 제품군을 내놓고 저희 제품에 대한 수요를 이끌겠습니다.</p>
+<p>저에게 인공지능은 저희 제품군의 필수적인 부분입니다. 하니웰은 그것이 자동화 산업이 자율로 옮겨 가는 방식이라 믿습니다. 저희는 1975년부터 자동화를 팔아 왔습니다. 저희 제품군은 점점 더 자율에 가까워지고, 반자율에서 자율로 갑니다. 저희 진전을 재는 가장 좋은 방법은 연간 반복 매출 성장을 보는 것입니다. 다른 지표를 드릴 수 없습니다. 다른 제품에 다 묶여 들어가기 때문입니다. 그것이 직접적인 척도입니다. 그래서 저희가 하니웰 포지의 연간 반복 매출 성장을 주기적으로 알려 드리는 것입니다.</p>
+<p>앤드루 부스카글리아: 예. 아주 좋습니다. 정말 고맙습니다, 비말.</p>
+<p>비말 카푸르: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 여러분, 이것으로 질의응답을 마치겠습니다. 마무리 말씀을 위해 카푸르 님께 넘기겠습니다.</p>
+<p>비말 카푸르: 사회자님, 정말 고맙습니다. 강한 2분기 실적을 내 주신 주주와 고객, 그리고 세계 곳곳의 모든 하니웰 테크놀로지스 미래 설계자들께 감사드리고 싶습니다. 저희는 앞으로의 길에 자신이 있으며, 앞으로 여러 달 동안 진전을 나누기를 기대합니다. 여러분 모두 즐겁고 편안한 여름 보내시기를 바랍니다. 오늘 함께해 주셔서 정말 고맙습니다. 남은 하루도 좋으시기를 바랍니다.</p>
+<p>사회자: 고맙습니다. 이것으로 오늘 컨퍼런스콜을 마칩니다. 이제 연결을 끊으셔도 됩니다. 참여해 주셔서 고맙습니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good morning. Thank you for standing by, and welcome to the Honeywell second quarter 2026 earnings conference call. At this time, all participants are in a listen-only mode. After the speaker&#x27;s presentation, there will be a question and answer session. Please be advised that today&#x27;s call is being recorded. I would now like to hand the call over to Mark Macaluso, Senior Vice President of Investor Relations. Please go ahead.
+
+Mark Macaluso: Thank you. Good morning, and welcome to Honeywell Technologies second quarter 2026 earnings conference call. Joining me today are Honeywell Technologies Chairman and Chief Executive Officer, Vimal Kapur, and Senior Vice President and Chief Financial Officer, Mike Stepniak. This webcast and the presentation materials, including non-GAAP reconciliations, are available on our investor relations website. From time to time, we post new information on the investor relations website that may be of interest or material to our investors. Our discussion today include forward-looking statements that are based on our best view of the world and of our businesses as we see them today and are subject to certain risks and uncertainties, including those described in our recent SEC filings. This morning, we will review financial results for Honeywell Technologies for the second quarter of 2026 and discuss our updated guidance. As always, we&#x27;ll leave time for your questions at the end. I would also like to take a moment to remind our audience that the 2026 results and guidance we will present today exclude results from Honeywell Aerospace following the spin-off on June 29th. Additionally, our guidance reflects both the completion of the Johnson Matthey Catalyst Technologies acquisition as of July 17th, as well as the anticipated closures of the productivity and warehouse divestitures, which we now expect by early August. Pension income and the results of Quantinuum have also been removed from our adjusted results in all prior and future periods. Finally, adjusted EPS for Honeywell Technologies now reflects the impact of the 1-for-2 reverse stock split. You&#x27;ll find a summary of these changes on slide three. With that, it&#x27;s my pleasure to turn the call over to Vimal, who will begin on slide four.
+
+Vimal Kapur: Thank you, Mark. Good morning. The second quarter marked an important milestone for Honeywell Technologies as we began our next chapter as a pure-play automation company. At Investor Day, we laid out our go-forward strategy of growing and monetizing installed base through outcome-based services, software, and new product innovation. We also introduced long-term targets for Honeywell Technologies, which will be our roadmap for the next three-plus years. As you can see, we are laying the foundation today to deliver on our commitments. Our results this quarter have demonstrated the strength of the new Honeywell Technologies portfolio. We delivered 4% organic sales growth driven by continued strength in Building Automation and a better than anticipated performance in both Process Automation and Technology and Industrial Automation businesses. Orders grew 16% organically with broad-based demand across all segments, resulting in 9% increase in ending backlog. Notably, short- cycle orders grew double- digit across all segments. In PAT, orders were up 24% organically, led by roughly 50% orders growth in process technology, providing even greater confidence in their expected second half growth inflection. We also expanded segment margin by 100 basis points, overcoming significant cost inflation headwinds and unfavorable mix through a combination of productivity and volume leverage. This drove earnings in the second quarter above our expectation from early June, with increased confidence heading into the second half of the year. As a result, today, we are raising our full-year outlook for organic growth, segment margin, and adjusted earnings per share. We continue to expect a sharp growth inflection in Process Automation and Technology and continuing momentum in Industrial Automation in the second half of 2026. Combined with the sustained outperformance in Building Automation, we now expect to grow 4%-6% organically in second half of the year, in line with our long-term targets. We&#x27;re also raising our adjusted EPS outlook by $0.10 at the midpoint, which reflects a second quarter outperformance and improved second half outlook that is more than offsetting the loss of income from the earlier than anticipated close of the two divestitures. We also took important action this quarter to strengthen the portfolio to support long-term growth. On the portfolio, we closed the acquisition of Johnson Matthey Catalyst Technologies business on July 17. With this business, we add a differentiated technology portfolio that&#x27;ll expand our installed base and strengthen PAT&#x27;s portfolio across refining, petrochemicals, and renewable fuels. Ken and his leadership team are already fully engaged with our new colleagues, meeting with over 90% of employees globally at key sites in just the first week. They have been involved in all aspects of the transaction and are prepared to hit the ground running to deliver for our customers and our shareowners. I could not be more excited to welcome the JM Catalyst Technologies team to Honeywell Technologies. As part of the final stage of our portfolio transformation, we completed the separation of Honeywell Aerospace and also supported the Quantinuum team in their successful initial public offering in June. On Quantinuum, we expect to provide more color on our plans of our 47% ownership stake by early next year. We remain strong supporters of Raj and his team and are excited to be shareholders in such groundbreaking quantum computing company. Thanks to the great work of our team, we also now expect to close the divestitures of both Productivity Solutions and Services and Warehouse and Workflow Solutions business by early August. This is approximately two months ahead of our initial planning assumption, which has reduced our 2026 revenue expectation by approximately $400 million. We&#x27;re also confident this will drive greater focus and further simplification of Industrial Automation portfolio, which is already beginning to see improved financial performance. We wish both these businesses and their team continued success as they embark upon next chapter. Our transformed and simplified portfolio is well-positioned to outperform with momentum in both long-term and short-cycle orders, ramping activity in pipeline, and meaningful macro tailwinds for the next several years. Let&#x27;s turn to slide five to recap our recent Investor Day, where I had the pleasure of spending time with many of you in New York City last month. On June 11th, we hosted investors, sell-side analysts, media, and others at our Investor Day for the new Honeywell Technologies. We kicked off the day laying out our revamp and focus strategy that will drive value-enhancing solution for customers and drive out performance in our focus markets. Each business leader walked through their differentiated offering, connected strategy, growth framework, and three-year targets. Guests also heard directly from our leading customers and partners, including Exxon, Dangote, Google, Equinix, Duke Energy, and others about the differentiated outcome we are delivering and the long-standing relationship we have built over many decades. My team and I are highly confident in our ability to deliver on our three-year commitments. We have a strong position in key end markets, differentiated technologies, a global footprint, and a clear competitive advantage in high-growth verticals. Our team is comprised of Honeywell veterans, talented new additions, and even some folks that rejoined us after successful careers elsewhere. All of this, coupled with a proven Honeywell Technologies Accelerator operating system, positions us for a new chapter of growth and profitability as Honeywell Technologies. The event concluded with us delivering our new three-year target, which you can see on slide six. Over the last three years, we transformed our portfolio through acquisitions, spin-offs, and divestitures into a pure-play automation company focused on innovating in mission-critical environments where uptime, safety, productivity, and efficiency are paramount. This has set us up to deliver on these commitments. Our strategy focuses on two key pillars, growing our install base, and then monetizing this vast install base through innovative software, services, and outcome-based solutions. While maintaining our leading position in core verticals, we are also increasing our exposure to higher growth verticals like data centers, LNG, grid infrastructure, and life sciences as examples, which are all linked to compelling mega trends. Our projected top-line growth and margin expansion is also underpinned by more meaningful shift towards services and software, annual recurring revenue. On margin, we have over 200 basis points of margin expansion coming quickly from stranded cost removal, portfolio actions in Industrial Automation, and benefit of aerospace trademark agreement. On top of that, we expect to drive 60 basis points a year of operational margin expansion through price, improving mix, new product introduction, and productivity. As you heard from our CFO in June, we are confident that the 24% target is achievable and provides meaningful upside as we execute our strategy. Collectively, this will drive approximately $12 of adjusted EPS, representing more than 10% growth annually. The important point here is that we will generate these returns right out of the gate given all the actions we took to prepare the organization ahead of aerospace spin. And finally, on cash, we expect to improve our conversion to over 90% and have line of sight already in the second half of this year to hitting 95%. I want to talk more about acquisition of Johnson Matthey Catalyst Technologies business, which will become part of our Process Automation and Technology segment. This addition to Process Technology will unlock strategic growth by increasing our existing install base and creating a more integrated offering across Catalyst and Process Technology. It also expand Honeywell UOP&#x27;s capability across refining petrochemicals and renewable fuels with complementary offerings and capability, which you can see on slide seven. What makes this acquisition specifically attractive is its strategic fit with our existing business. We are already on many of the same customer with complementary process units, and the business perfectly aligns to our core verticals. The acquisition also enhances our end-to-end solutions by combining Catalyst Process Technology and digital capabilities powered by Honeywell Technologies Forge. We have clear visibility to both commercial and cost synergies and our long-term outlook for this business as part of Honeywell Technologies has not changed. Let&#x27;s now turn to slide eight to discuss our order strength in each business. As you can see, our orders growth has been accelerating across the company, driven by strong demand generation, NPI, and continued share gains. This resulted in 16% organic orders growth in second quarter, with broad-based growth across all short-cycle businesses, driving considerable momentum on the LTM basis as a result. PA&amp;T had incredibly strong quarters of orders growing nearly 25%, leading to a book-to-bill for PA&amp;T above 1.2. Our refreshed portfolio with the addition of Johnson Matthey Catalyst Technologies business is set up well to benefit from an energy upcycle, particularly as customer CapEx forecasts support the ongoing transition to LNG and renewable fuel as priority. Strength across both long and short- cycle orders growth, including increased pipeline activity from refurbishment, rebuilds, and mid-lease, will provide meaningful macro tailwinds for the next several years. In Industrial Automation, we saw strong demand across Europe, Middle East, and China. For the core business that remains after the divestitures, order grew 11% or 7% sequentially, with sensing and industrial measurement orders up over 20%. Pete and his team continue to execute the turnaround strategy in IA to win back share and grow the core business. Finally, in Building Automation, the team continues to drive innovative NPI that is driving share gain, while growing our position in a high-growth vertical. This quarter, we drove over 50% orders growth and 30% organic sales growth in high-growth verticals while maintaining our strong position in the core with approximately 30% orders growth in our fire business. Orders in Middle East grew over 50% this quarter by our Process Technology business. Regarding the conflict, we are assuming the situation remain as it is today with no improvement from the current tension, but also no significant escalation in the war or further disruption to the supply chain. This is, of course, a very fluid situation, but our teams in the region have done a tremendous job minimizing impact to our business while ensuring our employees are safe and we&#x27;re able to continue to support our customers. Finally, book-to-bill for the total company was 1.1, and our ending backlog was up 9%. This and continued momentum we see in all segment supports 4%-6% growth outlook in the second half and over medium term. It&#x27;s been our pleasure speaking with you this morning, and let me now turn it over to Mike to discuss our second quarter results and 2026 outlook in more detail.
+
+Mike Stepniak: Thank you, Vimal, and good morning. In the second quarter, Honeywell Technologies delivered strong results that surpassed our expectations. Sales grew 4% organically, led by continued momentum in Building Automation and stronger than anticipated growth in Industrial Automation. Process Automation Technology sales decreased 1% organically, but we&#x27;re still materially ahead of our original outlook for the quarter. On a segment basis, Building Automation delivered 9% organic growth, driven by double-digit growth in products and continued strength in solutions. The teams drove double-digit growth in the fire and services businesses, respectively, and we saw strength in all regions led by Asia Pacific, Middle East, and Americas. All in, another strong quarter from Billal and the Building Automation team. Industrial Automation sales were up 4% in the second quarter, exceeding our expectations led by strength in solutions. Products grew slightly with continued momentum in sensing and industrial measurement, partially offset by utilities. The core Industrial Automation business, excluding planned divestiture, grew 2% organically in the second quarter. Process Automation Technology sales declined just 1% organically in the second quarter. Ahead of our prior expectations, as the upcycle in energy end markets and activity in global projects begin to materialize. Projects grew 5%, driven by strength in gas, LNG, and petrochemicals. This strength was offset by a 6% decline in aftermarket, due primarily to a tough prior year comparison from a large catalyst shipment in the second quarter of 2025. Consistent with our messaging at the Investor Day, we expect a sharp inflection in growth in Process Automation Technology beginning in the third quarter, led by process technology and driven by backlog conversion and much stronger catalyst shipments. On profitability, segment profit increased 9%, while segment margin expanded 100 basis points to 19%, with strong margin expansion in Building Automation and Industrial Automation. In addition to ongoing volume leverage and productivity actions, stranded cost removal continues to track ahead of plan. Building Automation segment margin expanded 90 basis points to 27.1% on volume leverage and price, which was partially offset by inflation. Segment margin in Industrial Automation also expanded 90 basis points to 17.2% as pricing and productivity action more than offset inflation and unfavorable mix. In Process Automation Technology segment, margin contracted 180 basis points to 22.1%, largely driven by unfavorable mix from lower catalyst volumes as expected. This, however, was also ahead of our original margin outlook for the quarter. Adjusted earnings per share of $1.95 was up 10%, driven primarily by higher segment profit. We drove lower net interest expense stemming from debt paydown, which was partially offset by higher reposition costs. As we previewed in the first quarter, a higher adjusted effective tax rate drove a $0.16 headwind, which we overcame with stronger operational performance. You will find additional information on the segment performance in the appendix of our presentation. Rounding out the results, free cash flow grew considerably this quarter, both year-over-year and sequentially to roughly $500 million . This was principally driven by higher income as well as improvements in working capital, which more than offset ongoing collection headwinds in the Middle East. This quarter, we deployed $1 billion of capital through roughly $800 million of dividends and roughly $200 million in high-value capital expenditures. Year to date, we have deployed over $2.8 billion in capital to repurchase our own shares, pay dividends, and invest in future growth. Let&#x27;s now move to slide 10 to quickly discuss the second quarter adjusted EPS bridge. As you can see, we delivered high-quality results in the second quarter. Strong segment profit growth, including elimination of stranded costs, lower below-the-line expenses due to interest expense, and lower share count allowed us to overcome the higher tax rate. Excluding the tax headwind, earnings would have been up 20%. Let&#x27;s turn to slide 11 to discuss our updated 2026 guidance. Today, we&#x27;re increasing our organic sales growth outlook to 3%-4% for the year, up from previous guidance of 2%-3%, and now expect the second half to grow 4%-6% versus 3%-5% previously. Building Automation continues to execute well, leading to a mid-single-digit plus organic growth outlook, supported by incredibly strong orders growth in the second quarter, particularly in our focus verticals, including healthcare, hospitality, and data centers. We expect Process Automation and Technology growth to accelerate to high single digits in the second half as global energy projects resume, backlog conversion ramps, and catalyst shipment volumes increase significantly. Finally, Industrial Automation growth will continue in the second half, driven by resilient short-cycle demand for industrial measurement and sensing, continued growth in Europe and China, and strengthening Americas demand. As a result of the momentum in Process Automation and Technology and Industrial Automation, we&#x27;re increasing our full-year organic growth expectations for both businesses from roughly flat to up low single digits for the full year and meaningful improvement from our original expectations coming into the year. We now expect full-year segment margin expansion of 250-290 basis points, up 25 basis points at the midpoint from the previous guidance. This reflects the outperformance in the second quarter in Process Automation and Technology and Industrial Automation, significant progress on stranded cost elimination, and accretion related to the accelerated timing of PSS and WWS divestitures. Importantly, we expect Honeywell Technologies will exit the year above 22% segment margin. We now expect full-year adjusted earnings per share of $8.20 at the midpoint, or up approximately 27% versus prior year, and up from our previous midpoint of $8.10. Finally, we continue to expect free cash flow of roughly $2 billion in 2026, with the majority of this coming in during the second half and approximately 95% conversion rate. You can find additional information on 2026 outlook in appendix of our presentation, which includes estimates for corporate and other below-the-line items. On page 12, you will find the bridge from our June 8th guidance call to today&#x27;s update. As you can see, we expect full-year adjusted earnings per share will be $8.20 at the midpoint, up from our previous midpoint of $8.10. Let me now turn the call back to Vimal to wrap up before Q&amp;A.
+
+Vimal Kapur: Thanks, Mike. We are pleased with Honeywell Technologies&#x27; second quarter results, which enabled us to increase our 2026 outlooks across all key metrics. We successfully navigated an uncertain geopolitical backdrop with the strength of our resilient business model and the rigor of our Honeywell Technologies&#x27; Accelerator operating system. With our portfolio transformation complete, our simplified pure-play automation portfolio is well-positioned to benefit from long-term macro tailwinds, including the proliferation of AI, increasing global energy demand, and an aging population, and increased consumption. This, combined with our focus on increasing exposure on high-growth verticals, driving annual recurring revenue growth from outcome-based services and software, and maintaining our innovation engine, will enable us to achieve double-digit annual adjusted EPS growth at greater than 90% free cash flow conversion. We hit our three-year targets for this new business. I look forward to updating you on our progress to achieving them in coming quarters. Today is only the beginning of that journey. I&#x27;m pleased with how we have started, but we have considerably more work and opportunity ahead of us. With that, Mark, let&#x27;s take the questions.
+
+Mark Macaluso: Vimal, Mike, and I are now available to answer your questions. We kindly ask that you please be mindful of others in the queue by asking only one question and one related follow-up. Operator, please open the line for Q&amp;A.
+
+Operator: Thank you. As a reminder, if you&#x27;d like to join the question queue, please press star one on your telephone keypad. Our first question comes from the line of Deane Dray with RBC Capital Markets. Please proceed with your question.
+
+Deane Dray: Thank you. Good morning, everyone, just like to say congrats to Vimal and the whole leadership team on the successful spins. You got them all done on time. It was well communicated, I do like seeing that boost to guidance here right out of the block. Congrats.
+
+Vimal Kapur: Thank you.
+
+Mike Stepniak: Thank you, Deane.
+
+Deane Dray: Hey, since it is so topical, I&#x27;d like to circle back on the Middle East impacts. You still had double-digit orders, you still have got momentum there. I&#x27;m interested about the idea that you&#x27;ve got some collection issues. Is there any risk of force majeure here, any kind of disruptions like that?
+
+Vimal Kapur: I would say, Deane, the Middle East is, the way we have guided the second half, it is the normal which exists today, as we said in our prepared remarks. How things have shaped up over the last four or five months. We have understood the dynamics on the ground. We did lose some revenue in Q1 and Q2 as we had guided. Now we are assuming our future state is built upon how the conditions prevail today, unless things change dramatically. To your question, we observed some collection issues in pockets. They are modest, they are not material. We have taken a prudent decision to address the customer set where we have limited risk. We don&#x27;t have any risk to a point of any major disputes and things of that nature. We think business is in good shape. As an example, 50% orders growth in Q2, primarily driven by a few big deals in our process technology business. In a refurbishment which are occurring there, that certainly is providing us some tailwinds. Overall, we believe that we are well-positioned. As this region invests more, as the things settle mostly in transportation and logistics-related investments, and some resiliency will benefit from that.
+
+Mike Stepniak: Deane, I might just add that majority of our collection issues happened in March and April in Middle East. That started to normalize. We still expect the revenue in Middle East to be about high single digits this year, and orders should be about 40%. We look really forward to seeing Middle East perform in the second half and next year.
+
+Deane Dray: Good to hear. Just as a follow-up, and congrats on getting the Johnson Matthey deal closed. Can you talk about the implications? You did renegotiate a lower price. What were the circumstances there, and the conditions that you got the lower price, and what are the near-term plans for integration?
+
+Vimal Kapur: Yeah. We are excited about having this business, the business is really built upon our fundamental belief that the world needs more energy and energy mix will change. Those are the fundamental principles. That was the reason behind doing two acquisition in LNG, the reason behind doing the JMX acquisition, primarily, we believe that the world will need more investment in petrochemicals and renewable fuels, the JM acquisition strengthens our portfolio around that. We also get more install base, our ability to serve it. The negotiations are just part of the normal course in my view, as any deal transaction occurs. There are a few milestones, depending on how the business was trended, we worked with our counterparty to look at how we should value the business. I don&#x27;t want to dwell a lot upon that, we remain excited about how we got the deal done at about 13 x EBITDA with cost synergies, no sales synergies. You will agree with me that we have acquired this business for commercial synergies at the heart of it. We are not going to count on that in our early innings, we&#x27;ll build upon it.
+
+Mike Stepniak: I would just add that just I think we got the business at the bottom, I would say that the second half looks good. Even in our own catalyst business, the second half is sequentially versus first half up 25%-30%. We look forward to getting our hands on this business.
+
+Vimal Kapur: Deane, congratulations on retirement and you should have good next innings and we will stay connected.
+
+Deane Dray: Appreciate it. Wish you all the best. Thank you.
+
+Mike Stepniak: Thanks, Deane.
+
+Vimal Kapur: Thank you.
+
+Operator: Thank you. Our next question comes from the line of Nigel Coe with Wolfe Research. Please proceed with your question.
+
+Nigel Coe: Thanks. Good morning, everyone. Thanks for the question. Mike, it&#x27;s obviously good news to see the guidance increasing. You did indicate in June that there was scope for upside, but I&#x27;m curious if there&#x27;s anything you saw in June, July to give you more confidence, just any color in terms of how we exited 2Q into 3Q on the end markets. Then within that discussion, maybe just touch on IA. It sounds like the upside came outside the U.S. I&#x27;d be curious if you&#x27;re seeing any momentum in the U.S.
+
+Mike Stepniak: Sure. Look, I would say as just launching the new company here today, what we saw in the second quarter, we feel extremely, I would say, confident in the second half. As you saw, orders across the board were strong. Every business printed double-digit short- cycle orders in the second quarter, which gives us a lot of confidence in the third quarter and the fourth quarter. For IA, I would say the growth and the strength is broad-based, including in China and Europe. U.S. is recovering nicely as well, and the business benefiting from onshoring. I would say across the board, we see a really good outlook for the second half. We raised the guidance, as you saw, I also think there is more room as we&#x27;re going to go into the third quarter and fourth quarter to beat even the raised guidance.
+
+Vimal Kapur: Only thing I&#x27;ll add, Nigel, is that I think Pete and his team are executing quicker than we anticipated how the business recovery will occur. As we reported, the orders growth for Industrial Automation business is about 10%, which just signals our performance in the second half. We have the right momentum, and that was the reason behind raising the guide of the business to low single digit in the second half.
+
+Mike Stepniak: I&#x27;m confident that Pete will deliver a 22% margin rate in the fourth quarter. The team&#x27;s worked on it for a long time, and we have a really good line of sight here.
+
+Nigel Coe: Mike, that&#x27;s a great segue to my follow-up, which is the two points of sequential acceleration or sorry, two points of expansion in segment margin from 3Q to 4Q . There&#x27;s a lot going on here with portfolio, the sale of the warehouse PSS businesses, and then sort of costs tapering off in the back half of the year. I&#x27;m just wondering if you may just unpack that two points of expansion from 3Q to 4Q for us.
+
+Mark Macaluso: Yeah, sure. Nigel, it&#x27;s Mark, how are you? Just a couple of things. I think it&#x27;s pretty broad-based. I mean, BA continues to drive strong volume leverage and productivity. They&#x27;ll reach their forecast, they&#x27;ll be up. As Mike mentioned, IA continues to take a considerable step up, including in four Q. PA&amp;T will continue to get better, particularly as the growth resumes, and then also we start to see a little bit more mix towards catalyst. I would say, broadly speaking, it&#x27;s really in all segments, but just quarter to quarter, probably the largest increase in IA.
+
+Vimal Kapur: I would just add that, we talked about it, I think at the initial of the year and then the investor day, about half of the margin expansion is operational and half of it is, I would say, structural given the portfolio actions. As we stand today, I see the team is driving operationally 100, 120 basis points of margin expansion.
+
+Nigel Coe: That&#x27;s great. Thank you.
+
+Vimal Kapur: Thank you, Nigel.
+
+Operator: Thank you. Our next question comes from the line of Scott Davis with Melius Research. Please proceed with your question. Mr. Davis, your line is live.
+
+Scott Davis: Oh, I was on mute. My apologies. Anyways, I&#x27;ll start over again. Good morning.
+
+Vimal Kapur: Good morning, Scott.
+
+Scott Davis: Over the goal line, I will also echo congrats to Deane. We&#x27;ll miss having Deane around. He&#x27;s been a great colleague for a lot of years, so we&#x27;ll miss him, too. Guys, a couple just smaller things here. One, when you look at your M&amp;A pipeline, is it kind of evenly split between your segments? Are there particular segments where you think you&#x27;re more likely to over-index? Just a little bit color there, please.
+
+Vimal Kapur: Scott, I would say think of M&amp;A in three distinct categories, how we are looking at it. The highest priority is strengthening our Industrial Automation sensing and measurement portfolio. Ian and Pete are looking at variety of options. That remains our first priority or our priority number 1. Second bucket is, as we are thinking about accelerating our business in some of the higher growth verticals, whose impact we are can clearly see in our orders growth rate. We are getting more and more convicted that&#x27;s the right strategy for Honeywell. How can we add some portfolio additions in some of these end markets to further accelerate our growth? We have identified those eight high growth markets. Looking at M&amp;A opportunity. In the end, we like acquire a product line only, like we acquired two businesses in LNG, for example. What can we do more on same lines in verticals like hospitality and semiconductor, microgrid, et cetera, so they&#x27;re broad-based. Finally, tuck-in acquisition on the tech side, we always have looked at the frontier technologies, few in fire detection, few on cybersecurity. We&#x27;ll keep looking at, keep an eye on those. Those are much smaller, of course. They do propel our organic growth.
+
+Scott Davis: Okay. That&#x27;s helpful. Guys, could you just help us kind of size or at least help us understand the opportunity within the data center? I mean, it&#x27;s pretty easy to picture the fire and security stuff, can you walk us through kind of the longer list of SKUs and opportunity that you have there?
+
+Vimal Kapur: Yeah. I would say we are looking at data center in two dimensions. One is the growth beyond U.S. That we can clearly observe the build out of data center has now grown beyond U.S., across Europe, across Asia, and we have a better position as a company globally given Honeywell&#x27;s brand and participation globally. That certainly is a tailwind for us. Certainly that&#x27;s benefiting us. We are also observing now more data centers putting on-site power generation, which allows our Process Automation business to participate in data centers to automate the utilities and energy storage on location, the gas coming in there for pipeline for those power plants. We can clearly see that as a new business opportunity. None of that is into our orders even yet, we have multiple proposals by Process Automation team, apart from the Building Automation, which you mentioned very correctly, has benefited a lot from fire detection, security, and building management system, which goes into data center. Finally, I would also say the third leg for the stool for Honeywell emerging longer term is liquid cooling. Sensing required in liquid cooling is a good play for us. Our sensors are required as a critical input for liquid cooling. All those OEs are actively working with us to develop new strategies on how they&#x27;re going to execute the liquid cooling. All things being equal, we will continue to expand our play in data center from almost, I think three, four years back to that&#x27;s 5% of the Building Automation business, I expect that we&#x27;ll be at a higher number across Honeywell as the time progresses.
+
+Scott Davis: That&#x27;s great. Thank you. Best of luck, guys.
+
+Mike Stepniak: Thank you.
+
+Mark Macaluso: Thank you, Scott.
+
+Vimal Kapur: Thank you.
+
+Operator: Thank you. Our next question comes from the line of Andrew Obin with Bank of America. Please proceed with your question.
+
+Andrew Obin: Yes, good morning. Congratulations.
+
+Mike Stepniak: Morning.
+
+Vimal Kapur: Morning.
+
+Andrew Obin: Just a question. Did I hear right? I apologize, you mentioned 40% order growth. What was that number related to? Was that on Process Automation in the second half, or was it a refer? I apologize.
+
+Vimal Kapur: No. I think what I said on the catalyst, the second half versus first half should be up 25%-30% on that framework. Our orders for the quarter were up 16%.
+
+Andrew Obin: Okay. Apologies.
+
+Vimal Kapur: And the-
+
+Andrew Obin: Can you talk about Yep, sorry.
+
+Vimal Kapur: No, I was just going to the orders in Process Automation and Technology were up 24% for the quarter.
+
+Andrew Obin: Okay. Thanks so much. You sort of alluded to seeing orders in Process Automation related to the Middle East, outside of the Middle East. Can you just talk about this trend? What exactly are you seeing? Are people trying to de-risk the exposure to the Middle East, and how soon can you see that show up, A, in orders and, B, in your actual work? Thank you.
+
+Vimal Kapur: Yeah. Andrew, the strength in orders for second quarter in Process Automation and Technology, the biggest enabler was LNG demand globally, U.S., of course, being the big one, but also outside U.S. Some of the big deals in LNG is a big driver for orders growth in the process segment. To your question, where do we see diversification of investment beyond Middle East due to the conflict? Answer is yes. We absolutely are seeing projects coming in. We have large project in Africa we are actively working. Some of it has been booked. Some booking will occur in the technology side of the process business. We see investments there. We also see investments happening in Asia for the downstream refining petrochemical side because, I think as we all observed, there was a very high price for fuels, 200%, 300% cost up for diesel and jet fuel. There are customers and countries looking at more domestic production for fuels as well as downstream petrochemical products there. Overall, the process market will see more capital investment to de-risk the Middle East conflict situation. That&#x27;s our forecast.
+
+Andrew Obin: Thank you so much. Maybe, can you talk about Industrial Automation? Just maybe you can give some KPIs on improving performance, I don&#x27;t know, sort of on time delivery. Anything you want to share, how you&#x27;re moving along in improving execution in this segment, driving this improvement. Thank you.
+
+Vimal Kapur: Yes. I would say that, the KPIs we are looking at it is, first of course, how our delivery performance is improving. It&#x27;s very channel-driven business. The sensitivity to the delivery performance is high. We&#x27;re working towards high 80% performance as we progress through the course of the year, and that&#x27;s our trend line. Pete mentioning the call at start of the year, we were in mid-40s, and we are trending from 40 towards 80, as we speak at this point of time. The other critical KPI for us is performance on new products. We have launched several new products end of last year, early this year, and they are becoming enabler for our growth as evidenced by our orders growth rate of 10% in Q2. We do expect continued strength in our orders rate in the segment for the second half of the year. The actions we are taking on innovation, on operational performance is the foundation of how this business is going to turn around. We expect the improvement trend will continue from no growth to low single-digit growth to, at some point, we&#x27;ll turn the business into a mid-single digit growth.
+
+Andrew Obin: Thanks so much. This is great.
+
+Mike Stepniak: Thank you. Thanks, Andrew.
+
+Vimal Kapur: Thank you.
+
+Operator: Thank you. Our next question comes from line of Nicole DeBlase with Deutsche Bank. Please proceed with your question.
+
+Nicole DeBlase: Yeah, thanks. Good morning, guys.
+
+Vimal Kapur: Morning.
+
+Mike Stepniak: Morning.
+
+Nicole DeBlase: Just wanted to ask on BA continues to show really nice high single-digit growth and orders up 13% in 2Q. It just feels to me that that high single digits should be sustainable into the second half, keeping all of that in mind. Would you disagree with that for any reason? Why wouldn&#x27;t this, if orders continue to hold up, why couldn&#x27;t we see high single-digit growth proceed into 2027?
+
+Vimal Kapur: Yeah, Nicole, the evidence suggests you&#x27;re right. Seven quarters in a row, high single, why it should become more single? There is no real logic. As being a new company, we are printing our new forecast. Obviously our aspiration is meet or beat it, so there&#x27;s a level of prudence which we have used in our guide. Fundamentally, the strategy of the business is pivot towards high- growth verticals. We clearly see tailwinds in data center, hospitality and healthcare. They are certainly driving a lot more orders growth and pivoting towards more and more acceleration of base business on the strength of new products. In fact, we&#x27;re going to launch even more new products as we progress in the second half. Yeah, fundamentally, there is no logic, but we are always cautious given competition can respond to some of our actions over the last two years, and we need to be cautious. I remain optimistic to surprise everybody on the performance of the business in the second half.
+
+Nicole DeBlase: Awesome. Thanks, Vimal. We all love beats and raises. Okay. I guess maybe on stranded costs. You guys referred to making more progress than expected. Can you just put a finer point on that with respect to any changes in the stranded cost reduction timeline versus what we got at the investor day or in the periods before? Thank you.
+
+Mike Stepniak: Stranded cost is progressing extremely well. At the investor day, I think we said something around $85 million of stranded cost at the year-end. This is about $20 million better right now. We should enter 2027 with about $60 million-$65 million of stranded cost that we&#x27;ll proceed to eliminate early next year. It&#x27;s a good story. It&#x27;s incrementally better, about $20 million to what we talked about.
+
+Nicole DeBlase: Thanks, Mike. I&#x27;ll pass it on.
+
+Mike Stepniak: Thank you.
+
+Operator: Thank you. Our next question comes from the line of Jeff Sprague with Vertical Research Partners. Please proceed with your question.
+
+Jeff Sprague: Hey, thanks. Good morning, everyone. Hey, just coming back to Johnson Matthey, Vimal, maybe two questions. One, as you&#x27;ve looked at that business over time, has its sales been relatively synchronous with what goes on at UOP? In other words, I&#x27;m wondering if this is more of the same kind of quarter-to-quarter volatility or, there&#x27;s sort of differences in timing in what they do versus what you do that possibly takes some of this quarterly volatility out of your catalyst sales.
+
+Vimal Kapur: Yeah, I would say that their licensing technologies are different from UOP. That&#x27;s the reason we acquired the business, because of the complementarity of the technology. Given the differences they have, they are more into spaces like hydrogen, methanol, ammonia, where we don&#x27;t have capability. It&#x27;s not one-to-one comparison, because the end market they serve are different from the end markets UOP serve, which is more refining petrochemicals and oil and LNG. Those comps are not comparable. There&#x27;s a variation between that. On the catalyst side, I would say trends are very convergent. Each one of us have product lines and customer base. They&#x27;re not wide differences in the catalyst performance, but the technology licensing, there are differences.
+
+Jeff Sprague: As you noted, you don&#x27;t want to include revenue synergies in your outlook, but maybe just a little color on where you get after those, how quickly you might be able to capture some of those.
+
+Vimal Kapur: Yeah. I think they are driven by the combined offerings of Johnson Matthey and our process technology business solves customer problems better, and that&#x27;s the chart seven if you see in our deck there. We, for example, can combine our capabilities in area like hydrogen, if you see. There is a capability which Johnson Matthey bring in for on-purpose production of hydrogen. We have capability on CO2 elimination in that produces low carbon hydrogen. That&#x27;s an example. There are examples in sustainable aviation fuel, complementary technology on what Johnson Matthey brings on table versus what we build. Combining the two technology improves our proposition. There are similar example on the gas processing side in terms of the core technology which JM CT business brings in versus what bring in. That&#x27;s the whole pieces here, that 1 + 1 here is equal to 4 . Because we are able to build a higher proposition, we will be able to get better win rates in the market, because so far we were not able to do it. They are two different companies. Customers can&#x27;t buy this combined proposition. They have to sign two agreements, which is complicated. Now with a single umbrella and with our reputation in technology licensing business, we expect that to bring synergies. We also expect synergies through two more clear area, which brings Honeywell value proposition. First is connecting Johnson Matthey very large install base and building services and software portfolio. This is our core. We are an automation company, we know how to do it. The second, our Process Automation business will benefit by install base of Johnson Matthey. Understanding that customer relationship where may not be present gives us additional door openers by which we can create opportunity for our Process Automation business. Variety of opportunities there. We&#x27;re extremely excited, and that&#x27;s why I mentioned, Jeff, that even though right now the headline number is 13 x the EBITDA based on 2027 earnings, because that&#x27;s the first year we&#x27;ll fully own the business, but that&#x27;s purely cost synergy based. We haven&#x27;t acquired the business for cost synergies. We have acquired it to add value through sales synergies. I&#x27;m very confident that we are going to print a much better number when we are done with everything in terms of opportunities here.
+
+Jeff Sprague: Great. Thanks for all that additional perspective.
+
+Vimal Kapur: Thank you, Jeff.
+
+Operator: Thank you. Our next question comes from the line of Joe Ritchie with Goldman Sachs. Please proceed with your question.
+
+Joe Ritchie: Hey, guys. Good morning.
+
+Vimal Kapur: Good morning.
+
+Mike Stepniak: Good morning.
+
+Joe Ritchie: Wanted to double-click a little bit on the Middle East. Your orders were up over 50% this quarter. I am just curious, what you are seeing is some of the disruption over there actually helping? Maybe conversely, I know that you guys called out the large catalyst shipment a year ago as a tough comp on the aftermarket business, but aftermarket was down. Are you impacted at all from an aftermarket perspective in the region? Just any color around both would be helpful.
+
+Vimal Kapur: As I mentioned, Joe, the things are settling. I would say that initial months of the conflict, March, April, was more where we lost revenue. It is like anything new, did not know how to ship, a lot of customer sites were closed, and we were not able to perform our service contracts, et cetera. After losing some revenue in Q1 and Q2, things are normalized, and we don&#x27;t expect. Our current revenue forecast does assume some modest loss of revenue, but not material in bigger scheme of things. As we are observing today, I think the business activity is more resumed to normal. We do see some big orders. That was the reason one of the big deals we got in process technology business was in Middle East for LNG facilities. Their investment cycle back. We also see customers looking at ways and means for improving more resiliency. How can they run their operation in spite of this? What can we do in terms of things like remote operations, more digitization in operations so that they can take countermeasures? Finally, early days, but we clearly see investments in Middle East pivoting towards logistics infrastructure. Pipeline terminals, different way of shipping product as we all read and observe from the media. Clearly there is a direction towards that. All in, I would say, the things have settled. Hopefully no wars happens from where we are today, and we see investment becoming more and more normalized and some large projects coming back into the pipeline.
+
+Joe Ritchie: Got it. That is helpful, Vimal. I guess just maybe a broader question on the guidance, the 4%-6% baked into the second half of the year. Obviously, the trailing 12-month orders up double- digits is very supportive of that guide. It does sound like there is probably maybe some conservatism into the second half as well. I guess the question I have is how much of what you are seeing from an order perspective today is maybe even longer cycle and is already starting to help support a pretty good outlook for 2027 as well?
+
+Mike Stepniak: I would say it&#x27;s both. I think versus what we guided at the Investor Day for 2027 and looking where we entering the second half and how things are progressing, given the strength across the board in the short cycle and then the continued orders on the long- cycle, you&#x27;re right, our 2027 incrementally is looking stronger versus when we talked even last month. We feel really good about the prospects for next year.
+
+Vimal Kapur: What I will add, Joe, is that orders growth is on the strength of our strategy of pivoting more and more towards high- growth verticals, which we talked about during our Investor Day. Building Automation is seeing 13% orders growth in last quarter. A lot of that growth came from data center hospitality and healthcare. Process got a lot of its growth from LNG and low carbon energy or renewable fuels, which we called out as high- growth verticals. In Industrial Automation, we saw a lot of growth in semiconductor fabs. Exactly it&#x27;s not only a narrative, that narrative is turning into actual reality, and we expect to maintain this momentum, which then becomes basis for our second half guide, and then of course, continue that in 2027.
+
+Joe Ritchie: Sounds great. Thanks, guys.
+
+Mike Stepniak: Thank you.
+
+Operator: Thank you. Our next question comes from the line of Andrew Kaplowitz with Citigroup. Please proceed with your question.
+
+Andrew Kaplowitz: Good morning, everyone.
+
+Mike Stepniak: Morning, Andy.
+
+Vimal Kapur: Morning, Andy.
+
+Andrew Kaplowitz: Vimal and Mike, can you comment on price versus cost? As you know, commodity inflation is obviously all over the place, but your margin, you said, is trending a little better than expectation. Let me just talk about what you&#x27;re seeing and what, if any, updated thoughts you have for price versus cost in the second half of 2026.
+
+Mike Stepniak: Sure. I think We talked about it earlier in the year. We thought that inflation was going to be persistent, and that&#x27;s what we continue to see going into the second half. Price was about 3.5%, 3.7% for the second quarter. I think looking at the second half, it will be around 4%, that&#x27;s where we see inflation to be. Essentially, we&#x27;re able to cover inflation with price, but inflation is stubborn. We see a lot of inflation in electronics, memory, obviously copper, and we also see inflation in labor. I think this is the environment we&#x27;re in. We&#x27;ll continue to price at that level and continue to manage things with our customers. Yeah, I would say generally things are very similar to what we assume going into the end of the second quarter. I would say a lot of the margin expansion you see here from us is not really driven by price cost, it&#x27;s really by our productivity stranded cost takeout and teams just being able to get a much better leverage on cost and NPI introductions.
+
+Andrew Kaplowitz: That&#x27;s helpful. Maybe just going back to core Industrial Automation. You mentioned improvement on the product side of the business would lead to growth in the second half, which I think is a bit different from what you recorded in Q2, where solutions led growth. I assume that&#x27;s just continued recovery in short cycle demand that you&#x27;re seeing and maybe NPI self-help tailwind kicking in a little bit more, maybe you could elaborate on that dynamic.
+
+Vimal Kapur: Yeah. The solution side of the business is smaller component, but it&#x27;s growing very nicely for us, and that&#x27;s basically after-market services on our product install base. Specifically, if you look at our gas detection side of the house of the business in Industrial Automation, we have a large install base, and that&#x27;s serviced very well through our traditional way of service contracts and others. That&#x27;s growing extremely well. Certainly on the top-line basis, as Mike mentioned, the pricing has certainly some help given the high inflation prevailing across all segments in Honeywell.
+
+Mark Macaluso: Yeah. Just add also that part of the growth in solutions 2Q was related to Intelligrated.
+
+Vimal Kapur: Yeah, correct.
+
+Mark Macaluso: We have a little bit of that, but obviously won&#x27;t continue post-divestiture. You should think about the core IA business growing sort of in the low single-digit range, call it 2% or so, exiting as a kind of a star path for post-divestiture world.
+
+Andrew Kaplowitz: Helpful, guys.
+
+Vimal Kapur: Thank you.
+
+Operator: Thank you. Our next question comes from the line of Alexander Virgo with Evercore ISI. Please proceed with your question.
+
+Alexander Virgo: Yeah, thanks very much. Good morning. Good morning, gentlemen.
+
+Vimal Kapur: Morning.
+
+Alexander Virgo: Thanks for taking the call. I wondered if you could just elaborate a little bit more on the 15% growth in software ARR. Is there anything in particular driving that strength? A couple of housekeeping questions, if you could. You&#x27;ve raised the guidance on repositioning costs, they were a little bit higher in the quarter than I&#x27;d anticipated. I&#x27;m just wondering if you can give us a sense for what&#x27;s driving that and whether that perhaps brings forward some costs that might otherwise have fallen next year. I wondered if you could just give us a sense of the magnitude of the impact in the quarter from catalyst volumes being down on the margin, the benefit that that would have commensurately in the second half, just to give us a sense. That would be great. Thank you.
+
+Vimal Kapur: Okay. I&#x27;ll answer the first portion on software and hand over to Mike. We do expect our ARR growth to be about 15% for 2026. Of course, the year has six months to go, I can&#x27;t really give you a precise number, we are working towards that goal and won&#x27;t be substantially different towards that. What is driving it is your question. Two things. First is our existing offering is penetrating more. Sell existing offering to more new customers. We&#x27;re seeing a lot of strength data across the board, both on the Building Automation and Process Automation side, because our offerings are getting more and more market acceptance. The second is launching new offerings. We continue to have new offerings on our Forge platform aligned with the customer needs. That continues to create more pipeline so that 2027, we also need to deliver the 15% rubric there. We just need more products towards that. Fundamentally, we remain bullish on performance of our Forge-based strategy, and that becoming an important part of our earnings algorithm moving forward.
+
+Mike Stepniak: On the repositioning, we decided to consolidate footprint within our process business in the 2Q. That&#x27;s why you saw the spike in the repositioning. We&#x27;re estimating repositioning right now for the year around that $100 million- $110 million, I think that&#x27;s what you should see. That repositioning help us to get some benefits in the 2H and next year as far as depreciation and other things as far as how we absorb the footprint from ISC standpoint. Net-net, I think it will be positive. It will be a pretty fairly quick payback for us on this repositioning.
+
+Vimal Kapur: On the question of catalyst, I think the second half volume of catalyst is more normalized versus first half. First half, we had said that right at the earnings guide during January time frame, that we will see pressure on the volumes of catalyst, and it occurred that way. Now we see things normalize like a normal year. The second half volumes are way greater than the first half. On the margin side of catalyst, there are basically two types of catalysts we sell. One in which we compete with the rest of our peers, therefore pricing is on a market line basis. The second type of catalyst where we have unique intellectual property, so our ability to get better margins is more superior than that. In a given quarter, the mix of that really drives the net margin of catalyst. Sometimes you can sell some of the unique IP catalysts a lot more, therefore our margins are very favorable. Sometimes that happens in the front end of the year, and that is not forecastable easily because that&#x27;s driven by the actual consumption based upon the plant conditions. If you run plant really, very hard, you need more catalyst. If you run at a lower capacity, then the catalyst runs longer. There&#x27;s a variability on when that occurs, which creates these variations on the margin and process technology on a quarter-on-quarter basis. On a yearly basis, the margins are very predictable. They are more linear on an annualized basis and less linear within a quarter.
+
+Operator: Thank you. Our next question comes from the line of Chris Snyder with Morgan Stanley. Please proceed with your question.
+
+Chris Snyder: Thank you. I also wanted to ask about the Middle East. I think you guys said the full year up high single digits. I presume the back half is even stronger. I appreciate that activity has stabilized, but the outlook for you guys seems a lot more constructive relative to broader U.S. industrials in the region. I guess my question is there something specific about what you guys are doing there to support volumes? Is there something specific about the products or the markets served that is allowing you guys to show that kind of growth, and still which is a tough situation over there? Thank you.
+
+Vimal Kapur: I think at the heart of it is our portfolio. If you see Honeywell portfolio is big in Building Automation and Process Automation. If you look at Middle East market, that&#x27;s what the market is all about. It&#x27;s a big energy market. We have a leading position with our process technology segment and Process Automation segment. Clearly we serve all countries for that. It&#x27;s a big infrastructure market in which there&#x27;s a build-out of different type of infrastructure, be it hospitality, be it healthcare systems, airports, et cetera, and Building Automation business does extremely well in those circumstances. I think what sets us out is heavily localized model. We are one of the most localized company in Middle East for decades. We did not evacuate even one person during this conflict, not even a single person. All our people are on ground because they&#x27;re all local. We didn&#x27;t have to do any big move out. I think combination of our portfolio, and where customers are investing therefore, and our portfolio is favorable towards that, which will make a distinction between us and other industrials, and our heavily localized footprint puts us in a more favorable position probably compared to our peers.
+
+Chris Snyder: Thank you, Vimal. I really appreciate that. Maybe just following up on M&amp;A, you signaled willingness to do M&amp;A. Is there a balance sheet and maybe bandwidth capacity for deals of material size in the back half of 2026? Or is this more 2027 and beyond, maybe after monetization of Quantinuum just gives you guys even more dry powder? Thank you.
+
+Vimal Kapur: 2026, we are very focused to retire our debt. We have committed that, and we will absolutely execute on it. I would say the M&amp;A activity should be reviewed more in the lens of 2027 onwards. These things take time. We&#x27;re actively working on pipeline. I would say the Honeywell balance sheet of its own have strength for the deal size what we mentioned during Investor Day, $1 billion-$5 billion enterprise value. The Quantinuum demonetization will give us additional tailwind should we need it, and we&#x27;ll plan it appropriately. Overall, we will continue to top grade our portfolio should the right opportunity exist. All our earnings forecast of $12 by 2029 is based upon organic growth. There&#x27;s not even single M&amp;A assumed in that because we all know that&#x27;s unpredictable, and we&#x27;ll see what comes on our way.
+
+Chris Snyder: Thank you, Vimal. Appreciate it.
+
+Vimal Kapur: Thank you.
+
+Operator: Thank you. Our final question comes from line of Andrew Buscaglia with BNP Paribas. Please proceed with your question.
+
+Andrew Buscaglia: Hey, good morning, guys. Thanks for squeezing me in here.
+
+Vimal Kapur: Hey, good morning.
+
+Andrew Buscaglia: Just to follow up on some of the process discussion, it&#x27;s encouraging to see that LNG activity pick up. Could you just reiterate that timeline for conversion of typical LNG projects? Would you say 6- 12 months, or is it multi-year?
+
+Vimal Kapur: Sure. Multi-year, for us to build our proprietary equipment. In LNG, we have little distinction in our business model. Typically, we license our technology and customers will hire an EPC to build their plant. In case of LNG, we don&#x27;t license technology, we give a proprietary equipment, heat exchanger. Typical delivery times are somewhere from two to three years window, depending upon the design. You&#x27;re talking about conversion, if we book something in 2024, they&#x27;re converting today. What we are booking in 2026 will convert 2028. Also don&#x27;t forget, a lot of the revenue recognition is on POC basis, percentage completion. You will do accrue some revenue. It&#x27;s not zero, then large revenue accretion happens merely on a two-year window.
+
+Mike Stepniak: I would just maybe add that we&#x27;re sold out LNG for the next three years.
+
+Vimal Kapur: Three years, yeah. Totally sold out. We have a lot of tailwinds in the business.
+
+Andrew Buscaglia: Yeah. Okay. That&#x27;s about what I figured.
+
+Vimal Kapur: Yeah.
+
+Andrew Buscaglia: Since AI had not come up in the Q&amp;A yet, and everything&#x27;s pretty picked over, I want to ask a high level one that&#x27;s sort of this notion of physical AI driving demand or interest in physical AI. I&#x27;m wondering if you&#x27;re beginning to see that notion of AI driving incremental investments in hardware, to get ahead of customers being able to monetize AI long term. Are you hearing that in your discussions? Are you seeing that, maybe potentially in any of your orders across maybe Industrial Automation? Just maybe if you could talk a little bit high level on what you&#x27;re seeing there.
+
+Vimal Kapur: As I mentioned, when we sell software on our Honeywell Forge platform, that&#x27;s all AI-based offerings. Clearly 15% revenue growth. The base is small, I agree. We are going to inch from about $900 million to a little over $1 billion of ARR in that segment this year, in that offering this year. That does pull in products to a certain degree. That&#x27;s our core strategy. We continue to launch new offerings, and drive demand to our products. To me, AI is integral part of our offering set. Honeywell believes that it&#x27;s how the automation industry will move towards autonomy. Today, we have been selling automation since 1975. Our offerings are becoming more and more autonomous, semi-autonomous to autonomous. The best way to measure our progress is to see our ARR growth. I cannot give you any other indicator because they&#x27;re all wrapped up into other products. That&#x27;s a direct measure. That&#x27;s the reason we are updating you on our ARR growth on the Honeywell Forge on a periodic basis.
+
+Andrew Buscaglia: Yeah. Very good. Thank you very much, Vimal.
+
+Vimal Kapur: Thank you.
+
+Operator: Thank you. Ladies and gentlemen, that concludes our question and answer session. I&#x27;ll turn the floor back to Mr. Kapur for any final comments.
+
+Vimal Kapur: Thank you very much, operator. I would like to thank our share owners, our customers, and all the Honeywell Technologies future shapers around the world for the strong second quarter results you delivered. We are confident on our path ahead and look forward to sharing our ongoing progress in the months to come. I hope all of you have a pleasant and restful summer. Thank you very much for joining us today, and we hope you have a great rest of your day.
+
+Operator: Thank you. This concludes today&#x27;s conference call. You may disconnect your lines at this time. Thank you for your participation.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — HON 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021','FY2022','FY2023','FY2024','FY2025'];
+const QS=['25.2Q','25.3Q','25.4Q','26.1Q','26.2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[34392,35466,33009,34717,37442]},
+    {name:'영업이익',color:PAL[1],data:[7473,7070,6574,7253,7080]},
+    {name:'순이익',color:PAL[4],data:[5542,4966,5658,5705,4729]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[35.9,37.0,37.5,38.5,36.9]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[35.9,37.0,37.5,38.5,36.9]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[21.7,19.9,19.9,20.9,18.9]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[9322,10408,9758,9143,9719]},
+    {name:'영업이익',color:PAL[1],data:[1946,1926,1504,1920,1968]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[39.3,34.1,35.6,38.7,37.6]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[39.3,34.1,35.6,38.7,37.6]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[20.9,18.5,15.4,21.0,20.2]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['중동','공정 자동화·기술','전사','빌딩 자동화','산업 자동화'],
+  legendId:'lg-guide',h:300,unit:'%',
+  series:[
+    {name:'26.2분기 유기적 수주 성장률',color:PAL[0],unit:'%',data:[50,24,16,13,11]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='HON_FY26Q2_20260723_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

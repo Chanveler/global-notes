@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  엔비디아 (NVDA) FY2027 2분기 실적 리뷰 — 2026-08-26 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 메모리 가격 때문에 매출총이익률 전망을 내림 — 75% → 4Q 71~72% 저점
+  · 「메모리 부족은 인공지능 구축 자체가 만든 것」 — 원가 상승을 수요의 증상으로 규정
+  · 한국 두 번 실명 — 삼성전자 쿠리소 최대 20배 · LG·현대자동차그룹 협력
+  · 총매출 $960억(전년 2배 초과) · 4분기 연속 가속 · 3분기 $1,080억 전망
+  · FY2028 +70% 안내 — 수요는 두 배인데 공급 제약. 사상 처음 한 해 앞을 안내
+  · 기가와트당 매출 호퍼 $180억 → 블랙웰 $250억 → 베라 루빈 $400억
+  · ⚠ 전망에 중국 데이터센터 매출 없음 · 프런티어 랩 수요가 내년 사업의 약 1/4
+════════════════════ -->
+<title>엔비디아 (NVDA) FY2027 2분기 실적 리뷰 — 2026-08-26</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">엔비디아</span>
+  <span class="tb-code">NVDA · 나스닥</span>
+  <span class="tb-price">매출 $962억</span>
+  <span class="tb-chg">전년 2배 초과</span>
+  <span class="tb-badge">메모리發 마진 하향</span>
+  <span class="tb-date">발표일 <b>2026-08-26</b> · <b>1월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>엔비디아 (NVDA) FY2027 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+AI 연산 — 「메모리에서 극단적인 가격 상황을 겪고 있습니다」,
+가장 큰 수요자가 메모리 때문에 마진 전망을 내렸음 |
+실적 이벤트 리포트 | 컨퍼런스콜 <b>2026-08-26</b> · <b>1월 결산</b> |
+회계 <b>US-GAAP</b>(이번 분기는 회계·비회계기준 매출총이익률이 같음) · 통화 <b>USD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 메모리가 마진을 눌렀음</span>
+    <span class="badge b-green">매출 전년 2배 초과</span>
+    <span class="badge b-red">매출총이익률 하향</span>
+    <span class="badge b-blue">한국 2회 거명</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li>2분기 총매출 $960억 — 전년 대비 두 배 초과 이며
+            <b>「성장은 네 분기 연속 빨라졌습니다」</b>.
+            <b>매출·영업이익·주당순이익 모두 사상 최고</b></li>
+        <li><b>데이터센터 $890억</b>(직전 분기 +18%) —
+            <b>하이퍼스케일 $490억</b>(+13%) · <b>ACIE $400억</b>(+25% · 전년 +138%)</li>
+        <li><b>매출총이익률 75%</b>(회계·비회계 동일) 이나
+            3분기 74% → 4분기 71~72% 저점 → FY2028 72~73% 로 <b>전망을 내렸음</b>.
+            원인은 <b>메모리 가격</b> 임</li>
+        <li><b>3분기 매출 $1,080억 ±2%</b> 전망 ·
+            <b>FY2028 매출 약 +70%</b> — <b>사상 처음으로 한 해 앞을 안내했음</b></li>
+        <li>⚠ <b>「이것은 공급에 제약을 받는 전망입니다」</b> —
+            고객 전망은 두 배인데 공급이 70%까지만 허용</li>
+        <li>기가와트당 매출 기회가 호퍼 $180억 → 블랙웰 $250억 → 베라 루빈 $400억.
+            베라 루빈은 그레이스 블랙웰 울트라 대비 MW당 처리량 30배 · 토큰 원가 35배 낮음</li>
+        <li>AWS 가 200만 개 그래픽처리장치를 추가 배치(이번 분기~FY2029 2분기) ·
+            <b>네오클라우드 설치 용량이 3GW → 8GW</b>(2025년 말 → 2026년 말)</li>
+        <li>⚠ <b>전망에 중국 데이터센터 매출이 없음</b> ·
+            2분기 중국 출하는 데이터센터 매출의 <b>1% 미만</b>(호퍼 200)이며 <b>마진에 희석적</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li>메모리 가격이 가장 큰 수요자의 마진 전망을 내렸음 —
+            「저희는 메모리에서 극단적인 가격 상황을 겪고 있습니다.
+            가격 인상의 크기가 저희가 앞서 보던 것을 넘어섰고 내년에는 더 오를 방향입니다.
+            그래서 오늘 저희는 기대치를 다시 잡습니다」.
+            이 코퍼스에서 메모리 원가로 전망 자체를 수정한 가장 큰 회사임</li>
+        <li><b>그런데 원인 진단이 메모리 회사에 유리한 쪽임</b> —
+            「오늘의 메모리 부족은 상당 부분 인공지능 구축 자체가 만들고 있으며,
+            아무 상쇄 이득 없이 그저 원가만 올리는 부품과는 다릅니다.
+            빡빡해진 메모리 공급은 저희 자신의 성장을 이끄는 것과 같은 수요 급등의 증상입니다」.
+            「세 주요 메모리 공급사 모두와 생산능력을 더 늘리기 위해 가까이 일하고 있다」 고 밝혔음</li>
+        <li><b>한국이 두 번 실명으로 거명됐음</b> —
+            ① 「삼성전자는 엔비디아 쿠리소를 써서 계산 리소그래피에서
+            최대 20배 높은 성능을 내고 있으며」
+            ② 「한국의 LG 와 현대자동차그룹은 엔비디아와 손잡고 인공지능을 짓고
+            규모를 키우고 있습니다」</li>
+        <li>⚠ 프런티어 연구소 지원이 내년 사업의 약 4분의 1에 걸림 —
+            <b>이미 $500억 가까이 투자</b> 했고 <b>6개 자본사와 $5,000억 초과 조달 플랫폼</b>.
+            회사도 「일부에서 이를 순환 금융이라고 부르리라는 것도 압니다」 고 인정했음</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2023~FY2026 · 12개월 이동)</h2>
+<p class="sub">1월 결산 · 단위 $백만 · 마진은 원자료에서 직접 계산했음</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">100,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">300,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">400,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="88.17599999999999" y="277.65768" width="34.016" height="18.342319999999972" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="272.65768" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">26,974</text><rect x="126.19199999999998" y="292.20764" width="34.016" height="3.7923599999999738" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="287.20764" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,577</text><rect x="164.20799999999997" y="293.02976" width="34.016" height="2.9702399999999898" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="288.02976" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,368</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="246.57600000000002" y="254.57304" width="34.016" height="41.42696000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="249.57304" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">60,922</text><rect x="284.59200000000004" y="273.57904" width="34.016" height="22.42095999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="268.57904" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">32,972</text><rect x="322.608" y="275.7632" width="34.016" height="20.236800000000017" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="270.7632" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,760</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="404.976" y="207.26204" width="34.016" height="88.73795999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="202.26204" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">130,497</text><rect x="442.992" y="240.61196" width="34.016" height="55.38803999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="235.61196" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">81,453</text><rect x="481.008" y="246.4416" width="34.016" height="49.558400000000006" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="241.4416" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">72,880</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><rect x="563.3760000000001" y="149.16216" width="34.016" height="146.83784" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="144.16216" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">215,938</text><rect x="601.392" y="207.33684" width="34.016" height="88.66316" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="202.33684" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">130,387</text><rect x="639.4080000000001" y="214.35444" width="34.016" height="81.64555999999999" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="209.35444" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">120,067</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><rect x="721.7760000000001" y="89.9804" width="34.016" height="206.0196" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="84.9804" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">302,970</text><rect x="759.792" y="161.64628" width="34.016" height="134.35372" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="156.64628" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">197,579</text><rect x="797.8080000000001" y="164.8416" width="34.016" height="131.1584" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="159.8416" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">192,880</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">20%</text><text x="864" y="164" font-size="11" fill="#fbbf24">40%</text><text x="864" y="96" font-size="11" fill="#fbbf24">60%</text><text x="864" y="28" font-size="11" fill="#fbbf24">80%</text><polyline points="143.2,102.54000000000002 301.6,48.81999999999999 460,41 618.4000000000001,54.26000000000002 776.8000000000001,42.01999999999998" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="102.54000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="48.81999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="41" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="54.26000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="42.01999999999998" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·영업이익·순이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><polyline points="66,90.99000000000001 262,45.16999999999999 458,38.5 654,49.81 850,39.369999999999976" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="90.99000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="45.16999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="38.5" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="49.81" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="39.369999999999976" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,195.97 262,99.10999999999999 458,75.03999999999999 654,80.84 850,66.91999999999999" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="195.97" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="99.10999999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="75.03999999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="80.84" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="66.91999999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>12개월 이동</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>26,974</td><td class="up">60,922</td><td class="up">130,497</td><td class="up">215,938</td><td class="hl up"><b>302,970</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>15,356</td><td class="up">44,301</td><td class="up">97,858</td><td class="up">153,463</td><td class="hl up"><b>226,241</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>5,577</td><td class="up">32,972</td><td class="up">81,453</td><td class="up">130,387</td><td class="hl up"><b>197,579</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>4,368</td><td class="up">29,760</td><td class="up">72,880</td><td class="up">120,067</td><td class="hl up"><b>192,880</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>56.9</td><td class="up">72.7</td><td class="up">75.0</td><td class="dn">71.1</td><td class="hl up"><b>74.7</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>20.7</td><td class="up">54.1</td><td class="up">62.4</td><td class="dn">60.4</td><td class="hl up"><b>65.2</b></td></tr>
+<tr><td>EPS ($)</td><td>0.17</td><td class="up">1.19</td><td class="up">2.94</td><td class="up">4.90</td><td class="hl up"><b>7.91</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>3,808</td><td class="up">27,021</td><td class="up">60,853</td><td class="up">96,676</td><td class="hl up"><b>127,006</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출이 네 해 만에 열한 배가 됐고 12개월 이동으로 $3,030억임.
+  영업이익률이 65.2%로 반도체 업계에서 유례가 없는 수준임.
+  ⚠ 다만 지금 꺾이는 것은 매출총이익률이며 원인이 메모리 원가임.</div>
+<p class="note">⚠ FY2026 매출총이익률 71.1%는 중국향 저마진 출하와 블랙웰 초기 램프의 영향 이며
+  <b>12개월 이동에서 74.7%로 되돌아왔음</b>.
+  회사가 이번에 내린 전망은 그 회복을 다시 되돌리는 것임 —
+  <b>4분기 71~72%</b> 는 FY2026 수준으로 되돌아간다는 뜻임.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 사업 부문</h2>
+<p class="sub">단위 $백만 · FY27.2Q 는 2026년 5~7월</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">90,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">120,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.2Q</text><rect x="88.17599999999999" y="190.04919999999998" width="34.016" height="105.95080000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="185.04919999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">46,743</text><rect x="126.19199999999998" y="231.536" width="34.016" height="64.464" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="226.536" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,440</text><rect x="164.20799999999997" y="236.11013333333332" width="34.016" height="59.88986666666668" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="231.11013333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">26,422</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.3Q</text><rect x="246.57600000000002" y="166.78640000000001" width="34.016" height="129.21359999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="161.78640000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">57,006</text><rect x="284.59200000000004" y="214.37733333333335" width="34.016" height="81.62266666666665" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="209.37733333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">36,010</text><rect x="322.608" y="223.67066666666665" width="34.016" height="72.32933333333335" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="218.67066666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">31,910</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.4Q</text><rect x="404.976" y="141.5788" width="34.016" height="154.4212" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="136.5788" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">68,127</text><rect x="442.992" y="195.58893333333333" width="34.016" height="100.41106666666667" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="190.58893333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">44,299</text><rect x="481.008" y="198.62400000000002" width="34.016" height="97.37599999999998" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="193.62400000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42,960</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.1Q</text><rect x="563.3760000000001" y="111.006" width="34.016" height="184.994" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="106.006" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">81,615</text><rect x="601.392" y="174.65173333333334" width="34.016" height="121.34826666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="169.65173333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">53,536</text><rect x="639.4080000000001" y="163.80573333333334" width="34.016" height="132.19426666666666" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="158.80573333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">58,321</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.2Q</text><rect x="721.7760000000001" y="77.89906666666667" width="34.016" height="218.10093333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="72.89906666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">96,221</text><rect x="759.792" y="151.53626666666668" width="34.016" height="144.46373333333332" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="146.53626666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">63,734</text><rect x="797.8080000000001" y="160.7072" width="34.016" height="135.2928" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="155.7072" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">59,688</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">20%</text><text x="864" y="164" font-size="11" fill="#fbbf24">40%</text><text x="864" y="96" font-size="11" fill="#fbbf24">60%</text><text x="864" y="28" font-size="11" fill="#fbbf24">80%</text><polyline points="143.2,49.84 301.6,46.43999999999997 460,41 618.4000000000001,41.34 776.8000000000001,41" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="49.84" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="46.43999999999997" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="41" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="41.34" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="41" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·영업이익·순이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.2Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.3Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26.4Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.2Q</text><polyline points="66,46.03999999999999 262,43.139999999999986 458,38.5 654,38.78999999999999 850,38.5" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="46.03999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="43.139999999999986" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="38.5" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="38.78999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="38.5" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,79.68 262,72.72 458,67.5 654,65.76000000000002 850,64.02000000000001" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="79.68" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="72.72" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="67.5" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="65.76000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="64.02000000000001" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY26.2Q</th><th>FY26.3Q</th><th>FY26.4Q</th><th>FY27.1Q</th><th>FY27.2Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>46,743</td><td class="up">57,006</td><td class="up">68,127</td><td class="up">81,615</td><td class="hl up"><b>96,221</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>33,853</td><td class="up">41,849</td><td class="up">51,093</td><td class="up">61,157</td><td class="hl up"><b>72,142</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>28,440</td><td class="up">36,010</td><td class="up">44,299</td><td class="up">53,536</td><td class="hl up"><b>63,734</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>26,422</td><td class="up">31,910</td><td class="up">42,960</td><td class="up">58,321</td><td class="hl dn"><b>59,688</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>72.4</td><td class="up">73.4</td><td class="up">75.0</td><td class="dn">74.9</td><td class="hl up"><b>75.0</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>60.8</td><td class="up">63.2</td><td class="up">65.0</td><td class="up">65.6</td><td class="hl up"><b>66.2</b></td></tr>
+<tr><td>EPS ($)</td><td>1.08</td><td class="up">1.30</td><td class="up">1.76</td><td class="up">2.39</td><td class="hl up"><b>2.46</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>13,470</td><td class="up">22,115</td><td class="up">34,904</td><td class="up">48,587</td><td class="hl dn"><b>21,400</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ 잉여현금흐름이 $486억 → $214억으로 절반 밑으로 내려갔음.
+  회사가 원인을 둘로 밝혔음 — <b>재고가 $320억으로 늘었고</b>(베라 루빈 준비),
+  <b>매출채권 회수 기간이 60일로 늘었음</b>(대규모 구매에 연장 결제 조건).</div>
+<p class="note"><b>이익률은 아직 꺾이지 않았음</b> — <b>영업이익률이 다섯 분기 연속 올라 66.2%임</b>.
+  ⚠ 회사가 내린 것은 앞으로의 매출총이익률 전망이며 실적이 아님.
+  <b>주주환원은 사상 최고 $260억</b>(자사주 $200억 + 배당 $60억) 이며
+  <b>연초 이래 잉여현금흐름의 60%를 돌려줬음</b>(계획은 50% 이상).</p>
+
+<h3>사업 부문 · 회사가 밝힌 수치</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th class="rel">2분기 실적과 회사 설명</th></tr></thead>
+<tbody>
+<tr class="hl"><td>하이퍼스케일</td>
+  <td class="rel"><b>$490억</b>(직전 분기 <b>+13%</b>) · 블랙웰이 이끎.
+    「클라우드 업계 수주잔고가 이제 2조 달러를 넘었고, 상위 다섯 하이퍼스케일러의
+    설비투자는 2026년에 8,000억 달러에 가까이, 2027년에 1조 3,000억 달러에 이를 것」.
+    AWS 가 200만 개 그래픽처리장치 추가 배치(이번 분기~FY2029 2분기) + 베라 중앙처리장치</td></tr>
+<tr class="hl"><td>ACIE</td>
+  <td class="rel"><b>$400억</b>(직전 분기 <b>+25%</b> · 전년 <b>+138%</b>) —
+    네오클라우드·일반 기업·주권.
+    「하이퍼스케일러가 아닌 쪽의 성장 … 저희 ACIE 부문이 데이터센터 사업의
+    대략 절반을 차지할 것」 이며 <b>「해마다 100%씩 자라고 있습니다」</b>.
+    <b>네오클라우드 설치 용량 3GW → 8GW</b></td></tr>
+<tr><td>네트워킹</td>
+  <td class="rel">사상 최고 · 직전 분기 <b>+18%</b> ·
+    <b>스펙트럼-X 이더넷이 전년 2.6배</b> ·
+    「세계에서 가장 크고 가장 빠르게 자라는 네트워크 회사」</td></tr>
+<tr><td>중앙처리장치</td>
+  <td class="rel"><b>그레이스 12개월 이동 매출 $50억 초과</b> · <b>베라 양산</b> ·
+    「스펙 벤치마크에서 에이전트형 작업을 1.8배 빠르게 … 와트당 대역폭이 다섯 배」.
+    <b>서버 중앙처리장치 수요 약 $200억</b> 이며 <b>FY2028 매출 두 배 초과 전망</b>.
+    출하처는 OCI · 스페이스X AI · 이번 분기부터 AWS</td></tr>
+<tr><td>그록</td>
+  <td class="rel"><b>그록 3 LPX 첫 랙 규모 LPU 양산</b> ·
+    「차선책 대비 초당 토큰 수가 4배에 가깝습니다」 ·
+    <b>이번 분기 후반 출하, 네비우스가 첫 고객</b>.
+    ⚠ 다만 「세계 데이터센터의 절대다수는 그냥 베라 루빈 NVL72일 것」</td></tr>
+<tr><td>주권</td>
+  <td class="rel">직전 분기 <b>+35%</b> · 전년 <b>세 배 초과</b> ·
+    「한 나라나 지역은 외국 하이퍼스케일러에는 결코 하지 않을 방식으로
+    땅과 전력을 지역 클라우드 협력사에 곧장 배정할 수 있습니다」.
+    「저희는 클라우드를 직접 갖고 있지 않습니다. 저희는 중립적인 협력사입니다」</td></tr>
+<tr><td>일반 기업</td>
+  <td class="rel">12개월 이동 구축형 매출 — <b>자동차 $80억</b> ·
+    <b>금융·제조·헬스케어 합계 $70억</b></td></tr>
+<tr><td>⚠ 중국</td>
+  <td class="rel">⚠ <b>데이터센터 매출의 1% 미만</b>(호퍼 200, 미국 정부 허가) ·
+    「현재의 호퍼 출하는 전사 매출총이익률에 희석적」 ·
+    「저희 앞으로의 전망에 중국 데이터센터 연산 매출은 들어 있지 않습니다」</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 회사의 성장에서 절반이 하이퍼스케일러 밖이라는 것이
+  이번 통화의 구조적 정보임.
+  <b>ACIE 가 전년 +138%</b> 이며 「해마다 100%씩 자라고 데이터센터의 대략 절반을 차지할 것」 임.</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026-08-26 · 젠슨 황 사장 겸 최고경영자 · 콜레트 크레스 총괄 부사장 겸 최고재무책임자 ·
+도시야 하리 투자자관계 총괄 · 애널리스트 8명 (질의응답 전 문항과 축어 전문은 부록)</p>
+
+<h3>메모리 · 마진 전망을 다시 잡은 이유</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>가격 상황</td>
+  <td class="rel">「이미 아시듯 저희는 메모리에서 극단적인 가격 상황을 겪고 있습니다.
+    가격 인상의 크기가 저희가 앞서 보던 것을 넘어섰고 내년에는 더 오를 방향입니다.
+    그래서 오늘 저희는 기대치를 다시 잡습니다」</td></tr>
+<tr class="hl"><td>수정된 마진 경로</td>
+  <td class="rel">3분기 74% ±50bp → 4분기 71~72% 저점 → FY2028 72~73%.
+    <b>「시행한 가격 인상이 1분기에 반영되면서」</b> 회복한다는 구조임 —
+    <b>원가를 판가로 넘기는 계획을 못 박았음</b></td></tr>
+<tr class="hl"><td>원인 진단</td>
+  <td class="rel">「오늘의 메모리 부족은 상당 부분 인공지능 구축 자체가 만들고 있으며,
+    아무 상쇄 이득 없이 그저 원가만 올리는 부품과는 다릅니다.
+    빡빡해진 메모리 공급은 저희 자신의 성장을 이끄는 것과 같은 수요 급등의 증상입니다」.
+    원가 상승을 악재가 아니라 수요의 증거로 규정한 발언임</td></tr>
+<tr class="hl"><td>공급사와의 관계</td>
+  <td class="rel">「저희는 세 주요 메모리 공급사 모두와 오랜 깊은 관계를 갖고 있으며,
+    저희 로드맵이 요구하는 생산능력을 더 늘리기 위해 그들과 가까이 일하고 있습니다」.
+    젠슨 황도 별도로 덧붙였음 — 「오래전에 사람들이 「칩 회사면서 왜 메모리 공급사와
+    일하느냐」고 물었던 것처럼 … 오늘 사람들은 저희가 그토록 상류에서 공급망을 다뤄 온 것이
+    정말 기발했다는 것을 이해합니다」</td></tr>
+<tr><td>⚠ 태도</td>
+  <td class="rel">「이 문제를 열린 질문으로 남겨 두기보다 분명히 말씀드리고 싶습니다」 —
+    <b>선제 공시의 성격임</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 코퍼스에서 메모리 원가로 전망 자체를 수정한 가장 큰 회사임.
+  그런데 <b>진단이 「수요의 증상」</b> 이고 <b>대응이 「판가 인상」</b> 이라
+  메모리 공급사에는 수요 확인 + 전가 확인의 이중 신호임.</div>
+
+<h3>성장의 세 엔진 · 회사의 자기 규정</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>엔진</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr><td>① 모든 모델을 돌림</td>
+  <td class="rel">「엔비디아 구조는 모든 모델을 돌리며 … 하나의 플랫폼이 모든 모델과 작업에
+    두루 쓰입니다. 인공지능의 수명 주기 내내 오래갑니다」.
+    「성능과 두루 쓰임, 오래감의 그 결합이 엔비디아를 생산적이면서 자금을 붙일 수
+    있는 연산 기반으로 만듭니다」</td></tr>
+<tr class="hl"><td>② 기가와트당 매출 확대</td>
+  <td class="rel">호퍼 $180억 → 블랙웰 $250억 → 베라 루빈 $400억.
+    「범용 연산으로 기가와트당 50억 달러나 30억 달러쯤이었다고 하겠습니다 …
+    그다음은 더 높아질 것입니다」.
+    베라 루빈은 그레이스 블랙웰 울트라 대비 MW당 처리량 30배 · 토큰 원가 35배 낮음.
+    「이미 모든 주요 하이퍼스케일러와 인공지능 클라우드, 시스템 제조사로부터 발주를
+    받았으며 … 엔비디아 역사상 가장 빠른 제품 램프가 될 것」</td></tr>
+<tr><td>③ 쿠다 생태계</td>
+  <td class="rel">「하이퍼스케일러 너머에는 인공지능을 들이고 싶어 안달인 거대한 시장이
+    있습니다. 자기 맞춤 반도체를 설계할 뜻이 전혀 없는 고객입니다」.
+    그 시장의 성격 — 「그들은 맞춤 칩을 사지 않습니다. 칩을 하나씩 사지 않습니다.
+    그들에게는 정말로 자기를 위해 지어진 팩토리 플랫폼 전체가 필요합니다」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>⚠ 프런티어 연구소 지원 · 「순환 금융」 논란</h3>
+<ul class="blt">
+<li>⚠ <b>회사가 논란을 먼저 꺼냈음</b> —
+  「저희는 이 지원의 규모를 알고 있고, 일부에서 이를 순환 금융이라고 부르리라는 것도
+  압니다. 저희는 다르게 봅니다」</li>
+<li><b>규모</b> — <b>프런티어 연구소에 $500억 가까이 투자</b>(다만
+  <b>「같은 기간 예상 잉여현금흐름의 작은 부분」</b>) ·
+  6개 자본사(아폴로·블랙록·블랙스톤·브룩필드·골드만삭스·KKR)와 $5,000억 초과 조달 플랫폼</li>
+<li><b>부지</b> — 소프트뱅크 에너지 포츠머스 캠퍼스에서 4.25GW 확보 하고
+  <b>오픈AI 가 사용</b>. <b>세대마다 약 150만 개 그래픽처리장치</b> 이며 <b>20년간 다중 갱신</b>.
+  논리는 「땅과 전력, 건물에 대한 약정은 오래가는 부지를 잡아 두는 것이고,
+  그 안의 엔비디아 연산은 되풀이해서 갱신할 수 있다」</li>
+<li><b>오픈AI 기존·계획 약속이 약 12GW</b> · <b>다른 연구소에 2GW 근접 선별적 신용 보강</b></li>
+<li>⚠ <b>규모의 실체</b> — 「저희 재무상태표를 쓰게 될 인공지능 연구소의 수요가
+  내년 사업의 대략 4분의 1을 보탤 것으로 봅니다」.
+  다만 「남는 연산은 투자적격 고객이나 그런 곳이 뒤를 받치는 고객이 소비할 것」</li>
+<li>네오클라우드에는 수익 배분 구조를 새로 내놓았음 —
+  엔비디아가 「인수 또는 지불」 약정으로 최소 수익 보장을 주고 그 위의 수익을 나눠 받음.
+  「이 모형에서 저희는 두 번 받습니다. 한 번은 하드웨어 판매로, 또 한 번은
+  임대 수익의 몫으로입니다」. ⚠ <b>「저희가 대출을 해 주는 것이 아닙니다」</b></li>
+</ul>
+
+<h3>수요의 구조와 연간 안내의 이유</h3>
+<ul class="blt">
+<li>「사람이 쓰는 것과 견주면 대리자에게 필요한 연산량은 풀려는 문제의 종류에 따라
+  15배에서 100배쯤 될 것입니다」</li>
+<li><b>안내한 이유를 밝혔음</b> —
+  「저희가 하고 싶었던 것은 고객과 주주, 공급망 모두에게 일관되게 말하는 것입니다.
+  모두가 같은 그림을 보게 하는 것입니다 … 모두가 아주 많은 자원을 걸고 있기 때문입니다」.
+  <b>공급망을 향한 주문서 성격의 발언임</b></li>
+<li>⚠ <b>제약은 공급망 전체라고 밝혔음</b> —
+  「저희 공급망 전체가 힘듭니다. 모두가 정말 전력으로 돌리고 있습니다」.
+  ⚠ <b>특정 부품을 순서로 매기지는 않았음</b></li>
+<li><b>땅·전력·건물이 두세 해 앞의 일임</b> —
+  「이제는 기술만 사서 이 기반을 세울 수 없습니다. 땅과 전력, 건물을 확보해야 하는데
+  흔히 두세 해 앞의 일입니다」</li>
+<li><b>회수 기간</b> — 「며칠 전에 투자 자본 회수 기간이 이제 한 해가 안 된다는 이야기를
+  들었는데, 500억 달러짜리 데이터센터를 말하는 것입니다」.
+  ⚠ <b>전언이며 회사 자체 산출이 아님</b></li>
+</ul>
+
+<h3>질의응답 전 문항 · 애널리스트 8명</h3>
+
+<h3>조지프 무어 (모건스탠리)</h3>
+<div class="qa"><div class="q">Q1. <b>+70% 안내의 근거</b> 와, 그동안 하지 않던 연간 전망을 낸 이유. 두 숫자를 가르는 <b>핵심 제약</b> 은.</div>
+<div class="a">(황 CEO) 수요 근거로 「대리자에게 필요한 연산량은 … 15배에서 100배쯤」,
+  그리고 <b>ACIE 가 「해마다 100%씩 자란다」</b>.
+  안내한 이유는 「고객과 주주, 공급망 모두에게 일관되게 말하는 것 … 모두가 같은 그림을
+  보게 하는 것」.
+  ⚠ 「저희 수요는 70%보다 훨씬 크지만, 저희 공급은 70%를 자신 있게 낼 수 있게 해 줍니다」.</div></div>
+
+<h3>C.J. 뮤즈 (캔터 피츠제럴드)</h3>
+<div class="qa"><div class="q">Q2. 에이전트형 인공지능에서 <b>추론 점유율</b> 이 어떻게 바뀌는지, 그록 3 LPX 를 포함해.</div>
+<div class="a">(황 CEO) 수명 주기를 자료 준비 → 사전 학습 → 사후 학습 → 에이전트형 추론 넷으로 갈랐고,
+  「하나의 두루 쓰이는 시스템이 그 사이를 옮겨 갈 수 있게 합니다」.
+  경제 논리는 「600억 달러짜리 투자를 이야기하는 것입니다. 그것을 여러 단계에 걸쳐 쓸 수
+  있는 만큼 … 여러분이 하는 투자는 훨씬 오래 보존되고 쓸모 있고 생산적일 것」.
+  ⚠ 그록의 자리는 「높은 판매 단가의 서비스와 짝지을 수 있습니다 … 다만 세계 데이터센터의
+  절대다수는 그냥 베라 루빈 NVL72일 것」.</div></div>
+
+<h3>스테이시 라스곤 (번스타인 리서치)</h3>
+<div class="qa"><div class="q">Q3. FY2028 +70%가 이전 전망 대비 <b>$2,000억쯤 상향</b> 인데 제품별 기여는. <b>제약이 없다면</b> 얼마인지.</div>
+<div class="a">(황 CEO) ⚠ <b>제품별로 쪼개 주지 않았음</b>.
+  「제약이 없다면 훨씬 높을 것입니다. 저희는 올해 전년 대비 100% 자랐습니다」.
+  대신 구조를 갈랐음 — <b>하이퍼스케일러가 「그림의 절반」</b> 이고 나머지가 ACIE 이며
+  <b>「그 부분은 모두에게 보이지 않습니다」</b>.
+  기가와트당 금액 상승(<b>$180억 → $250억 → $400억</b>)을 성장의 축으로 다시 제시했음.</div></div>
+
+<h3>비벡 아리아 (뱅크오브아메리카 증권)</h3>
+<div class="qa"><div class="q">Q4. 생태계 투자 합계가 <b>$5,000억쯤</b> 인지, FY2028 현금 부분은. 그리고 <b>오픈AI·앤트로픽이 자기 칩을 설계</b> 하는 것을 어떻게 저울질하는지.</div>
+<div class="a">(황 CEO) 차이를 못 박았음 —
+  「이런 여러 XPU 가 한 클라우드나 한 서비스를 위한 추론 특화 칩인 반면,
+  엔비디아는 플랫폼입니다 … 어느 클라우드에서든 쓸 수 있는」.
+  투자에 대해서는 「한 세대에 한 번 오는 기회입니다. 제 유일한 후회는 더 많이,
+  더 일찍 투자하지 않은 것입니다」 이며 <b>「두 회사는 곧 상장할 것으로 보이고」</b>.
+  (크레스 CFO) ⚠ 총액을 확인해 주지 않고 <b>공급 약정</b> 으로 답을 옮겼음 —
+  「그 약정의 가장 큰 부분이 처음 세 해에 있는 것을 보실 수 있고」.</div></div>
+
+<h3>티머시 아르쿠리 (UBS)</h3>
+<div class="qa"><div class="q">Q5. <b>공개 모델의 부상</b> 이 엔비디아에 좋은 것인지 부정적인 것인지.</div>
+<div class="a">(황 CEO) 「거의 모든 공개 모델이 엔비디아에서 돌아간다고 하겠습니다」.
+  논거는 「모든 큰 회사, 모든 나라와 모든 신생 기업은 자기 영역에 특화된, 자기만의
+  인공지능을 지어야 합니다. 공개 모델이 프런티어 수준에 이른 덕에 그들 모두가 그렇게 할 수
+  있게 되었습니다」.
+  사이버보안을 사례로 들며 <b>「공개 모델 없이는 할 수 없었을 일」</b>.
+  결론은 <b>「둘 다 동시에 저희 매출을 밀고 있습니다」</b>.</div></div>
+
+<h3>벤 라이체스 (멜리우스 리서치)</h3>
+<div class="qa"><div class="q">Q6. <b>재귀적 자기 개선과 범용 인공지능</b> 이 진전되면 업계 수요는 어떻게 되는지.</div>
+<div class="a">(황 CEO) <b>「더 꺾여 올라갈 것입니다」</b>.
+  근거는 대리자 수 — 「저희는 직원이 대략 4만 명입니다. 앞으로는 대리자가
+  40만 개, 400만 개가 될 것입니다. 그 대리자는 계속 돌아갑니다」.
+  ⚠ 범용 인공지능 논쟁은 밀어냈음 — 「많은 일에서 저희는 이미 범용 인공지능을 달성했다고
+  할 수 있습니다. 그런 이정표는 이 시점에 별 의미가 없다고 봅니다」.
+  대신 셋을 제시 — 인공지능이 쓸모 있는 일을 함 · 수익 나는 토큰을 만듦 ·
+  연산이 늘면 이익이 늚.</div></div>
+
+<h3>짐 슈나이더 (골드만삭스)</h3>
+<div class="qa"><div class="q">Q7. 가장 심한 <b>제약을 순서로</b> 매겨 달라 — 데이터센터·전력·건물·D램·파운드리 가운데.</div>
+<div class="a">(황 CEO) ⚠ <b>순서를 매기지 않았음</b> —
+  「저희 공급망 전체가 힘듭니다. 모두가 정말 전력으로 돌리고 있습니다」.
+  다만 개선 경로는 밝혔음 — 「어느 한 시점에 한꺼번에 가동되는 것이 아니라 날마다
+  가동될 것입니다. 수율이 나아질 것입니다」.
+  공급망을 향한 메시지도 담았음 — 「모두가 정확히 같은 악보를 보고 있고,
+  큰 숫자를 이야기하는 것이니 저희는 최대한 투명하려고 합니다」.</div></div>
+
+<h3>에런 레이커스 (웰스파고)</h3>
+<div class="qa"><div class="q">Q8. 기가와트당 금액이 <b>$400억 → $600억, $800억</b> 으로 가는지, 생산능력 확대가 선형인지.</div>
+<div class="a">(황 CEO) 방향을 못 박았음 —
+  「완벽한 답은 사실 기가와트당 무한대입니다 … 방향은 그쪽입니다」.
+  이력을 제시 — 범용 연산 $30~50억 → 호퍼 $180억 → 그레이스 블랙웰 $250억 →
+  베라 루빈 $400억 → 그다음은 더 높아질 것.
+  조건은 「생산성이 계속 자라고 오래감과 두루 쓰임이 계속 자라는 한」.
+  ⚠ 생산능력 확대가 선형인지에 대한 직접 답은 주지 않았음.</div></div>
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>메모리 3社</b> <span class="to">· 우호</span> — 가장 큰 수요자가 메모리 가격 인상을 공식 확인했음 — 「 극단적인 가격 상황 … 가격 인상의 크기가 앞서 보던 것을 넘어섰고 내년에는 더 오를 방향입니다 」. 게다가 「 세 주요 메모리 공급사 모두와 … 생산능력을 더 늘리기 위해 가까이 일하고 있습니다 」 이며 증설 요청이 공개된 셈임. ⚠ 다만 엔비디아의 대응이 판가 인상이</li>
+<li><b>삼성전자 (실명)</b> <span class="to">· 확인</span> — 원문 — 「 삼성전자는 엔비디아 쿠리소를 써서 계산 리소그래피에서 최대 20배 높은 성능을 내고 있으며 」. 파운드리 고객이 아니라 자사 팹의 연산 활용 사례로 거명됐음. ⚠ 매출·계약 규모는 밝히지 않았음</li>
+<li><b>LG·현대차 (실명)</b> <span class="to">· 확인</span> — 원문 — 「 한국의 LG 와 현대자동차그룹은 엔비디아와 손잡고 인공지능을 짓고 규모를 키우고 있습니다 」. 주권·지역 인공지능 문단에서 일본 노에트라, 유럽 35대와 나란히 나왔음 — 국가 단위 인공지능 구축의 한국 축으로 분류된 것임. ⚠ 규모·시점·형태는 미공개</li>
+<li><b>전력·냉각</b> <span class="to">· 우호</span> — 「 땅과 전력, 건물을 확보해야 하는데 흔히 두세 해 앞의 일입니다 … 저희는 하류에서 발전 회사와 일합니다 」. 네오클라우드 설치 용량이 3GW → 8GW 로 한 해 만에 2.7배임 — T3(전력)의 수요 쪽 숫자를 가장 크게 키운 발언임</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub"><b>이 통화에서 한국이 두 번 실명으로 거명됐음</b> —
+<b>삼성전자(쿠리소)</b> 와 <b>LG·현대자동차그룹</b>. 아래 ①② 는 회사 발언 원문임</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th>방향</th><th class="rel">근거와 🔎 해석</th></tr></thead>
+<tbody>
+<tr class="hl"><td>메모리 3社</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">가장 큰 수요자가 메모리 가격 인상을 공식 확인했음 —
+    「극단적인 가격 상황 … 가격 인상의 크기가 앞서 보던 것을 넘어섰고 내년에는 더 오를
+    방향입니다」.
+    게다가 「세 주요 메모리 공급사 모두와 … 생산능력을 더 늘리기 위해 가까이 일하고
+    있습니다」 이며 <b>증설 요청이 공개된 셈임</b>.
+    ⚠ 다만 엔비디아의 대응이 판가 인상이라 원가가 최종 고객에게 넘어감 —
+    <b>수요 파괴 여부는 다음 분기 확인 항목임</b></td></tr>
+<tr class="hl"><td>삼성전자 (실명)</td><td><span class="badge b-green">확인</span></td>
+  <td class="rel">원문 — 「삼성전자는 엔비디아 쿠리소를 써서 계산 리소그래피에서
+    최대 20배 높은 성능을 내고 있으며」.
+    파운드리 고객이 아니라 자사 팹의 연산 활용 사례로 거명됐음.
+    ⚠ <b>매출·계약 규모는 밝히지 않았음</b></td></tr>
+<tr class="hl"><td>LG·현대차 (실명)</td><td><span class="badge b-green">확인</span></td>
+  <td class="rel">원문 — 「한국의 LG 와 현대자동차그룹은 엔비디아와 손잡고
+    인공지능을 짓고 규모를 키우고 있습니다」.
+    주권·지역 인공지능 문단에서 일본 노에트라, 유럽 35대와 나란히 나왔음 —
+    국가 단위 인공지능 구축의 한국 축으로 분류된 것임.
+    ⚠ <b>규모·시점·형태는 미공개</b></td></tr>
+<tr><td>전력·냉각</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">「땅과 전력, 건물을 확보해야 하는데 흔히 두세 해 앞의 일입니다 …
+    저희는 하류에서 발전 회사와 일합니다」.
+    <b>네오클라우드 설치 용량이 3GW → 8GW</b> 로 한 해 만에 2.7배임 —
+    T3(전력)의 수요 쪽 숫자를 가장 크게 키운 발언임</td></tr>
+<tr><td>후공정·기판</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel"><b>베라 루빈이 엔비디아 역사상 가장 빠른 램프</b> 이며
+    <b>3분기에 데이터센터 매출의 약 20%</b>.
+    기가와트당 매출이 $250억 → $400억으로 뛰는 것은 구성 부품 수가 늘기 때문임 —
+    베라 중앙처리장치·루빈·NV링크·인피니밴드/이더넷·그록 LPU 다섯 갈래.
+    국내 기판·후공정에 세대 교체마다 물량이 는다는 근거임</td></tr>
+<tr><td>⚠ 커스텀 반도체</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">⚠ 오픈AI·앤트로픽이 자기 칩을 설계한다는 질문이 나왔음(오픈AI 는
+    「할라페뇨」를 거론).
+    엔비디아의 반박은 「한 클라우드나 한 서비스를 위한 추론 특화 칩인 반면,
+    엔비디아는 플랫폼」 임.
+    국내 메모리에는 어느 쪽이 이기든 고대역폭 메모리 수요는 남는 구도이나,
+    커스텀 쪽이 커지면 고객 구성이 달라짐</td></tr>
+<tr><td>⚠ 중국</td><td><span class="badge b-gray">중립</span></td>
+  <td class="rel">⚠ 「저희 앞으로의 전망에 중국 데이터센터 연산 매출은 들어 있지 않습니다」.
+    즉 중국이 열리면 상향 여지이고 지금 숫자에는 안 들어 있음.
+    ⚠ 국내 부품사의 중국향 노출은 이 전망 밖에 있음</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 메모리 2社에는 가장 강한 수요 확인과 가격 확인이 한꺼번에 나왔음.
+  가장 큰 고객이 <b>「가격이 예상을 넘었고 내년에 더 오른다」</b> 고 밝히면서
+  <b>세 공급사 모두에 증설을 요청</b> 하고 있음.</div>
+<p class="note">⚠ <b>다만 전가의 끝을 함께 봐야 함</b> —
+  엔비디아는 원가를 <b>「시행한 가격 인상」</b> 으로 최종 고객에게 넘기고 있음.
+  T2(메모리 전가선)의 가장 위쪽 고리가 이번에 확인된 것 이며,
+  ⚠ 그 위에 있는 하이퍼스케일러가 어디까지 받아 주는지가 다음 분기 확인 항목임.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub"><b>사상 처음으로 한 해 앞을 안내했음</b> — 이유도 함께 밝혔음</p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">100,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="196" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.1Q</text><rect x="175" y="161.32659999999998" width="42" height="94.67340000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="196" y="156.32659999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">81,615</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.2Q</text><rect x="439" y="144.38364" width="42" height="111.61635999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="139.38364" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">96,221</text><text x="724" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27.3Q(E)</text><rect x="703" y="130.72" width="42" height="125.28" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="724" y="125.72" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">108,000</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="202" font-size="11" fill="#fbbf24">20%</text><text x="864" y="144" font-size="11" fill="#fbbf24">40%</text><text x="864" y="86" font-size="11" fill="#fbbf24">60%</text><text x="864" y="28" font-size="11" fill="#fbbf24">80%</text><polyline points="196,38.78999999999999 460,38.5 724,41.39999999999998" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="196" cy="38.78999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="38.5" r="3.5" fill="#fbbf24"></circle><circle cx="724" cy="41.39999999999998" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 분기 매출, 선은 매출총이익률(우축)</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">FY2027 3분기</th><th class="rel">그 뒤</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td>
+  <td class="rel"><b>$1,080억 ±2%</b> — 직전 분기 대비 <b>약 +12%</b></td>
+  <td class="rel"><b>FY2028 약 +70%</b> · ⚠ <b>「공급에 제약을 받는 전망」</b></td></tr>
+<tr class="hl"><td>매출총이익률</td>
+  <td class="rel"><b>74% ±50bp</b></td>
+  <td class="rel">⚠ 4분기 71~72% 저점 → FY2028 72~73% ·
+    <b>「시행한 가격 인상이 1분기에 반영되면서」</b> 회복</td></tr>
+<tr><td>영업비용</td>
+  <td class="rel">회계기준 <b>약 $92억</b> · 비회계기준 <b>약 $90억</b></td>
+  <td class="rel">연간 <b>50%대 초반 성장</b> — 제품 묶음 확대와 <b>인공지능 도구 사용 증가</b></td></tr>
+<tr><td>세율</td>
+  <td class="rel">—</td>
+  <td class="rel">FY2027 연간 <b>16~18%</b></td></tr>
+<tr><td>구성</td>
+  <td class="rel"><b>베라 루빈이 데이터센터 매출의 약 20%</b> ·
+    성장은 주로 <b>ACIE</b> 가 이끎</td>
+  <td class="rel">하이퍼스케일 성장은 4분기와 FY2028에 다시 빨라짐(베라 루빈 공급 증가)</td></tr>
+<tr><td>⚠ 공급</td>
+  <td class="rel">—</td>
+  <td class="rel">⚠ 「적어도 2028 회계연도 말까지는 공급이 병목으로 남을 것」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>안내의 배경</h3>
+<ul class="blt">
+<li><b>수요와 공급의 간극을 수치로 밝혔음</b> —
+  「고객의 전망은 내년에 저희 성장이 두 배가 된다는 것을 가리킵니다.
+  다만 … 저희는 공급에 제약을 받아 약 70%로 봅니다」</li>
+<li><b>안내한 목적이 공급망 조율임</b> —
+  「모두가 같은 그림을 보게 하는 것입니다 … 모두가 아주 많은 자원을 걸고 있기
+  때문입니다」, <b>「모두가 정확히 같은 악보를 보고 있고」</b></li>
+<li>⚠ <b>중국은 전망 밖임</b> — 열리면 상향 여지이나 지금 숫자에 없음</li>
+<li><b>주주환원</b> — 「앞으로 저희는 전략적 용도를 뺀 초과 잉여현금흐름을 늘려
+  돌려드릴 뜻입니다」</li>
+</ul>
+
+<div class="judge">💡 <b>핵심 판단</b> — 이번 안내의 성격은 전망이라기보다 공급망에 보내는 주문서임.
+  회사가 그 목적을 스스로 밝혔고, 그래서 국내 부품·소재사가 내년 물량 계획을 세울 근거가 됨.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>메모리 원가</b> — 4분기 매출총이익률이 실제로 71~72%에 머무는지.</li>
+<li><b>가격 인상</b> — FY2028 1분기 판가 인상이 실제로 반영되는지, 수요가 견디는지.</li>
+<li><b>베라 루빈</b> — <b>3분기 데이터센터 매출의 20%를 채우는지</b>.</li>
+<li><b>공급 제약</b> — <b>+70% 안내가 상향되는지</b>(수요는 두 배).</li>
+<li><b>ACIE</b> — <b>데이터센터의 절반 비중에 실제로 이르는지</b>.</li>
+<li><b>한국 협력</b> — LG·현대자동차그룹 건의 규모와 형태가 공개되는지.</li>
+<li><b>중국</b> — <b>전망에 다시 들어오는지</b>.</li>
+<li>⚠ <b>잉여현금흐름</b> — 재고 $320억과 회수 기간 60일이 되돌아오는지.</li>
+<li>⚠ <b>프런티어 랩</b> — 「내년 사업의 4분의 1」이라는 비중이 바뀌는지.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-08-26 「엔비디아 2027 회계연도 2분기 실적 통화」 전문.
+  <b>젠슨 황 사장 겸 최고경영자</b>, <b>콜레트 크레스 총괄 부사장 겸 최고재무책임자</b>,
+  <b>도시야 하리 투자자관계 총괄</b>. 애널리스트 8명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음.
+  <b>1월 결산</b> 이라 <b>FY2027 2분기는 2026년 5~7월</b> 임</li>
+<li><b>제약</b>: ① ⚠ <b>메모리 가격 인상의 구체적 폭을 밝히지 않았음</b> —
+  「극단적」·「예상을 넘어섬」이라는 표현과 마진 전망 수치로만 나타남.
+  ② ⚠ FY2028 +70% 를 제품별로 쪼개 주지 않았음 — 애널리스트 질문에 답하지 않았음.
+  ③ ⚠ <b>공급 제약 요인의 순서를 매기지 않았음</b> — 「공급망 전체가 힘들다」로 답했음.
+  ④ ⚠ 생태계 투자 총액 $5,000억 여부를 확인해 주지 않았음.
+  ⑤ ⚠ 삼성전자·LG·현대자동차그룹 건의 규모·계약 형태를 밝히지 않았음.
+  ⑥ ⚠ <b>「투자 자본 회수 기간이 한 해 미만」은 전언</b> 이며 회사 자체 산출이 아님.
+  ⑦ ⚠ <b>중국 데이터센터 매출이 전망에 없음</b> — 지금 숫자와 앞으로의 숫자가 이 점에서 다름.
+  ⑧ ⚠ 프런티어 연구소별 개별 투자 금액을 밝히지 않았음.
+  ⑨ ⚠ 네오클라우드 수익 배분 구조의 비율과 기간을 밝히지 않았음.
+  ⑩ ⚠ ACIE 의 하위 구성 비중(네오클라우드 대 기업 대 주권)을 밝히지 않았음.
+  ⑪ <b>컨센서스 수치를 확보하지 못했음</b></li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 엔비디아 2027 회계연도 2분기 컨퍼런스콜 — 2026년 8월 26일</p>
+<p>사회자: 안녕하십니까. 저는 오늘 진행을 맡은 티퍼니입니다. 엔비디아 2분기 실적 통화에 오신 것을 환영합니다. 배경 소음을 막기 위해 모든 회선을 음소거해 두었습니다. 발표자 말씀이 끝난 뒤 질의응답 시간이 있겠습니다. 질문하실 분은 전화기의 별표와 숫자 1을 눌러 주십시오. 질문을 물리시려면 다시 별표 1을 눌러 주십시오. 도시야 하리 님, 시작하셔도 좋습니다.</p>
+<p>도시야 하리: 고맙습니다. 안녕하십니까. 엔비디아 2027 회계연도 2분기 실적 통화에 오신 것을 환영합니다. 오늘은 사장 겸 최고경영자 젠슨 황과 총괄 부사장 겸 최고재무책임자 콜레트 크레스가 함께합니다.</p>
+<p>이 통화는 엔비디아 투자자관계 웹사이트에서 생중계되고 있습니다. 다시 듣기는 2027 회계연도 3분기 실적을 다루는 통화 때까지 올려 둡니다. 오늘 통화의 내용은 엔비디아의 자산이며 사전 서면 동의 없이 복제하거나 옮겨 적을 수 없습니다.</p>
+<p>이 통화에서 저희는 현재 기대에 근거한 미래 예측 진술을 할 수 있습니다. 이는 여러 중대한 위험과 불확실성을 안고 있으며 실제 결과는 크게 다를 수 있습니다. 앞으로의 재무 결과와 사업에 영향을 줄 수 있는 요인은 오늘 실적 보도자료와 최근 연간·분기 보고서, 그리고 증권거래위원회에 제출할 수 있는 수시 보고서를 봐 주십시오. 모든 진술은 오늘 시점, 곧 2026년 8월 26일 기준이며 현재 저희가 아는 정보에 근거합니다. 법이 요구하는 경우를 빼면 이를 갱신할 의무를 지지 않습니다.</p>
+<p>이 통화에서 저희는 비회계기준 재무 지표를 다룹니다. 회계기준 지표와의 대조는 웹사이트에 올린 최고재무책임자 코멘터리에 있습니다.</p>
+<p>그럼 콜레트에게 넘기겠습니다.</p>
+<p>콜레트 크레스: 도시야, 고맙습니다.</p>
+<p>저희는 매출과 영업이익, 주당순이익 모두 사상 최고를 내며 또 한 번 뛰어난 분기를 보냈습니다. 총매출 960억 달러는 전년 대비 두 배가 넘었고 성장은 네 분기 연속 빨라졌습니다.</p>
+<p>인공지능 수요의 급등이 세계적인 기반 구축을 이끌고 있으며, 하이퍼스케일러와 인공지능 연구소, 인공지능 기반 신생 기업, 일반 기업, 그리고 국가 고객에 이르는 넓고 다양한 성장 기회가 그것을 받치고 있습니다. 저희는 2028 회계연도에 매출이 약 70% 자랄 것으로 봅니다. 이것은 공급에 제약을 받는 전망입니다.</p>
+<p>2분기 데이터센터 매출은 직전 분기 대비 18% 늘어 890억 달러가 되었고, 하이퍼스케일과 ACIE 두 하위 부문 모두가 크게 보탰습니다. ACIE 에는 네오클라우드와 산업, 기업 고객이 들어갑니다.</p>
+<p>하이퍼스케일 매출은 490억 달러로 직전 분기 대비 13% 자랐으며 블랙웰의 이어지는 힘이 이끌었습니다. 연산이 늘면 매출이 는다는 것을 다시 확인시켜 주듯, 새 그래픽처리장치 생산능력이 가동되면서 저희 하이퍼스케일 고객이 이번 분기에 강한 재무 실적을 냈고 매출 성장이 빨라졌으며 마진도 넓어졌습니다. 클라우드 업계 수주잔고가 이제 2조 달러를 넘었고, 상위 다섯 하이퍼스케일러의 설비투자는 2026년에 8,000억 달러에 가까이, 2027년에 1조 3,000억 달러에 이를 것으로 봅니다.</p>
+<p>오늘 저희는 AWS 와의 협력 확대를 알리게 되어 기쁩니다. 이미 방대한 엔비디아 연산 설치 기반 위에, AWS 는 이번 분기부터 2029 회계연도 2분기까지 그래픽처리장치 200만 개를 추가로 배치하며 베라 중앙처리장치도 함께 들어갑니다. 일부는 루빈과 통합되고 일부는 단독으로 쓰입니다. AWS 는 아마존 베드록과 세이지메이커에서 엔비디아 네모트론 계열 공개 모델을 제공할 것입니다. 아마존은 또 저희 물리 인공지능 묶음 전체, 곧 옴니버스와 코스모스, 아이작, 젯슨을 도입해 물류창고 로봇 무리를 움직일 것입니다.</p>
+<p>ACIE 매출은 400억 달러로 직전 분기 대비 25%, 전년 대비 138% 늘었습니다. 일반 기업과 인공지능 신생 기업, 국가 고객의 커지는 수요를 맞추기 위한 네오클라우드의 생산능력 증설이 성장을 이끌었고, 하이퍼스케일러가 자기 구축을 보완하려고 생산능력을 사들인 것도 보탰습니다. 엔비디아 DSX 참조 설계를 쓰는 저희 네오클라우드 협력사는 더 빠르게, 더 낮은 토큰 원가로 생산능력을 가동하고 있습니다. 이들은 2025년 말 약 3기가와트에서 올해 말 총 8기가와트 설치 용량으로 마칠 것으로 봅니다.</p>
+<p>놀랍게도 저희 정도 규모에서도 수요가 빨라지는 것을 보고 있습니다. 고객의 전망은 내년에 저희 성장이 두 배가 된다는 것을 가리킵니다. 다만 앞서 말씀드린 대로 저희는 공급에 제약을 받아 약 70%로 봅니다. 엔비디아 연산은 저희가 대는 모든 클라우드에서 온전히 가동되고 있습니다. 그것이 하이퍼스케일과 네오클라우드, 인공지능 연구소 협력사에 만들어 주는 경제 가치는 계속 오르고 있습니다.</p>
+<p>최고의 인공지능 연산 기술과 가장 능력 있는 공급망을 짓는 것 말고도, 엔비디아에는 성장을 밀어 주는 남다른 능력이 셋 있습니다.</p>
+<p>첫째, 엔비디아 구조는 모든 모델을 돌리며, 폐쇄 모델과 공개 모델 채택이 함께 커지면서 저희 점유율도 오르고 있습니다. 폐쇄든 공개든 채택이 치솟고 있습니다. 엔비디아는 앞서가는 폐쇄 모델인 오픈AI, 앤트로픽, 그록, 메타, 제미나이를 돌리고, 앞서가는 공개 모델인 T ML, 미스트랄, 큐원, 키미, GLM, 딥시크, 미니맥스, 네모트론도 돌립니다. 저희는 작은 모델도 거대한 모델도 잘합니다. 언어든 영상이든, 자기회귀든 확산이든, 클라우드든 가장자리든 그렇습니다. 엔비디아는 학습도 잘하고 추론도 잘하고 에이전트형 작업도 잘합니다. 하나의 플랫폼이 모든 모델과 작업에 두루 쓰입니다. 인공지능의 수명 주기 내내 오래갑니다. 성능과 두루 쓰임, 오래감의 그 결합이 엔비디아를 생산적이면서 자금을 붙일 수 있는 연산 기반으로 만듭니다.</p>
+<p>두 번째 남다른 능력은 데이터센터 참여 가능 시장에서 저희 몫을 넓히고 있는 전 계층 인공지능 팩토리 플랫폼입니다. 호퍼 이후 저희 매출 기회는 기가와트당 약 180억 달러에서 블랙웰의 250억 달러로, 그리고 베라 루빈의 400억 달러로 커졌습니다. 베라 루빈은 이제 베라 중앙처리장치와 루빈 그래픽처리장치, NV링크, 인피니밴드 또는 이더넷, 그리고 이번 주 초에 알린 그록 LPU 까지 아우릅니다. 그래픽처리장치와 중앙처리장치, NV링크 확장 연결, 확산 연결, 시스템, 알고리즘, 소프트웨어에 걸쳐 극한까지 함께 설계하는 능력 덕에 저희는 세대마다 몇 배씩의 성능 향상을 낼 수 있습니다. 베라 루빈이 그 본보기이며, 그레이스 블랙웰 울트라 대비 메가와트당 처리량이 30배 높고 토큰 원가는 35배 낮습니다.</p>
+<p>저희는 이달 초 베라 루빈의 양산 출하를 시작했습니다. 이미 모든 주요 하이퍼스케일러와 인공지능 클라우드, 시스템 제조사로부터 발주를 받았으며, 베라 루빈이 엔비디아 역사상 가장 빠른 제품 램프가 될 것으로 봅니다.</p>
+<p>저희 네트워킹 사업도 또 한 번 사상 최고 분기를 냈고 매출이 직전 분기 대비 18% 자랐습니다. 전년 대비 2.6배 자란 스펙트럼-X 이더넷은 이미 저희를 세계에서 가장 크고 가장 빠르게 자라는 네트워크 회사로 만드는 데 힘을 보태고 있습니다.</p>
+<p>에이전트형 인공지능의 채택이 늘면서 데이터센터 중앙처리장치 수요도 빨라지고 있습니다. 2021년에 내놓은 저희 그레이스 중앙처리장치는 큰 성공을 거두어 12개월 이동 매출이 50억 달러를 넘었습니다. 오늘 저희는 차세대 베라 중앙처리장치를 양산하고 있습니다. 단독 제품으로서 베라는 저희 참여 가능 시장을 더욱 넓힙니다. 베라는 스펙 벤치마크에서 에이전트형 작업을 1.8배 빠르게 끝내고, 다른 어떤 데이터센터 중앙처리장치보다 와트당 대역폭이 다섯 배 큽니다. 저희는 베라가 모든 주요 하이퍼스케일러와 네오클라우드, 인공지능 연구소, 시스템 제조사에 배치될 것으로 보며, 이미 OCI 와 스페이스X AI 를 비롯한 선도 협력사에 출하가 시작되었고 이번 분기부터 AWS 에도 나갑니다. 저희는 서버 중앙처리장치 전체에서 약 200억 달러의 수요를 계속 봅니다. 고객 수요와 나아지는 공급 전망을 바탕으로, 저희는 2028 회계연도에 중앙처리장치 매출이 두 배가 넘게 늘어 세계 주요 서버 중앙처리장치 공급사의 하나가 될 것으로 미리 봅니다.</p>
+<p>지난해 그록 협력을 알린 뒤 저희는 엔비디아의 높은 처리량과 그록의 높은 상호작용성 구조를 잇는 일을 해 왔습니다. 이번 주 초 핫칩스에서 저희는 첫 랙 규모 LPU 시스템인 그록 3 LPX 가 양산 중이며 이미 기록을 세우고 있다고 알렸습니다. 저희 인공지능 분석 벤치마크에서 차선책 대비 초당 토큰 수가 4배에 가깝습니다. 저희는 이번 분기 후반에 그록 3 LPX 를 초기 도입사에 물량으로 출하할 것으로 봅니다. 네비우스가 첫 고객이 될 것입니다.</p>
+<p>오늘 저희는 그저 가장 좋은 칩을 파는 것이 아니라 전 계층 인공지능 팩토리 플랫폼을 팔고 있으며, 고객에게 더 나은 경제성을 주면서 데이터센터 참여 가능 시장에서 더 큰 몫을 잡고 있습니다.</p>
+<p>세 번째 남다른 능력은 전 계층 인공지능 팩토리와 풍부한 쿠다 생태계의 결합이며, 칩 하나만으로는 결코 닿을 수 없는 시장까지 인공지능을 넓혀 줍니다. 하이퍼스케일러 너머에는 인공지능을 들이고 싶어 안달인 거대한 시장이 있습니다. 자기 맞춤 반도체를 설계할 뜻이 전혀 없는 고객입니다. 엔비디아의 온전히 검증된 전 계층 플랫폼은 국가와 네오클라우드, 일반 기업이 인공지능 기반을 짓고 온전히 가동하며 쿠다 소프트웨어로 계속 다듬고, 방대한 개발자 생태계에서 나오는 수요와 잇도록 돕는 데 남다르게 알맞습니다.</p>
+<p>하이퍼스케일러는 앞으로도 주요 성장 축으로 남겠지만, 하이퍼스케일러가 아닌 쪽의 성장, 곧 국가와 지역 네오클라우드, 기업 가장자리, 망 분리 데이터센터에 걸친 저희 ACIE 부문이 데이터센터 사업의 대략 절반을 차지할 것입니다.</p>
+<p>주로 엔비디아 연산 플랫폼 위에서 개발되고 돌아가는 저희 인공지능 기반 신생 기업 생태계가 빠르게 커지고 있습니다. 인공지능 분야의 세계 벤처 자금은 2026년 상반기에만 4,000억 달러를 넘어 2025년 한 해 전체의 2,650억 달러를 앞질렀으며, 그 가운데 약 70%가 연산에 쓰입니다. 스페이스X 가 소유한 커서와 피그마, 투게더 AI 를 비롯해 20곳에 가까운 회사가 이제 연 환산 매출 10억 달러를 넘었고, 지난해 4분기의 13곳에서 늘었으며, 수직 기업용 소프트웨어가 가장 빠르게 자라고 있습니다.</p>
+<p>일반 기업에서는 12개월 이동 기준으로 자동차 부문의 구축형 매출이 80억 달러에 이르렀고, 금융 서비스와 제조, 헬스케어를 합쳐 70억 달러를 보탰습니다. 허드슨 리버 트레이딩과 제인 스트리트는 엔비디아 기반 인공지능 팩토리로 계량 거래를 앞당기고 있습니다. 삼성전자는 엔비디아 쿠리소를 써서 계산 리소그래피에서 최대 20배 높은 성능을 내고 있으며, 브리스톨 마이어스 스퀴브는 베라 루빈 인공지능 팩토리에 투자하고 있습니다. 로슈와 릴리의 구축에 이어지는 것이며 신약 연구개발 기간이 여러 해에서 여러 달로 줄고 있습니다.</p>
+<p>주권 인공지능에서는 주로 지역 네오클라우드를 통한 저희 사업이 2분기에 직전 분기 대비 35% 자랐고 전년 대비 세 배가 넘게 늘었습니다. 한 나라나 지역은 외국 하이퍼스케일러에는 결코 하지 않을 방식으로 땅과 전력을 지역 클라우드 협력사에 곧장 배정할 수 있습니다. 저희는 클라우드를 직접 갖고 있지 않습니다. 저희는 모든 국가와 네오클라우드에 중립적인 협력사입니다. 엔비디아 연산은 생산적이고 두루 쓰이며 빌려줄 수 있고 오래가기 때문에 지역 클라우드에 대한 관심이 세계 곳곳에서 치솟고 있습니다.</p>
+<p>저희는 코어위브와 네비우스, 엔스케일이 기반 사업 전체를 세우도록 도왔고 네오클라우드가 곳곳에서 생겨나고 있습니다. 아르메니아의 파이어버드, 아프리카 전역의 카사바 테크놀로지스, 대만의 GMI 클라우드, 인도의 요타와 네이사, 오스트레일리아의 퍼머스, 말레이시아의 YTL AI 클라우드가 현지의 땅과 전력, 운영 역량을 저희 플랫폼과 짝지었습니다.</p>
+<p>지난달 저희는 일본의 국가 인공지능 회사인 노에트라와 협력해 엔비디아 DSX 인공지능 팩토리를 짓기로 알렸습니다. 이 팩토리는 인공지능 대리자와 디지털 트윈, 로봇, 물리 인공지능 응용을 움직일 공개 모델을 만들 것입니다. 한국의 LG 와 현대자동차그룹은 엔비디아와 손잡고 인공지능을 짓고 규모를 키우고 있습니다. 유럽에서는 산업과 과학의 돌파를 앞당길 엔비디아 기반 인공지능 슈퍼컴퓨터가 사상 최다인 35대 공개되었습니다.</p>
+<p>네오클라우드는 다양한 수요처로부터 강한 수요 파이프라인을 보고 있습니다. 데이터센터에 독자적으로 자금을 대려면 대주가 보통 요구하는 단일 장기 인수 보증에 생산능력 전체를 배정하기보다, 저희는 수익 배분 구조를 내놓았습니다. 엔비디아가 시설 생산능력의 일부에 대해 인수 또는 지불 약정을 주는 것이며, 이는 대주가 사업을 인수할 자신을 갖게 하는 최소 수익 보장입니다. 그 대가로 저희는 그 바닥선을 넘는 네오클라우드 수익의 일부를 나눠 받습니다. 독립 자본이 여전히 모든 건을 각자의 사업성으로 인수합니다. 저희가 대출을 해 주는 것이 아닙니다.</p>
+<p>이 모형에서 저희는 두 번 받습니다. 한 번은 하드웨어 판매로, 또 한 번은 임대 수익의 몫으로입니다. 일회성 장비 판매 위에 얹히는, 되풀이되는 성격이 아주 강한 흐름입니다. 시간이 가면서 이 모형은 저희 참여 가능 시장을 넓히고 핵심 플랫폼 매출과 나란한 사용 연동 반복 매출을 만들 수 있으며, 중장기적으로 수십억 달러의 매출을 이끌 잠재력이 있습니다.</p>
+<p>이 셋, 곧 모든 모델을 돌리는 플랫폼과 데이터센터 참여 가능 시장에서 더 큰 몫을 잡는 전 계층 인공지능 팩토리, 그리고 칩 하나로는 닿을 수 없는 시장까지 인공지능을 넓히는 쿠다 생태계가 서로를 튼튼하게 하며 저희 성장의 엔진이 됩니다.</p>
+<p>프런티어 인공지능 연구소와의 진행 상황을 말씀드리겠습니다.</p>
+<p>프런티어 인공지능 연구소는 학습과 추론 연산에 대한 남다른 수요를 갖고 있습니다만, 그들의 재무상태표와 신용 상태가 받칠 수 있는 것보다 빠르게 자라고 있습니다. 고객 수요는 빠르게 커지는데, 인공지능 팩토리 기반을 독자적으로 확보하는 데 필요한 수십 년짜리 기반 계약과 투자적격 자금 조달 능력은 아직 없습니다. 다시 말해 그들의 성장을 막는 것은 기술이나 고객 수요가 아니라 연산입니다. 이 회사에는 연산이 늘면 지능이 늘고, 사용자가 늘고, 매출이 늡니다. 이 톱니를 돌리려면 엔비디아가 필요합니다.</p>
+<p>첫째, 저희는 프런티어 인공지능 연구소에 500억 달러 가까이를 투자했습니다. 뜻있는 약속이었습니다만 같은 기간 예상 잉여현금흐름의 작은 부분이었습니다.</p>
+<p>여기에 더해 프런티어 연구소의 기반 구축을 받치기 위해, 저희는 최근 세계 최고 수준의 기반 자본 제공사 여섯 곳, 곧 아폴로와 블랙록, 블랙스톤, 브룩필드, 골드만삭스, KKR 과 손잡아 5,000억 달러가 넘는 제3자 자본을 조달할 금융 플랫폼을 세운다고 알렸습니다. 이 협력으로, 그리고 두루 쓰이고 오래가는 저희 연산 플랫폼 위에서 인공지능 연구소는 비교적 매력적인 금리로 장기 기관 자본을 받아 인공지능 기반을 짓고 평가할 수 있게 됩니다.</p>
+<p>지난주 저희는 소프트뱅크 에너지와의 협력으로 그들의 포츠머스 캠퍼스에서 엔비디아 연산을 독점으로 수용할 땅과 전력, 건물 용량을 확보했다고 알렸습니다. 4.25기가와트 인공지능 팩토리 용량을 받칠 것으로 보는 초기 배치는 오픈AI 가 쓰게 됩니다. 이 부지에 배치되는 엔비디아 인공지능 팩토리 시스템은 세대마다 약 150만 개의 엔비디아 그래픽처리장치에 해당할 수 있고, 20년에 걸쳐 여러 차례 갱신 주기를 받칠 수 있습니다.</p>
+<p>여기에 핵심 경제 논리가 있습니다. 땅과 전력, 건물에 대한 약정은 오래가는 인공지능 팩토리 부지를 잡아 두는 것이고, 그 데이터센터 안의 엔비디아 연산은 되풀이해서 갱신할 수 있다는 것입니다.</p>
+<p>이 사업은 오픈AI 와의 오랜 협력을 더 깊게 합니다. 오픈AI 는 2030년까지 엔비디아 인공지능 기반을 상당한 규모로 배치하기로 약속했습니다. 오픈AI 의 기존 약속과 계획된 약속은 약 12기가와트의 엔비디아 연산에 해당합니다. 또 다른 프런티어 인공지능 연구소에 대해서는 2기가와트에 가까운 연산에 선별적인 신용 보강을 제공할 것입니다. 이는 그들이 엔비디아의 신용 지원 없이 독자적으로 확보한 상당한 엔비디아 연산 용량을 보완하는 것입니다.</p>
+<p>저희는 이 지원의 규모를 알고 있고, 일부에서 이를 순환 금융이라고 부르리라는 것도 압니다. 저희는 다르게 봅니다. 저희는 인류 역사에서 가장 중요한 기술의 하나가 만들어지는 큰 연산 플랫폼 전환을 지나고 있으며, 이 회사들은 한 세대에 한 번 나오는 회사입니다. 그들의 기술 선도는 증명되었고 고객 반응과 사용은 치솟고 있습니다. 저희는 그들이 역사상 가장 큰 기술 회사가 될 것으로 봅니다. 저희는 이 투자가 그들 수요의 힘, 그들이 저희에게 만들어 주는 사업, 엔비디아 플랫폼 위에 그들이 짓는 생태계, 그리고 투입 자본에 대한 지분 수익에 견주어 훌륭할 것이며 저희 위험은 제한적이라고 믿습니다. 엔비디아 연산 플랫폼은 두루 쓰이고 오래가며 다른 고객을 받치도록 다시 배치할 수 있습니다.</p>
+<p>참고로 저희는 저희 재무상태표를 쓰게 될 인공지능 연구소의 수요가 내년 사업의 대략 4분의 1을 보탤 것으로 봅니다. 남는 연산은 투자적격 고객이나 그런 곳이 뒤를 받치는 고객이 소비할 것입니다.</p>
+<p>2분기에 저희는 미국 정부 허가에 따라 중국에 기반을 둔 고객에게 전체 데이터센터 매출의 1%에 못 미치는 호퍼 200 제품을 출하했습니다. 현재의 호퍼 출하는 전사 매출총이익률에 희석적이며, 이어지는 지정학적 불확실성을 볼 때 저희 앞으로의 전망에 중국 데이터센터 연산 매출은 들어 있지 않습니다.</p>
+<p>손익의 나머지로 넘어가겠습니다.</p>
+<p>회계기준과 비회계기준 매출총이익률이 모두 75%였고, 제품 구성이 비슷해 직전 분기와 대체로 같았습니다. 회계기준과 비회계기준 영업비용은 직전 분기 대비 각각 10%와 11% 늘었으며, 주로 높은 연산 기반 비용과 보상·복리후생 비용 때문입니다. 저희 비회계기준 실효세율 16%는 지난해보다 올랐으며 주로 매출 증가 때문입니다.</p>
+<p>재무상태표에서는 베라 루빈 출시를 준비하면서 재고가 320억 달러로 늘었습니다. 매출채권 회수 기간은 60일로 늘었으며, 여러 분기에 걸쳐 출하될 대규모 구매에 대해 일부 투자적격 고객에게 연장된 결제 조건을 준 것을 담고 있습니다.</p>
+<p>2분기에 저희는 사상 최고인 260억 달러를 주주에게 돌려드렸습니다. 자사주 매입으로 200억 달러, 주당 0.25달러의 분기 배당으로 60억 달러입니다. 잉여현금흐름의 50% 이상을 돌려드린다는 계획 대비, 연초 이래 60%를 돌려드렸습니다. 앞으로 저희는 전략적 용도를 뺀 초과 잉여현금흐름을 늘려 돌려드릴 뜻입니다.</p>
+<p>3분기 전망으로 넘어가겠습니다.</p>
+<p>총매출은 1,080억 달러 ±2%로 봅니다. 직전 분기 대비 성장은 주로 데이터센터 안의 ACIE 가 이끌 것으로 보며, 하이퍼스케일 성장은 베라 루빈 공급이 시간이 가며 늘어남에 따라 4분기와 2028 회계연도로 들어가면서 다시 빨라질 것으로 봅니다. 3분기에 베라 루빈이 데이터센터 매출의 약 20%를 차지할 것으로 봅니다.</p>
+<p>앞을 보면 저희는 2028 회계연도 매출이 전년 대비 약 70% 자랄 것으로 미리 봅니다. 공급과 수요의 틈을 좁히려고 애쓰겠습니다만, 적어도 2028 회계연도 말까지는 공급이 병목으로 남을 것으로 봅니다.</p>
+<p>여러분 가운데 많은 분이 부품 원가가 크게 올라 저희 매출총이익률을 걱정해 오셨습니다. 이미 아시듯 저희는 메모리에서 극단적인 가격 상황을 겪고 있습니다. 가격 인상의 크기가 저희가 앞서 보던 것을 넘어섰고 내년에는 더 오를 방향입니다. 그래서 오늘 저희는 기대치를 다시 잡습니다.</p>
+<p>3분기 회계기준과 비회계기준 매출총이익률을 74% ±50베이시스포인트로 봅니다. 마진은 4분기에 71~72% 범위에서 바닥을 찍은 뒤, 시행한 가격 인상이 1분기에 반영되면서 2028 회계연도에 72~73%로 자리 잡을 것으로 봅니다.</p>
+<p>이 문제를 열린 질문으로 남겨 두기보다 분명히 말씀드리고 싶습니다. 오늘의 메모리 부족은 상당 부분 인공지능 구축 자체가 만들고 있으며, 아무 상쇄 이득 없이 그저 원가만 올리는 부품과는 다릅니다. 빡빡해진 메모리 공급은 저희 자신의 성장을 이끄는 것과 같은 수요 급등의 증상입니다. 저희는 세 주요 메모리 공급사 모두와 오랜 깊은 관계를 갖고 있으며, 저희 로드맵이 요구하는 생산능력을 더 늘리기 위해 그들과 가까이 일하고 있습니다.</p>
+<p>회계기준과 비회계기준 영업비용은 각각 약 92억 달러와 90억 달러로 봅니다. 연간으로는 이제 영업비용이 50%대 초반으로 자랄 것으로 보며, 제품 묶음이 넓어지는 것과 인공지능 도구 사용이 더 늘어나는 것이 그 원인이며 그것은 이미 엔지니어링 생산성을 높였고 앞으로도 높일 것입니다.</p>
+<p>2027 회계연도 연간으로는 개별 항목과 세제 환경의 큰 변화를 빼고 회계기준과 비회계기준 세율을 16~18%로 계속 봅니다.</p>
+<p>그럼 질의응답으로 넘어가겠습니다. 사회자님, 질문을 받아 주십시오.</p>
+<p>사회자: 질문하실 분은 전화기의 별표와 1을 눌러 주십시오. 잠시 순서를 정리하겠습니다. 첫 질문은 모건스탠리의 조지프 무어 님입니다.</p>
+<p>조지프 무어: 고맙습니다. 70%에 대해 조금 더 설명해 주시겠습니까. 그동안 하지 않으시던 연간 전망을 제시하신 근거는 무엇입니까. 그 두 숫자를 가르는 핵심 제약이 무엇이고, 시간이 가면서 그 틈을 좁힐 수 있습니까.</p>
+<p>젠슨 황: 예. 조, 고맙습니다.</p>
+<p>아시겠지만 인공지능이 쓸모 있어졌습니다. 곳곳에서 도입되는 인공지능 대리자는 어마어마한 양의 연산을 씁니다. 우선 대규모 언어모형이 그 어느 때보다 크며, 그 어느 때보다 똑똑하기 때문입니다. 이 대리자는 추론과 계획을 거치고 도구를 여러 차례 씁니다. 사람이 쓰는 것과 견주면 대리자에게 필요한 연산량은 풀려는 문제의 종류에 따라 15배에서 100배쯤 될 것입니다. 필요한 연산량이 그야말로 남다릅니다. 그 요인은 거의 모두가 봅니다.</p>
+<p>사람들이 저희 성장에서 보지 못하는 부분은, 저희가 사실상 유일하기 때문에, 그리고 저희가 제품을 내놓는 방식의 성격 때문입니다. 저희는 세계에서 유일하게 인공지능 팩토리 플랫폼 전체, 곧 전 계층 시스템을 만들고 짓고 내놓는 회사입니다. 고객은 여전히 골라 섞을 수 있습니다. 다만 대부분의 회사는 그럴 기술이 없거나 그럴 뜻이 없습니다.</p>
+<p>저희가 성장을 겪고 있는 시장에는 통째로 다른 한 부분이 있습니다. 주권 인공지능이 있고, 지역 인공지능이 있고, 네오클라우드가 있고, 일반 기업의 인공지능 신생 기업이 있습니다. 저희 사업의 절반쯤을 차지하며 해마다 100%씩 자라고 있습니다. 세계 연산의 그 부분은 시간이 가면 지금 저희가 클라우드에서 겪는 것보다도 커질 것입니다.</p>
+<p>저희가 보는 수요는 그 모든 요인이 이끕니다. 또한 이제는 기술만 사서 이 기반을 세울 수 없습니다. 땅과 전력, 건물을 확보해야 하는데 흔히 두세 해 앞의 일입니다. 건설과 전력, 냉각, 그리고 필요한 모든 인력을 맞추는 나머지 공급망도 마찬가지입니다. 인공지능 기반은 미국 곳곳에서, 세계 곳곳에서 아주 많은 일자리를 만들고 있습니다. 훨씬 더 많은 계획이 필요합니다.</p>
+<p>저희는 이제 파이프라인의 더 아래까지 기반을 확보하는 데 관여하고 있습니다. 오래전에 사람들이 「칩 회사면서 왜 메모리 공급사와 일하느냐」고 물었던 것처럼 말입니다. 오늘 사람들은 저희가 그토록 상류에서 공급망을 다뤄 온 것이 정말 기발했다는 것을 이해합니다. 저희는 하류에서 발전 회사와 일합니다. 세계 곳곳에서 땅과 전력, 건물을 다루는 회사와 일합니다. 그것이 지어질 이 모든 연산을 준비시켜, 끝내 저희 생태계와 고객에게 배치되게 합니다.</p>
+<p>저희는 이제 상류에서도 하류에서도 훨씬 큰 가시성을 갖고 있습니다. 저희가 한 해 앞을 전망하거나 안내한 적이 없는 것도 사실입니다. 저희 수요는 70%보다 훨씬 크지만, 저희 공급은 70%를 자신 있게 낼 수 있게 해 줍니다. 저희는 공급망과 계속 일해 그것을 늘릴 것입니다.</p>
+<p>저희가 하고 싶었던 것은 고객과 주주, 공급망 모두에게 일관되게 말하는 것입니다. 모두가 같은 그림을 보게 하는 것입니다. 그것이 중요한 이유는 모두가 아주 많은 자원을 걸고 있기 때문입니다. 모두가 같은 정보를 갖도록 하고 싶었습니다. 내년은 큰 해가 될 것이고 꽤 남다를 것입니다.</p>
+<p>사회자: 다음 질문은 캔터 피츠제럴드의 C.J. 뮤즈 님입니다.</p>
+<p>C.J. 뮤즈: 예, 안녕하십니까. 질문 받아 주셔서 고맙습니다. 투자자가 귀사의 추론 점유율에 아주 큰 관심을 두고 있습니다. 에이전트형 인공지능과 함께 보고 계신 작업의 변화와, 앞으로 점유율이 어떻게 바뀔 것으로 보시는지 말씀해 주시겠습니까. 특히 세대마다 커지는 참여 가능 시장의 값어치와 ACIE 의 더 큰 성장 기대, 그리고 그록 3 LPX 까지 함께 생각하시면서 말씀해 주시면 좋겠습니다.</p>
+<p>젠슨 황: 예, C.J., 고맙습니다.</p>
+<p>인공지능의 수명 주기가 예전보다 훨씬 복잡해지고 있습니다. 그것이 예전보다 훨씬 크게 엔비디아 구조에 유리하게 작용합니다. 네 단계로 보실 수 있습니다. 첫 단계는 필요한 모든 자료를 준비하는 것입니다. 일부는 합성이고 일부는 실제이며 일부는 사람이 이름표를 붙이고 만든 것입니다. 그다음 모델을 사전 학습합니다. 그다음 세 번째 단계인 사후 학습이 있고, 그다음 에이전트형 추론이 있습니다. 에이전트형 추론은 대단히 복잡합니다. 그 단계 하나하나가 모두 복잡합니다.</p>
+<p>엔비디아 구조에서 정말 좋은 점은, 저희가 NVL72 로 이것을 만들었다는 것입니다. 세계 최초의 랙 규모 구조를 처음 만들었을 때 세상이 크게 놀랐습니다. 결코 쉽지 않았고 1세대를 짓는 것은 아주 힘들었습니다. 저희는 이제 NVL72 랙 규모 시스템의 3세대에 있습니다. 공급망 전체를 다시 만들고, 시스템을 다시 만들고, 기술을 다시 만들고, 소프트웨어를 다시 배포하고 다시 짰습니다. 모든 면이 힘들었습니다.</p>
+<p>그 덕에 저희는 자료 생성과 자료 준비에서 사전 학습으로, 사후 학습으로, 에이전트형 추론으로 옮겨 갈 수 있는 하나의 두루 쓰이는 시스템을 만들 수 있었습니다. 고객이 얻는 이득이 엄청납니다.</p>
+<p>그 이유는 이렇습니다. 앞서 말씀드린 대로 호퍼 시기에는 호퍼와 인피니밴드로 기가와트당 엔비디아 매출 노출이 그만큼이었고, 이제 베라 루빈과 중앙처리장치, 세 종류의 서로 다른 네트워킹이 있습니다. 세계 데이터센터 전체를 다루려면 그만큼 여러 종류의 네트워킹이 필요하기 때문입니다. 확장 보안 네트워킹과 다중 캠퍼스 연결 네트워킹은 말할 것도 없습니다. 다섯 가지 서로 다른 네트워킹 시스템이라고 할 수 있습니다. 물론 그록도 있습니다. 그 모두가 기가와트당 저희 매출 기여 또는 매출 기회를 400억 달러로 키웠습니다. 데이터센터 기가와트당 금액이 다섯 해쯤 전의 약 300억 달러에서 오늘 600억 달러로 늘었습니다.</p>
+<p>물론 생산성이 엄청납니다. 견주어 보면 성능이 놀랍습니다. 다만 600억 달러짜리 투자를 이야기하는 것입니다. 그것을 인공지능 수명 주기의 여러 단계에 걸쳐 쓸 수 있는 만큼, 확산이든 자기회귀든 상태 공간이든 그 혼합이든, 생각할 수 있는 모든 주의 기제든, 작은 모델이든 큰 모델이든 돌릴 수 있는 만큼, 여러분이 하는 투자는 훨씬 오래 보존되고 쓸모 있고 생산적일 것입니다.</p>
+<p>이 새 세계에서 저희 우위는 정말 남다르다고 봅니다. 저희 성장이 실제로 빨라지는 이유를 그것으로 설명할 수 있습니다. 이미 컸는데 이제 빨라지고 있습니다.</p>
+<p>그록에 대해 물으셨지요. 그록 3 에 대단히 설레고 있습니다. 저희는 기록적인 토큰 상호작용 속도를 달성했고, 대단히 낮은 지연과 성능을 냈습니다. 팀이 환상적으로 해내고 있습니다. 저희는 지난 몇 달 동안 핵심 엔진이 될 NV링크 구조를 잇는 데 시간을 썼습니다.</p>
+<p>아주 높은 상호작용성과 아주 빠른 토큰 생성을 원하는 서비스에는 처리량이 훨씬 낮아질 것입니다. 토큰당 원가는 더 높아집니다. 다만 높은 판매 단가의 서비스와 짝지을 수 있습니다. 그런 회사에는 저희 그록 가속기를 하나 붙일 수 있습니다. 그것에 대단히 설레고 있습니다. 다만 세계 데이터센터의 절대다수는 그냥 베라 루빈 NVL72 일 것입니다.</p>
+<p>사회자: 다음 질문은 번스타인 리서치의 스테이시 라스곤 님입니다.</p>
+<p>스테이시 라스곤: 안녕하십니까. 질문 받아 주셔서 고맙습니다. 2028 회계연도의 70% 성장은 대체로 2027년 달력 기준일 텐데, 되짚어 보면 이전 전망 대비 2,000억 달러쯤 올라간 것으로 보입니다. 이전 전망이 세 해 동안 1조 달러였으니 이번이 2,000억 달러쯤 더인 셈입니다. 그 증가에 어떤 제품이 얼마씩 보태는지, 베라와 중앙처리장치, 그록 등을 나눠 설명해 주시겠습니까. 1분기에 반영되는 가격 인상을 말씀하셨으니 일부는 가격일 것으로 봅니다. 질문을 너무 많이 넣는 것 같습니다만, 제약이 걸린 숫자이니 제약이 없다면 얼마가 되겠습니까.</p>
+<p>젠슨 황: 제약이 없다면 훨씬 높을 것입니다. 저희는 올해 전년 대비 100% 자랐습니다. 제약이 없을 때의 숫자는 상당합니다. 저희는 그저 생산능력을 더 얻으려고 열심히 일해야 합니다. 저희에게는 큰 공급망이 있습니다. 정말 거대한 공급망이 있습니다. 놀라운 협력사가 있습니다. 공급을 많이 확보했습니다만 훨씬 더 필요합니다.</p>
+<p>쪼개서 말씀드리면, 대부분의 사람은 하이퍼스케일러만 봅니다. 그것이 그림의 절반입니다. 나머지 절반이 저희가 ACIE 라고 부르는 것이며, 모든 일반 기업과 네오클라우드, 주권 인공지능입니다. 그 부분은 모두에게 보이지 않습니다. 그 이유는 그들이 맞춤 칩을 사지 않기 때문입니다. 칩을 하나씩 사지 않습니다. 그들에게는 정말로 자기를 위해 지어진 팩토리 플랫폼 전체가 필요합니다. 저희가 어마어마한 가치를 더하는 자리입니다.</p>
+<p>물론 이 하이퍼스케일 쪽도 놀랍게 자라고 있습니다. 아시다시피 이제 그들에게 2조 달러의 수주잔고가 있습니다. 그들이 엔비디아 연산을 세우면 매출이 오르고 이익 기여가 오릅니다. 연산은 오늘 아주 수익성이 좋고, 연산은 곧바로 매출 증가로 이어집니다. 하이퍼스케일러 쪽에서도 엔비디아 연산을 더 가동하려는 경주가 벌어지고 있습니다. 보이지 않는 것은 하이퍼스케일러 바깥의 정말 엄청난 기회입니다.</p>
+<p>또 하나는, 그래서 저희가 그림으로 그려 드린 것입니다. 호퍼에서는 기가와트당 약 180억 달러였습니다. 그레이스 블랙웰에서는 약 250억 달러입니다. 베라 루빈에서는 약 400억 달러입니다. 생산성은 세대마다 몇 배씩 오릅니다. 고객은 다음 세대로 가능한 한 빨리 달려가고 싶어 합니다. 한편 엔비디아 연산이 워낙 생산적이라 그들이 만드는 토큰과 빌려주는 그래픽처리장치 시간은 아시다시피 대단히 수익성이 좋습니다. 그들의 마진이 환상적입니다. 그 모두가 동시에 벌어지고 있습니다.</p>
+<p>큰 그림은 저희가 이 플랫폼 전환을 지나고 있고 그것이 모든 컴퓨터 회사에 영향을 준다는 것입니다. 세상의 모든 산업이 컴퓨터를 쓰므로 모든 산업이 영향을 받고 모든 회사가 영향을 받습니다. 이 새 연산 방식은 지능적입니다. 파일을 꺼내 오는 것이 아니라 이제 생성하는 것이며 지능을 만들어 내고 그것이 연산을 요구합니다. 얻는 결과가 경이롭습니다. 얻는 결과가 엄청나게 낫습니다. 저희는 그것을 세계 곳곳에서 보고 있습니다. 모두가 인공지능 혁명의 한 부분이 되고 싶어 합니다. 모두가 이 연산 전환의 한 부분이 되어야 할 것이고, 모두가 기반을 지어야 합니다.</p>
+<p>사회자: 다음 질문은 뱅크오브아메리카 증권의 비벡 아리아 님입니다.</p>
+<p>비벡 아리아: 질문 받아 주셔서 고맙습니다. 여러 해에 걸친 약속과 보증을 투명하게 밝혀 주셔서 고맙습니다. 최고재무책임자 코멘터리에 있는 것을 모두 더하면 앞으로 여러 해에 걸쳐 5,000억 달러쯤이 나옵니다. 그와 관련해 몇 가지 여쭙겠습니다.</p>
+<p>첫째, 그것이 결론입니까. 앞으로 여러 해에 걸친 생태계 투자의 합이 그 언저리입니까, 아니면 앞으로 나올 다른 지분 투자나 다른 투자가 더 있습니까. 둘째, 2028 회계연도에 생각해야 할 현금 부분이 따로 있습니까. 그리고 젠슨, 이 투자의 상당수가 프런티어 연구소, 특히 오픈AI 와 앤트로픽을 돕기 위한 것인데 두 곳 모두 자기 맞춤 칩을 설계하고 있습니다. 실제로 오픈AI 는 바로 며칠 전에 할라페뇨를 말하며 블랙웰보다 낫다는 주장을 했습니다. 생태계에 크게 투자하고 싶은데 그 생태계의 일부가 경쟁 해법을 만들려는 이 상황을 어떻게 저울질하고 계십니까. 고맙습니다.</p>
+<p>젠슨 황: 저희는 아주 다른 것을 짓고 있습니다. 이런 여러 XPU 가 한 클라우드나 한 서비스를 위한 추론 특화 칩인 반면, 엔비디아는 플랫폼입니다. 인공지능 수명 주기 전체를 아우르며 어느 클라우드에서든 쓸 수 있는 인공지능 팩토리 플랫폼 전체입니다. 모든 클라우드에 있습니다. 어디서든 돌릴 수 있습니다. 어디서든 세워 드립니다. 저희는 아주 다른 것을 지었습니다.</p>
+<p>모든 인공지능 서비스는 언젠가 세계로 나가고 싶어 할 것이고, 그 데이터센터가 반드시 그들만 짓는 것도 아닐 것입니다. 그들은 돌릴 것이고, 세계 곳곳에서 엔비디아 위에서 돌릴 것이라고 봅니다. 물론 저희 기술이 그들에게 계속 남다를 것이라고 100% 확신하며, 자료 처리에서 학습으로, 사후 학습으로, 에이전트형 처리로 가는 저희 기술의 경제성이 그들에게 남다를 것이라고 확신합니다. 그들은 쓸 것입니다. 아주 오랫동안 그들이 저희 고객이자 협력사일 것이라고 확신합니다.</p>
+<p>그렇게 말씀드리면서 한 걸음 물러서면, 이 두 회사에 투자하는 것, 또는 저희가 투자한 여러 인공지능 연구소에 투자하는 것은 한 세대에 한 번 오는 기회입니다. 제 유일한 후회는 더 많이, 더 일찍 투자하지 않은 것입니다. 두 회사는 곧 상장할 것으로 보이고 다른 곳도 따를 것입니다. 이들은 역사상 가장 중대한 기술 회사의 하나가 될 것입니다. 그들의 친구가 되어 기쁩니다. 함께하게 되어 기쁩니다. 그들이 엔비디아 구조 위에 생태계를 짓고 있어 기쁩니다. 그들이 저희가 규모를 키워 주기를 기대하고 있어 기쁩니다. 그리고 꽤 오랜 기간에 걸쳐 그들이 연산의 상당 부분에 엔비디아 연산을 쓸 것이라고 100% 확신합니다. 아주 좋게 느낍니다.</p>
+<p>콜레트 크레스: 비벡, 약정과 그 안의 부분, 곧 저희 공급 약정에 대해 조금 덧붙이겠습니다. 이것은 필수입니다. 오늘의 베라 루빈 증산에도, 내년 내내에도 필수입니다. 그 약정의 가장 큰 부분이 처음 세 해에 있는 것을 보실 수 있고, 저희는 그것으로 필요한 제품을 만들 것입니다. 공급과 필요한 생산능력 면에서 이미 그만큼 약정을 맞춰 두었다는 점이 성장과 매출에 대한 저희 자신의 근거이기도 합니다.</p>
+<p>사회자: 다음 질문은 UBS 의 티머시 아르쿠리 님입니다.</p>
+<p>티머시 아르쿠리: 안녕하십니까. 고맙습니다. 젠슨, 공개 모델에 대해 여쭙고 싶습니다. 이 모델이 미국에서 작업 점유율을 가져갈 수 있다는 이야기가 많습니다. 네모트론으로 좋은 자리에 계신 것은 분명합니다만, 다른 한편으로 최종 수요의 상당 부분을 이 큰 프런티어 모델 회사가 이끌고 있습니다. 많은 투자자가 공개 모델을 그 회사들의 성장에 부정적인 것으로 봅니다. 어떻게 저울질하십니까. 공개 모델의 부상을 엔비디아에 좋은 것으로 보십니까, 끝내 부정적인 것으로 보십니까. 고맙습니다.</p>
+<p>젠슨 황: 세상에는 폐쇄 모델도 공개 모델도 모두 필요합니다. 둘 다 사용이 치솟고 있습니다. 저는 거의 모든 공개 모델이 엔비디아에서 돌아간다고 하겠습니다. 그 이유는 엔비디아의 세계 발자국이 가장 넓고 저희 구조가 가장 두루 쓰이기 때문입니다. 어디에나 있습니다. 개인용 컴퓨터와 DGX 스파크 같은 가장자리 기기에도 있고, 로봇과 워크스테이션, 여러분의 구축형 데이터센터까지 있습니다. DGX 스파크는 아주 잘되고 있습니다.</p>
+<p>공개 모델이 놀랍도록 잘되고 있습니다. 폐쇄 모델도 놀랍도록 잘되고 있다는 것을 압니다. 프런티어 연구소의 매출이 치솟고 있습니다. 마진이 환상적입니다. 수익이 나는 토큰을 만들고 있습니다. 그들을 제약하는 것은 연산의 양뿐입니다. 공개 모델도 마찬가지입니다.</p>
+<p>공개 모델에서 저희 자리가 아주 좋은 것은 쿠다 생태계가 말 그대로 어디에나 있기 때문입니다. 공개 모델은 세계 곳곳의 거의 모든 인공지능 신생 기업과 모든 일반 기업에 바탕이기도 합니다. 그들에게 결정적입니다. 그 이유는, 강한 지능, 똑똑한 지능은 어디서든 빌려 쓰는 것이 맞기 때문입니다. 저희가 빌려 쓰는 이유이기도 하고 직원에게 클라우드 서비스를 최대한 쓰라고 권하는 이유이기도 합니다. 다만 모든 큰 회사, 그리고 분명히 모든 나라와 모든 신생 기업은 자기 영역에 특화된, 자기만의 인공지능, 자기만의 초과 수익을 지어야 합니다. 공개 모델이 프런티어 수준에 이른 덕에 그들 모두가 그렇게 할 수 있게 되었습니다.</p>
+<p>프런티어 모델이 결정적인 영역의 하나가 사이버보안입니다. 프런티어 모델 덕에 가능해진 사이버보안 회사가 얼마나 많은지 보십시오. 넓게 흩어져 계속 돌아가는 자율 사이버보안 체계를 갖춰 방어할 수 있게 된 것입니다. 그런 회사가 나타나고 있습니다. 놀라운 회사가 몇 있습니다. 공개 모델 없이는 할 수 없었을 일입니다.</p>
+<p>공개 모델은 놀랍도록 성공적이면서 마침내 프런티어에 이르렀고, 미국 경제에도, 세계 경제에도, 회사가 자기만의 인공지능을 짓는 데도 결정적입니다. 어느 한쪽 없이는 할 수 없습니다.</p>
+<p>끝으로 아시다시피 모든 인공지능 모델에 대한 저희 시장 발자국을 보면, 저희가 유일한 플랫폼이라고 봅니다. 폐쇄든 공개든 모든 프런티어 모델을 돌리는 유일한 플랫폼이라고 꽤 확신합니다. 그 대부분이 엔비디아 위에서 지어졌으니 엔비디아에서 잘 돌아갑니다. 그래서 저희는 어떤 모델이 성공하든 기쁩니다. 모델이 성공하는 한 저는 아주 행복합니다. 폐쇄 모델도 공개 모델도 대단히 성공할 것이고, 둘 다 동시에 저희 매출을 밀고 있습니다.</p>
+<p>사회자: 다음 질문은 멜리우스 리서치의 벤 라이체스 님입니다.</p>
+<p>벤 라이체스: 예, 고맙습니다. 젠슨, 수요에 대해 조금 다른 방식으로 여쭙고 싶습니다. 내년에 수요가 100% 자란다고 말씀하셨는데, 그것을 이끄는 몇 가지와 그 너머를 알고 싶습니다. 여기에는 두 개념이 있습니다. 재귀적 자기 개선이 있고, 앤트로픽과 오픈AI 에서 인공지능이 스스로를 개선하는 것이 아주 잘되고 있다고 합니다. 오픈AI 는 올해 안에 범용 인공지능에 이를 수 있다고까지 했습니다. 재귀적 자기 개선과 범용 인공지능의 발전이 있으면 업계 수요는 어떻게 됩니까. 더 꺾여 올라갑니까. 그런 일이 벌어지면 엔비디아에는 무슨 뜻입니까. 그것을 수요 촉매로 어떻게 보고 계십니까. 고맙습니다.</p>
+<p>젠슨 황: 고맙습니다. 더 꺾여 올라갈 것입니다.</p>
+<p>오늘은 인공지능의 절대다수가 사람이 시켜서 움직입니다. 지난달에 그것이 넘어갔다고 봅니다. 이제 대부분의 인공지능이 에이전트형입니다. 다만 앞으로 모든 회사에 대리자가 잔뜩 있을 것입니다. 저희는 직원이 대략 4만 명입니다. 앞으로는 대리자가 40만 개, 400만 개가 될 것입니다. 그 대리자는 계속 돌아갑니다. 뒤에서 돌아갑니다.</p>
+<p>가장자리 개인 인공지능 대리자를 만드는 사람을 아신다면, 그들은 DGX 스파크에서 돌립니다. 저희가 만든 이 놀라운 워크스테이션인 DGX 스테이션에서 돌리는 사람도 많이 압니다. 델에서 살 수 있고 정말 놀랍습니다. DGX 스테이션에서 돌아가는 이 인공지능 대리자는 하루 스물네 시간 일주일 내내 돌아갑니다. 시킬 일이 늘 있기 때문입니다.</p>
+<p>세상이 에이전트형으로, 온전한 에이전트형 체계로 가면 대리자가 늘 돌아가고 다른 대리자와 함께 늘 돌아갈 것입니다. 뒤에서 여러분의 회사를 개선하고 여러분의 삶을 개선할 것입니다.</p>
+<p>여러 면에서 저희는 이 시점에 이미 재귀적입니다. 거칠다고 할 수 있겠지만, 대리자를 한 번 돌릴 때마다 다음에 어떻게 더 잘할 수 있을지 되돌아보고 기술 파일을 갱신합니다. 기술 문서, 곧 마크다운이 매번 끝에 갱신됩니다. 다음에 돌리면 더 나아집니다. 느슨하고 거친 자기 개선입니다. 늘 보게 됩니다.</p>
+<p>여러 면에서, 그리고 많은 일에서 저희는 이미 범용 인공지능을 달성했다고 할 수 있습니다. 그런 이정표는 이 시점에 별 의미가 없다고 봅니다. 업계에 가장 중요한 것은 첫째, 인공지능이 이제 생산적이고 쓸모 있는 일을 하고 있다는 것입니다. 둘째, 인공지능이 수익이 나는 토큰을 만들고 있다는 것입니다. 셋째, 연산이 더 있으면 수익이 나는 토큰을 더 만들 수 있고 그것이 모든 서비스에 더 많은 이익이 된다는 것입니다. 지금 우리가 있는 자리가 바로 그것이며, 그래서 모두가 몸을 기울이고 있습니다.</p>
+<p>사회자: 다음 질문은 골드만삭스의 짐 슈나이더 님입니다.</p>
+<p>짐 슈나이더: 안녕하십니까. 질문 받아 주셔서 고맙습니다. 말씀하신 제약 없는 수요 성장 100%와 공급으로 채우실 70%를 생각할 때, 가장 심한 제약이 무엇인지 순서를 매겨 주시겠습니까. 데이터센터, 전력과 건물 확보, D램, 웨이퍼 파운드리 가용성 같은 것 가운데 어느 것이 가장 큽니까. 도움이 되겠습니다. 고맙습니다.</p>
+<p>젠슨 황: 재미있는 말을 할 수 있겠습니다만 하지 않겠습니다. 지난해 가장 재미있는 일 하나가 어디서 누구와 저녁을 먹을지 정하는 것이었는데, 그다음 날 그 회사 주가가 두 배가 되곤 했습니다.</p>
+<p>답은 저희 공급망 전체가 힘들다는 것입니다. 모두가 정말 전력으로 돌리고 있습니다. 새 생산능력이 계속 가동되고 있으며, 그것이 올해 벌어질 일의 이점 하나입니다. 어느 한 시점에 한꺼번에 가동되는 것이 아니라 날마다 가동될 것입니다. 수율이 나아질 것입니다. 저희는 수율 개선을 할 것입니다. 공급사 하나하나와 열심히 일할 것입니다. 아직 내년도 아니니 날마다 열심히 일할 시간이 많이 있습니다.</p>
+<p>그래서 지금 이 순간 저희에게는 70%를 낼 공급이 있습니다. 70%보다 조금 더 있습니다만 대략 70%입니다. 저희 수요는 그보다 훨씬 높고, 열심히 일하지 않으면 고객을 실망시키게 됩니다. 저희는 고객을 실망시키지 않는 쪽을 좋아하고 그들을 위해 열심히 일하는 쪽을 좋아합니다. 그래서 여기서 공급망 전체의 도움이 필요합니다. 그들도 다 압니다. 내년에 대한 저희 필요를 말씀드리는 것은 그들에게 말한 것과 정확히 같습니다. 모두가 정확히 같은 악보를 보고 있고, 큰 숫자를 이야기하는 것이니 저희는 최대한 투명하려고 합니다.</p>
+<p>사회자: 마지막 질문은 웰스파고의 에런 레이커스 님입니다.</p>
+<p>에런 레이커스: 예. 질문 받아 주셔서 고맙습니다. 기가와트당 250억 달러에서 400억 달러 이야기로 돌아가고 싶습니다. 젠슨, 최근 여러 행사에서 그것이 더 커질 것이라고 말씀하신 것으로 압니다. 베라 루빈 너머, 베라 루빈 울트라 등을 생각할 때 400억 달러가 600억 달러, 800억 달러로 간다고 그려야 합니까. 그 아래에 있는 질문은, 생산능력 배치를 늘리는 능력을 어떻게 봐야 하느냐입니다. 선형 함수입니까, 아니면 2028 회계연도로 가면서 공급을 더 늘릴 수 있게 하는 무언가가 있습니까.</p>
+<p>젠슨 황: 좋은 질문입니다. 아주 단순합니다.</p>
+<p>저희 목표는 한 필지의 땅에 가능한 한 많은 연산을 올리는 것입니까. 1기가와트 안에 더 많은 연산을 넣는 것이 목표입니까. 당연히 저희는 빛의 속도 같은 답을 바랍니다. 완벽한 답은 사실 기가와트당 무한대입니다. 만약 문자 그대로 1조 달러어치 연산을 1기가와트와 한 필지의 땅과 전력, 건물에 넣을 수 있다면 환상적인 결과일 것입니다. 방향은 그쪽입니다.</p>
+<p>저희는 무어의 법칙 시절 범용 연산의 세계에서 시작했습니다. 좋아하시는 숫자를 고르시면 되겠습니다만, 저는 범용 연산으로 기가와트당 50억 달러나 30억 달러쯤이었다고 하겠습니다. 그다음 호퍼에서 180억 달러였습니다. 이제 그레이스 블랙웰이 250억 달러입니다. 다음 베라 루빈이 400억 달러이고, 그다음은 더 높아질 것입니다.</p>
+<p>훌륭한 일입니다. 업계에 환상적입니다. 고객에게 환상적입니다. 생산성이 계속 자라고 오래감과 두루 쓰임이 계속 자라는 한, 사람들은 매출을 만들고 이익을 만들며 놀랍도록 빠르게 투자금을 회수하게 해 주는 자산에 기꺼이 투자합니다. 며칠 전에 투자 자본 회수 기간이 이제 한 해가 안 된다는 이야기를 들었는데, 500억 달러짜리 데이터센터를 말하는 것입니다. 그것이 엔비디아 기술의 생산성과 빌려줄 수 있음에 대해 무언가를 말해 줍니다.</p>
+<p>오늘 함께해 주신 모든 분께 감사드립니다.</p>
+<p>사회자: 더 질문이 없습니다. 도시야 하리 님께 다시 넘기겠습니다.</p>
+<p>도시야 하리: 고맙습니다. 마치기 전에, 젠슨이 9월 10일 샌프란시스코에서 열리는 골드만삭스 커뮤나코피아 플러스 테크놀로지 콘퍼런스의 기조 대담에 참여한다는 점을 알려 드립니다. 10월 21일 GTC 베를린에서도 기조 연설을 합니다. 2027 회계연도 3분기 실적을 다루는 통화는 11월 17일로 잡혀 있습니다. 오늘 함께해 주셔서 고맙습니다. 사회자님, 통화를 마쳐 주십시오.</p>
+<p>사회자: 이것으로 오늘 컨퍼런스콜을 마칩니다. 이제 연결을 끊으셔도 됩니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good afternoon. My name is Tiffany, and I will be your conference operator today. At this time, I would like to welcome everyone to NVIDIA&#x27;s second quarter earnings call. All lines have been placed on mute to prevent any background noise. After the speaker&#x27;s remarks, there will be a question and answer session. If you would like to ask a question during this time, simply press star, followed by the number one on your telephone keypad. If you would like to withdraw your question, press star one again. Thank you. Toshiya Hari, you may begin your conference.
+
+Toshiya Hari: Thank you. Good afternoon, and welcome to NVIDIA&#x27;s conference call for the second quarter of fiscal 2027. With me today from NVIDIA are Jensen Huang, President and Chief Executive Officer, and Colette Kress, Executive Vice President and Chief Financial Officer. Our call is being webcast live on NVIDIA&#x27;s Investor Relations website. The webcast will be available for replay until the conference call to discuss our financial results for the third quarter of fiscal 2027. The content of today&#x27;s call is NVIDIA&#x27;s property. It cannot be reproduced or transcribed without our prior written consent. During this call, we may make forward-looking statements based on current expectations. These are subject to a number of significant risks and uncertainties, and our actual results may differ materially. For a discussion of factors that could affect our future financial results and business, please refer to the disclosure in today&#x27;s earnings release, our most recent Forms 10-K and 10-Q, and the reports that we may file on Form 8-K with the Securities and Exchange Commission. All our statements are made as of today, August 26th, 2026, based on information currently available to us. Except as required by law, we assume no obligation to update any such statements. During this call, we will discuss non-GAAP financial measures. You can find a reconciliation of these non-GAAP financial measures to GAAP financial measures in our CFO commentary, which is posted on our website. With that, let me turn the call over to Colette.
+
+Colette Kress: Thanks, Toshiya. We delivered another outstanding quarter with record revenue, operating income, and EPS. Total revenue of $96 billion more than doubled year-over-year as growth accelerated for the fourth consecutive quarter. The surge in AI demand is driving a global infrastructure build-out, supported by an expanding and diverse set of growth opportunities, spanning hyperscalers, AI labs, AI natives, enterprises, and sovereign customers. We expect to grow revenue by approximately 70% in fiscal 2028. This is a supply-constrained outlook. Q2 data center revenue increased 18% quarter-over-quarter to $89 billion, with strong contributions from both sub-segments, hyperscale and ACIE, which includes our neocloud, industrial, and enterprise customers. Hyperscale revenue of $49 billion grew 13% sequentially, driven by sustained strength in Blackwell. Reinforcing that more compute drives more revenue as new GPU capacity comes online, our hyperscale customers delivered strong financial results in the quarter, with accelerating revenue growth and expanding margins. With cloud industry backlog now greater than $2 trillion, CapEx by the top five hyperscalers is expected to reach nearly $800 billion in 2026 and $1.3 trillion in 2027. Today, we are delighted to announce an expansion of our partnership with AWS. Building on its already vast installed base of NVIDIA Compute, AWS is deploying an additional 2 million GPUs starting this quarter through the second quarter of fiscal 2029, along with Vera CPUs, some integrated with Rubin, others standalone. AWS will serve NVIDIA Nemotron family of open models on Amazon Bedrock and SageMaker. Amazon will also adopt our full physical AI stack, Omniverse, Cosmos, Isaac, and Jetson to power its fleet of warehouse robots. ACIE revenue of $40 billion increased 25% sequentially and 138% year-over-year. Growth was driven by neocloud capacity additions to meet the rising demand from enterprises, AI startups, and sovereigns, as well as hyperscalers purchasing capacity to supplement their own build-outs. Using NVIDIA DSX reference designs, our neocloud partners are bringing capacity online faster and at lower token cost. They are expected to exit the year with 8 GW in total installed capacity, up from approximately 3 GW at the end of 2025. Incredibly, we are seeing demand acceleration even at our scale. Customers&#x27; forecasts point to our growth doubling next year. However, as I mentioned earlier, we expect to grow approximately 70% as we are supply-constrained. NVIDIA Compute is fully utilized across every cloud we serve. The economic value it generates for our hyperscale, neocloud, and AI lab partners keeps rising. Besides building the best AI computing technologies and the most capable supply chain, NVIDIA has three unique capabilities that are engines powering our growth. First, NVIDIA&#x27;s architecture runs every model, and we&#x27;re growing share as closed and open model adoption grow. Closed and open models alike, adoption is skyrocketing. NVIDIA runs the leading closed models, OpenAI, Anthropic, Groq, Meta, Gemini, and the leading open models, T ML, Mistral, Qwen, Kimi, GLM, DeepSeek, MiniMax, and Nemotron. We&#x27;re great at small models and giant ones, large or video, auto, regressive or diffusion, in the cloud or in the edge. NVIDIA is great at training, great at inference, great at agentic workloads. One platform, fungible for every model and workload. Durable for the entire life cycle of AI. That combination of performance, fungibility, and durability is what makes NVIDIA the productive and financiable compute infrastructure. Our second unique capability is our full stack AI factory platform that is expanding our share of the data center TAM. Since Hopper, our revenue opportunity has grown from roughly $18 billion per gigawatt to $25 billion with Blackwell, to $40 billion with Vera Rubin, which now spans Vera CPU, Rubin GPU, NVLink, InfiniBand or Ethernet, and Groq LPU, announced earlier this week. Our ability to extreme co-design across GPU, CPU, NVLink scale-up networking, scale-out networking, systems, algorithms, and software enables us to deliver X factor performance gain every generation. Vera Rubin exemplifies this, delivering 30x higher throughput per megawatt and 35x lower token cost relative to Grace Blackwell Ultra. We commenced production shipments of Vera Rubin earlier this month. Having already received purchase orders from every major hyperscaler, AI cloud, and system OEM, we expect Vera Rubin to mark the fastest product ramp in NVIDIA&#x27;s history. Our networking business had another record quarter, with revenue growing 18% on a sequential basis. Spectrum-X Ethernet, which grew 2.6x on a year-over-year basis, is already helping us become the largest and fastest-growing network company in the world. Rising adoption of agentic AI is driving an acceleration in demand for data center CPUs. Our Grace CPU, introduced in 2021, has been a great success, with revenue on a trailing 12-month basis exceeding $5 billion. Today, we are in full production of our next generation Vera CPU. As a standalone product, Vera expands our TAM even further. Vera completes agentic tasks 1.8x faster on the spec benchmark and provides five times the bandwidth per watt than any other data center CPU. We expect Vera to be deployed by every major hyperscaler, neocloud, AI lab, and system OEM, with shipments already underway to our lead partners, including OCI, SpaceX AI, and starting this quarter, AWS. We continue to see demand for approximately $20 billion in total server CPUs. Based on our customer demand and improving supply outlook, our preliminary expectation is for CPU revenue to more than double in fiscal 2028, positioning us as one of the world&#x27;s leading server CPU suppliers. Since the announcement of our Groq partnership last year, we&#x27;ve been working to unite NVIDIA&#x27;s high throughput and Groq&#x27;s high interactivity architectures. At Hot Chips earlier this week, we announced that Groq 3 LPX, our first rack-scale LPU system, is in full production and already setting records, demonstrating nearly 4x the number of tokens per second against the next best alternative on our Artificial Analysis benchmark. We expect to ship Groq 3 LPX in volume later this quarter to early adopters. Nebius will be the first. Today, we&#x27;re not just selling the best chips, we&#x27;re selling a full stack AI factory platform, offering superior economics for customers and capturing a bigger share of the data center TAM. Our third unique capability is the combination of our full stack AI factory and rich CUDA ecosystem, allowing us to extend AI into markets a single chip alone can never reach. Beyond the hyperscalers lies a massive market anxious to adopt AI, customers with no interest in designing their own custom silicon. NVIDIA&#x27;s fully proven full stack platform is uniquely suited to help sovereigns, neoclouds, and enterprises build their AI infrastructure, bring it to full operation, continuously optimize it through CUDA software, and connect it to offtake demand from our vast developer ecosystem. Hyperscalers will remain a major growth driver, but non-hyperscaler growth, our ACIE segment spanning sovereign regional neoclouds, enterprise edge, and air gap data centers will represent roughly half of our data center business. Our AI native startup ecosystem, developed and running primarily on the NVIDIA compute platform, is scaling at a rapid pace. Global VC funding in AI, roughly 70% of which is spent on compute, exceeded $400 billion in the first half of 2026, surpassing the $265 billion raised in all of 2025. Nearly 20 companies, including Cursor, owned by SpaceX, Figma, and Together AI, now exceed $1 billion in annualized run rate revenue, up from 13 companies in Q4 of last year, with vertical enterprise software logging the fastest growth. In enterprise, on a trailing 12-month basis, on-prem revenue in the automotive vertical reached $8 billion, while financial services, manufacturing, and healthcare combined contributed $7 billion in revenue. Hudson River Trading and Jane Street are leveraging NVIDIA-powered AI factories to accelerate quantitative trading. Samsung Electronics is using NVIDIA cuLitho to achieve up to 20x greater performance in computational lithography, while Bristol Myers Squibb is investing in Vera Rubin AI factory, a fast follow to the Roche and Lilly build-outs as drug R&amp;D timelines compress from years to months. In sovereign AI, our business, primarily through the regional neoclouds, grew 35% sequentially and more than tripled year-over-year in Q2. A country or region can allocate land and power directly to a regional cloud partner in ways it never would to a foreign hyperscaler. We don&#x27;t own a cloud ourselves. We are a neutral partner to every sovereign and neocloud. Because NVIDIA Compute is productive, fungible, rentable, and durable, regional cloud interest is surging around the world. We helped CoreWeave, Nebius, and Nscale build entire infrastructure businesses, and neoclouds are emerging everywhere. Firebird in Armenia, Cassava Technologies across Africa, GMI Cloud in Taiwan, Yotta and Neysa in India, Firmus in Australia, YTL AI Cloud in Malaysia, pairing local land, power, and operating expertise with our platform. Last month, we announced a partnership with Noetra, Japan&#x27;s national AI company, to build an NVIDIA DSX AI factory that will create open models to power AI agents, digital twins, robotics, and physical AI applications. South Korea&#x27;s LG and Hyundai Motor Group are partnering with NVIDIA to build and scale AI. In Europe, a record 35 new NVIDIA-powered AI supercomputers were unveiled to advance industry and scientific breakthroughs. Neoclouds are seeing strong demand pipelines for many diverse offtakers. Rather than allocating their entire capacity to a single long-term offtake guarantee that lenders typically require to finance a data center independently, we have introduced a revenue-sharing structure. NVIDIA provides a take or pay commitment on a portion of the facility&#x27;s capacity, a minimum revenue guarantee that gives lenders the confidence to underwrite the project, and in exchange, we share in a portion of the neocloud&#x27;s revenue earned above that floor. Independent capital still underwrites every deal on its own merits. We&#x27;re not making loans. In this model, we get paid twice, once on the hardware sale and again through the share of rental revenue, a highly reoccurring stream layered on top of a one-time equipment purchase. Over time, this model can expand our addressable market and create reoccurring usage-linked revenue stream alongside our core platform revenue, with the potential to drive billions in revenue over the medium to long term. Together, NVIDIA&#x27;s three unique capabilities, a platform that runs every model, a full stack AI factory platform capturing more of the data center TAM, and a CUDA ecosystem that extends AI into markets no single chip could reach alone, reinforce one another and are the engines of our growth. Let me update you on our progress with our frontier AI labs. The frontier AI labs have extraordinary demand for training and inference compute, but they are growing faster than what their balance sheets and credit profiles can support. They have rapidly growing customer demand, yet still lack the decades-long infrastructure contracts and investment-grade financing capacity needed to secure the AI factory infrastructure independently. In other words, their growth is not limited by their technology or customer demand. It is limited by compute. For these companies, more compute means more intelligence, more users, and more revenue. NVIDIA is needed to help power this flywheel. First, we have invested nearly $50 billion in the frontier AI labs. This was a meaningful commitment, but it represented a small fraction of our expected free cash flow over the same period. Further, to support the frontier labs infrastructure build-outs, we recently announced partnerships with six of the world&#x27;s leading infrastructure capital providers, Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs, and KKR, to establish financing platforms that will raise over $500 billion of third-party capital. With these partnerships, building on our unique, fungible, and durable computing platform, the AI labs will be able to build and assess AI infrastructure funded by long-term institutional capital at relatively attractive rates. Last week, we announced that we secured land power shell capacity through our partnership with SoftBank Energy to exclusively host NVIDIA Compute at their Portsmouth campus. The initial deployment, expected to support 4.25 GW of AI factory capacity, will be utilized by OpenAI. Each generation of NVIDIA AI factory systems deployed at PORTS-Pike could represent approximately 1.5 million NVIDIA GPUs, and over 20 years, the site could support multiple upgrade cycles. Here is the essential economic point. The LPS commitment secures a long-lived AI factory site, while the NVIDIA Compute within the data center can be upgraded repeatedly. This project deepens our longstanding partnership with OpenAI. OpenAI has committed to substantial deployments of NVIDIA AI infrastructure through 2030. OpenAI&#x27;s existing and planned commitments represent approximately 12 GW of NVIDIA Compute. For another frontier AI lab, we will provide selective credit enhancement for nearly 2 GW of compute. This complements the substantial NVIDIA Compute capacity they have secured independently without NVIDIA&#x27;s credit support. We recognize the scale of this support, and we know some will call this circular financing. We see it differently. We are going through a major computing platform shift, the creation of one of the most important technologies in human history, and these are once-in-a-generation companies. Their technology leadership is proven, and their customer traction and usage are skyrocketing. We expect them to become the largest technology companies in history. We believe these investments, measured against the strength of their demand, the business they create for us, the ecosystem they build on NVIDIA&#x27;s platform, and the equity returns on our invested capital will be excellent, and our risk is limited. The NVIDIA Compute platform is fungible and durable and can be redeployed to support other customers. For context, we expect demand from the AI labs for which we expect to leverage our balance sheet to contribute toward roughly a quarter of our business next year. This remains compute we ship will be consumed by investment-grade customers or those that are backed by one. In Q2, we shipped less than 1% of our total data center revenue in Hopper 200 products to customers based in China in accordance with the U.S. government licenses. Current Hopper shipments are dilutive to corporate gross margins, and given ongoing geopolitical uncertainty, there is no China data center compute revenue in our forward outlook. Moving to the rest of the P&amp;L. GAAP and non-GAAP gross margins were both 75%, largely unchanged from last quarter due to a similar product mix. GAAP and non-GAAP operating expenses were up 10% and 11% sequentially, primarily due to high compute infrastructure costs and compensation and benefits costs. Our non-GAAP effective tax rate of 16% increased from a year ago, primarily due to higher revenue. On our balance sheet, inventory increased to $32 billion as we prepared for the Vera Rubin launch. Days of sales outstanding increased to 60 days, reflecting extended payment terms for large purchases by certain investment-grade customers to be shipped over multiple quarters. In Q2, we returned a record $26 billion to shareholders, $20 billion through share repurchases, and $6 billion through our quarterly dividend of $0.25 per share. Relative to our plan to return 50% or more of free cash flow, we have returned 60% on a year-to-date basis. Going forward, we intend to increase and return excess free cash flow net of strategic uses. Let me turn to the outlook for the third quarter. Total revenue is expected to be $108 billion ±2%. We expect sequential growth to be driven primarily by ACIE with data center, while growth in hyperscale is expected to re-accelerate in Q4 and into fiscal year 2028 as supply of Vera Rubin grows over time. We see Vera Rubin accounting for about 20% of data center revenue in Q3. Looking ahead, our preliminary expectation is for fiscal year 2028 revenue to grow approximately 70% year-over-year. Although we will work to close the supply-demand gap, we expect supply to remain a bottleneck at least through the end of fiscal year 2028. Many of you have expressed concerns regarding our gross margins, as component costs have risen significantly. As you are already aware, we are experiencing extreme pricing conditions in memory. The magnitude of the price increase has exceeded our prior expectations and are headed even higher into next year. As a result, we are resetting expectations today. For Q3, we expect GAAP and non-GAAP gross margins to be 74% ±50 basis points. We expect margins to bottom in Q4 in the 71%-72% range before settling at 72%-73% in fiscal year 2028 as executed price increases take effect in Q1. We want to be direct about this rather than let it linger as an open question. Memory scarcity today is being driven in large part by the AI build-out itself, and unlike a component that simply raises our cost with no offset benefit. Tighter memory supply is a symptom of the same demand surge that is driving our own growth. We have longstanding, deep relationships with all three major memory suppliers, and we are working closely with them to further increase the capacity our roadmap requires. GAAP and non-GAAP operating expenses are expected to be approximately $9.2 billion and $9.0 billion respectively. For the full year, we now expect OpEx to grow in the low 50s, driven by a broadening of our product portfolio and further increase in the usage of AI tools, which has already and will continue to enhance engineering productivity. For full year fiscal year 2027, we continue to expect GAAP and non-GAAP tax rates to be between 16% and 18%, excluding any discrete items and material changes to our tax environment. With that, we will now transition to Q&amp;A. Operator, please poll for questions.
+
+Operator: At this time, I would like to remind everyone, in order to ask a question, press star, then the number one on your telephone keypad. We will pause for just a moment to compile the Q&amp;A roster. Your first question comes from the line of Joseph Moore with Morgan Stanley. Your line is open.
+
+Joseph Moore: Great. Thank you. I wonder if you could give us color on the 70%, and what gives you the confidence to guide a full year out if you haven&#x27;t been doing that? What is the key constraint that separates those numbers, and could you close those gaps over time?
+
+Jensen Huang: Yeah. Thanks, Joe. As you probably are aware, AI has become useful. The AI agents that are being adopted everywhere use an enormous amount of compute. First of all, the large language models are larger than ever because they are smarter than ever. These agents go through reasoning and planning multiple turns of tool use. The amount of compute necessary for an agent versus a human using it is probably 15 - 100 times, depending on the type of problem you are trying to solve. The amount of compute necessary is just extraordinary. That is a factor that almost everybody sees. The part that people don&#x27;t see about our growth, because we are practically singular, because the nature of how we deliver products. We are the only company in the world that creates and builds, offers an entire AI factory platform, a full stack system. Customers can still mix and match. However, most companies just don&#x27;t have the skills to do that or a desire to do that. There is an entire part of the market that we experience growth. There is sovereign AI, there are regional AIs, there are neoclouds, there are AI startups at enterprises where we are seeing, which represents about half of our business, and that is growing 100% a year. That part of the world&#x27;s computing is likely to be larger over time than even what we are currently experiencing in the cloud. I think the demand that we see is driven by all of those factors. It is also the case that you can no longer procure technology per se and stand up this infrastructure. You have got to go secure the Land, Power, and Shell, which oftentimes is a couple, two, three years out. All of the rest of the supply chain necessary to align the construction, the power, the cooling, all of the labor that is necessary. AI infrastructure is creating so many jobs all over the United States and all around the world. It just takes a lot more planning. We are involved in securing infrastructure now, further down the pipeline. Just as a long time ago, people asked me why is it that we are working with memory suppliers when we are a chip company? Today, people understand it is really quite genius that we were working on our supply chain so far upstream. We work with power generator companies downstream. We work with Land, Power, and Shell companies all around the world. That helps prepare all of this computing that is going to be built, that will ultimately deploy for our ecosystem and our customers. We just have a lot greater visibility now, upstream and downstream. It is the case that we have never forecasted or never guided to a year in advance. Even though our demand is much greater than 70%, our supply allows us to confidently deliver 70%. We are going to continue to work with our supply chain to increase on that. What we wanted to do is to be consistent with everybody from our customers, our shareholders, our supply chain. Everybody sees the same view. The reason why that is important is because everybody is putting a lot of resources at play. We wanted to make sure that everybody has the same set of information. We have got a huge year coming up next year, and it is going to be pretty extraordinary.
+
+Operator: Your next question comes from the line of C.J. Muse with Cantor Fitzgerald. Your line is open.
+
+C.J. Muse: Yeah, good afternoon. Thank you for taking the question. There is tremendous investor focus on your inference market share. Can you speak to the evolving workloads you are seeing with agentic AI and how you see your share evolving here over time, particularly when you reflect on the growing value of the TAM you are seeing with each new full stack generation, your expectation for greater growth from ACIE, and then also including Groq 3 LPX? We would love to hear your thoughts.
+
+Jensen Huang: Yeah, thanks, C.J. The AI life cycle is getting way more complex than it used to be. It is playing into NVIDIA&#x27;s architecture much more greatly than it used to be. You could kind of see it as four phases. There is the first phase, which is preparing all of the data that you need. Some of it is synthetic, some of it is real, some of it is human labeled and generated, pre-train the models. Then there is post-training, the third phase, and then there is the agentic inference. Agentic inference is extremely complicated. Every one of those phases are complicated. The thing that is really great about the NVIDIA architecture, and we created this with NVL72, it was a big surprise on the world when we first created the world&#x27;s first rack scale architecture. It was hardly easy, and it was very challenging building the first generation. We are now in our third generation of NVL72 rack scale systems. We had to reinvent the entire supply chain, reinvent systems, reinvent the technology, redistribute our software, refactor our software, everything. Every aspect of it was hard. What it allowed us to do was to create one fungible system that allows us to transition from data creation, data preparation, to pre-training, to post-training, to agentic inference. The benefits to customers is incredible. The reason for that is because you have just spent, and we just mentioned, each gigawatt of technology and NVIDIA&#x27;s revenue exposure in the Hopper timeframe with Hopper plus InfiniBand, and now Vera Rubin and CPU and three types of different networking, because it takes that many types of networking to address the entire world&#x27;s data center. Not to mention the scale-in security networking and the scale across multi-campus networking. You could argue five different types of networking systems. Then, of course, Groq. All of that increased our revenue contribution or revenue opportunity per gigawatt to $40 billion. Each gigawatt of data center increased from, say, $30 billion about five years ago to now $60 billion today. Of course, the productivity&#x27;s tremendous. The performance is incredible in comparison. But you are talking about a $60 billion investment. To the extent that you could use it across multiple phases of the AI life cycle, run every single type of model you can imagine running on it, whether it is diffusion or autoregressive or state space or some hybrid version of that, every version of attention mechanism you can think of, small or large models. The investment that you make will be preserved and useful and productive for a lot longer time. I think our advantage in this new world is really quite extraordinary, and it could explain why it is that our growth is actually accelerating. It was already large, but now it is accelerating. Let us see. You asked about Groq. Super excited about Groq 3. We achieved a record token interactivity rate, extremely low latency, performance generation. The team is doing fantastically. We spent the last several months fusing the NVLink architecture, which will be the core engine. Then for services that would like to have super high interactivity, super high speed token generation done, the throughput is going to be a lot lower. The cost per token will be higher. But you could associate it with high ASP services. For those companies, you could bolt on one of our Groq accelerators. I am super excited about that. But the vast majority of the world&#x27;s data centers will just be Vera Rubin NVL72.
+
+Operator: Your next question comes from the line of Stacy Rasgon with Bernstein Research. Your line is open.
+
+Stacy Rasgon: Hi, guys. Thanks for taking my question. The 70% growth in fiscal 2028, which I guess is sort of calendar 2027, that is something like, I don&#x27;t know, a $200 billion uptick versus the prior outlook if I back it out. The prior outlook was $1 trillion over the three years, so this is probably $200 billion more. I was just wondering if you could talk us through the contributors to that increase across the different products, Vera and CPUs and Groq and everything else. You talked about your price increase that takes effect in Q1, so I assume some of this is pricing. I guess I am also curious, maybe I am squeezing too many questions in here, but I am also curious because it is a constrained number. What would it be if it was not constrained?
+
+Jensen Huang: The unconstrained would be a lot higher. We grew 100% year-over-year this year. The unconstrained is significant. We are just going to have to go work hard to get more capacity. We have a large supply chain. We have a really gigantic supply chain. We have incredible partners. We have secured a lot of supply, but we just need a lot more. To break it down, the way to think about that is most people see just hyperscalers. That is half of the picture. The other half of the picture is what we call ACIE, and that is all the enterprise, the neoclouds, the sovereign AIs. That part of the world is invisible to everybody. The reason for that is because they do not buy custom chips. They do not buy chips one at a time. They really need an entire factory platform built for them. That is a space that we add just a tremendous amount of value. Now, of course, back in this hyperscale space, that is growing incredibly too, right? You know that they now have backlogs of $2 trillion. You know that when they stand up NVIDIA Compute, when that happens, their revenues go up, their earnings contribution go up. Compute is profitable, very profitable today, and Compute directly translates into increased revenues. There is just a race to want to bring more NVIDIA Compute online, both at the hyperscalers. What you do not see is just really tremendous opportunities outside of the hyperscalers. The other part of it is, and this is the reason why we mapped it out for you. In the case of Hopper, we were at about $18 billion per gigawatt. For Grace Blackwell, we are about $25 billion per gigawatt. For Vera Rubin, it is about $40 billion per gigawatt. The productivity is X factors increase in each generation. Customers want to race to the next generation as fast as they can. Meanwhile, because NVIDIA&#x27;s compute is so productive, the tokens they are generating, the GPU hours they are renting out is insanely profitable as you know. Their margins are fantastic. All of that is just simultaneously happening. I think the big picture is that we are going through this platform shift, and it affects every computer company. Every industry in the world uses computers, so therefore every industry is affected, every company is affected. This new way of doing computing is intelligent. It is not based on retrieval of files, but it is now generative, generating intelligence, and that requires compute. The results you get is phenomenal. The results you get is tremendously better. We are just seeing that across the world. Everybody wants to be part of the AI revolution. Everybody will have to be part of this computing shift, and everybody has to build infrastructure.
+
+Operator: Your next question comes from the line of Vivek Arya with Bank of America Securities. Your line is open.
+
+Vivek Arya: Thanks for taking my question. Thanks for providing all the transparency and all the commitments and guarantees that you have for a number of years. When I just add up everything that is in the CFO commentary, I get to a number of about $500 billion or so, obviously over the next several years. So I had a few questions related to that. First is that the takeaway? That the sum of all your ecosystem investments over the next several years is in that ballpark, or are there other equity or other investments that could still be ahead? That is one. Secondly, if there is a specific cash part of that we should think about in fiscal 2028. Then, Jensen, a lot of these investments are designed to help the frontier labs, especially OpenAI and Anthropic, but both of them are designing their own custom chips. In fact, OpenAI just in the last few days spoke about Jalapeño and their claims about being better than Blackwell and so forth. So how are you balancing this dynamic where you want to invest a lot in the ecosystem, but part of that ecosystem wants to develop competitive solutions? Thank you.
+
+Jensen Huang: Well, we&#x27;re building something very different. Whereas many of these XPUs are inference-specific chips for one cloud or one service, NVIDIA is a platform, an entire AI factory platform that spans the entire AI life cycle that you can use in any cloud. It&#x27;s in every cloud. You can run anywhere. We&#x27;ll help you set it up anywhere. We built something very different. All of the AI services, at some point, are going to want to go around the world, and those data centers won&#x27;t necessarily be just built by them. They&#x27;re going to run, and I think they&#x27;re going to run on NVIDIA all around the world. And of course, I think our technology, I have 100% confidence that our technology will continue to be extraordinary for them and that the economics of using our technology, whether it&#x27;s from data processing to training, to post-training, to agentic processing, our technology&#x27;s going to be extraordinary for them. They&#x27;re going to use it. I&#x27;m very confident that they&#x27;re going to be customers and partners of ours for a very long time. Now, having said that, taking a step backwards, investing in these two companies, or there are several AI labs that we&#x27;ve invested in, investing in these companies are a once-in-a-generation opportunity. I think the only regret that I have is that I didn&#x27;t invest more and sooner. Two of the companies will likely go public soon, and others will follow. These will be some of the most consequential technology companies in history. I&#x27;m delighted to be their friend. I&#x27;m delighted to partner with them. I&#x27;m delighted that they&#x27;re building an ecosystem on top of the NVIDIA architecture. I&#x27;m delighted that they&#x27;re counting on us to scale up, and I have 100% confidence that through quite a long period of time, they&#x27;re going to be utilizing NVIDIA Compute for a lot of their computing. I feel great about it.
+
+Colette Kress: So Vivek, let me add a little bit more regarding the commitments and the portion within those commitments, which is our supply commitments. This is essential. This is essential for the raising of Vera Rubin today, as well as all next year. You can see that those commitments, the biggest parts of them are in the first three years, and we will use that to build the products that we need. That&#x27;s what also gives us the confidence in terms of our growth and revenue, given how much we have already aligned in commitment in terms of our supply as well as capacity that we would need.
+
+Operator: Your next question comes from the line of Timothy Arcuri with UBS. Your line is open.
+
+Timothy Arcuri: Hi. Thanks a lot. Jensen, I wanted to ask about open source. There is a lot of talk that these models could gain share for workload in the U.S. You are obviously well-positioned with Nemotron, but on the other hand, a lot of the end demand is being driven by these big frontier model companies. There is a lot of investors that equate open models as being negative for the growth of those companies. How do you put and take that? Do you see the rise of open models as being good for NVIDIA or ultimately negative? Thanks.
+
+Jensen Huang: The world will need both closed models and open models. Both closed models and open models are skyrocketing in use. I would say nearly all open models run on NVIDIA, and the reason for that is because NVIDIA&#x27;s footprint around the world is the highest, and our architecture is the most fungible. It is everywhere. It is in PCs and edge devices like DGX Spark, which is doing great, all the way to robots and workstations and your on-prem data centers. Open models are doing incredibly well. Closed models we know are doing incredibly well. The frontier labs, their sales are skyrocketing. Their margins are fantastic. They are generating profitable tokens. They are only limited by the amount of compute. That is equally true for open models. Our position in open models is very good because the CUDA ecosystem is literally everywhere. The open models are also foundational to just about every AI startup and every enterprise company around the world. It is vital to them. The reason for that is because you should rent intelligence, strong intelligence, smart intelligence wherever you can, which is the reason why we rent it, and I encourage my employees to use the cloud service as much as they can. But every major company and surely every country and every startup needs to build their domain-specific, their proprietary AI, their proprietary alpha. The open models reaching frontier levels has made it possible, has enabled them to all do that. One of the areas where frontier models is vital is cybersecurity. You see the number of cybersecurity companies that are enabled by frontier models so that they could have distributed, massively distributed, continuously running autonomous cybersecurity systems to defend. Those companies are emerging. They are some amazing companies. They couldn&#x27;t do it without open models. Open models is both incredibly successful and has finally reached the frontier, but it&#x27;s also vital to the American economy, it&#x27;s vital to the world economy, it&#x27;s vital to companies to build their own proprietary AI. You can&#x27;t do it without one or the other. Both are going to be extraordinarily successful. Lastly, as you know, our market footprint of all AI models, I think we&#x27;re the only platform. I&#x27;m fairly certain we&#x27;re the only platform that runs every frontier model, whether it&#x27;s closed or open. Most of them were built on NVIDIA, so they run great on NVIDIA. So we&#x27;re delighted by any model succeeding. So long as models succeed, I&#x27;m very happy. Both closed and open models are going to succeed, and they&#x27;re both simultaneously driving our sales.
+
+Operator: Your next question comes from the line of Ben Reitzes with Melius Research. Your line is open.
+
+Ben Reitzes: Yeah. Hey, thanks. I wanted to ask you a question, Jensen, about demand in a different way. You talked about demand growing 100% next year, and I wanted to get a sense for a couple of things driving that and even beyond that. There&#x27;s two concepts here. There&#x27;s recursive self-improvement, which apparently at Anthropic and OpenAI is going very well with AI that improves itself. Even OpenAI said they could hit AGI by the end of this year. With the developments in RSI as well as AGI, what happens to industry demand? Does it inflect further? What does it mean for NVIDIA when those things take place? How are you looking at that as a demand catalyst? Thanks.
+
+Jensen Huang: I appreciate that. It&#x27;s going to inflect further. Today, the vast majority of AI is prompted by people. I believe that this last month it has crossed. Most AI are now agentic. But in the future, every company will have a whole bunch of agents. We have 40,000 employees, roughly. In the future, we&#x27;ll have 400,000 agents, 4 million agents. Those agents are running continuously. They&#x27;re running in the background. If you know anybody who builds edge personal AI agents, and they run it on their DGX Spark. I know a lot of people who run it on DGX stations, this incredible workstation that we&#x27;ve built, and you can buy it from Dell, and they&#x27;re incredible. These AI agents running on a DGX station runs 24/7, because you got stuff for it to do all the time. When the world goes to agentic, fully agentic systems, you are going to have agents running all the time, working with other agents running all the time. Those will be working in the background, improving your company, improving your lives. In a lot of ways, we are kind of recursive at this point. You could argue it is coarse-grained, but every time you run through an agent, it reflects on how it could do a better job next time, and it updates the skill file. The skills document, the markdown, is updated at the end of every single one of them. Next time you run it is going to get better. It is a kind of a loosely coarse grain self-improvement. You see that always. In a lot of ways, and for many tasks, we could say that we have already achieved AGI. I think all of those milestones and all those, they are kind of senseless at this point. I think the most important thing that matters for the industry is that, one, AI is now doing productive and useful work. Two, AI is generating profitable tokens. Three, if we had more compute, we could generate more profitable tokens, which results in more profit for all of the services. This is the exact phase where we are at, which is the reason why everybody is leaning in.
+
+Operator: Your next question comes from the line of Jim Schneider with Goldman Sachs. Your line is open.
+
+Jim Schneider: Good afternoon. Thank you for taking my question. If you think about the 100% growth you talked about in terms of the plus unconstrained demand growth you are expecting, the 70% you expect to fulfill in terms of supply, can you maybe talk about some of the, or rank order some of the most acute constraints, whether that be things like data center, power and shell availability, DRAM, wafer foundry availability, et cetera? If you could maybe help us understand which are the biggest among those, that would be very helpful. Thank you.
+
+Jensen Huang: There&#x27;s something funny I could say, but I&#x27;m going to just not. Last year, one of the funnest things to do is just to go figure out where I go for dinner and who I have dinner with, and their stock price doubles the next day. I think the answer is, our entire supply chain is challenged. Everybody is really running flat out. More capacity is coming online all the time, which is one of the advantages of what&#x27;s going to happen this year. It&#x27;s not going to come online in an instance in time, but it&#x27;s going to come online every day. Yields are going to get improved. We&#x27;re going to be doing yield improvement. We&#x27;re going to work hard on working with every one of our suppliers. We have a- It&#x27;s not even next year yet, so we&#x27;ve got lots and lots of time to work hard every day. So at this moment, we have supply for 70%. We have more supply than 70%, but about 70%. Our demand is much higher than that, and we&#x27;ve got to go work hard, or we&#x27;re going to be disappointing customers. We like not to disappoint our customers, and we like to work hard for them. So I&#x27;m going to need the help of the entire supply chain to help me out here. They all know that. What I&#x27;m telling you about our needs for next year is exactly consistent with what I&#x27;ve told them. Everybody&#x27;s on the exact same song sheet, and I&#x27;m trying to be as transparent as we can because we&#x27;re talking about big numbers.
+
+Operator: Your final question comes from the line of Aaron Rakers with Wells Fargo. Your line is open.
+
+Aaron Rakers: Yeah. Thanks for taking the question. I want to go back to the gigawatts, the $25 billion - $40 billion, and maybe try and understand. I think, Jensen, you said at some recent conferences that&#x27;s going to further scale. So, as we think about the path even beyond Vera Rubin, we think about Vera Rubin Ultra and so on and so forth. Should we really conceptualize $40 billion goes to $60 billion, $80 billion? I guess underneath of that question is how do we think about your ability to scale the capacity deployments? Is it a linear function, or is there something that unlocks your ability to supply more demand as we look through fiscal 2027?
+
+Jensen Huang: Great question.
+
+Aaron Rakers: Or 2028, sorry.
+
+Jensen Huang: Yeah, great question. Great question. It is very simple. Is our goal to put as much compute on a plot of land? Is our goal to put more compute into 1 GW or less? Obviously, we would like the speed of light answer. The perfect answer is actually infinity per gigawatt. If we could literally get $1 trillion of compute into 1 GW and one piece of Land, Power, and Shell, it would be a fantastic outcome. The answer is directionally in that direction. We started in the world of general purpose computing during Moore&#x27;s Law. We were probably, pick your favorite number, but I am going to go with something like $5 billion, $3 billion per gigawatt of compute with general purpose computing. Then eventually with Hopper, it was $18 billion. Now Grace Blackwell is $25 billion. Next, Vera Rubin is $40 billion, and after that it is going to be higher. That is excellent. That is fantastic for the industry. It is fantastic for customers. So long as the productivity of it continues to grow, the durability and the fungibility continues to grow, then people are happy to invest in assets that generates revenues, generates profits, and helps them recoup their returns so incredibly fast. I heard the other day that return on investment capital is now less than a year, and we are talking about $50 billion data centers. That tells you something about the productivity of NVIDIA&#x27;s technology and the rentability of it. I want to thank all of you for joining us today.
+
+Operator: There are no further questions at this time. Toshiya Hari, I turn the call back over to you.
+
+Toshiya Hari: Thank you. Before we close, please note that Jensen will be participating in a keynote fireside chat at the Goldman Sachs Communacopia + Technology Conference in San Francisco on September 10th. He will also be giving a keynote at GTC Berlin on October 21st. Our earnings call to discuss the results of our third quarter of fiscal 2027 is scheduled for November 17th. Thank you for joining us today. Operator, please close the call.
+
+Operator: This concludes today&#x27;s conference call. You may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 엔비디아 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2023','FY2024','FY2025','FY2026','12개월 이동'];
+const QS=['FY26.2Q','FY26.3Q','FY26.4Q','FY27.1Q','FY27.2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[26974,60922,130497,215938,302970]},
+    {name:'영업이익',color:PAL[1],data:[5577,32972,81453,130387,197579]},
+    {name:'순이익',color:PAL[4],data:[4368,29760,72880,120067,192880]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[56.9,72.7,75.0,71.1,74.7]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[56.9,72.7,75.0,71.1,74.7]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[20.7,54.1,62.4,60.4,65.2]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[46743,57006,68127,81615,96221]},
+    {name:'영업이익',color:PAL[1],data:[28440,36010,44299,53536,63734]},
+    {name:'순이익',color:PAL[4],data:[26422,31910,42960,58321,59688]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[72.4,73.4,75.0,74.9,75.0]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[72.4,73.4,75.0,74.9,75.0]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[60.8,63.2,65.0,65.6,66.2]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['FY27.1Q','FY27.2Q','FY27.3Q(E)'],
+  legendId:'lg-guide',h:300,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[81615,96221,108000]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[74.9,75.0,74.0]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='NVDA_FY27Q2_20260826_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

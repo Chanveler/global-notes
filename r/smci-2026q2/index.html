@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  슈퍼마이크로컴퓨터 (SMCI) FY2026 4분기 실적 리뷰 — 2026-08-12 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · ⚠ 6월 결산. FY2026 4분기 = 2026년 4~6월. 집계 라벨과 일치
+  · ⚠⚠ 4분기 비GAAP 매출총이익률 17.6% 는 새 수준이 아니다 — 계약 이연 효과
+  · ⚠ GAAP / 비GAAP 병용. ②③ 은 GAAP, ①④⑥ 은 회사 강조 지표
+════════════════════ -->
+<title>슈퍼마이크로컴퓨터 (SMCI) FY2026 4분기 실적 리뷰 — 2026-08-12</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">슈퍼마이크로컴퓨터</span>
+  <span class="tb-code">SMCI · 나스닥</span>
+  <span class="tb-price">분기 매출 $111억</span>
+  <span class="tb-chg">신규 수주 $600억 초과</span>
+  <span class="tb-badge">FY2027 매출 목표 $650~720억</span>
+  <span class="tb-date">발표일 <b>2026-08-12</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>슈퍼마이크로컴퓨터 (SMCI) FY2026 4분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+AI 서버 — <b>병목이 연산에서 전력·냉각으로 옮겨 갔음</b> 을 회사가 직접 밝힌 분기 |
+실적 이벤트 리포트 | 컨퍼런스콜 <b>2026-08-12</b> · 분기종료 <b>2026-06-30</b> |
+회계 <b>US GAAP</b>(회사 강조 지표는 비GAAP) · 통화 <b>USD</b> · <b>6월 결산</b> |
+데이터: 실적 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정, 다만 마진은 착시</span>
+    <span class="badge b-green">신규 수주 $600억 초과</span>
+    <span class="badge b-red">⚠ 마진 17.6%는 이연 효과</span>
+    <span class="badge b-amber">연간 영업현금흐름 −$68억</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>연간 매출 $391억</b> (<span class="up">+78%</span>) ·
+            비GAAP 희석 EPS <b>$3.63</b> (<span class="up">+76%</span>)</li>
+        <li><b>4분기 매출 $111억</b> (<span class="up">+93%</span>) —
+            다만 가이던스 <b>$110~125억의 하단 언저리</b> 임</li>
+        <li>⚠ <b>4분기 비GAAP 매출총이익률 17.6%</b>(가이던스 8.2~8.4%) —
+            <b>새 수준이 아님</b>. 1분기 가이던스는 <b>10.4~10.8%</b> 로 되돌아감</li>
+        <li><b>4분기에 신규 수주 $600억 초과</b> — 수주잔고가 사상 최고임.
+            이 가운데 <b>약 70%가 순수 AI</b> 임</li>
+        <li><b>$10억 이상 고객이 9곳</b>(전년 4곳). ⚠ 다만 <b>한 대형 고객이 연간 매출의 28%</b> 임</li>
+        <li>⚠ <b>연간 영업활동현금흐름 −$68억</b>(전년 +$16.6억) —
+            분기 말 재고가 <b>$129억</b> 임</li>
+        <li><b>FY2027 매출 목표 $650~720억</b>. 1분기 가이던스 <b>$145~155억</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li>매출총이익률 17.6%를 실력으로 읽으면 안 됨 —
+            CFO 는 전분기 대비 <b>+7.5%p</b> 개선의 <b>약 75%</b> 를
+            「예상보다 나은 고객·제품 구성, 여기에는 몇몇 계약이 4분기에서 1분기로,
+            어쩌면 그다음 분기로 이연된 것이 포함된다」 로 설명했음.
+            나머지 25%는 <b>관세 비용 감소와 재고충당금 감소</b> 이며
+            CFO 가 이를 <b>「비경상」</b> 이라고 못 박았음.
+            즉 <b>저마진 물량이 빠져 나가서 생긴 비율</b> 임</li>
+        <li><b>현금이 계속 나가고 있음</b> — 연간 영업활동현금흐름이 <b>−$68억</b> 이고
+            현금전환주기가 <b>106일 → 149일</b> 로 43일 늘었음.
+            매입채무 회전일수가 <b>85일 → 29일</b> 로 급감해 <b>공급사에 훨씬 빨리 지급</b>했음.
+            6월에 <b>$56억</b> 을 조달해 메웠음</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">4분기 매출</div><div class="kpi-val">$111억</div><div class="kpi-sub"><span class="up">+93%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">신규 수주 (4분기)</div><div class="kpi-val">$600억 초과</div><div class="kpi-sub"><span class="up">약 70% 순수 AI</span></div></div>
+    <div class="kpi"><div class="kpi-lab">4분기 비GAAP 마진</div><div class="kpi-val">17.6%</div><div class="kpi-sub"><span class="dn">1분기 전망 10.6%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">연간 영업현금흐름</div><div class="kpi-val">−$68억</div><div class="kpi-sub"><span class="dn">전년 +$16.6억</span></div></div>
+    <div class="kpi"><div class="kpi-lab">현금전환주기</div><div class="kpi-val">149일</div><div class="kpi-sub"><span class="dn">+43일</span></div></div>
+    <div class="kpi"><div class="kpi-lab">FY2027 매출 목표</div><div class="kpi-val">$650~720억</div><div class="kpi-sub"><span class="up">FY2026 $391억</span></div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — 병목이 연산에서 전력·냉각으로 옮겨 갔음을 회사가 직접 밝힌 분기임.
+    창업자 겸 CEO 는 4분기 매출이 하단에 머문 이유를
+    「전력 부족과 냉각, 네트워킹에서 고객 준비가 잠시 늦어진 것」 이라고 설명했음.</div>
+  <p class="note">⚠ 이 회사는 <b>GAAP 과 비GAAP 을 함께 씀</b> — ②③ 시계열은 <b>GAAP</b> 이고
+    ①④⑥의 마진과 EPS 는 <b>회사가 강조하는 비GAAP</b> 임. 두 지표를 섞지 말 것.
+    ⚠ 6월 결산이라 회사의 「FY2026 4분기」와 집계의 「Q4 2026」이 모두 2026년 4~6월임.
+    ⚠ <b>이사회 조사 건은 「곧 알리겠다」는 답변뿐</b> 이며 결과는 「확인 불가」임.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2022~FY2026)</h2>
+<p class="sub">US GAAP 기준. <b>각 회계연도는 6월에 끝남</b>.
+  매출은 4년 만에 7.5배가 됐는데 매출총이익률은 오히려 내려갔음.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="88.17599999999999" y="260.6672" width="34.016" height="35.33280000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="255.66719999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,196</text><rect x="126.19199999999998" y="293.722" width="34.016" height="2.27800000000002" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="288.722" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">335</text><rect x="164.20799999999997" y="294.062" width="34.016" height="1.9379999999999882" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="289.062" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">285</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="246.57600000000002" y="247.5636" width="34.016" height="48.43639999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="242.5636" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,123</text><rect x="284.59200000000004" y="290.8252" width="34.016" height="5.174800000000005" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="285.8252" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">761</text><rect x="322.608" y="291.648" width="34.016" height="4.351999999999975" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="286.648" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">640</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="404.976" y="194.0748" width="34.016" height="101.92519999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="189.0748" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,989</text><rect x="442.992" y="287.7652" width="34.016" height="8.234800000000007" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="282.7652" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,211</text><rect x="481.008" y="288.1596" width="34.016" height="7.840399999999988" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="283.1596" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,153</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="563.3760000000001" y="146.5904" width="34.016" height="149.4096" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="141.5904" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">21,972</text><rect x="601.392" y="287.4796" width="34.016" height="8.520399999999995" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="282.4796" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,253</text><rect x="639.4080000000001" y="288.8668" width="34.016" height="7.133199999999988" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="283.8668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,049</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><rect x="721.7760000000001" y="30.3716" width="34.016" height="265.6284" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="25.3716" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">39,063</text><rect x="759.792" y="277.164" width="34.016" height="18.836000000000013" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="272.164" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,770</text><rect x="797.8080000000001" y="281.0672" width="34.016" height="14.932799999999986" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="276.0672" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,196</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="164" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="143.2,86.56 301.6,51.19999999999999 460,108.32 618.4000000000001,145.04000000000002 776.8000000000001,149.12" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="86.56" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="51.19999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="108.32" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="145.04000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="149.12" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><polyline points="66,77.35999999999999 262,47.19999999999999 458,95.91999999999999 654,127.24000000000001 850,130.72" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="77.35999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="47.19999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="95.91999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="127.24000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="130.72" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,180.6 262,131.88000000000002 458,162.04000000000002 654,189.88 850,173.64" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="180.6" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="131.88000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="162.04000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="189.88" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="173.64" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>5,196</td><td>7,123</td><td>14,989</td><td>21,972</td><td class="hl"><b>39,063</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>800</td><td>1,283</td><td>2,061</td><td>2,430</td><td class="hl"><b>4,227</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>335</td><td>761</td><td>1,211</td><td>1,253</td><td class="hl"><b>2,770</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>285</td><td>640</td><td>1,153</td><td>1,049</td><td class="hl"><b>2,196</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>15.4</td><td>18.0</td><td>13.8</td><td>11.1</td><td class="hl"><b>10.8</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>6.5</td><td>10.7</td><td>8.1</td><td>5.7</td><td class="hl"><b>7.1</b></td></tr>
+<tr><td>EPS ($)</td><td>0.53</td><td>1.14</td><td>1.92</td><td>1.68</td><td class="hl"><b>3.26</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>−486</td><td>627</td><td>−2,610</td><td>1,532</td><td class="hl dn"><b>−6,972</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출총이익률이 FY2023의 18.0%에서 10.8%로 내려왔음.
+  고마진 CPU 서버에서 저마진 GPU 서버로 무게가 옮겨 간 결과 이며
+  CEO 도 <b>「대량 GPU 마진은 대체로 훨씬 낮다」</b>고 인정했음.
+  더 눈에 띄는 것은 <b>잉여현금흐름이 −$69.7억</b> 이라는 점임 — 성장 자체가 현금을 삼키고 있음.</div>
+<p class="note"><b>출처</b>: 회사 IR 및 stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.
+  ⚠ 회사가 강조하는 <b>비GAAP</b> 기준으로는 FY2026 매출총이익률이 <b>10.9%</b>(FY2025 11.2%),
+  영업이익률이 <b>8.1%</b>(FY2025 7.1%), 희석 EPS 가 <b>$3.63</b>(FY2025 $2.06)임.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 부문·지역별 실적</h2>
+<p class="sub">집계(GAAP) 기준 분기 시계열. 6월 결산이라 <b>26.6월기가 회계연도 마지막 분기</b> 임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.6월</text><rect x="88.17599999999999" y="217.7048" width="34.016" height="78.2952" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="212.7048" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,757</text><rect x="126.19199999999998" y="292.8992" width="34.016" height="3.1007999999999925" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="287.8992" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">228</text><rect x="164.20799999999997" y="293.348" width="34.016" height="2.651999999999987" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="288.348" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">195</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.9월</text><rect x="246.57600000000002" y="227.7552" width="34.016" height="68.2448" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="222.7552" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,018</text><rect x="284.59200000000004" y="293.5248" width="34.016" height="2.4751999999999725" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="288.5248" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">182</text><rect x="322.608" y="293.7152" width="34.016" height="2.2848000000000184" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="288.7152" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">168</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.12월</text><rect x="404.976" y="123.5248" width="34.016" height="172.4752" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="118.5248" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,682</text><rect x="442.992" y="289.5536" width="34.016" height="6.446399999999983" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="284.5536" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">474</text><rect x="481.008" y="290.5464" width="34.016" height="5.4535999999999945" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="285.5464" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">401</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.3월</text><rect x="563.3760000000001" y="156.6952" width="34.016" height="139.3048" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="151.6952" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,243</text><rect x="601.392" y="287.4864" width="34.016" height="8.513599999999997" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="282.4864" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">626</text><rect x="639.4080000000001" y="289.4312" width="34.016" height="6.56880000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="284.4312" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">483</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.6월</text><rect x="721.7760000000001" y="144.76799999999997" width="34.016" height="151.23200000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="139.76799999999997" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,120</text><rect x="759.792" y="275.7632" width="34.016" height="20.236800000000017" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="270.7632" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,488</text><rect x="797.8080000000001" y="280.7408" width="34.016" height="15.259200000000021" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="275.7408" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,122</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="164" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="143.2,166.8 301.6,169.51999999999998 460,210.32 618.4000000000001,161.36 776.8000000000001,58" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="166.8" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="169.51999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="210.32" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="161.36" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="58" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.6월</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.9월</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.12월</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.3월</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.6월</text><polyline points="66,145.8 262,148.12 458,182.92000000000002 654,141.16 850,53" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="145.8" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="148.12" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="182.92000000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="141.16" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="53" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,209.6 262,214.24 458,213.07999999999998 654,185.24 850,100.56" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="209.6" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="214.24" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="213.07999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="185.24" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="100.56" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.6월기</th><th>25.9월기</th><th>25.12월기</th><th>26.3월기</th><th>26.6월기</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>5,757</td><td>5,018</td><td>12,682</td><td>10,243</td><td class="hl"><b>11,120</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>544</td><td>467</td><td>799</td><td>1,019</td><td class="hl"><b>1,943</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>228</td><td>182</td><td>474</td><td>626</td><td class="hl"><b>1,488</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>195</td><td>168</td><td>401</td><td>483</td><td class="hl"><b>1,122</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>9.5</td><td>9.3</td><td>6.3</td><td>9.9</td><td class="hl"><b>17.5</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>4.0</td><td>3.6</td><td>3.7</td><td>6.1</td><td class="hl"><b>13.4</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>841</td><td>−950</td><td>−45</td><td class="dn">−6,696</td><td class="hl"><b>719</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ 매출총이익률 6.3% → 17.5% 를 실력의 개선으로 읽으면 안 됨.
+  회사 설명대로 <b>저마진 계약이 다음 분기로 밀려나면서</b> 남은 매출의 구성이 좋아진 것이며,
+  1분기 가이던스가 <b>10.4~10.8%</b> 로 되돌아감.
+  ⚠ 26.3월기의 잉여현금흐름 <b>−$67.0억</b> 은 재고를 쌓은 결과임.</div>
+
+<h3>4분기 매출총이익률 개선의 정체 (회사 설명)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>기여</th><th class="rel">회사 설명</th></tr></thead>
+<tbody>
+<tr><td>26.3월기 비GAAP 매출총이익률</td><td>10.1%</td><td class="rel">—</td></tr>
+<tr class="hl"><td>고객·제품 구성</td><td class="up">약 <b>75%</b></td>
+  <td class="rel">⚠ CFO 원문: 「예상보다 나은 고객·제품 구성,
+    여기에는 몇몇 계약이 4분기에서 1분기로, 어쩌면 그다음 분기로 이연된 것이 포함된다」</td></tr>
+<tr class="hl"><td>관세 비용 감소 + 재고충당금 감소</td><td class="up">약 <b>25%</b></td>
+  <td class="rel">CFO 는 「이번 분기 재고 평가에서 좋은 결과가 나왔고 그것은 비경상」
+    이라고 밝혔음. <b>관세 환급은 아직 계상하지 않았음</b> — 「환급을 적극 추진 중이나
+    실제로 볼 때까지는 이익으로 잡지 않는다」</td></tr>
+<tr class="hl"><td>26.6월기 비GAAP 매출총이익률</td><td><b>17.6%</b></td>
+  <td class="rel">가이던스는 <b>8.2~8.4%</b> 였음</td></tr>
+<tr class="hl"><td>26.9월기 가이던스</td><td><b>10.4~10.8%</b></td>
+  <td class="rel">⚠ <b>회사 스스로 되돌려 놓았음</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">벤더 리베이트에 대해서는 「구성이 달라져 리베이트가 붙는 물량이 많았기 때문에
+  얼마간 리베이트가 더 있었다」고 밝혔음. 금액은 공개하지 않았음.</p>
+
+<h3>고객군별 매출 (26.6월기)</h3>
+<div class="chart" id="ch-seg" data-prerendered="1"><svg viewBox="0 0 920 280" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="236" y2="236" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="240" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="165.33333333333334" y2="165.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="169.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="94.66666666666669" y2="94.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="98.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="262" y="254" text-anchor="middle" font-size="11.5" fill="#e6eaf2">기업·채널</text><rect x="241" y="38.133333333333326" width="42" height="197.86666666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="33.133333333333326" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,600</text><text x="658" y="254" text-anchor="middle" font-size="11.5" fill="#e6eaf2">OEM·대형 데이터센터</text><rect x="637" y="41.666666666666686" width="42" height="194.33333333333331" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="36.666666666666686" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,500</text><text x="864" y="240" font-size="11" fill="#fbbf24">-100%</text><text x="864" y="134" font-size="11" fill="#fbbf24">0%</text><text x="864" y="28" font-size="11" fill="#fbbf24">100%</text><polyline points="262,26.120000000000005 658,157.56" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="262" cy="26.120000000000005" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="157.56" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-seg" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>26.6월기 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>직전 분기 대비</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>고객군</th><th>26.6월기</th><th>비중</th><th>전년 대비</th><th>직전 분기 대비</th></tr></thead>
+<tbody>
+<tr class="hl"><td>기업·채널</td><td><b>$56억</b></td><td><b>50%</b> (직전 28%)</td>
+  <td class="up">+172%</td><td class="up">+98%</td></tr>
+<tr class="hl"><td>OEM 어플라이언스·대형 데이터센터</td><td><b>$55억</b></td><td><b>50%</b> (직전 72%)</td>
+  <td class="up">+50%</td><td class="dn">−26%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>한 분기 만에 고객 구성이 뒤집혔음</b> —
+  기업·채널이 28%에서 50%가 됐고 대형 데이터센터가 72%에서 50%가 됐음.
+  대형 데이터센터 매출이 <b>직전 분기 대비 −26%</b> 인 것이 이연의 실체이며,
+  <b>마진이 좋아진 이유도 여기</b> 에 있음.</div>
+<p class="note">연간 기준으로는 <b>기업·채널이 +39%로 매출의 31%</b>,
+  <b>OEM·대형 데이터센터가 +104%로 69%</b> 임.
+  ⚠ 한 대형 데이터센터·CSP 고객이 FY2026 매출의 28% 를 차지함.
+  <b>$10억 이상 고객이 9곳</b>(전년 4곳)이며 회사는 이를
+  「떠오르는 네오클라우드와 CSP, 그리고 일부 기업 고객」 이라고 설명했음.</p>
+
+<h3>지역별 매출 (26.6월기)</h3>
+<div class="chart" id="ch-region" data-prerendered="1"><svg viewBox="0 0 920 290" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="246" y2="246" stroke="#252d3a" stroke-width="1"></line><text x="56" y="250" text-anchor="end" font-size="11" fill="#b9c2d0">-30</text><line x1="64" x2="856" y1="190.5" y2="190.5" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="194.5" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="135" y2="135" stroke="#252d3a" stroke-width="1"></line><text x="56" y="139" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="64" x2="856" y1="79.5" y2="79.5" stroke="#252d3a" stroke-width="1"></line><text x="56" y="83.5" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">90</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="163" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">미국</text><rect x="119" y="59.150000000000006" width="42" height="131.35" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="54.150000000000006" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">71</text><rect x="165" y="168.3" width="42" height="22.19999999999999" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="163.3" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12</text><text x="361" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">아시아</text><rect x="317" y="170.14999999999998" width="42" height="20.350000000000023" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="165.14999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11</text><rect x="363" y="190.5" width="42" height="24.05000000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="227.55" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-13</text><text x="559" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">유럽</text><rect x="515" y="175.7" width="42" height="14.800000000000011" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="170.7" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8.0</text><rect x="561" y="144.25" width="42" height="46.25" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="139.25" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25</text><text x="757" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">기타</text><rect x="713" y="172" width="42" height="18.5" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="167" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text><rect x="759" y="188.64999999999998" width="42" height="1.8500000000000227" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="183.64999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1.0</text></svg></div><div class="legend" id="lg-region" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>26.6월기 비중</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>직전 분기 대비 증감</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지역</th><th>비중</th><th>전년 대비</th><th>직전 분기 대비</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>미국</td><td><b>71%</b></td><td class="up"><b>+259%</b></td><td class="up">+12%</td>
+  <td class="rel">압도적 비중</td></tr>
+<tr><td>아시아</td><td>11%</td><td class="dn">−15%</td><td class="dn">−13%</td>
+  <td class="rel">⚠ <b>유일하게 두 기준 모두 감소</b></td></tr>
+<tr><td>유럽</td><td>8%</td><td class="up">+4%</td><td class="up">+25%</td><td class="rel">—</td></tr>
+<tr><td>기타 지역</td><td>10%</td><td class="up">+296%</td><td class="up">+1%</td>
+  <td class="rel">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>제품 구성 (회사 설명)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>구분</th><th>비중</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>26.6월기 AI 솔루션</td><td><b>약 60%</b></td>
+  <td class="rel">직전 분기에는 <b>80% 초과</b> 였음. <b>대형 AI 사업 램프의 시점</b> 때문임.
+    수주잔고 기준으로는 앞으로 <b>80% 초과</b> 가 될 것으로 봄</td></tr>
+<tr><td>ㄴ 순수 AI</td><td>60~70%</td><td class="rel">CEO 가 밝힌 내부 구분임</td></tr>
+<tr><td>ㄴ CPU 기반 AI · 에이전틱 AI · 엣지 AI</td><td>10~20%</td><td class="rel">—</td></tr>
+<tr><td>ㄴ 전통 서버·스토리지·IoT</td><td>20%</td><td class="rel">—</td></tr>
+<tr class="hl"><td>신규 수주 $600억의 구성</td><td><b>약 70% 순수 AI</b></td>
+  <td class="rel">나머지 30%는 <b>CPU 또는 CPU 기반 AI, 엣지 AI</b> 임.
+    CEO 는 <b>「전반적으로 이익률 구성이 좋아질 것」</b> 이라고 밝혔음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>⚠ 현금과 운전자본</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>26.6월기</th><th>26.3월기</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>영업활동현금흐름 (분기)</td><td><b>+$7.47억</b></td><td class="dn">−$66억</td>
+  <td class="rel">⚠ <b>연간으로는 −$68억</b>(전년 +$16.6억)</td></tr>
+<tr><td>설비투자 (분기)</td><td>$0.28억</td><td>—</td>
+  <td class="rel">연간 $1.62억 (전년 $1.27억)</td></tr>
+<tr class="hl"><td>재고자산</td><td><b>$129억</b></td><td>$111억</td>
+  <td class="rel">FY2027 매출 확대를 앞두고 쌓았음</td></tr>
+<tr class="hl"><td>현금전환주기</td><td><b>149일</b></td><td>106일</td><td class="rel"><b>+43일</b></td></tr>
+<tr><td>ㄴ 재고일수</td><td>119일</td><td>106일</td><td class="rel">+13일</td></tr>
+<tr><td>ㄴ 매출채권 회수일수</td><td>59일</td><td>85일</td>
+  <td class="rel"><span class="up">−26일</span> — 대형 고객에게서 회수했음</td></tr>
+<tr class="hl"><td>ㄴ 매입채무 회전일수</td><td><b>29일</b></td><td>85일</td>
+  <td class="rel">⚠ <span class="dn">−56일</span> — <b>공급사에 훨씬 빨리 지급</b>했음.
+    대형 AI GPU 사업의 완료와 지급 시점 때문이라고 밝혔음</td></tr>
+<tr><td>현금·현금성자산</td><td>$75억</td><td>—</td><td class="rel">—</td></tr>
+<tr class="hl"><td>순차입금</td><td><b>$12억</b></td><td>$75억</td>
+  <td class="rel">차입금·전환사채 합계 <b>$87억</b>. 6월 조달로 크게 줄었음</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ 매입채무 회전일수가 85일에서 29일로 급감한 것 이 가장 눈에 띔.
+  매출채권 회수는 26일 빨라졌는데도 <b>현금전환주기가 43일 늘어난</b> 이유가 여기 있음.
+  <b>공급사에 대한 지급 조건이 나빠진 것인지</b> 는 회사가 밝히지 않았으므로 「확인 불가」임.</div>
+<p class="note">6월에 <b>공모로 $56억</b> 을 조달했음 —
+  보통주 <b>$14억</b> 과 <b>강제전환 우선주 $42억</b> 임.
+  회사는 「신규 수주를 뒷받침하는 데 필요한 운전자본에 주로 쓸 것」 이라고 밝혔고
+  <b>ATM 프로그램은 당장 쓸 계획이 없다</b>고 했음.
+  ⚠ 강제전환 우선주 발행으로 주당순이익을 2계층법(two-class method)으로 계산하게 됐음.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026-08-12 · 4.1 발표 핵심 · 4.2 질의응답 전 문항.
+  <b>찰스 량 회장 겸 CEO</b>, <b>데이비드 와이건드 CFO</b>, <b>마이클 스타이거 IR</b>.
+  애널리스트 9명. ⚠ 마진과 EPS 는 회사가 <b>비GAAP</b> 기준으로 말함.</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">CEO — 서버 제조사에서 데이터센터 총솔루션 회사로</div>
+  FY2026은 매출이 <b>$220억에서 390억으로 거의 두 배</b> 가 된 역사적 이정표였음.
+  세계가 AI 로 바뀌고 있고 슈퍼마이크로도 바뀌고 있음 —
+  미국 기반 서버 제조사에서 AI IT 데이터센터 총솔루션 회사로 가고 있음.
+  <b>데이터센터 빌딩블록 솔루션(DCBBS)</b> 을 미국에서 설계·제조하며
+  주요 시설이 <b>미국·대만·말레이시아·네덜란드</b> 에 있음.
+</div>
+<div class="comment">
+  <div class="h">4분기가 하단에 머문 이유 — 전력·냉각·네트워킹</div>
+  사전 발표에서 <b>$600억이 넘는 신규 수주</b> 를 알렸고 수주잔고가 사상 최고 수준이 됐음.
+  4분기 매출이 $111억에 그친 것은 전력 부족과 냉각, 네트워킹에서
+  고객 준비가 잠시 늦어졌기 때문 임. 이는 <b>순전히 시점의 문제</b> 라고 봄.
+  <br>(CFO 보충) 매출이 가이던스 <b>$110~125억</b> 의 하단 언저리였고
+  <b>고객 준비 지연</b> 때문이며 <b>이 매출은 다음 분기 이후에 인식</b>될 것으로 봄.
+</div>
+<div class="comment">
+  <div class="h">CEO — 마진 개선의 설명</div>
+  4분기 비GAAP 매출총이익률 <b>17.6%</b> 와 비GAAP 희석 EPS <b>$1.70</b> 을 냈음.
+  이 마진 확대는 주로 <b>고객 구성과 제품 구성의 균형에 집중한 전략</b> 에서 왔으며
+  <b>몇 가지 일회성 긍정 요인</b> 도 있었음.
+  2026년 초부터 <b>기업 고객 기반을 키우는 전담 조직과 자원</b> 을 더했고
+  기업용 CPU 기반 서버·스토리지·IoT 제품군 을 넓혔음.
+</div>
+<div class="comment">
+  <div class="h">생산능력과 액체냉각</div>
+  실리콘밸리에 <b>32에이커 DCBBS 캠퍼스</b> 를 새로 발표했고
+  미국 내 시설이 <b>약 400만 평방피트</b> 가 됐음.
+  대만·말레이시아·네덜란드 시설도 강하게 늘리고 있어
+  <b>총 생산능력이 월 6,000랙을 넘어설</b> 궤도에 있으며
+  이 가운데 <b>월 3,000랙 이상이 직접 액체냉각(DLC)</b> 임.
+  DLC 생산라인 대부분이 <b>250kW 랙 플랫폼</b> 까지 지원함.
+</div>
+<div class="comment">
+  <div class="h">제품 로드맵</div>
+  <b>엔비디아</b> 와는 GB200 NVL72, HGX B200, B200 NVL4, RTX 6000 Pro 를 물량 출하 중이고
+  루빈, 베라 루빈 NVL72, 루빈 HGX, 베라 CPU 를 시장에 가장 먼저 내놓기 위해 준비 중임.
+  <b>AMD</b> 와는 <b>헬리오스 제품군과 인스팅트 MI450 총솔루션</b> 을 냈고
+  <b>EPYC CPU, MI350, MI355X</b> 도 강세임.
+  <b>인텔</b> 과는 <b>퍼즐 엣지 AI 시스템</b> 을 내고 <b>GM6 플러스</b> 를 물량 출하 중임.
+  <b>Arm 기반</b> 은 추론 작업의 와트당 성능에 맞춘 <b>「피닉스」 아키텍처</b> 를 개발 중임.
+</div>
+<div class="comment">
+  <div class="h">CFO — 연간 실적과 고객 다변화</div>
+  FY2026 매출 <b>$391억</b>(+78%), 비GAAP 희석 EPS <b>$3.63</b>(+76%)임.
+  비GAAP 매출총이익률은 <b>10.9%</b>(전년 11.2%), 비GAAP 영업이익률은 <b>8.1%</b>(전년 7.1%)임.
+  <b>매출 $10억을 넘는 고객이 9곳</b> 으로 전년 4곳에서 늘었음.
+</div>
+<div class="comment">
+  <div class="h">가이던스</div>
+  <b>26.9월기</b>: 매출 <b>$145~155억</b>, GAAP 희석 EPS <b>$0.89~0.98</b>,
+  비GAAP <b>$1.01~1.10</b>, <b>매출총이익률 10.4~10.8%</b>.
+  <b>FY2027 연간 매출 $650~720억</b>.
+  CEO 는 「FY2027이 다시 한번 가장 강하고 빠른 성장의 해가 될 것」 이라고 밝혔음.
+</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">애널리스트 9명 · 20문항. 문항을 고르지 않고 전부 실음. 전문은 부록 참조.</p>
+
+<h3>아난다 바루아 (루프 캐피털)</h3>
+<div class="qa"><div class="q">Q1. FY2027 매출총이익률을 어떻게 보아야 하는지.
+  6월에 구성의 덕을 봤고 9월에는 그 구성의 일부를 되받는 것으로 보임.
+  구성, CPU 같은 변수의 좋고 나쁨을 짚어 달라.</div>
+<div class="a">(량 CEO) <b>매출과 수익성의 균형을 아주 조심스럽게 관리</b>할 것임.
+  아시다시피 <b>대량 GPU 마진은 대체로 훨씬 낮음</b>.
+  반면 CPU, 스토리지, IoT, 기업용 응용은 마진이 더 높음.
+  이 두 축의 균형을 잡으려 함.
+  특히 지난 12개월 동안 기업과 서버 응용, 스토리지 쪽 영업 인력을 계속 늘렸음.
+  앞으로 전체 매출총이익률을 꾸준히 올릴 것임.
+  여전히 아주 공격적으로, GPU 보다 빠르게 성장하겠으나
+  <b>전보다 훨씬 더 기업과 CPU·스토리지에 무게</b> 를 둘 것임.
+  또 <b>DCBBS 제품군이 성숙</b>해지고 있어 하드웨어에 더해 소프트웨어와 서비스, 스위치도
+  점점 더 많이 출하하고 있음. DCBBS 가 장기적으로 훨씬 나은 이익률 제품군 이 될 것임.</div></div>
+<div class="qa"><div class="q">Q2. 9월 분기 수준에서 마진이 더 좋아질 것으로 본다는 뜻인지.</div>
+<div class="a">(와이건드 CFO) 9월에 대해서는 <b>10.4~10.8%</b> 로 안내했고,
+  CEO 가 말한 대로 낼 수 있는 최선의 마진을 찾기 위해 할 수 있는 모든 것 을 하고 있음.</div></div>
+<div class="qa"><div class="q">Q3. 3분기 AI 비중이 80%, 4분기 60%, 1분기에 다시 80% 로 보고 있음.
+  <b>AI 가 아닌 20%</b> 는 무엇인지. 그리고 <b>이사회 조사</b> 에 대한 소식이 있는지.</div>
+<div class="a">(량 CEO) 고객 구성에 달려 있음. 대형 데이터센터가 많이 주문하면 AI 비중이 당연히 높아짐.
+  CFO 가 말한 80%에는 두 시장이 들어 있음 — <b>전통 AI</b> 와
+  <b>응용 AI, 에이전틱 AI, 엣지 AI</b> 임.
+  <b>순수 AI 가 60~70%</b> 이고 10~20%가 CPU 기반 AI 또는 에이전틱·엣지 AI 임.
+  나머지 <b>20%가 순수한 전통 서버·스토리지·IoT</b> 임.
+  <br>(와이건드 CFO) 두 번째 질문에 대해서는 곧 알려 드릴 것으로 보며
+  이 통화에서 나눌 수 있는 것은 그것이 전부 임.</div></div>
+<div class="interp"><span class="tag">🔎 의견</span> 이사회 조사 건에 대해 「곧 알리겠다」는 답 외에 아무것도 없었음.
+  질문이 나왔는데도 내용을 밝히지 않았고 다시 묻지도 않았음. <b>미결 사안</b> 으로 남아 있음.</div>
+
+<h3>대리 참석 (JP모건 조지프 카르도소)</h3>
+<div class="qa"><div class="q">Q4. <b>$600억이 넘는 수주</b> 안에서 고객 집중도는 어떤지.
+  이렇게 강한 수주가 나온 배경은 무엇인지.</div>
+<div class="a">(량 CEO) 약 $600억 가운데 <b>70%가 순수 AI</b> 라고 말씀드리겠음.
+  나머지 30%는 CPU 이거나 CPU 기반 AI, 또는 엣지 AI 응용 임.
+  전반적으로 <b>이익률 구성이 좋아질 것</b> 으로 봄.</div></div>
+<div class="qa"><div class="q">Q5. <b>$10억 이상 고객 9곳</b> 의 성격은 어떤지 —
+  네오클라우드인지, 기업인지, 국가 주도 AI 고객인지.</div>
+<div class="a">(와이건드 CFO) <b>떠오르는 네오클라우드와 CSP</b> 가 많고
+  일부 <b>기업 고객</b> 도 그 구성에 있었음.
+  <br>(량 CEO) 예를 들어 <b>CPU 기반 AI</b> 가 있음. 엔비디아도 이제 <b>베라 CPU 기반 AI</b> 가 있음.
+  <b>AMD, Arm, 인텔 기반</b> 도 마찬가지임.
+  지금 AI 는 여전히 GPU 기반이 다수이나 <b>CPU 기반 AI 도 빠르게 크고</b> 있으며
+  특히 <b>에이전틱 AI 응용</b> 에서 그러함.</div></div>
+
+<h3>아시야 머천트 (씨티)</h3>
+<div class="qa"><div class="q">Q6. 대형 데이터센터·CSP 고객의 <b>구매 양상에 변화</b> 가 있는지.
+  이런 고객이 슈퍼마이크로 대신 <b>ODM 에 직접</b> 가고 있다는 투자자 우려가 있음.</div>
+<div class="a">(량 CEO) 대형 데이터센터는 언제나 <b>전력 준비와 데이터센터 준비, 특히 액체냉각</b> 을 걱정함.
+  저희 고객군도 대체로 같은 걱정을 갖고 있음.
+  그래도 9월 분기와 12월 분기의 주문과 출하는 꽤 강했음.
+  슈퍼마이크로의 사업 모델은 조금 특별함 — 실제로 꽤 특별함.
+  <b>OEM 사업도 하고 ODM 사업도 아우름</b>.
+  대형 데이터센터 고객이 많고 특히 <b>네오클라우드</b> 가 그러함.
+  동시에 기업용 서버와 전통 서버·스토리지도 매우 공격적으로 키우고 있음.
+  <b>양쪽 모두에서 계속 성장</b>할 것임.</div></div>
+<div class="qa"><div class="q">Q7. <b>액체냉각 데이터센터</b> 가 매출의 몇 퍼센트인지.
+  기업 대 대형 데이터센터·CSP 로 나눈 구성도 알려 달라.</div>
+<div class="a">(량 CEO) 저희는 <b>액체냉각 기술의 아주 이른 선도자</b> 가운데 하나임.
+  2024년에 시장에 나간 액체냉각의 80% 이상을 저희가 출하했다고 봄.
+  지금은 <b>GPU 액체냉각과 CPU 액체냉각</b> 을 아울러 점점 더 많은 플랫폼이 액체냉각을 지원함 —
+  <b>베라, 루빈</b> 이 그렇고 <b>베라는 CPU 기반</b> 임.
+  저희 <b>베라 CPU 기반 제품의 상당수가 액체냉각</b> 이 될 것이고
+  일부 <b>AMD·인텔 CPU 도 액체냉각</b> 임.
+  액체냉각은 계속 빠르게 크고 머지않아 데이터센터 사업을 지배할 것으로 봄.
+  ⚠ <b>매출 비중 수치는 밝히지 않았음</b>.</div></div>
+<div class="interp"><span class="tag">🔎 의견</span> 「전력 준비와 데이터센터 준비, 특히 액체냉각」 이
+  대형 고객의 공통 걱정이라고 CEO 가 직접 말했음.
+  AI 데이터센터의 병목이 <b>연산 장비가 아니라 그것을 돌릴 전력과 냉각</b> 이라는 뜻이며,
+  이 리포트 전체에서 가장 값어치 있는 진술임.</div>
+
+<h3>캐서린 머피 (골드만삭스)</h3>
+<div class="qa"><div class="q">Q8. <b>기업 시장을 겨냥한 영업 인력 투자</b> 의 진척은 어떤지.
+  판관비 수준을 연간으로 이 정도로 보아도 되는지.</div>
+<div class="a">(와이건드 CFO) 판관비에 대해 답하겠음.
+  오를 것으로 보는 항목도 있고 내려갈 것으로 보는 항목도 있음.
+  지금 수준이 <b>적정한 수준</b> 이라고 봄.
+  과거 판관비 증가율을 보면 <b>매출 증가율의 절반에도 못 미쳤음</b>.
+  <br>(량 CEO) 기술 회사로서 <b>새 기술에 대한 투자는 계속 아주 공격적</b> 임.
+  예를 들어 <b>고속 스위치와 광 기술</b> 이 그러함.</div></div>
+<div class="qa"><div class="q">Q9. 넓어진 기업 고객군에 <b>어떻게 접근</b>하고 있는지.</div>
+<div class="a">(스타이거 IR) 영업 조직 변화에 대해 덧붙이겠음.
+  매트 타우버거를 최고매출책임자(CRO)로, 빅 말리알라를 최고사업책임자(CBO)로 올렸음.
+  효율에 집중하고 <b>영업 조직을 솔루션 판매 방식에 맞추는</b> 데 힘쓰고 있으며
+  이것이 <b>더 나은 마진을 뒷받침</b>함.
+  <br>(량 CEO) 전에는 주로 <b>엔지니어링, 생산, 고객 서비스</b> 에 집중했음.
+  이제 <b>기업 쪽에 훨씬 더 무게</b> 를 두고 전체 균형을 키우고 있음.
+  기업 쪽 이익률이 언제나 더 좋음. <b>영업 인력을 공격적으로 늘리는</b> 중임.</div></div>
+
+<h3>루플루 바타차리야 (뱅크오브아메리카)</h3>
+<div class="qa"><div class="q">Q10. GPU 플랫폼이 빠르게 바뀌는데 세대마다 <b>재고 위험</b> 을 어떻게 관리하는지.
+  기록적인 수주잔고가 <b>재고 노출</b> 로 이어지지 않으리라 보는 근거는.
+  과거에 문제가 있었기에 묻는 것임.</div>
+<div class="a">(와이건드 CFO) 업계 누구나 기술 변화를 경계해야 함.
+  다만 저희가 본 것은, 가격이 워낙 빠르게 오르다 보니 오래된 재고도 유리하게 되팔리는
+  경우가 많다는 것임. 그렇더라도 지적하신 대로 그 재고를 떠안게 되는 것은 원치 않으며 <b>위험이 있음</b>.
+  그래서 저희는 가능한 한 <b>취소 불가 발주서</b> 를 확보하고
+  <b>조달을 출하 일정에 최대한 맞추려</b> 함.
+  <br>(량 CEO) 그 밖에도 저희 제품 대부분이 <b>빌딩블록 방식</b> 으로 설계돼 있음.
+  많은 하위 시스템이 다른 제품군, 심지어 다른 세대에도 호환되거나 최적화돼 있음.
+  기술 세대가 바뀔 때 재고를 관리하는 데 큰 도움이 됨.</div></div>
+<div class="qa"><div class="q">Q11. 매출이 연 $700억을 향해 커지는데 <b>운전자본 부담과 영업현금 전환</b> 을 어떻게 보아야 하는지.
+  FY2027 성장을 <b>영업현금흐름으로 자체 조달</b>할 수 있는지,
+  아니면 <b>추가 외부 조달</b> 이 필요한지.</div>
+<div class="a">(와이건드 CFO) <b>현금전환주기가 좋아질 것</b> 으로 봄.
+  이유는 수주잔고를 보면 <b>조건이 개선</b>돼 있어 현금 전환에 도움이 되기 때문임.
+  그래서 <b>더 큰 규모의 사업을 감당</b>할 수 있으리라 봄.
+  <b>훨씬 튼튼해진 재무상태표</b> 를 최대한 활용할 것임.
+  유동자산과 유동부채를 보면 <b>시장의 대부분 회사보다 튼튼</b>함.
+  <br>(량 CEO) $650억에서 720억 사이라면 지금 현금으로 충분하다고 봄.
+  다만 훨씬 더 높은 매출로 갈 기회가 있다면, 예를 들어 <b>$800억이나 그 이상</b> 이라면
+  현금이 더 필요할 수 있음. 그런 가능성도 있으나 <b>조심스럽게 관리</b>하겠음.</div></div>
+
+<h3>조지 노터 (울프 리서치)</h3>
+<div class="qa"><div class="q">Q12. <b>AI 가격 환경</b> 에 완화나 변화가 보이는지.
+  매출과 마진의 균형을 말한 것은 <b>저마진 거래를 걸러 내고 있다</b>는 뜻인지.</div>
+<div class="a">(량 CEO) 그래서 <b>$650억에서 720억</b> 으로 전망한 것임.
+  가능한 한 많은 고객을 지원하고 싶지만 사업이 건강해야 함.
+  <b>마진이 최소한의 재무적 요구를 충족하는 수준</b> 은 되어야 함.</div></div>
+<div class="qa"><div class="q">Q13. 전통 서버·스토리지의 회복이 <b>독립적인 CPU 수요</b> 인지,
+  AI 쪽과의 <b>결합 판매</b> 인지. 마진 흐름은 어떤지.</div>
+<div class="a">(량 CEO) 지난 여러 해 동안 <b>GPU 시장, AI 시장에 전적으로 집중</b>했음.
+  회사가 커지면서 <b>기업용 CPU 기반 시장으로 되돌아왔음</b> —
+  기업용, 산업용 PC, IoT, 스토리지 기반 응용을 포함함.
+  매출 총액과 순이익 사이의 균형을 훨씬 건강하게 만들려 함.
+  <br>(와이건드 CFO) 덧붙이면 전년 대비로 <b>매출을 78% 키우면서 이익도 거의 같은 폭</b> 으로 키웠음.
+  저희가 무엇을 좇는지 보여 준다고 봄.</div></div>
+
+<h3>네할 초크시 (노스랜드 캐피털)</h3>
+<div class="qa"><div class="q">Q14. 슈퍼마이크로가 <b>엔비디아 생태계에 더하는 값어치</b> 와
+  <b>x86 생태계에 더하는 값어치</b> 가 다르다고 보는지.</div>
+<div class="a">(량 CEO) 값어치를 더할 여지가 많음. 예를 들어 <b>DCBBS 솔루션</b> 이 그러함.
+  GPU 와 CPU 스토리지만이 아니라 <b>데이터센터의 주요 구성요소 전부</b> 를 아우르는
+  완전한 데이터센터 구축 지원임.
+  그 밖에 <b>에이전틱 AI 응용</b> 에서도 최적화가 많음.
+  <b>베라 기반 솔루션, 루빈, HGX 기반</b>, 그리고 여러 워크스테이션 기반이 그러함.</div></div>
+<div class="qa"><div class="q">Q15. 엔비디아가 완제 시스템을 설계하는데 슈퍼마이크로는 그것을 고객에 맞춰 주는 자리임.
+  <b>Arm AGI CPU 플랫폼</b> 에서는 더 많은 전체 시스템 설계를 맡을 수 있는 것인지.</div>
+<div class="a">(량 CEO) 그렇음. 예를 들어 <b>더 나은 시장 출시 시점</b> 임.
+  CPU 나 GPU 가 나오면 저희 아키텍처로 <b>더 빠른 출시와 품질</b> 을 제공할 수 있음.
+  설계 품질만이 아니라 <b>생산 품질, 배치 품질, 서비스</b> 까지임.
+  고객과 함께 데이터센터 전체를 배치하고 가동시키고 고가용성을 유지하는 일을 함.
+  고객이 <b>최소한의 장애</b> 로 시스템을 쓰게 하는 것임.
+  점점 더 많은 고객이 이 협력을 높이 사고 있음 —
+  <b>사서 가는 것이 아니라 사서 함께 일하는 것</b> 임.</div></div>
+<div class="qa"><div class="q">Q16. 수주잔고의 조건이 개선됐다고 했는데 <b>고객 구성 때문</b> 인지
+  <b>반복 주문의 비중이 높아졌기 때문</b> 인지.</div>
+<div class="a">(와이건드 CFO) <b>두 가지가 겹친 것</b> 임.
+  새 고객이 들어왔고, 이미 팔고 있던 기존 고객도 있었음.
+  그리고 <b>그 계약의 조건을 조였음</b>. 그것이 현금전환주기의 가시성을 조금 높여 줌.</div></div>
+
+<h3>브랜던 니스펠 (키뱅크)</h3>
+<div class="qa"><div class="q">Q17. <b>DCBBS</b> 를 올해 매출총이익의 약 <b>20%</b> 로 안내한 바 있음.
+  올해 매출과 매출총이익에 얼마나 기여했고 2027년은 어떻게 보는지.</div>
+<div class="a">(량 CEO) DCBBS 는 큰 사업임. 데이터센터 하드웨어 전부와
+  <b>소프트웨어, 관리 소프트웨어, 배치, 네트워킹</b> 을 제공해
+  고객이 <b>최고의 가용성과 효율적인 유지보수</b> 를 갖게 함.
+  예를 들어 관리 소프트웨어의 경우 <b>다음 분기 초에 선제적 서비스 패키지</b> 를 내놓음.
+  고객의 가용성을 최대로 유지하는 기능이자 서비스임 —
+  고객이 투자한 서버가 <b>고장 난 채 기다리는 일 없이 모두 돌아가게</b> 하는 것임.
+  <b>고대역폭 스위치와 네트워킹 설계·관리 도구</b> 를 포함해 클 여지가 아주 큼.
+  <b>20%는 멀지 않았다</b>고 봄.</div></div>
+<div class="qa"><div class="q">Q18. 마진 개선의 <b>75%가 구성, 25%가 관세와 재고평가</b> 라고 했음.
+  제 계산으로는 구성이 약 <b>$7억</b>, 나머지가 <b>$2.3억</b> 임.
+  구성 안에서 <b>벤더 리베이트</b> 는 어땠는지. 관세에서 <b>환급을 계상</b>했는지.</div>
+<div class="a">(와이건드 CFO) 좋은 질문임. <b>저희 숫자에 관세 환급은 계상하지 않았음</b>.
+  환급을 적극적으로 추진하고 있으나 실제로 받는 것을 볼 때까지는 이익으로 잡지 않았음.
+  업계의 나머지는 <b>관세가 다시 올라갈 수 있다</b>고 보는 것 같음.
+  같은 방식은 아닐지 몰라도 올라갈 수 있음.
+  그래서 저희는 이것을 <b>어쩌면 일회성 이익</b> 으로 봄. 시간이 말해 줄 것임.
+  리베이트에 대해서는, 구성이 달라져 리베이트가 붙는 물량이 많았기 때문에
+  리베이트가 얼마간 더 있었다고 봄.</div></div>
+<div class="qa"><div class="q">Q19. 1분기 매출총이익률 <b>10.6%</b> 를 관세와 재고평가로 정규화하면
+  전년 대비로 어떻게 보아야 하는지.</div>
+<div class="a">(와이건드 CFO) 제 비교는 <b>분기 대 분기</b> 에 가까웠음 —
+  관세와 <b>과잉·진부화 재고(E&amp;O)</b> 가 많이 내려온 구간임.
+  전년 대비로도 같은 것이 적용되리라 봄. <b>IEEPA 관세의 유예</b> 로 이번 분기에 관세가 크게 내려갔음.
+  이번 분기 <b>과잉·진부화 재고에서 좋은 결과</b> 가 나온 것은 분명하며
+  그것은 저희가 보기에 <b>비경상</b> 사건임.</div></div>
+
+<h3>빅터 치우 (레이먼드 제임스)</h3>
+<div class="qa"><div class="q">Q20. <b>에이전틱·추론 작업으로의 이동</b> 이 수주잔고와 수요에 얼마나 영향을 주고 있는지.
+  CPU 와 GPU 출하 구성에는 중기적으로 어떤 영향을 주는지.</div>
+<div class="a">(량 CEO) 기본적으로 복잡한 구성임.
+  여전히 <b>70몇 퍼센트가 GPU</b> 이고 <b>20% 후반이 CPU</b> 라고 말해야겠음.
+  그래도 일부 GPU 는 <b>에이전틱 GPU</b> 임.
+  이익률로 보면 <b>엣지 GPU 가 전통 GPU 와 CPU 사이</b> 에 있음. 복잡한 조합임.
+  다만 <b>DCBBS 가 빠르게 크고</b> 있어 계획한 이익률을 지킬 수 있으리라 봄.
+  <br>장기적으로 <b>GPU 비중은 계속 커질</b> 것으로 봄.
+  다만 많은 GPU 가 <b>응용, 에이전틱 AI, 기업 AI</b> 에 쓰일 것임.
+  GPU 시장은 커질 뿐 아니라 <b>모든 산업으로 들어갈</b> 것이라고 봄.</div></div>
+
+<p class="note">발언 수치는 실적 보도자료로 교차검증했음. 확보하지 못한 항목(컨센서스, 액체냉각 매출 비중,
+  벤더 리베이트 금액, 이사회 조사 결과 등)은 지어내지 않고 「확인 불가」로 표기함.
+  ④ 는 압축해 다시 쓴 글이라 음/함 문체를 쓰고, <b>축어 전문은 부록</b> 에 실음.</p>
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>SK하이닉스 · 삼성전자</b> <span class="to">· 수혜</span> — AI 서버의 HBM·서버 D램·기업용 SSD 수요임.</li>
+<li><b>데이터센터 전력·냉각 밸류체인</b> <span class="to">· 구조적 수혜</span> — 병목이 전력·냉각이라고 회사가 직접 밝혔음. 월 3,000랙 이상 DLC, 250kW 랙 지원. ⚠ 국내에서 어느 업체가 여기에 닿는지는 개별 확인이 필요 하며 SMCI 는 냉각 공급사를 밝히지 않았음.</li>
+<li><b>이수페타시스 · 심텍 · 대덕전자</b> <span class="to">· 수혜</span> — AI 서버와 스위치의 고다층 PCB·패키지 기판 임.</li>
+<li><b>광 트랜시버·광모듈</b> <span class="to">· 중립~수혜</span> — 실리콘밸리 새 캠퍼스에 광 포토닉스 네트워킹 연구소 를 넣었고 CEO 가 「고속 스위치와 광 기술에 공격적으로 투자」 한다고 밝혔음</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">이번 콜의 가장 값어치 있는 대목은 마진이 아니라
+  「병목이 연산이 아니라 전력·냉각·네트워킹에 있다」 는 진술임.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>병목이 옮겨 갔음</b>: CEO 가 4분기 매출이 하단에 머문 이유를
+  「전력 부족과 냉각, 네트워킹에서 고객 준비가 늦어진 것」 이라고 밝혔고,
+  다른 질문에서도 「대형 데이터센터는 언제나 전력 준비와 데이터센터 준비,
+  특히 액체냉각을 걱정한다」고 했음.
+  서버를 못 만들어서가 아니라 돌릴 전력과 식힐 설비가 없어서 매출이 밀린 것임.</li>
+<li><b>수요 자체는 더 커졌음</b>: 한 분기에 <b>신규 수주 $600억 초과</b> 이고
+  <b>FY2027 매출 목표가 $650~720억</b> 임 — FY2026 $391억의 <b>1.7~1.8배</b> 임.</li>
+<li><b>액체냉각이 표준이 되고 있음</b>: <b>월 3,000랙 이상 DLC</b> 생산능력으로 가고 있고
+  대부분 <b>250kW 랙</b> 을 지원함. CEO 는
+  「액체냉각이 머지않아 데이터센터 사업을 지배할 것」 이라고 밝혔음.
+  ⚠ 다만 <b>매출 비중은 공개하지 않았음</b>.</li>
+<li><b>CPU 로 무게가 옮겨 가고 있음</b>: 회사가 <b>기업용 CPU 서버·스토리지·IoT</b> 를
+  전담 조직까지 두고 키우고 있음. 4분기 <b>기업·채널 매출이 +172%</b> 로 전체의 50%가 됐음.
+  <b>서버 D램과 기업용 SSD 수요</b> 에 우호적임.</li>
+<li><b>고속 스위치와 광 네트워킹에 투자 중</b>: <b>1.6T 스위치</b> 와
+  <b>광 포토닉스 네트워킹 연구소</b> 를 실리콘밸리 새 캠퍼스에 넣었음.</li>
+<li><b>⚠ 관세는 아직 정리되지 않았음</b>: <b>IEEPA 관세 유예</b> 로 이번 분기 비용이 내려갔으나
+  회사는 <b>환급을 계상하지 않았고</b> <b>「업계는 관세가 다시 올라갈 수 있다고 본다」</b>고 밝혔음.</li>
+<li><b>⚠ 아시아 매출만 줄었음</b>: 4분기 아시아 매출이 <b>전년 대비 −15%, 직전 대비 −13%</b> 임.
+  미국이 <b>+259%</b> 인 것과 대비됨 — <b>AI 서버 수요가 미국에 쏠려</b> 있음.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>SK하이닉스 · 삼성전자</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel">AI 서버의 <b>HBM·서버 D램·기업용 SSD</b> 수요임.
+    FY2027 매출 목표가 <b>1.7~1.8배</b> 이고 <b>기업용 CPU 서버까지 키우는</b> 중이므로
+    GPU 곁의 <b>서버 D램·SSD</b> 수요도 함께 커짐.
+    ⚠ 다만 SMCI 는 <b>부품 공급사를 밝히지 않으므로</b> 직접 납품 여부는 확인 불가임</td>
+  <td>수요 구조 · 개별 공급 관계 미공개</td></tr>
+<tr class="hl"><td>데이터센터 전력·냉각 밸류체인</td><td><span class="badge b-green">구조적 수혜</span></td>
+  <td class="rel"><b>병목이 전력·냉각이라고 회사가 직접 밝혔음</b>.
+    <b>월 3,000랙 이상 DLC</b>, <b>250kW 랙</b> 지원.
+    ⚠ 국내에서 어느 업체가 여기에 닿는지는 <b>개별 확인이 필요</b>하며
+    SMCI 는 냉각 공급사를 밝히지 않았음.
+    ⚠ 전력 쪽은 파월인더스트리즈 리포트의 「계량기 뒤쪽 자가발전」 과 같은 흐름임</td>
+  <td>회사가 병목을 명시 · 국내 연결은 확인 필요</td></tr>
+<tr><td>이수페타시스 · 심텍 · 대덕전자</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel">AI 서버와 스위치의 <b>고다층 PCB·패키지 기판</b> 임.
+    SMCI 가 <b>1.6T 고속 스위치와 광 네트워킹</b> 에 투자를 늘리고 있음.
+    ⚠ 다만 <b>SMCI 향 납품 여부는 확인하지 못했음</b></td>
+  <td>제품 구조 추정 · 납품 관계 미확인</td></tr>
+<tr><td>광 트랜시버·광모듈</td><td><span class="badge b-green">중립~수혜</span></td>
+  <td class="rel">실리콘밸리 새 캠퍼스에 <b>광 포토닉스 네트워킹 연구소</b> 를 넣었고
+    CEO 가 <b>「고속 스위치와 광 기술에 공격적으로 투자」</b>한다고 밝혔음</td>
+  <td>회사가 투자 방향을 명시 · 국내 연결은 추정</td></tr>
+<tr><td>서버 ODM·EMS</td><td><span class="badge b-amber">경쟁 구도 주시</span></td>
+  <td class="rel">⚠ 애널리스트가 「대형 고객이 슈퍼마이크로 대신 ODM 에 직접 가고 있다」는
+    투자자 우려를 물었음. CEO 는 <b>「우리는 OEM 도 ODM 도 아우른다」</b>고 답했으나
+    <b>직접 부인하지는 않았음</b>. AI 서버 밸류체인의 부가가치 배분이 흔들리는 국면임</td>
+  <td>질의응답에 근거 · 결론은 미정</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ SMCI 콜에 <b>직접 명시된 국내 기업은 없음</b>.
+  ⑤는 회사가 밝힌 수요 구조와 병목 진단에 근거한 해석임.
+  냉각·PCB 쪽의 국내 연결은 개별 확인이 필요함.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>데이터센터 전력·냉각</td><td>C. 병목 확인</td><td>●●●</td>
+  <td class="rel">「전력 부족·냉각·네트워킹 때문에 고객 준비가 늦었다」.
+    <b>월 3,000랙 이상 DLC</b>, <b>250kW 랙</b></td></tr>
+<tr><td>HBM · 서버 D램 · 기업용 SSD</td><td>A. 전방 물량</td><td>●●●</td>
+  <td class="rel">FY2027 매출 목표 <b>$650~720억</b>(1.7~1.8배).
+    기업용 CPU 서버 확대로 <b>서버 D램 수요도 함께</b></td></tr>
+<tr><td>고다층 PCB · 패키지 기판</td><td>A. 전방 물량</td><td>●●</td>
+  <td class="rel"><b>1.6T 스위치</b>와 광 네트워킹 투자 확대</td></tr>
+<tr><td>서버 ODM·EMS</td><td>D. 경쟁 구도 변화</td><td>●</td>
+  <td class="rel">⚠ 「대형 고객이 ODM 에 직접 간다」는 우려가 질문으로 나왔고
+    회사가 <b>직접 부인하지 않았음</b></td></tr>
+<tr><td>대미 수출 관세</td><td>B. 제도 변화</td><td>●</td>
+  <td class="rel"><b>IEEPA 관세 유예</b> 로 비용 하락. 다만 회사는
+    환급을 계상하지 않았고 「다시 올라갈 수 있다」고 봄</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">AI 인프라: A. 전방 물량 / B. 제도 변화 / C. 병목 확인 / D. 경쟁 구도 변화.
+  시차: 서버 수주는 부품 발주에 <b>1~2분기</b> 선행하고,
+  전력·냉각 설비는 서버 반입에 <b>2~4분기</b> 선행함(이번 분기의 이연이 그 증거임).</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">⚠ 마진 가이던스가 4분기 실적 17.6%에서 10.4~10.8%로 되돌아감 — 회사 스스로임.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="198" y2="198" stroke="#252d3a" stroke-width="1"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="142" y="192.2812" width="42" height="63.71879999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="187.2812" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">21,972</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><rect x="340" y="142.71730000000002" width="42" height="113.28269999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="137.71730000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">39,063</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2027 하단</text><rect x="538" y="67.5" width="42" height="188.5" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="62.5" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">65,000</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2027 상단</text><rect x="736" y="47.19999999999999" width="42" height="208.8" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="42.19999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">72,000</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="144" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="163,126.08000000000001 361,129.56" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="163" cy="126.08000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="129.56" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>비GAAP 매출총이익률</label></div>
+<p class="cap">막대 = 연간 매출($백만) / 우축 점선 = 비GAAP 매출총이익률(%).</p>
+
+<h3>26.9월기(FY2027 1분기) 가이던스</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>가이던스</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td><b>$145~155억</b></td>
+  <td class="rel">26.6월기 $111억 대비 <b>+31~40%</b>.
+    4분기에 이연된 매출이 여기에 들어옴</td></tr>
+<tr class="hl"><td>매출총이익률</td><td><b>10.4~10.8%</b></td>
+  <td class="rel">⚠ <b>4분기 17.6%에서 되돌아감</b>. 회사는 <b>「예상되는 고객·제품 구성」</b> 을 근거로 들었음</td></tr>
+<tr><td>GAAP 희석 EPS</td><td>$0.89~0.98</td><td class="rel">—</td></tr>
+<tr><td>비GAAP 희석 EPS</td><td>$1.01~1.10</td><td class="rel">26.6월기 $1.70 대비 낮음</td></tr>
+<tr><td>GAAP 판관비 등</td><td>약 $4.53억</td><td class="rel">주식보상비 약 $1.27억 포함(비GAAP 에서 제외)</td></tr>
+<tr><td>기타손익</td><td>약 −$0.45억</td><td class="rel">이자비용 포함</td></tr>
+<tr><td>세율</td><td>GAAP 20.1% · 비GAAP 20.5%</td><td class="rel">—</td></tr>
+<tr><td>희석주식수</td><td>GAAP 7.45억 · 비GAAP 7.61억</td>
+  <td class="rel">⚠ <b>강제전환 우선주로 2계층법 적용</b></td></tr>
+<tr><td>설비투자</td><td>$0.50~0.60억</td><td class="rel">—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 매출은 31~40% 뛰는데 마진은 7%p 가까이 내려감.
+  이 조합 자체가 <b>4분기 17.6%가 이연이 만든 비율</b> 이었음을 회사가 인정한 것임.</div>
+<p class="note">비GAAP EPS 도 <b>$1.70 → $1.01~1.10</b> 으로 내려감.
+  다만 강제전환 우선주 발행으로 EPS 계산 방식이 바뀌었으므로
+  단순 비교는 조심해야 함 — 회사도 <b>「앞으로 모든 EPS 계산에서 이를 감안하라」</b>고 밝혔음.</p>
+
+<h3>FY2027 연간 전망</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>FY2026 실적</th><th>FY2027 목표</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>$391억</td><td><b>$650~720억</b></td>
+  <td class="rel"><b>+66~84%</b>. CEO 는 <b>「가장 강하고 빠른 성장의 해」</b> 라고 밝혔음</td></tr>
+<tr><td>수주잔고</td><td colspan="2">4분기에 <b>신규 수주 $600억 초과</b> · 사상 최고 잔고</td>
+  <td class="rel">약 <b>70%가 순수 AI</b></td></tr>
+<tr><td>DCBBS</td><td colspan="2">매출총이익의 <b>약 20%</b> 목표</td>
+  <td class="rel">CEO: <b>「20%는 멀지 않았다」</b></td></tr>
+<tr><td>생산능력</td><td colspan="2">월 <b>6,000랙 초과</b>, 그중 <b>3,000랙 이상 DLC</b></td>
+  <td class="rel">미국 시설 약 <b>400만 평방피트</b></td></tr>
+<tr><td>현금</td><td colspan="2">$650~720억이면 <b>지금 현금으로 충분</b></td>
+  <td class="rel">⚠ $800억 이상이면 추가 조달이 필요할 수 있다고 CEO 가 밝혔음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>이연된 매출이 실제로 들어오는지</b> — 회사는 <b>「순전히 시점의 문제」</b> 라고 했음.
+  1분기 가이던스 $145~155억의 달성 여부가 그 답임.</li>
+<li><b>매출총이익률이 10.4~10.8%에 머무는지</b> — 저마진 물량이 돌아오면 그렇게 되고,
+  또 밀리면 마진이 다시 높게 나옴. <b>마진이 높으면 오히려 이연을 의심</b>해야 함.</li>
+<li><b>현금전환주기</b> — 회사는 <b>「수주잔고의 조건을 조여 개선될 것」</b> 이라고 했음.
+  149일에서 실제로 줄어드는지 봐야 함.</li>
+<li><b>매입채무 회전일수</b> — <b>85일 → 29일</b> 로 급감했음. 되돌아오는지가 관건임.</li>
+<li><b>고객 집중도</b> — <b>한 고객이 FY2026 매출의 28%</b> 임.
+  $10억 이상 고객이 9곳으로 늘었으나 최상위 집중은 여전함.</li>
+<li><b>이사회 조사</b> — <b>「곧 알리겠다」</b>는 답뿐이었음.</li>
+<li><b>관세</b> — <b>환급을 계상하지 않았음</b>. 실제 환급이 들어오면 별도의 이익이 됨.
+  반대로 <b>관세가 다시 오르면</b> 원가가 다시 커짐.</li>
+<li><b>DCBBS 소프트웨어</b> — <b>다음 분기 초에 선제적 서비스 패키지</b> 를 내놓겠다고 했음.
+  매출총이익의 20% 목표에 다가가는지 봐야 함.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-08-12 「Super Micro Computer Q4 FY2026」 실적 컨퍼런스콜 전문.
+  <b>찰스 량 회장 겸 CEO</b>, <b>데이비드 와이건드 CFO</b>, <b>마이클 스타이거 IR</b>.
+  애널리스트 9명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① <b>이 회사는 GAAP 과 비GAAP 을 함께 씀</b> —
+  ②③ 시계열은 <b>GAAP</b> 이고 ①④⑥의 마진·EPS 는 <b>회사 강조(비GAAP)</b> 임.
+  예: 26.6월기 GAAP 매출총이익률 <b>17.5%</b> 대 비GAAP <b>17.6%</b>,
+  GAAP EPS <b>$1.62</b> 대 비GAAP <b>$1.70</b>. 두 지표를 섞지 말 것.
+  ② ⚠⚠ 4분기 매출총이익률 17.6%는 새 수준이 아님 —
+  CFO 가 개선의 75%를 <b>계약 이연이 포함된 구성 변화</b> 로, 25%를 <b>관세·재고충당금 감소</b> 로 설명했고
+  <b>「비경상」</b> 이라고 못 박았음. 1분기 가이던스가 <b>10.4~10.8%</b> 임.
+  ③ 6월 결산이라 회사의 「FY2026 4분기」와 집계의 「Q4 2026」이 모두 2026년 4~6월임.
+  ④ <b>컨센서스 수치를 확보하지 못했음</b> — 시장 예상 대비 상회·하회를 판단하지 않았음.
+  다만 <b>회사 가이던스 대비</b> 상회·하회는 회사가 직접 밝힌 값으로 기록했음.
+  ⑤ <b>액체냉각 매출 비중을 회사가 밝히지 않았음</b> — 질문이 나왔으나 답하지 않았음.
+  ⑥ <b>벤더 리베이트 금액을 밝히지 않았음</b> — 「얼마간 더 있었다」는 정성적 답변뿐임.
+  ⑦ <b>이사회 조사 건은 「곧 알리겠다」는 답변뿐</b> 이며 내용과 결과는 「확인 불가」임.
+  ⑧ 매입채무 회전일수가 85일에서 29일로 급감한 배경 을
+  회사는 「대형 AI GPU 사업의 완료와 지급 시점」으로만 설명했음 —
+  지급 조건이 나빠진 것인지는 <b>확인 불가</b> 임.
+  ⑨ <b>SMCI 콜에 국내 기업 이름은 나오지 않음</b> — ⑤는 수요 구조와 병목 진단에 근거한 해석이며,
+  <b>냉각·PCB 쪽 국내 연결은 개별 확인이 필요</b>함</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">2026-08-12. 한국어 전문과 영문 원문을 나란히 실음.
+  발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 슈퍼마이크로컴퓨터 FY2026 4분기 실적 컨퍼런스콜 — 2026년 8월 12일</p>
+<p>마이클 스타이거: 오늘 저희가 낸 실적 발표 자료와 2025 회계연도 10-K 보고서, 그 밖의 증권거래위원회 제출 서류를 참고해 주십시오. 이 자료는 모두 슈퍼마이크로 웹사이트의 투자자 정보 페이지에서 보실 수 있습니다. 저희는 미래 예측 진술을 갱신할 의무를 지지 않습니다.</p>
+<p>오늘 발표의 대부분은 비GAAP 재무 실적과 사업 전망을 다룹니다. 비GAAP 재무 지표에 대한 설명은 함께 드린 발표자료나 오늘 낸 보도자료를 참고해 주십시오. 비GAAP 지표를 제시하는 것은, 회사 경영진이 회사의 영업 성과를 어떻게 평가하는지를 투자자께서 가늠하고 이해하시는 데 도움이 되리라 보기 때문입니다. 이 비GAAP 지표는 미국 회계기준에 따라 작성한 재무 지표와 따로 떼어 보거나, 그것을 대신하거나, 그보다 우월한 것으로 여겨서는 안 됩니다. 아울러 GAAP 과 비GAAP 실적을 잇는 조정표가 오늘 보도자료와 발표자료에 딸린 보충 자료에 들어 있습니다.</p>
+<p>오늘 발표가 끝나면 제가 매도 측 애널리스트를 위한 질의응답을 진행하겠습니다. 저희 2027 회계연도 침묵 기간은 2026년 9월 11일 금요일 영업 종료와 함께 시작됩니다. 이제 찰스에게 넘기겠습니다.</p>
+<p>■ 발표</p>
+<p>찰스 량: 고맙습니다, 마이클. 그리고 오늘 통화에 함께해 주신 모든 분께 감사드립니다.</p>
+<p>2026 회계연도는 슈퍼마이크로에 역사적인 이정표였습니다. 매출이 전년 대비 거의 두 배가 되어 작년 220억 달러에서 2026 회계연도에 390억 달러가 되었습니다.</p>
+<p>세계가 AI 로 바뀌고 있고 슈퍼마이크로도 바뀌고 있습니다. 미국에 기반을 둔 서버 제조사에서 앞서가는 AI IT 데이터센터 총솔루션 회사로 가고 있습니다. 저희는 데이터센터 빌딩블록 솔루션, 줄여서 DCBBS 를 미국에서 설계하고 만듭니다. 주요 시설은 미국과 대만, 말레이시아, 네덜란드에 있습니다.</p>
+<p>저희 AI IT 솔루션에 대한 수요는 그 어느 때보다 강합니다. 저희가 총솔루션 회사로 바뀌어 가면서, 데이터센터나 AI 팩토리를 더 빠르고 더 잘 짓고 싶어 하는 고객에게 원스톱 상점이 되고 있기 때문입니다.</p>
+<p>사전 발표에서 저희는 600억 달러가 넘는 신규 수주를 알렸습니다. 그 덕분에 2027 회계연도로 들어서는 지금 수주 장부와 수주잔고가 사상 최고 수준이 되었습니다. 4분기 매출이 111억 달러에 그친 것은 전력 부족과 냉각, 네트워킹에서 고객 쪽 준비가 잠시 늦어졌기 때문입니다. 저희는 이것이 순전히 시점의 문제라고 봅니다. 다행인 것은, 이제 고객이 저희만의 DCBBS 총솔루션 강점과 곧 나올 새 기술·제품군을 손쉽게 활용해 배치까지 걸리는 시간, 저희가 TTD 라 부르는 것과 가동까지 걸리는 시간, 저희가 TTO 라 부르는 것을 앞당길 수 있다는 점입니다. 이는 앞으로 여러 해 동안 슈퍼마이크로의 튼튼한 성장과 장기 가치를 뒷받침할 것입니다.</p>
+<p>무엇보다 수익성에 집중한 것이 뚜렷한 성과로 나타나고 있습니다. 이번 분기에 비GAAP 매출총이익률 17.6%와 비GAAP 희석주당순이익 1.70달러를 냈다는 것을 기쁘게 알려 드립니다. 이 마진 확대는 주로 고객 구성과 제품 구성의 균형에 집중한 전략에서 왔고, 여기에 이번 분기에 몇 가지 일회성 긍정 요인이 있었습니다.</p>
+<p>2026년 초부터 저희는 기업 고객 기반을 키우는 데 집중하는 전담 부서와 자원을 더했고, 기업용 CPU 기반 서버와 스토리지, IoT 제품군을 넓혔습니다. 더 빠르게 크고 있는 인프라와 에이전틱 AI 중심 제품도 앞으로 회사의 이익률을 한층 건강하게 만들어 줄 것입니다.</p>
+<p>이 마진 확대의 또 다른 열쇠는 DCBBS 입니다. DCBBS 는 GPU 와 CPU 서버, 기업용 스토리지, 직접 액체냉각 솔루션과 냉각수 분배 장치(CDU), 냉각 도어, 냉각탑, 고속 데이터 스위치와 네트워킹, 슈퍼마이크로 데이터센터 관리 소프트웨어, 그리고 전 수명주기 서비스를 매끄럽게 통합해 총솔루션의 값어치를 전합니다. 이 턴키 생태계 덕분에 고객은 AI 데이터센터를 여러 해가 아니라 몇 분기 만에 짓고 키울 수 있고, 총소유비용을 크게 줄이며 가동 시점과 매출 발생 시점을 앞당길 수 있습니다.</p>
+<p>저희는 새로운 선제적 서비스 모델로 이 값어치를 한층 높이고 있습니다. 데이터센터 관리 소프트웨어와 현장 팀이 자동으로 경보를 울리고 곧바로 고장 장비를 고치거나 정비할 준비를 갖춰, 고객 데이터센터의 연산 능력이 줄어드는 것을 막습니다. 강력한 관리 기능을 갖춘 새 소프트웨어와 하드웨어에 딸린 자동 서비스가 고객의 신뢰를 깊게 하고 장기적인 값어치를 만듭니다. 저희 DCBBS 는 매우 강력해지고 있으며 머지않아 상당한 순이익을 회사에 안겨 줄 것입니다. 다음 분기 초에 이런 소프트웨어 기능과 서비스 제품이 더 많이 나옵니다.</p>
+<p>운영 쪽에서는 공장 자동화와 설계 최적화, 그리고 대단히 다재다능한 빌딩블록 구조를 통해 생산 수율을 높이는 것으로 이 고부가 전략을 뒷받침하고 있습니다. 동시에 물류와 재고 관리에 계속 집중해 재고충당금과 특급 운송 비용을 크게 줄이고 있습니다. 이런 운영 규율이 함께 작용하면 고르지 않은 고객·제품 구성이 만드는 분기별 마진 변동을 누그러뜨리고, 매출총이익률을 꾸준히 키운다는 목표를 뒷받침할 것입니다.</p>
+<p>주요 제품 로드맵으로 넘어가겠습니다. 저희 시스템 빌딩블록 덕분에 주요 반도체 플랫폼마다 빠르게 최적화할 수 있습니다. 엔비디아와의 오랜 협력을 통해 GB200 NVL72, HGX B200, 엔비디아 B200 NVL4, 엔비디아 RTX 6000 Pro 제품군에서 물량 SKU 를 출하하고 있으며, 루빈과 베라 루빈 NVL72, 루빈 HGX, 베라 CPU, 그 밖의 고밀도 베라 시스템을 시장에 가장 먼저 내놓기 위해 준비하고 있습니다. AMD 와는 완전히 새로운 헬리오스 제품군과 인스팅트 MI450 총솔루션을 냈고, 여기에 강력한 EPYC CPU 와 MI350, 인스팅트 MI355X 의 힘이 더해지고 있습니다. 인텔과는 퍼즐 엣지 AI 시스템을 시장에 내놓았고 GM6 플러스 플랫폼을 물량으로 출하하고 있습니다. 또 Arm AGI CPU 프로세서 기반 제품의 강한 수요에 맞춰, 와트당 성능이 높은 추론 작업에 최적화한 코드명 피닉스 아키텍처 제품을 개발하는 데 힘을 쏟고 있습니다. 이는 반도체 협력사가 저희 엔지니어링 역량을 깊이 신뢰하고 있음을 보여 줍니다.</p>
+<p>엄청난 수요를 뒷받침하기 위해 물리적 공간도 계속 넓히고 있습니다. 실리콘밸리에는 최근 32에이커 규모의 DCBBS 캠퍼스를 발표했습니다. 앞선 광 포토닉스 네트워킹 연구소와 데이터센터 규모의 제조 시설을 갖추게 되며, 이로써 미국 내 공간이 400만 평방피트에 가까워집니다. 세계적으로는 대만과 말레이시아, 네덜란드 시설도 수요에 맞춰 강하게 늘어나고 있어, 저희 총 생산능력이 월 6,000랙을 넘어서는 궤도에 있습니다. 그 가운데 3,000랙 이상이 직접 액체냉각 랙입니다. 특히 저희 직접 액체냉각 랙 생산라인의 대부분이 가장 높은 밀도인 250킬로와트 랙 플랫폼까지 지원합니다.</p>
+<p>마무리하기 전에 자본 구조를 짧게 알려 드리겠습니다. 6월에 마친 56억 달러 조달로 저희 재무상태표는 부품 조달과 사업 수요를 온전히 뒷받침합니다. 튼튼한 현금 상태와 더 나아진 고객·제품 구성 덕분에, 몇 달 전에 시작한 시장가 발행(ATM) 프로그램은 당장 쓸 계획이 없습니다. 동시에 재무 효율을 높이는 데도 계속 힘쓰고 있습니다.</p>
+<p>이 모든 운영과 제품의 진전 속에서 강조하고 싶은 것은, 저희 성장의 힘이 가장 중요한 곳에서 빨라지고 있다는 점입니다. 수백 곳의 새 기업 고객과 그 밖의 고객을 늘리고 에이전틱 AI 와 특화 AI 작업으로의 전환을 이끌면서, 슈퍼마이크로는 오늘날 AI 의 척추를 짓는 근본 설계자가 되었습니다. CPU 와 GPU, 연산과 스토리지, 에너지, 1.6테라 고속 스위치, 곧 나올 광 네트워킹, 그리고 SCM 인 슈퍼클라우드 컴포저와 SVM 인 슈퍼마이크로 데이터센터 관리, SOM 인 슈퍼마이크로 오케스트레이션 매니저를 아우르는 관리 소프트웨어까지 걸친 저희 DCBBS 총솔루션은, 오늘날의 기업과 네오클라우드를 비롯한 어떤 데이터센터 고객에게도 필요한 완전한 원스톱 경험을 전합니다.</p>
+<p>2027 회계연도를 내다보면, 지금의 기세가 매출을 650억에서 720억 달러 범위로 잡을 만한 강한 확신을 줍니다. 저희는 역사적인 인프라 구축의 한복판에 있습니다. 기업 고객 기반과 고객 구성, DCBBS 솔루션, 그리고 운영 규율에 집중해 매출 확대와 이익 사이의 균형을 잡아 나가겠습니다. 고객에게 진정한 기술의 값어치를 전하면서 AI 기술의 미래를 만들어 가겠습니다. 2027 회계연도가 다시 한번 저희의 가장 강하고 빠른 성장의 해가 되리라 확신합니다. 감사합니다. 이제 데이비드에게 넘기겠습니다.</p>
+<p>데이비드 와이건드: 고맙습니다, 찰스.</p>
+<p>2026 회계연도에 사상 최고 매출 391억 달러를 냈다는 것을 기쁘게 알려 드립니다. 2025 회계연도 매출 220억 달러 대비 78% 늘었습니다. 사상 최고인 비GAAP 완전희석 주당순이익은 3.63달러로 2025 회계연도의 2.06달러 대비 76% 늘었습니다.</p>
+<p>2026 회계연도 말 수주잔고는 사상 최고 수준이었고, 2026 회계연도 4분기에 600억 달러가 넘는 신규 수주를 받았습니다. 이는 앞으로 여러 분기에 걸쳐 채워 나갈 것으로 봅니다.</p>
+<p>2026 회계연도 비GAAP 매출총이익률은 10.9%로 2025 회계연도의 11.2%와 견줍니다. 2026 회계연도 비GAAP 영업이익률은 2025 회계연도의 7.1%에서 8.1%로 넓어졌습니다.</p>
+<p>저희 고객 기반은 다변화되고 있습니다. 2026 회계연도에 매출 10억 달러를 넘는 고객이 아홉 곳이었고, 2025 회계연도에는 네 곳이었습니다.</p>
+<p>2026 회계연도 4분기 실적으로 넘어가면, 매출 111억 달러를 냈고 전년 대비 93%, 직전 분기 대비 9% 늘었습니다. 매출은 가이던스 범위인 110억에서 125억 달러의 하단 언저리였는데, 고객 쪽 준비가 늦어졌기 때문이며 이 매출은 다음 분기 이후에 인식되리라 봅니다.</p>
+<p>4분기에 AI 솔루션이 총매출의 약 60%를 차지했고, 3분기에는 80%가 넘었습니다. 몇몇 대형 AI 사업의 램프 시점 때문입니다. 수주잔고를 근거로 보면 앞으로는 매출의 80% 이상이 AI 관련 솔루션이 되리라 봅니다.</p>
+<p>4분기에 기업·채널 매출은 56억 달러로 총매출의 50%였고, 직전 분기에는 28%였습니다. 이 부문 매출은 전년 대비 172%, 직전 분기 대비 98% 늘었습니다. 4분기에 기업·채널 고객의 수요가 살아나는 것을 보았는데, 더 효율적인 CPU 플랫폼으로 연산과 스토리지, 네트워크 인프라를 바꾸고 있기 때문입니다.</p>
+<p>OEM 어플라이언스와 대형 데이터센터 매출은 55억 달러로 역시 총매출의 50%였고, 직전 분기에는 72%였습니다. 이 부문 매출은 전년 대비 50% 늘었고 직전 분기 대비 26% 줄었습니다.</p>
+<p>2026 회계연도 기준으로 기업·채널 매출은 39% 늘어 총매출의 31%를 차지했습니다. OEM 어플라이언스와 대형 데이터센터 매출은 104% 늘어 69%를 차지했습니다. 2026 회계연도에 대형 데이터센터·CSP 고객 한 곳이 매출의 28%를 차지했습니다.</p>
+<p>지역별로는 4분기 매출에서 미국이 71%, 아시아가 11%, 유럽이 8%, 그 밖의 지역이 10%를 차지했습니다. 전년 대비로 미국 매출은 259% 늘었고, 아시아는 15% 줄었으며, 유럽은 4% 늘었고, 그 밖의 지역은 296% 늘었습니다. 직전 분기 대비로는 미국이 12% 늘었고, 아시아가 13% 줄었으며, 유럽이 25% 늘었고, 그 밖의 지역이 1% 늘었습니다.</p>
+<p>4분기 비GAAP 매출총이익률은 17.6%로 가이던스 8.2%에서 8.4%와 견줍니다. 3분기의 10.1%에서 올랐습니다. 매출총이익률이 직전 분기 대비 750베이시스포인트 좋아진 것은 고객·제품 구성이 예상보다 나았기 때문이며, 여기에는 몇몇 계약이 2026 회계연도 4분기에서 2027 회계연도 1분기로, 어쩌면 그다음 분기로 이연된 것이 포함됩니다. 이 유리한 구성이 매출총이익률 개선의 약 75%를 만들었습니다. 낮아진 관세 비용과 낮아진 재고충당금이 나머지 25%를 만들었습니다.</p>
+<p>4분기 GAAP 판매관리비 등은 4억 5,500만 달러로 전년 대비 44%, 직전 분기 대비 16% 늘었습니다. 비GAAP 기준으로는 3억 5,700만 달러였고 전년 대비 49%, 직전 분기 대비 28% 늘었습니다. GAAP 과 비GAAP 모두 직전 분기 대비 늘어난 것은 주로 인력 관련 비용과 영업·마케팅 비용이 늘었기 때문입니다.</p>
+<p>비GAAP 영업이익률은 4분기에 14.3%였고 3분기에는 7.2%였습니다.</p>
+<p>4분기 기타손익은 순비용 1,900만 달러였습니다. 이자수익과 기타수익 6,100만 달러에서, 전환사채와 회전 신용한도에 딸린 이자비용 8,000만 달러를 뺀 것입니다.</p>
+<p>4분기 법인세는 GAAP 기준 2억 9,000만 달러, 비GAAP 기준 3억 1,600만 달러였습니다. 4분기 GAAP 세율은 19.7%, 비GAAP 세율은 20.1%였습니다. 2026 회계연도 GAAP 세율은 19.9%로 2025 회계연도의 12.9%와 견줍니다. 비GAAP 세율은 20.4%로 2025 회계연도의 15.4%와 견줍니다.</p>
+<p>4분기 GAAP 희석주당순이익은 1.62달러로 가이던스 0.53달러에서 0.67달러와 견줍니다. 비GAAP 희석주당순이익은 1.70달러로 가이던스 0.65달러에서 0.79달러와 견줍니다. 가이던스를 넘어선 것은 주로 매출총이익률이 높았기 때문입니다.</p>
+<p>2026 회계연도 GAAP 희석주당순이익은 3.26달러로 2025 회계연도의 1.68달러와 견줍니다. 비GAAP 희석주당순이익은 3.63달러로 2025 회계연도의 2.06달러와 견줍니다.</p>
+<p>GAAP 희석주식수는 3분기 6억 9,200만 주에서 4분기 7억 500만 주로 늘었습니다. 비GAAP 희석주식수는 같은 기간에 7억 900만 주에서 7억 2,100만 주로 늘었습니다.</p>
+<p>4분기 영업활동에서 만들어 낸 현금은 7억 4,700만 달러였고, 직전 분기에는 영업활동에서 66억 달러를 썼습니다. 2026 회계연도에 영업활동에서 쓴 현금은 68억 달러였고, 2025 회계연도에는 영업활동에서 16억 6,000만 달러를 만들어 냈습니다.</p>
+<p>4분기 말 재고자산은 129억 달러로 3분기 말의 111억 달러에서 늘었습니다. 4분기 설비투자는 2,800만 달러였고, 그 결과 잉여현금흐름은 7억 2,200만 달러였습니다. 2026 회계연도 설비투자는 1억 6,200만 달러로 2025 회계연도의 1억 2,700만 달러와 견줍니다. 세계적으로 생산능력을 넓히는 데 투자했기 때문입니다.</p>
+<p>이번 분기에 공모를 마쳐 발행 비용을 뺀 56억 달러를 조달했습니다. 보통주 14억 달러와 강제전환 우선주 42억 달러로 이루어져 있습니다. 이 자금은 주로 새 수주를 뒷받침하는 데 필요한 운전자본을 대는 데 쓸 것입니다.</p>
+<p>분기 말 현금과 현금성자산은 75억 달러였습니다. 은행 차입금과 전환사채를 합치면 87억 달러여서 순차입금은 12억 달러입니다. 직전 분기 말 순차입금 75억 달러와 견줍니다.</p>
+<p>재무상태표와 운전자본 지표로 넘어가겠습니다. 현금전환주기는 3분기 106일에서 4분기 149일로 43일 늘었습니다. 재고일수는 직전 분기 106일에서 119일로 13일 늘었는데, 2027 회계연도에 매출이 늘어날 것을 내다보고 재고를 쌓았기 때문입니다. 매출채권 회수일수는 3분기 85일에서 59일로 26일 줄었는데, 몇몇 대형 고객에게서 회수했기 때문입니다. 매입채무 회전일수는 3분기 85일에서 29일로 56일 줄었는데, 3분기와 4분기 사이에 평균 지급일수가 크게 줄었기 때문이며 대형 AI GPU 사업이 마무리된 것과 공급사에 대한 지급 시점 때문입니다. 앞으로는 현재 수주잔고에 붙은 조건을 근거로 현금전환주기가 정상으로 돌아가리라 봅니다.</p>
+<p>이제 2027 회계연도 1분기 전망입니다. 순매출은 145억에서 155억 달러 범위로 봅니다. GAAP 희석주당순이익은 0.89달러에서 0.98달러, 비GAAP 희석주당순이익은 1.01달러에서 1.10달러로 봅니다. 예상되는 고객·제품 구성을 근거로 매출총이익률은 10.4%에서 10.8% 범위로 봅니다.</p>
+<p>4분기에 42억 달러의 강제전환 우선주 발행을 마쳤습니다. 그로 인해 저희 GAAP 과 비GAAP 주당순이익은 2계층법으로 계산하게 되며, 순이익의 일부를 참가적 전환우선주에 배분합니다. 이는 2027 회계연도 1분기 주당순이익 가이던스에 영향을 주며, 앞으로 모든 주당순이익 계산에서 감안해야 합니다. 자세한 내용은 실적 발표 자료의 표를 참고해 주십시오.</p>
+<p>GAAP 판매관리비 등은 약 4억 5,300만 달러로 보며, 여기에는 비GAAP 에서 제외하는 주식보상비용 약 1억 2,700만 달러가 들어 있습니다. 2027 회계연도 1분기 완전희석 GAAP 주당순이익 전망에는 세금 효과 3,200만 달러를 뺀 주식보상비용 약 1억 600만 달러가 들어 있으며, 이는 비GAAP 희석주당순이익에서 제외합니다. 이자비용을 포함한 기타손익은 순비용 약 4,500만 달러로 봅니다. 2027 회계연도 1분기 GAAP 과 비GAAP 희석주당순이익 전망은 GAAP 세율 20.1%, 비GAAP 세율 20.5%, 완전희석주식수 GAAP 7억 4,500만 주, 비GAAP 7억 6,100만 주를 전제로 합니다. 1분기 설비투자는 5,000만에서 6,000만 달러 범위로 봅니다.</p>
+<p>2027 회계연도 전체로는 순매출을 650억에서 720억 달러 범위로 봅니다. 마이클, 질의응답을 시작하겠습니다.</p>
+<p>■ 질의응답</p>
+<p>아난다 바루아 (루프 캐피털): 두 가지 여쭙겠습니다. 좋은 실적과 이어지는 수익성 개선을 축하드립니다. 찰스, 데이브, 2027 회계연도 매출총이익률을 어떻게 보는 것이 좋겠습니까. 6월에는 구성의 덕을 보셨습니다. 9월에는 거래 이연에서 온 그 구성의 일부를 되받는 것으로 들립니다. 그래도 같은 기준으로 보면 매출총이익률 가이던스가 잘 개선된 것입니다. 마진과 구성, CPU 같은 변수의 좋고 나쁨을 짚어 주시겠습니까. 2027 회계연도 매출총이익률로 무엇이 쓸 만한 추정이고 그 흐름은 어떻겠습니까. 그리고 짧게 이어서 여쭙겠습니다.</p>
+<p>찰스 량: 네, 질문 감사합니다. 저희는 매출과 수익성의 균형을 아주 조심스럽게 관리할 것입니다. 아시다시피 대량 GPU 마진은 대체로 훨씬 낮습니다. 반면 CPU 와 스토리지, IoT, 기업용 응용은 마진이 더 높습니다. 저희는 이 두 축의 균형을 잡으려 합니다. 특히 지난 12개월 동안 기업과 서버 응용, 스토리지 쪽 영업 인력을 계속 늘려 왔습니다. 그래서 앞으로 전체 매출총이익률을 꾸준히 키워 나가겠습니다. 여전히 아주 공격적으로, GPU 보다 빠르게 성장하겠습니다만, 전보다 훨씬 더 기업과 CPU·스토리지에 무게를 두겠습니다. 또 DCBBS 제품군이 성숙해지고 있어서 DCBBS 하드웨어와 소프트웨어 서비스, 그리고 일부 스위치까지 점점 더 많이 출하하고 있습니다. DCBBS 가 장기적으로 훨씬 나은 이익률 제품군이 될 것입니다.</p>
+<p>아난다 바루아: 두 번째 질문 전에 확인하겠습니다. 찰스, 방금 말씀하신 요인을 감안할 때 9월 분기 수준에서 마진이 좋아질 것으로 보신다는 뜻으로 들었는데 맞습니까.</p>
+<p>찰스 량: 9월이요. 어느 9월 말씀입니까.</p>
+<p>데이비드 와이건드: 네, 저희는 9월에 대해 10.4%에서 10.8%로 안내했고, 찰스가 말한 대로 낼 수 있는 최선의 마진을 찾기 위해 할 수 있는 모든 것을 하고 있습니다.</p>
+<p>아난다 바루아: 알겠습니다. 이어서 찰스의 CPU 말씀에 이어 여쭙겠습니다. 3분기에 매출의 80%가 AI, 4분기에 60%였고 1분기에 다시 80%를 보고 계신 것으로 들립니다. 찰스께서는 CPU 서버와 스토리지, 네트워킹을 더 맡는다고 하셨습니다. AI 가 아닌 20%가 무엇인지 어떻게 보는 것이 좋겠습니까. 그리고 짧게 하나만 더 끼워 넣겠습니다. 이사회 조사에 대한 소식이 있습니까. 이사회 검토 말입니다. 마무리에 가까워졌으리라 짐작합니다만, 알려 주실 것이 있으면 좋겠습니다.</p>
+<p>찰스 량: 네, 고객 구성에 달려 있습니다. 대형 데이터센터가 많이 주문하면 AI 비중이 당연히 높아집니다. 데이비드가 80%가 AI 라고 말할 때는 두 시장이 들어 있다고 봅니다. 하나는 전통적인 AI 이고, 다른 하나는 응용 AI, 에이전틱 AI, 엣지 AI 입니다. 그래서 순수한 AI 는 60%에서 70% 정도이고, 나머지 10%에서 20%의 AI 는 CPU 기반 AI 나 에이전틱 AI, 엣지 AI 입니다. 나머지 20%는 순수한 전통 서버와 스토리지, IoT 입니다. 모두 합쳐 100%입니다.</p>
+<p>데이비드 와이건드: 두 번째 질문에 대해서는, 아난다, 곧 알려 드릴 것으로 보며 이 통화에서 나눌 수 있는 것은 그것이 전부입니다.</p>
+<p>MP (조지프 카르도소 대리, JP모건): 질문 받아 주셔서 감사합니다. 첫 질문으로, 이번 분기에 보신 튼튼한 수주를 조금 더 파고들고 싶습니다. 600억 달러가 넘는 수주를 말씀하셨습니다. 그 수주 증가 안에서 고객 집중도는 어떤지, 그리고 이렇게 튼튼하게 수주가 늘어난 배경이 무엇인지 조금 더 알려 주시겠습니까. 이어서 하나 더 여쭙겠습니다.</p>
+<p>찰스 량: 네, 약 600억 달러 가운데 70%가 순수 AI 라고 말씀드리고 싶습니다. 나머지 30%는 CPU 이거나 CPU 기반 AI, 또는 엣지 AI 응용입니다. 전반적으로 저희 이익률 구성이 좋아지리라 봅니다.</p>
+<p>MP: 알겠습니다. 이어서, 고객 다변화에서 성과를 내셨다고 하셨습니다. 2026 회계연도에 10억 달러가 넘는 고객이 아홉 곳이었던 것으로 압니다. 그 고객의 성격에 대해, 네오클라우드인지 기업인지 국가 주도 AI 고객인지 조금 더 알려 주시면 도움이 되겠습니다. 감사합니다.</p>
+<p>데이비드 와이건드: 네, 저희가 말씀드린 그 구성에는 떠오르는 네오클라우드와 CSP 가 많았고 일부 기업 고객도 있었습니다.</p>
+<p>찰스 량: 네. 예를 들어 CPU 기반 AI 를 보시면 됩니다. 엔비디아도 이제 베라 CPU 기반 AI 를 갖고 있습니다. AMD CPU 기반, Arm 기반, 인텔 기반도 있습니다. 그래서 지금 AI 는 여전히 GPU 기반이 다수입니다만, CPU 기반 AI 도 빠르게 크고 있습니다. 특히 에이전틱 AI 응용에서 그렇습니다.</p>
+<p>아시야 머천트 (씨티): 질문 받아 주셔서 감사합니다. 두 가지입니다. 하나는, 특히 대형 데이터센터와 CSP 고객의 구매 양상에 변화가 있었는지입니다. 1분기로 출하가 밀린 것은 알고 있고, 제가 이해하기로 가이던스는 4분기 출하분이 회계 1분기에 나가는 것을 반영하고 있습니다. 귀사가 주로 상대하는 이런 대형 데이터센터 CSP 고객의 구매 양상에 변화가 느껴지십니까. 이런 고객이 슈퍼마이크로 같은 회사보다 ODM 에 직접 가고 있는 것 아니냐는 투자자 우려가 있는 것 같습니다. 짧게 하나 더 여쭙겠습니다.</p>
+<p>찰스 량: 네, 분명히 그렇습니다. 대형 데이터센터는 언제나 전력 준비와 데이터센터 준비를 걱정하며, 특히 액체냉각을 걱정합니다. 저희 고객군도 전반적으로 비슷한 걱정을 갖고 있습니다. 그래도 지금 9월 분기와 12월 분기의 주문과 출하는 기본적으로 꽤 강했습니다. 슈퍼마이크로의 사업 모델은 조금 특별합니다. 실제로 꽤 특별합니다. 저희는 OEM 사업도 하지만 ODM 사업도 아우릅니다. 지금 대형 데이터센터 고객이 많고 특히 네오클라우드가 그렇습니다. 동시에 기업용 서버와 전통 서버, 스토리지도 아주 공격적으로 키우고 있습니다. 전반적으로 저희는 다시 말씀드리지만 ODM 이자 OEM 입니다. 양쪽 모두에서 계속 성장하겠습니다.</p>
+<p>아시야 머천트: 알겠습니다, 감사합니다. 이어서, 액체냉각 데이터센터가 매출의 몇 퍼센트인지 알려 주실 수 있겠습니까. 액체냉각에서 기업 고객과 대형 데이터센터·CSP 고객 사이의 구성에 대해서도 더 알려 주시면 좋겠습니다. 감사합니다.</p>
+<p>찰스 량: 아시다시피 저희는 액체냉각 기술의 아주 이른 선도자 가운데 하나입니다. 예를 들어 2024년에 시장에 나간 액체냉각의 80% 이상을 저희가 출하했다고 봅니다. 지금은 GPU 액체냉각과 CPU 액체냉각을 아울러 점점 더 많은 플랫폼이 액체냉각을 지원합니다. 베라와 루빈이 그렇고, 베라도 그렇습니다. 베라는 CPU 기반입니다. 저희 베라 CPU 기반 제품의 상당수도 액체냉각이 될 것입니다. 일부 AMD 와 인텔 CPU 도 액체냉각입니다. 그래서 전반적으로 액체냉각은 계속 빠르게 클 것이고, 머지않아 데이터센터 사업을 지배하리라 봅니다.</p>
+<p>캐서린 머피 (골드만삭스): 대단히 감사합니다. 찰스, 기업 기회를 잡기 위해 영업 인력에 투자하고 계신다고 하셨습니다. 여기서 이룬 진척과, 이 기회를 더 잘 잡기 위해 시장 접근과 슈퍼마이크로 제품의 기능·역량 양쪽에서 앞으로 어떤 투자가 더 필요한지 말씀해 주시겠습니까. 그리고 지금의 판매관리비 수준을 연간으로 보는 것이 맞겠습니까. 감사합니다.</p>
+<p>찰스 량: 먼저 시작해 주시겠습니까.</p>
+<p>데이비드 와이건드: 네, 제가 판매관리비에 대해 답하겠습니다. 오를 것으로 보는 비용도 있고 내려갈 것으로 보는 비용도 있습니다. 지금 저희 수준이 적정하다고 봅니다. 과거 판매관리비 증가율을 보시면 매출 증가율의 절반에도 못 미쳤습니다.</p>
+<p>찰스 량: 네. 기술 회사로서 새 기술에 대한 저희 투자는 계속 아주 공격적입니다. 예를 들어 고속 스위치와 광 기술이 그렇습니다. 전반적으로 DCBBS 를 중심에 둔 저희 데이터센터 총솔루션은 계속 아주 강할 것입니다.</p>
+<p>캐서린 머피: 감사합니다. 영업 인력과, 넓어진 기업 고객군에 어떻게 다가가고 계신지 조금 더 말씀해 주시겠습니까. 슈퍼마이크로가 과거에 해 온 거래보다 넓은 기회라는 점을 감안해서 말입니다.</p>
+<p>마이클 스타이거: 네, 마이클 스타이거입니다. 영업 인력과 그 변화에 대해 한마디 보태겠습니다. 아마 보셨겠지만 저희는 몇 사람을 승진시켰습니다. 매트 타우버거를 최고매출책임자로, 빅 말리알라를 최고사업책임자로 올렸습니다. 효율에 집중하고, 앞에 놓인 AI 기회를 잡기 위해 영업 조직을 솔루션 판매 방식에 맞추는 데 힘써 왔습니다. 이는 더 나은 마진을 뒷받침합니다. 이런 개선을 이루기 위한 분명한 조치가 마련되어 있고, 시장 기회를 잡기 위해 넓혀 가고 바꿔 가면서 한 해 동안 계속 알려 드리겠습니다.</p>
+<p>캐서린 머피: 감사합니다, 스타이거 님.</p>
+<p>찰스 량: 기술을 앞서가는 회사로서 전에는 주로 엔지니어링과 생산, 고객 서비스에 집중했습니다. 이제 기업 쪽에 훨씬 더 무게를 두고 전체 균형을 키우고 있습니다. 특히 기업 쪽입니다. 아시다시피 기업 쪽 이익률이 언제나 더 좋습니다. 지금 영업 인력을 공격적으로 늘리고 있습니다.</p>
+<p>루플루 바타차리야 (뱅크오브아메리카): 질문 받아 주셔서 감사합니다. 데이비드, GPU 플랫폼이 바뀌는 속도를 감안할 때 세대마다 재고 위험을 어떻게 관리하고 계십니까. 이제 갖고 계신 기록적인 수주잔고가, 고객의 배치 일정이나 플랫폼 구성이 바뀌더라도 큰 재고 노출로 이어지지 않으리라 보시는 근거는 무엇입니까. 슈퍼마이크로가 과거에 이 문제로 겪은 일이 있어서 여쭙는 것이고, 이어서 하나 더 여쭙겠습니다.</p>
+<p>데이비드 와이건드: 네. 이 업계의 누구나 기술 변화를 경계해야 한다고 봅니다. 다만 저희가 본 것은, 가격이 워낙 빠르게 오르다 보니 이제 오래된 재고도 유리하게 되팔리는 경우가 많다는 것입니다. 그렇더라도 지적하신 대로 그 재고를 떠안게 되는 것은 원치 않습니다. 거기에는 위험이 있습니다. 그래서 저희가 하는 일은, 가능한 한 취소 불가 발주서를 확보하고 조달을 출하 일정에 최대한 맞추려 하는 것입니다.</p>
+<p>루플루 바타차리야: 알겠습니다. 감사합니다.</p>
+<p>찰스 량: 그 밖에도 저희 제품의 대부분이 빌딩블록 솔루션을 바탕으로 설계되어 있습니다. 저희 하위 시스템의 상당수가 서로 다른 제품군, 심지어 서로 다른 세대의 제품에도 호환되거나 최적화되어 있습니다. 기술 세대가 바뀔 때 재고를 관리하는 데 큰 도움이 됩니다.</p>
+<p>루플루 바타차리야: 자세한 설명 감사합니다. 이어서 여쭙겠습니다. 사업이 연 700억 달러 매출을 향해 커지고 있습니다. 2027 회계연도의 운전자본 부담과 영업현금 전환을 어떻게 보아야 합니까. 찰스께서 준비하신 말씀에서 이에 대해 언급하신 것 같은데 제가 다 알아듣지 못했습니다. 데이비드, 2027 회계연도의 성장을 영업활동현금흐름으로 자체 조달할 수 있다고 보십니까. 아니면 최근 수준을 넘어 재고와 매출채권을 뒷받침할 추가 외부 조달이 필요하겠습니까. 감사합니다.</p>
+<p>데이비드 와이건드: 네, 루플루. 준비한 말씀에서 언급했듯이 저희는 현금전환주기가 좋아지리라 봅니다. 그 이유는 수주잔고를 볼 때 조건이 개선되어 있고 그것이 현금 전환에 도움이 되기 때문입니다. 그래서 저희가 더 큰 규모의 사업을 감당할 수 있으리라 봅니다. 훨씬 튼튼해진 재무상태표를 최대한 활용하기 위해 할 수 있는 모든 것을 하겠습니다. 저희 유동자산과 유동부채를 보시면 시장에서 보실 수 있는 대부분의 회사보다 튼튼합니다. 저희는 재무상태표의 힘과 좋은 고객 기반을 함께 활용해 성장을 뒷받침할 것으로 봅니다.</p>
+<p>찰스 량: 네. 650억에서 720억 달러 사이라면 지금 저희 현금흐름으로 충분하리라 봅니다. 다만 훨씬 더 높은 매출로 갈 기회가 있다면 현금이 더 필요할 수 있습니다. 예를 들어 800억 달러나 그 이상이라면 말입니다. 그런 가능성도 있습니다만 조심스럽게 관리하겠습니다.</p>
+<p>조지 노터 (울프 리서치): 질문 감사합니다. AI 가격 환경 전반에 완화나 변화가 보이는지 여쭙고 싶습니다. 그리고 매출과 마진의 균형에 대해 말씀하신 것은, 지금 저마진 거래를 걸러 내고 계신다는 뜻으로 받아들여야 합니까. 아니면 과거에 하신 차세대 랙의 실증 거래 같은 것은 어떻게 관리하고 계십니까. 이어서 하나 더 여쭙겠습니다.</p>
+<p>찰스 량: 네, 그래서 저희가 650억에서 720억 달러로 전망한 것입니다. 가능한 한 많은 고객을 지원하고 싶습니다만 사업이 건강해야 합니다. 마진이 적정한 수준, 최소한의 재무적 요구를 충족하는 수준은 되어야 합니다.</p>
+<p>조지 노터: 알겠습니다. 지금 좋아지고 있는 전통 서버와 스토리지에 대해 조금 더 파고들면, 그 상당 부분이 독립적인 CPU 수요입니까. AI 쪽과의 결합 비율이나 시너지는 어떤 모습입니까. 같은 기준으로 볼 때 그 사업의 마진은 어떻게 움직이고 있습니까. 감사합니다.</p>
+<p>찰스 량: 네, 아주 좋은 질문입니다. 지난 여러 해 동안 저희는 GPU 시장과 AI 시장에 전적으로 집중했습니다. 회사가 커지면서 이제 기업용 CPU 기반 시장으로도 되돌아왔습니다. 기업용과 산업용 PC, IoT, 스토리지 기반 응용을 포함해서 말입니다. 저희는 매출 총액과 순이익 사이의 균형을 훨씬 더 건강하게 만들어 가겠습니다.</p>
+<p>데이비드 와이건드: 덧붙이자면, 저희가 전년 대비로 꽤 잘했다고 봅니다. 매출을 78% 키우면서 이익도 거의 같은 폭으로 키웠기 때문입니다. 전년 대비 기준으로 저희가 어떤 목표를 좇고 있는지 보여 준다고 봅니다.</p>
+<p>네할 초크시 (노스랜드 캐피털 마켓): 감사합니다. 찰스, 슈퍼마이크로가 엔비디아 생태계에 더할 수 있는 값어치가 x86 생태계에 더하는 값어치와 다르다고 보십니까. 실적 자료에서 Arm AGI CPU 플랫폼을 논하신 데서 얼마간 그런 뜻이 읽힙니다.</p>
+<p>찰스 량: 네. 저희가 값어치를 더할 수 있는 여지가 많습니다. 예를 들어 저희 DCBBS 솔루션이 그렇습니다. 모두 고객을 위한 것입니다. 완전한 데이터센터 구축 지원입니다. GPU 와 CPU 스토리지만이 아니라 데이터센터의 주요 구성요소 전부입니다. 그 밖에도 에이전틱 AI 응용이 많습니다. 저희는 최적화를 많이 해 두었습니다. 예를 들어 베라 기반 솔루션과 루빈, HGX 기반, 그 밖에 여러 워크스테이션 기반이 그렇습니다. 저희 플랫폼을 다른 곳과 차별화할 여지가 아직 많다고 봅니다.</p>
+<p>네할 초크시: 제가 짚고 싶은 것은, 엔비디아가 완제 시스템을 설계하고 있고 슈퍼마이크로는 최종 고객이 그 시스템을 맞춤화하도록 돕는 자리라는 점입니다. 그런데 Arm AGI CPU 플랫폼에서는 엔비디아 생태계에 견주어 슈퍼마이크로가 전체 시스템 설계에서 더 많은 도움을 줄 수 있는 것 아니냐는 것입니다.</p>
+<p>찰스 량: 그렇습니다. 예를 들어 더 나은 시장 출시 시점입니다. CPU 나 GPU 가 나올 때마다 저희 아키텍처라면 더 나은 출시 시점과 품질을 제공할 수 있습니다. 설계 품질만이 아니라 생산 품질과 배치 품질, 서비스까지입니다. 저희는 고객과 함께 데이터센터 전체를 배치하고, 데이터센터를 가동시키고, 높은 가용성을 유지하는 일을 합니다. 고객이 최소한의 장애로 시스템을 쓰게 하는 것입니다. 실제로 점점 더 많은 고객이 저희 협력을 높이 사고 있습니다. 그냥 사서 가는 것이 아니라, 사서 함께 일하는 것입니다.</p>
+<p>네할 초크시: 좋습니다. 데이비드, 짧게 하나만 더 여쭙겠습니다. 수주잔고의 조건이 현금전환주기 측면에서 개선되었다고 하셨습니다. 그 개선된 조건이 고객 구성 때문입니까. 아니면 그 수주잔고에서 반복 주문의 비중이 높아졌고 반복 주문이 더 유리한 조건을 갖기 때문입니까.</p>
+<p>데이비드 와이건드: 네. 네할, 소리가 조금 끊겼습니다만 제가 들은 것으로 답하겠습니다. 저희는 정말로 두 가지가 겹친 경우였습니다. 새 고객이 들어왔고, 이미 팔고 있던 기존 고객도 있었습니다. 그리고 저희가 그 계약의 조건을 조였습니다. 그것이 현금전환주기의 가시성을 조금 높여 줍니다.</p>
+<p>네할 초크시: 아주 도움이 됩니다. 감사합니다, 데이비드.</p>
+<p>브랜던 니스펠 (키뱅크 캐피털 마켓): 질문 받아 주셔서 감사합니다. DCBBS 에 대해 여쭙고 싶습니다. 전에 올해 DCBBS 가 매출총이익의 약 20%가 될 것으로 안내하셨습니다. 올해 매출과 매출총이익에 얼마나 기여했는지, 그리고 2027년은 어떻게 보고 계신지 알려 주시겠습니까. 이어서 하나 더 여쭙겠습니다. 감사합니다.</p>
+<p>찰스 량: 네, 질문 감사합니다. DCBBS 는 큰 사업입니다. 저희는 데이터센터 하드웨어 전부와 소프트웨어, 관리 소프트웨어, 배치, 네트워킹을 제공합니다. 고객이 가장 높은 가용성과 효율적인 유지보수를 갖게 하기 위해서입니다. 그래서 이 모든 것을 합친 것입니다. 예를 들어 관리 소프트웨어를 보면, 다음 분기 초에 선제적 서비스 패키지를 내놓습니다. 고객의 가용성을 최대로 유지하는 기능이자 서비스입니다. 고객이 투자한 서버가 고장 난 채 기다리는 일 없이 모두 돌아가게 하는 것입니다. 그래서 저희는 클 여지가 아주 크다고 봅니다. 고대역폭 스위치와 네트워킹 설계·관리 도구도 포함해서 말입니다. 20%는 멀지 않았다고 봅니다.</p>
+<p>브랜던 니스펠: 알겠습니다, 찰스. 데이비드, 매출총이익률에 대해 75%가 구성에서, 25%가 관세와 재고평가 손실에서 왔다고 하신 말씀을 풀어 보고 싶습니다. 제 계산으로는 구성이 약 7억 달러, 나머지가 2억 3,000만 달러입니다. 구성 안에서 이번 분기 벤더 리베이트는 어땠습니까. 그리고 관세와 관련해 관세 환급을 계상하셨습니까. 감사합니다.</p>
+<p>데이비드 와이건드: 네, 아주 좋은 질문입니다. 먼저 말씀드리면 저희 숫자에 관세 환급은 계상하지 않았습니다. 환급을 적극적으로 추진하고 있습니다만, 실제로 받는 것을 볼 때까지는 그 이익을 잡지 않았습니다. 업계의 나머지는 관세가 다시 올라갈 수 있다고 보는 것 같습니다. 같은 방식은 아닐지 몰라도 올라갈 수 있습니다. 그래서 저희는 이것을 어쩌면 일회성 이익으로 봅니다. 시간이 말해 줄 것입니다. 리베이트에 대해 물으신 것에 답하자면, 구성이 달라져 리베이트가 붙는 물량이 많았기 때문에 리베이트가 얼마간 더 있었다고 봅니다.</p>
+<p>브랜던 니스펠: 알겠습니다. 설명 감사합니다. 하나만 더 여쭙겠습니다. 매출총이익률 가이던스가 1분기에 10.6% 정도로 보입니다. 이를 관세와 재고평가 손실을 감안해 정규화하면 전년 대비로는 어떻게 보십니까. 보고 기준으로는 올라간 것을 압니다만, 작년에는 그 숫자에 관세가 확실히 더 많았고 재고평가 손실도 훨씬 많아 실적을 눌렀습니다. 그래서 1분기를 정규화한 전년 대비 관점에서 짚어 주시면 좋겠습니다.</p>
+<p>데이비드 와이건드: 네. 제 비교는 분기 대 분기에 가까웠습니다. 관세와 과잉·진부화 재고가 많이 내려온 구간입니다. 전년 대비로도 같은 것이 적용되리라 봅니다. 이번 분기에 IEEPA 관세가 유예되면서 관세가 크게 내려갔습니다. 이번 분기 과잉·진부화 재고에서 좋은 결과가 나온 것은 분명합니다. 그것은 저희가 보기에 비경상 사건입니다.</p>
+<p>브랜던 니스펠: 알겠습니다. 질문 받아 주셔서 감사합니다.</p>
+<p>빅터 치우 (레이먼드 제임스): 감사합니다. 찰스께서 앞서 하신 말씀으로 돌아가고 싶습니다. 훈련 작업에서 에이전틱과 추론 작업으로 옮겨 가는 흐름이 수주잔고와 최종 수요에 얼마나 영향을 주고 있는지 알려 주시겠습니까. 지금 실적에서 그 변곡을 보고 계십니까. 그 변곡이 중기적으로 CPU 와 GPU 출하 구성에는 어떤 영향을 줍니까.</p>
+<p>찰스 량: 네. 기본적으로 복잡한 구성입니다. 여전히 70몇 퍼센트가 GPU 라고 말씀드려야겠습니다. 아마 20% 후반이 CPU 일 것입니다. 그래도 지금 일부 GPU 는 에이전틱 GPU 이거나 일종의 에이전트 GPU 입니다. 그래서 이익률로 보면 엣지 GPU 가 전통 GPU 와 CPU 사이에 있습니다. 복잡한 조합입니다. 다만 전반적으로 저희 DCBBS 가 빠르게 크고 있어서 계획한 이익률을 지킬 수 있으리라 봅니다.</p>
+<p>빅터 치우: 알겠습니다. 변화가 얼마간 보이십니까. 말씀하신 구성은 이해했습니다만, 1년 전과 견주면 그 구성에 영향을 주는 작업의 성격이 어떻게 달라졌습니까.</p>
+<p>찰스 량: 네. 장기적으로 GPU 비중은 계속 커지리라 봅니다. 다만 다시 말씀드리면 많은 GPU 가 응용과 에이전틱 AI, 기업 AI 에 쓰일 것입니다. 전체 GPU 시장은 커질 뿐 아니라 모든 산업으로 들어가리라 봅니다. 지금 시점에서 저희가 그렇게 보고 있습니다.</p>
+<p>빅터 치우: 좋습니다. 대단히 감사합니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Michael Staiger: Release we issued earlier today, our most recent 10-K filing for fiscal 2025 and other SEC filings. All these documents are available on the IR page of Super Micro&#x27;s website. We assume no obligation to update any forward-looking statements. Most of today&#x27;s presentation will refer to non-GAAP financial results and business outlook. For any explanation of our non-GAAP financial measures, please refer to the accompanying presentation or to our press release published earlier today. The non-GAAP measures are presented as we believe that they provide investors the means of evaluating and understanding how the company&#x27;s management evaluates the company&#x27;s operating performance. These non-GAAP measures should not be considered in isolation from, as substitutes for, or superior to financial measures prepared in accordance with the U.S. GAAP. In addition, a reconciliation of GAAP to non-GAAP results is contained in today&#x27;s press release and in the supplemental information attached to today&#x27;s presentation. At the end of today&#x27;s presentation, I will marshal a Q&amp;A session for sell-side analysts. Our fiscal 2027 quiet period begins at the close of business of Friday, September 11, 2026. I will now turn the call over to Charles.
+
+Charles Liang: Thank you, Michael, and thank you all for joining today&#x27;s call. Fiscal year 2026 was a historic milestone for Super Micro as we nearly doubled our revenue year-over-year, growing from $22 billion last year to $39 billion fiscal year 2026. The world is being transformed by AI, and Super Micro is transforming as well. From a U.S.A.-based server manufacturer into a leading AI IT data center total solution company. We design and manufacture our total Data Center Building Block Solutions, DCBBS, in the U.S.A. with main facilities in U.S.A., Taiwan, Malaysia, and the Netherlands. The demand for our AI IT solutions is even stronger than ever before as we are transforming into a total DCBBS company. A one-stop shop company for customers who want to build their data center or AI factory quicker and better. In our pre-announcement, we disclosed over $60 billion in new orders, driving our order book and backlog to new record levels as we enter fiscal year 2027. While Q4 revenue came in at $11.1 billion due to some short-term customer delay in power shortage, cooling, and networking. We know this is purely a timing story. The good news is that now our customer can easily leverage our unique DCBBS total solution advantage and upcoming new technology and product lines to accelerate their time to deployment, we call TTD, and time to online, we call TTO, ensuring a strong future growth and long-term value for Super Micro for many years to come. Most importantly, our focus on profitability is yielding clear results. For the first quarter, I am happy to report non-GAAP gross margin of 17.6% and $1.70 in non-GAAP dilute earnings per share. This margin expansion mainly came from our strategy focused on balancing customer mix and product mix while having a few one-time positive contributions for the quarter. Since early 2026, we added dedicated departments and resources to focus on growing enterprise customer base and have expanded our enterprise CPU-based server storage and IoT product lines. Our quicker growing infrastructure and agentic AI-centric products are also driving healthier profit margins for the company going forward. Another key to this margin expansion is our DCBBS, which delivers total solution value by seamlessly integrated GPU and CPU server, enterprise storage, direct liquid cooling solutions, CDU, chill door, water tower, high-speed data switch and networking, Super Micro Data Center Management software, and full lifecycle services. This turnkey ecosystem enable customers to build and scale AI data center in quarters rather than years, dramatically reducing TCO and accelerating time to online and time to revenue for customers. We are further elevating this value proposition with our new proactive service model, where our data center management software and field teams will automatically alert and be ready immediately to fix or maintain the failures unit, preventing reduction of computing power at the customer data center. As a new software with powerful management features and automatic service attached to our hardware builds, they deepen customer trust and drive long-term value. Our DCBBS is getting very powerful, and it will soon contribute a significant net income to our business. By early next quarter, more of those software features and service products will be online. On the operation side, we are complementing this high-value strategy by driving higher manufacturing yields through factory automation, design optimization, and our highly versatile building block architecture. At the same time, we remain very focused on logistics and inventory management, significantly reducing inventory reserve and expedite charge. Together, these operational disciplines will help moderate quarter-to-quarter margin fluctuation driven by uneven customer and product mix, supporting our goal of consistent growing gross margins. Turning to our key product roadmap. Our system building block allows us to quickly optimize every major silicon platform. Through our long-term NVIDIA partnership, we are shipping volume SKU across the GB200 NVL72, HGX B200, NVIDIA B200 NVL4, and NVIDIA RTX 6000 Pro product lines while preparing first to market for Rubin, Vera Rubin NVL72, Rubin HGX, and Vera CPU, and other high-density Vera systems. With AMD, we launched complete new Helios product line and Instinct MI450 total solution alongside strong EPYC CPU, MI350, and Instinct MI355X momentum. Working with Intel, we brought PUZZLE Edge AI system to market and shipping GM6 Plus platform in volume. We also dedicated on developing product for the strong demand of Arm AGI CPU processor base, codename Phoenix architecture optimized for high performance per watt inferencing workloads, demonstrating our silicone partners&#x27; deep confidence in our engineering excellence. To support a massive demand, we continue to expand our physical footprint. In Silicon Valley, we recently announced our new 32-acre DCBBS campus, featuring advanced optical photonics networking lab and data center scale manufacturing, which brings our U.S.A. footprint to nearly 4 million square feet. Globally, our facilities in Taiwan, Malaysia, and the Netherlands are also ramping strongly to meet the demand, putting our total manufacturing capacity on track to exceed 6,000 racks per month, including more than 3,000 direct liquid cooling racks per month. Especially, most of our DLC rack production lines support the most dense densities 250 KW rack platforms. Before I close, a quick update on our capital structure. Following our $5.6 billion financial in June, our balance sheet fully supports our component supply and business needs. Thank you to our strong cash position and more favorable customer and product mix. We currently have no plan to utilize our ATM program, which we initiated a few months ago. At the same time, we remain focused on building financial efficiency. Within all of this operational and product advancement, I want to emphasize that our growth momentum is accelerating where it matters most. By expanding hundreds of new enterprise customers and other customers and leading the transition into agentic and specialized AI workloads, Super Micro has become a fundamental architect of today&#x27;s AI backbone. Our DCBBS total solution, spanning CPU and GPU, compute, storage, energy, and 1.6T high-speed switch, upcoming optical networking, and our management software suite, including SCM, SuperCloud Composer, SVM, Supermicro Data Center Management and SOM, Supermicro Orchestration Manager, delivers the complete one-stop shop experience that modern enterprise, Neocloud, and any other data center customer needs. Looking to fiscal year 2027, our momentum gives us strong confidence to target our revenue in the range of $65 billion-$72 billion, as we are in the process of historic infrastructure build-out. We are balancing top-line expansion with bottom-line profitability by focusing on growing enterprise customer base, customer mix, DCBBS solutions, and operational discipline. We are shaping the future of AI technology while delivering true technology value to our customers. I am very confident that fiscal 2027 will be our strong and fastest growth year again. Thank you, and I will now turn the call to David.
+
+David Weigand: Thank you, Charles. We are pleased to report record fiscal year 2026 revenue of $39.1 billion, up 78% over fiscal year 2025 revenues and $22 billion in record non-GAAP, fully diluted EPS of $3.63, up 76% over fiscal year 2025 EPS of $2.06. Our fiscal year 2026 ending backlog was at a record level, with over $60 billion in new orders received during Q4 fiscal year 2026, which we expect to fulfill over the coming quarters. Non-GAAP gross margins for fiscal year 2026 were 10.9% versus 11.2% in fiscal year 2025. Our fiscal year 2026 non-GAAP operating margins expanded to 8.1% from 7.1% in fiscal year 2025. Our customer base is diversifying, and we had nine customers in fiscal year 2026 with revenues greater than $1 billion each versus four such customers in fiscal year 2025. Turning to fiscal Q4, fiscal year 2026 results, we achieved revenue of $11.1 billion, up 93% year-over-year and up 9% quarter-over-quarter. Revenue was near the low end of our guidance range of $11 billion-$12.5 billion due to delays in customer readiness, and we anticipate this revenue to be recognized in subsequent quarters. Our AI solutions contributed approximately 60% of total revenue in Q4 versus over 80% in Q3 due to the timing of some large AI project ramps. Based on our backlog, we believe greater than 80% of revenues will be AI-related solutions going forward. During Q4, enterprise and channel revenue was $5.6 billion, representing 50% of total revenue, compared with 28% in the prior quarter. Revenue in this segment increased 172% year-over-year and 98% quarter-over-quarter. During Q4, we saw a pickup in demand from enterprise and channel customers, which were upgrading their compute, storage, and network infrastructure with more efficient CPU platforms. OEM appliance and large data center revenue was $5.5 billion, also representing 50% of total revenue, compared with 72% in the prior quarter. Revenue in this segment increased 50% year-over-year and decreased 26% quarter-over-quarter. For fiscal year 2026, enterprise and channel revenue grew 39% and represented 31% of total revenue. The OEM appliance and large data center revenue grew 104% and represented 69% of total revenue. For fiscal year 2026, we had one large data center/CSP customer, which represented 28% of revenue. By geography, the U.S. represented 71% of Q4 revenue. Asia represented 11%, Europe represented 8%, and the rest of the world represented 10%. On a year-over-year basis, revenue in the U.S. grew 259%. Asia decreased 15%. Europe increased 4%, and the rest of the world increased 296%. On a quarter-over-quarter basis, revenue in the U.S. grew 12%, Asia decreased 13%, Europe increased 25%, and the rest of the world increased 1%. Q4 non-GAAP gross margin was 17.6% versus our guidance of 8.2%-8.4%. This was up from 10.1% in Q3. Gross margins improved by 750 basis points sequentially due to a better than anticipated customer and product mix, including the deferral of several contracts from Q4 fiscal year 2026 to Q1 fiscal year 2027, and perhaps the subsequent quarter. This favorable mix contributed approximately 75% of the gross margin improvement. Lower tariff costs and lower inventory reserves drove the remaining 25% of the gross margin improvement. Q4 GAAP operating expenses were $455 million, up 44% year-over-year and 16% quarter-over-quarter on a non-GAAP basis. On a non-GAAP basis, operating expenses were $357 million, which was up 49% year-over-year and 28% quarter-over-quarter. The sequential increases in both GAAP and non-GAAP operating expenses primarily reflected higher headcount related expenses and sales and marketing expenses. Non-GAAP operating margin was 14.3% in Q4, compared with 7.2% in Q3. Other income and expense for Q4 was a net expense of $19 million, consisting of $61 million in interest and other income, offset by $80 million in interest expense related to our convertible notes and revolving credit facilities. The Q4 tax provision was $290 million on a GAAP basis and $316 million on a non-GAAP basis. The Q4 GAAP tax rate was 19.7%, while the non-GAAP tax rate was 20.1%. For fiscal year 2026, the GAAP tax rate was 19.9%, compared with 12.9% in fiscal year 2025. The non-GAAP tax rate was 20.4%, compared with 15.4% in fiscal year 2025. Q4 GAAP diluted earnings per share was $1.62 compared with our guidance range of $0.53-$0.67. Non-GAAP diluted earnings per share was $1.70 compared with our guidance range of $0.65-$0.79. The results exceeded our guidance primarily due to higher gross margins. For fiscal year 2026, GAAP diluted earnings per share was $3.26 compared with $1.68 in fiscal year 2025. Non-GAAP diluted earnings per share was $3.63 compared with $2.06 in fiscal year 2025. The GAAP diluted share count increased sequentially from 692 million shares in Q3 to 705 million shares in Q4. The non-GAAP diluted share count increased from 709 million shares to 721 million shares over the same period. Cash provided by our operating activities in Q4 was $747 million, compared with cash used in operating activities of $6.6 billion in the prior quarter. For fiscal year 2026, cash used in operating activities was $6.8 billion, compared with cash provided by operating activities of $1.66 billion in fiscal year 2025. Q4 closing inventory was $12.9 billion, up from $11.1 billion at the end of Q3. CapEx totaled $28 million in Q4, resulting in free cash flow of $722 million. For fiscal year 2026, CapEx was $162 million, compared with $127 million in fiscal year 2025, as we invested in our expanding capacity globally. During the quarter, we completed public equity offerings raising $5.6 billion after offering expenses, comprising $1.4 billion of common stock and $4.2 billion of mandatory convertible preferred shares. The proceeds from these offerings will be used primarily to support increased working capital needed to support our new orders. At quarter end, cash and cash equivalents totaled $7.5 billion. Bank borrowings and convertible note debt totaled $8.7 billion, resulting in net debt of $1.2 billion, compared with net debt of $7.5 billion at the end of the prior quarter. Turning to the balance sheet and working capital metrics. The cash conversion cycle increased by 43 days from 106 days in Q3 to 149 days in Q4. Days of inventory increased by 13 days to 119 days from 106 days in the prior quarter as we built inventory in anticipation of higher revenues going into fiscal year 2027. Days sales outstanding decreased by 26 days to 59 days from 85 days in Q3 as we realized collections from some large customers. Days payables outstanding decreased by 56 days to 29 days versus 85 days in Q3 due to a significant reduction in our average days payables between Q3 and Q4 due to the completion of some large AI GPU projects and the timing of payments to suppliers. Going forward, we expect the cash conversion cycle to normalize based on terms that we have in our current backlog. Now turning to the outlook for Q1 fiscal year 2027. We expect net sales to be in the range of $14.5 billion-$15.5 billion. GAAP diluted net income per share to be between $0.89 and $0.98, and non-GAAP diluted net income per share to be between $1.01 and $1.10. Based on the expected customer and product mix, we expect gross margin to be in the range of 10.4%-10.8%. We successfully completed the issuance of $4.2 billion of mandatory convertible preferred shares in Q4. Due to that issuance, our GAAP and non-GAAP EPS is computed based on the two-class method, in which we allocated a portion of our net income for participating convertible preferred shares. This impacts our Q1 FY 2027 EPS guidance and should be considered in all EPS calculations going forward. Please see the earnings release tables for further details. GAAP operating expenses are expected to be approximately $453 million, including approximately $127 million in stock-based compensation expenses, which are excluded from non-GAAP operating expenses. The outlook for Q1 of fiscal year 2027 fully diluted GAAP earnings per share includes approximately $106 million in expected stock-based compensation expenses, net of tax effects of $32 million, which are excluded from non-GAAP diluted net income per common share. We expect other income and expense, including interest expense, to result in a net expense of approximately $45 million. The company&#x27;s projections for Q1 fiscal year 2027 GAAP and non-GAAP diluted net income per common share assume a GAAP tax rate of 20.1%, a non-GAAP tax rate of 20.5%, and a fully diluted share count of 745 million shares for GAAP and 761 million shares for non-GAAP. Capital expenditures for Q1 are expected to be in the range of $50 million-$60 million. For the full fiscal year 2027, we expect net sales to be in the range of $65 billion-$72 billion. Michael, we are ready for Q&amp;A now.
+
+Michael Staiger: Great. Jen?
+
+Operator: Thank you. We will now begin the question and answer session. Please limit yourself to one question and one follow-up. If you would like to ask a question, please press star one to raise your hand. To withdraw your question, press star one again. We ask that you pick up your handset when asking a question to allow for optimum sound quality. If you are muted locally, please remember to unmute your device. Please stand by while we compile the Q&amp;A roster. Your first question comes from the line of Ananda Baruah with Loop Capital. Your line is open. Please go ahead.
+
+Ananda Baruah: Yeah, guys. Thanks for taking the questions. I have two if I could. Congrats on the strong results and the ongoing improvement in profitability here. Let me start just with that. Charles, Dave, what is a good way to think about what FY 2027 gross margins can be? You benefited from mix in June. Sounds like you are absorbing some of that mix from deal pushout in September. It is still a nice improvement, apples to apples in gross margin guide. Can you walk us through how we should think about the puts and takes on the margins, mix, CPU, things like that? Number one, how should we think about what is useful estimate for gross margin FY 2027, and what may be the progression? Then I have a quick follow-up. Thanks.
+
+Charles Liang: Okay. Thank you for the question. Yes. We will be very carefully control of balance between revenue and profitability. As you know, high volume GPU margin usually much lower. CPU, storage, IoT, enterprise application, on the other hand, have a higher margin. We will try to balance between the two vertical. Especially last 12 months, we have continued to grow sales force in the enterprise and server application storage. So, looking forward, we will consistently growing our overall gross margin. Although we will still grow very aggressively, very faster than GPU, but we will focus much more than before on enterprise and CPU storage. Also, the DCBBS product line is getting mature. We are shipping more and more DCBBS hardware and also software service and some switch as well. So, the DCBBS will be our long-term, much better profit margin product line.
+
+Ananda Baruah: Just to clarify before my second question, Charles, I believe I heard you say you anticipate margins to improve from September quarter levels, given the factors that you just mentioned. Did I hear you correctly there?
+
+Charles Liang: September? Which is September?
+
+David Weigand: Yeah. We guided to $10.4 billion-$10.8 billion for September, and we&#x27;re doing everything we can, as Charles mentioned, to find the best margins that we can.
+
+Ananda Baruah: Okay, that&#x27;s great. The follow-up is, maybe just to dovetail off of Charles&#x27; CPU remarks. Sounds like you had 80% of revenue as AI in your Q3, 60% in Q4, looking for 80% again in Q1. Charles talked about taking on more CPU servers, storage, and networking. What is a useful way to think about what that sort of 20% that&#x27;s not AI, what is that? If I could just squeeze in quickly, any update on the board investigation? The board inquiry. I assume it&#x27;s coming close to completion, but any update there would be great, too. That&#x27;s it for me. Thanks.
+
+Charles Liang: Yeah. It depends on customer mix, and when large data center orders a lot, for sure, AI percentage will be higher. When David says 80% will be AI, I believe that including two marked segments. One is traditional AI, the other one is application AI, agentic AI, or edge AI. So, the pure AI will be about 60%-70%, while another 10%-20% AI will be CPU-based AI or agentic AI, edge AI. The other 20% will be pure traditional service storage, IoT. Altogether, 100%.
+
+David Weigand: As to your second question, Ananda, we expect to provide an update shortly, and that&#x27;s all we can share on this call.
+
+Ananda Baruah: Thanks so much, guys. Really appreciate it.
+
+Operator: Your next question comes from the line of Joseph Cardoso with J.P. Morgan. Your line is open. Please go ahead.
+
+Speaker 6: Hi. Thank you for taking my question. This is MP on for Joseph Cardoso. For my first question, just wanted to double-click on your robust orders, which you saw during the quarter. You mentioned $60 billion plus orders. Maybe anything in terms of customer concentration within that order growth which you saw, as well as any more incremental color in terms of what really was the driver behind such a robust uptick in orders there. I have follow-up.
+
+Charles Liang: Yeah. Around $60 billion, I would like to say 70% are pure AI. The other 30% is either CPU or CPU-based AI, or end of edge AI application. Overall, I believe our profit margin mix will be getting better.
+
+Speaker 6: Okay. Got it. For my follow-up, just wanted to ask in terms of, you mentioned that you achieved some success in terms of customer diversification, where you have, I think, nine customers which are $1 billion plus during FY 2026. Anything in terms of the nature of those customers, maybe in terms of Neocloud versus enterprises versus sovereign AI customers? Any more incremental color there will be helpful. Thank you.
+
+David Weigand: Yeah. We have a lot of emerging Neoclouds and CSPs and some enterprise customers that were in that mix that we mentioned.
+
+Charles Liang: Yeah. The vision is CPU-based AI, for example. NVIDIA now also have a Vera CPU-based AI. That is from NVIDIA. AMD CPU-based AI, Arm-based, and Intel-based. So now AI is kind of a majority still GPU-based, but still, the CPU-based AI is also growing quickly, especially for agentic AI application.
+
+Speaker 6: Got it. Thank you.
+
+Operator: Your next question comes from the line of Asiya Merchant with Citi. Your line is open. Please go ahead.
+
+Asiya Merchant: Great. Thanks for taking my question here. Two, if I may. One of them was just, was there any change in buying patterns specifically for the large DC and CSP customers? I understand that there was a shipment delay into 1Q. From what I understand, the guide incorporates that the shipment from 4Q would be shipped into fiscal 1Q. Are you sensing any change in the buying patterns from these large data center CSP customers that you&#x27;re predominant in? Because there seems to be some investor concern that maybe these customers are going more directly to ODMs than they have been typically to the likes of Super Micro. I have a quick follow-up.
+
+Charles Liang: Okay. Yeah. For sure. Large data center always have power readiness, data center readiness concern, especially liquid cooling. Our customer base overall have a similar concern as well. Still, basically now order a shipment for September quarter, December quarter have been quite strong. Super Micro&#x27;s business model is a bit special. Indeed, quite special. We have an OEM business, but we also cover ODM business. We have lots of large data center customer now, especially a kind of Neocloud. At the same time, we are growing very aggressively for enterprise server, traditional server and storage. Overall, we are kind of, again, both ODM and OEM. We will continue to grow in both ways.
+
+Asiya Merchant: Okay, thank you. For my follow-up, the liquid cool data centers, are you able to provide what percentage of revenues those are? If you can give any further details on verticals between enterprise versus these large data center/CSP customers that you have for the liquid cool data centers. Thank you.
+
+Charles Liang: As you know, we are one of the very early liquid cooling technology leaders. 2024, for example, we ship, I guess, 80%-plus liquid cooling to the market. Now more and more platforms are liquid cooling ready, including GPU liquid cooling and CPU liquid cooling, like Vera, Rubin, and even Vera. Vera is CPU based. Lots of our Vera CPU based will be liquid cooling as well. Some AMD Intel CPU also liquid cooling. So overall, liquid cooling will continue to grow quickly, and very soon will dominate the data center business, I believe.
+
+Asiya Merchant: Thank you.
+
+Operator: Your next question comes from the line of Katherine Murphy with Goldman Sachs. Your line is open. Please go ahead.
+
+Katherine Murphy: Thank you very much. Charles, you noted that you are making investments into the sales force to address the enterprise opportunity specifically. Can you talk about the progress that you have made here and what further investments need to be made in both go-to market and in the product features and capabilities of Super Micro&#x27;s portfolio in order to better address this opportunity, and if this run rate OpEx level is the right way to think about the full year? Thank you very much.
+
+Charles Liang: Hey, can you start it?
+
+David Weigand: Sure. I will address the question on the operating expenses. There are certainly some expenses that we expect to go up and others that we expect to come down. We think that the levels that we have are at the proper level. If you look at our historical growth rate in operating expenses, it is less than half of our revenue growth rate.
+
+Charles Liang: Yeah. As a technology company, our investment in the new technology continues to be very aggressive. For example, the high- speed switch, the optical technology. Overall, our data center total solution, with our DCBBS as a centric kind of focus, will be continuing very strong.
+
+Katherine Murphy: Thank you. Could you talk more about the sales force and how you are engaging with this expanded enterprise customer set, understanding that this is a broader opportunity than the types of engagements that Super Micro may have had in the past?
+
+Michael Staiger: Yeah. Hey, this is Michael Staiger. I just want to chime in on the sales force, and some of the sales force changes. You probably saw that we elevated a few of our individuals, Matt Thauberger as Chief Revenue Officer, Vik Malyala as Chief Business Officer. There&#x27;s been a focus on efficiency and aligning the sales force with a solution sale element to address the AI opportunity ahead, which is supportive of better margins. There&#x27;s definitive actions in place to make those improvements, and we&#x27;ll keep you posted as we go out through the year, as we expand and make those changes to address the market opportunity.
+
+Katherine Murphy: Thank you, Mr. Staiger.
+
+Charles Liang: As a technology leading company, before we are mostly focused on engineering, production, customer service. Now we getting focused much more on the enterprise and growing our overall balance, especially enterprise, as you know. The profit margin is always better, right? We are growing our sales force aggressively now.
+
+Operator: Your next question comes from the line of Ruplu Bhattacharya with Bank of America. Your line is open. Please go ahead.
+
+Ruplu Bhattacharya: Hi. Thanks for taking my questions. David, given the pace of GPU platform transitions, how are you managing inventory risk around each new generation? What gives you the confidence that the record order backlog that you now have won&#x27;t result in significant inventory exposure if customer deployment schedules or platform configurations change? I am asking this because Super Micro has had some issues in the past, and I have a follow-up.
+
+David Weigand: Sure. I think everyone in our industry has to watch out for changes in technology. But what we&#x27;ve found was with prices rising so fast A lot of times now, some of the old inventory does get resold favorably. Nonetheless, as you point out, you don&#x27;t want to get caught having to hold that inventory. There is risk in that. So, what we do is we try to ensure as much as possible that we have non-cancellable POs, and we also try to match our procurement along with the shipment schedules as much as possible.
+
+Ruplu Bhattacharya: Okay. Thanks for that.
+
+Charles Liang: Other than that, most of our products are designed based on building block solution. Lots of our subsystems are compatible or optimized for different product lines or even different generations of products. That will help us a lot in maintaining inventory when the technology generation changes.
+
+Ruplu Bhattacharya: Okay. Thanks for the details there. As a follow-up, can I ask, the business is scaling towards $70 billion of annual revenue, right? How should we think about working capital intensity and operating cash conversion in FY 2027? I think Charles said something about this in his prepared remarks. I did not fully catch that. David, do you expect in FY 2027 the growth to be self-funded from operating cash flow? Or will the company need incremental external financing to support inventory and receivables beyond the rates that you had recently had? Thank you. Thanks for taking my questions.
+
+David Weigand: Sure, Ruplu. I think, as I mentioned in my prepared comments, that we do expect the cash conversion cycle to improve, and the reason for that is when we look at our backlog, we have improved terms, which will help us on our cash flow conversion. Therefore, we expect that this will allow us to carry a greater volume of business. We are going to do everything possible to utilize our balance sheet, which is much stronger. If you look at our current assets and our current liabilities, it is stronger than most companies that you will see out on the market. We expect to use the strength of our balance sheet, as well as our good customer base to help us fund our growth.
+
+Charles Liang: Yeah. Once we take between $65 billion to $72 billion, I guess our cash flow now is pretty enough. But if there are chances to grow much higher revenue, then we may need more cash flow. For example, $80 billion or beyond $80 billion. There are some possibilities like that, but we will carefully control.
+
+Ruplu Bhattacharya: Okay. Thank you for the details there.
+
+Charles Liang: Thank you.
+
+Operator: Your next question comes from the line of George Notter with Wolfe Research. Your line is open. Please go ahead.
+
+George Notter: Hi, guys. Thanks for the question. I wanted to ask if you are seeing any relief or shift in the AI pricing environment overall. Then just the balancing revenues and margins commentary, should we take that to mean that you guys are walking away from some low margin deals right now? Or how are you managing some of the proof point deals that you guys have done on the next generation racks in the past? Then I have a follow-up.
+
+Charles Liang: Yeah, that is why we forecast between $65 billion to $72 billion. We like to support as many customers as we can, but the business has to be healthy. The margin has to be at a decent, meet the minimum financial kind of demand.
+
+George Notter: Got it. Okay. Just to dive a little bit deeper in the traditional server and storage benefits right now, is a lot of that sort of standalone CPU demand? What is sort of like the attach rate or the sort of synergies with the AI side of the business look like? How are margins sort of apples-to-apples trending in that business? Thanks, guys.
+
+Charles Liang: Yeah. Very good question. Yes. In the last many years, we fully focused on GPU market, AI market. When company become bigger, yes, we circle back to focus on enterprise CPU-based market as well, including enterprise and kind of industrial PC, IoT, storage-based application. We are going to make our balance between the gross revenue and net profit become a much more healthy balance.
+
+David Weigand: I think, by the way, I will add to that, I think we did a reasonable job year-over-year because we grew our top line by 78%, and we grew our bottom line by almost the same amount. I think that shows on a year-over-year basis what goals we are after.
+
+Operator: Your next question comes from the line of Nehal Chokshi with Northland Capital Markets. Your line is open. Please go ahead.
+
+Nehal Chokshi: Yeah. Thank you. Congrats on amazing gross margin results. Charles, do you see the value add that Super Micro can add to NVIDIA ecosystem being different from the x86 ecosystem, somewhat implied by a discussion in the earnings deck around the Arm AGI CPU platform?
+
+Charles Liang: Yes. There are lots of chances we can add our value. For example, our DCBBS solution. They are all for customer. A complete data center build-out support. Not just GPU, CPU storage, but all the major components for data center. Other than that, lots of agentic AI application. We have lots of optimization. For example, Vera-based solution, Rubin, HGX-based, and lots of other workstation-based. We see still lots of room we can differentiate our platform from others.
+
+Nehal Chokshi: I guess what I am trying to drive at is that NVIDIA is designing full systems, and where you guys come in is helping end customers customize those full systems. But with the Arm AGI CPU platform, perhaps there is more full system design help that Supermicro can bring to the table relative to NVIDIA ecosystem.
+
+Charles Liang: Yes. For example, better time to market. Whenever the CPU, GPU available with our architecture, we are able to provide a better time to market and quality. Not just design quality, production quality, deployment quality, and service. We kind of work with customer for a whole data center deployment and putting data center to operation and maintain high availability. Make sure customer have a minimal failure system. We see indeed more and more customers appreciate our partnership. It&#x27;s not just buy and go. It&#x27;s a kind of a buy and work together.
+
+Nehal Chokshi: Okay, great. David, just really quickly, you mentioned that the backlog has improved terms with respect to cash conversion cycle. Is those improved terms because of customer mix? Or is it because you&#x27;re seeing a higher percentage of that backlog represent repeat orders, and repeat orders potentially have more favorable terms?
+
+David Weigand: Yeah. You broke up just a little bit, Nehal, but let me answer what I thought I heard you ask. That is, we really had a combination of two things. We had new customers come in, but we also had existing customers that we were already selling to. And really, we tightened the terms of those contracts. That&#x27;s what gives us a little better visibility into our cash conversion cycle.
+
+Nehal Chokshi: Great. That&#x27;s super helpful. Thank you, David.
+
+Operator: Your next question comes from the line of Brandon Nispel with KeyBanc Capital Markets. Your line is open. Please go ahead.
+
+Brandon Nispel: Hey, guys. Thanks for taking the questions. I wanted to ask about DCBBS. You had previously guided for that to be about 20% of gross profit for this year. Could you maybe update us on how that contributed to revenue and gross profit for this year, and how you are thinking about that for 2027? And I have a follow-up. Thanks.
+
+Charles Liang: Yeah. Thank you for the question. Yes, DCBBS is a big project. We provide all our data center hardware and also the software, management software and deployment, networking. Make sure customer have a highest availability and efficient maintenance. So, it is a kind of combination of all. So, for example, management software. Earlier next quarter, we will provide a proactive service package. That is the feature, the service to maintain customers&#x27; maximum availability. Make sure all the server they invest are working, instead of failure and waiting there, for example. So, we see a very big room to grow, including a kind of a switch, a high bandwidth switch and the whole networking design management tool. So, we see a big room to grow. 20% should be not far away.
+
+Brandon Nispel: Got it. Thanks, Charles. David, unpacking your comments around gross margins with 75% coming from mix and 25% coming from tariff and inventory write-downs. It is about $700 million for mix and $230 million from the other bucket, on my math. Within mix, I am curious, what did vendor rebates look like this quarter? And within tariffs, did you book a tariff rebate? Thanks.
+
+David Weigand: Yeah, that&#x27;s a great question. Let me say, we did not book a tariff rebate in our numbers. We are actively pursuing refunds, but we did not take a benefit for those until we see them. I think the rest of the industry is expecting that the tariffs may go back up. Maybe not be in the same fashion, but they may go back up. So, that&#x27;s why we still look at this as perhaps a one-time benefit. But time will tell. But as to rebates, your question about rebates, we did have, I think a little bit higher rebates because we had a different mix of business, more rebate-laden this past quarter.
+
+Brandon Nispel: Got it. I appreciate the color. If I could do one more, on the gross margin guidance, I think it&#x27;s 10.6% for the first quarter. If we were to normalize that for tariffs and inventory write-downs, how do you see that from a year-over-year standpoint? I know from a reported basis it&#x27;s up, but last year you definitely had more tariffs in the numbers and definitely more inventory write-downs that hurt those results. So, I was wondering if you could sort of help us from a normalized year-over-year perspective in the first quarter.
+
+David Weigand: Yeah. So, my comparisons were more quarter to quarter, where we came down a lot on tariffs and on excess and obsolete inventory. Year over year, I think the same things are going to hold true with tariffs coming down a lot in this quarter with the suspension of the IEEPA tariffs. I think there&#x27;s no question that we had good results on our E&amp;O this quarter. So that was what we would consider a non-recurring event.
+
+Brandon Nispel: Understood. Appreciate you taking the questions.
+
+Operator: Your final question comes from the line of Victor Chiu with Raymond James. Your line is open. Please go ahead.
+
+Victor Chiu: Hi, guys. Thank you. I wanted to circle back on one of Charles&#x27; previous comments. Can you just provide some color around how much of your backlog and end demand are being impacted by the shift towards agentic and inference workloads from trading workloads? Are you observing this inflection right now in your results? How does the inflection impact the mix of shipments between CPUs and GPUs in the medium term and going forward?
+
+Charles Liang: Yeah. It&#x27;s basically a complicated mix. I would have to say still 70 something percent GPU. Maybe high 20% CPU. But still, some GPU now is agentic GPU or kind of agent GPU. So, it&#x27;s kind of, in term of profit margin, the edge GPU is between traditional GPU and CPU. So, it&#x27;s a complicated combination. But overall, with our DCBBS is growing quickly. So, I believe we should be able to maintain the profit margin we plan for.
+
+Victor Chiu: I got it. Are you seeing a shift at all? Any changes in this? Yeah, I understand the mix that you&#x27;re alluding to, but how does that compare to maybe a year ago, in terms of the workloads influencing that?
+
+Charles Liang: Yeah. Long-term GPU percentage will continue to grow, I believe. But again, lots of GPU will use in application, agentic AI, enterprise AI. Overall GPU market, I believe, will be not just big, but also get into every vertical. That is what we believe at this moment.
+
+Victor Chiu: Great. Thank you very much.
+
+Operator: We have reached the end of the Q&amp;A session. This concludes today&#x27;s call. Thank you for attending. You may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — SMCI 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2022','FY2023','FY2024','FY2025','FY2026'];
+const QS=['25.6월','25.9월','25.12월','26.3월','26.6월'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[5196,7123,14989,21972,39063]},
+    {name:'영업이익',color:PAL[1],data:[335,761,1211,1253,2770]},
+    {name:'순이익',color:PAL[4],data:[285,640,1153,1049,2196]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[15.4,18.0,13.8,11.1,10.8]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[15.4,18.0,13.8,11.1,10.8]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[6.5,10.7,8.1,5.7,7.1]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[5757,5018,12682,10243,11120]},
+    {name:'영업이익',color:PAL[1],data:[228,182,474,626,1488]},
+    {name:'순이익',color:PAL[4],data:[195,168,401,483,1122]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[9.5,9.3,6.3,9.9,17.5]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[9.5,9.3,6.3,9.9,17.5]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[4.0,3.6,3.7,6.1,13.4]}
+  ]});
+
+createToggleBarChart($('ch-seg'),{labels:['기업·채널','OEM·대형 데이터센터'],
+  legendId:'lg-seg',h:280,unit:'$M',
+  series:[
+    {name:'26.6월기 매출',color:PAL[0],unit:'$M',data:[5600,5500]}
+  ],
+  overlayLines:[{name:'직전 분기 대비',color:C.warn,unit:'%',data:[98,-26]}]});
+
+createToggleBarChart($('ch-region'),{labels:['미국','아시아','유럽','기타'],
+  legendId:'lg-region',h:290,unit:'%',
+  series:[
+    {name:'26.6월기 비중',color:PAL[0],unit:'%',data:[71,11,8,10]},
+    {name:'직전 분기 대비 증감',color:PAL[2],unit:'%',data:[12,-13,25,1]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['FY2025','FY2026','FY2027 하단','FY2027 상단'],
+  legendId:'lg-guide',h:300,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],unit:'$M',data:[21972,39063,65000,72000]}
+  ],
+  overlayLines:[{name:'비GAAP 매출총이익률',color:C.warn,unit:'%',data:[11.2,10.9,null,null]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='SMCI_FY26Q4_20260812_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  나이키 (NKE) FY2026 4분기 실적 리뷰 — 2026-06-25 컨퍼런스콜
+  · 스켈레톤_V0.html 복제본 · 빌더 빌드/build_nke.py
+  · 5월 결산. FY26Q4 = 2026년 3~5월, 분기종료 2026-05-31
+  · 매출총이익률 49.2% 는 IEEPA 관세 환급 9.86억달러(900bp)가 만든 값 — 제외 시 40.2%
+  · 주당순이익 0.72달러, 관세 이익 제외 시 0.20달러
+  · 중화권 −17% · 나이키 디지털 −12% · 도매 +1%
+  · 국내 연결 정정 — 화승엔터프라이즈는 아디다스 전용 벤더임
+════════════════════ -->
+<title>나이키 (NKE) FY2026 4분기 실적 리뷰 — 2026-06-25</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">나이키</span>
+  <span class="tb-code">NKE · 뉴욕증권거래소</span>
+  <span class="tb-price">매출 $109.7억</span>
+  <span class="tb-chg">보고 −1% · 환율 중립 −4%</span>
+  <span class="tb-badge">관세 환급 $9.86억 일회성</span>
+  <span class="tb-date">콜 <b>2026-06-25</b> · 분기종료 2026-05-31</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>나이키 (NKE) FY2026 4분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+스포츠 신발·의류 — <b>선주문과 매입 계획</b> 이 국내 신발·의류 OEM 가동률을 두 분기 앞서 정하는 회사 |
+실적 이벤트 리포트 | 콜 <b>2026-06-25</b> · 분기종료 <b>2026-05-31</b> |
+회계 <b>US GAAP</b> · 통화 <b>USD</b> · <b>5월 결산</b> |
+데이터: 컨퍼런스콜 전문 · stockanalysis 재무 집계
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 부정</span>
+    <span class="badge b-red">중화권 −17%</span>
+    <span class="badge b-amber">매출총이익률 49.2%는 관세 환급 효과</span>
+    <span class="badge b-red">전망 하향</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적 (FY26Q4 · 분기종료 2026-05-31 · US GAAP)</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출액 $109.72억</b> (<span class="dn">−2.7%</span> 전분기 대비,
+            <span class="dn">−1.1%</span> 전년 대비) — 회사 보고 <b>−1%</b>,
+            환율 중립 <b>−4%</b>. 컨센서스는 확보하지 못했음</li>
+        <li><b>매출총이익률 49.2%</b> (<span class="up">+8.9%p</span> 전년 대비) —
+            <b>관세 환급 900bp 를 빼면 40.2%</b> 로 전년 대비 <span class="dn">−0.1%p</span></li>
+        <li><b>주당순이익 $0.72</b> — <b>관세 환급을 빼면 $0.20</b>.
+            전년 동기 $0.14 였음</li>
+        <li><b>영업이익 $13.92억</b>, 영업이익률 <b>12.7%</b> —
+            같은 일회성 이익이 그대로 들어 있는 값임</li>
+        <li><b>가이던스: 하향</b> — FY27 1분기 매출을 <b>한 자릿수 초반~중반 감소</b> 로 봄
+            (직전 세 분기 누적 전망은 <b>한 자릿수 초반 감소</b> 였음).
+            대신 매출총이익률 확대 시점을 <b>2분기에서 1분기로</b> 앞당겼음</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>이번 분기 이익의 대부분이 일회성임</b> — IEEPA 추가 관세 청구액의
+            회수가 「개연성 있음」이 되면서 <b>$9.86억</b> 이 한꺼번에 인식됐음.
+            분기 말까지 실제로 받은 현금은 <b>$3억 남짓</b> 이고 나머지는 매출채권임.
+            영업의 힘이 좋아진 것이 아님</li>
+        <li><b>매출의 절반이 역성장 중임</b> — 스포츠웨어와 조던 스트리트웨어를 합치면
+            매출의 약 절반인데, 회사가 <b>이번 회계연도에도 계속 마이너스</b> 일 것으로 봤음.
+            퍼포먼스(러닝·축구)만 한 자릿수 중반으로 늘고 있음</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">매출액</div><div class="kpi-val">$109.7억</div><div class="kpi-sub"><span class="dn">전년 대비 −1%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">매출총이익률</div><div class="kpi-val">49.2%</div><div class="kpi-sub">관세 제외 40.2%</div></div>
+    <div class="kpi"><div class="kpi-lab">주당순이익</div><div class="kpi-val">$0.72</div><div class="kpi-sub">관세 제외 $0.20</div></div>
+    <div class="kpi"><div class="kpi-lab">중화권 매출</div><div class="kpi-val">−17%</div><div class="kpi-sub"><span class="dn">도매 −19%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">나이키 디지털</div><div class="kpi-val">−12%</div><div class="kpi-sub"><span class="dn">다이렉트 −9%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">도매</div><div class="kpi-val">+1%</div><div class="kpi-sub"><span class="up">북미 +10%</span></div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — <b>겉으로 드러난 마진 개선은 관세 환급이 만든 것</b> 임.
+    이를 빼면 매출총이익률은 전년과 거의 같고 주당순이익은 $0.20 임.
+    실제로 움직인 것은 <b>매입을 조여 매출을 낮추고 마진을 지키는 쪽</b> 으로의 방향 전환임.</div>
+  <p class="note">회계기준은 <b>US GAAP 단일</b> 임 — 나이키는 별도 비회계기준(non-GAAP) 실적을 내지 않고,
+    「관세 환급 제외」 값만 회사가 함께 밝힘. <b>컨센서스 수치는 확보하지 못했음</b> —
+    상회·하회 판정을 하지 않았고 억지로 만들지 않았음.
+    ⚠ 회사가 밝힌 매출총이익률 <b>49.2%</b> 와 stockanalysis 집계 <b>50.1%</b> 가 다름.
+    본문 판정은 <b>회사 값</b> 을 쓰고, ②③ 시계열은 집계 값을 그대로 두었음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2022~2026)</h2>
+<p class="sub">US GAAP · <b>5월 결산</b>. FY2026 = 2025년 6월~2026년 5월.
+  나이키는 <b>수주잔고를 공시하지 않는 소비재</b> 이므로 수주·백로그 표를 두지 않았음.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="88.17599999999999" y="84.24800000000002" width="34.016" height="211.75199999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="79.24800000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">46,710</text><rect x="126.19199999999998" y="265.74" width="34.016" height="30.25999999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="260.74" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,675</text><rect x="164.20799999999997" y="268.5914666666667" width="34.016" height="27.40853333333331" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="263.5914666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,046</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="246.57600000000002" y="63.81626666666665" width="34.016" height="232.18373333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="58.81626666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">51,217</text><rect x="284.59200000000004" y="269.18533333333335" width="34.016" height="26.814666666666653" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="264.18533333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,915</text><rect x="322.608" y="273.016" width="34.016" height="22.98399999999998" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="268.016" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,070</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="404.976" y="63.15893333333335" width="34.016" height="232.84106666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="58.15893333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">51,362</text><rect x="442.992" y="265.38186666666667" width="34.016" height="30.618133333333333" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="260.38186666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,754</text><rect x="481.008" y="270.16" width="34.016" height="25.839999999999975" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="265.16" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,700</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="563.3760000000001" y="86.06586666666666" width="34.016" height="209.93413333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="81.06586666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">46,309</text><rect x="601.392" y="279.2176" width="34.016" height="16.782399999999996" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="274.2176" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,702</text><rect x="639.4080000000001" y="281.4072" width="34.016" height="14.592800000000011" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="276.4072" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,219</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><rect x="721.7760000000001" y="85.66239999999999" width="34.016" height="210.3376" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="80.66239999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">46,398</text><rect x="759.792" y="277.0416" width="34.016" height="18.958399999999983" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="272.0416" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,182</text><rect x="797.8080000000001" y="281.9104" width="34.016" height="14.089600000000019" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="276.9104" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,108</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="143.2,87.46666666666664 301.6,98.80000000000001 460,93.36000000000001 618.4000000000001,102.42666666666668 776.8000000000001,100.15999999999997" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="87.46666666666664" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="98.80000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="93.36000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="102.42666666666668" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="100.15999999999997" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><polyline points="66,78.13333333333333 262,87.80000000000001 458,83.16 654,90.89333333333335 850,88.95999999999998" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="78.13333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="87.80000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="83.16" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="90.89333333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="88.95999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,200.70666666666665 262,211.53333333333333 458,204.96 654,225.06666666666666 850,221.2" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="200.70666666666665" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="211.53333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="204.96" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="225.06666666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="221.2" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,206.12 262,217.72 458,213.07999999999998 654,228.93333333333334 850,230.09333333333333" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="206.12" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="217.72" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="213.07999999999998" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="228.93333333333334" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="230.09333333333333" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>46,710</td><td>51,217</td><td>51,362</td><td>46,309</td><td>46,398</td></tr>
+<tr><td>영업이익 ($백만)</td><td>6,675</td><td>5,915</td><td>6,754</td><td>3,702</td><td>4,182</td></tr>
+<tr><td>순이익 ($백만)</td><td>6,046</td><td>5,070</td><td>5,700</td><td>3,219</td><td>3,108</td></tr>
+<tr><td>매출총이익률 (%)</td><td>46.0</td><td>43.5</td><td>44.7</td><td>42.7</td><td>43.2</td></tr>
+<tr><td>영업이익률 (%)</td><td>14.3</td><td>11.5</td><td>13.2</td><td>8.0</td><td>9.0</td></tr>
+<tr><td>순이익률 (%)</td><td>12.9</td><td>9.9</td><td>11.1</td><td>7.0</td><td>6.7</td></tr>
+<tr><td>주당순이익 ($)</td><td>3.75</td><td>3.23</td><td>3.73</td><td>2.16</td><td>2.10</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출은 FY2024 를 꼭짓점으로 두 해째 FY2022 수준에 머물러 있음</b>.
+  같은 기간 영업이익은 <b>$67.5억 → 41.8억</b> 으로 줄어, 매출보다 이익이 훨씬 크게 깎였음.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.
+  ⚠ <b>FY2026 매출총이익률은 회사 발표가 42.9%</b> 이고 집계는 43.2% 임 — 산정 범위가 다름.
+  ⚠ FY2026 값에는 <b>IEEPA 관세 환급 210bp</b> 가 들어 있음. 회사 기준으로 그것을 빼면 <b>40.8%</b> 임.
+  ⚠ FY2026 주당순이익 2.10달러도 같은 이익을 뺀 회사 값은 <b>1.58달러</b> 임.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (최근 6개 분기)</h2>
+<p class="sub">FY25 3분기부터 FY26 4분기까지. <b>회계연도가 5월에 끝나므로 FY26 4분기 = 2026년 3~5월</b> 임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 3Q</text><rect x="84.48" y="142.7416" width="27.679999999999996" height="153.2584" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="137.7416" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,269</text><rect x="116.16" y="285.2832" width="27.679999999999996" height="10.716799999999978" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="280.2832" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">788</text><rect x="147.84" y="285.2016" width="27.679999999999996" height="10.798400000000015" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="280.2016" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">794</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 4Q</text><rect x="216.48000000000002" y="145.0808" width="27.679999999999996" height="150.9192" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="140.0808" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,097</text><rect x="248.16000000000003" y="291.6344" width="27.679999999999996" height="4.365599999999972" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="286.6344" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">321</text><rect x="279.84000000000003" y="293.1304" width="27.679999999999996" height="2.8695999999999913" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="288.1304" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">211</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 1Q</text><rect x="348.48" y="136.608" width="27.679999999999996" height="159.392" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="131.608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,720</text><rect x="380.16" y="283.3928" width="27.679999999999996" height="12.607199999999978" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="278.3928" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">927</text><rect x="411.84000000000003" y="286.1128" width="27.679999999999996" height="9.887200000000007" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="281.1128" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">727</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 2Q</text><rect x="480.48" y="126.99280000000002" width="27.679999999999996" height="169.00719999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="121.99280000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,427</text><rect x="512.1600000000001" y="282.3184" width="27.679999999999996" height="13.681600000000003" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="277.3184" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,006</text><rect x="543.84" y="285.2288" width="27.679999999999996" height="10.771200000000022" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="280.2288" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">792</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 3Q</text><rect x="612.48" y="142.6056" width="27.679999999999996" height="153.3944" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="137.6056" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,279</text><rect x="644.16" y="285.3512" width="27.679999999999996" height="10.648799999999994" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="280.3512" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">783</text><rect x="675.84" y="288.928" width="27.679999999999996" height="7.072000000000003" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="283.928" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">520</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 4Q</text><rect x="744.48" y="146.7808" width="27.679999999999996" height="149.2192" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="141.7808" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,972</text><rect x="776.16" y="277.0688" width="27.679999999999996" height="18.93119999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="272.0688" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,392</text><rect x="807.84" y="281.4616" width="27.679999999999996" height="14.538400000000024" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="276.4616" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,069</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="130,107.86666666666667 262,113.30666666666667 394,104.69333333333333 526,111.94666666666669 658,112.39999999999998 790,68.87999999999997" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="107.86666666666667" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="113.30666666666667" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="104.69333333333333" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="111.94666666666669" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="112.39999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="68.87999999999997" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 3Q</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 4Q</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 1Q</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 2Q</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 3Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 4Q</text><polyline points="66,95.53333333333333 222.8,100.17333333333335 379.6,92.82666666666665 536.4000000000001,99.01333333333335 693.2,99.39999999999998 850,62.27999999999997" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="95.53333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="100.17333333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="92.82666666666665" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="99.01333333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="99.39999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="62.27999999999997" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,228.93333333333334 222.8,244.78666666666666 379.6,225.45333333333332 536.4000000000001,224.68 693.2,229.32 850,206.89333333333335" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="228.93333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="244.78666666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="225.45333333333332" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="224.68" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="229.32" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="206.89333333333335" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,228.93333333333334 222.8,248.65333333333334 379.6,232.02666666666667 536.4000000000001,231.25333333333333 693.2,238.21333333333334 850,218.49333333333334" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="228.93333333333334" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="248.65333333333334" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="232.02666666666667" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="231.25333333333333" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="238.21333333333334" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="218.49333333333334" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY25 3Q</th><th>FY25 4Q</th><th>FY26 1Q</th><th>FY26 2Q</th><th>FY26 3Q</th><th>FY26 4Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>11,269</td><td>11,097</td><td>11,720</td><td>12,427</td><td>11,279</td><td><b>10,972</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>788</td><td>321</td><td>927</td><td>1,006</td><td>783</td><td><b>1,392</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>794</td><td>211</td><td>727</td><td>792</td><td>520</td><td><b>1,069</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>41.5</td><td>40.3</td><td>42.2</td><td>40.6</td><td>40.5</td><td><b>50.1</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>7.0</td><td>2.9</td><td>7.9</td><td>8.1</td><td>6.9</td><td><b>12.7</b></td></tr>
+<tr><td>주당순이익 ($)</td><td>0.54</td><td>0.14</td><td>0.49</td><td>0.53</td><td>0.35</td><td><b>0.72</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출은 6개 분기 가운데 가장 낮음</b>.
+  마지막 칸의 마진과 이익이 홀로 튀어 오른 것은 <b>관세 환급 $9.86억</b> 때문이며,
+  그것을 빼면 매출총이익률은 <b>40.2%</b> 로 앞의 세 분기와 같은 자리임.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계. ⚠ FY26 4분기 집계 매출총이익률 50.1% 는
+  <b>회사 발표 49.2%</b> 와 다름 — 산정 범위 차이임. 판정은 회사 값을 썼음.
+  ⚠ FY25 4분기의 영업이익 급감($3.21억)은 <b>「윈 나우」 초기 조치의 비용</b> 이 몰린 분기이기 때문임.</p>
+</div>
+</section>
+<section id="s-mix">
+<div class="card">
+<h2>🧩 매출 믹스 &amp; 부문 전망</h2>
+<p class="sub">지역과 채널이 서로 다른 방향을 보고 있음. <b>북미와 도매만 플러스</b> 임.</p>
+<div class="chart" id="ch-geo" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#252d3a" stroke-width="1"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="64" x2="856" y1="140" y2="140" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">북미</text><rect x="119" y="136.51999999999998" width="42" height="3.480000000000018" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="131.51999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.0</text><rect x="165" y="34.44" width="42" height="105.56" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="29.439999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">91</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">EMEA</text><rect x="317" y="140" width="42" height="6.960000000000008" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="159.96" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-6.0</text><rect x="363" y="140" width="42" height="9.280000000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="162.28" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-8.0</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">중화권</text><rect x="515" y="140" width="42" height="19.72" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="172.72" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-17</text><rect x="561" y="140" width="42" height="23.19999999999999" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="176.2" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-20</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">아시아태평양·중남미</text><rect x="713" y="140" width="42" height="1.1599999999999966" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="154.16" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-1.0</text><rect x="759" y="140" width="42" height="1.1599999999999966" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="154.16" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-1.0</text></svg></div><div class="legend" id="lg-geo" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출 증감</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>세전영업이익 증감</label></div>
+<p class="cap">FY26 4분기 지역별 매출 증감(보고 기준, 전년 대비 %).</p>
+
+<h3>채널별 증감</h3>
+<div class="chart" id="ch-chan" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#252d3a" stroke-width="1"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-20</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">-10</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">나이키 다이렉트</text><rect x="119" y="101.33333333333334" width="42" height="69.6" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="183.93333333333334" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-9.0</text><rect x="165" y="101.33333333333334" width="42" height="46.400000000000006" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="160.73333333333335" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-6.0</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">나이키 디지털</text><rect x="317" y="101.33333333333334" width="42" height="92.79999999999998" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="207.13333333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-12</text><rect x="363" y="101.33333333333334" width="42" height="38.66666666666666" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="153" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-5.0</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">나이키 매장</text><rect x="515" y="101.33333333333334" width="42" height="54.133333333333326" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="168.46666666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-7.0</text><rect x="561" y="101.33333333333334" width="42" height="54.133333333333326" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="168.46666666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-7.0</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">도매</text><rect x="713" y="93.60000000000002" width="42" height="7.73333333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="88.60000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1.0</text><rect x="759" y="24" width="42" height="77.33333333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="19" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text></svg></div><div class="legend" id="lg-chan" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>전사 증감</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>북미 증감</label></div>
+<p class="cap">FY26 4분기 채널별 매출 증감(보고 기준, 전년 대비 %).</p>
+
+<h3>지역별 실적 상세</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지역</th><th>매출</th><th>나이키 다이렉트</th><th>도매</th><th>세전영업이익</th></tr></thead>
+<tbody>
+<tr><td>북미</td><td class="up">+3%</td><td class="dn">−6%</td><td class="up"><b>+10%</b></td>
+  <td class="up">+91% <span style="color:var(--muted)">(관세 제외 −1%)</span></td></tr>
+<tr><td>EMEA</td><td class="dn">−6%</td><td class="dn">−16%</td><td class="dn">−1%</td><td class="dn">−8%</td></tr>
+<tr class="hl"><td>중화권</td><td class="dn"><b>−17%</b></td><td class="dn">−14%</td><td class="dn"><b>−19%</b></td><td class="dn">−20%</td></tr>
+<tr><td>아시아태평양·중남미</td><td class="dn">−1%</td><td class="dn">−3%</td><td class="up">+1%</td><td class="dn">−1%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>북미의 도매 +10% 가 이번 분기 유일한 힘</b> 임.
+  다만 회사는 그 가운데 상당 부분이 <b>반품·할인·취소가 줄어든 몫</b> 이고
+  실제 판매 투입을 10% 늘린 것이 아니라고 못 박았음.</p></div>
+
+<h3>부문·종목별 흐름</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>이번 분기</th><th class="rel">회사 발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>러닝</td><td class="up">두 자릿수 (5분기 연속)</td>
+  <td class="rel">다섯 분기에 걸쳐 러닝 사업에 <b>약 $10억</b> 을 더했고,
+    서유럽·북미 스테이트먼트 신발에서 <b>점유율 5%포인트</b> 를 얻었음</td></tr>
+<tr><td>세계 축구</td><td class="up">두 자릿수</td>
+  <td class="rel">월드컵 첫 주에 콘텐츠 <b>15억 회</b> 조회. 국가대표 유니폼을
+    2022년 같은 기간의 <b>2.5배</b> 로 팔았음</td></tr>
+<tr><td>퍼포먼스 전체</td><td class="up">한 자릿수 중반 (연간)</td>
+  <td class="rel">러닝·트레이닝·세계 축구에서 전년 대비 플러스의 소매 판매 신장률</td></tr>
+<tr class="hl"><td>스포츠웨어</td><td class="dn">두 자릿수 감소</td>
+  <td class="rel">소매 판매도 비슷한 폭으로 줄었음. FY2027 에도 마이너스로 보며
+    <b>하반기 개선</b> 을 기대. 하반기에 신발 신규 스타일 <b>열두 가지 이상</b> 투입</td></tr>
+<tr><td>조던 스트리트웨어</td><td class="dn">감소</td>
+  <td class="rel">스포츠웨어와 합쳐 <b>매출의 약 절반</b> 임. 회사가 「궤적을 바꾸는 것이
+    지속 가능한 매출 성장에 결정적」이라고 밝혔음</td></tr>
+<tr><td>클래식 신발 프랜차이즈</td><td class="dn">$20억 축소</td>
+  <td class="rel">FY2026 한 해 동안 시장에서 <b>$20억 넘게</b> 덜어냈음.
+    보고 기준 연간 매출이 전년과 나란한 것은 이 축소를 퍼포먼스가 메운 결과임</td></tr>
+<tr><td>컨버스</td><td class="dn">감소</td>
+  <td class="rel">척 테일러·잭 퍼셀에 집중. 샤이 길저스알렉산더가 나이키 농구로 옮기면서
+    컨버스는 라이프스타일에만 집중하게 됐음</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>출처</b>: 2026-06-25 컨퍼런스콜 준비발언. ⚠ 회사는
+  <b>스포츠와 스포츠웨어로 나눈 판매 소진을 따로 공개하지 않음</b> — 위 표의 부문 증감은
+  발언에 나온 표현을 그대로 옮긴 것이며 금액은 대부분 미공개임.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 · 주요 코멘트 + 주요 Q&amp;A</h2>
+<p class="sub">2026-06-25 · 발언자 엘리엇 힐(사장 겸 최고경영자) · 매트 프렌드(최고재무책임자).
+  <b>질의응답 7문항 전부</b> 를 실었음. 원문 전문은 부록에 있음.</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언 핵심)</h3>
+<div class="comment">
+  <div class="h">관세 환급 $9.86억 — 이번 분기 숫자를 뒤집은 일회성</div>
+  4분기에 <b>IEEPA 아래에서 낸 추가 관세 청구액의 회수가 「개연성 있음」</b> 이 됐다고 판단해
+  <b>$9.86억</b> 을 일회성 이익으로 인식했음. 이는 2026 회계연도 내내 매출원가에 비용으로
+  들어가 있던 관세를 상쇄함. 다만 <b>5월 31일까지 실제 받은 현금은 $3억 남짓</b> 이고
+  나머지는 <b>매출채권</b> 으로 남아 있음. 회사는 관세를 <b>앞으로도 이어질 변동성 큰 원가 부담</b>
+  으로 규정했고, 전망은 <b>추가 관세율이 7월 말까지 10%, 그 뒤 15%</b> 라는 가정에 근거함.
+</div>
+<div class="comment">
+  <div class="h">매출 $109.72억 — 4월 중순에 흐름이 꺾였음</div>
+  보고 기준 <b>−1%</b>, 환율 중립 기준 <b>−4%</b> 임. 회사는 <b>3월에 특히 북미에서 힘차게 출발했다가
+  4월 중순부터 소매 판매가 느려지는 것을 봤다</b> 고 밝혔음. 스포츠웨어가 두 자릿수로 줄었고
+  소매 판매도 비슷한 폭으로 줄었음. 매트 프렌드는 북미의 흔들림이
+  <b>휘발유 가격 변동과 상당히 연동</b> 돼 있다고 봤음.
+</div>
+<div class="comment">
+  <div class="h">매출총이익률 49.2% — 900bp 를 빼야 실제가 보임</div>
+  전년 대비 <b>890bp</b> 올랐으나 그 가운데 <b>900bp 가 관세 회수</b> 임.
+  빼면 <b>40.2%</b> 로 전년 대비 <b>−10bp</b> 이며, 회사가 앞서 제시한
+  <b>−25~75bp</b> 전망보다는 좋았음. 매트 프렌드는 개선의 가장 큰 요인으로
+  <b>북미의 할인 개선, 판매 관련 충당금 감소, 취소 감소</b> 를 들었고
+  FY2026 내내 <b>네 분기 연속</b> 마진이 전분기보다 좋아졌다고 밝혔음.
+</div>
+<div class="comment">
+  <div class="h">중화권 −17% — 재고를 두 자릿수로 덜어내는 국면</div>
+  나이키 디지털 <b>−25%</b>, 도매 <b>−19%</b>, 세전영업이익 <b>−20%</b> 임.
+  다만 <b>재고가 금액·수량 모두 두 자릿수로 줄었고</b> 평균 소매 할인율이 내려갔음.
+  상하이 하우스 오브 이노베이션은 두 자릿수로 성장했음.
+  매트 프렌드는 <b>「이 시장에서는 수익성이 매출보다 먼저 바닥을 칠 것」</b> 이라고 밝혔음.
+  중화권 지역 제품 창작 팀이 만든 물건은 <b>2027년 홀리데이</b> 에 나옴.
+</div>
+<div class="comment">
+  <div class="h">공급망 구조 개편 — 시설 수와 인력 규모를 함께 줄임</div>
+  FY2026 에 <b>거의 $4억의 퇴직 비용</b> 을 썼음. 3·4분기에
+  <b>운영 시설 수를 줄이고, 인력 규모를 바꾸고, 공장에서 매장까지 제품이 흐르는 방식을 바꿨음</b>.
+  회사는 그 비용이 FY2026 에 들어갔고 <b>마진 확대는 FY2027 에 나온다</b> 고 봤음.
+  약 <b>8,000명</b> 을 종목별 수직 팀(스포츠 오펜스)으로 옮겼음.
+</div>
+<div class="comment">
+  <div class="h">채널 방향 전환 — 디지털을 줄이고 도매를 되살림</div>
+  나이키 다이렉트 <b>−9%</b>(디지털 −12%, 매장 −7%)인 반면 도매는 <b>+1%</b>,
+  북미 도매는 <b>+10%</b> 임. 연간으로 도매 매출이 <b>4%</b> 늘었음.
+  EMEA 에서는 오프프라이스를 <b>50% 넘게</b> 줄여 <b>정상가 실현율을 15%포인트</b> 끌어올렸음.
+  <b>풋락커에서 매출과 소매 판매가 4년 만에 함께 플러스</b> 가 됐음.
+</div>
+<div class="comment">
+  <div class="h">FY2027 전망 — 매출을 낮추고 마진을 지키는 쪽으로</div>
+  직전에 준 세 분기 누적 전망(매출 한 자릿수 초반 감소·2분기 마진 전환·이익 전년 수준)에서
+  <b>이익 전망은 유지</b> 하되 구성을 바꿨음. 매출은 <b>한 자릿수 초반~중반 감소</b> 로 낮추고
+  매출총이익률 확대는 <b>1분기부터</b> 로 앞당겼음. 2분기는 1분기보다 더 느려질 것으로 보는데,
+  <b>전년 EMEA 디지털 판촉이 높았던 것</b> 과 <b>북미 도매 출하 시점</b> 이 겹쳐
+  몇 %포인트의 부담이 되기 때문임. <b>인베스터 데이는 11월 16~17일</b> 임.
+</div>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전 7문항)</h3>
+
+<div class="qa">
+<div class="q">Q1. 에이드리엔 이 (바클레이스) — 재고를 줄이고 정상가 판매에 집중하는데도 스포츠웨어의 정상가 판매 소진이 어렵다면, 퍼포먼스의 성공을 스포츠웨어로 옮기는 길은 무엇인가.</div>
+<div class="a">A1. <b>퍼포먼스가 후광을 만드는 구조에 걸었음</b>. 엘리엇 힐은 나이키를 패션 브랜드와 가르는 것이
+  스포츠 사업이며 그것이 스포츠웨어와 조던 양쪽에 후광을 드리운다고 답했음.
+  증거로 <b>러닝이 다섯 분기 동안 $10억 성장, 점유율 5%포인트 확보</b> 를 들었음.
+  스포츠웨어 쪽에서는 <b>FY2026 에 클래식 프랜차이즈 $20억을 시장에서 빼냈고</b>,
+  FY2027 하반기에 <b>신발 신규 스타일 열두 가지 이상</b> 을 내놓음.
+  <b>「창고로 돌아가 옛 복각 신발을 꺼내는 것이 아니다」</b> 라고 못 박았음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q2. 밥 드르불 (BTIG) — 나이키 마인드를 얼마나 빨리 키울 수 있는가. 앞으로 6~18개월 혁신 파이프라인에서 어디가 가장 기대되는가.</div>
+<div class="a">A2. <b>새 조직이 기획부터 만든 제품이 시장에 나오는 첫 시점은 2027년 봄임</b>.
+  그 전까지 나오는 것은 이전 체계에서 시작된 물건임.
+  이번 분기 페가수스 42(전장 밀폐형 줌 에어), 가을에 러닝 의류로 넘어가는 에어로핏,
+  보메로 플러스 2, ACG 래디컬 에어플로를 들었음.
+  나이키 마인드는 <b>2027년 봄에 슬라이드를 넘어</b> 확장함.
+  케이틀린 클라크 제품은 <b>2026년 홀리데이</b> 임.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q3. 매튜 보스 (JP모건) — 퍼포먼스와 스포츠웨어의 판매 소진 흐름은 어땠는가. 최적 구성은 무엇인가. 그리고 1분기 매출 감소와 2분기 추가 둔화의 요인은.</div>
+<div class="a">A3. <b>3월 강세 → 4월 중순 둔화 → 6월 월드컵 반등</b> 이라고 답했음.
+  최적 구성에 대해서는 <b>「소비자가 정하게 두겠다」</b> 며 목표치를 두지 않는다고 밝혔음.
+  매트 프렌드는 1분기와 4분기의 가장 큰 차이가 <b>환율이 더 이상 도움이 되지 않는 것</b> 이라고 했음.
+  2분기 둔화의 두 요인은 <b>전년 EMEA 디지털 판촉이 훨씬 높았던 것</b> 과
+  <b>전년 북미 도매의 시점 이례</b> 이며 합쳐 몇 %포인트의 부담임.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q4. 로레인 허친슨 (뱅크오브아메리카) — 중국 전략, 특히 소비자 직접 판매와 디지털 사업을 여기서부터 어떻게 보는가.</div>
+<div class="a">A4. <b>온라인과 오프라인을 함께 프리미엄으로 다시 자리매김하는 것</b> 이라고 답했음.
+  증거로 페가수스 42 를 <b>온라인만이 아니라 오프라인 2,000개 매장</b> 에서 판 것,
+  세계 축구 두 자릿수 성장을 들었음. 매트 프렌드는 <b>지난 두 분기의 과감한 판촉 축소</b> 로
+  디지털 정상가 실현율이 회복되고 있으며 <b>「수익성이 매출보다 먼저 바닥을 칠 것」</b>
+  이라고 밝혔음. 지역 제품 창작 팀의 결과물은 <b>2027년 홀리데이</b> 임.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q5. 마이클 비네티 (에버코어 ISI) — 도매 주문서가 어디에서 가장 큰 영향을 받았는가. 2027년 봄·여름 주문서를 소매업체들은 어떻게 보고 있는가.</div>
+<div class="a">A5. <b>지역별 주문서 내역은 밝히지 않았음</b>. 엘리엇 힐은 전망을 준 세 분기 구간에서
+  <b>이익은 전년 수준을 유지하되 구성이 바뀌었다</b> 는 답으로 갈음했고,
+  그 이유로 <b>더 약한 판매 소진과 거시 환경</b> 을 들었음.
+  매출은 <b>한 자릿수 초반~중반 감소</b>, 매출총이익률은 1분기부터 확대,
+  비용 절감 효과는 2분기부터라고 다시 밝혔음.
+  더 자세한 것은 <b>인베스터 데이로 미뤘음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q6. 아니샤 셔먼 (번스타인) — 회생의 어디쯤인가. FY2028 이 첫 정상 연도가 되는가. 그리고 영업 레버리지 말고 마진 전환의 요인은 무엇인가.</div>
+<div class="a">A6. <b>「윈 나우」를 이번 달력 연도 말에 마무리한다는 계획은 그대로임</b>.
+  엘리엇 힐은 문화 → 브랜드 → 제품 포트폴리오 → 국가·도시 실행의 순서로 밟아 왔다고 답했고,
+  <b>FY2028 이 정상 연도인지에 대해서는 답하지 않았음</b>. 매트 프렌드는 마진 요인으로
+  ① 북미의 할인·충당금·취소 감소 ② <b>제품 제조 단계의 공급망 원가 구조 개선</b>
+  (시설 수·인력 규모·물류 흐름) ③ 매입을 조여 만드는 정상가 중심 구성을 들었음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q7. 아이크 보루초 (웰스파고) — 다음 회계연도에 북미 도매가 줄어드는 분기가 있는가.</div>
+<div class="a">A7. <b>FY2027 2분기에 북미 비교 기준이 높다고 밝혔음</b>.
+  매트 프렌드는 4분기 북미 도매 <b>+10%</b> 가 <b>판매 투입을 10% 늘린 것이 아니라</b>
+  반품·판매 관련 충당금·할인·취소가 줄어든 몫이 상당하다고 못 박았음.
+  <b>풋락커에서 4년 만에 처음으로 매출과 소매 판매가 함께 플러스</b> 가 된 것을 근거로
+  북미가 회생을 앞장서 이끌고 있다고 봤음.</div>
+</div>
+
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>매입 축소</b> — 회사가 <b>「매입을 조이고 앞으로의 판매 투입을 줄이며 재고를 관리한다」</b> 고
+  밝혔음. 신발·의류 OEM 의 다음 두 분기 가동률이 여기서 정해짐.</li>
+<li><b>주문서 조정</b> — <b>「매주 판매 소진을 추적하며 앞으로의 주문에 필요한 조정을 한다」</b> 고 했음.
+  선주문 물량이 분기 안에서도 바뀔 수 있다는 뜻임.</li>
+<li><b>관세 제도</b> — 회사가 IEEPA 추가 관세를 <b>「앞으로도 이어질 변동성 큰 원가 부담」</b> 으로 규정하고
+  <b>7월 말까지 10%, 그 뒤 15%</b> 를 가정했음. 대미 수출 벤더의 원가에도 같은 제도가 걸림.</li>
+<li><b>스포츠웨어 신규 투입</b> — FY2027 하반기에 <b>신발 신규 스타일 열두 가지 이상</b> 이 들어감.
+  새 금형과 새 라인 배정이 필요한 물량임.</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">나이키의 <b>매입 계획</b> 이 국내 신발·의류 OEM 의 가동률을 정함.
+  다만 국내 상장사의 노출이 <b>흔히 알려진 것과 다름</b> — 5.2 에서 바로잡았음.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>신발 OEM — 부담</b>: 회사가 <b>매입을 조이고 판매 투입을 줄이며 재고를 관리한다</b> 고
+  명시했음. FY2027 매출 전망을 한 자릿수 초반 감소에서 <b>초반~중반 감소</b> 로 낮춘 것도
+  발주 물량이 더 줄어든다는 뜻임. 벤더 가동률에 <b>두 분기 시차</b> 로 넘어옴.</li>
+<li><b>다만 물량의 「질」 은 갈림</b>: 줄이는 쪽이 <b>클래식 신발 프랜차이즈</b>(FY2026 에만 $20억 축소)와
+  <b>스포츠웨어</b> 이고, 늘리는 쪽이 <b>러닝·축구 퍼포먼스</b> 임. 퍼포먼스 신발은 공정이 복잡해
+  단가가 높으므로 <b>물량은 줄어도 금액은 덜 줄어드는</b> 라인이 있음.</li>
+<li><b>의류 OEM — 중립</b>: 의류는 신발보다 회전이 빠르고 나이키 비중이 낮아
+  타격이 분산됨. 회사가 <b>에어로핏을 2026년 가을 러닝 의류로 확대</b> 한다고 밝힌 것은
+  기능성 소재 물량 쪽으로는 플러스 요인임.</li>
+<li><b>대미 수출 원가 — 부담(제도)</b>: 나이키가 IEEPA 추가 관세를 <b>7월 말까지 10%, 그 뒤 15%</b>
+  로 가정했음. 베트남·인도네시아에서 미국으로 보내는 국내 벤더의 물량도 같은 제도 아래 있음.
+  나이키가 받은 <b>$9.86억 환급</b> 은 수입자인 나이키의 것이지 벤더의 것이 아님.</li>
+<li><b>중화권 — 국내와 거의 무관</b>: 중화권 −17% 는 <b>재고 소진과 유통 재정비</b> 의 국면이며,
+  중국 생산 비중이 낮은 국내 벤더에는 직접 닿지 않음.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<p class="sub" style="font-size:12.5px">⚠ 아래 종목은 <b>나이키 자료에 직접 명시된 것이 아님</b> —
+  국내 보도·회사 자료로 관계를 확인한 뒤 실었음. 관계와 출처를 못 대는 종목은 넣지 않았음.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>출처</th></tr></thead>
+<tbody>
+<tr class="hl"><td>한세실업 (105630)</td><td><span class="badge b-amber">부담</span></td>
+  <td class="rel"><b>나이키가 주요 바이어인 의류 OEM</b> 임. 갭·언더아머·랄프로렌 등과 함께
+    나이키 물량을 받음. 관계 성격은 <b>직접 납품</b> 임.
+    나이키의 매입 축소는 발주 감소로 이어지나, <b>바이어가 분산돼 있어</b> 타격이 희석됨</td>
+  <td><a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=384509" target="_blank" rel="noopener">비즈니스포스트</a></td></tr>
+<tr class="hl"><td>태광실업 (비상장)</td><td><span class="badge b-amber">부담</span></td>
+  <td class="rel"><b>나이키 신발 4대 벤더의 하나</b>. 베트남에 신발 생산 자회사를 두고
+    연간 수천만 켤레를 나이키에 납품함. 관계 성격은 <b>직접 납품</b> 임.
+    ⚠ <b>비상장이라 매매 대상이 아님</b> — 국내 신발 OEM 업황을 읽는 기준으로만 씀</td>
+  <td><a href="https://www.insidevina.com/news/articleView.html?idxno=43931" target="_blank" rel="noopener">인사이드비나</a></td></tr>
+<tr class="hl"><td>창신INC (비상장)</td><td><span class="badge b-amber">부담</span></td>
+  <td class="rel"><b>나이키 신발 OEM 전업</b>. 해외 생산법인을 통해 나이키에만 공급하는
+    구조라 나이키 발주에 <b>가장 직접적으로</b> 걸림. ⚠ <b>비상장</b> 임</td>
+  <td><a href="https://www.intn.co.kr/news/articleView.html?idxno=2013712" target="_blank" rel="noopener">한국세정신문</a></td></tr>
+<tr><td>화승엔터프라이즈 (241590)</td><td><span class="badge b-gray">연결 없음 · 정정</span></td>
+  <td class="rel">⚠ <b>나이키 벤더로 잘못 알려져 있으나 아디다스 전용 벤더</b> 임.
+    베트남 신발 생산이 <b>100% 아디다스 물량</b> 이므로 <b>이번 나이키 신발 실적으로 읽을 수 없음</b>.
+    이 종목은 아디다스 리포트에서 다뤄야 함.
+    ⚠ 다만 <b>그룹이 유니팍스를 통해 나이키·언더아머 모자 OEM</b> 을 하므로
+    <b>완전 무관은 아님</b> — 신발 물량과는 별개의 작은 통로임</td>
+  <td><a href="https://www.hwaseunggroup.com/kor/sub02/sub05.php" target="_blank" rel="noopener">화승그룹 사업소개</a> ·
+    <a href="https://www.insidevina.com/news/articleView.html?idxno=43931" target="_blank" rel="noopener">인사이드비나</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ <b>거론하지 않은 것</b>: 영원무역·국동 등 다른 의류 OEM 은
+  나이키와의 직접 납품 관계를 확인하지 못해 넣지 않았음.
+  ⚠ 나이키 자료에 <b>국내 기업 이름은 한 번도 나오지 않음</b> — 위 관계는 국내 보도와
+  각사 자료로 확인한 것이며, 실제 물량 비중은 각사 사업보고서로 따로 확인해야 함.
+  ⚠ <b>국내 신발 OEM 업황의 축은 비상장 두 곳(태광실업·창신INC)에 있음</b> —
+  나이키 실적을 국내 상장 종목으로 직접 옮겨 읽을 수 있는 통로가 좁다는 뜻임.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 강도 판정 근거</th></tr></thead>
+<tbody>
+<tr><td>신발 OEM (베트남·인도네시아)</td><td>A. 전방 발주 축소</td><td>●●●</td>
+  <td class="rel">회사가 <b>매입 축소와 판매 투입 감소</b> 를 명시했고 매출 전망을 낮췄음.
+    다만 <b>국내 축이 비상장</b> 이라 상장 종목으로는 ● 수준으로 떨어짐</td></tr>
+<tr><td>의류 OEM</td><td>A. 전방 발주 축소</td><td>●●</td>
+  <td class="rel">한세실업이 나이키 물량을 받으나 <b>바이어가 분산</b> 돼 있어 볼륨 비례로 완만함</td></tr>
+<tr><td>기능성 소재·원단</td><td>B. 기술·사양 강도 상승</td><td>●●</td>
+  <td class="rel">에어로핏이 <b>2026년 가을 러닝 의류</b> 로 넘어가고 스포츠웨어에
+    <b>신발 신규 스타일 열두 가지 이상</b> 이 들어감. 좁지만 단가가 높은 물량임</td></tr>
+<tr><td>대미 수출 원가</td><td>C. 제도 변화(역방향)</td><td>●●</td>
+  <td class="rel">추가 관세 가정이 <b>10% → 15%</b> 임. 원가에 직접 얹히나
+    나이키가 받은 환급은 <b>수입자의 것</b> 이라 벤더에 돌아오지 않음</td></tr>
+<tr><td>스포츠 유통·리테일</td><td>A. 전방 발주 축소</td><td>●</td>
+  <td class="rel">나이키가 <b>전략에 맞지 않는 매장을 닫겠다</b> 고 밝혔음.
+    국내 유통 노출은 확인된 상장 종목이 없어 간접에 그침</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">엔진: A. 전방 발주(넓고 얕게) / B. 기술·사양 강도 상승(좁고 깊게) / C. 제도 변화.
+  <b>시차</b>: 신발 OEM 발주는 매장 판매에 <b>약 두 분기 선행</b> 하므로,
+  이번 분기의 매입 축소는 <b>2026년 4분기~2027년 1분기 가동률</b> 에 나타남.</p>
+<div class="note"><b>다음 분기 체크포인트</b>:
+  ① FY2027 1분기(2026년 6~8월) 실적에서 <b>매출총이익률이 실제로 플러스로 돌아섰는가</b> —
+  회사가 시점을 2분기에서 1분기로 앞당겼음.
+  ② <b>스포츠웨어가 하반기에 개선되는가</b> — 신발 신규 스타일 열두 가지의 초기 반응.
+  ③ <b>추가 관세율이 15%로 실제 올랐는가</b>, 그리고 벤더 단가 협상에 반영됐는가.</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">회사는 <b>분기별 매출·이익 수치를 주지 않고 방향만</b> 제시함.
+  아래는 콜에서 나온 표현을 그대로 옮긴 것임.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 3Q</text><rect x="109" y="125.27959999999999" width="42" height="130.7204" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="120.27959999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,269</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 4Q</text><rect x="241" y="127.2748" width="42" height="128.7252" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="122.2748" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,097</text><text x="394" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 1Q</text><rect x="373" y="120.048" width="42" height="135.952" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="115.048" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,720</text><text x="526" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 2Q</text><rect x="505" y="111.8468" width="42" height="144.1532" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="106.8468" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,427</text><text x="658" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 3Q</text><rect x="637" y="125.1636" width="42" height="130.8364" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="120.1636" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,279</text><text x="790" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 4Q</text><rect x="769" y="128.72480000000002" width="42" height="127.27519999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="123.72480000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,972</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>분기 매출</label></div>
+<p class="cap">최근 6개 분기 매출($백만)과 FY27 1분기 방향. 마지막 칸은 회사 표현을 옮긴 것으로 수치가 아님.</p>
+
+<h3>FY2027 전망 (회사 제시)</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>항목</th><th>직전 전망</th><th>이번 전망</th><th>방향</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출 (FY26 4Q~FY27 2Q 누적)</td><td>한 자릿수 초반 감소</td>
+  <td><b>한 자릿수 초반~중반 감소</b></td><td class="dn"><b>하향</b></td></tr>
+<tr class="hl"><td>매출총이익률 전환 시점</td><td>FY27 2분기</td><td><b>FY27 1분기</b></td>
+  <td class="up"><b>앞당김</b></td></tr>
+<tr><td>이익 (같은 구간)</td><td>전년 수준</td>
+  <td>전년 수준 <span style="color:var(--muted)">(관세 환급 제외 기준)</span></td><td>유지</td></tr>
+<tr><td>FY27 1분기 매출</td><td>—</td><td>한 자릿수 초반~중반 감소</td><td class="dn">환율 도움 없음</td></tr>
+<tr><td>FY27 1분기 매출총이익률</td><td>—</td><td>소폭 플러스</td><td class="up">플러스 전환</td></tr>
+<tr><td>FY27 1분기 판매관리비</td><td>—</td><td>금액 전년 수준</td>
+  <td>영업 간접비 감소 · 수요 창출비 한 자릿수 후반 증가</td></tr>
+<tr><td>FY27 연간 세율</td><td>—</td><td>20% 대 초반</td><td>—</td></tr>
+<tr><td>추가 관세율 가정</td><td>10% → 15%</td><td><b>7월 말까지 10%, 그 뒤 15%</b></td><td>유지</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>회사 발언 원문의 뉘앙스</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>구성이 바뀌었다는 점을 두 번 강조했음</b> — 이익 전망은 그대로 두되
+  「매출은 낮아지지만 매출총이익률은 높아진다」고 밝혔음.
+  <b>매출을 포기하고 마진을 지키는 선택</b> 임을 회사 스스로 말한 것임.</li>
+<li><b>거시 환경이 좋아질 것으로 보지 않는다고 못 박았음</b> —
+  「앞으로 6개월 동안 환경이 뚜렷이 좋아질 것으로 보지 않는다」는 문장이 들어갔음.
+  변동 요인으로 <b>관세 정책, 중동 혼란, 유가</b> 를 들었음.</li>
+<li><b>FY27 2분기가 이번 전망의 가장 약한 칸임</b> — 전년 EMEA 디지털 판촉과
+  북미 도매 출하 시점이 겹쳐 <b>몇 %포인트</b> 의 부담이 됨. 회사가 미리 짚었음.</li>
+<li><b>인베스터 데이 11월 16~17일</b> 로 다음 성장 전략을 미뤘음.
+  두 임원 모두 세부 질문을 이 자리로 넘겼음.</li>
+<li><b>최고재무책임자 교체</b> — 매트 프렌드가 18년 만에 물러남.
+  후임과 시점은 <b>콜에서 밝히지 않았음</b>.</li>
+</ul>
+<p class="note">⚠ <b>주주환원(자사주·배당) 언급이 콜에 없었음</b> — 지어내지 않고 그대로 둠.
+  ⚠ 회사는 <b>지역·채널별 전망을 주지 않음</b>. 위 표에 없는 항목은 회사가 제시하지 않은 것임.</p>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜 전문</b>: 2026-06-25 나이키 FY2026 4분기 실적 컨퍼런스콜.
+  stockanalysis <code>stocks/nke/transcripts/629525-q4-2026</code> 에서 화자별 전문을 받았음.
+  발언자는 폴 트루셀(기업재무 담당 부사장) · 엘리엇 힐(사장 겸 최고경영자) ·
+  매트 프렌드(최고재무책임자)이며 애널리스트 <b>7명</b> 이 질문했음</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>회사 IR</b>: <a href="https://investors.nike.com/" target="_blank" rel="noopener">investors.nike.com</a></li>
+<li><b>국내 밸류체인</b>:
+  <a href="https://www.insidevina.com/news/articleView.html?idxno=43931" target="_blank" rel="noopener">인사이드비나 — 베트남 신발 벤더 실적 비교</a> ·
+  <a href="https://www.intn.co.kr/news/articleView.html?idxno=2013712" target="_blank" rel="noopener">한국세정신문 — 창신INC 나이키 OEM</a> ·
+  <a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=384509" target="_blank" rel="noopener">비즈니스포스트 — 한세실업 바이어</a> ·
+  <a href="https://www.hwaseunggroup.com/kor/sub02/sub05.php" target="_blank" rel="noopener">화승그룹 — 스포츠패션 ODM 사업</a></li>
+<li><b>제약</b>:
+  ① <b>컨센서스 수치를 확보하지 못했음</b> — 매출·주당순이익의 시장 예상 대비 상회·하회를
+  판정하지 않았고 억지로 만들지 않았음.
+  ② <b>회사 발표 매출총이익률과 집계가 다름</b> — 4분기 49.2%(회사) 대 50.1%(집계),
+  연간 42.9%(회사) 대 43.2%(집계). 본문 판정은 회사 값을, ②③ 시계열은 집계 값을 썼음.
+  ③ <b>회사가 부문별 매출 금액을 공개하지 않음</b> — 스포츠웨어·조던·러닝의 증감은
+  발언에 나온 표현(두 자릿수·한 자릿수 중반 등)뿐이며 금액은 「확인 불가」임.
+  ④ <b>후임 최고재무책임자와 교체 시점을 밝히지 않았음</b>.
+  ⑤ <b>주주환원 언급이 콜에 없었음</b>.
+  ⑥ <b>관세 환급 $9.86억 가운데 $3억 남짓만 현금으로 회수됐음</b> —
+  나머지의 실제 회수 시점과 금액은 확인 불가임.
+  ⑦ 지역·채널별 전망을 회사가 주지 않아 ⑥에 담지 못했음.
+  ⑧ ⑤의 국내 종목은 <b>나이키 자료에 명시된 것이 아니라</b> 국내 보도로 확인한 관계임 —
+  물량 비중은 각사 사업보고서로 별도 확인이 필요함</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 컨퍼런스콜 전문</h2>
+<p class="sub">2026-06-25 통화의 <b>한국어 축어 전문</b>과 영문 원문을 나란히 실음. 준비발언과 질의응답 7문항을 모두 담았음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 나이키 (NIKE, Inc.) FY2026 4분기 실적 컨퍼런스콜 — 2026년 6월 25일 · 분기종료 2026년 5월 31일</p>
+<p>사회자: 안녕하십니까. 나이키의 2026 회계연도 4분기 컨퍼런스콜에 오신 것을 환영합니다. 오늘 보도자료를 함께 보실 분은 investors.nike.com 에서 찾으실 수 있습니다. 오늘 진행은 기업재무 담당 부사장 겸 재무담당인 폴 트루셀 님이 맡습니다. 폴 트루셀 님께 넘기겠습니다.</p>
+<p>폴 트루셀: 사회자님 고맙습니다. 여러분 안녕하십니까. 나이키의 2026 회계연도 4분기 실적을 논의하는 이 자리에 함께해 주셔서 고맙습니다. 오늘 통화에는 나이키 사장 겸 최고경영자 엘리엇 힐, 그리고 부사장 겸 최고재무책임자 매트 프렌드가 함께합니다. 시작하기 전에 말씀드립니다. 오늘 통화의 참석자는 현재의 예상에 근거한 미래 전망 발언을 하게 되며, 그 발언은 실제 결과가 크게 달라질 수 있는 위험과 불확실성의 영향을 받습니다. 그 위험과 불확실성은 나이키가 SEC 에 제출한 보고서에 자세히 적혀 있습니다. 또한 참석자가 비회계기준(non-GAAP) 재무 지표와 비공개 재무·통계 정보를 언급할 수 있습니다. 이에 상응하는 회계기준(GAAP) 지표와 정량적 조정표는 나이키의 실적 보도자료나 나이키 웹사이트 investors.nike.com 을 참고해 주십시오. 오늘 통화의 모든 성장률 비교는 별도 언급이 없는 한 전년 대비이며 환율 중립 기준입니다. 준비된 발언으로 시작한 뒤 질의응답을 열겠습니다. 되도록 많은 분이 질문하실 수 있도록, 처음 질문은 하나로 제한해 주시기를 부탁드립니다. 협조해 주셔서 고맙습니다. 이제 나이키 사장 겸 최고경영자 엘리엇 힐 님께 넘기겠습니다.</p>
+<p>엘리엇 힐: 폴, 고맙습니다. 저는 2026 회계연도에 우리 팀이 이뤄 낸 진전이 자랑스럽습니다. 이 해를 시작한 자리와 오늘 서 있는 자리를 견주어 보면, 우리가 회사의 훨씬 더 단단한 토대를 쌓고 있다는 것이 분명합니다. 「윈 나우(Win Now)」 우선순위를 통해 팀 문화, 혁신적인 제품, 브랜드의 힘, 그리고 우리가 각 나라와 도시에서 소비자를 어떻게 대하는가에 이르기까지 사업의 기본기를 끌어올리고 있습니다. 그 하나하나에서 구조적으로 뜻있는 개선을 만들고 있습니다. 윈 나우가 이 컴백을 가능하게 하고 있습니다. 중요한 것은, 그 덕분에 약 8,000명의 동료를 새 운영 모델인 「스포츠 오펜스(Sport Offense)」 아래 종목별 수직 팀으로 옮길 수 있었고, 동시에 공급망과 기술을 단순하게 만들고 속도를 높이는 뜻있는 조치를 취할 수 있었다는 점입니다.</p>
+<p>토대가 좋아지면서 스포츠 오펜스가 성과를 내기 시작하고 있습니다. 스포츠를 향한 새로워진 집념과 우리 선수의 성공이 브랜드에 에너지를 불어넣고, 이번 회계연도에 한 자릿수 중반으로 성장한 퍼포먼스 사업에 힘을 붙이고 있습니다. 전체적으로 결과가 아직 거기까지 이르지는 않았습니다. 우리가 가진 잠재력을 다 살리지 못하고 있다는 것을 압니다. 특히 나이키 스포츠웨어와 조던 스트리트웨어가 그렇습니다. 그쪽은 판매 소진이 여전히 어렵고, 그것이 지금의 할인과 앞으로의 주문서 양쪽에 영향을 주고 있습니다. 더 복잡해진 거시 환경에서 일하고 있고, 모든 지역에서 매장 방문과 재량 소비에 압력이 더해지는 것을 보고 있습니다.</p>
+<p>우리가 통제할 수 있는 것에 집중합니다. 각 스포츠를 제품·브랜드·마켓플레이스·운영에 걸쳐 하나로 모으고, 선수·소비자·파트너와의 연결을 깊게 하는 일입니다. 그 차원이 이어질 때 「나이키 곱셈 효과」가 생깁니다. 그것은 되풀이할 수 있고 오래갑니다. 그래서 저는 나이키를 바르게 짓고 있다고 확신합니다. 다음 분기를 위해서가 아니라 다음 10년을 위해서 말입니다. 기회는 포트폴리오의 모든 부분에서 한결같이 실행하는 데 있습니다. 여기서부터는 시즌마다 증명해야 합니다.</p>
+<p>2026 회계연도에 우리가 이룬 진전의 가장 뚜렷한 신호를 하나씩 짚겠습니다. 올해 마케팅과 소셜, 커뮤니케이션의 접점을 스포츠별 커뮤니티의 넓은 그물망으로 향하게 했습니다. 선수·창작자·스포츠 파트너로 이뤄진 두터운 포트폴리오를 통해서였습니다. 그 그물망을 타고 크고 작은 스포츠의 순간마다 에너지와 나이키다운 관점을 실어 날랐습니다. 스포츠로 진정성 있게 앞장설 때 소비자가 응답합니다. 그것을 내부 브랜드 조사와 외부 조사 양쪽에서 확인하고 있습니다. 이제 초점은 그 브랜드의 힘을 더 건강한 수요, 더 깨끗한 마켓플레이스, 지속 가능한 성장으로 옮기는 것입니다.</p>
+<p>더 넓은 제품 파이프라인에서도 같은 에너지가 보입니다. 나이키 러닝은 이제 다섯 분기 연속 두 자릿수 성장을 냈고, 그 기간에 러닝 사업에 약 10억 달러를 더했습니다. 2026 회계연도에 서유럽과 북미에서 스테이트먼트 신발 부문의 러닝 시장점유율을 5%포인트 늘렸습니다. 상위 다섯 개 브랜드 가운데 가장 큰 폭입니다.</p>
+<p>통합 마켓플레이스는 우리가 바꿔 가는 가장 중요한 영역의 하나입니다. 도매 관계를 다시 쌓고, 접점을 넓히고, 채널별로 어떻게 보이는지를 개선해 왔습니다. 이번 회계연도에 도매 매출은 4% 늘었고 북미의 두 자릿수 성장이 그것을 이끌었습니다. 또한 물리적 마켓플레이스에 크게 투자해 전 세계 도매 매장의 15,000곳이 넘는 공간을 새로 꾸몄습니다. 나이키 다이렉트에서도 그만큼 중요한 걸음을 뗐습니다. 퍼포먼스를 앞세우고 스포츠의 순간을 기리는 방식으로 이용자 경험을 끌어올리고 있으며, 나이키 디지털에서 할인을 줄이고 있습니다. 2026 회계연도에 150곳이 넘는 매장을 스포츠 중심 경험으로 새로 꾸몄습니다. 앞으로도 매장 구성을 계속 다시 나누고 끌어올리며, 전략에 더 맞지 않는 매장은 닫을 것입니다. 우리 규모에서 이 일은 시간이 걸립니다. 아직 끝나지 않았습니다. 통합 마켓플레이스에 대한 투자가 앞으로 여러 해 동안 열매를 맺으리라 확신합니다.</p>
+<p>수요를 앞당기기 위해 핵심 국가와 도시의 경험에도 투자하고 있습니다. 세계 축구에서는 풀뿌리 대회인 「토마(TOMA)」가 지금까지 25개 도시에서 10,000명이 넘는 아이에게 닿았습니다. 농구에서는 중국 고교농구리그와 600개 팀에 걸친 협력부터 20개 도시에서 열린 조던의 「더 원(The One)」 대회까지 세계 곳곳에 계속 투자하고 있습니다. 러닝에서는 상하이에서 「애프터 다크 투어」를 열었습니다. 이번 가을 일곱 개 도시로 이어집니다. 지난해에는 50,000명의 러너가 함께했고 그 가운데 3분의 1이 처음 참가한 사람이었습니다. 접점이 더 넓어진 만큼 효과도 더 클 것으로 봅니다. 더 지역에 가까워지는 것이 중요합니다. 연결이 깊어지고 충성도가 쌓이며, 우리 브랜드와 제품을 끌어당기는 시장이 만들어집니다.</p>
+<p>나이키의 토대를 단단히 하면서, 공급망 전반에서 원가를 낮추고 운영을 간결하게 하며 앞으로의 수요에 맞춰 물류망의 크기를 바로잡는 결단을 내리고 있습니다. 나이키 다이렉트 기술 인력을 재배치해 가치사슬 전체에 걸쳐 회사를 끝에서 끝까지 더 잘 지원하도록 했습니다. 에어 제조와 소재 혁신부터 제품을 어떻게 계획하고 만들고 마켓플레이스로 옮기는가에 이르기까지, 우리가 만드는 모든 것에서 속도와 정밀함과 안정성을 높이기 위해 앞선 도구와 역량에 투자하고 있습니다. 이 일의 본질은 선수를 더 잘 섬기고 더 수익성 있는 사업을 만드는 것입니다.</p>
+<p>그것이 특히 중요한 곳이 중화권입니다. 나이키에게 장기적으로 결정적인 성장 시장이며, 여기서 이기는 데 온전히 전념하고 있습니다. 중국의 우리 팀은 스포츠와 혁신으로 돌아가고, 제품 창작에 더 지역적으로 접근하며, 권역 단위의 공세를 짜는 총체적인 재정비를 실행하고 있습니다. 동시에 우리가 마켓플레이스에서 일하는 방식을 다시 그리고 있습니다. 파트너와 함께 성장 복귀를 앞당길 새로운 길을 살피고 있습니다. 더 프리미엄하고, 문화적으로 더 이어져 있고, 디지털과 오프라인 매장을 매끄럽게 잇는 여정으로 중국 소비자의 속도에 맞춰 움직이기 위해서입니다. 당장은 실행하고, 재고를 정리하고, 반드시 이겨야 할 매장에 투자하고 있으며, 투자한 곳에서는 매출이 한 자릿수 후반으로 늘어나는 것을 보고 있습니다. 중화권의 장기적인 마켓플레이스 건강을 되살릴 우리 리더와 계획을 확신합니다.</p>
+<p>컨버스는 이번 분기에 전략을 벼렸습니다. 나이키 안에서 맡을 역할과 성장할 자리가 더 또렷해지고 있습니다. 특히 척 테일러와 잭 퍼셀 프랜차이즈가 그렇습니다. 그 집중의 하나로 샤이 길저스알렉산더가 나이키 농구 가족에 합류했다고 알렸습니다. 샤이와 나이키 농구는 더없이 잘 맞습니다. 이 결정으로 컨버스는 라이프스타일 사업을 통해 창작자를 섬기는 데 온전히 집중할 수 있게 됐습니다. 그 또렷함이 중요합니다. 집중할 때 이깁니다.</p>
+<p>지금 스포츠 오펜스를 통해 그것이 가장 잘 드러나는 곳이 세계 축구입니다. 놀라운 몇 주였습니다. 월드컵이었습니다. 이번에 다른 점은 이 대회를 하나의 순간으로 다루지 않는다는 것입니다. 이 대회를 사업을 다시 짜는 데 쓰고 있습니다. 시간에 걸쳐 이어지는 이야기를 들려주고, 서로 다른 커뮤니티에 저마다 걸맞은 방식으로 다가가며, 대회가 끝난 뒤에도 이어질 힘을 쌓는 것입니다. 나이키 축구의 우주를 통째로 지었습니다. 시작은 폴라로이드 사진 31장의 단순한 이미지, 앞으로 올 것의 지도였습니다. 「립 더 스크립트(Rip the Script)」라는 대작 영상이 뒤를 이었고, 거기서 선수 개인의 이야기, 협업 컬렉션, 혁신 공개, 리테일 경험, 지역 대회로 가지가 뻗었습니다. 이렇게 지은 까닭은 다음 세대가 자기 방식대로 스포츠를 만나고 싶어 하기 때문입니다. 이야기가 펼쳐지는 동안 스스로 찾아내고 나누고 참여하는 방식 말입니다. 모든 박자, 모든 이야기가 하나의 문이고, 저마다의 작은 커뮤니티에 자기만의 들어오는 길을 내줍니다. 오늘의 문화에서 규모에 이르는 길이 바로 이것입니다.</p>
+<p>월드컵 첫 주에 여러 이야기가 15억 회 조회됐습니다. 이것은 오늘의 소비자를 깊이 이해하고, 그들과 현대적이고 뜻있고 혁신적인 연결을 짓는 일입니다. 나이키에게 새로운 일은 아닙니다. 다시 한번 앞장서서 우리 자신의 마케팅 각본을 새로 쓰고 있습니다.</p>
+<p>나이키 축구 우주의 한가운데에는 놀라운 제품이 있습니다. 선수가 혹독한 조건에서 경기할 수 있도록 국가대표 유니폼에 「에어로핏(AeroFit)」을 넣어 선보였습니다. 대회가 시작될 무렵 이미 2022 월드컵 같은 기간과 견주어 2.5배의 유니폼을 팔았습니다. 올해 앞서 티엠포와 팬텀 프랜차이즈를 다시 설계했습니다. 대회 전에는 속도를 두 갈래로 풀어낸 새 머큐리얼을 내놓았습니다. 출시 때 머큐리얼은 나이키 다이렉트 역사상 스터드화 부문에서 24시간 최다 판매 기록을 세웠습니다. 나이키 마인드(Nike Mind)도 팀 컬러로 이 대회와 이어 새 혁신에 힘을 실었습니다. X2 컬렉션으로는 앞서가는 창작자와 함께 놀라운 에너지를 만들었고, 나이키 스포츠웨어·스케이트·캑터스 잭·N7 을 통해 규모에 이르러 더 넓은 축구 문화와 깊이 이어졌습니다. 지난 분기에 말씀드린 대로 마켓플레이스를 활성화하고 있으며, 전 세계 5,000곳이 넘는 축구 매장을 끌어올리고 있습니다. 월드컵은 언제나 우리를 증명하는 순간입니다. 스포츠에서 가장 힘든 싸움터의 하나이고, 최선을 들고 나섰습니다. 축구 문화를 빚어 가는 대화를 이끌고 있으며, 이는 스포츠 오펜스의 이른 증거입니다.</p>
+<p>2027 회계연도로 넘어가면서 그 힘 위에 쌓는 데 집중합니다. 우리 팀에게 기대하실 수 있는 것을 말씀드리겠습니다. 스포츠 오펜스를 더 많은 종목으로 넓히면서 성장이 러닝을 넘어 트레이닝·농구·ACG 로 퍼질 것으로 봅니다. 그 진전은 고르지 않을 것입니다. 스포츠웨어와 조던 스트리트웨어는 이번 회계연도에도 계속 마이너스일 것으로 보며, 하반기에 나아질 것으로 봅니다. 두 사업의 궤적을 바꾸는 것이 지속 가능한 매출 성장을 되찾는 데 결정적이라는 것을 압니다. 둘을 합치면 우리 매출의 절반쯤이기 때문입니다. 두 사업을 빠르게 다시 자리매김하고 있습니다. 하반기에 나이키 스포츠웨어는 열두 가지가 넘는 새 신발 스타일을 내놓으며, 각각에 뚜렷한 소비자 여정을 붙입니다. 이 일이 규모에 이르고 한결같은 결과로 이어지려면 시간이 걸립니다.</p>
+<p>우리 팀은 또한 지역 스포츠의 순간에서 상업적 성과를 내면서 현대적인 방식으로 소비자에게 영감을 주는 데 집중하고 있습니다. 디지털과 오프라인 리테일 양쪽에서 프리미엄 브랜드로 어떻게 보일지에 계속 투자할 것이며, 여기에는 이번 회계연도가 끝날 때까지 나이키 다이렉트 직영 매장의 50%를 끌어올리는 계획이 들어갑니다. 회사 전체에 걸쳐 더 큰 절제로 일해 계획의 정확도를 높이고 재고 관리를 단단히 하며 시간을 두고 마진을 넓힐 것입니다. 무엇보다 11월 16일과 17일에 열리는 인베스터 데이에서 다음 단계의 성장 전략을 나누기를 기다리고 있습니다.</p>
+<p>매트에게 넘기기 전에 잠시 그를 기리고 싶습니다. 거의 18년 동안 나이키에 남긴 그의 많은 공헌에 대해서입니다. 매트는 회사가 힘든 구간을 지나오도록 이끌었고, 저와 이 팀에게 믿을 수 있는 동반자였습니다. 앞으로 몇 주, 몇 달 동안 매끄럽게 인수인계가 이뤄지도록 힘써 주는 그의 뜻과 지원에 감사드립니다. 그가 나이키를 위해 해 온 모든 일에 고맙다는 말씀을 드리며 다음 여정에 좋은 일만 있기를 바랍니다.</p>
+<p>매트 프렌드: 엘리엇, 고맙습니다. 당신과 이 팀과의 동반 관계를 진심으로 소중히 여겨 왔고, 우리가 함께 이룬 진전이 자랑스럽습니다.</p>
+<p>2026 회계연도를 닫으면서 사업 전반에서 뜻있는 진전을 냈습니다. 제품 포트폴리오의 균형을 다시 잡으면서, 클래식 신발 프랜차이즈를 20억 달러 넘게 줄이는 한편 퍼포먼스에서 힘과 성장을 이끌어 보고 기준 매출을 전년과 나란한 수준으로 지켰습니다. 추가 관세의 영향을 빼면 매출총이익률을 안정시켰습니다. 원가 기반을 다시 짜고 운영의 효율과 효과를 높이는 첫걸음을 뗐습니다. 재무상태는 튼튼하며, 앞으로 사업을 꾸려 갈 넉넉한 유동성과 여유가 있습니다.</p>
+<p>4분기 재무 성과는 우리 예상에 부합했습니다. 분기가 흘러가면서 영업 환경은 더 어려워졌습니다. 3월에 특히 북미에서 더 힘차게 출발했지만, 4월 중순부터 소매 판매 흐름이 느려지는 것을 보기 시작했습니다. 전 세계에서 우리 소비자가 압박을 받고 있으며, 그 영향이 특히 스포츠웨어에 크게 나타나는 것을 볼 수 있습니다. 스포츠웨어는 이번 분기에 두 자릿수로 줄었고 소매 판매도 비슷한 폭으로 줄었습니다. 동시에 퍼포먼스 스포츠의 힘은 계속 쌓여, 한 자릿수 중반으로 성장하며 러닝·트레이닝·세계 축구를 비롯한 여러 종목에서 전년 대비 플러스의 소매 판매 신장률을 냈습니다. 마켓플레이스의 재고와 판촉을 가까이서 살피고 있으며, 앞으로의 공급과 판매 투입을 수요에 맞추고 정상가 판매를 개선하도록 매입 계획을 조정하고 있습니다.</p>
+<p>실적을 말씀드리기 전에, 이번 분기에 인식됐고 직전 재무 전망에는 들어 있지 않았던 관세 관련 계획 외 이익을 짚고 넘어가겠습니다. 4분기에 IEEPA 아래에서 낸 추가 관세와 관련한 청구액의 재무적 회수가 「개연성 있음」이 됐다고 판단했습니다. 그 결과 9억 8,600만 달러의 일회성 이익이 인식됐고, 이는 2026 회계연도 내내 손익계산서를 거쳐 비용 처리됐던 매출원가 안의 IEEPA 관세를 상쇄합니다. 5월 31일 분기 말 기준으로 이 청구와 관련해 3억 달러 넘는 현금을 회수했습니다. 나머지 이익은 회수를 기다리며 매출채권으로 기록했습니다. 관세는 앞으로도 이어질 것으로 보는 변동성 큰 원가 부담으로 남아 있으며, 그래서 뒤에서 세율 가정을 더 말씀드리겠습니다.</p>
+<p>4분기 실적을 말씀드리겠습니다. 이번 분기 매출은 보고 기준으로 1% 줄었고 환율 중립 기준으로 4% 줄었습니다. 북미의 완만한 성장이 중화권·EMEA·컨버스의 예상된 감소로 상쇄되고도 남았습니다. 나이키 다이렉트는 9% 줄었고, 그 가운데 나이키 디지털이 12%, 나이키 매장이 7% 줄었습니다. 도매는 1% 늘었습니다. 매출총이익률은 49.2% 로 전년 대비 890bp 올랐는데, IEEPA 관세 회수와 관련한 900bp 의 이익이 그 요인입니다. 이 이익을 빼면 매출총이익률은 40.2% 로 전년 대비 10bp 낮았을 것입니다. 전년에는 지난 분기에 짚어 드린 북미와 EMEA 의 공급망 조치에 따른 추가 퇴직 비용이 들어 있었습니다. 이 조치가 2027 회계연도에 플러스의 영업 레버리지와 매출총이익률을 낼 것으로 봅니다. 판매관리비는 보고 기준으로 전년 대비 2% 줄었으며, 월드컵 투자를 앞당기면서도 비용 관리의 절제를 이어 간 결과입니다. 실효세율은 19.6% 였습니다. 이번 분기 주당순이익은 0.72달러였고, 관세 회수 이익을 빼면 0.20달러였습니다. 재고는 전년과 나란했으며 중화권의 오래된 재고를 다루는 데 진전이 이어졌습니다.</p>
+<p>연간으로 보면 매출은 보고 기준으로 전년과 나란했고 환율 중립 기준으로 2% 줄었습니다. 매출총이익률은 42.9% 로 전년 대비 20bp 올랐으며, 여기에는 IEEPA 관세 회수와 관련한 210bp 의 이익이 들어 있습니다. 그 이익을 빼면 40.8% 였을 것입니다. 희석 주당순이익은 2.10달러로 전년 대비 3% 줄었습니다. 관세 회수 이익을 빼면 주당순이익은 1.58달러였을 것입니다. 2026 회계연도의 보고 기준 연간 실적을 보면, 사업의 더 건강한 토대를 만들기 위해 상당한 투자와 거의 4억 달러에 이르는 퇴직 비용을 썼는데도 매출총이익률이 조금 넓어졌고 주당순이익은 조금 줄었다는 것을 또렷이 보실 수 있습니다.</p>
+<p>이제 지역별 성과를 말씀드리겠습니다. 북미에서 4분기 매출은 3% 늘었습니다. 나이키 다이렉트는 6% 줄었고 나이키 디지털은 5% 줄었습니다. 나이키 매장은 7% 줄었습니다. 도매는 10% 늘었습니다. 세전영업이익(EBIT)은 보고 기준으로 91% 늘었고, 관세 환급 이익을 빼면 1% 줄었을 것입니다. 북미는 세계 축구와 러닝의 강한 두 자릿수 성장을 비롯해 키즈와 골프의 성장까지 더해 계속 힘과 성과를 이끌고 있습니다. 스포츠웨어는 한 자릿수 후반으로 줄었습니다. 분기의 첫 6주 동안 소매 판매가 늘었습니다. 다만 4월 말에 둔화를 봤고, 특히 스포츠웨어와 조던 스트리트웨어에서 계속 가까이 살피고 있습니다. 도매 매출 성장은 신규 유통과 기존 유통 양쪽에서 나왔습니다. 하나 짚고 싶은 것은 풋락커에서의 우리 매출 성장과 소매 판매 신장률이 4년 만에 처음으로 플러스가 됐다는 점이며, 앞으로의 길에 대해 계속 고무돼 있습니다. 재고는 건강한 재고 소진 구성과 함께 계획대로 한 자릿수 중반으로 늘었고, 중요한 것은 관세 환급 이익을 빼고 보아도 바탕이 되는 매출총이익 수익성이 전년 대비 계속 좋아졌다는 점입니다.</p>
+<p>EMEA 에서 4분기 매출은 6% 줄었습니다. 나이키 다이렉트는 16% 줄었고 나이키 디지털이 24%, 나이키 매장이 9% 줄었습니다. 도매는 1% 줄었습니다. EBIT 는 보고 기준으로 8% 줄었습니다. EMEA 는 높아진 재고와 판촉 수준, 중동의 혼란, 그리고 다른 지역보다 스포츠웨어 비중이 높은 포트폴리오 구성을 계속 헤쳐 나가고 있습니다. 러닝·세계 축구·골프에서는 힘이 이어져 모두 전년 대비 두 자릿수로 늘었습니다. 디지털 매출은 줄었지만, 판촉을 과감하게 줄인 조치에 따라 오프프라이스가 50% 넘게 줄었습니다. 그 결과 정상가 실현율이 15%포인트 좋아졌습니다. 스포츠웨어는 두 자릿수로 줄었고 판매 소진이 계속 어려워, 당분간 매입을 조이고 판매 투입 계획을 낮췄습니다. 총 재고 금액은 한 자릿수 후반에서 두 자릿수 초반으로 늘었으며, 마켓플레이스 건강을 개선하기 위해 공급을 줄이고 소진을 앞당기는 조치를 두고 있습니다.</p>
+<p>중화권에서 4분기 매출은 17% 줄었습니다. 나이키 다이렉트는 14% 줄었고 나이키 디지털이 25%, 나이키 매장이 9% 줄었습니다. 도매는 19% 줄었습니다. EBIT 는 보고 기준으로 20% 줄었습니다. 엘리엇이 말씀드린 대로 중화권에서는 여러 변화가 진행 중이고 팀이 계획을 계속 실행하고 있습니다. 시즌 중 판매 소진은 전분기보다 좋아졌고 평균 소매 할인율은 내려갔습니다. 지난 두 분기 동안 판촉을 더 과감하게 줄인 뒤 디지털에서 정상가 실현율이 회복되는 것을 보고 있습니다. 러닝은 한 자릿수 중반으로 늘었고 세계 축구와 테니스는 두 자릿수로 늘었습니다. 최상위 리테일 표현인 상하이 하우스 오브 이노베이션은 이번 분기에 두 자릿수 성장을 냈습니다. 우리가 새로 정비한 매장에서도 매출 성장을 봤고, 난징의 새 ACG 매장에서도 고무적인 초기 결과를 봤습니다. 재고는 두 자릿수로 줄었고 수량 기준으로도 두 자릿수로 줄었습니다. 마켓플레이스를 정리하기 위해 파트너와 함께 계속 조치를 취하고 있으며, 중화권의 매출 흐름은 당분간 최근 성과와 비슷할 것으로 봅니다.</p>
+<p>APLA 에서 4분기 매출은 1% 줄었습니다. 나이키 다이렉트는 3% 줄었고 나이키 디지털이 8% 줄었으며 나이키 매장은 2% 늘었습니다. 도매는 1% 늘었습니다. EBIT 는 보고 기준으로 1% 줄었습니다. 이 지역의 사업은 계속 엇갈립니다. 일부 권역과 퍼포먼스 스포츠의 힘이 스포츠웨어의 이어지는 압력에 상쇄되고 있습니다. 러닝과 세계 축구가 두 자릿수로 늘었고 테니스와 ACG 가 한 자릿수 후반으로 늘었습니다. 마켓플레이스 전반에서 팀은 격상과 확장에 집중하고 있습니다. 리테일을 끌어올린 곳에서는 매장 매출 신장률이 크게 오르는 것을 보고 있습니다. 동남아시아 다섯 개 나라에서 새 디지털 파트너도 더했습니다. 재고는 전년 대비 한 자릿수 후반으로 늘었고, 지역 전반에서 재고 조치가 이어지며 재고 소진 구성이 전분기보다 좋아졌습니다.</p>
+<p>이제 전망을 말씀드리겠습니다. 우리를 둘러싼 환경은 계속 요동치고 있습니다. 바뀌어 가는 관세 정책, 이어지는 중동의 혼란, 유가, 그리고 영업 비용과 소비자 행동, 매장 방문과 소매 판매의 약세에 영향을 줄 수 있는 여러 요인이 여기 들어갑니다. 이 가정은 오늘 시점의 거시 환경을 반영한 것이며, 앞으로 6개월 동안 환경이 뚜렷이 좋아질 것으로 보지 않습니다.</p>
+<p>지난 분기에 2026 회계연도 4분기부터 2027 회계연도 1~2분기까지를 누적해 담은 전망을 드렸습니다. 매출은 한 자릿수 초반으로 줄고, 매출총이익률은 2분기에 플러스로 돌아서며, 이익은 이 기간에 걸쳐 전년과 비슷할 것이라는 내용이었습니다. 관세 회수 이익을 뺀 기준으로 이익이 그 기간에 걸쳐 전년과 비슷하리라는 예상은 그대로 둡니다. 다만 구성은 바뀌었습니다. 지금의 거시 환경과 최근의 판매 소진 흐름을 고려해 매입을 조이고 앞으로의 판매 투입을 줄이며 재고를 관리하는 조치를 취하고 있습니다. 그 결과 매출은 낮아지지만 매출총이익률은 높아집니다. 이제 매출은 한 자릿수 초반에서 중반으로 줄 것으로 보며, 2분기는 여러 특수 요인 때문에 1분기보다 더 느려질 것으로 봅니다. 그 요인은 몇 %포인트의 부담이 되는데, 전년 EMEA 의 더 높았던 디지털 판촉과 북미 도매 출하의 시점 문제가 들어갑니다. 이제 매출총이익률 확대가 1분기부터 더 일찍 시작될 것으로 봅니다. 판매관리비 관리는 계속 절제 있게 하며, 1분기부터 생산성 개선과 영업 간접비의 이익을 낼 것입니다.</p>
+<p>1분기를 구체적으로 말씀드리면, 보고 기준 매출은 한 자릿수 초반에서 중반으로 줄 것으로 보며 환율의 도움은 없을 것으로 봅니다. 환율 중립 기준 매출 성장은 최근 성과와 비슷할 것입니다. 1분기 매출총이익률은 소폭 플러스일 것으로 봅니다. 관세 환경은 계속 불확실합니다. 우리 전망은 지난 분기에 알려 드린 대로 추가 관세율이 7월 말까지 10% 로 이어진 뒤 그 뒤로 15% 로 오른다는 가정에 근거합니다. 1분기 판매관리비 금액은 나란할 것으로 보며, 영업 간접비가 줄어드는 한편 월드컵에 투자하면서 수요 창출비는 한 자릿수 후반으로 늘 것입니다. 연간 세율은 20% 대 초반이 될 것으로 봅니다.</p>
+<p>환경이 계속 요동치고 매출이 플러스로 돌아서는 데 시간이 더 걸리고 있지만, EBIT 마진을 개선하고 영업현금흐름을 늘리기 위해 우리가 통제하는 조치들에 대해 계속 자신 있습니다. 비용을 촘촘히 관리하고, 리테일을 끌어올리고 소비자와 더 깊이 잇는 데 자원을 다시 배분하며, 공급망과 나이키 전체 사업의 효율과 수익성을 구조적으로 개선하는 조치를 취하고 있습니다. 이제 엘리엇에게 다시 넘기겠습니다.</p>
+<p>엘리엇 힐: 질문으로 넘어가기 전에 한 가지 생각을 남기고 싶습니다. 이번 분기 스포츠에 대해, 팀을 규정하는 높은 순간과 좌절과 압박에 대해 많은 이야기를 나눴습니다. 그런데 자꾸 떠오르는 장면이 하나 있습니다. 이달 초 뉴욕에서 특별한 일이 벌어지는 것을 봤습니다. 닉스가 NBA 챔피언이 됐습니다. 50년 넘게 기대의 무게를 짊어져 온 팀이 마침내 뚫고 나왔습니다. 마지막 버저가 울린 순간, 트로피, 축하, 도시를 가득 채운 기쁨을 보면 거기서 이긴 것이라고 생각하기 쉽습니다. 아닙니다. 그 팀의 우승은 한 시리즈에서, 아니 한 시즌에서 지어진 것이 아닙니다. 좌절과 전진을 거치며, 관계를 통해, 모두가 자기 역할을 아는 체계를 받아들이며 시간을 두고 지어진 것입니다. 가장 중요한 순간에 그것이 보였습니다. 파이널의 승리 하나하나가 싸움이었습니다. 두 자릿수 점수 차. 그 팀은 흔들리지 않았습니다. 당황하지 않았습니다. 그저 일하러 갔습니다. 조금씩 깎아 나갔습니다. 한 번 막고, 한 번 넣고. 다시 막고, 또다시. 그것은 운이 아닙니다. 준비된 팀입니다. 무엇보다 그것은 믿음입니다. 자기들의 체계에 대한 믿음, 서로에 대한 믿음. 브런슨은 계속 밀고 들어왔습니다. 타운스는 양쪽 코트에서 흔들었습니다. 하트는 몸을 던지는 플레이를 했습니다. 서로 다른 선수가 하나의 목표로, 모두가 한 번의 공격씩 격차를 좁히는 데 집중했습니다. 제가 우리 팀에서 보는 것이 바로 그것입니다. 체계를, 서로를, 우리가 짓고 있는 방식을 믿습니다. 일이 끝나서가 아니고 모든 결과가 오늘 우리가 바라는 자리에 있어서도 아닙니다. 그것이 무엇 위에 지어졌는지 알기 때문입니다. 저는 진전을 봅니다. 구조적인 변화를 봅니다. 토대가 단단해지는 것을 봅니다. 스포츠 오펜스가 자리 잡는 것을 봅니다. 시험을 거쳐 앞에 놓인 것을 맞을 준비가 된 팀을 봅니다. 닉스는 우리 모두에게 중요한 것을 일깨웠습니다. 진짜 이야기는 결코 축하만이 아닙니다. 진짜 이야기는 거기까지 가는 데 든 모든 것입니다. 나이키를 짓는 방식이 정확히 그렇습니다. 바르게. 목표는 한 번의 우승이 아닙니다. 몇 번이고 다시 해낼 수 있는 팀을 만드는 것입니다. 사회자님, 질문을 받겠습니다.</p>
+<p>■ 질의응답 (전 문항)</p>
+<p>사회자: 이제 질의응답을 시작하겠습니다. 질문하시려면 전화기에서 별표에 이어 1을 눌러 주십시오. 처음 질문은 하나로 제한해 주시기를 정중히 부탁드립니다. 첫 질문은 바클레이스의 에이드리엔 이 님입니다. 말씀해 주십시오.</p>
+<p>에이드리엔 이 (바클레이스): 고맙습니다. 엘리엇, 우리가 이야기해 온 것 가운데 하나가 주로 스포츠웨어에서 정상가 판매 소진이 어렵다는 점이었습니다. 앞으로의 성장을 이끌기 위해 그 스포츠웨어 부문에 얼마나 많은 연구개발과 혁신 투자를 하고 있는지 가늠해 보려 합니다. 재고를 줄이고 정상가 판매에 집중하면서도 정상가 판매가 어렵다면, 퍼포먼스의 성공이 스포츠웨어로 후광 효과를 내게 하려면 어떻게 해야 하는지 궁금합니다. 고맙습니다.</p>
+<p>엘리엇 힐: 좋은 질문입니다. 고맙습니다, 에이드리엔. 먼저 스포츠 오펜스부터 말씀드리겠습니다. 통화에 계신 모든 분이 이해하시는 것이 정말 중요하기 때문입니다. 나이키 스포츠웨어와 조던 스트리트웨어를 성장으로 되돌리는 일이 얼마나 중요한지 압니다. 그렇지만 우리를 다르게 만드는 지점, 우리를 도드라지게 하는 지점, 나이키에 진정성을 만들어 주는 것은 스포츠 사업이며, 그것이 두 브랜드 모두에 후광을 드리웁니다. 그것이 또한 우리를 패션 브랜드와 가르는 지점입니다. 우리가 스포츠 오펜스에 그토록 많은 시간을 쏟은 까닭은 그것이 그 사업의 진정성을 만드는 길이라고 믿기 때문입니다.</p>
+<p>스포츠별 수직 조직의 포트폴리오를 만들었습니다. 소비자 한 부류에 집중하는 작은 교차기능 팀들입니다. 나이키 러닝이 앞장섰고, 곧 더 자세히 다루게 되리라 봅니다. 준비된 발언에서 들으신 대로 소비자에 대한 날카로운 집중으로 큰 반응을 얻었습니다. 제품이든, 우리 기술 담당인 에킨(EKIN)들과 함께 매장 현장에 한 투자든 마찬가지입니다. 결과는 또렷합니다. 러닝이 지난 다섯 분기 동안 10억 달러 늘었고 시장점유율을 5%포인트 얻었습니다.</p>
+<p>다른 종목으로 넘어가도 스포츠 오펜스에서 그것이 보입니다. 실시간으로 작동하고 있습니다. 나이키 농구 팀이 그렇습니다. 나이키 A'Two 와 나이키 Ja 3 도 있지만, 닉스 우승을 두고 그 팀이 반응한 방식이 놀라웠습니다. 우리가 내보낸 광고, 우승 기념 제품, 신발 사전 주문이 그렇습니다. 나이키 축구에서는 영감을 받습니다. 준비된 발언에서 말씀드린 대로 나이키 축구 팀이 월드컵을 활용해 스포츠뿐 아니라 문화에 걸쳐 나이키 브랜드에 후광을 만드는 방식이 그렇습니다. 스포츠 오펜스 안에 있지 않았다면 그렇게 하지 못했을 것입니다. 힘이 쌓이는 것을 봅니다. 트레이닝, 테니스, 골프, 아웃도어가 그렇습니다. 스포츠웨어로 넘어가기 전에 한 가지 예를 들겠습니다. 오늘 세레나를 보셨는지 모르겠는데, 래디컬 에어를 신고 있었습니다. 그것은 퍼포먼스 제품입니다. 그 혁신이 우리 스포츠웨어에도 나타나기 시작할 것입니다. 스포츠로 앞장설 때 이깁니다.</p>
+<p>스포츠웨어와 조던에 대해 말씀드리면, 2026 회계연도에 클래식 프랜차이즈 20억 달러어치를 시장에서 빼냈습니다. 이제 각 소비자를 맡는 전담 팀이 있습니다. 그 팀이 앞을 보고 있으며, 2027 회계연도 하반기에 스포츠웨어가 열두 가지가 넘는 새 신발 스타일을 내놓습니다. 창고로 돌아가 옛 복각 신발을 꺼내는 것이 아닙니다. 혁신을 활용하는 것이며, 새로운 실루엣에서 새로움과 신선함을 보시게 될 것입니다. 스포츠웨어 팀은 사업을 빠르게 다시 자리매김하고 있습니다. 더 커뮤니티 중심으로, 현장에서, 지역 창작자와 함께, 진정성 있는 이야기와 제품으로 말입니다. 지역 제품 창작을 앞당기는 데도 투자하고 있습니다. 세계 곳곳에서 그것을 더 활용하는 모습을 보시게 될 것입니다. 결국 규모에 이르는 데는 시간이 걸리겠지만, 팀이 하고 있는 일에 자신 있습니다.</p>
+<p>사회자: 다음 질문은 BTIG 의 밥 드르불 님입니다.</p>
+<p>밥 드르불 (BTIG): 안녕하십니까. 매트, 지난 17년 동안 고마웠다는 말씀을 드리고 싶습니다. 함께해서 즐거웠고 앞날에 좋은 일만 있기를 바랍니다.</p>
+<p>매트 프렌드: 고맙습니다, 밥.</p>
+<p>밥 드르불 (BTIG): 화제를 옮기겠습니다. 엘리엇, 혁신 파이프라인을 볼 때 정말 밝은 지점의 하나가 마인드였다고 봅니다. 두 갈래로 여쭙겠습니다. 마인드 신발의 규모를 키우고 넓히는 능력을 생각할 때, 사업 전반에서 무엇을 하고 있으며 얼마나 빨리 될 수 있는지 말씀해 주실 수 있습니까. 둘째로 앞으로 6개월에서 18개월 사이의 혁신을 생각할 때, 파이프라인에서 어디가 가장 기대되고 설레는지요. 고맙습니다.</p>
+<p>엘리엇 힐: 네, 고맙습니다 밥. 다시 말씀드리지만 스포츠 오펜스로 앞장서고 있습니다. 이제 각 종목마다 작은 교차기능 팀이 있어 소비자에 집착하고, 소비자에게서 얻은 통찰을 신발·의류·용품에 걸쳐 혁신적이고 아름답고 갖고 싶은 제품의 끊이지 않는 흐름으로 옮깁니다. 그것부터 굴러가게 해야 했습니다, 밥. 나이키 마인드가 바로 거기서 나온 예입니다. 그 팀이 기획부터 시장까지 맡아 만든 제품을 모든 종목에 걸쳐 처음 보시게 되는 때는 2027년 봄입니다. 그때가 그 팀의 노력의 열매를 처음 보시는 때입니다.</p>
+<p>그럼에도 러닝에서 팀이 계속하고 있는 일이 설렙니다. 이번 분기만 해도 페가수스 42 를 내놓았는데 전장 밀폐형 줌 에어 백을 넣었고 판매 소진이 좋았습니다. 앞을 보면, 축구에서 선보인 에어로핏 제품이 2026년 가을 러닝 의류에 나타납니다. 러닝에서 보메로 플러스 2 가 새로 나옵니다. ACG 는 계속 정말 흥미로운 제품을 내놓고 있습니다. 래디컬 에어플로는 놀라운 모습의 제품이고 잘 팔렸습니다. 긴팔은 곧바로 매진됐습니다. 그 혁신을 여러 스포츠 부문에 걸쳐 활용하는 모습도 보시게 될 것입니다. 축구에서는 에어로핏 이야기를 많이 했고, 내년 여자 월드컵에 맞춰 머큐리얼 팩이 돌아옵니다. 설렙니다. 어제와 오늘 뉴욕에서 여러 소매업체를 맞이하고 있는데, 스포츠와 문화 양쪽에서 나올 제품에 대해 굉장한 반응을 받았습니다. 농구에서는 팀이 가져오는 차원이 기대됩니다. 물론 케이틀린 클라크의 제품도 오고 있으니 2026년 홀리데이에 나옵니다. 트레이닝에서는 나이키 마인드입니다. 거기서 큰 기회를 봅니다. 2027년 봄에 나오는 슬라이드를 넘어 그것을 키우는 모습을 보시게 될 것입니다. 프리 메트콘도 프리와 결합한 또 하나의 퍼포먼스 소재 혁신이며 잘되고 있습니다. 나이키 프로도 남성과 여성 모두 그렇습니다. 요점은 퍼포먼스만이 아니라는 것입니다. 팀이 스포츠웨어에서도 새 제품을 잘 내놓고 있다고 봅니다. 이번 분기의 가장 좋은 예는 문 슈(Moon Shoe)일 것입니다. 짧게 답하면, 혁신과 제품의 흐름을 굴러가게 하는 데 시간이 걸렸지만 팀이 하고 있는 일이 설렙니다. 팀을 믿습니다. 시즌이 거듭될수록 우리도 여러분도 나이키에 기대하는 그 끊이지 않는 제품의 흐름을 보기 시작하실 것입니다.</p>
+<p>사회자: 다음 질문은 JP모건의 매튜 보스 님입니다.</p>
+<p>매튜 보스 (JP모건): 고맙습니다. 엘리엇, 퍼포먼스와 스포츠웨어의 판매 소진 흐름이 분기를 거치며 어떻게 이어졌는지 더 말씀해 주실 수 있습니까. 오늘의 대략 50 대 50 구성과 견주어 퍼포먼스와 스포츠웨어의 최적 구성을 무엇으로 보시는지요. 매트, 숫자에 대해서는 4분기의 −1% 감소를 기준으로 볼 때 1분기 매출이 한 자릿수 초반에서 중반으로 줄고 2분기에 더 느려지는 요인을 짚어 주실 수 있습니까.</p>
+<p>엘리엇 힐: 고맙습니다, 매튜. 다시 말씀드리지만 스포츠와 스포츠웨어로 나눈 판매 소진을 따로 공개하지 않습니다. 말씀드릴 수 있는 것은 3월에 특히 북미에서 판매 소진이 힘차게 출발했다는 것입니다. 팀은 그것을 매주 지켜보고 추적합니다. 판매 소진을 붙들고 보고 있습니다. 4월 중순에 소매 판매 흐름이 느려지는 것을 보기 시작했습니다. 그 약세는 우리 소비자가 더 큰 압박을 받아 매장 방문과 재량 소비에 영향을 준 것과 겹친다고 봅니다. 매트가 준비된 발언에서 짚었다고 봅니다. 지금은 월드컵의 힘으로 강하게 반등하는 것을 보고 있습니다. 6월로 들어서면서 월드컵이 만드는 후광을 보고 있습니다. 매주 계속 지켜보며 앞으로의 주문에 필요한 조정을 할 것입니다.</p>
+<p>최적 구성에 대해서는, 결국 소비자가 정할 것으로 봅니다. 미리 정해 두는 것이 아닙니다. 어느 사업을 다른 사업보다 크게 하겠다고 미리 정하면, 그 숫자에 이르려고 팀이 부자연스러운 일을 하게 된다고 봅니다. 우리가 팀을 몰아가는 숫자가 아닙니다. 스포츠와 스포츠웨어의 구성은 결국 소비자가 정하게 둘 것입니다.</p>
+<p>매트 프렌드: 매튜, 매출 전망에 대해서는 이렇게 보시면 됩니다. 1분기에 대해 매출이 한 자릿수 초반에서 중반으로 줄 것이라고 구체적으로 말씀드렸습니다. 1분기와 4분기의 가장 큰 차이는 환율이 더 이상 매출에 도움이 되지 않는다는 점이라고 봅니다. 그 밖에 포트폴리오 구성이나 다른 것에 뜻있는 변화가 있을 것으로 보지 않습니다. 2분기에 대해서는 1분기보다 더 느려질 것이라는 점을 짚어 두고 싶었습니다. 기억하시겠지만 지난해 2분기에는 그 분기의 매출을 밀어 올린 몇 가지 이례적인 요인이 있었습니다. 몇 %포인트의 부담이 되는 가장 큰 두 가지는, 지난해 2분기 EMEA 의 디지털 판촉 수준이 훨씬 높았다는 것입니다. 이번 분기 실적에서 보시듯 유럽의 nike.com 과 디지털 플랫폼에서 판촉 활동의 양을 크게 돌려세웠습니다. 오프프라이스 사업이 전년 대비 50% 줄었습니다. 옳은 결정입니다. 엘리엇이 부임하며 짚은 대로 디지털을 프리미엄 사업으로 다시 자리매김해야 한다는 전략입니다. 그것이 내년 2분기에 비교 기준 문제를 만듭니다. 또 지난해 2분기 북미 도매 성장이 유난히 높았는데 이 역시 시점의 이례적 요인과 관련이 있습니다. 앞으로 두 분기의 성과를 생각할 때 미리 짚어 두고 싶었습니다.</p>
+<p>사회자: 다음 질문은 뱅크오브아메리카의 로레인 허친슨 님입니다.</p>
+<p>로레인 허친슨 (뱅크오브아메리카): 고맙습니다. 중국 전략에 대해 조금 더 자세히 들을 수 있을까 합니다. 오프라인 매장을 새로 꾸미는 작업이 진행 중인 것으로 들리는데, 여기서부터 소비자 직접 판매, 특히 디지털 사업은 어떻게 보고 계십니까.</p>
+<p>엘리엇 힐: 네. 로레인, 제가 이 통화에 나온 분기마다 말씀드렸고 앞으로도 계속 말씀드릴 것입니다. 중국은 오늘 두 번째로 큰 시장입니다. 가까운 미래에도, 3년 뒤에도, 5년 뒤에도 두 번째로 큰 시장일 것입니다. 중국 소비자를 섬기는 데 계속 전념하며, 그것을 스포츠를 통해 할 것입니다. 중국의 핵심은 다시 성장으로 돌아가야 하고, 더 프리미엄하고 문화적으로 걸맞아야 하며, 스포츠로 앞장서야 한다는 것입니다. 그 세 가지입니다.</p>
+<p>스포츠에서 몇 가지 증거를 말씀드리면, 이번 분기 러닝이 한 자릿수 중반으로 성장했습니다. 페가수스 42 를 잘 내놓았습니다. 팀은 그것을 온라인에서만 팔지 않았습니다. 2,000개 오프라인 매장에서 팔았고 진열을 크게 끌어올렸습니다. 우리가 더 해야 할 일이 바로 그것입니다. 세계 축구는 두 자릿수로 늘었습니다. 머큐리얼을 내놓았습니다. 디지털과 오프라인 양쪽에서 이야기를 아주 잘 풀었습니다. 팀은 자원을 권역과 도시로 옮겨 소비자와 잇고 있으며, 그것도 우리 성공에 결정적이라고 봅니다. 러닝에서는 애프터 다크 투어를 열어 굴러가게 했습니다. 중국농구리그도 기렸습니다. 그 이야기를 드렸습니다.</p>
+<p>그것으로 충분하지 않다는 것을 압니다, 로레인. 마켓플레이스를 다시 그리기 위해 추가 조치를 취할 것입니다. 첫째, 소비자가 찾기 더 쉬워야 하고, 문화적으로 더 이어져야 합니다. 브랜드를 프리미엄으로 다시 자리매김하고 있습니다. 그러려면 마켓플레이스를 계속 정리하고 끌어올려야 합니다. 온라인과 오프라인 매장을 끌어올리는 데 투자해, 말씀하신 온라인 경험과 오프라인 경험 사이에 한결같은 소비자 경험을 만들어야 합니다. 중국에서의 성공에는 깊은 지역 파트너십이 필요하다는 것을 알고 있으며, 온라인과 오프라인을 함께 염두에 두고 그 파트너와 함께 재정비를 계속 실행하고 있습니다. 그들과 가까이 일하고 있습니다.</p>
+<p>마지막 두 가지입니다. 지역을 위한 지역이라는 관점에서 중화권 지역 제품 창작 팀을 채용하고 자원을 붙이고 있습니다. 그 팀이 2027년 홀리데이에 중국에서 설계·개발·생산한 제품을 내놓을 것입니다. 마지막으로, 캐시 스팍스가 그 팀을 이끌게 된 것이 좋습니다. 그와 그 팀에 큰 신뢰가 있습니다. 진단이 또렷하고 계획이 서 있으며, 서두르고 있습니다. 전체적으로 중국에서 만들고 있는 진전에 만족합니다.</p>
+<p>매트 프렌드: 덧붙이자면 이번 분기에도 중국 팀이 만들고 있는 진전을 짚어 드렸는데, 통화에서 말씀드린 몇 가지를 다시 말씀드리고 싶습니다. 디지털에서 정상가 실현율이 회복되는 것을 보고 있습니다. 엘리엇이 말씀드린 모든 것에 더해, 팀이 지난 두 분기 동안 판촉을 줄이는 과감한 조치를 취했고 파트너를 포함한 중화권 디지털 자산 전반에서 그 열매가 나오는 것을 보고 있습니다. 최상위 리테일 매장, 중국에서 가장 프리미엄한 나이키 매장은 상하이의 하우스 오브 이노베이션인데 이번 분기에 두 자릿수로 성장했습니다. 리테일을 끌어올리고 이 시장에서 스포츠에 집중한 결과입니다. 엘리엇이 언급한 대로 파트너와 함께 다른 매장을 끌어올린 곳에서는, 우리가 말씀드려 온 「톱 도어 공세」대로 또 한 분기 연속 강한 매장 성과를 보고 있습니다. 취하고 있는 조치들과, 더 정상가 중심의 사업을 만들기 위해 마켓플레이스에 재고를 덜 투입하기로 한 결정에 계속 고무돼 있습니다. 마켓플레이스의 오래된 재고에 대해 파트너와 만들고 있는 진전은 뜻있습니다. 앞을 보면 중화권의 매출 흐름은 당분간 최근 성과와 비슷할 것으로 보며, 이 시장에서는 수익성이 매출보다 먼저 바닥을 칠 것이라고 계속 믿습니다.</p>
+<p>사회자: 다음 질문은 에버코어 ISI 의 마이클 비네티 님입니다.</p>
+<p>마이클 비네티 (에버코어 ISI): 안녕하십니까. 질문 기회에 고맙습니다. 매트, 지난 17년에 대한 감사를 더하며 앞날에 좋은 일만 있기를 바랍니다.</p>
+<p>매트 프렌드: 고맙습니다, 마이클.</p>
+<p>마이클 비네티 (에버코어 ISI): 도매 쪽 주문서가 어디에서 가장 큰 영향을 받았는지, 어느 지역이 좋아지고 어느 지역이 나빠졌는지 짧게 말씀해 주실 수 있습니까. 2027 회계연도 하반기에 대한 정성적인 생각도 부탁드립니다. 스포츠웨어가 연간으로는 마이너스이지만 하반기에 나아진다고 하셨습니다. 연간으로는 마이너스라는 뜻인데, 2027년 봄·여름 주문서를 내다볼 때도 마이너스입니까. 지금 여러분이 채널을 정리하며 취하고 있는 꽤 과감한 조치를 볼 때, 소매업체는 2027년 봄·여름을 전반적으로 어떻게 보고 있습니까.</p>
+<p>엘리엇 힐: 앞을 내다보는 전망에 대해 이렇게 말씀드리겠습니다. 전망을 드린 세 분기 구간에 걸쳐 이익이 전년과 비슷할 것이라는 예상은 그대로입니다. 거기서 시작하고 싶습니다. 구성이 바뀐 것은 압니다. 매트가 준비된 발언에서 짚었습니다. 그 가운데 일부는 더 약한 판매 소진과 더 약한 거시 환경 때문이며, 매주 판매 소진을 추적하고 조정하고 있습니다. 전망을 드린 그 구간의 매출은 한 자릿수 초반에서 중반으로 줄 것으로 봅니다. 동시에 매출총이익률은 1분기에 넓어질 것으로 보며, 사업의 비용을 적극적으로 관리하고 있고 그 이익을 2분기부터 보게 될 것입니다. 앞으로의 전체적인 관점은 인베스터 데이에서 더 나누기를 기다리고 있습니다. 전체적으로 올해 남은 기간을 그렇게 보고 있습니다. 말씀드린 대로 판매 소진과 주문서를 계속 추적하며 필요한 조정을 하고 있습니다.</p>
+<p>사회자: 다음 질문은 번스타인의 아니샤 셔먼 님입니다.</p>
+<p>아니샤 셔먼 (번스타인): 고맙습니다. 매트, 앞날에 좋은 일만 있기를 바랍니다. 엘리엇, 여섯 달쯤 전에 회생의 중반부에 있다고 말씀하셨습니다. 이제 2027 회계연도로 들어갑니다. 지금 어디쯤인지 알려 주실 수 있습니까. 2028 회계연도가 첫 「정상적인」 영업 연도가 될 것으로 보십니까. 매트에게는 마진에 대해 여쭙겠습니다. 두 자릿수 마진으로 가는 또렷한 길이 있다고 하셨습니다. 오늘은 앞서보다 더 빠른 마진 전환을 전망하셨습니다. 영업 레버리지 말고 이 마진 전환의 주된 요인을 짚어 주실 수 있습니까. 매출 성장을 빼면, 마진이 먼저 돌아설 것이라는 확신은 어디서 오는지요. 고맙습니다.</p>
+<p>엘리엇 힐: 네. 우선, 제가 이 자리에 앉은 뒤로 정상적이었던 것은 없다고 봅니다.</p>
+<p>매트 프렌드: 저도 그렇습니다.</p>
+<p>엘리엇 힐: 정상적인 것은 하나도 없었습니다. 2024년 12월에 윈 나우 조치를 시작했고, 그것이 나이키의 토대를 다시 쌓는 데 틀림없이 도움이 됐습니다. 이번 달력 연도가 끝날 때까지 윈 나우 조치를 마무리한다는 계획대로 가고 있습니다. 그 점을 다시 말씀드리고 싶습니다. 생각은, 아주 사려 깊은 순서로 조치를 밟아 나가자는 것이었습니다. 먼저 문화로 시작해 팀을 스포츠와 성장에 다시 집중시키고 동료에게 영감을 주는 데서 출발했습니다. 거기서 굉장한 진전을 냈다고 봅니다. 그다음은 브랜드에 다시 불을 붙이는 것, 소비자와의 연결에서 더 감정적이고 영감을 주는 것이었습니다. 이번 분기를 통해 그것을 조금은 보고 느끼셨기를 바랍니다. 제품 포트폴리오에 집중해 혁신적이고 갖고 싶고 아름다운 제품의 꾸준한 흐름을 이끌기 시작했습니다. 다음은 그것을 우리에게 중요한 세계 각국과 도시로 어떻게 실행해 내보내는가입니다. 계속 끌어올리고 있습니다. 굉장한 진전을 내고 있다고 보며, 이번 달력 연도를 지나면서 마무리할 준비가 돼 있습니다. 그러면 스포츠 오펜스를 운영하게 되고, 다음에 올 것을 이번 가을 인베스터 데이에서 더 나누겠습니다. 마지막으로, 이 사업을 다음 분기나 다음 해를 위해 짓고 있지 않습니다. 다가올 10년을 위해 짓고 있으며, 윈 나우를 마무리하는 것은 그 여정의 다음 걸음일 뿐입니다. 11월에 더 자세히 그려 보이기를 기다리고 있습니다.</p>
+<p>매트 프렌드: 마진에 대해 말씀드리겠습니다, 아니샤. 이번 분기 성과 덕분에 우리 마진이 안정되고 있고 매출총이익률 확대로 가는 길이 보이기 시작했다는 확신이 커졌습니다. 4분기에 관세 이익을 빼면 마진은 전년 대비 10bp 낮았습니다. 우리가 제시한 전망보다 좋았습니다. 25~75bp 낮아질 것으로 전망했었습니다. 가장 큰 요인은 북미에서 보고 있는 할인 개선이라고 봅니다. 북미에서 판매 관련 충당금이 줄고, 취소가 줄고, 할인이 줄고 있습니다. 그것이 마진이 돌아오고 있다는 확신을 주고 있습니다. 2026 회계연도 내내 우리 마진은 네 분기 연속 전분기보다 좋아졌습니다.</p>
+<p>한 가지 정말 중요하게 짚을 것은, 3분기에도 말씀드렸고 몇 번 이야기해 온 것인데, 우리가 매출총이익률을 구조적으로 개선할 뜻있는 기회를 본다는 점입니다. 제품을 만드는 과정의 공급망 원가를 덜어 내는 데 집중합니다. 3분기와 4분기에 취한 조치는 그 첫걸음이었습니다. 운영하는 시설 수를 줄이고, 인력 규모를 바꾸고, 공장에서 매장까지 제품이 흐르는 방식을 바꾸는 것입니다. 그 비용은 대체로 2026 회계연도에 들어갔지만, 그것이 2027 회계연도에 마진 확대를 이끌고 말씀하신 두 자릿수 마진으로 돌아가는 궤적에 보탬이 될 것으로 봅니다. 또한 사업에 계속 조치를 취하며 매입을 조이고 홀리데이 주문서를 줄이고 그 뒤의 주문서도 줄이면, 더 정상가 중심의 더 높고 더 건강한 사업이 될 것으로 보며, 그것이 아직 예전보다 눌려 있는 미국 밖 지역의 마진을 끌어올리는 데 도움이 될 것입니다.</p>
+<p>사회자: 마지막 질문은 웰스파고의 아이크 보루초 님입니다.</p>
+<p>아이크 보루초 (웰스파고): 안녕하십니까, 엘리엇, 매트. 매트, 17년을 축하합니다. 북미 도매에 대해 여쭙고 싶습니다. 지역이나 채널별 전망을 주지 않으신다는 것은 알지만 흐름의 모양에 대해 여쭙겠습니다. 가장 큰 틀에서, 판매 투입과 매장 판매(POS)에 대해 하신 말씀에 비추어, 다음 회계연도에 북미 도매가 줄어들 것으로 보시는 분기가 있습니까. 적어도 짚어 주신 상반기에 대해 모양을 그려 주실 수 있는지 궁금합니다. 고맙습니다.</p>
+<p>엘리엇 힐: 북미에 대해 이렇게 말씀드리겠습니다. 그 팀이 계속 컴백을 이끌고 있습니다. 톰 페디와 그의 팀이 해낸 일이 그렇습니다. 가장 큰 이유는 스포츠에 중심을 두고 마켓플레이스를 끌어올리고 있다는 점이라고 봅니다. 나이키 자신의 디지털·오프라인 발자국만이 아니라 도매 팀과의 관계도 그렇습니다. 그 팀이 해낸 것이 나머지 지역이 따라야 할 본보기라고 봅니다. 하나만 더 빠르게 말씀드리면, 우리가 끌어올릴 때 우리 매장에서도 파트너 매장에서도 더 나은, 더 강한 판매 소진을 봅니다. 팀은 매주 판매 소진을 잘 관리하며 주문서를 조정하고 적정한 수준의 재고를 투입해, 우리 매출뿐 아니라 도매 파트너의 매출과 수익성까지 이끌고 있습니다. 팀이 거기서 정말 좋은 리듬을 찾았다고 보며, 북미와 그 팀이 앞으로도 지속 가능한 성장을 이어 갈 능력에 대해 매우 낙관합니다.</p>
+<p>매트 프렌드: 덧붙이겠습니다. 4분기 북미 도매가 보고 기준 10% 성장한 것을 보실 때, 우리가 10% 더 판매 투입한 것이 아니라는 점을 짚고 싶습니다. 그 매출 성장의 뜻있는 부분이 반품이나 판매 관련 충당금의 감소, 할인의 감소, 취소의 감소와 관련돼 있었습니다. 4분기의 그 성장에 보탬이 된 것은 북미의 더 건강한 사업이었습니다. 그것은 단순한 도매 비교 성장이 아니었습니다. 2027년을 앞두고 보면, 질문에 구체적으로 답하자면 2분기는 북미에서 비교 기준이 높습니다. 분기마다 세세하게 들어가지 않고 말씀드리면, 2분기는 북미에서 비교 기준이 높고, 북미가 진전을 이끌고 있다고 계속 믿습니다. 여러 분기에 걸쳐 지역이 서로 다른 시간표 위에서 움직이고 있다고 말씀드려 왔습니다. 소매 판매와 관련해 북미에서 잠깐의 흔들림을 보긴 했지만, 우리가 보기에 그것은 북미의 휘발유 가격과 그 변동에 상당히 연동돼 있습니다. 북미가 앞장서서 회생과 컴백을 이끌고 있다고 계속 믿습니다. 그 지역에서 계속 쌓고 있는 힘을 기대하고 있습니다. 풋락커를 언급했는데, 이번 분기가 4년 만에 처음으로 나이키 매출과 나이키 소매 판매가 함께 성장한 분기였습니다. 그 관계에 고무돼 있습니다. 아시다시피 그 팀은 북미에서도 밖에서도, 특히 북미에서 우리에게 중요한 파트너입니다. 나이키 다이렉트와 디지털에서 북미가 가장 앞서 나가고 있으며, 더 정상가 중심의 사업으로 가는 걸음을 계속 내딛고 있고 그 마켓플레이스와 관련해 우리가 옳은 길 위에 있다고 믿습니다.</p>
+<p>사회자: 이것으로 질의응답과 오늘의 통화를 마치겠습니다. 함께해 주셔서 고맙습니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good afternoon, everyone, and welcome to NIKE, Inc.&#x27;s fourth quarter fiscal 2026 conference call. For those who want to reference today&#x27;s press release, you&#x27;ll find it at investors.nike.com. Leading today&#x27;s call is Paul Trussell, VP of Corporate Finance and Treasurer. I&#x27;d now like to turn the call over to Paul Trussell.
+
+Paul Trussell: Thank you, operator. Hello, everyone, and thank you for joining us today to discuss NIKE, Inc.&#x27;s fourth quarter fiscal 2026 results. Joining us on today&#x27;s call will be NIKE, Inc. President and CEO, Elliott Hill, and EVP and CFO, Matt Friend. Before we begin, let me remind you that participants on this call will make forward-looking statements based on current expectations, and those statements are subject to certain risk and uncertainties that could cause actual results to differ materially. These risks and uncertainties are detailed in Nike&#x27;s reports filed with the SEC. In addition, participants may discuss non-GAAP financial measures and non-public financial and statistical information. Please refer to Nike&#x27;s earnings press release or Nike&#x27;s website, investors.nike.com, for comparable GAAP measures and quantitative reconciliations. All growth comparisons on the call today are presented on a year-over-year basis and are currency neutral unless otherwise noted. We will start with prepared remarks and then open the call for questions. We would like to allow as many of you to ask questions as possible in our allotted time, we&#x27;d appreciate you limiting your initial question to one. Thank you for your cooperation on this. I&#x27;ll now turn the call over to NIKE, Inc. President and CEO, Elliott Hill.
+
+Elliott Hill: Thank you, Paul. I&#x27;m proud of the progress our team made in fiscal year 2026. When I look back at where we started the year and where we are today, it&#x27;s clear that we&#x27;re building a much stronger foundation for our company. Through our Win Now priorities, we&#x27;re elevating the fundamentals of our business across our team culture, innovative product, brand strength, and how we serve consumers in our countries and cities. We&#x27;re making meaningful structural improvements in each of them. Win Now is making the comeback possible. Importantly, it&#x27;s what&#x27;s enabled us to move about 8,000 teammates into vertical sport teams under our new operating model, the Sport Offense, while also taking meaningful steps to simplify and accelerate our supply chain and technology. As our foundation improves, the Sport Offense is starting to create impact. Our renewed obsession with sport and the success of our athletes is fueling energy for our brands and building momentum in our performance business, which grew mid-single digits this fiscal year. Overall, the results aren&#x27;t there yet. We know we&#x27;re not living up to our full potential, particularly in Nike Sportswear and Jordan streetwear, where sell-through remains challenged, impacting both current discounting and future order books. We&#x27;re operating in a more complex macro environment where we&#x27;re seeing added pressure on traffic and discretionary spending across our geographies. We&#x27;re focused on what we can control, bringing each sport together across product, brand, marketplace, and operations, and deepening our connections with athletes, consumers, and partners. When those dimensions connect, they create the Nike multiplier. It&#x27;s repeatable and sustainable. That&#x27;s why I&#x27;m confident we&#x27;re building Nike the right way, not for the next quarter, but for the next decade. The opportunity is consistency, execution across every part of the portfolio. From here, we have to prove it every season. Let me walk you through the details of the clearest signals of our progress in FY 2026. This year, we directed our marketing, social, and communications outreach to build influence across a wide network of sport-specific communities. We did that through our deep portfolio of athletes, creators, and sport partners. Through those networks, we brought energy and a uniquely Nike point of view to sports moments, both big and small. When we lead with sport authentically, consumers respond, and we see that in both internal and external brand tracking. Our focus now is translating that brand strength into healthier demand, cleaner marketplaces, and sustainable growth. You can see the same energy in our broader product pipeline too. We&#x27;ve now delivered five consecutive quarters of double-digit growth in Nike Running, and over that period, we&#x27;ve added roughly $1 billion to our running business. In FY 2026, across Western Europe and North America, we gained five points of running market share in statement footwear, more than any other top five brand. The integrated marketplace is one of our most important areas of transformation. We&#x27;ve been rebuilding our wholesale relationships, expanding our outreach, and improving how we show up across channels. For the fiscal year, wholesale revenue grew 4%, led by double-digit growth in North America. We&#x27;ve also made significant investments in physical marketplace, refreshing more than 15,000 spaces in wholesale doors around the world. In NIKE Direct, we&#x27;ve taken equally important steps. We&#x27;re elevating the user experience by leading with performance, celebrating sport moments, and we&#x27;re discounting less on Nike Digital. In FY 2026, we&#x27;ve elevated more than 150 stores with sport-led experiences. Over time, we will continue to rezone and elevate our fleet and close the doors that are no longer aligned to our strategy. At our scale, this takes time. We&#x27;re not finished yet. I&#x27;m confident our investments in the integrated marketplace will pay dividends for years to come. We&#x27;re also investing in experiences in our key countries and cities to accelerate demand. In global football, our grassroots tournament, TOMA, has reached more than 10,000 kids across 25 cities to date. In basketball, we continue to invest globally, from our partnerships with the Chinese High School Basketball League and its 600 teams to Jordan&#x27;s The One tournament in 20 cities around the world. In running, we launched the After Dark Tour in Shanghai. It will reach seven cities this fall. Last year, 50,000 runners joined, and a third were first-time runners. With our more expanded reach, we expect even more impact. Being more local matters. It deepens connection, it builds loyalty, and it creates a pull market for our brands and products. As we strengthen NIKE, Inc.&#x27;s foundation, we&#x27;re taking decisive action across our supply chain to lower cost, streamline operations, and rightsize our distribution network to match the demand ahead. We&#x27;ve redeployed resources from our NIKE Direct technology teams to better support the company end to end across the entire value chain. We&#x27;re investing in advanced tools and capabilities to improve speed, precision, and reliability in everything we create, from Air Manufacturing and materials innovation to how we plan, make, and move product to the marketplace. At its core, this work is about serving athletes better and creating a more profitable business. That&#x27;s especially important in Greater China, a critical long-term growth market for Nike, where we are fully committed to winning. Our teams in China are executing a comprehensive reset, returning to sport and innovation, taking a more local approach to product creation, and building a territory-level offense. At the same time, we&#x27;re reimagining how we operate in the marketplace. We&#x27;re working with partners in evaluating new ways to accelerate our return to growth so we can be more premium, more culturally connected, and move at the speed of the Chinese consumer with seamless journeys across digital and physical retail. In the near term, we&#x27;re executing, cleaning up inventory, investing in must-win doors, and when we invest, we&#x27;re seeing sales increase high single digits. I&#x27;m confident in our leaders and our plans to restore long-term marketplace health in Greater China. Converse sharpened its strategy this quarter. It&#x27;s getting clearer on the role it plays within NIKE, Inc. and where it will grow, especially with the Chuck Taylor and Jack Purcell franchises. As part of that focus, we announced that Shai Gilgeous-Alexander has joined the Nike Basketball family. Shai and Nike Basketball are a perfect match. This move allows Converse to fully focus on serving creators through its lifestyle business. That clarity matters. When we&#x27;re focused, we win. Right now, global football is the best example of that playing out through the Sport Offense. It&#x27;s been an incredible few weeks of the World Cup. What feels different this time around is we&#x27;re not treating the tournament as a single moment. We&#x27;re using it to reshape our business, telling a connected story over time, engaging different communities in relevant ways, and building momentum that carries well beyond the tournament. We built a full Nike football universe. It started with a simple image of 31 Polaroids, a map of what was to come. An epic film called &quot;Rip the Script&quot; followed, branching off into individual athlete stories, collaborator collections, innovation unveils, retail experience, and local tournaments. We built it this way because the next generation wants to engage with sport on their terms, discovering, sharing, and participating in the story as it unfolds. Every beat, every story is a doorway, giving different micro-communities their own way in. This is the way to reach scale in today&#x27;s culture. By the first week of the World Cup, we had 1.5 billion views of our various stories. This is about deeply understanding today&#x27;s consumers and building modern, meaningful, and innovative connections with them. This is nothing new for Nike. Once again, we&#x27;re out front rewriting our own marketing playbook. At the center of the Nike Football universe is amazing product. We launched AeroFit in our national team kits to help athletes compete in extreme conditions. By the start of the tournament, we had already sold 2.5 times the number of kits compared to the same period in World Cup 2022. Earlier in the year, we redesigned our Tiempo and Phantom franchises. Before the tournament, we launched our new Mercurial in two expressions of speed. At launch, the Mercurial became the fastest selling 24-hour launch for cleated footwear in the history of Nike Direct. We also connected Nike Mind to the tournament in team colors to fuel our new innovation. With our X2 collections, we created amazing energy with leading creatives, and we reached scale through Nike Sportswear, Skate, Cactus Jack, and N7 to connect deeper with broader football culture. As we talked about last quarter, we&#x27;re activating the marketplace, elevating over 5,000 football doors around the world. The World Cup is always a moment to prove ourselves. It&#x27;s one of the toughest battlegrounds in sport, and we&#x27;re coming with our best. We&#x27;re leading the conversation in shaping football culture, a strong early proof point for the Sport Offense. As we move into fiscal year 2027, we&#x27;re focused on building on that momentum. Here&#x27;s what you can expect from our teams. As we scale the Sport Offense across more sports, we expect growth to expand beyond Running into Training, Basketball, and ACG. That progress will continue to be uneven. We expect Sportswear and Jordan street wear to continue to be negative this fiscal year with improvement expected in the back half. We know changing their trajectory is critical to restoring sustainable top-line growth because together, they represent approximately half of our revenue. We are moving quickly to reposition both businesses. In the second half, Nike Sportswear will introduce more than a dozen new footwear styles, each with distinct consumer journeys. This work will take time to scale and translate into consistent results. Our teams are also focused on inspiring the consumer in modern ways while driving commercial impact at local sports moments. We will continue to invest in how we show up as a premium brand in both digital and physical retail, including a plan to elevate 50% of our Nike Direct-owned fleet by the end of the fiscal year. Across the enterprise, we&#x27;ll operate with even greater discipline to improve planning accuracy, strengthen inventory management, and expand our margins over time. Most importantly, we look forward to sharing the next phase of our growth strategy at our Investor Day on November 16th and 17th. Before I pass it to Matt, I want to take a moment and recognize him for his many contributions to Nike over his nearly 18 years at this company. Matt helped guide the company through a demanding stretch, and he has been a trusted partner to me and to this team. I appreciate his continued support and his commitment to ensuring a seamless transition in the coming weeks and months. I&#x27;d like to thank him for all he has done for Nike and wish him the very best in his next chapter.
+
+Matt Friend: Thanks, Elliott. I&#x27;ve truly valued the partnership with you and this team, and I&#x27;m proud of the progress that we&#x27;ve made together. As we close fiscal 2026, we made meaningful progress across the business through rebalancing the product portfolio, driving momentum and growth in performance while reducing classic footwear franchises by more than $2 billion, keeping revenue flat on a reported basis versus the prior year. Stabilizing gross margins, excluding the impact of incremental tariffs, taking initial steps to reset our cost base and improve operating efficiency and effectiveness. Our balance sheet is strong, with substantial liquidity and flexibility to operate as we go forward. Our fourth quarter financial performance was in line with our expectations. The operating environment became more challenging as we progressed through the quarter. After a stronger start in March, especially in North America, by mid-April, we began to see a deceleration in retail sales trends. Our consumer is under pressure around the world, and we can particularly see it having a larger impact on Sportswear, which declined double digits in the quarter with a similar decline in retail sales. At the same time, momentum in performance sports continued to build, growing mid-single digits and delivering positive year-over-year retail sales comps across running, training, and global football, as well as other sports. We are monitoring marketplace inventory and promotions closely and adjusting buy plans to manage future supply and sell-in with demand and improvement in full price sales. Before I turn to our results, I want to address an unplanned benefit related to tariffs, which was recognized in the quarter and was not included in our previous financial guidance. In the fourth quarter, we determined that the financial recovery of claims related to incremental tariffs paid under IEEPA had become probable. This resulted in the recognition of a one-time benefit of $986 million, offsetting the IEEPA tariffs embedded within cost of sales that had been expensed through the income statement throughout fiscal 2026. As of quarter end on May 31, we collected over $300 million of cash related to these claims. The remainder of the benefit was recorded to accounts receivable as we await recovery. Tariffs remain a dynamic cost headwind that we expect to continue looking forward, and so I will share more on our rate assumptions later in my remarks. I will turn to our fourth quarter results. For the quarter, revenues were down 1% on a reported basis and down 4% on a currency neutral basis, reflecting modest growth in North America, more than offset by expected declines in Greater China, EMEA, and Converse. NIKE Direct was down 9%, with Nike Digital declining 12% and Nike stores down 7%. Wholesale grew 1%. Gross margin was 49.2%, up 890 basis points versus the prior year, driven by a 900 basis point benefit related to recovery of IEEPA tariffs. ] Excluding this benefit, gross margin would&#x27;ve been 40.2%, down 10 basis points versus the prior year, which included additional severance costs related to supply chain actions in North America and EMEA we highlighted last quarter. We expect these actions will deliver positive operating leverage and gross margin in fiscal 2027. SG&amp;A was down 2% on a reported basis versus the prior year, reflecting continued discipline managing expenses while accelerating investment for the World Cup. Our effective tax rate was 19.6%. Earnings per share for the quarter was $0.72, and excluding the benefit on tariff recovery, was $0.20. Inventory was flat versus the prior year with continued progress made to address aged inventory in Greater China. For the full year, revenue was flat on a reported basis and down 2% on a currency neutral basis. Gross margin was 42.9%, up 20 basis points versus the prior year, including a 210 basis point benefit related to recovery of IEEPA tariffs. Excluding the benefit, gross margin would have been 40.8%. Diluted earnings per share was $2.10, down 3% versus the prior year. Excluding the benefit on tariff recovery, earnings per share would&#x27;ve been $1.58. Looking at our reported full year results for fiscal 2026, you can clearly see that our gross margin slightly expanded while earnings per share modestly declined, despite significant investment and nearly $400 million of severance charges made to reposition and create a healthier foundation for our business. Now I will turn to performance in the geographies. In North America, Q4 revenue grew 3%. NIKE Direct was down 6%, while Nike Digital was down 5%. Nike stores were down 7%. Wholesale grew 10%. EBIT increased 91% on a reported basis, and excluding the tariff refund benefit, EBIT would&#x27;ve declined 1%. North America continues to drive momentum and performance, including strong double-digit growth in global football and running, as well as growth in kids and golf. Sportswear was down high single digits. Retail sales grew over the first six weeks of the quarter. However, we did see a deceleration in late April, which we continue to monitor closely, particularly in Sportswear and Jordan street wear. Wholesale revenue growth was driven by new and existing distribution. One highlight I&#x27;d like to note is that our revenue growth and retail sales comp with Foot Locker was positive for the first time in four years, and we continue to be encouraged about the path ahead. Inventory grew mid-single digits in line with our plans with a healthy closeout mix, and importantly, excluding the tariff refund benefit, underlying gross margin profitability continued to improve year over year. In EMEA, Q4 revenue was down 6%. NIKE Direct declined 16%, with Nike Digital down 24% and Nike stores down 9%. Wholesale was down 1%. EBIT was down 8% on a reported basis. EMEA continues to work through heightened inventory and promotional levels, disruption in the Middle East, and a higher portfolio mix of Sportswear than our other geographies. We had continued momentum and performance through running, global football, and golf, all of which grew double digits versus the prior year. Although digital revenue declined, off price was down over 50% following aggressive actions to reduce promotions. This resulted in a 15 point improvement in full price realization. Sportswear declined double digits and sell-through continues to be challenging, and so we have tightened buys and moderated sell-in plans for the near term. Total inventory dollars were up low double digits with actions in place to reduce supply and accelerate liquidation to improve marketplace health. In Greater China, Q4 revenue declined 17%. NIKE Direct declined 14%, with Nike Digital down 25% and Nike stores down 9%. Wholesale declined 19%. EBIT was down 20% on a reported basis. As you heard Elliott say, there are several changes underway in Greater China, and the team continues to execute on their plan. In-season sell-through has improved sequentially and average retail discounts are down . We are seeing recovery in full price realization on digital after more aggressive actions to reduce promotions over the last two quarters. Running grew mid-single digits and Global Football and Tennis were up double digits. Our pinnacle retail expression, The House of Innovation in Shanghai, posted double-digit growth for the quarter. We also saw sales growth in the doors that we have reset and encouraging initial results at our newest ACG door in Nanjing. Inventory was down double digits with units also down double digits. We continue to take actions with partners to clean up the marketplace and expect revenue trends in Greater China over the near term to be in line with recent performance. In APLA, Q4 revenue was down 1%. Nike Direct declined 3%, with Nike Digital down 8% and Nike stores up 2%. Wholesale was up 1%. EBIT declined 1% on a reported basis. The business across this geography continues to be mixed, with strength in select territories and performance sports offset by ongoing pressure in sportswear. Running and Global Football grew double digits with high single digit growth in Tennis and ACG. Across the marketplace, the team is focused on elevation and expansion. Where we have invested in elevated retail, we are seeing a strong increase in comp sales growth. We also added new digital partners across five Southeast Asian countries. Inventory grew high single digits versus the prior year, with a sequential improvement in closeout mix as inventory actions continue across the geography. Now I will turn to our outlook. The environment around us continues to be volatile, including evolving tariff policies, ongoing disruption in the Middle East, oil prices, and other factors that could impact operating costs, consumer behavior, and weakness in store traffic and retail sales. These assumptions reflect the macro environment as it stands today, and we are not expecting the environment to improve meaningfully over the next six months. Last quarter, we provided guidance which cumulatively included the fourth quarter of fiscal 2026 through the first two quarters of fiscal 2027. With revenues to be down low single digits, gross margins to inflect positive in Q2, and earnings to be flattish over this period. We reiterate our expectation for earnings to be flattish over that time period, excluding the benefit from tariff recovery. However, the composition has shifted. Considering the current macro environment as well as recent sell-through trends, we are taking actions to tighten buys, reduce future sell-in, and manage inventory. This will result in revenue moderating, but also higher gross margins. We now expect revenue to be down low to mid single digits, with Q2 having a sequential deceleration from Q1 due to some unique factors equating to a multipoint headwind, including higher digital promotions in the prior year in EMEA and timing of North America wholesale shipments. We now expect gross margin expansion earlier, beginning in Q1. We will continue to be disciplined with SG&amp;A management, driving productivity benefits and operating overhead beginning in Q1. Specifically for the first quarter, we expect reported revenues to be down low to mid single digits with no expected benefit from foreign exchange and currency neutral revenue growth consistent with recent performance. We expect gross margin in Q1 to be slightly positive. The tariff environment continues to be uncertain. Our forecast is based on incremental tariff rates of 10% continuing through the end of July and then increasing to 15% thereafter, as we communicated last quarter. We expect Q1 SG&amp;A dollars to be flat, with operating overhead declining while demand creation grows high single digits as we invest into the World Cup. We expect our full year tax rate to be in the low 20% range. While the environment remains volatile and it is taking more time for the top line to inflect positively, we remain confident in the actions we control to improve EBIT margins and increase cash flow from operations. We are tightly managing expenses, reallocating resources to elevate retail and drive deeper consumer connections, and taking actions to structurally improve the efficiency and profitability of our supply chain, as well as Nike&#x27;s overall business. With that, I will pass it back to Elliott.
+
+Elliott Hill: Before we go to questions, I want to leave you with one thought. We spent a lot of time this quarter talking about sport, the highs, the setbacks, the pressures that define teams. Yet there&#x27;s one I keep coming back to. Earlier this month, we watched something special happen in New York. The Knicks became NBA champions. A team that had carried the weight of expectations for more than 50 years finally broke through. When you look at what happened at the final buzzer, the trophy, the celebration, the joy across the city, it&#x27;s easy to think that&#x27;s where it was won. It wasn&#x27;t. Their championship wasn&#x27;t built on a single series, or even in one season. It was built over time, through setbacks and step forwards, through relationships, and buying into a system where everyone knows their role. You saw it when it mattered most. Every one of those wins in the finals was a fight. Double-digit deficits. They didn&#x27;t flinch. They didn&#x27;t panic. They went to work, chipping away. One stop, one bucket. Another stop, again and again. That&#x27;s not luck. That&#x27;s a team that&#x27;s ready. Most importantly, that&#x27;s belief. Belief in their system, belief in each other. Brunson kept coming. Towns was disruptive at both ends. Hart made the hustle plays. Different players, one goal, all focused on closing the gap, possession by possession. That&#x27;s what I see in our team. We believe in our system, in each other, in the way we&#x27;re building this. Not because the work is finished, and not because every result is where we want it to be today, but because we know what it&#x27;s built on. I see the pr ogress. I see the structural change. I see the foundation getting stronger. I see the Sport Offense taking hold. I see a team that&#x27;s been tested and is ready for what&#x27;s in front of us. The Knicks reminded all of us of something important. The real story is never just the celebration. The real story is everything it took to get there. That&#x27;s exactly how we&#x27;re building Nike, the right way. The goal isn&#x27;t one championship. It&#x27;s building a team that can do it again and again. Operator, we&#x27;re ready for questions.
+
+Operator: We will now begin the question and answer session. To ask a question, press star, then the number one on your telephone keypad. We kindly ask that you please limit your initial question to one. Our first question will come from the line of Adrienne Yih with Barclays. Please go ahead.
+
+Adrienne Yih: Great. Thank you very much. I guess, Elliott, one of the things we talked about was kind of the difficulty in full price sell-through of, I guess, primarily Sportswear. I&#x27;m just trying to figure out how much R&amp;D and innovation investment in that Sportswear category to drive future growth. If you&#x27;re pulling back on inventory and focusing on full price selling, yet having struggles in full price selling, just wondering how you can get the performance success to halo out to Sportswear. Thank you very much.
+
+Elliott Hill: Yeah. Great question. Thank you, Adrienne. Let me start first with the Sport Offense, because I think it&#x27;s really important for everyone on the call to understand. We understand the importance of getting both Nike Sportswear and Jordan street wear back to growth. With that said, our point of differentiation, our point of distinction, what creates authenticity for Nike is our sport business, and that creates the halo over both of those brands. It&#x27;s also which differentiates us from fashion brands. The reason why we&#x27;ve put so much time on the Sport Offense is because we believe that&#x27;s how we create that authenticity around that business. We&#x27;ve created a portfolio of sport verticals Small cross-functional teams focused on a consumer, Nike Running, which I&#x27;m sure we&#x27;ll dive into here in a minute. It led the way. As you heard in the prepared remarks, we&#x27;ve had great response with the sharp focus on the consumer, whether it&#x27;s the pro duct, whether it&#x27;s the investments we made on the ground in retail with EKINs, our tech reps. The results are clear. Running grew $1 billion over the last five quarters, and we&#x27;ve gained five market share poi nts. Shifting over to other sports, we see it in the Sport Offense. It&#x27;s working in real time. Nike Basketball, that team. Yes, we have Nike A&#x27;Two, the Nike Ja 3 , but the way they respond around the Knicks championship&#x27;s been phenomenal. The ad we ran, the championship product, the pre-orders in footwear. Nike Football, I&#x27;m inspired. You heard me talk about that in my prepared remarks around the way the Nike Football team is leveraging the World Cup to create a halo over the Nike brand, not just sport, but also culture. We would not be doing that if we weren&#x27;t in the Sport Offense. We see momentum gaining. Training, tennis, golf, outdoor. I&#x27;ll use one example before I jump to Sportswear. I&#x27;m not sure if you guys watched Serena today, but she had the Radical Air on. That&#x27;s performance product. That will start to show up. That innovation will start to show up in some of our Sportswear as well. When we lead with sport, we win. As it relates to Sportswear and Jordan, we have taken $2 billion out of the market in FY 2026 of our classic franchises. We do have now dedicated teams against each of those consumers. That team now is looking to the future, and in the second half of FY 2027, Sportswear is going to introduce more than a dozen new footwear styles. It&#x27;s not just going back to the vault and doing old retro shoes. It is leveraging innovation, and you&#x27;ll see some newness and freshness coming in new silhouettes. The Sportswear team&#x27;s moving to quickly reposition the business, being more community driven, on the ground, working with local creators, authentic storytelling and product. We&#x27;re investing in accelerating our local product creation as well. You&#x27;ll see us leverage that more around the world. In the end, it&#x27;s going to take time to scale, but I&#x27;m confident in the work that the teams are doing.
+
+Operator: Our next question will come from the line of Bob Drbul with BTIG. Please go ahead.
+
+Bob Drbul: Hi. Good afternoon. Matt, I just want to say thanks for the last 17 years. It&#x27;s been a pleasure, and wish you all the best.
+
+Matt Friend: Thanks, Bob.
+
+Bob Drbul: I guess if I could shift. Elliott, when you look at the innovation pipeline, I think one of the bright spots really has been the Mind. I guess two parts to this is that when you think about your ability to scale the Mind shoe and sort of broaden that out, can you talk about what you&#x27;re doing throughout the business, how quickly that can occur? I guess the second piece of it is just when you think about the innovation over the next 6 to 18 months, where are you most optimistic, most excited about what is coming in the pipeline? Thanks.
+
+Elliott Hill: Yeah. Thank you, Bob. I&#x27;ll go back to we&#x27;re leading with the Sport Offense. We now have those small cross-functional teams against each of the sports, obsessing the consumer, taking the insights for the consumer, translating that into a relentless flow of innovative, beautiful, coveted product across footwear, apparel, and accessories. We needed to get that going, Bob. That&#x27;s where a Nike Mind comes from, as an example. The first time you&#x27;re going to see the product ac ross all of the sports that the teams worked on from brief to the market will be spring 2027. That&#x27;ll be the first time you&#x27;re going to see the fruits of those teams&#x27; efforts. Nevertheless, I am excited what the team continues to do in running, where they set it up. This quarter alone, we launched the Peg 42, and it was a full length encapsulated Zoom Air bag and sold through well. As I look forward to running the Aero-FIT product that we launched in football is going to show up in running apparel in fall 2026. We&#x27;ve got a Vomero Plus 2 coming in new in running. ACG continues to bring really interesting product. The Radical AirFlow is amazing looking product, and that sold well. The long sleeve sold out immediately. You&#x27;ll see us th en also leverage that innovation across multiple sport categories. Football, we&#x27;ve talked a lot about Aero-FIT, the Mercurial pack coming back next year with the Women&#x27;s World Cup. I&#x27;m excited. We&#x27;re hosting a bunch of retailers yesterday and today in New York. We&#x27;ve had tre mendous feedback to the product coming there, both in sport and in culture. Basketball, excited about the dimension that the team&#x27;s bringing there. Of course, Caitlin Clark&#x27;s coming, so that&#x27;ll be launched in Holiday 2026. Training, Nike Mind. We see a big opportunity there, and you&#x27;ll see us scale that beyond the slide coming in spring of 2027. Free Metcon, another performance fabric or innovation with Free. That&#x27;s doing well. Nike Pro, men&#x27;s and women&#x27;s. The point there is, and it&#x27;s not just Performance. I think the team is doing a nice job of launching new products in sportswear. Probably the best example this quarter would be the Moon Shoe. Short answer to your question is, it&#x27;s taken time to get the flow of innovation and product going, but I&#x27;m e xcited by what the team&#x27;s doing. I&#x27;m confident in the teams. You&#x27;ll start to see, season in, season out, that relentless flow of product that we expect, and you expect out of Nike.
+
+Operator: Our next question will come from the line of Matthew Boss with JP Morgan. Please go ahead.
+
+Matthew Boss: Great, thanks. Elliott, could you elaborate on the sequential cadence of sell-through trends across performance relative to sportswear? What you see as the optimal mix between performance and sportswear versus the roughly 50-50 split today. Matt, just on the numbers, could you help us just bridge the drivers of first quarter revenues down low to mid single digits, further moderation in the second quarter, just relative to the -1% decline here in the fourth quarter as the base.
+
+Elliott Hill: Thank you, Matthew. Again, we don&#x27;t break out sell-through by sport and sportswear. What I can tell you is, we had a strong start in March, especially in North America on sell-through. The teams watch it, track it every single week. We&#x27;re on it watching sell-through. By mid-April, we began to see a deceleration in retail sales trends. That softness did coincide with, we believe, our consumer being more under pressure, impacting traffic and discretionary spend. Matt did touch on it, I think, in his prepared remarks. We are seeing a strong bou nce back with the World Cup momentum right now. As we moved into June, we are seeing a halo that is being created by the World Cup. It&#x27;s something that we will continue to monitor every single week and make the necessary adjustments that we need to make on forward orders. In terms of optimal mix, I think ultimately the consumer&#x27;s going to decide what the optimal mix is. It&#x27;s not something that&#x27;s predetermined. I think if we predetermine we want X business to be bigger than the other, I think it forces our teams to do unnatural things to get to that number. It is not a number that we&#x27;re driving the teams towards. We&#x27;re going to let the consumer ultimately decide the mix of sport to sportswear.
+
+Matt Friend: Matt, on the revenue guide, I think the way to think about it is, we provided specificity on the first quarter that we expect revenue to be down low to mid single digits. I think the biggest driver in Q1 versus Q4 is the fact that FX will no longer be a tailwind to revenue. Outside of that, we don&#x27;t expect a meaningful change in the mix of the portfolio or anything else. As it relates to Q2, we just wanted to highlight that we expect a sequential deceleration relative to Q1. As you&#x27;ll recall, in Q2 of last year, there were some anomalies that drove our revenue, in that particular quarter. The two largest ones that equate to a multi-point headwind were much higher level of digital promotions in EMEA last year, in the second quarter. You can see from our results this quarter, we&#x27;ve taken a massive turn on the amount of promotional activity that&#x27;s on nike.com and on our digital platforms in Europe. Our off-price business was down 50% versus the prior year. It&#x27;s the right decision. It&#x27;s strategically what Elliott highlighted as he came in, that we need to reposition digital to be a premium business. That&#x27;s going to create a comp issue in Q2 of next year. We also had extraordinarily high wholesale growth in North America, in Q2 last year, also related to some timing anomalies. We just wanted to call that out in advance as we think about this performance over the next two quarters.
+
+Operator: Our next question will come from the line of Lorraine Hutchinson with Bank of America. Please go ahead.
+
+Lorraine Hutchinson: Thank you. Good afternoon. I was hoping you could go into a little more detail on your China strategy. It sounds like there are some renovations underway for the physical fleet, but how are you thinking about the direct-to-consumer, particularly the digital business from here?
+
+Elliott Hill: Yeah. Lorraine, I&#x27;ve said this every quarter that I&#x27;ve been on this call, and I&#x27;ll continue to say it. China, it&#x27;s the second largest market today. It&#x27;ll be the second largest market in near term or three, five years from now. We remain committed to serving the Chinese consumer, and we&#x27;re going to do it through sport. I think the key in China is we have to get back to growth in China, we have to be more premium and culturally relevant, we have to lead with sport. It&#x27;s those three things. In sport, some of the proof points, running did grow mid single digits this quarter. We had a great launch of the Peg 42 there. The team just didn&#x27;t sell it online. We sold it in physical doors, 2,000 doors, and we really elevated the presentation, which is what we need to do more of. Global Football was up double digits. We launched the Mercurial. We had really good storytelling, both digitally and physical on that. The team&#x27;s moving resources out to our territories and our cities, connecting with consumers, which I think is also critical to our success there. We&#x27;ve got the After Dark Tour from a running perspective up and going there. We celebrated the Chinese Basketball League. I talked about that. We know that&#x27;s not enough, Lorraine. We are going to take additional actions to reimagine the marketplace. Number one, it&#x27;s got to be easier for a consumer to find, and we do have to be more culturally connected. We&#x27;re repositioning the brands as premium. To do that, we&#x27;ve got to continue to clean up the marketplace and elevate the marketplace. We have to invest in elevating online and offline storefronts so that we have a consistent consumer experience between that online experience that you referenced and then the offline experience. We know that success in China is going to require deep local partnerships, and we continue to execute the reset with both online and brick-and-mortar in mind and those partners in mind. We&#x27;re working closely with them. Two last points. Local for local, we have hired and are resourcing our Greater China local product creation team. They will be delivering locally designed, developed, and manufactured product in China in holiday 2027. The last thing I&#x27;ll say is it&#x27;s been great to have Cathy Sparks leading that team. I have a tremendous amount of confidence in her and her team. We have a clear diagnosis, we have a plan in place, and we&#x27;re moving with urgency. Overall, pleased with the progress we&#x27;re making in China.
+
+Matt Friend: I was just going to add that we also highlighted this quarter the progress that the team continues to make in China, and I just wanted to reiterate a couple things that I said on the call. We&#x27;re seeing recovery in full price realization on digital. In addition to everything Elliott said, the team has taken aggressive actions to reduce promotions over the last two quarters, and we are seeing that bear fruit across the digital properties in Greater China, including partners. Our pinnacle retail store, the most premium Nike store that we have in China is in Shanghai, the House of Innovation, and it grew double digits in the quarter. A reflection of elevating retail and focusing on sport in the market. As Elliott referenced in his remarks, where we&#x27;ve elevated our other retail doors with our partners, as we&#x27;ve talked about our top door offense, we&#x27;re seeing strong comp performance in those doors for another sequential quarter. We continue to be encouraged by the actions that we&#x27;re taking and the decision that we&#x27;ve taken to sell in less inventory into the marketplace in order to create a more full price business. The progress that we&#x27;re making with our partners on aged inventory in the marketplace is meaningful. As we look forward, we do expect that the revenue trends in Greater China over the near term will be in line with our recent performance, and we continue to believe that profitability will bottom before sales in this market.
+
+Operator: Our next question will come from the line of Michael Binetti with Evercore ISI. Please go ahead.
+
+Michael Binetti: Hey, guys. Thanks for the question. Matt, let me add my thank you for the last 17 years. Wishing you all the best.
+
+Matt Friend: Thanks, Michael.
+
+Michael Binetti: Maybe just a couple brief comments on where the order books on the wholesale side saw the most impact, what geos got better or worse, t hen maybe just a qualitative thought on the back half of fiscal 2027. I know you commented the Sportswear will be down for the year but improves in the second half. That&#x27;s negative for the full year. Is that negative as you start to look out to the spring/summer 2027 books? How are retailers in general approaching spring/summer 2027 overall, given the pretty aggressive actions you guys are taking as you work through the channels here?
+
+Elliott Hill: Here&#x27;s what I&#x27;d just say on the outlook as we look out. We reiterate that we expect earnings to be flattish. I want to start there over the three-quarter period that we guided. We do know that the composition has changed. Matt hit on that in his prepared remarks. Part of that is the softer sell-through and weaker macro environment, we are tracking the sell-through weekly and making adjustments. We expect revenues over that period that we guided to be down low single digits to mid-single digits. At the same time, we expect gross margins to expand in Q1, we are actively managing cost in our business, we will see the benefits beginning in Q2. We look forward to sharing more about our overall view to the future at Investor Day from an outlook perspective. Again, overall, that&#x27;s how we&#x27;re seeing the balance of this calendar year. Then, like I said, we continue to track sell-through, the order books, and we&#x27;re making the adjustments that we need to make.
+
+Operator: Our next question will come from the line of Aneesha Sherman with Bernstein. Please go ahead.
+
+Aneesha Sherman: Thank you so much, and best wishes to you, Matt. Elliott, about six months ago, you talked about being in the middle innings on the turnaround. We now go into fiscal 2027. Can you give us an update on where you&#x27;re at, and do you expect FY 2028 to be the first &quot;normal&quot; year of operations? Then Matt, a follow-up on margins. You said there&#x27;s a clear path to double-digit margins. Today, you guided for a faster inflection in margins than before. Can you walk through some of the main drivers of this margin inflection that are aside from operating leverage? Excluding sales growth, what gives you the confidence that margins will inflect first? Thank you.
+
+Elliott Hill: Yeah. Well, first of all, I don&#x27;t think there&#x27;s been anything normal since I&#x27;ve sat in this chair.
+
+Matt Friend: Me either.
+
+Elliott Hill: There&#x27;s been nothing normal about this. In December of 2024, we launched the Win Now actions, and it helped us, without question, rebuild the foundation of Nike. We do remain on track to sunset the Win Now actions by the end of this calendar year. I want to reiterate that. The idea is we wanted to move through the actions in a really thoughtful sequence. We began first around culture, getting the team refocused on sport and growth and really inspiring our teammates around that. I think we&#x27;ve made tremendous progress there. It was also about reigniting our brand, being more emotional and inspiring with consumer connections. Hopefully, you&#x27;re seeing and feeling some of that of us through this quarter. We started to focus on our product portfolio, driving a steady flow of innovative, coveted, beautiful products. Next, it&#x27;s about how we then start to execute out into the countries and the cities around the world that make a difference for us. We continue to elevate. I think we&#x27;re making tremendous progress, and we are prepared as we move through this calendar year to sunset. What that then does sets us up to run the Sport Offense, and we are going to share more of what&#x27;s to come next at our Investor Day this fall. I&#x27;ll just end here is that we&#x27;re not building this business for the next quarter or the next year. We&#x27;re building it for the decade to come, and sunsetting Win Now is just the next step on our journey. Again, we look forward to outlining more in November.
+
+Matt Friend: On margins, Aneesha. I would say that our performance this quarter has given us increasing confidence that our margins are stabilizing and that we&#x27;re starting to see a pathway back towards gross margin expansion. In the fourth quarter, our margins, if you exclude the tariff benefit, were down 10 basis points versus the prior year. That was better than how we guided. We guided to be down 25-75 basis points. I would say that the biggest driver was discount improvement that we&#x27;re seeing in North America. We&#x27;re seeing lower sales-related reserves in North America, lower cancellations, and lower discounts. That&#x27;s been giving us confidence that margins are coming back. We had four quarters of sequential improvement in our margins overall throughout fiscal year 2026. I do think it&#x27;s really important to note that we highlighted in the third quarter, and we&#x27;ve talked about this a couple of times now, that we see meaningful opportunity to structurally improve our gross margins, really focused on taking out costs of our supply chain in the make of our product. The actions that we took in Q3 and Q4 were the initial steps of us reducing the number of facilities we operate, to changing the size of our workforce, to changing the way we flow product from factory to retail. We expect that while those were costs largely in fiscal year 2026, we expect those to drive margin expansion in fiscal year 2027 and contribute to this trajectory to get back to double-digit margins, as you referenced. Obviously, as we continue to take actions on our business, reducing tightening buys, reducing the order book in holiday and reducing the order book as we look beyond, we do expect that we&#x27;re going to have a more full-price business and a higher and healthier business, that should help us pull margins up in the geographies outside the U.S. that are still depressed relative to where they were.
+
+Operator: Our final question will come from the line of Ike Boruchow with Wells Fargo. Please go ahead.
+
+Ike Boruchow: Hey, Elliott and Matt. Matt, congrats on the 17 years. I just wanted to focus on North America wholesale. I know you guys don&#x27;t guide by geography or channel, but just in terms of the shaping, I guess my highest level question is, are there any quarters next fiscal year you&#x27;re expecting North America wholesale to decline just based on the sell-in and some of the comments that you made on POS? Just kind of curious if you could help shape that, at least for the first half that you had walked us through. Thanks.
+
+Elliott Hill: Let me just Here&#x27;s what I&#x27;d say about North America. They continue to lead the comeback. That team does what Tom Peddie and his crew have done. I think part of it is because the biggest part is they&#x27;ve centered on sport and they&#x27;re elevating the marketplace. Not only our own digital footprint and physical footprint, Nike, but also the relationships with the wholesale team as well. Again, I think what they&#x27;ve been able to do is the model for the rest of the geos to follow. The only other thing that I would say really quickly is that when we do elevate, we see better sell-through, stronger sell-through, both in our own doors and our partner doors. The team&#x27;s doing a great job of managing sell-through every single week, making certain that we&#x27;re adjusting order books, making certain we&#x27;re shipping in the appropriate level of inventory so that we drive not only revenue for ourselves, but revenue and profitability for our wholesale partners as well. I think the teams, they found a really good rhythm there, and I remain very bullish on North America and their ability to continue to have sustainable growth moving forward.
+
+Matt Friend: I would just add, I think when you look at Q4 and you look at the North America wholesale growth reported up 10%, I just want to make the point that we didn&#x27;t sell in up 10%. There was a meaningful amount of that revenue growth that was associated with lower returns or sales related reserves and returns, lower discounts and lower cancellations. It&#x27;s a healthier business in North America that contributed to that growth in Q4. That wasn&#x27;t just a wholesale comp. When you look forward into 2027, specifically to your question, Q2 has a tough compare in North America. What I would say is that without getting into the specificity of every quarter, Q2 does have a tough compare in North America, and we continue to believe North America is leading our progress. We&#x27;ve talked for several quarters about the fact that the geos are operating on different timelines. While we&#x27;ve seen a little bit of a blip associated with retail sales, in North America, it&#x27;s highly correlated, as we can see, with gas prices and how those fluctuated in North America. We continue to believe that North America is out front leading us in our turnaround and in our comeback. We&#x27;re looking forward to the mome ntum that we continue to build in that geography. I referenced Foot Locker and the fact that this quarter was the first quarter that we grew both Nike revenue plus Nike retail sales in Foot Locker in over four years. We&#x27;re encouraged by that relationship. You know they&#x27;re an important partner to us in North America and outside, but especially in North America. We continue to be furthest ahead in the progress we&#x27;re making in Nike Direct in North America and in digital. We&#x27;re continuing to take the steps forward there to a more full price business and, believe that we&#x27;re on the right path, as it relates to that marketplace.
+
+Operator: That will conclude the question and answer session and our call today. Thank you all for joining. You may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 나이키 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2022','FY2023','FY2024','FY2025','FY2026'];
+const QS=['FY25 3Q','FY25 4Q','FY26 1Q','FY26 2Q','FY26 3Q','FY26 4Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[46710,51217,51362,46309,46398]},
+    {name:'영업이익',color:PAL[1],data:[6675,5915,6754,3702,4182]},
+    {name:'순이익',color:PAL[4],data:[6046,5070,5700,3219,3108]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[46.0,43.5,44.7,42.7,43.2]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[46.0,43.5,44.7,42.7,43.2]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[14.3,11.5,13.2,8.0,9.0]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[12.9,9.9,11.1,7.0,6.7]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[11269,11097,11720,12427,11279,10972]},
+    {name:'영업이익',color:PAL[1],data:[788,321,927,1006,783,1392]},
+    {name:'순이익',color:PAL[4],data:[794,211,727,792,520,1069]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[41.5,40.3,42.2,40.6,40.5,50.1]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[41.5,40.3,42.2,40.6,40.5,50.1]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[7.0,2.9,7.9,8.1,6.9,12.7]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[7.0,1.9,6.2,6.4,4.6,9.7]}
+  ]});
+
+createToggleBarChart($('ch-geo'),{labels:['북미','EMEA','중화권','아시아태평양·중남미'],
+  legendId:'lg-geo',h:300,unit:'%',
+  series:[
+    {name:'매출 증감',color:PAL[0],unit:'%',data:[3,-6,-17,-1]},
+    {name:'세전영업이익 증감',color:PAL[2],unit:'%',data:[91,-8,-20,-1]}
+  ]});
+
+createToggleBarChart($('ch-chan'),{labels:['나이키 다이렉트','나이키 디지털','나이키 매장','도매'],
+  legendId:'lg-chan',h:300,unit:'%',
+  series:[
+    {name:'전사 증감',color:PAL[0],unit:'%',data:[-9,-12,-7,1]},
+    {name:'북미 증감',color:PAL[2],unit:'%',data:[-6,-5,-7,10]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:QS,legendId:'lg-guide',h:300,unit:'$M',
+  series:[
+    {name:'분기 매출',color:PAL[0],unit:'$M',data:[11269,11097,11720,12427,11279,10972]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='NKE_FY26Q4_20260625_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

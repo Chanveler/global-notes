@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ═══════════════════════════════════════════════════════════════════
+  외국계 실적 리포트 — 재사용 스켈레톤 템플릿
+  · 사용법: 이 파일을 복제 → 파일명 {티커}_{FYxxQx}_실적리뷰_v1_{YYYYMMDD}.html
+    → [플레이스홀더]와 "예시 데이터"를 실제 값으로 교체.
+  · 지시서: 해외실적리포트_지시서_v3.md 참조 (섹션 ①~⑥ + 부록).
+  · 색 컨벤션: 미국식 — 상승 초록(.up), 하락 빨강(.down). ▲▼ 병기.
+  · 차트 엔진: createToggleBarChart / createStackedBarChart / createLineChart (viewBox W=920)
+  · ⚠ 교체 체크: <title>, 상단바, KEY(주석 저장키), 각 차트 데이터, 표, 출처
+═══════════════════════════════════════════════════════════════════ -->
+<title>레드와이어 (RDW) FY26Q2 실적 리뷰 — 2026-08-05</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+.ph{color:var(--warn); background:#241d10; border:1px dashed #4a3a1a; border-radius:4px; padding:0 4px}
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+
+details.more{margin-top:8px;border-top:1px dashed var(--line2);padding-top:7px}
+details.more summary{cursor:pointer;font-weight:800;color:var(--primary);font-size:12px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:before{content:"▸ ";font-size:9px}
+details.more[open] summary:before{content:"▾ "}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<div id="topbar">
+  <span class="tb-name">레드와이어</span>
+  <span class="tb-code">RDW · NYSE</span>
+  <span class="tb-price">FY26Q2 매출 $1.171억</span>
+  <span class="tb-chg">조정EPS -$0.09 · 백로그 $5.421억</span>
+  <span class="tb-badge">매출 사상최대 · GPM 27.8% 사상최대</span>
+  <span class="tb-date">발표일 <b>2026-08-05</b>(콜 8/06) · 분기종료 2026-06-30</span>
+</div>
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>레드와이어 (RDW) FY26Q2 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">우주·방위기술 통합기업 (ROSA 태양전지판·IBDM 도킹장치·PIL-BOX 미세중력·Stalker/Penguin UAS·Octopus ISR) | 실적 이벤트 리포트 | 발표일 <b>2026-08-05</b> · 컨콜 <b>2026-08-06</b> · 분기종료 <b>2026-06-30</b> | 회계 <b>US GAAP + Non-GAAP 병기</b> · 통화 <b>USD</b> | 데이터: SEC 8-K · 회사 보도자료 · 어닝콜 트랜스크립트 · Nasdaq 컨센서스</p>
+
+
+
+
+
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">조정EPS +50% 상회</span>
+    <span class="badge b-green">매출·GPM·백로그 3대 사상최대</span>
+    <span class="badge b-blue">가이던스 재확인(유지)</span>
+    <span class="badge b-amber">Space 부문 역성장·적자전환</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <p style="margin:0 0 8px; font-weight:700">▶️ FY26Q2 실적 (GAAP · Non-GAAP 병기) · 분기 종료일 2026-06-30</p>
+      <ul class="blt">
+        <li><b>매출액</b> $117,074천 (<span class="up">전분기 대비 +20.7%</span>, <span class="up">전년 대비 +89.6%</span>) — 사상 최대. ⚠ 증가분 사실상 전부가 <b>Edge Autonomy 인수 효과</b></li>
+        <li><b>GPM</b> 27.8% (<span class="up">전분기 대비 +1.2%p</span>, <span class="up">전년 대비 +58.7%p</span>) — 사상 최대. ⚠ 전년 -30.9%는 <b>EAC 불리조정</b>이 만든 비정상. CFO 지속가능 수준 <b>low~mid 20%대</b></li>
+        <li><b>영업손실</b> -$22,090천 (전년 -$91,891천) — <b>76% 축소</b></li>
+        <li><b>조정EPS</b> <b>-$0.09</b> (GAAP -$0.19) — 컨센 -$0.18 대비 <b>+50% 상회</b>. GAAP·조정이 <b>같은 방향</b>으로 개선</li>
+        <li><b>조정 EBITDA</b> -$3,232천 (전년 -$27,394천) — R&amp;D $1,255만을 쓰고도 <b>손익분기 근접</b></li>
+        <li><b>수주·백로그</b> 수주 $165.8M · <b>분기 B/B 1.42x · LTM 1.52x</b> · 백로그 <b>$542.1M</b>(사상 최대, 전년 대비 +64.5%) · 커버리지 <b>1.14년</b></li>
+        <li><b>가이던스</b>: FY26 매출 $450~500M <span style="color:var(--muted)">재확인(유지)</span> — 중간값 전년 대비 <b>+41.6%</b>. 이익 가이던스 없음</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>핵심 리스크·변수</b>
+      <ul>
+        <li><b>Space 부문 부진</b> — 매출 <b>전년 대비 -2.6%</b>, 조정EBITDA <b>+$104만 → -$420만 적자 전환</b>, <b>B/B 0.37배</b>로 급락.</li>
+        <li><b>전년 대비 성장률의 급격한 둔화 예정</b> — Edge Autonomy가 2025Q2부터 편입돼 <b>anniversary 효과</b>가 하반기에 옴.</li>
+        <li><b>GPM 하향 안내</b> — 27.8%는 EAC 순중립 덕분이며 CFO가 <b>low~mid 20%대</b>로 낮춰 잡았음.</li>
+        <li><b>146% 희석</b> — 가중평균주식수 8,955만 → 2억2,047만주. 현재 발행 <b>2억4,990만주</b>.</li>
+        <li><b>재고 전분기 대비 +23%</b> — 전략적이라 하나 현금을 소모하며 <b>3분기에 더 늘 것</b>이라고 CFO가 예고.</li>
+        <li>중대한 취약점(material weakness)이 위험요인 목록에 명시돼 있다(내부통제).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">매출액</div><div class="kpi-val">$117.1M</div><div class="kpi-sub"><span class="up">전년 대비 +89.6% · 사상최대</span></div></div>
+    <div class="kpi"><div class="kpi-lab">매출총이익률</div><div class="kpi-val">27.8%</div><div class="kpi-sub"><span class="up">사상최대</span></div></div>
+    <div class="kpi"><div class="kpi-lab">조정EPS</div><div class="kpi-val neg">-$0.09</div><div class="kpi-sub"><span class="up">컨센 +50%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">조정 EBITDA</div><div class="kpi-val neg">-$3.2M</div><div class="kpi-sub"><span class="up">전년 -$27.4M</span></div></div>
+    <div class="kpi"><div class="kpi-lab">백로그</div><div class="kpi-val">$542.1M</div><div class="kpi-sub"><span class="up">전년 대비 +64.5% · 5분기 연속↑</span></div></div>
+    <div class="kpi"><div class="kpi-lab">총 유동성</div><div class="kpi-val">$607.8M</div><div class="kpi-sub"><span class="up">전년말 +366.9%</span></div></div>
+  </div>
+</div>
+
+<div class="card">
+<h2>① 실적 요약</h2>
+
+<h3>실적 하이라이트 · 당분기 vs 전년동기</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>지표 ($천, GAAP)</th><th>FY26Q2</th><th>FY25Q2</th><th>증감</th><th class="rel">비고 — 왜 변했나</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>117,074</td><td>61,760</td><td class="up">▲ +89.6%</td><td class="rel">사상 최대. ⚠ 증가분의 사실상 전부가 Defense Tech(+$5,680만)이고 Space는 <b>-$149만 감소</b></td></tr>
+<tr><td>매출원가</td><td>84,530</td><td>80,824</td><td class="up">▲ +4.6%</td><td class="rel">매출이 90% 늘 때 원가는 4.6%만 증가 — 전년 원가에 <b>EAC 불리 조정</b>이 들어 있었기 때문</td></tr>
+<tr class="hl"><td>매출총이익</td><td>32,544</td><td class="down">-19,064</td><td class="up">▲ +$51,608천</td><td class="rel"><b>GPM 27.8%</b>(전년 <b>-30.9%</b>). ⚠ 전년이 비정상. CFO 지속가능 수준은 <b>low~mid 20%대</b></td></tr>
+<tr><td>판매관리비</td><td>42,076</td><td>54,464</td><td class="down">▼ -22.7%</td><td class="rel">전년에 <b>주식보상 $3,269만</b>이 포함돼 부풀었다(당분기 $390만)</td></tr>
+<tr><td>연구개발비</td><td>12,547</td><td>1,720</td><td class="up">▲ +629%</td><td class="rel"><b>매출의 10.7%</b>. CFO가 "산업의 변곡점"이라며 의도적 확대라 밝혔다</td></tr>
+<tr class="hl"><td>영업손실</td><td class="down">-22,090</td><td class="down">-91,891</td><td class="up">▲ 76% 축소</td><td class="rel">전년에 EAC 조정 + 거래비용 $1,664만 + 주식보상이 겹쳤다</td></tr>
+<tr><td>순이자비용</td><td>796</td><td>23,755</td><td class="down">▼ -96.6%</td><td class="rel"><b>부채 75% 상환</b>의 직접 효과 — 이번 실적의 가장 확실한 구조 개선</td></tr>
+<tr><td>기타비용(순)</td><td class="down">15,037</td><td class="down">13,937</td><td class="down">▲ +7.9%</td><td class="rel">대부분이 <b>워런트 공정가치 변동 $1,447만</b>(비현금·주가 상승의 부작용)</td></tr>
+<tr class="hl"><td>순손실</td><td class="down">-40,971</td><td class="down">-96,979</td><td class="up">▲ 57.8% 축소</td><td class="rel">보도자료 표현 "$5,600만 개선"</td></tr>
+<tr><td>보통주주 귀속 순손실</td><td class="down">-41,475</td><td class="down">-126,718</td><td class="up">▲ 67.3% 축소</td><td class="rel">전년 우선주 배당 <b>$2,974만</b>이 차감됐으나 당분기는 <b>$50만</b>(우선주 전환 완료)</td></tr>
+<tr class="hl"><td>희석 주당손실 (GAAP)</td><td class="down">-$0.19</td><td class="down">-$1.41</td><td class="up">▲ 개선</td><td class="rel">⚠ 개선의 상당 부분이 주식수 8,955만 → 2억2,047만주(+146%) 희석</td></tr>
+<tr class="hl"><td>조정 주당손실 (Non-GAAP)</td><td class="down">-$0.09</td><td class="down">-$0.31</td><td class="up">▲ 개선</td><td class="rel">컨센 -$0.18 대비 <b>+50% 상회</b>. GAAP·조정이 <b>같은 방향</b>으로 개선 — VOYG와 대조적</td></tr>
+<tr><td>조정 EBITDA (Non-GAAP)</td><td class="down">-3,232</td><td class="down">-27,394</td><td class="up">▲ +$24,162천</td><td class="rel">R&D <b>$1,255만</b>을 쓰고도 <b>손익분기 근접</b>. 순차·전년 대비 모두 개선</td></tr>
+<tr><td>FCF (Non-GAAP)</td><td class="down">-35,341</td><td class="down">-93,546</td><td class="up">▲ 62% 축소</td><td class="rel">영업 -$2,494만 + 설비투자 -$1,041만. ⚠ <b>재고가 전분기 대비 +23%</b> 늘어 현금을 잡아먹었다</td></tr>
+<tr class="hl"><td>수주 (contracts awarded)</td><td>165,787</td><td>90,563</td><td class="up">▲ +83.1%</td><td class="rel"><b>분기 B/B 1.42x</b>(전년 1.47x). ⚠ 전년에는 <b>인수 승계 계약가치 $7,370만</b>이 포함, 당분기는 <b>전액 신규 수주</b></td></tr>
+<tr class="hl"><td>계약 백로그</td><td>542,127</td><td>~329,500*</td><td class="up">▲ +64.5%</td><td class="rel">사상 최대·<b>5개 분기 연속 증가</b>. 커버리지 <b>1.14년</b>. *전년 대비 +64.5%에서 역산</td></tr>
+<tr><td>현금·현금성자산</td><td>557,752</td><td>~93,000*</td><td class="up">▲ <b>6배</b></td><td class="rel">ATM 순증자 <b>$4.879억</b>. 총 유동성 <b>$6.078억</b>(전년말 대비 +366.9%)</td></tr>
+<tr><td>총차입금</td><td>48,900</td><td>~195,600*</td><td class="down">▼ <b>-75%</b></td><td class="rel">텀론을 분기 중 <b>$9,000만 → $5,000만</b>으로 축소. *CFO "75% 감소"에서 역산</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>출처</b>: SEC 8-K Exhibit 99.1(2026-08-05). 컨센서스 조정EPS -$0.18 = Nasdaq earnings-surprise API. 증감률·마진은 직접 계산·검산. ⚠ 보도자료의 총 유동성 구성($5.570억 현금 + $5,000만 리볼버 + $80만 제한현금)과 컨콜 발언($5.578억 현금 + $5,000만 리볼버)이 미세하게 다르다 — 제한현금 포함 여부 차이이며 합계는 $6.078억으로 동일함.</p>
+
+<h3>부문별 매출·조정EBITDA · 방향이 정반대다</h3>
+<div class="legend" id="lg-seg" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>FY26Q2 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(244, 114, 182);"></span>FY25Q2 매출</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>FY26Q2 조정EBITDA</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: rgb(255, 107, 107);"></span>FY25Q2 조정EBITDA</label></div>
+<div class="chart" id="ch-seg" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-20,000</text><line x1="64" x2="856" y1="241.6" y2="241.6" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="245.6" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="187.2" y2="187.2" stroke="#252d3a" stroke-width="1"></line><text x="56" y="191.2" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="132.8" y2="132.8" stroke="#252d3a" stroke-width="1"></line><text x="56" y="136.8" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="78.39999999999998" y2="78.39999999999998" stroke="#252d3a" stroke-width="1"></line><text x="56" y="82.39999999999998" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$천</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Space</text><rect x="172" y="91.47775999999999" width="42" height="150.12224" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="193" y="86.47775999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">55,192</text><rect x="218" y="87.42496000000003" width="42" height="154.17503999999997" fill="#f472b6" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="239" y="82.42496000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">56,682</text><rect x="264" y="241.6" width="42" height="11.43216000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="285" y="266.03216" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-4,203</text><rect x="310" y="238.7712" width="42" height="2.828800000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="331" y="233.7712" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,040</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Defense Tech</text><rect x="568" y="73.28096" width="42" height="168.31904" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="589" y="68.28096" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">61,882</text><rect x="614" y="227.78784000000002" width="42" height="13.812159999999977" fill="#f472b6" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="635" y="222.78784000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,078</text><rect x="660" y="203.29424" width="42" height="38.30575999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="681" y="198.29424" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,083</text><rect x="706" y="241.6" width="42" height="40.911520000000024" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="727" y="295.51152" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-15,041</text></svg></div>
+<p class="cap">막대=부문 매출·조정EBITDA($천). Defense Tech가 매출 12.2배·조정EBITDA -$1,504만 → +$1,408만으로 흑자 전환한 반면, Space는 매출이 -2.6% 줄고 조정EBITDA가 +$104만 → -$420만으로 적자 전환했음. 즉 이번 분기 개선은 전적으로 Defense Tech(Edge Autonomy)의 것이며 <b>Space는 오히려 나빠졌음</b>. 이 대비가 이 리포트에서 가장 중요한 그림임.</p>
+
+<h3>사업 환경·업황</h3>
+<ul class="blt">
+<li>Defense Tech(UAS)가 성장 엔진으로 확정됐음. 미공개 <b>NATO 회원국</b>과 high eight-figure(수천만 달러 후반대) 규모의 <b>Penguin Mk3 다년계약</b>을 체결했고, <b>대만 해양경찰용</b> Tranche 1 계약(Taiwan Color Optics 경유), 미 해병대(Robotic Autonomous Systems)·미 육군 항공센터의 <b>Stalker Block 30 후속 수주</b>를 확보했음.</li>
+<li>CEO가 밝힌 경쟁 우위 두 가지: ①<b>전투 검증된 광범위 실전 배치 플랫폼</b>("NATO 동맹은 과학 실험이나 초기 프로토타입을 사지 않는다") ②미국 제조 플랫폼(Stalker)과 유럽 자생 플랫폼(Penguin, 라트비아 설계·제조)을 동시 보유. 유럽이 <b>자체 방산 기반 구축</b>으로 기울고 있어 후자가 결정적이라고 강조했음.</li>
+<li><b>Octopus ISR 페이로드</b>를 연초 이후 <b>약 200기</b> 인도(<b>전년 대비 +15% 이상</b>)하고 신제품 <b>E140 MWIR·E180 HD MWIR</b>를 출시해 <b>첫 판매·인도까지 완료</b>했음. Stalker·Penguin뿐 아니라 <b>제3자 플랫폼</b>에도 공급됨.</li>
+<li><b>Space는 IDIQ 확보로 밸류체인 상향</b>: 우주군 우주시스템사령부의 $9.81억 NITE-STAR(국가우주시험훈련단지) 역량개발 IDIQ에 15개 벤더 중 하나로 선정. 전분기 Andromeda IDIQ에 이은 두 번째 "밸류체인 상향" 증거라고 CEO가 규정했음. ⚠ <b>IDIQ는 확정 물량이 아님</b>.</li>
+<li><b>ROSA(롤아웃 태양전지판)</b>가 NASA의 화성 <b>SR-1 Freedom</b> 미션(2028년 발사, 태양·전기·원자력 추진 실증)에 채택됐다 — <b>60kW</b>로 <b>역대 최강 출력의 ROSA 날개</b>임. 원래 Intuitive Machines 계약으로 <b>Lunar Gateway 전력추진요소(PPE)</b>용으로 개발된 것임. 회사는 ROSA의 목표 시장을 ISS·Axiom Station 같은 우주정거장, SR-1 같은 대형 우주선, 달 인프라, 궤도 데이터센터로 제시했음.</li>
+<li><b>시설 확장 2건</b>(분기 후): 인디애나 조지타운에 <b>30,000 sq ft 미세중력 CoE</b> 개소(ISS 직결 페이로드 운영센터 + 상업 우주정거장 확장 여지), 앨라배마 헌츠빌에 <b>164,000 sq ft 확장</b>(주·지방 인센티브 약 <b>$850만</b> 지원, <b>2027년 4분기 완공</b>) — Stalker·Octopus·전력솔루션·우주역량 생산 가속용.</li>
+<li><b>부진 신호</b>: <b>Space 부문 B/B가 0.37배</b>로 급락했고 매출도 전년 대비 감소했으며 조정EBITDA가 <b>적자 전환</b>했음. CFO는 직전 2개 분기 B/B가 2배 이상이었던 데 따른 변동성이라 설명했으나, Space 백로그 증가율(+7.4%)이 Defense Tech(+97.6%)에 크게 못 미침.</li>
+</ul>
+
+<h3>제품·기술 경쟁력</h3>
+<ul class="blt">
+<li>SpaceMD의 Starfall 우주선 전체 구매 — 이번 컨콜의 최대 뉴스임. Redwire의 벤처 자회사 <b>SpaceMD</b>가 SpaceX 신형 <b>Starfall</b>(저비용·정기적 미세중력 접근 비히클) <b>1기 전체</b>를 사는 계약을 7월 체결했음. <b>2028년 발사</b> 예정이며 <b>PIL-BOX 최대 32개</b>를 탑재하고 각 PIL-BOX는 <b>화합물 4종</b>까지 결정화할 수 있다 — 역사상 최대 규모의 전용 상업 미세중력 연구 미션이 됨. CEO 표현: "게임 체인저".</li>
+<li><b>PIL-BOX 실적</b>: 2023년 11월 첫 미션 이후 <b>54개 PIL-BOX가 ISS로 비행</b>해 <b>45개 고유 화합물을 결정화</b>했다 — <b>인슐린</b>을 포함해 암·심혈관질환·비만·당뇨 치료 분자들임. 이번 분기에는 Aspera Biomedicines·Bristol Myers Squibb·로완대·퍼듀대와의 궤도상 신약개발 연구를 완료했음.</li>
+<li><b>IBDM(국제 정박·도킹 장치)</b>: 벨기에 팀이 제조하며 NASA 존슨우주센터에서 <b>도킹 시험 캠페인</b>을 진행 중임. <b>정박(berthing)과 자율 도킹 모두</b>를 지원함.</li>
+<li><b>UAS 차세대 플랫폼</b>: 미국 <b>Stalker Block 40</b>, 유럽 <b>Penguin Mk3</b>. CEO는 <b>고체산화물 연료전지</b> 기반의 장거리·장시간 비행 능력으로 Group 2 UAS가 Group 3 임무를 더 낮은 가격에 수행할 수 있게 된다고 밝혔음. Block 40에는 <b>해상(maritime) 역량</b>도 개발 중임.</li>
+<li><b>RF 시너지</b>: York 전송계층 위성용 <b>Link 16 안테나</b> 등 우주 RF 역량을 <b>UAS 페이로드로 전용</b>하는 기회를 보고 있다고 CEO가 밝혔다 — Edge Autonomy 인수 시 제기된 시너지 질문에 대한 답이며, <b>EOIR(광전자/적외선) + RF</b> 두 축의 센싱 포트폴리오를 구성함.</li>
+<li><b>5대 가치동인</b>(회사 자체 분류): 차세대 우주선 / 대형 우주 인프라 / 미세중력 개발 / 전투검증 UAS / 센서·페이로드. CEO는 여기에 <b>궤도 데이터센터·달 표면</b>을 추가 성장 영역으로 언급했음.</li>
+</ul>
+
+<h3>재무 상세·자본 배분</h3>
+<ul class="blt">
+<li>3대 자본배분 축(CEO가 이번 콜에서 처음 정식화): ①<b>대차대조표 강화</b>(공격적 리파이낸싱·디레버리징) ②<b>내부 역량·생산능력·혁신 투자</b> ③<b>가치증진적 M&amp;A</b>. 회사는 <b>지금까지 11건의 인수</b>를 완료했음.</li>
+<li><b>자본구조 단순화가 이번 분기의 실질 성과</b>: 현금 <b>6배 증가($5.578억)</b>, 총부채 <b>-75%($4,890만)</b>, 순이자비용 <b>$2,376만 → $80만</b>, <b>Series A 우선주 100% 보통주 전환</b>, 워런트 <b>-92%(잔여 20.2만주, 올해 9월 만료)</b>. 텀론은 분기 중 <b>$9,000만 → $5,000만</b>.</li>
+<li><b>대가는 희석</b>: 반기 <b>보통주 발행 유입 $5.662억</b>(주로 ATM). 가중평균주식수 <b>8,955만 → 2억2,047만주(+146%)</b>, CFO가 컨콜에서 밝힌 <b>현재 발행주식수는 2억4,990만주</b>임.</li>
+<li><b>재고가 전분기 대비 +23% 증가</b>해 현금을 소모했다(반기 재고 증가 <b>-$3,017만</b>). CFO 설명: <b>UAS 시장 신호에 대응한 전략적·측정된 투자</b>로 <b>납기 단축</b>이 목적이며 <b>3분기에 재고가 더 늘 것</b>으로 예상한다고 밝혔음.</li>
+<li><b>R&amp;D를 매출의 10.7%</b>까지 끌어올렸다($172만 → <b>$1,255만</b>, 반기 $2,513만). CEO는 대부분이 <b>고가치 플랫폼(우주·UAS)과 페이로드</b>, 그리고 <b>Starfall·미세중력</b>에 간다고 밝혔음. 평가 기준은 시장 규모 + 경쟁우위(IP·실증성능)에 기반한 높은 GPM 확보 가능성임.</li>
+<li><b>주주환원 없음</b> — 적자 성장기업으로 배당·자사주 매입이 없다(자료상 언급 없음). 반기 <b>우선주 배당 $304만</b> 지급이 유일한 유출이며 전환 완료로 소멸함.</li>
+</ul>
+
+<h3>가이던스</h3>
+<ul class="blt">
+<li>FY2026 매출 $4.5~5.0억 재확인(reaffirm) — <b>상향이 아님</b>. 중간값 $4.75억 기준 전년 대비 <b>+41.6%</b>.</li>
+<li><b>하반기 부담</b>: 상반기 실적 $2.140억이므로 하반기에 <b>$2.36~2.86억</b>(중간값 $2.61억)이 필요함. 이는 상반기의 <b>1.22배</b>이며 애널리스트 지적대로 하반기 전년 대비 성장률 범위가 11~35%로 매우 넓음.</li>
+<li><b>가시성</b>(CFO): 1분기 말 중간값 대비 <b>약 75%</b> → 현재 <b>약 90% 수준</b>. "반기 시점으로는 좋은 위치".</li>
+<li><b>GPM</b>(CFO 구두): 지속 가능 수준을 <b>low~mid 20%대</b>로 안내. 27.8%는 목표가 아니라 EAC 순중립 덕분의 상단이라는 뜻임. 중기적으로 Space 백로그 보충 + Defense Tech 성장이 이어지면 개선 여지가 있다고 했음.</li>
+<li><b>부문 성장</b>(CEO): 두 부문 모두 <b>두 자릿수 성장</b> 전망이나 <b>Defense Tech가 더 빠름</b>.</li>
+<li>이익·EPS·조정EBITDA·설비투자 가이던스는 제시하지 않았음. 헌츠빌 확장에 따른 설비투자 증가 질문에도 <b>정량 답변이 없었다</b>(⚠ 미해명 항목).</li>
+</ul>
+
+<div class="judge"><b>💡 핵심 판단</b><ul>
+<li><b>헤드라인 +89.6%를 그대로 받으면 오독함.</b> 증가분의 사실상 전부가 <b>Edge Autonomy 인수 편입</b>(Defense Tech $508만 → $6,188만)이고 <b>Space는 -2.6% 감소</b>했음. 인수 효과가 <b>2025년 2분기부터 편입</b>됐으므로 다음 분기부터 전년 대비 성장률이 급격히 낮아진다 — 애널리스트가 "하반기에 전사 기준 anniversary가 온다"고 물은 이유임.</li>
+<li><b>GPM 27.8%도 마찬가지임.</b> 전년 <b>-30.9%</b>는 EAC 불리 조정이 만든 비정상 수치이고, CFO가 직접 지속가능 수준을 <b>low~mid 20%대</b>로 낮춰 안내했음. 다만 <b>Q1 26.6% → Q2 27.8%</b>로 순차 개선한 것과 <b>EAC 순중립</b>을 달성한 것은 실질 진전임.</li>
+<li>가장 확실한 개선은 <b>자본구조</b>다 — 부채 -75%, 순이자비용 -96.6%, 우선주 전환 완료로 연간 약 $9,000만의 이자·배당 부담이 사라졌음. 대신 <b>주식수가 146% 늘었음</b>. 이는 <b>부채 리스크를 희석으로 바꾼 거래</b>이며, 조정EBITDA가 -$323만으로 손익분기에 근접한 지금 시점에서는 <b>합리적 선택으로 평가</b>할 수 있음.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="s-annual">
+<div class="card">
+<h2>② 연간 재무 추이 (FY2021~FY2025 + TTM)</h2>
+<p class="sub">GAAP 기준 통일. 5년 전 기간 확보.</p>
+
+<div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업손익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순손익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>GPM</label></div>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="316" y2="316" stroke="#252d3a" stroke-width="1"></line><text x="56" y="320" text-anchor="end" font-size="11" fill="#b9c2d0">-400</text><line x1="64" x2="856" y1="257.6" y2="257.6" stroke="#252d3a" stroke-width="1"></line><text x="56" y="261.6" text-anchor="end" font-size="11" fill="#b9c2d0">-200</text><line x1="64" x2="856" y1="199.2" y2="199.2" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="203.2" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140.8" y2="140.8" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144.8" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><line x1="64" x2="856" y1="82.39999999999998" y2="82.39999999999998" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86.39999999999998" text-anchor="end" font-size="11" fill="#b9c2d0">400</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">600</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY21</text><rect x="84.48" y="159.02079999999998" width="27.679999999999996" height="40.17920000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="154.02079999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">138</text><rect x="116.16" y="199.2" width="27.679999999999996" height="20.495480000000015" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="232.69548" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-70</text><rect x="147.84" y="199.2" width="27.679999999999996" height="17.96968000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="230.16968" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-62</text><text x="262" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY22</text><rect x="216.48000000000002" y="152.3194" width="27.679999999999996" height="46.88059999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="147.3194" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">161</text><rect x="248.16000000000003" y="199.2" width="27.679999999999996" height="42.76340000000002" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="254.9634" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-146</text><rect x="279.84000000000003" y="199.2" width="27.679999999999996" height="38.65496000000002" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="250.85496" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-132</text><text x="394" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY23</text><rect x="348.48" y="128.01040000000003" width="27.679999999999996" height="71.18959999999996" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="123.01040000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">244</text><rect x="380.16" y="199.2" width="27.679999999999996" height="4.540600000000012" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="216.7406" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-16</text><rect x="411.84000000000003" y="199.2" width="27.679999999999996" height="13.80576000000002" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="226.00576" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-47</text><text x="526" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24</text><rect x="480.48" y="110.40279999999998" width="27.679999999999996" height="88.7972" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="105.40279999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">304</text><rect x="512.1600000000001" y="199.2" width="27.679999999999996" height="12.322400000000016" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="224.5224" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-42</text><rect x="543.84" y="199.2" width="27.679999999999996" height="45.36804000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="257.56804" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-155</text><text x="658" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25</text><rect x="612.48" y="101.26903999999999" width="27.679999999999996" height="97.93096" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="96.26903999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">335</text><rect x="644.16" y="199.2" width="27.679999999999996" height="67.06656000000004" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="279.26656" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-230</text><rect x="675.84" y="199.2" width="27.679999999999996" height="79.52036000000004" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="291.72036" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-272</text><text x="790" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">TTM</text><rect x="744.48" y="74.72916000000001" width="27.679999999999996" height="124.47083999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="69.72916000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">426</text><rect x="776.16" y="199.2" width="27.679999999999996" height="62.855920000000026" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="275.05592" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-215</text><rect x="807.84" y="199.2" width="27.679999999999996" height="75.54332" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="287.74332" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-259</text><text x="864" y="320" font-size="11" fill="#fbbf24">0%</text><text x="864" y="222.66666666666669" font-size="11" fill="#fbbf24">10%</text><text x="864" y="125.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="130,107.70666666666668 262,141.77333333333337 394,84.34666666666666 526,173.89333333333335 658,265.38666666666666 790,120.35999999999999" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="107.70666666666668" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="141.77333333333337" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="84.34666666666666" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="173.89333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="265.38666666666666" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="120.35999999999999" r="3.5" fill="#fbbf24"></circle></svg></div>
+<p class="cap">막대=매출·영업손익·순손익($M), 점선=GPM(%). 매출은 5년간 $1.376억 → $3.354억으로 2.4배 성장했으나 <b>손익은 단 한 해도 흑자가 없었음</b>. 특히 FY2025는 매출이 10.3% 늘었는데 GPM이 14.6% → 5.2%로 붕괴하고 영업손실이 <b>-$2.297억</b>으로 5년 최악이었다 — Edge Autonomy 인수비용과 대규모 EAC 조정이 겹친 해임. TTM(26/06 기준) GPM <b>20.1%</b>는 그 함몰에서의 회복을 보여줌.</p>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표 ($M)</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>TTM(26/06)</th></tr></thead>
+<tbody>
+<tr><td>매출</td><td>137.60</td><td>160.55</td><td>243.80</td><td>304.10</td><td>335.38</td><td>426.27</td></tr>
+<tr><td>매출총이익</td><td>29.38</td><td>28.70</td><td>57.97</td><td>44.46</td><td>17.29</td><td>85.66</td></tr>
+<tr><td>영업손익</td><td class="down">-70.19</td><td class="down">-146.45</td><td class="down">-15.55</td><td class="down">-42.20</td><td class="down">-229.68</td><td class="down">-215.26</td></tr>
+<tr><td>순손익</td><td class="down">-61.54</td><td class="down">-132.38</td><td class="down">-47.28</td><td class="down">-155.37</td><td class="down">-272.33</td><td class="down">-258.71</td></tr>
+<tr><td>매출총이익률</td><td>21.4%</td><td>17.9%</td><td>23.8%</td><td>14.6%</td><td class="down">5.2%</td><td>20.1%</td></tr>
+<tr><td>영업이익률</td><td class="down">-51.0%</td><td class="down">-91.2%</td><td class="down">-6.4%</td><td class="down">-13.9%</td><td class="down">-68.5%</td><td class="down">-50.5%</td></tr>
+<tr><td>순이익률</td><td class="down">-44.7%</td><td class="down">-82.5%</td><td class="down">-19.4%</td><td class="down">-51.1%</td><td class="down">-81.2%</td><td class="down">-60.7%</td></tr>
+<tr class="hl"><td>주당손익</td><td class="down">-$1.36</td><td class="down">-$2.09</td><td class="down">-$0.73</td><td class="down">-$2.35</td><td class="down">-$2.28</td><td class="down">-$1.46</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>FY2023이 유일한 준(準)정상 해</b>였다 — GPM 23.8%, 영업이익률 -6.4%로 손익분기에 가장 근접했음. 이후 FY2024~25에 인수(Hera Systems·Edge Autonomy)와 EAC 조정이 겹치며 급격히 악화됐음. TTM 기준 GPM 20.1%가 FY2023 수준에 근접했고 조정EBITDA도 손익분기에 다가섰으므로, FY2026은 <b>정상화 궤도</b>로 볼 수 있음. ⚠ 주당손익은 <b>주식수가 계속 급증</b>했으므로 절대 손실액과 함께 봐야 함.</p>
+
+<div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>GPM</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY21</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY22</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY23</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">TTM</text><polyline points="66,115.17600000000002 222.8,119.23599999999999 379.6,112.392 536.4000000000001,123.06400000000002 693.2,133.968 850,116.68400000000003" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="115.17600000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="119.23599999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="112.392" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="123.06400000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="133.968" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="116.68400000000003" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,199.16 222.8,245.792 379.6,147.424 536.4000000000001,156.124 693.2,219.46 850,198.57999999999998" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="199.16" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="245.792" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="147.424" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="156.124" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="219.46" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="198.57999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,191.852 222.8,235.7 379.6,162.50400000000002 536.4000000000001,199.276 693.2,234.192 850,210.412" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="191.852" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="235.7" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="162.50400000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="199.276" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="234.192" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="210.412" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div>
+<p class="cap">3개 마진율 추이. <b>GPM만 유일하게 플러스</b>이며 영업·순이익률은 5년 내내 마이너스임. FY2022(-91.2%)와 FY2025(-68.5%)의 두 함몰이 각각 대규모 손상·인수 관련 비용 구간임. <b>TTM에서 세 지표가 동시에 회복 방향</b>으로 돌아선 것이 이번 리포트의 핵심 변화임.</p>
+
+<h3>연간 수주·백로그 (수주형 기업 필수 지표)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>지표 ($천)</th><th>FY2025</th><th>FY26 1H</th><th>LTM(26/06)</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr><td>수주 (contracts awarded)</td><td>확인 불가*</td><td>352,316**</td><td><b>646,988</b></td><td class="rel">*연간 수주액 미공시 **백로그 표의 "유기적 추가액"</td></tr>
+<tr class="hl"><td>기말 계약 백로그</td><td>411,246</td><td><b>542,127</b></td><td>—</td><td class="rel">사상 최대. 반기만에 <b>+31.8%</b>, 전년 대비 <b>+64.5%</b>, <b>5개 분기 연속 증가</b></td></tr>
+<tr><td>Book-to-bill</td><td>1.32x*</td><td><b>1.65x</b></td><td><b>1.52x</b></td><td class="rel">*FY25 유기적 추가액 441,478 ÷ 매출 335,381로 역산. Q2 단독 <b>1.42x</b></td></tr>
+<tr><td>백로그 커버리지 (년)</td><td>1.23</td><td><b>1.14</b></td><td>—</td><td class="rel">백로그 ÷ FY26 매출 중간값 $475M. ⚠ 방산 프라임(2.4~2.9년)보다 훨씬 짧다</td></tr>
+<tr><td>— Space 백로그</td><td>299,804</td><td>321,950</td><td>—</td><td class="rel">반기 <b>+7.4%</b>. LTM B/B <b>1.48x</b>이나 <b>Q2 단독 0.37x</b></td></tr>
+<tr><td>— Defense Tech 백로그</td><td>111,442</td><td><b>220,177</b></td><td>—</td><td class="rel">반기 <b>+97.6%</b>. LTM B/B <b>1.55x</b>, <b>Q2 단독 2.35x</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>백로그 관계식 검증</b>(회사 공시표): 기초 411,246 + 유기적 추가 352,316 − 매출인식 214,046 + 환산차 -7,389 = <b>542,127</b> ✓ 완전 일치. ⚠ 중요: <b>이번 반기 수주에는 인수 승계 계약가치가 $0</b>이다(전년 동기에는 Edge Autonomy $7,370만 포함). 즉 <b>백로그 증가는 전액 자체 수주</b>임. 다만 백로그의 $1.862억이 시점인식(point-in-time) 계약이라 UAS 인도 스케줄에 따라 매출 인식이 몰릴 수 있다(전년말 $8,100만에서 2.3배 증가).</p>
+<div class="judge"><b>💡 핵심 판단</b><ul>
+<li>백로그 증가는 <b>Defense Tech 단일 부문 현상</b>이다 — 반기 증가액 $1.309억 중 Defense Tech가 <b>$1.087억(83%)</b>이고 Space는 <b>$2,215만(17%)</b>에 그쳤음. Space는 <b>LTM B/B 1.48배</b>로 나쁘지 않으나 <b>Q2 단독 0.37배</b>가 경고 신호임.</li>
+<li>커버리지 <b>1.14년</b>은 노스롭 2.38년·록히드 2.85년의 절반 이하이며 Voyager(1.16년)와 비슷함. <b>매년 새로 수주해야 하는 구조</b>이므로 LTM B/B 1.52배의 <b>지속성이 관건</b>임.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="s-quarter">
+<div class="card">
+<h2>③ 분기별 재무 추이 (최근 20분기 · FY21Q3~FY26Q2)</h2>
+<p class="sub">계절성·인수 편입 시점·EAC 조정 시점 확인용. GAAP 기준.</p>
+
+<div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업손익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순손익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>GPM</label></div>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="316" y2="316" stroke="#252d3a" stroke-width="1"></line><text x="56" y="320" text-anchor="end" font-size="11" fill="#b9c2d0">-200</text><line x1="64" x2="856" y1="243" y2="243" stroke="#252d3a" stroke-width="1"></line><text x="56" y="247" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="64" x2="856" y1="170" y2="170" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="174" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="97" y2="97" stroke="#252d3a" stroke-width="1"></line><text x="56" y="101" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="83.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21Q3</text><rect x="71.544" y="146.1436" width="5.504" height="23.856400000000008" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="74.29599999999999" y="141.1436" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">33</text><rect x="81.048" y="170" width="5.504" height="22.666500000000013" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="83.8" y="205.6665" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-31</text><rect x="90.55199999999999" y="170" width="5.504" height="17.702499999999986" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="93.30399999999999" y="200.7025" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-24</text><text x="123.39999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21Q4</text><rect x="111.14399999999999" y="140.0116" width="5.504" height="29.988400000000013" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="113.89599999999999" y="135.0116" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">41</text><rect x="120.648" y="170" width="5.504" height="11.928200000000004" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="123.39999999999999" y="194.9282" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-16</text><rect x="130.152" y="170" width="5.504" height="10.008299999999991" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="132.904" y="193.0083" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-14</text><text x="163" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22Q1</text><rect x="150.744" y="146.0049" width="5.504" height="23.995100000000008" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="153.496" y="141.0049" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">33</text><rect x="160.248" y="170" width="5.504" height="12.811500000000024" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="195.81150000000002" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-18</text><rect x="169.752" y="170" width="5.504" height="12.621699999999976" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="172.50400000000002" y="195.62169999999998" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-17</text><text x="202.60000000000002" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22Q2</text><rect x="190.34400000000002" y="143.18710000000002" width="5.504" height="26.812899999999985" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="193.09600000000003" y="138.18710000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">37</text><rect x="199.848" y="170" width="5.504" height="67.744" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="202.60000000000002" y="250.744" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-93</text><rect x="209.35200000000003" y="170" width="5.504" height="56.231899999999996" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="212.10400000000004" y="239.2319" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-77</text><text x="242.20000000000002" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22Q3</text><rect x="229.94400000000002" y="142.8075" width="5.504" height="27.192499999999995" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="232.69600000000003" y="137.8075" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">37</text><rect x="239.448" y="170" width="5.504" height="7.533600000000007" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="242.20000000000002" y="190.5336" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-10</text><rect x="248.95200000000003" y="170" width="5.504" height="7.606599999999986" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="251.70400000000004" y="190.6066" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-10</text><text x="281.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22Q4</text><rect x="269.544" y="130.7917" width="5.504" height="39.20830000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="272.296" y="125.79169999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">54</text><rect x="279.048" y="170" width="5.504" height="18.826700000000017" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="281.8" y="201.82670000000002" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-26</text><rect x="288.55199999999996" y="170" width="5.504" height="20.169899999999984" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="291.304" y="203.16989999999998" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-28</text><text x="321.40000000000003" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q1</text><rect x="309.144" y="127.94469999999998" width="5.504" height="42.05530000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="311.896" y="122.94469999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">58</text><rect x="318.648" y="170" width="5.504" height="1.620599999999996" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="321.40000000000003" y="184.6206" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-2.2</text><rect x="328.152" y="170" width="5.504" height="8.48260000000002" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="330.904" y="191.48260000000002" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-12</text><text x="361" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q2</text><rect x="348.744" y="126.12699999999998" width="5.504" height="43.87300000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="351.49600000000004" y="121.12699999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">60</text><rect x="358.24800000000005" y="170" width="5.504" height="2.8178000000000054" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361.00000000000006" y="185.8178" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-3.9</text><rect x="367.752" y="170" width="5.504" height="7.489799999999974" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="370.504" y="190.48979999999997" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-10</text><text x="400.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q3</text><rect x="388.34400000000005" y="124.2947" width="5.504" height="45.705299999999994" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="391.09600000000006" y="119.2947" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">63</text><rect x="397.84800000000007" y="170" width="5.504" height="1.9856000000000051" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="400.6000000000001" y="184.9856" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-2.7</text><rect x="407.35200000000003" y="170" width="5.504" height="6.664899999999989" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="410.10400000000004" y="189.6649" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-9.1</text><text x="440.20000000000005" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q4</text><rect x="427.9440000000001" y="123.6523" width="5.504" height="46.3477" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="430.6960000000001" y="118.6523" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">63</text><rect x="437.4480000000001" y="170" width="5.504" height="4.934799999999996" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="440.2000000000001" y="187.9348" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-6.8</text><rect x="446.95200000000006" y="170" width="5.504" height="11.877100000000013" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="449.70400000000006" y="194.8771" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-16</text><text x="479.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q1</text><rect x="467.544" y="105.91329999999996" width="5.504" height="64.08670000000004" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="470.296" y="100.91329999999996" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">88</text><rect x="477.048" y="170" width="5.504" height="2.613400000000013" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="479.8" y="185.6134" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-3.6</text><rect x="486.55199999999996" y="170" width="5.504" height="8.132199999999983" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="489.304" y="191.13219999999998" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-11</text><text x="519.4" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q2</text><rect x="507.144" y="112.97969999999998" width="5.504" height="57.02030000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="509.896" y="107.97969999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">78</text><rect x="516.648" y="170" width="5.504" height="5.204899999999981" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="519.4" y="188.20489999999998" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-7.1</text><rect x="526.152" y="170" width="5.504" height="20.286699999999996" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="528.904" y="203.2867" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-28</text><text x="559" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q3</text><rect x="546.744" y="119.8928" width="5.504" height="50.107200000000006" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="549.496" y="114.8928" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">69</text><rect x="556.248" y="170" width="5.504" height="9.132299999999987" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="192.1323" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-13</text><rect x="565.7520000000001" y="170" width="5.504" height="17.768200000000007" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="568.504" y="200.7682" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-24</text><text x="598.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q4</text><rect x="586.344" y="119.22119999999998" width="5.504" height="50.77880000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="589.096" y="114.22119999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">70</text><rect x="595.8480000000001" y="170" width="5.504" height="13.855400000000003" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="598.6" y="196.8554" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-19</text><rect x="605.3520000000001" y="170" width="5.504" height="67.233" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="608.104" y="250.233" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-92</text><text x="638.1999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q1</text><rect x="625.944" y="125.178" width="5.504" height="44.822" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="628.6959999999999" y="120.178" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">61</text><rect x="635.448" y="170" width="5.504" height="10.453599999999994" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="638.1999999999999" y="193.4536" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-14</text><rect x="644.952" y="170" width="5.504" height="4.730400000000003" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="647.704" y="187.7304" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-6.5</text><text x="677.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q2</text><rect x="665.544" y="124.9152" width="5.504" height="45.0848" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="668.2959999999999" y="119.9152" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">62</text><rect x="675.048" y="170" width="5.504" height="67.0797" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="677.8" y="250.0797" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-92</text><rect x="684.552" y="170" width="5.504" height="92.50560000000002" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="687.304" y="275.5056" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-127</text><text x="717.4" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q3</text><rect x="705.144" y="94.49610000000001" width="5.504" height="75.50389999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="707.896" y="89.49610000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">103</text><rect x="714.648" y="170" width="5.504" height="30.5505" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="717.4" y="213.5505" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-42</text><rect x="724.152" y="170" width="5.504" height="31.265899999999988" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="726.904" y="214.2659" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-43</text><text x="757" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q4</text><rect x="744.744" y="90.58329999999998" width="5.504" height="79.41670000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="747.496" y="85.58329999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">109</text><rect x="754.248" y="170" width="5.504" height="59.58260000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="242.5826" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-82</text><rect x="763.7520000000001" y="170" width="5.504" height="70.37200000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="766.504" y="253.372" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-96</text><text x="796.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q1</text><rect x="784.344" y="99.21189999999996" width="5.504" height="70.78810000000004" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="787.096" y="94.21189999999996" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">97</text><rect x="793.8480000000001" y="170" width="5.504" height="50.88099999999997" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="796.6" y="233.88099999999997" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-70</text><rect x="803.3520000000001" y="170" width="5.504" height="56.947299999999984" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="806.104" y="239.94729999999998" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-78</text><text x="836.1999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q2</text><rect x="823.944" y="84.53889999999998" width="5.504" height="85.46110000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="826.6959999999999" y="79.53889999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">117</text><rect x="833.448" y="170" width="5.504" height="16.125699999999995" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="836.1999999999999" y="199.1257" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-22</text><rect x="842.952" y="170" width="5.504" height="30.280399999999986" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="845.704" y="213.2804" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-41</text><text x="864" y="320" font-size="11" fill="#fbbf24">-40%</text><text x="864" y="247" font-size="11" fill="#fbbf24">-20%</text><text x="864" y="174" font-size="11" fill="#fbbf24">0%</text><text x="864" y="101" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="83.8,104.30000000000001 123.39999999999999,105.39499999999998 163,112.695 202.60000000000002,100.64999999999998 242.20000000000002,92.255 281.8,111.60000000000002 321.40000000000003,79.84499999999997 361,73.27499999999998 400.6,70.35500000000002 440.20000000000005,108.31500000000003 479.8,108.31500000000003 519.4,109.41 559,106.125 598.6,145.91 638.1999999999999,116.34499999999997 677.8,282.78499999999997 717.4,110.505 757,134.59499999999997 796.6,72.91000000000003 836.1999999999999,68.53000000000003" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="83.8" cy="104.30000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="123.39999999999999" cy="105.39499999999998" r="3.5" fill="#fbbf24"></circle><circle cx="163" cy="112.695" r="3.5" fill="#fbbf24"></circle><circle cx="202.60000000000002" cy="100.64999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="242.20000000000002" cy="92.255" r="3.5" fill="#fbbf24"></circle><circle cx="281.8" cy="111.60000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="321.40000000000003" cy="79.84499999999997" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="73.27499999999998" r="3.5" fill="#fbbf24"></circle><circle cx="400.6" cy="70.35500000000002" r="3.5" fill="#fbbf24"></circle><circle cx="440.20000000000005" cy="108.31500000000003" r="3.5" fill="#fbbf24"></circle><circle cx="479.8" cy="108.31500000000003" r="3.5" fill="#fbbf24"></circle><circle cx="519.4" cy="109.41" r="3.5" fill="#fbbf24"></circle><circle cx="559" cy="106.125" r="3.5" fill="#fbbf24"></circle><circle cx="598.6" cy="145.91" r="3.5" fill="#fbbf24"></circle><circle cx="638.1999999999999" cy="116.34499999999997" r="3.5" fill="#fbbf24"></circle><circle cx="677.8" cy="282.78499999999997" r="3.5" fill="#fbbf24"></circle><circle cx="717.4" cy="110.505" r="3.5" fill="#fbbf24"></circle><circle cx="757" cy="134.59499999999997" r="3.5" fill="#fbbf24"></circle><circle cx="796.6" cy="72.91000000000003" r="3.5" fill="#fbbf24"></circle><circle cx="836.1999999999999" cy="68.53000000000003" r="3.5" fill="#fbbf24"></circle></svg></div>
+<p class="cap">막대=분기 매출·영업손익·순손익($M), 점선=GPM(%). <b>세 개의 함몰점</b>이 뚜렷하다 — <b>22Q2</b>(영업손실 -92.8), <b>25Q2</b>(-91.9, GPM <b>-30.9%</b>), <b>25Q4</b>(-81.6). 25Q2가 Edge Autonomy 인수 완료 + 대규모 EAC 조정이 겹친 분기이며, 그 직후부터 <b>매출 수준이 계단식으로 올라섰다</b>($6,176만 → $10,343만). FY26Q2의 GPM 27.8%는 <b>20분기 통틀어 최고</b>임.</p>
+
+<div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>GPM</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-300</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">-200</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21Q3</text><text x="107.26315789473685" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21Q4</text><text x="148.5263157894737" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22Q1</text><text x="189.78947368421052" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22Q2</text><text x="231.05263157894737" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22Q3</text><text x="272.3157894736842" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22Q4</text><text x="313.57894736842104" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q1</text><text x="354.8421052631579" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q2</text><text x="396.10526315789474" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q3</text><text x="437.36842105263156" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q4</text><text x="478.63157894736844" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q1</text><text x="519.8947368421052" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q2</text><text x="561.1578947368421" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q3</text><text x="602.421052631579" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q4</text><text x="643.6842105263158" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q1</text><text x="684.9473684210526" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q2</text><text x="726.2105263157895" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q3</text><text x="767.4736842105264" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q4</text><text x="808.7368421052631" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q1</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q2</text><polyline points="66,71.56 107.26315789473685,71.73400000000001 148.5263157894737,72.894 189.78947368421052,70.97999999999999 231.05263157894737,69.64599999999999 272.3157894736842,72.72 313.57894736842104,67.674 354.8421052631579,66.63 396.10526315789474,66.166 437.36842105263156,72.19800000000004 478.63157894736844,72.19800000000004 519.8947368421052,72.37199999999999 561.1578947368421,71.85000000000002 602.421052631579,78.172 643.6842105263158,73.47400000000002 684.9473684210526,99.922 726.2105263157895,72.54599999999999 767.4736842105264,76.374 808.7368421052631,66.572 850,65.876" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="71.56" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="71.73400000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="72.894" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="70.97999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="69.64599999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="72.72" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="67.674" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="66.63" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="66.166" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="72.19800000000004" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="72.19800000000004" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="72.37199999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="71.85000000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="78.172" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="73.47400000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="99.922" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="72.54599999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="76.374" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="66.572" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="65.876" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,137.10000000000002 107.26315789473685,105.084 148.5263157894737,112.97200000000001 189.78947368421052,228.566 231.05263157894737,98.06599999999997 272.3157894736842,109.84 313.57894736842104,84.26199999999997 354.8421052631579,85.71199999999999 396.10526315789474,84.494 437.36842105263156,88.14800000000002 478.63157894736844,84.37800000000001 519.8947368421052,87.27800000000002 561.1578947368421,92.55599999999998 602.421052631579,97.834 643.6842105263158,95.51400000000001 684.9473684210526,168.30400000000003 726.2105263157895,105.48999999999998 767.4736842105264,125.5 808.7368421052631,123.702 850,92.96199999999999" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="137.10000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="105.084" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="112.97200000000001" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="228.566" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="98.06599999999997" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="109.84" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="84.26199999999997" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="85.71199999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="84.494" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="88.14800000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="84.37800000000001" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="87.27800000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="92.55599999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="97.834" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="95.51400000000001" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="168.30400000000003" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="105.48999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="125.5" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="123.702" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="92.96199999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,125.036 107.26315789473685,101.37199999999999 148.5263157894737,112.50799999999998 189.78947368421052,203.62599999999998 231.05263157894737,98.23999999999998 272.3157894736842,111.81200000000001 313.57894736842104,93.71600000000001 354.8421052631579,91.918 396.10526315789474,90.46800000000002 437.36842105263156,96.84800000000001 478.63157894736844,89.36599999999999 519.8947368421052,102.64800000000002 561.1578947368421,102.59 602.421052631579,158.792 643.6842105263158,88.14800000000002 684.9473684210526,201.016 726.2105263157895,106.01199999999997 767.4736842105264,133.388 808.7368421052631,128.632 850,102.53199999999998" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="125.036" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="101.37199999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="112.50799999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="203.62599999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="98.23999999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="111.81200000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="93.71600000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="91.918" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="90.46800000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="96.84800000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="89.36599999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="102.64800000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="102.59" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="158.792" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="88.14800000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="201.016" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="106.01199999999997" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="133.388" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="128.632" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="102.53199999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div>
+<p class="cap">분기 마진 3종. GPM이 25Q2 -30.9% 바닥에서 4개 분기 만에 +27.8%로 올라온 궤적이 명확함. 영업이익률도 25Q4 -75.0% → 26Q1 -71.9% → <b>26Q2 -18.9%</b>로 급개선했음. 다만 <b>세 지표 중 GPM만 플러스</b>이며 영업·순이익률은 여전히 두 자릿수 마이너스임.</p>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표 ($M)</th><th>25Q1</th><th>25Q2</th><th>25Q3</th><th>25Q4</th><th>26Q1</th><th>26Q2</th></tr></thead>
+<tbody>
+<tr><td>매출</td><td>61.40</td><td>61.76</td><td>103.43</td><td>108.79</td><td>96.97</td><td>117.07</td></tr>
+<tr><td>매출총이익</td><td>9.04</td><td class="down">-19.06</td><td>16.81</td><td>10.50</td><td>25.81</td><td>32.54</td></tr>
+<tr><td>영업손익</td><td class="down">-14.32</td><td class="down">-91.89</td><td class="down">-41.85</td><td class="down">-81.62</td><td class="down">-69.70</td><td class="down">-22.09</td></tr>
+<tr><td>순손익(보통주주 귀속)</td><td class="down">-6.48</td><td class="down">-126.72</td><td class="down">-42.83</td><td class="down">-96.40</td><td class="down">-78.01</td><td class="down">-41.48</td></tr>
+<tr><td>GPM</td><td>14.7%</td><td class="down">-30.9%</td><td>16.3%</td><td>9.7%</td><td>26.6%</td><td class="up">27.8%</td></tr>
+<tr><td>영업이익률</td><td class="down">-23.3%</td><td class="down">-148.8%</td><td class="down">-40.5%</td><td class="down">-75.0%</td><td class="down">-71.9%</td><td class="down">-18.9%</td></tr>
+<tr><td>순이익률</td><td class="down">-10.6%</td><td class="down">-205.2%</td><td class="down">-41.4%</td><td class="down">-88.6%</td><td class="down">-80.4%</td><td class="down">-35.4%</td></tr>
+<tr class="hl"><td>주당손익</td><td class="down">-$0.09</td><td class="down">-$1.41</td><td class="down">-$0.29</td><td class="down">-$0.58</td><td class="down">-$0.40</td><td class="down">-$0.19</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>출처</b>: stockanalysis.com 분기 재무(GAAP) + FY26Q2는 SEC 8-K로 교차검증(매출 117,074·영업손실 -22,090·보통주주 귀속 순손실 -41,475·EPS -0.19 일치). ⚠ 순손익 행은 <b>보통주주 귀속</b>(우선주 배당 차감 후) 기준이라 25Q2 -$126.72M은 순손실 -$96.98M에 우선주 배당 -$29.74M을 더한 값임. ⚠ 주당손익은 <b>주식수가 20분기 내내 급증</b>했으므로 분기 간 직접 비교가 어렵음.</p>
+
+<h3>분기 수주·백로그·부문 추이</h3>
+<div class="legend" id="lg-orders" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(52, 211, 153);"></span>분기 수주</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(196, 165, 253);"></span> └ 자체 수주</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(138, 180, 255);"></span>분기 매출</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(138, 180, 255); height: 0px; border-radius: 0px;"></span>기말 백로그</label></div>
+<div class="chart" id="ch-orders" data-prerendered="1"><svg viewBox="0 0 920 320" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="276" y2="276" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="280" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="150" y2="150" stroke="#252d3a" stroke-width="1"></line><text x="56" y="154" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="262" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q2</text><rect x="195" y="161.844" width="42" height="114.156" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="216" y="156.844" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">91</text><rect x="241" y="254.70600000000002" width="42" height="21.293999999999983" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="249.70600000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17</text><rect x="287" y="198.132" width="42" height="77.868" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="308" y="193.132" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">62</text><text x="658" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q2</text><rect x="591" y="67.09199999999998" width="42" height="208.90800000000002" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="612" y="62.091999999999985" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">166</text><rect x="637" y="67.09199999999998" width="42" height="208.90800000000002" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="62.091999999999985" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">166</text><rect x="683" y="128.454" width="42" height="147.546" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="704" y="123.45400000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">117</text><text x="864" y="280" font-size="11" fill="#8ab4ff">0M</text><text x="864" y="196" font-size="11" fill="#8ab4ff">200M</text><text x="864" y="112" font-size="11" fill="#8ab4ff">400M</text><text x="864" y="28" font-size="11" fill="#8ab4ff">600M</text><polyline points="262,137.60999999999999 658,48.317999999999984" fill="none" stroke="#8ab4ff" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="262" cy="137.60999999999999" r="3.5" fill="#8ab4ff"></circle><circle cx="658" cy="48.317999999999984" r="3.5" fill="#8ab4ff"></circle></svg></div>
+<p class="cap">막대=분기 수주·매출($M), 점선=기말 백로그($M). FY26Q2 수주 $165.8M은 매출($117.1M)의 1.42배로 백로그를 $542.1M까지 밀어올렸음. ⚠ 전년 동기 수주 $90.6M에는 Edge Autonomy 승계 계약가치 $73.7M이 포함돼 있어 <b>자체 수주는 $16.9M에 불과</b>했다 — 이번 분기 $165.8M은 <b>전액 신규</b>이므로 실질 증가폭은 <b>9.8배</b>임.</p>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>수주 지표 ($천)</th><th>FY26Q2</th><th>FY25Q2</th><th>LTM 26/06</th><th>LTM 25/06</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr><td>Space 수주</td><td>20,648</td><td>9,537</td><td>309,733</td><td>138,789</td><td class="rel">Q2 단독 <b>B/B 0.37x</b>로 급락. LTM은 1.48x</td></tr>
+<tr class="hl"><td>Defense Tech 수주</td><td><b>145,139</b></td><td>81,026</td><td>337,255</td><td>88,269</td><td class="rel">Q2 <b>B/B 2.35x</b>. NATO Penguin Mk3 다년계약 + 대만 + Stalker 후속</td></tr>
+<tr class="total"><td>총 수주</td><td><b>165,787</b></td><td>90,563</td><td><b>646,988</b></td><td>227,058</td><td class="rel">⚠ 전년에는 <b>인수 승계 $73,700천</b> 포함, 당분기는 <b>전액 신규</b></td></tr>
+<tr><td>Space 매출</td><td>55,192</td><td>56,682</td><td>208,871</td><td>220,304</td><td class="rel">⚠ <b>전년 대비 -2.6%</b>, LTM으로도 <b>-5.2%</b> 감소</td></tr>
+<tr><td>Defense Tech 매출</td><td>61,882</td><td>5,078</td><td>217,401</td><td>41,049</td><td class="rel">인수 편입으로 <b>12.2배</b>. LTM으로 <b>매출 규모가 Space를 추월</b></td></tr>
+<tr class="hl"><td>총 B/B</td><td><b>1.42x</b></td><td>1.47x</td><td><b>1.52x</b></td><td>0.87x</td><td class="rel">LTM 기준 <b>0.87 → 1.52로 극적 전환</b>. CFO는 이를 "성장 신호 B/B"라 규정</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge"><b>💡 핵심 판단</b><ul>
+<li>LTM 매출에서 Defense Tech($2.174억)가 Space($2.089억)를 추월했음. 회사의 정체성이 <b>우주 기업에서 방산·우주 복합기업</b>으로 실제로 바뀐 시점임.</li>
+<li>가장 중요한 대비: <b>Space는 LTM 매출이 -5.2% 감소</b>했고 Q2 B/B가 <b>0.37배</b>임. CFO는 변동성이라 설명했으나, <b>Space 백로그가 반기 +7.4%</b>에 그친 것과 합쳐 보면 <b>Space 성장 재개의 증거가 아직 부족</b>함. 반면 Defense Tech 백로그는 반기 +97.6%다.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="s-call">
+<div class="card">
+<h2>④ 컨퍼런스콜 (2026-08-06)</h2>
+<p class="sub">4.1 주요 코멘트 + 4.2 주요 Q&amp;A 전문. 경영진 발언=사실, 🔎 해석=우리 판단.</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언)</h3>
+
+<div class="comment">
+<div class="h">3대 신기록과 "성공적 실행"이라는 프레임:</div>
+<div>Cannito CEO는 2분기를 <b>매출·매출총이익률·백로그 3대 신기록</b>으로 요약했음. 매출 <b>$1.171억</b>은 전분기 대비 +20.7%·전년 대비 +89.6%, <b>규율 있는 실행</b>이 <b>기록적 매출총이익률 27.8%</b>를 만들었으며 순차·전년 대비 모두 개선임. <b>book-to-bill 1.42</b>로 <b>기록적 계약 백로그 $5.421억</b>에 도달해 하반기 전망에 확신을 더했음. 마지막으로 <b>대차대조표를 강화</b>해 <b>기록적 $5.578억 현금</b>이라는 강한 재무 기반을 갖췄음. 총평: "2분기는 미션 크리티컬 제품에 대한 커지는 수요를 충족하는 성공적 실행으로 정의됐음."</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 세 기록 중 <b>백로그만 순수한 자체 성과</b>임. 매출 +89.6%는 <b>인수 편입</b>이 만들었고 GPM 27.8%는 <b>전년 -30.9%라는 비정상 기저</b>가 만든 낙차임. 다만 CFO가 뒤에서 <b>"EAC 변동이 순중립"</b>이라고 명시한 것은 중요하다 — 즉 이번 GPM은 <b>일회성 유리 조정 없이</b> 나온 숫자임.<details class="more"><summary>근거 펼치기</summary>그 점에서 Q1 26.6% → Q2 27.8%의 순차 개선이 더 신뢰할 만한 신호임.</details></div>
+
+<div class="comment">
+<div class="h">3대 자본배분 프레임워크 — 이번 콜에서 처음 정식화:</div>
+<div>CEO는 "자본 접근성과 커지는 수요가 성장 투자 기회의 지형을 만들었다"며 <b>3개 축의 투자 프레임워크</b>를 제시했음. <b>첫째 대차대조표 강도</b> — 지난 몇 분기 <b>공격적으로 리파이낸싱·디레버리징</b>하며 유동성을 쌓아 미래 기회의 기반을 만들었고, 이는 이자비용을 크게 줄이는 동시에 신규 혁신·전략적 M&amp;A에 쓸 실탄(dry powder)을 줬음. <b>둘째 내부 생산능력·역량·혁신</b> — 전 세계적으로 우주·방산 양쪽 수요가 강해 신제품 고도화·생산능력 확대·전 가치동인에 걸친 혁신으로 성장을 복리화할 매력적 내부 투자 기회가 많음. 셋째 가치증진적(accretive) M&amp;A — <b>지금까지 11건의 인수</b>를 완료한 이력이 있고, Edge Autonomy를 지난 1년간 성공적으로 통합했으며 투자할 자본이 있으므로 <b>좋은 가치의 가치증진적 기회를 계속 스캔</b>하고 있음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이 프레임워크는 ATM으로 $4.879억을 조달한 것에 대한 정당화이기도 함. 주식 146% 희석을 감수하고 얻은 것이 <b>부채 -75% + 실탄 $5.578억</b>인데, 이를 "세 축에 쓴다"고 설명한 것임.<details class="more"><summary>근거 펼치기</summary><b>어디를 의심할까</b>: M&amp;A를 세 번째 축으로 명시했다는 것은 <b>추가 희석 가능성</b>을 내포한다 — 실제로 Colin Canfield(Cantor)가 M&amp;A 의향을 묻자 CEO는 "<b>M&amp;A를 하도록 포지셔닝돼 있다</b>"고 명확히 답했음.</details></div>
+
+<div class="comment">
+<div class="h">시설 확장 2건 — 미세중력 CoE와 헌츠빌 164,000 sq ft:</div>
+<div>7월에 두 가지 주요 마일스톤이 있었음. 인디애나 조지타운에 신규 미세중력 우수센터(CoE)를 열었다 — <b>30,000 sq ft</b> 최첨단 시설로 확장된 실험실과 <b>ISS 직결 페이로드 운영센터</b>를 갖췄고 상업 우주정거장과 다른 궤도상 미세중력 플랫폼으로 확장할 여지가 있음. 제약·바이오텍 혁신을 위한 우주 기반 연구·개발·제조 가속이 목적임. <b>앨라배마 헌츠빌</b>에서는 <b>164,000 sq ft 대규모 확장</b>을 발표했는데 <b>약 $850만의 주·지방 경제개발 인센티브</b>가 지원하며 <b>2027년 4분기 완공</b> 예정임. 전투 검증된 Stalker 항공기, Octopus ISR 페이로드, 첨단 전력 솔루션, 우주 역량의 생산을 가속함. CEO: "헌츠빌은 <b>전략적으로 중요한 다수 고객에 즉시 접근</b>할 수 있어 첨단 제조에 매우 매력적인 커뮤니티임."</div>
+</div>
+
+<div class="comment">
+<div class="h">Space — NITE-STAR $9.81억 IDIQ 선정과 "밸류체인 상향" 전략:</div>
+<div>7월에 우주시스템사령부의 $9.81억 국가우주시험훈련단지(NITE-STAR) 역량개발 IDIQ에 <b>15개 벤더 중 하나</b>로 선정됐음. 이 IDIQ는 시험·평가·훈련 운영을 강화하는 우주·지상 엔지니어링 활동을 지원하며, Redwire가 <b>차세대 우주선·디지털 엔지니어링·우주영역인식</b> 역량을 국가안보 시험훈련의 신속한 개발에 적용할 경로를 제공함. CEO는 "전분기에 논의한 Andromeda IDIQ와 마찬가지로 밸류체인 상향(moving up the value chain) 전략의 성공 증거"로 규정했음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ <b>IDIQ는 확정 수주가 아님</b>. $9.81억은 <b>15개 벤더가 경쟁할 상한 계약가치</b>이며 Redwire의 실제 수주액은 개별 태스크오더에 달렸음. 이번 분기 백로그에도 반영되지 않았다(Space 수주는 $2,065만에 불과).<details class="more"><summary>근거 펼치기</summary>"밸류체인 상향"이라는 서사는 타당하나, Space 부문 B/B 0.37배·매출 -2.6%라는 실적과의 간극을 메우기엔 아직 이름.</details></div>
+
+<div class="comment">
+<div class="h">ROSA 60kW — NASA 화성 SR-1 Freedom 미션 채택:</div>
+<div>Redwire의 <b>롤아웃 태양전지판(ROSA)</b> 기술이 NASA의 선구적 Space Reactor-1(SR-1) Freedom 화성 미션을 지원함. <b>2개의 ROSA 날개가 전례 없는 60kW</b>를 생산해 <b>역대 최강 출력의 ROSA 날개</b>가 됨. 원래는 <b>Intuitive Machines와의 계약</b>으로 NASA 주도 Lunar Gateway의 전력추진요소(PPE)를 지원하기 위해 개발된 것임. <b>2028년 발사</b>되는 SR-1 Freedom은 <b>태양·전기·원자력 추진 실증</b>을 수행하면서 혁신적 과학 페이로드를 화성에 전달함. CEO: "우리는 ISS와 Axiom Station 같은 우주정거장, SR-1 Freedom 같은 대형 우주선, 잠재적 달 인프라와 궤도 데이터센터를 겨냥한 고출력 솔루션을 계속 제공함. <b>이 역량의 전망은 강력함</b>."</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>한국 밸류체인 관점에서 이 대목이 결정적</b>임. CEO가 ROSA의 목표 시장으로 <b>Axiom Station</b>을 명시했는데, Axiom Space는 <b>보령이 투자한 미국 우주기업</b>임. 즉 Redwire는 <b>Axiom 진영의 전력 공급자</b>이며, 이는 Voyager(Starlab)와 <b>반대 진영</b>이라는 뜻임. ⑤에서 상술함.<details class="more"><summary>근거 펼치기</summary>또 하나 주목할 것은 Lunar Gateway PPE용으로 개발한 기술이 화성 미션으로 전용됐다는 점 — NASA의 Gateway 축소(노스롭 HALO 이슈)에 대한 <b>기술 재활용 대응</b>으로 읽을 수 있음.</details></div>
+
+<div class="comment">
+<div class="h">SpaceMD의 Starfall 우주선 전체 구매 — "게임 체인저":</div>
+<div>CEO가 <b>"오늘 매우 흥분해서 발표한다"</b>고 한 항목임. 7월에 Redwire의 벤처 기업 <b>SpaceMD</b>가 Starfall 우주선 1기 전체를 구매하는 역사적 계약에 서명했음. Starfall은 <b>미세중력 환경에 저렴하고 정기적으로 접근</b>할 수 있게 하는 <b>SpaceX의 신형 비히클</b>임. CEO: "Starfall이 제공하는 전례 없는 역량은 제약·바이오텍·기타 우주 내 미세중력 제조 역량을 전달하는 우리의 능력을 극적으로 가속할 것임." SpaceMD의 첫 Starfall 미션은 2028년 발사 예정이며 <b>최대 32개 PIL-BOX</b>를 실을 수 있고 각 PIL-BOX는 화합물 4종 또는 다른 페이로드를 결정화할 수 있다 — 역사상 비행한 것 중 최대 규모의 전용 상업 미세중력 연구 미션이 됨. 실적 맥락: 2023년 11월 PIL-BOX 첫 미션 이후 <b>54개 PIL-BOX가 ISS로 비행</b>해 <b>45개 고유 화합물</b>을 성공적으로 결정화했고 여기엔 <b>인슐린</b>을 비롯해 <b>암·심혈관질환·비만·당뇨</b> 치료 분자가 포함됨. CEO: "단일 미션에 최대 32개 PIL-BOX 용량은 미세중력 역량 확장의 <b>큰 도약이며 게임 체인저</b>임. SpaceX Starfall 같은 플랫폼 파트너와 함께 상업 미세중력 제조를 규모 있게 가속할 새 경로를 만들고 있음."</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이번 컨콜의 최대 뉴스임에도 애널리스트 질문이 하나도 없었다 — CEO가 Q&amp;A 중 "아직 아무도 Starfall에 대해 묻지 않았다. 재고와 운전자본도 흥미로운 주제지만..."이라고 직접 언급했을 정도임.<details class="more"><summary>근거 펼치기</summary><b>왜 중요한가</b>: ①2년 반 동안 누적 54개 PIL-BOX를 <b>단 한 번의 미션에 32개</b>로 압축 — 규모의 도약이다 ②<b>ISS 의존에서 벗어나 전용 비히클</b>을 확보했다(ISS 디오빗 리스크 회피) ③제약사와의 관계가 <b>Bristol Myers Squibb</b> 등 실명으로 확인됨. <b>어디를 의심할까</b>: ①<b>구매 금액이 공개되지 않았다</b> — 우주선 1기 전체 구매는 상당한 자본 지출일 것이나 설비투자 가이던스가 제시되지 않았다 ②<b>2028년</b> 발사로 <b>매출 기여는 최소 2년 후</b>다 ③SpaceX Starfall 자체가 <b>신형 비히클</b>이라 일정 리스크가 있음.</details></div>
+
+<div class="comment">
+<div class="h">Defense Tech — NATO 다년계약과 "전투 검증" 우위:</div>
+<div>분기 중 <b>미공개 NATO 고객</b>에게 <b>Penguin Mk3</b>를 인도하는 high eight-figure(수천만 달러 후반) 다년계약을 수주했음. 해당국의 <b>UAS 역량 다년 현대화 프로그램</b>의 일부임. CEO: "수년간의 <b>실전 운용 경험</b> 위에 구축된 Penguin Mark III가 현대 방위 환경의 요구에 맞는 확장 가능·적응 가능한 솔루션을 제공하기 때문에 선정됐음." 또한 <b>대만 해양경찰용 Tranche 1 계약</b>과 미 해병대·미 육군의 Stalker Block 30 후속 수주를 발표했음. 동시에 차세대 플랫폼 <b>미국 Stalker Block 40</b>과 <b>유럽 Penguin Mark III</b>에 계속 투자함. CEO: "<b>이미 수백 대의 UAS가 야전에서 운용 중</b>이며 전술 UAS 현대화에 <b>전투 검증된 접근</b>을 가져옴."</div>
+</div>
+
+<div class="comment">
+<div class="h">센서·페이로드 — Octopus 200기 인도, 신제품 즉시 판매:</div>
+<div>연초 이후 Octopus ISR 페이로드를 약 200기 인도해 <b>전년 대비 15% 이상 증가</b>했음. 분기 중 신제품 <b>Octopus E140 MWIR과 E180</b>을 발표했고 이미 두 제품 모두 첫 판매와 고객 인도를 완료했음. 이 페이로드들은 Stalker·Penguin뿐 아니라 제3자 플랫폼에도 쓰이며, 장거리 탐지 성능·SWaP(크기·무게·전력) 감소·다양한 UAS 미션에 걸친 유연성 개선으로 ISR 시장에서의 지위를 강화함.</div>
+</div>
+
+<div class="comment">
+<div class="h">CFO 재무 총평 — GPM 27.8%의 3대 동인과 EAC 순중립:</div>
+<div>Edmunds CFO는 매출 <b>$1.171억</b>(전년 대비 +89.6%, 전분기 대비 +20.7%)에서 Space $5,520만·Defense Tech $6,190만이라고 밝히며 "Defense Tech의 전년 대비 급증은 Edge Autonomy 인수 기여가 주된 동인"이라고 명시했음. <b>지난 두 분기에 $3.5억 이상의 수주</b>가 있었으므로 <b>하반기에 매출이 쌓일 것</b>으로 계속 기대함. GPM에 대해서는 "매출총이익률 개선이 Redwire의 중대한 집중 영역이며 기대에 부합해 <b>기록적 27.8%</b>를 달성했다"며 <b>3대 동인</b>을 들었다 — ①역사적으로 더 높은 매출총이익률을 제공해온 Defense Tech의 기여 확대 ②<b>사업 전반에서 개발→생산으로의 이동</b> ③<b>EAC 변동의 순중립 효과</b>. 순손실은 <b>$5,600만 개선</b>된 <b>-$4,100만</b>, 조정 EBITDA는 <b>-$320만</b>으로 전년 대비·순차 모두 큰 개선임. "EAC 변동이 조정EBITDA를 포함한 결과에 순중립 영향"을 준 것이 전년 대비 뚜렷한 개선이라고 강조했음. "자랑스럽지만 계속 개선을 추구한다 — <b>원가 통제와 프로그램 실행이 핵심 집중 영역</b>임." 자체 R&amp;D는 <b>$172만 → $1,255만</b>으로 확대했는데 "산업의 변곡점에서 고객 수요에 맞춰 제품·솔루션의 성숙을 가속하는 투자"로 본다고 했음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> GPM 3대 동인 중 ①과 ②는 구조적, ③은 상황적임.<details class="more"><summary>근거 펼치기</summary>Defense Tech 믹스 확대와 개발→생산 이동은 지속되지만 <b>EAC 순중립은 매 분기 보장되지 않는다</b> — 실제로 CFO는 Q&amp;A에서 "우리는 EAC 조정이 발생할 수 있는 매우 전향적인 기술을 많이 하고 있다"고 인정하며 지속가능 수준을 <b>low~mid 20%대</b>로 낮춰 잡았음. 즉 <b>27.8%는 상단이지 중심값이 아님</b>.</details></div>
+
+<div class="comment">
+<div class="h">자본구조 대변신 — 현금 6배·부채 -75%·우선주 100% 전환:</div>
+<div>총 유동성 <b>$6.078억</b>(현금·현금성자산·제한현금 <b>$5.578억</b> + 미인출 리볼버 <b>$5,000만</b>)으로 마감했으며, 주된 동인은 분기 중 조달한 <b>ATM 순수익 $4.879억</b>임. CFO가 정리한 전년 대비 하이라이트: <b>현금 6배 이상 증가 $5.578억</b> / <b>총부채 75% 감소 $4,890만</b> / 순이자비용이 Q2 2025 $2,380만 → 이번 분기 $100만 미만 / Series A 우선주 100% 감소(전량 보통주 전환 완료) / 워런트 92% 감소해 잔여 20.2만주(올해 9월 만료). "<b>강화된 대차대조표와 단순화된 자본구조</b>로 분기를 마쳐 회사의 미래 성장을 뒷받침할 준비가 됐음." 보도자료에서는 <b>텀론 총액을 $9,000만 → $5,000만</b>으로 줄였다고 명시했음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이번 실적에서 가장 확실하고 되돌릴 수 없는 개선임. 연간 기준으로 <b>이자비용 약 $9,000만 + 우선주 배당</b>이 사라졌다 — 조정EBITDA가 -$323만인 회사에게 이는 <b>손익분기 도달을 몇 분기 앞당기는 효과</b>임.<details class="more"><summary>근거 펼치기</summary><b>대가는 146% 희석</b>이지만, 부채 부담이 지속되면 <b>더 나쁜 조건의 자본조달</b>을 강요받았을 것이므로 주가가 오른 국면에 ATM으로 조달한 것은 타이밍상 합리적이었음. ⚠ 다만 <b>ATM은 계속 열려 있을 수 있으므로</b> 추가 희석 가능성을 배제할 수 없음.</details></div>
+
+<div class="comment">
+<div class="h">수주·백로그와 가이던스 재확인:</div>
+<div>수주 <b>$1.658억</b>으로 <b>분기 B/B 1.42</b>, <b>LTM B/B 1.52</b>. 백로그는 <b>순차 +8.8%·전년 대비 +64.5%</b>로 <b>기록적 $5.421억</b>이며 Space $3.22억·Defense Tech $2.202억임. CFO는 중요한 구조 차이를 설명했다 — "Defense Tech 매출의 대부분은 시점(point in time)에 인식되고 Space 부문은 대부분 기간(over time)에 인식돼 백로그 프로파일이 다르다." <b>5개 분기 연속 백로그 성장</b>을 자랑스러워하며 전 세계 수요가 강하다고 했음. 가이던스: 연초 이후 매출 <b>$2.140억</b>이 기대에 부합하고, 강한 수주 분기, <b>기록적 백로그 $5.421억의 확신</b>, 우호적 매크로 환경을 근거로 <b>FY2026 매출 $4.5~5.0억을 재확인</b>하며 이는 <b>중간값에서 전년 대비 +41.6% 성장</b>임. "지난 두 분기 $3.5억 이상의 수주로 하반기에 매출이 쌓일 것"으로 계속 기대함.</div>
+</div>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전문)</h3>
+
+<h3 style="font-size:14px;color:#1e3a8a">Brian Kinstlinger · Alliance Global Partners</h3>
+<div class="qa">
+<div class="q">Q1: 상반기 매출총이익률은 지난 2년 대비 최대 성과 중 하나라고 봄. <b>매출총이익률의 지속 가능성</b>과 근시일·중기 확대 기회를 어떻게 보나? 별도로 숫자 질문 — <b>대차대조표 재편 후 현재 주식수</b>는?</div>
+<div class="a">A1 (Edmunds CFO): 매출총이익률은 팀이 이번 분기, 솔직히 상반기 전체에 이룬 성과가 매우 자랑스럽음. 올해 초 우리는 <b>상반기에 low to mid 20%대</b>일 것으로 가이던스를 줬는데, 작년의 <b>EAC 조정</b> 중 아직 소화 중인 것들을 감안한 것이었음. 분명히 수주 프로파일이 백로그를 보충하는 데 매우 도움이 됐음. 앞으로를 보면, Brian, 우리가 말했던 그 초기 가이던스인 low to mid 20%대가 근시일에 생각할 지점이라고 봄. <b>Space 백로그를 계속 보충</b>하고 <b>Defense Tech에서 견고한 성장</b>을 보고 있으므로 <b>시간이 지나며 매출총이익률을 계속 키울 기회</b>가 있음. 다시 말하지만 이번 분기 <b>EAC 조정이 매우 경미</b>했음. 팀이 해낸 것이 매우 자랑스럽고 여러 이니셔티브를 도입했음. 우리는 미래에 EAC 조정이 발생할 수 있는 매우 전향적인 기술을 많이 하고 있음. 그것을 완화·모니터링할 조치를 마련해뒀음. 27%로 마감한 것이 매우 자랑스럽지만 앞으로는 low to mid 20%대 가이드를 유지하겠음.<br>(주식수 질문 재확인 후) <b>보통주 2억4,990만 주</b>임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>CFO가 27.8%를 스스로 낮춰 잡은 것</b>이 이 답변의 핵심임. 지시서가 경고하는 "좋은 숫자를 그대로 받아쓰지 말라"는 규칙을 <b>회사가 먼저 해준</b> 셈임.<details class="more"><summary>근거 펼치기</summary>또 "전향적 기술이 많아 EAC 조정이 발생할 수 있다"는 인정은 중요하다 — Space 부문이 <b>개발 성격</b>이 강하다는 뜻이며, 실제로 FY25Q2의 -30.9%가 그렇게 발생했음. <b>주식수 2억4,990만주</b>는 Q2 가중평균(2억2,047만주)보다 <b>13% 더 많다</b> — 즉 <b>3분기 EPS에는 추가 희석이 반영</b>됨.</details></div>
+
+<h3 style="font-size:14px;color:#1e3a8a">Suji De Silva · Roth Capital Partners</h3>
+<div class="qa">
+<div class="q">Q2: 2026년 하반기로 가면서 <b>직전 하반기의 전사 기준 anniversary</b>를 맞게 되는데, Space 대 Defense의 전년 대비 성장 기회를 어떻게 생각해야 하나?</div>
+<div class="a">A2 (Cannito CEO): <b>두 부문 모두에서 훌륭한 기회</b>를 봄. <b>두 부문 모두 향후 두 자릿수 성장</b>을 계속 볼 것임. Defense Tech가 Space보다 빠르게 성장하고 있지만, 아직 시스템을 통과 중인 Space 기회가 많고 우리가 정말 잘 포지셔닝돼 있음. 양쪽 모두에 강세를 봄. <b>후속 수주</b> — IDIQ든 직접적인 항공기 주문이든 — 로 시장에서 <b>정말 강한 신호</b>를 계속 받는다는 사실에 고무돼 있음. 양쪽에 강세이며 Defense Tech가 현시점에 조금 더 빠르게 성장하는 것으로 보이지만, 그렇다고 <b>Space가 따라잡을 기회가 없다는 뜻은 아님</b>.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 애널리스트가 정확히 짚은 <b>anniversary 효과</b>가 하반기 최대 변수임. Edge Autonomy가 <b>2025Q2부터 편입</b>됐으므로 2026Q3부터는 인수 효과가 전년 대비 비교에서 사라짐. 실제로 25Q3 매출이 이미 $1.<details class="more"><summary>근거 펼치기</summary>034억이므로 26Q3 전년 대비 성장률은 한 자릿수~10%대로 급락할 가능성이 높음. CEO의 "두 부문 두 자릿수 성장" 발언은 <b>이 둔화를 방어</b>하는 답변이지만, <b>Space는 LTM 매출이 -5.2%</b>이므로 두 자릿수 성장 주장은 아직 근거가 약함.</details></div>
+
+<h3 style="font-size:14px;color:#1e3a8a">Alexandra Mandry · Truist</h3>
+<div class="qa">
+<div class="q">Q3: 백로그와 수주가 기록 수준을 계속 경신하는데, <b>분기 중 수주 템포</b>를 어떻게 표현하겠나? 2026년 하반기 기대는?</div>
+<div class="a">A3 (Edmunds CFO): 우리가 많이 집중하는 지표 중 하나가 <b>LTM book-to-bill</b>임. 역사적으로 <b>우리 수주 흐름이 울퉁불퉁(lumpy)</b>할 수 있음을 봐왔음. 물론 가능한 한 매끄러운 수주 흐름을 만들려 노력함. 시장의 힘, 그리고 우리는 <b>전 세계에 걸친 도달 범위</b>와 <b>국가안보·상업·민간 고객</b>이라는 서로 다른 수직 스택을 갖고 있음. <b>수주 타이밍은 항상 예측하기 어렵음</b>. 우리는 두 부문 모두에서 <b>정말 좋은 몇 분기를 연달아</b> 지나왔음. 분명히 <b>Space가 이번 분기 약간 물러났음</b>. 다만 Q1과 Q4에 모두 book-to-bill이 2배를 넘었다는 점을 감안해달라. 하반기를 보면 준비발언에서 말한 대로 <b>매우 우호적인 매크로 환경</b>이라고 봄. LTM 기준 1.5의 book-to-bill 비율은 성장 신호 book-to-bill임. 이 시점에 우리가 생각했던 것보다 <b>몇 포인트 앞서</b> 있음. 시장이 올해 지금까지 매우 우호적이었음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> CFO가 Space의 Q2 B/B 0.37배를 직접 인정하면서 방어한 답변임. 근거로 든 "Q1과 Q4에 B/B 2배 초과"는 사실이며(Space LTM B/B가 1.48배인 것이 이를 뒷받침), <b>수주의 lumpiness</b>는 이 규모 기업에서 정상임.<details class="more"><summary>근거 펼치기</summary>다만 LTM 1.52배가 "성장 신호"라는 규정은 회사 자체 기준이며, <b>커버리지 1.14년</b>이라는 절대 수준을 함께 봐야 함.</details></div>
+
+<h3 style="font-size:14px;color:#1e3a8a">Adam Samuelson · Jefferies</h3>
+<div class="qa">
+<div class="q">Q4: 가이던스 관련임. 연간 매출 범위를 <b>$5,000만 폭 그대로</b> 유지했는데 이미 <b>반년이 지났음</b>. 하반기로 보면 <b>전년 대비 성장률이 11%~35%</b>라는 꽤 넓은 범위를 함의하고 반기 대비로도 비슷함. 현시점에 <b>연간 상단 대 하단</b>에 도달하려면 무엇이 일어나야 하는지 설명해줄 수 있나?</div>
+<div class="a">A4 (Cannito CEO): 근본적으로, 우리 코멘트에서 표현하려 한 것은 <b>우리가 스케일링하고 있다</b>는 것임. 연간 구성이 <b>시간에 따라 그 성장을 보여주도록</b> 짜여 있음. <b>성장하는 백로그를 포함해 다수의 지표</b>가 우리가 지금 <b>스케일링 곡선 위에 있다</b>는 사실을 뒷받침하고 입증한다고 봄. 그것이 하반기에 대해 편안함을 느끼게 하는 이유임.<br><br>A4-2 (Edmunds CFO): 덧붙이자면, 1분기를 마쳤을 때 가이던스 중간값 대비 가시성이 약 75%였음. Q2의 수주 프로파일과 함께 그것이 올라왔음. <b>지금은 가시성 관점에서 90% 범위</b>에 있으며, <b>반년이 지난 시점으로는 좋은 위치</b>임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>애널리스트의 지적이 정확하다</b> — 반년이 지났는데 $5,000만 폭을 유지한 것은 <b>불확실성이 여전히 크다</b>는 뜻이거나 <b>보수적 관리</b>임. CFO의 <b>"가시성 90%"</b> 답변이 유용한 정량 정보임. 이를 뒤집으면 중간값 $4.75억의 10%, 약 $4,750만이 아직 미확보라는 뜻임. 하반기 필요액 $2.<details class="more"><summary>근거 펼치기</summary>61억 중 약 $4,750만이 미확정이므로 하단($4.5억) 달성은 사실상 확실하고 상단($5.0억)은 추가 수주에 달렸다고 읽는 것이 합리적임.</details></div>
+
+<h3 style="font-size:14px;color:#1e3a8a">Colin Canfield · Cantor</h3>
+<div class="qa">
+<div class="q">Q5: <b>M&amp;A에 대한 의향</b>을 말해줄 수 있나? 시간을 두고 무엇을 추가하고 싶고, <b>Edge Autonomy의 스케일링 마일스톤</b>과 딜을 할 팀의 여력을 어떻게 생각하나?</div>
+<div class="a">A5 (Cannito CEO): 우리는 오랫동안 M&amp;A를 해왔고 정말로 우리 DNA의 근본임. 대차대조표를 관리해온 방식에서 보듯 <b>우리는 M&amp;A를 하도록 포지셔닝</b>돼 있음. 이제 결정적인 것은 올바른 가치 증진 가치에서 올바른 딜을 찾는 것이며 그것에 집중하고 있음. 다른 콜에서도 말했듯 Redwire는 <b>M&amp;A를 경쟁 우위</b>로 여김. 특히 통합과 인수 활동을 동시에 수행할 수 있는 능력(walk and chew gum)을 여러 번 입증했다고 봄. Edge Autonomy 통합의 현 위치가 매우 마음에 듬. 상반기에서 보듯 <b>상당한 탄력</b>이 있고 우리는 속도를 늦추지 않았음. <b>브랜드 통합</b>을 비롯한 여러 결정적 마일스톤을 이미 달성했고 이제 <b>내부 프로세스 정렬이라는 세부 작업</b>으로 옮겨갔음. 좋은 위치에 있음. 1년이 넘었고 Edge Autonomy가 성과를 내고 있으며 가치증진적 M&amp;A를 할 자본이 갖춰져 있음. 콜 서두에 말한 <b>투자 프레임워크의 큰 부분</b>임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>M&amp;A 의향을 명확히 확인</b>했음. "포지셔닝돼 있다", "자본이 갖춰져 있다"는 표현은 <b>실행 의사가 분명하다</b>는 신호임. <b>어디를 의심할까</b>: 현금 $5.578억을 M&amp;A에 쓰면 <b>유동성 쿠션이 줄어들고</b>, 주식으로 지불하면 <b>추가 희석</b>임.<details class="more"><summary>근거 펼치기</summary>또 이 회사의 중대한 취약점(material weakness)이 아직 해소되지 않은 상태(위험요인 49번)에서 새 인수를 더하는 것은 <b>내부통제 부담</b>을 키움.</details></div>
+
+<h3 style="font-size:14px;color:#1e3a8a">Michael Leshock · KeyBanc Capital Markets</h3>
+<div class="qa">
+<div class="q">Q6: <b>재고가 순차 23% 증가</b>한 것에 대해 묻고 싶음. 분명히 현금에 부담이었는데 <b>가장 큰 동인</b>이 무엇인가? 프로그램이 생산으로 이동한 함수인가? Space와 Defense Tech로 <b>구분</b>할 수 있나? 그리고 <b>운전자본 영향</b>과 향후 현금에 대한 함의는?</div>
+<div class="a">A6 (Edmunds CFO): 이는 우리가 보고 있는 <b>시장 신호에 대한 대응</b>이며 <b>구체적으로 UAS 영역</b>임. 재고를 늘렸음. <b>납기(turnaround time)를 줄이려</b> 하고 있음. 팀은 매우 <b>린(lean) 제조 프로세스</b>를 갖고 있고, 우리는 고객 기반에 매우 신속히 대응할 수 있도록 적정 자재를 보유하고자 함. 이는 <b>매우 측정된(measured) 재고 투자</b>였음. 실제로 3분기로 가면서 재고 수준이 조금 더 올라갈 것으로 예상함. 그것은 <b>운전자본의 타이밍</b>이 되지만, 고객과의 <b>구경(aperture)을 넓혀</b> 더 빨리 인도하고 세계 각지의 전사에게 세계적 수준의 UAS 시스템을 쥐어줄 수 있게 함. 운전자본 전반에 대해서는, 수년에 걸쳐 조금씩 움직여왔음. 지금 특별히 집중하는 것은 순 대차대조표 기준으로 영업을 통한 현금 사용을 개선했다는 점임. 앞으로도 계속 그것에 집중하며 재고에 투자하겠음. 이는 <b>더 빨리 인도하기 위한 전략적 투자</b>임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ CFO가 <b>부문별 구분 요청에는 답하지 않았다</b>("구체적으로 UAS 영역"이라고만). 반기 재고 증가 <b>$3,017만</b>은 반기 FCF -$4,804만의 상당 부분을 설명함. <b>왜 중요한가</b>: UAS는 <b>시점인식 계약</b>이 많아(백로그 중 $1.<details class="more"><summary>근거 펼치기</summary>862억) <b>재고를 미리 쌓아야 빠른 인도가 가능</b>하다 — 즉 이 투자는 <b>수주 대응 능력에 직결</b>됨. <b>어디를 의심할까</b>: 재고가 3분기에 더 늘면 <b>FCF 흑자 전환이 더 미뤄짐</b>. 또 UAS 수요가 예상보다 약하면 <b>진부화 리스크</b>가 됨.</details></div>
+
+<h3 style="font-size:14px;color:#1e3a8a">Austin Moeller · Canaccord Genuity</h3>
+<div class="qa">
+<div class="q">Q7: Penguin과 Stalker의 논의 파이프라인에 NATO 국가가 몇 개국이고 현재 판매 채널에는 몇 개국인가? 판매 전에 <b>국무부 승인</b>이 필요한 미국 동맹국이 있나?</div>
+<div class="a">A7 (Cannito CEO): 우리가 판매한 동맹국 수를 <b>명시적으로 공개하지는 않음</b>. 분명한 것은 NATO 동맹들이 관심을 갖고 Redwire가 극히 잘 포지셔닝된 지점이 <b>두 가지</b>라는 것임. 하나는 <b>전장에서 입증되고 널리 야전 배치된 플랫폼</b>이다 — 그들은 과학 실험이나 초기 프로토타입을 좇는 경향이 없음. <b>이미 야전에서 탄력이 있는</b> 것을 사는 경향이 있음. 다른 하나, Redwire가 독특하다고 보는 점은 미국 제조 플랫폼의 세계적 수준 제품과 유럽 자생 제조 플랫폼을 둘 다 갖고 있다는 것임. 그것이 <b>일부 NATO 동맹에 중요</b>함. <b>미국에서만 제조하는 단일 플랫폼</b>만 있으면 제약이 될 수 있는데, <b>유럽이 자체 산업 기반 구축 쪽으로 기울고</b> 있기 때문임. Penguin이 라트비아에서 유기적으로 착안·설계되고 이제 대량 제조된다는 것은 우리에게 거대한 기회임. 이번 분기에 <b>NATO 동맹으로부터 그 플랫폼의 대규모 구매</b>를 봤음. 이런 것들은 여러 국방부가 동료 그룹의 움직임을 보면서 시간이 지날수록 탄력을 얻는 경향이 있음. 또 강조하고 싶은 것은 <b>글로벌한 관심</b>이다 — Stalker 플랫폼이든 라트비아 기반 Mk3 Penguin이든 <b>대만에도 판매</b>하고 있음. 우리 역량은 <b>미국·유럽을 넘어 전 세계에서</b> 이용 가능함. 국무부 ITAR 제한에 관해서는 물론 <b>모든 규정을 준수</b>함. <b>우리 기술 다수가 ITAR 통제 대상</b>임. Redwire는 <b>수년간 글로벌 운영자</b>였음. 스타트업이나 이제 막 글로벌 운영에 발을 담그는 회사와 달리 우리는 <b>수출 통제에 관한 정말 정교한 역량</b>을 갖고 있음. 그것을 면밀히 모니터링하며 모든 규제 정책을 준수하면서 판매를 계속할 능력이 있음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> "유럽 자생 제조 플랫폼(라트비아 Penguin)"이 핵심 경쟁 우위라는 것이 이 답변의 요지임. 이는 <b>한국 방산에 직접적 시사점</b>을 준다 — 유럽이 <b>역내 산업기반 구축</b>으로 기울면서, 한국 UAS 업체가 유럽에 수출하려면 <b>현지 생산 거점</b>이 사실상 필수가 된다는 뜻임.<details class="more"><summary>근거 펼치기</summary>록히드가 Rheinmetall과 ATACMS 유럽 거점을 만든 것과 <b>같은 흐름</b>임. 또 <b>대만 판매</b>를 명시한 것은 지정학적으로 주목할 대목임.</details></div>
+
+<h3 style="font-size:14px;color:#1e3a8a">Griffin Boss · B. Riley Securities</h3>
+<div class="qa">
+<div class="q">Q8: <b>R&amp;D 자금이 주로 어떤 프로그램</b>으로 가고 있나? M&amp;A를 보면서 그것을 어떻게 균형 잡나? 투자 측면에서 <b>신규 헌츠빌 확장</b>과 관련해 하반기와 2027년에 <b>설비투자 증가</b>가 있을까? 아니면 <b>$850만 주·지방 인센티브가 얼마나 커버</b>하나?</div>
+<div class="a">A8 (Cannito CEO): 좋은 질문임. 우리 프레임워크로 돌아가면 대차대조표에 집중하고 M&amp;A를 하는 것에 더해 <b>내부 투자</b>를 짚어주셨는데, 핵심이라 좋음. <b>투자의 대부분은 우리 플랫폼, 고가치 플랫폼</b>에 집중된다 — <b>우주든 UAS 플랫폼 성숙화</b>든. <b>페이로드에도 많이 투자</b>하고 있음. 물론 아직 아무도 Starfall에 대해 묻지 않았음. 재고와 운전자본도 이야기하기에 매우 흥미롭다는 것을 알지만, Starfall과 미세중력 역량은 진정한 게임 체인징 기회임. 당연히 그곳에도 투자하고 있음. 누가 이 질문을 할 때마다 나는 항상 <b>5대 핵심 가치동인</b>을 가리킴. <b>궤도 데이터센터나 달 표면</b>은 아직 언급하지 않았는데 이것들도 핵심 성장 영역임. 각 사업부에서 올라오는 제안을 <b>시장 규모</b>와 지식재산이든 입증된 성능이든 어떤 경쟁 우위 때문에 훌륭한 매출총이익률을 확보할 수 있는 능력을 기준으로 평가함. 그것이 우리가 결정을 내리는 방식임. <b>분산해서 투자</b>하고 있지만 <b>5대 가치동인과 많은 기회</b>가 있고 각각이 방금 말한 기준의 장점에 따라 평가됨.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ⚠ <b>설비투자 질문에 답하지 않았음</b>. 헌츠빌 164,000 sq ft 확장의 총 투자액도, $850만 인센티브의 커버 비율도, 하반기·2027년 설비투자 증가폭도 제시되지 않았음. Starfall 우주선 구매 금액도 미공개임.<details class="more"><summary>근거 펼치기</summary>이 회사는 설비투자 가이던스를 아예 제공하지 않는다는 점을 투자자가 인지해야 한다 — 반기 설비투자가 $1,644만이므로 규모 자체는 아직 작지만, 헌츠빌 + Starfall이 겹치는 2027년에는 급증할 수 있음.</details></div>
+
+<h3 style="font-size:14px;color:#1e3a8a">Andrew Steinhardt (Ron Epstein 대리) · Bank of America</h3>
+<div class="qa">
+<div class="q">Q9: Defense Tech에서 탄력이 보인다 — <b>Q2 순차 40% 성장</b>, 백로그가 2025년 말의 거의 두 배임. R&amp;D도 상반기에 이미 2025년 전체를 앞섰음. 파이프라인의 Defense Tech 제품, 특히 UAS에 대해 말해줄 수 있나?</div>
+<div class="a">A9 (Cannito CEO): 파이프라인의 두 주요 UAS 제품은 Stalker의 Block 40과 Penguin의 Mk3다. 핵심 Defense Tech 역량이자 차세대 플랫폼임. 과거에 우리의 <b>업계 선도적인 고체산화물 연료전지</b>를 이용해 <b>더 긴 사거리와 더 긴 지속시간</b>으로 UAS에 전력을 공급하는 능력을 이야기했음. 이제 우리의 <b>Group 2 UAS</b>가, 특히 <b>Block 40 Stalker</b>가 더 나은 가격대에서 더 많은 Group 3 임무를 수행할 능력이 있다고 믿음. 여기에 집중적으로 투자하고 있음. 또한 <b>Block 40의 해상(maritime) 역량</b>에도 투자해 <b>미 육군 지상군뿐 아니라 해군까지</b> 범위를 확대하고 있음. 물론 <b>Mk3</b>는 유럽과 다른 국가로 확산되며 성능 역량을 계속 확대함. <b>페이로드의 성장</b>에도 주목해달라 — 결코 사소하지 않음. Octopus EOIR 짐벌 페이로드의 전년 대비 15% 성장은 정말 흥미롭음. 우리가 차별화됐음을 보여줌. 코멘트에서 언급했듯 이는 Stalker와 Penguin용 페이로드만이 아니라 제3자 플랫폼도 조달하는 역량임. <b>E140·E180 MWIR 역량</b>의 출시는 확실히 페이로드를 진전시키며, 그것이 <b>초기 견인력</b>을 얻은 것도 매우 흥미롭음. Redwire를 오래 지켜본 분들은 우리가 <b>RF에 많은 역량</b>을 갖고 있음을 안다 — <b>York 전송계층 위성용 Link 16 안테나</b>를 제공해 궤도에서 역량을 실증한 것 같은 일들 말임. Edge Autonomy 인수로 우주에만 집중하던 데서 Defense Tech로 확장한 아름다움은 이제 RF 역량을 Defense Tech로도 가져갈 수 있다는 것임. <b>UAS 플랫폼에서 차별화될 RF 페이로드</b>의 여러 기회를 보고 있음. 이미 <b>센싱 관점의 EOIR 현상학</b>을 갖고 있고 <b>RF 역량</b>도 있음. Edge Autonomy 인수 때 시너지에 대한 질문을 많이 받았는데 <b>RF가 많은 잠재력을 보는 영역 중 하나</b>임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 인수 시너지가 실제로 나타나기 시작했다는 가장 구체적 증거다 — 우주용 RF 기술(Link 16 안테나)을 <b>UAS 페이로드로 전용</b>하는 경로임.<details class="more"><summary>근거 펼치기</summary>또 "Group 2 UAS가 Group 3 임무를 더 낮은 가격에"는 록히드의 PAC-3 ACE 논리(성능 2/3·가격 1/2~1/3)와 같은 <b>비용 효율 하향 침투</b> 전략임. 2026년 방산 전반의 공통 테마이며 <b>한국 UAS·유도무기 업체에도 같은 경쟁 압력</b>이 온다는 뜻임.</details></div>
+
+<div class="comment">
+<div class="h">CEO 마무리 발언:</div>
+<div>"질문과 오늘 아침의 참여에 감사함. 시간 내어 들어주신 모든 분께 감사드림. <b>Go Redwire.</b>"</div>
+</div>
+</div>
+</section>
+
+<section id="s-korea">
+<div class="card">
+<h2>⑤ 한국 밸류체인 함의</h2>
+<p class="sub">거론하는 모든 종목에 ①연결 관계 한 줄 ②출처 링크를 붙였음. 근거를 못 대는 종목은 <b>거론하지 않았음</b>.</p>
+
+<div class="risk-box" style="margin-bottom:16px">
+⚠ 먼저 밝힐 것 — Redwire 자료에 한국 기업은 언급되지 않았다
+<ul>
+<li>보도자료·컨콜에 등장한 파트너·고객은 SpaceX(Starfall), NASA, Intuitive Machines, Bristol Myers Squibb, Aspera Biomedicines, 로완대·퍼듀대, Taiwan Color Optics, York Space, 미공개 NATO 국가임. <b>한국 기업은 없음</b>.</li>
+<li>다만 이 종목은 Voyager와 달리 한국 상장사와의 간접 연결이 명확한 대목이 하나 있다 — CEO가 ROSA의 목표 시장으로 <b>Axiom Station</b>을 명시했고, Axiom Space는 <b>보령이 투자한</b> 회사임. 즉 Redwire는 <b>Axiom 진영의 부품 공급자</b>임.</li>
+<li>따라서 아래 표는 <b>진영(camp) 관점</b>으로 읽어야 함. 같은 우주정거장 테마라도 <b>Redwire ↔ Axiom ↔ 보령</b>과 Voyager ↔ Starlab ↔ 스페이스린텍은 <b>경쟁 관계</b>임.</li>
+</ul>
+</div>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt">
+<li>한국 우주 바이오·미세중력 — 시장 실체가 확인됨(우호적): Redwire의 PIL-BOX는 <b>54개 비행·45개 화합물 결정화</b>(인슐린 포함)라는 <b>실적 트랙레코드</b>를 쌓았고 고객에 <b>Bristol Myers Squibb</b> 같은 빅파마가 실명으로 확인됨. 여기에 SpaceX Starfall 우주선 1기 전체 구매로 <b>단일 미션 32 PIL-BOX</b> 규모로 도약함. Voyager의 Starlab 상업예약 $6억 근접과 합치면 우주 제약 시장이 실험 단계를 넘어 상업화 단계에 들어섰다는 두 개의 독립적 증거가 된다 — 국내 우주 바이오 기업(보령·스페이스린텍)의 <b>사업 전제가 강화</b>됨.</li>
+<li><b>한국 우주정거장 테마 — 진영 구분이 결정적</b>: Redwire는 <b>Axiom Station</b>에 ROSA 전력을 공급하는 <b>Axiom 진영</b>이고, Voyager는 <b>Starlab</b> 본체임. NASA CLD 2단계 선정(<b>내년 초 예정</b>)에서 한쪽이 선정되면 다른 쪽은 반대 결과임. 국내에서는 <b>보령 = Axiom 진영</b>, <b>스페이스린텍(비상장) = Starlab 진영</b>임. "우주정거장 테마"로 뭉뚱그리면 방향이 반대인 종목을 같은 바구니에 넣게 됨.</li>
+<li><b>한국 UAS·무인기 — 경쟁 압력 증가</b>: Redwire의 미국 제조(Stalker) + 유럽 자생 제조(Penguin, 라트비아) 이중 거점 전략이 <b>NATO 다년계약 수주의 결정적 이유</b>였다고 CEO가 명시했음. "유럽이 자체 산업기반 구축으로 기울고 있어 미국 단일 제조는 제약이 된다"는 진단은, 한국 UAS 업체가 유럽에 수출하려면 현지 생산 거점이 사실상 필수라는 뜻임. 록히드-Rheinmetall ATACMS 유럽 거점과 <b>같은 흐름</b>임. 또 Group 2 UAS가 Group 3 임무를 더 낮은 가격에 수행하는 전략은 록히드 PAC-3 ACE와 같은 <b>비용 효율 하향 침투</b>이며 한국 무인기 가격 경쟁력 논거를 약화시킴.</li>
+<li><b>한국 ISR 페이로드·짐벌 — 경쟁 심화</b>: Octopus EOIR 짐벌이 <b>연 200기·전년 대비 +15%</b>로 인도되고 <b>제3자 플랫폼에도 판매</b>됨. 신제품 <b>E140/E180 MWIR</b>도 즉시 판매됐음. 여기에 우주 RF 기술(Link 16 안테나)을 UAS 페이로드로 전용하는 시너지까지 더해지면, 국내 EO/IR·RF 페이로드 업체는 <b>가격·성능 양면에서 압박</b>을 받음.</li>
+<li><b>한국 우주 전력·태양전지판 — 참고(경쟁)</b>: ROSA <b>60kW</b>는 <b>역대 최강 출력 롤아웃 태양전지판</b>이며 목표 시장이 우주정거장·대형 우주선·달 인프라·궤도 데이터센터임. 국내 인공위성 태양전지판 기술과 <b>동일 영역</b>이나 출력 규모가 다르다 — 협력보다 <b>기술 격차 참고 지표</b>로 보는 것이 정확함.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 · 종목별</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>기업</th><th>판정</th><th>강도</th><th class="rel">연결 관계 (한 줄)</th><th>출처</th></tr></thead>
+<tbody>
+<tr class="hl"><td><b>보령</b></td><td><span class="badge b-green">간접 수혜</span></td><td>●●</td><td class="rel"><b>Axiom Space 투자사</b>(국내 언론에서 "보령 픽"·"보령 투자 美 우주기업"으로 반복 확인). Redwire CEO가 이번 콜에서 ROSA 고출력 전력의 목표 시장으로 <b>Axiom Station을 명시</b>했으므로, Redwire는 <b>보령이 투자한 정거장의 부품 공급자</b>임. 또 Redwire의 PIL-BOX 54개 비행·45개 화합물 결정화가 우주 제약 시장의 상업성을 입증해 보령 우주사업의 <b>전제를 강화</b>함. ⚠ Redwire 자료에 보령 명시 없음 · 밸류체인 추정</td><td><a href="https://www.theguru.co.kr/news/article.html?no=102322">더구루(보령 픽 액시엄스페이스, 카이스트 등 우주연합 확장)</a> · <a href="https://www.theguru.co.kr/news/article.html?no=91226">더구루(폴란드 부총리-보령 투자 액시엄 회동)</a> · Redwire Q2 컨콜 준비발언</td></tr>
+<tr><td><b>스페이스린텍</b><br><span class="badge b-gray">비상장</span></td><td><span class="badge b-amber">경쟁 진영</span></td><td>●</td><td class="rel">2026년 7월 <b>Starlab(Voyager)과 협약</b>을 체결한 우주의약 기업. Redwire가 지원하는 Axiom Station과는 CLD 2단계 경쟁 진영임. 다만 <b>우주 제약 시장 자체의 성장</b>은 양쪽 모두에 우호적임. ⚠ <b>비상장이므로 투자 대상이 아니다</b> — 진영 구도 확인용</td><td><a href="https://www.newsis.com/view/NISX20260714_0003708121">뉴시스 2026-07-14</a> · <a href="https://www.mk.co.kr/article/12097986">매일경제</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>⛔ 거론 제외</b>(근거 확인 불가): 한화에어로스페이스 · 한화시스템 · LIG넥스원 · KAI · 쎄트렉아이 · AP위성 · 루미르 · 컨텍 · 이노스페이스 · 퍼스텍 · 켄코아에어로스페이스. Redwire 보도자료·컨콜 어디에도 한국 기업이 언급되지 않았고 국내 언론 검색에서도 이들과 Redwire·Edge Autonomy의 계약·협력 근거를 찾지 못했음. ⚠ 특히 국내 UAS·EO/IR 업체는 Redwire의 협력사가 아니라 Stalker·Penguin·Octopus와 경쟁하는 위치이므로 "무인기 테마"로 엮으면 방향이 반대임.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 + 강도 판정 근거</th><th>시차</th></tr></thead>
+<tbody>
+<tr><td>우주 미세중력 제약</td><td>C. 제품 사이클</td><td>●●</td><td class="rel"><b>PIL-BOX 54개 비행·45개 화합물</b>(인슐린 포함) 실적 + <b>Starfall 1기 전체 구매</b>로 단일 미션 32개 도약. Bristol Myers Squibb 등 빅파마 실명 확인. 시장 실체가 입증돼 <b>보령 우주사업의 전제 강화</b></td><td>2028년 Starfall 발사 전후</td></tr>
+<tr><td>상업 우주정거장 진영</td><td>C. 제품 사이클 — <b>양방향</b></td><td>●●</td><td class="rel">Redwire ROSA <b>→ Axiom Station</b>(보령 투자) vs Voyager <b>→ Starlab</b>(스페이스린텍 협약). NASA CLD 2단계 선정에서 한쪽이 이기면 다른 쪽은 짐. 테마 일괄 매핑이 가장 위험한 지점</td><td>내년 초 선정</td></tr>
+<tr><td>전술 UAS(Group 2~3)</td><td>B. 사양·제도 변화 — <b>역방향</b></td><td>●●</td><td class="rel"><b>부담 방향</b>. ①<b>유럽 자생 제조(라트비아 Penguin)</b>가 NATO 수주의 결정적 우위였다고 CEO가 명시 → 한국 UAS의 유럽 수출에 <b>현지 거점이 사실상 필수</b> ②Group 2가 Group 3 임무를 더 낮은 가격에 — 비용 효율 하향 침투로 한국 가격 경쟁력 논거 약화</td><td>즉시~3년</td></tr>
+<tr><td>ISR 페이로드(EO/IR·RF)</td><td>C. 제품 사이클 — <b>역방향</b></td><td>●</td><td class="rel"><b>부담 방향</b>. Octopus 연 200기·<b>전년 대비 +15%</b>, 제3자 플랫폼에도 공급, 신제품 E140/E180 MWIR 즉시 판매. 여기에 우주 RF(Link 16 안테나)의 UAS 전용 시너지까지 더해져 국내 페이로드 업체에 <b>가격·성능 압박</b></td><td>1~3년</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note"><b>다음 분기 체크포인트</b>: ①<b>Space 부문 B/B 회복 여부</b> — Q2 0.37배가 일시적 변동인지 추세인지 판별하는 분기 ②anniversary 효과 후 전년 대비 성장률 — Edge Autonomy가 25Q2부터 편입돼 26Q3부터 인수 효과가 사라진다, 두 자릿수 성장 주장의 진위 확인 ③<b>GPM이 low~mid 20%대로 내려가는지</b> — CFO가 직접 낮춰 안내한 수준 ④<b>재고 추가 증가와 FCF</b> — CFO가 3분기에 더 늘 것이라 예고 ⑤<b>NASA CLD 2단계 선정</b>(내년 초) — Axiom vs Starlab 진영 판가름 ⑥Starfall 계약 금액·헌츠빌 설비투자 공개 여부 — 이번 콜에서 둘 다 미공개</div>
+</div>
+</section>
+
+<section id="s-guide">
+<div class="card">
+<h2>⑥ 가이던스 및 전망</h2>
+
+<div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>실적 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>가이던스 함의</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>GPM</label></div>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q3</text><rect x="86" y="155.3352" width="42" height="140.6648" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="107" y="150.3352" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">103</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q4</text><rect x="218" y="148.04559999999998" width="42" height="147.95440000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="239" y="143.04559999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">109</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q1</text><rect x="350" y="164.1208" width="42" height="131.8792" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="371" y="159.1208" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">97</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q2</text><rect x="482" y="136.78480000000002" width="42" height="159.21519999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="503" y="131.78480000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">117</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q3(E)</text><rect x="660" y="118.52000000000001" width="42" height="177.48" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="681" y="113.52000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">131</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q4(E)</text><rect x="792" y="118.52000000000001" width="42" height="177.48" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="813" y="113.52000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">131</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">10%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="130,148.21333333333334 262,208.05333333333334 394,54.826666666666654 526,43.94666666666669 658,87.46666666666664 790,87.46666666666664" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="148.21333333333334" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="208.05333333333334" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="54.826666666666654" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="43.94666666666669" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="87.46666666666664" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="87.46666666666664" r="3.5" fill="#fbbf24"></circle></svg></div>
+<p class="cap">막대=분기 매출 실적($M) 및 FY26 하반기 가이던스 함의(중간값 기준 균등 배분). 점선=GPM(%). 하반기에 <b>$2.61억</b>(중간값)이 필요하며 이는 상반기($2.140억)의 <b>1.22배</b>임. 분기당 약 <b>$1.31억</b>으로 Q2($1.171억)보다 <b>11.5% 높은 수준</b>을 두 분기 연속 유지해야 함. CFO가 밝힌 <b>가시성 90%</b>를 감안하면 하단($4.5억)은 사실상 확보, 상단($5.0억)은 추가 수주에 달렸음.</p>
+
+<h3>FY2026 가이던스 (2026-08-05 재확인)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>신규 (8/05)</th><th>직전</th><th>방향</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출 ($M)</td><td>450 ~ 500</td><td>450 ~ 500</td><td><span style="color:var(--muted)">– <b>재확인(유지)</b></span></td><td class="rel">⚠ <b>상향이 아님</b>. 중간값 $475M 기준 전년 대비 <b>+41.6%</b>. 반년 경과에도 <b>$50M 폭 그대로</b></td></tr>
+<tr><td>가시성 (중간값 대비)</td><td><b>~90%</b></td><td>~75% (1분기 말)</td><td><span class="up">▲ 개선</span></td><td class="rel">역산하면 약 <b>$47.5M이 아직 미확보</b> → 하단 달성은 사실상 확실, 상단은 추가 수주 필요</td></tr>
+<tr class="hl"><td>매출총이익률</td><td><b>low ~ mid 20%대</b></td><td>동일(연초 가이드)</td><td><span style="color:var(--muted)">– 유지</span></td><td class="rel">⚠ <b>Q2 실적 27.8%보다 낮은 수준</b>을 CFO가 스스로 안내. "EAC 조정이 발생할 수 있는 전향적 기술이 많다"</td></tr>
+<tr><td>부문 성장</td><td>둘 다 <b>두 자릿수</b>, Defense Tech가 더 빠름</td><td>—</td><td><span class="up">▲ 구두 신규</span></td><td class="rel">⚠ Space는 <b>LTM 매출 -5.2%</b>여서 두 자릿수 성장 주장의 근거가 아직 약하다</td></tr>
+<tr><td>재고</td><td><b>3분기에 더 증가</b> 예상</td><td>—</td><td><span class="down">▼ 현금 부담</span></td><td class="rel">UAS 납기 단축용 "전략적·측정된 투자"(CFO)</td></tr>
+<tr class="hl"><td>이익·EPS·조정EBITDA·설비투자</td><td colspan="3"><b>가이던스 미제시</b></td><td class="rel">⚠ 헌츠빌 확장 설비투자·Starfall 구매 금액 <b>질문에도 답하지 않았다</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>컨콜 발언 원문의 정성 뉘앙스</h3>
+<ul class="blt">
+<li><b>가이던스 재확인 근거</b>(CFO): "연초 이후 매출 <b>$2.140억</b>이 기대에 부합하고, 또 한 번의 강한 수주 분기, <b>기록적 백로그 $5.421억</b>이 주는 확신, <b>우호적 매크로 환경</b>을 바탕으로 2026년 매출 전망 $4.5~5.0억을 재확인한다 — 중간값에서 <b>전년 대비 +41.6% 성장</b>임."</li>
+<li><b>하반기 매출 축적</b>(CFO, 두 번 반복): "<b>지난 두 분기에 $3.5억 이상의 수주</b>가 있었으므로 <b>하반기에 매출이 쌓일 것</b>으로 계속 기대함."</li>
+<li><b>GPM 하향 안내</b>(CFO, Q1): "27%로 마감한 것이 매우 자랑스럽지만 앞으로는 low to mid 20%대 가이드를 유지하겠음. 우리는 미래에 EAC 조정이 발생할 수 있는 매우 전향적인 기술을 많이 하고 있음."</li>
+<li><b>가시성 정량화</b>(CFO, Q4): "1분기를 마쳤을 때 가이던스 중간값 대비 가시성이 약 75%였음. 지금은 <b>90% 범위</b>에 있으며 <b>반년이 지난 시점으로는 좋은 위치</b>임."</li>
+<li><b>스케일링 서사</b>(CEO, Q4): "근본적으로 <b>우리가 스케일링하고 있음</b>. 연간 구성이 <b>시간에 따라 그 성장을 보여주도록</b> 짜여 있음. <b>성장하는 백로그를 포함해 다수의 지표</b>가 우리가 <b>스케일링 곡선 위에 있다</b>는 것을 입증함."</li>
+<li><b>재고 증가 예고</b>(CFO, Q6): "실제로 3분기로 가면서 재고 수준이 조금 더 올라갈 것으로 예상함. 그것은 <b>운전자본의 타이밍</b>이 되지만 고객과의 구경을 넓혀 <b>더 빨리 인도</b>할 수 있게 함."</li>
+<li><b>주주환원</b>: 자료·컨콜에 <b>배당·자사주 매입 언급이 없음</b>. 반기 <b>우선주 배당 $304만</b> 지급이 유일한 주주 유출이며 <b>우선주 100% 전환 완료</b>로 소멸했음. 자본 배분은 대차대조표 → 내부 투자 → 가치증진적 M&amp;A 3축(CEO).</li>
+</ul>
+
+<div class="judge"><b>💡 핵심 판단</b><ul>
+<li><b>가이던스 순효과 = 유지(재확인)</b>. 록히드·노스롭이 상향한 것과 달리 Redwire는 <b>범위를 그대로 뒀음</b>. 반년이 지났는데 $5,000만 폭을 유지한 것은 애널리스트 지적대로 하반기 성장률 범위가 11~35%로 여전히 넓다는 뜻임. 다만 <b>가시성 75% → 90%</b>는 실질적 진전임.</li>
+<li><b>CFO가 GPM을 스스로 낮춰 안내한 것</b>이 이 컨콜의 가장 정직한 대목임. Q2 실적 27.8%보다 낮은 <b>low~mid 20%대</b>를 제시했고 그 이유(전향적 기술의 EAC 리스크)도 명시했음. 투자자는 <b>27.8%를 새 기준선으로 삼으면 안 됨</b>.</li>
+<li>이익 가이던스가 없고 설비투자 질문에 답하지 않았다는 점을 기억해야 함. 헌츠빌 164,000 sq ft 확장(2027Q4 완공)과 <b>Starfall 우주선 1기 구매</b>가 겹치는데 <b>둘 다 금액이 공개되지 않았다</b> — 2027년 설비투자 급증 가능성을 배제할 수 없음.</li>
+</ul></div>
+</div>
+
+<h3>다음 분기 점검 항목</h3><div class="card">
+<h2>투자 관점 체크포인트</h2>
+<ul class="blt">
+<li><b>헤드라인 +89.6%의 실체는 인수다</b>: Defense Tech 매출이 <b>$508만 → $6,188만(12.2배)</b>으로 늘어 증가분의 사실상 전부를 만들었고 <b>Space는 -2.6% 감소</b>했음. Edge Autonomy가 <b>2025Q2부터 편입</b>됐으므로 26Q3부터 anniversary 효과가 사라진다 — 애널리스트가 직접 지적한 대목이며 <b>하반기 전년 대비 성장률의 급격한 둔화</b>가 예정돼 있음.</li>
+<li><b>GPM 27.8%는 상단이지 기준선이 아니다</b>: 전년 <b>-30.9%</b>는 EAC 불리 조정이 만든 비정상이고, 이번 27.8%는 CFO 표현대로 <b>EAC 순중립</b> 덕분임. CFO가 스스로 지속가능 수준을 <b>low~mid 20%대</b>로 낮춰 안내하며 "EAC 조정이 발생할 수 있는 전향적 기술이 많다"고 인정했음. 다만 Q1 26.6% → Q2 27.8%의 순차 개선과 <b>일회성 유리 조정 없이 달성했다</b>는 점은 실질 진전임.</li>
+<li><b>가장 확실하고 되돌릴 수 없는 개선은 자본구조</b>: <b>총부채 -75%($4,890만)</b>, 순이자비용 $2,376만 → $80만(-96.6%), <b>Series A 우선주 100% 보통주 전환</b>, 워런트 -92%. 연간 기준 <b>약 $9,000만의 이자·배당 부담이 소멸</b>했는데, 조정EBITDA가 <b>-$323만</b>으로 손익분기에 근접한 지금 이는 <b>흑자 전환을 몇 분기 앞당기는 효과</b>임. <b>대가는 146% 희석</b>(가중평균 8,955만 → 2억2,047만주)이며 <b>현재 발행주식수는 2억4,990만주</b>로 Q2 가중평균보다 <b>13% 더 많다</b> — 3분기 EPS에 추가 희석이 반영됨.</li>
+<li><b>Space 부문이 이번 실적의 실질 약점</b>: 매출 <b>전년 대비 -2.6%</b>(LTM -5.2%), 조정EBITDA <b>+$104만 → -$420만 적자 전환</b>, <b>Q2 B/B 0.37배</b>. CFO는 직전 2개 분기 B/B 2배 초과에 따른 변동성이라 설명했고 <b>LTM B/B 1.48배</b>가 이를 뒷받침하지만, <b>Space 백로그 반기 증가율이 +7.4%</b>로 Defense Tech(+97.6%)에 크게 못 미침. NITE-STAR $9.81억 IDIQ는 확정 물량이 아니며 15개 벤더가 경쟁함.</li>
+<li><b>백로그는 질적으로 좋아졌다</b>: $5.421억 사상 최대·5개 분기 연속 증가·전년 대비 +64.5%이고, 결정적으로 <b>이번 반기 수주에 인수 승계 계약가치가 $0</b>이다(전년 동기에는 $7,370만 포함). 즉 <b>전액 자체 수주</b>임. LTM B/B가 <b>0.87배 → 1.52배</b>로 전환한 것도 실질 변화임. 단 <b>커버리지 1.14년</b>은 방산 프라임(2.4~2.9년)의 절반 이하이며, 백로그 중 <b>$1.862억이 시점인식 계약</b>(전년말 $8,100만의 2.3배)이라 UAS 인도 스케줄에 따라 매출이 몰릴 수 있음.</li>
+<li><b>가장 저평가된 뉴스는 Starfall</b>: SpaceMD가 SpaceX Starfall 우주선 1기 전체를 구매해 <b>2028년 PIL-BOX 최대 32개</b>를 싣는다 — 2년 반 누적 54개를 <b>한 번에 압축</b>하는 규모임. <b>ISS 의존에서 벗어난 전용 비히클</b> 확보라는 전략적 의미도 큼. 그런데 애널리스트 질문이 하나도 없어 CEO가 직접 언급했을 정도로 주목받지 못했음. ⚠ <b>구매 금액 미공개</b>이고 <b>매출 기여는 최소 2년 후</b>임.</li>
+<li><b>현금흐름과 미공개 항목에 주의</b>: 반기 FCF <b>-$4,804만</b>이며 <b>재고가 전분기 대비 +23%</b> 늘어 현금을 소모했고 CFO는 <b>3분기에 더 늘 것</b>이라 예고했음. 게다가 이익·EPS·조정EBITDA·설비투자 가이던스가 전혀 없고, <b>헌츠빌 164,000 sq ft 확장 투자액</b>과 <b>Starfall 구매 금액</b> 모두 질문에도 답하지 않았음. <b>2027년 설비투자 급증 가능성</b>을 배제할 수 없음. 위험요인에 내부통제 중대한 취약점(material weakness)이 명시돼 있는 점도 함께 봐야 함.</li>
+<li><b>주가는 5거래일 +57.7%로 급등</b>: 7/31 $8.62 → 8/03 $9.64 → 8/05 $10.72(보도자료 당일) → 8/06 $11.83(컨콜 당일, +10.4%) → 8/07 $13.59(+14.9%, 거래량 3,300만주). Voyager(+70.6%)와 함께 <b>우주·방산 소형주 전반의 재평가</b> 국면으로 보이며, 종목 고유 요인으로는 조정EPS 컨센 +50% 상회, 3대 신기록, 자본구조 정상화가 작용했음. ⚠ 이 재평가에는 <b>손익 흑자 전환이 아직 반영돼 있지 않다</b> — 조정EBITDA는 여전히 <b>-$323만</b>임.</li>
+<li>한국 밸류체인 — 진영 구분이 핵심이고, UAS는 경쟁 압력이다: ⑴<b>보령(●●)</b>은 <b>Axiom Space 투자사</b>이고 Redwire CEO가 ROSA의 목표 시장으로 <b>Axiom Station을 명시</b>했으므로 Redwire는 <b>보령이 투자한 정거장의 부품 공급자</b>다 — <b>Voyager(Starlab) ↔ 스페이스린텍</b>과는 <b>경쟁 진영</b>이며, NASA CLD 2단계 선정(내년 초)에서 <b>한쪽이 이기면 다른 쪽은 짐</b>. "우주정거장 테마"로 뭉뚱그리면 방향이 반대인 종목을 같은 바구니에 넣음. ⑵PIL-BOX 54개 비행·45개 화합물 결정화(인슐린 포함, Bristol Myers Squibb 등 빅파마 고객)와 <b>Starfall 32 PIL-BOX 도약</b>은 <b>우주 제약 시장의 상업성을 입증</b>해 국내 우주 바이오의 사업 전제를 강화함. ⑶반면 <b>UAS·ISR 페이로드는 경쟁 압력</b>이다 — CEO가 <b>유럽 자생 제조(라트비아 Penguin)</b>를 NATO 수주의 결정적 우위로 명시해 한국 UAS의 유럽 수출에 현지 거점이 사실상 필수임을 시사했고(록히드-Rheinmetall과 같은 흐름), Group 2가 Group 3 임무를 더 낮은 가격에 수행하는 전략은 록히드 PAC-3 ACE와 같은 <b>비용 효율 하향 침투</b>임. Octopus 짐벌 연 200기·<b>전년 대비 +15%</b>에 <b>우주 RF의 UAS 전용</b> 시너지까지 더해져 국내 페이로드 업체에 <b>가격·성능 압박</b>이 옴.</li>
+</ul>
+</div>
+</section>
+
+
+
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>출처</summary>
+<ul class="blt">
+<li><b>1차 (SEC 원문)</b>: <a href="https://www.sec.gov/Archives/edgar/data/1819810/000181981026000121/exhibit991redwire06302026e.htm">8-K Exhibit 99.1 실적 보도자료 (2026-08-05)</a> — 손익계산서·현금흐름표·대차대조표·부문실적·조정EBITDA·조정매출총이익·조정EPS·FCF·book-to-bill·백로그 전 수치</li>
+<li><b>컨콜</b>: <a href="https://stockanalysis.com/stocks/rdw/transcripts/662287-q2-2026/">Redwire Q2 2026 Earnings Call 트랜스크립트 (2026-08-06)</a> — 4.1·4.2·⑥ 정성 발언 전부. 참석자 Peter Cannito, Chris Edmunds</li>
+<li><b>컨센서스</b>: Nasdaq earnings-surprise API (2026-08-08 조회) — FY26Q2 <b>조정</b>EPS 컨센 <b>-$0.18</b>, 실제 -$0.09, 서프라이즈 <b>+50%</b>. <b>2차 자료</b>. ⚠ 매출·GPM 컨센서스는 <b>미확보 → "컨센서스 미제공"</b>. ⚠ 제공사 실제치(-$0.09)는 보도자료의 <b>조정EPS와 일치</b>하나 GAAP(-$0.19)과는 다르다 — 비교 기준이 <b>조정EPS</b>임을 명시</li>
+<li><b>5년 재무·20분기</b>: <a href="https://stockanalysis.com/stocks/rdw/financials/">stockanalysis.com 연간·분기 재무(GAAP)</a> — FY26Q2는 SEC 8-K로 교차검증 완료(매출·영업손실·보통주주 귀속 순손실·EPS 일치)</li>
+<li><b>주가</b>: Nasdaq historical quote API — 2026-07-15~08-07 일별 종가·거래량</li>
+<li><b>한국 밸류체인</b>:
+  <a href="https://www.theguru.co.kr/news/article.html?no=102322">더구루 「'보령 픽' 美 액시엄스페이스, 우주연합 확장…카이스트·에든버러·KCL」</a> ·
+  <a href="https://www.theguru.co.kr/news/article.html?no=91226">더구루 「폴란드 부총리, '보령 투자' 美 우주기업 액시엄 스페이스와 회동」</a> ·
+  <a href="https://www.newstomato.com/ReadNews.aspx?no=1307994&inflow=N">뉴스토마토(보령 우주사업)</a> ·
+  <a href="https://www.newsis.com/view/NISX20260714_0003708121">뉴시스(스페이스린텍-스타랩 협약, 경쟁 진영 대조용)</a> ·
+  <a href="https://www.mk.co.kr/article/12097986">매일경제(동일 건)</a>
+</li>
+<li><b>제약 (미확보·미검증 항목)</b>:
+  ①<b>매출·GPM 컨센서스</b> — 미확보(조정EPS만)
+  ②<b>FY2025 연간 수주액</b> — 별도 공시 없어 백로그표 "유기적 추가액"으로 역산
+  ③<b>FY25Q2 기말 백로그 절대값</b> — "전년 대비 +64.5%"에서 역산한 추정치
+  ④<b>Starfall 우주선 구매 금액</b> — <b>회사 미공개</b>
+  ⑤헌츠빌 164,000 sq ft 확장 총 투자액·설비투자 증가폭 — <b>애널리스트 질문에도 답변 없음</b>
+  ⑥NATO Penguin Mk3 계약의 국가명·정확한 금액 — "미공개 NATO 국가·high eight-figure"만
+  ⑦<b>재고 증가의 부문별 구분</b> — CFO가 "UAS 영역"이라고만 답하고 정량 구분 없음
+  ⑧FY2026 이익·EPS·조정EBITDA·설비투자 가이던스 — <b>제시 자체가 없음</b>
+  ⑨NITE-STAR IDIQ에서 Redwire의 예상 수주 몫 — $9.81억은 15개 벤더 경쟁 상한
+  ⑩<b>SpaceMD의 지분 구조·연결 방식</b> — "Redwire의 벤처 기업"이라고만 언급
+  ⑪내부통제 중대한 취약점(material weakness)의 구체 내용·해소 시점 — 위험요인 목록에만 명시
+  ⑫<b>실적 관련 영상</b>(CEO/CFO 방송 인터뷰) — 이번 분기분 미확보
+</li>
+</ul>
+</details>
+</div>
+</section>
+
+<section id="s-appendix">
+<div class="card">
+<h2>(부록) 트랜스크립트·1차 자료 · 한국어 해석 + 🔎 의견</h2>
+<p class="sub">영어 원문을 한국어로 해석해 수록했음. 🔎는 우리 의견이며 경영진 발언(사실)과 구분됨.</p>
+
+<details class="src" open>
+<summary>A. 준비발언 — Peter Cannito (Chairman·CEO·President) 전문 해석</summary>
+<div class="note" style="margin-top:10px; font-size:13px; line-height:1.7">
+<p><b>[총평]</b> Redwire가 2026년 2분기에 <b>상당한 가치</b>를 전달했다고 보고하게 되어 기쁘다 — <b>매출·매출총이익률·백로그에서 새로운 최고치</b>다. 분기 중 <b>기록적 분기 매출 $1.171억</b>을 달성했는데 이는 <b>직전 분기 대비 20.7% 순차 증가</b>이자 <b>Q2 2025 대비 89.6% 증가</b>다. <b>규율 있는 실행</b>이 <b>기록적 매출총이익률 27.8%</b>를 이끌었고 순차·전년 대비 모두 개선이다. Redwire는 <b>강한 book-to-bill 1.42</b>를 달성했고 그 결과 <b>기록적 계약 백로그 $5.421억</b>으로 분기를 마쳐 <b>2026년 하반기로 가는 전망에 확신</b>을 더한다. 마지막으로 <b>대차대조표를 강화</b>해 지속 성장에 연료를 댈 <b>기록적 $5.578억 현금</b>이라는 강한 재무 기반을 만들었다. 요약하면 Redwire의 2분기는 미션 크리티컬 제품에 대한 커지는 수요를 충족하는 성공적 실행으로 정의됐다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>세 기록의 성격이 서로 다름</b>. ①<b>매출 신기록</b>은 인수 편입이 만들었다(Defense Tech 12.2배 vs Space -2.6%) ②<b>GPM 신기록</b>은 전년 -30.<details class="more"><summary>근거 펼치기</summary>9%라는 비정상 기저에서의 낙차이고 CFO가 지속가능 수준을 낮춰 안내했다 ③<b>백로그 신기록만이 순수 자체 성과</b>다 — 이번 반기 수주에 인수 승계분이 $0이기 때문임. 투자자는 세 번째에 가장 큰 가중치를 둬야 함.</details></div>
+<p><b>[3대 투자 프레임워크]</b> <b>자본 접근성과 우리 제품에 대한 커지는 수요</b>가 결합해 Redwire가 성장 투자를 계속할 <b>기회의 지형</b>을 만들었다. 자본 배분을 안내하기 위해 <b>3개 기둥에 집중한 투자 프레임워크</b>를 실행한다. <b>첫 번째 기둥은 대차대조표 강도</b>다. 지난 몇 분기에 걸쳐 <b>공격적으로 리파이낸싱하고 디레버리징</b>하면서 <b>유동성을 쌓아</b> 미래 기회의 강한 기반을 만들었다. 이는 이자비용을 크게 줄이는 동시에 신규 혁신과 전략적 M&amp;A에 투자할 실탄(dry powder)을 줬다. 논리적으로 이어지는 두 번째 기둥은 내부 생산능력·역량·혁신이다. 전 세계적으로 <b>결정적 우주·방위기술 역량 양쪽에 강한 수요</b>가 있어, Redwire는 신제품 진전·확장된 생산능력·전 핵심 가치동인에 걸친 혁신을 통해 <b>성장을 복리화</b>할 수 있는 매력적 내부 투자 기회를 많이 갖고 있다. 마지막 세 번째 기둥은 가치증진적(accretive) M&amp;A다. <b>인수 후 성공적 통합이라는 입증된 트랙레코드</b>를 성장 가속의 추가 경로로 갖고 있다. Redwire는 <b>지금까지 11건의 인수를 완료</b>한 강한 역사가 있다. 지난 1년간 <b>Edge Autonomy의 성공적 통합</b>과 투자할 자본이 갖춰져, 좋은 가치의 가치증진적 기회를 위해 M&amp;A 시장을 계속 스캔한다. 현재 우리 태세가 마음에 들며, 이 프레임워크가 3개 기둥 전반에 규율 있게 투자해 주주 가치를 창출하도록 Redwire를 미래로 안내할 것이다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> 이 프레임워크는 ATM $4.879억 조달에 대한 정당화이기도 함. 146% 희석의 대가로 얻은 것을 "세 축에 쓴다"고 설명한 것임. <b>왜 중요한가</b>: 부채 -75%로 연 약 $9,000만의 이자·배당 부담이 사라졌고, 조정EBITDA -$323만인 회사에게 이는 <b>손익분기를 몇 분기 앞당기는 효과</b>임.<details class="more"><summary>근거 펼치기</summary><b>어디를 의심할까</b>: 세 번째 축(M&amp;A)은 <b>추가 희석 또는 유동성 소진</b>을 뜻하며, <b>내부통제 중대한 취약점</b>이 미해소 상태에서 새 인수를 더하면 통합 부담이 커짐.</details></div>
+<p><b>[시설 확장 2건]</b> 예로서 <b>생산 탄력을 강화하는 7월의 두 주요 마일스톤</b>을 간단히 짚겠다. 미세중력 개발에서 세계적 리더로서의 지위를 더 강화하기 위해 최근 <b>인디애나 조지타운에 새로운 미세중력 우수센터</b>를 열었다 — <b>확장된 실험실 공간</b>과 <b>국제우주정거장으로 직결되는 페이로드 운영센터</b>를 갖췄고 상업 우주정거장과 다른 궤도상 미세중력 플랫폼으로 확장할 여지가 있다. 이 <b>30,000 sq ft 최첨단 시설</b>은 제약·바이오텍 혁신을 위한 우주 기반 연구·개발·제조를 가속하는 데 집중한다. <b>앨라배마 헌츠빌</b>에서는 최근 약 $850만의 적격 주·지방 경제개발 인센티브가 지원하는 <b>주요 164,000 sq ft 확장</b>을 발표했다. <b>2027년 4분기 완공 예정</b>인 이 시설은 전투 검증된 Stalker 항공기, Octopus ISR 페이로드, 첨단 전력 솔루션, 우주 역량의 생산을 가속한다. 헌츠빌은 <b>전략적으로 중요한 다수 고객에 즉시 접근</b>할 수 있어 <b>첨단 제조에 매우 매력적인 커뮤니티</b>다. 헌츠빌 생태계에서 존재감을 확대하게 되어 매우 기쁘다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> ⚠ <b>총 투자액이 공개되지 않았음</b>. $850만 인센티브만 언급됐는데 이는 164,000 sq ft 시설 비용의 <b>일부일 뿐</b>이다(비교: 반기 설비투자 총액이 $1,644만). Griffin Boss(B.<details class="more"><summary>근거 펼치기</summary>Riley)가 설비투자 증가폭과 인센티브 커버 비율을 직접 물었으나 CEO가 답하지 않고 R&amp;D 이야기로 넘어갔음. <b>2027년 설비투자 급증 가능성</b>이 이 리포트의 미해명 항목 중 가장 중요함.</details></div>
+<p><b>[Space — NITE-STAR IDIQ]</b> 차세대 우주선부터 시작하자. 7월에 Redwire는 우주시스템사령부의 $9.81억 국가우주시험훈련단지(NITE-STAR) 역량개발 IDIQ 계약의 15개 벤더 중 하나로 선정됐다. 이 IDIQ는 시험·평가·훈련 운영을 강화하기 위한 우주·지상 기반 엔지니어링 활동에 대한 지원을 제공한다. 이 계약은 Redwire가 <b>차세대 우주선·디지털 엔지니어링·우주영역인식</b> 같은 역량을 <b>합동 전투 솔루션의 신속한 개발·시험·훈련</b>을 지원하는 데 적용할 <b>경로</b>를 제공한다. 전분기에 논의한 Andromeda IDIQ와 마찬가지로 이것을 밸류체인 상향 전략 성공의 또 다른 증거로 본다. 우리는 국가안보 시험·훈련을 위한 결정적 우주선·디지털 역량을 전달할 좋은 위치에 있으며 이는 <b>고객의 핵심 성장 영역</b>이다.</p>
+<p><b>[Space — ROSA 60kW 화성 미션]</b> 대형 우주 인프라로 넘어가자. Redwire의 <b>롤아웃 태양전지판(ROSA) 기술</b>이 NASA의 선구적 Space Reactor-1 Freedom 화성 미션을 지원한다. 두 개의 ROSA 날개가 전례 없는 60킬로와트를 생산할 수 있어 지금까지 만들어진 것 중 가장 강력한 ROSA 날개가 된다. 원래 Intuitive Machines와의 계약을 통해 NASA 주도 Lunar Gateway의 전력추진요소(PPE)를 지원하기 위해 개발됐다. <b>2028년 발사</b>되는 SR-1 Freedom은 <b>선구적인 태양·전기·원자력 추진 실증</b>을 수행하면서 <b>혁신적 과학 페이로드를 화성에 전달</b>한다. 우리는 국제우주정거장과 Axiom Station 같은 우주정거장, <b>SR-1 Freedom 같은 대형 우주선</b>, <b>잠재적 달 인프라와 궤도 데이터센터</b>를 겨냥한 <b>선택받는 고출력 솔루션</b>을 계속 제공한다. <b>이 역량의 전망은 강력하다.</b></p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>이 문단이 한국 밸류체인 판정의 결정적 근거</b>임. CEO가 ROSA 목표 시장에 <b>Axiom Station을 명시</b>했고, Axiom Space는 <b>보령이 투자한 회사</b>임. 즉 Redwire는 <b>Axiom 진영의 전력 공급자</b>이고 <b>Voyager(Starlab)와 반대 진영</b>임.<details class="more"><summary>근거 펼치기</summary>또 하나 주목할 것은 Lunar Gateway PPE용 기술이 화성 미션으로 전용됐다는 점 — NASA의 Gateway 축소 국면(노스롭 HALO 이슈)에서 <b>기술을 사장시키지 않고 재활용</b>한 사례이며, 프로그램 리스크 관리의 좋은 예임.</details></div>
+<p><b>[Starfall 우주선 전체 구매]</b> 미세중력 개발 가치동인으로 넘어간다. <b>오늘 나는 극도로 흥분해서 발표한다</b> — 7월에 <b>Redwire의 벤처 기업 SpaceMD</b>가 Starfall 우주선 한 기 전체를 구매하는 역사적 계약에 서명했다. Starfall은 미세중력 환경에 저렴하고 정기적인 접근을 가능하게 하는 SpaceX의 새로운 비히클이다. SpaceX의 Starfall이 제공하는 <b>전례 없는 역량</b>은 제약·바이오텍·기타 우주 내 미세중력 제조 역량을 전달하는 우리 능력을 극적으로 가속할 것이다. SpaceMD의 첫 Starfall 미션은 2028년 발사 예정이며 <b>최대 32개의 인상적인 PIL-BOX를 운반</b>할 용량이 예상되고, <b>각각은 4개 화합물이나 다른 페이로드를 결정화</b>할 수 있어 역사상 비행한 것 중 가장 큰 전용 상업 미세중력 연구 미션이 된다. Redwire가 2023년 11월 첫 미션에서 PIL-BOX를 발사한 이후 54개의 PIL-BOX가 국제우주정거장으로 비행해 <b>45개의 고유 화합물을 성공적으로 결정화</b>했으며 여기엔 <b>인슐린</b>과 <b>암·심혈관질환·비만·당뇨</b> 같은 질병 치료를 위한 다른 결정적 분자들이 포함된다. <b>단일 미션에 최대 32개 PIL-BOX 용량</b>으로 SpaceMD의 Starfall 미션은 <b>미세중력 역량 확장의 큰 도약</b>을 제공한다. <b>게임 체인저다.</b> SpaceX Starfall 같은 <b>플랫폼 파트너</b>와 함께 상업 미세중력 제조를 규모 있게 가속할 새로운 경로를 만들고 있다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> 이번 컨콜의 최대 뉴스인데 애널리스트 질문이 하나도 없었다 — CEO가 Q&amp;A 중 "아직 아무도 Starfall에 대해 묻지 않았다"고 직접 지적했음.<details class="more"><summary>근거 펼치기</summary><b>왜 중요한가</b>: ①2년 반 누적 54개를 단 한 번의 미션에 32개로 압축 — 규모의 도약 ②<b>ISS 의존에서 전용 비히클로 이동</b> — ISS 디오빗(2030년 전후 예정) 리스크를 구조적으로 회피 ③고객에 <b>Bristol Myers Squibb</b> 실명이 확인돼 수요가 실재함. <b>어디를 의심할까</b>: ①<b>구매 금액 미공개</b> — 우주선 1기 전체는 상당한 지출일 것이나 설비투자 가이던스가 없다 ②<b>2028년 발사</b>로 매출 기여는 최소 2년 후 ③<b>Starfall이 SpaceX 신형 비히클</b>이라 일정·성능 리스크가 있음.</details></div>
+<p>[Defense Tech — NATO·대만·미군 수주] 전투 검증 UAS 가치동인으로 넘어간다. 분기 중 Redwire는 미공개 NATO 고객에게 Penguin Mk3 항공기를 인도하는 high eight-figure 규모의 다년 계약을 수주했다. 이 계약은 해당국 UAS 역량의 다년 현대화 프로그램의 일부다. <b>수년간의 실전 운용 경험</b> 위에 구축된 Redwire의 <b>Penguin Mark III</b>는 현대 방위 환경의 요구에 맞는 확장 가능하고 적응 가능한 솔루션을 제공하기 때문에 선정됐다. 이는 <b>강한 방위기술 수주가 있었던 분기</b>의 한 예에 불과하다. 분기 중 Redwire는 또한 <b>대만 해양경찰을 위한 Tranche 1 계약</b>을 수주했고 미 해병대와 미 육군 모두로부터 Stalker Block 30 후속 수주를 발표했다. 동시에 <b>차세대 플랫폼</b>에 계속 투자한다 — 미국의 <b>Stalker Block 40</b>과 유럽의 <b>Penguin Mark III</b>로 전 세계 전사의 역량을 높인다. <b>이미 수백 대의 UAS가 야전에서 운용</b> 중이며 우리는 <b>전술 UAS 현대화에 전투 검증된 접근</b>을 가져온다.</p>
+<p>[Defense Tech — Octopus 페이로드] 마지막으로 센서·페이로드 가치동인이다. Redwire는 연초 이후 거의 200기의 Octopus ISR 페이로드를 인도했으며 <b>전년 대비 15% 이상 증가</b>다. 분기 중 두 개의 새 Octopus 제품 <b>E140 MWIR과 E180</b>을 발표했고, 두 제품 모두 이미 첫 판매와 고객 인도를 완료했다고 말하게 되어 기쁘다. Stalker와 Penguin은 물론 제3자 플랫폼에도 사용될 수 있는 이 새 페이로드들은 장거리 탐지 성능·크기와 무게와 전력(SWaP) 감소·광범위한 UAS 미션에 걸친 유연성 개선을 제공해 ISR 시장에서 Redwire의 지위를 강화한다. 이 성장은 우리가 <b>전사를 지원하는 입증된 솔루션의 인도를 가속</b>하고 있음을 보여준다.</p>
+<p><b>[마무리]</b> Redwire의 2분기는 <b>성장 전달과 성공적 실행</b>으로 정의됐다. <b>기록적 백로그와 강화된 대차대조표</b>로 Redwire는 미션 크리티컬 제품에 대한 강한 수요를 충족하기 위해 스케일링하고 있다. 2분기 성과를 낸 Redwire 팀 전체에 감사한다.</p>
+</div>
+</details>
+
+<details class="src">
+<summary>B. 준비발언 — Chris Edmunds (CFO) 전문 해석</summary>
+<div class="note" style="margin-top:10px; font-size:13px; line-height:1.7">
+<p><b>[IBDM 소개]</b> 재무 결과로 넘어가기 전에 벨기에 팀이 제조한 국제 정박·도킹 장치(IBDM) 이미지를 강조하고 싶다. 이 핵심 인프라 역량은 <b>NASA 존슨우주센터에서 도킹 시험 캠페인</b>을 진행 중이었다. Redwire의 IBDM 역량은 <b>정박(berthing)과 자율 도킹 운영 모두</b>를 지원한다. 이 결정적 기술로 Redwire는 <b>우주에서 세계를 하나로 모을 능력</b>을 갖고 있다.</p>
+<p><b>[매출·부문]</b> 2분기에 <b>우리 기대에 부합해</b> 총매출 <b>$1.171억</b>을 보고했는데 <b>분기 전년 대비 89.6% 증가</b>, <b>순차 20.7% 증가</b>다. <b>Space 부문 매출 $5,520만</b>, Defense Tech 부문 매출 $6,190만을 기록했다. Defense Tech의 분기 전년 대비 상당한 증가의 주된 동인은 Edge Autonomy 인수의 기여였다는 점을 짚어두겠다. <b>지난 두 분기에 $3.5억 이상의 수주</b>가 있었으므로 <b>하반기에 매출이 쌓일 것</b>으로 계속 기대한다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> CFO가 "Defense Tech 급증의 주된 동인은 Edge Autonomy 인수"라고 <b>스스로 명시</b>한 것은 투명한 커뮤니케이션임. 지시서가 경고하는 "성장률을 그대로 받아쓰지 말라"는 규칙을 회사가 먼저 짚어준 셈임.<details class="more"><summary>근거 펼치기</summary>다만 Space 매출이 전년 대비 감소($5,668만 → $5,519만)했다는 사실은 준비발언에서 언급되지 않았다 — 부문 매출 숫자만 나열했음. 이 리포트가 부문 대비 차트를 별도로 실은 이유임.</details></div>
+<p><b>[매출총이익률 3대 동인]</b> 이전에 언급했듯 매출총이익률 개선은 Redwire의 중대한 집중 영역이며, 우리 기대에 부합해 분기 중 기록적 매출총이익률 27.8%를 달성해 전년 대비 상당한 개선을 나타냈다고 보고하게 되어 기쁘다. 이번 분기 매출총이익률 결과는 다음 요인들이 이끌었다 — ①역사적으로 더 높은 매출총이익률을 제공해온 Defense Tech의 더 강한 기여, <b>②사업 전반에서 개발에서 생산으로의 이동</b>, <b>③EAC 변동의 순중립 효과</b>.</p>
+<p><b>[손익·R&amp;D]</b> 순손실은 전년 대비 <b>$5,600만 개선</b>되어 <b>순손실 $4,100만</b>이 됐다. 2분기 <b>조정 EBITDA는 마이너스 $320만</b>으로 <b>전년 대비·순차 모두 상당한 증가</b>다. 주목할 것은 EAC 변동이 2분기 중 조정 EBITDA를 포함한 우리 결과에 순중립 영향을 줬다는 점이며 <b>전년 대비 뚜렷한 개선</b>이다. 우리가 이룬 진전이 자랑스럽지만 <b>계속 개선을 추구</b>한다. 원가 통제와 프로그램 실행은 우리 사업의 핵심 집중 영역으로 남는다. 마지막으로 Pete의 말을 반복하면, <b>강화된 대차대조표로 자본 배분에 날카롭게 집중</b>하고 있다. 내부 연구개발에 대한 높아진 투자가 2분기에도 계속돼 전년 대비 <b>$170만에서 $1,250만으로 증가</b>했다. <b>우리 산업의 변곡점의 순간</b>에 이 투자를 고객 수요를 충족하기 위해 제품·솔루션의 성숙을 가속하는 것으로 본다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>"EAC 순중립"</b>이 이번 GPM의 품질을 판단하는 열쇠임. 즉 <b>일회성 유리 조정 없이</b> 27.8%가 나왔다는 뜻이므로 <b>실질적 개선</b>임.<details class="more"><summary>근거 펼치기</summary>다만 3대 동인 중 <b>①②는 구조적, ③은 상황적</b>이며, CFO 스스로 Q&amp;A에서 "EAC 조정이 발생할 수 있는 전향적 기술이 많다"고 인정하며 지속가능 수준을 <b>low~mid 20%대</b>로 낮췄음. <b>R&amp;D가 매출의 10.7%</b>인 것도 주목할 만하다 — 이 규모 기업으로는 공격적이며, 조정EBITDA -$323만의 상당 부분이 이 투자 때문이다(R&amp;D를 빼면 조정EBITDA는 플러스가 된다).</details></div>
+<p><b>[유동성·자본구조]</b> 다음으로 유동성과 자본구조 논의로 넘어간다. <b>기록적 총 유동성 $6.078억</b>으로 2026년 2분기를 마쳤는데 <b>$5.578억의 현금성자산과 제한현금</b>, <b>$5,000만의 미인출 리볼버 여력</b>으로 구성된다. <b>순차·전년 대비 상당한 개선</b>이며 주로 <b>분기 중 조달한 ATM 순수익 $4.879억</b>이 이끌었다. 대차대조표 개선을 더 명확히 하기 위해 전년 대비 몇 가지 하이라이트를 짚겠다. <b>현금이 6배 이상 증가해 $5.578억</b>이 됐다. <b>총부채를 75% 줄여 $4,890만</b>으로 만들었고 <b>순이자비용을 분기 $100만 미만</b>으로 크게 줄였다(Q2 2025는 $2,380만). <b>Series A 우선주가 100% 감소</b>해 이제 전량 보통주로 전환됐고, <b>워런트 잔량이 92% 감소해 20.2만 주</b>가 됐으며 <b>올해 9월 만료</b> 예정이다. <b>강화된 대차대조표와 단순화된 자본구조</b>로 분기를 마쳐 <b>회사의 미래 성장을 뒷받침할 준비</b>가 됐다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> 이번 실적에서 가장 확실하고 되돌릴 수 없는 개선임. 연 환산으로 <b>이자비용 약 $9,000만 + 우선주 배당</b>이 소멸했음. <b>왜 중요한가</b>: 조정EBITDA -$323만인 회사에게 고정 금융비용 제거는 흑자 전환을 몇 분기 앞당김.<details class="more"><summary>근거 펼치기</summary><b>대가는 146% 희석</b>이지만, 이 회사가 FY25에 <b>영업손실 -$2.297억</b>을 냈다는 점을 감안하면 <b>부채 유지가 더 위험했음</b>. 주가가 오른 국면에 ATM으로 조달한 것은 타이밍상 합리적임. ⚠ 단 <b>ATM은 계속 열려 있을 수 있고</b> CEO가 M&amp;A 의향을 명확히 밝혔으므로 <b>추가 희석 가능성</b>은 남음.</details></div>
+<p><b>[수주·백로그]</b> 2분기에 <b>계약 수주에서 지속적 강세</b>를 봤다 — 수주 <b>$1.658억</b>으로 전년 대비 상당한 증가이며 <b>분기 book-to-bill 1.42</b>, <b>LTM 기준 1.52</b>다. 백로그로 넘어가면, 이 지표에서 다시 한 번 성장을 봤다 — <b>순차 8.8%·전년 대비 64.5% 증가</b>해 <b>기록적 $5.421억</b>이 됐다. 2026년 6월 30일 기준 <b>Space 백로그 $3.22억</b>, <b>Defense Tech 백로그 $2.202억</b>이다. Defense Tech 매출의 대부분은 시점(point in time)에 인식되는 반면 Space 부문은 대부분 기간(over time)에 인식돼 <b>다른 백로그 프로파일</b>을 만든다. 2026년 하반기에 들어서며 <b>5개 분기 연속 백로그 성장</b>을 매우 자랑스럽게 여기며, 전 세계적으로 우리의 미션 크리티컬 우주·방위기술 제품과 솔루션에 대한 <b>수요가 강하게 유지</b>돼 하반기 지속 성장에 대한 확신을 강화한다고 믿는다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>"시점 인식 vs 기간 인식"</b> 구분이 실무적으로 중요함. Defense Tech 백로그($2.202억)는 <b>인도 시점에 한꺼번에 매출로 잡히므로</b> 분기 매출 변동성이 크고, Space 백로그($3.22억)는 <b>진행 기준으로 고르게</b> 인식됨.<details class="more"><summary>근거 펼치기</summary>보도자료에 따르면 <b>시점인식 잔여 계약가치가 $1.862억</b>(전년말 $8,100만의 2.3배)이므로, 하반기 UAS 인도 스케줄이 실적 달성의 핵심 변수임. 이것이 CFO가 재고를 늘려 <b>납기를 단축</b>하려는 이유와 직결됨.</details></div>
+<p><b>[가이던스 재확인]</b> <b>연초 이후 매출 $2.140억</b>을 우리 기대에 부합하게 달성했고, 또 한 번의 <b>강한 수주 분기</b>, <b>기록적 백로그 $5.421억</b>이 주는 확신, <b>우호적 매크로 환경</b>을 바탕으로 2026년 연간 매출 전망 $4.5억~5.0억을 재확인하며 이는 <b>중간값에서 전년 대비 41.6% 성장</b>을 나타낸다. <b>지난 두 분기의 $3.5억 이상 수주</b>로 <b>하반기에 매출이 쌓일 것</b>으로 계속 기대한다.</p>
+</div>
+</details>
+
+<details class="src">
+<summary>C. 1차 자료 — 손익·부문·Non-GAAP·백로그 상세 (8-K Exhibit 99.1 해석)</summary>
+<div class="note" style="margin-top:10px; font-size:13px; line-height:1.7">
+<p><b>손익계산서 ($천)</b> — 매출 <b>117,074</b>(전년 61,760) / 매출원가 <b>84,530</b>(80,824) / 매출총이익 <b>32,544</b>(-19,064) / 판관비 <b>42,076</b>(54,464) / 거래비용 <b>11</b>(16,643) / 연구개발 <b>12,547</b>(1,720) / <b>영업손실 -22,090</b>(-91,891) / 순이자비용 <b>796</b>(23,755) / 채무소멸손실 1,186(0) / 기타비용 순 <b>15,037</b>(13,937) / 세전손실 -39,109(-129,583) / 법인세 <b>1,862</b>(-32,604 환입) / <b>순손실 -40,971</b>(-96,979) / 우선주 배당 <b>504</b>(29,739) / <b>보통주주 귀속 순손실 -41,475</b>(-126,718) / 주당손실 <b>-$0.19</b>(-$1.41) / 가중평균주식수 <b>220,466,669주</b>(89,554,940주).</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>세 가지를 주목</b>함. ①매출이 90% 늘 때 매출원가는 4.6%만 늘었다 — 전년 원가에 EAC 불리 조정이 들어 있었다는 결정적 증거임. ②<b>판관비가 오히려 22.7% 감소</b>했는데 전년에 <b>주식보상 $3,269만</b>이 포함됐기 때문이다(당분기 $390만).<details class="more"><summary>근거 펼치기</summary>③기타비용 $1,504만의 대부분이 워런트 공정가치 변동($1,447만)인데, 이는 <b>주가가 올라 워런트 부채가 커진</b> 비현금 손실이다 — 즉 <b>주가 상승의 회계적 부작용</b>이며 9월 워런트 만료로 소멸함.</details></div>
+<p><b>부문 실적 ($천)</b> — <b>매출</b>: Space <b>55,192</b>(전년 56,682, <b>-2.6%</b>) / Defense Tech <b>61,882</b>(5,078, <b>+1,118.6%</b>) / 합계 117,074. <b>부문 조정 EBITDA</b>: Space <b>-4,203</b>(전년 +1,040, <b>적자 전환</b>) / Defense Tech <b>+14,083</b>(-15,041, <b>흑자 전환</b>) / 합계 <b>+9,880</b>(-14,001). 반기: Space 매출 107,859(108,815, -0.9%)·조정EBITDA -5,732(+8,484) / Defense Tech 매출 106,187(14,340)·조정EBITDA +19,481(-12,614).</p>
+<div class="interp"><span class="tag">🔎 의견</span> 이 표가 이번 실적의 진실을 가장 명확히 보여줌. 두 부문이 <b>정반대 방향</b>으로 움직였다 — Defense Tech는 매출 12.2배에 조정EBITDA <b>-$1,504만 → +$1,408만 흑자 전환</b>, Space는 매출 -2.6%에 조정EBITDA <b>+$104만 → -$420만 적자 전환</b>임.<details class="more"><summary>근거 펼치기</summary><b>반기 기준으로도</b> Space 조정EBITDA가 <b>+$848만 → -$573만</b>으로 <b>$1,421만 악화</b>됐음. <b>왜 중요한가</b>: 회사의 전통 사업(우주)이 <b>이익을 내지 못하는 상태</b>이고, 전사 개선이 <b>전적으로 인수한 사업</b>에 의존한다는 뜻임. <b>어디를 의심할까</b>: Space 부문의 적자 전환 사유가 <b>보도자료·컨콜 어디에도 설명되지 않았다</b> — 애널리스트 질문도 없었음. <b>다음 분기 반드시 확인할 항목</b>임.</details></div>
+<p><b>조정 EBITDA 조정표 ($천)</b> — 순손실 -40,971 → 순이자비용 +796 → 법인세 +1,862 → 감가상각 +11,460 → 거래비용 +11 → 인수통합비 +259 → 퇴직위로금 +294 → 자본시장·자문수수료 +2,742 → 장기자산 처분 +209 → 소송관련비용 +477 → 주식보상 +3,900 → 채무금융비용·소멸손실 +1,260 → <b>워런트 공정가치 변동 +14,469</b> = <b>조정 EBITDA -3,232</b>(전년 -27,394).</p>
+<div class="interp"><span class="tag">🔎 의견</span> ⚠ 조정 항목의 절반 가까이가 워런트 공정가치 변동($1,447만)임. 이는 비현금이고 9월 만료로 소멸하므로 조정은 타당함.<details class="more"><summary>근거 펼치기</summary>더 주목할 것은 주식보상이 전년 $3,269만 → 당분기 $390만으로 88% 감소했다는 점 — 전년에 Edge Autonomy 인수 관련 인센티브 유닛이 일시에 인식됐기 때문임. 즉 <b>조정 전 손익 개선의 상당 부분도 일회성 소멸</b>임. 그럼에도 조정 EBITDA가 -$2,739만 → -$323만으로 $2,416만 개선된 것은 실질이며, <b>R&amp;D $1,255만을 빼면 플러스</b>가 된다는 점이 이 회사의 현재 위치를 잘 보여줌.</details></div>
+<p><b>조정 매출총이익률 ($천)</b> — 매출총이익 32,544 → 취득원가배분 조정 <b>0</b>(전년 +2,418) = 조정 매출총이익 <b>32,544</b> / <b>조정 매출총이익률 27.8%</b>(전년 <b>-27.0%</b>). 반기 27.3%(전년 -6.2%).</p>
+<p><b>FCF ($천)</b> — 영업활동 순현금 <b>-24,936</b>(전년 -87,663) / 설비투자 <b>-10,405</b>(-5,883) / <b>FCF -35,341</b>(-93,546). 반기: 영업 -31,602(-132,744) / 설비투자 -16,441(-9,938) / <b>FCF -48,043</b>(-142,682).</p>
+<div class="interp"><span class="tag">🔎 의견</span> 반기 FCF가 -$14,268만 → -$4,804만으로 66% 개선됐음. 다만 <b>설비투자는 오히려 65% 증가</b>($994만 → $1,644만)했고, 반기 현금흐름표에서 <b>재고 증가가 -$3,017만</b>·<b>계약자산 증가가 -$2,839만</b>으로 운전자본이 현금을 크게 잡아먹었음.<details class="more"><summary>근거 펼치기</summary>반대로 <b>매입채무·미지급금 +$1,936만</b>과 <b>이연수익 +$2,534만</b>이 이를 상쇄했다 — <b>이연수익 증가는 선수금이 들어왔다는 뜻</b>으로 수주 호조의 현금 측면 증거임.</details></div>
+<p><b>조정 EPS ($)</b> — 희석 EPS <b>-0.19</b>(전년 -1.41) → 우선주 배당 <b>0.00</b>(+0.33) → 거래비용 0.00(+0.19) → 인수통합비 0.00(+0.01) → 취득원가배분 0.00(+0.03) → 주식보상 <b>+0.02</b>(+0.36) → 채무금융비용 +0.01(0.00) → 워런트 공정가치 <b>+0.07</b>(+0.18) = <b>조정 EPS -0.09</b>(전년 -0.31). 반기 -0.24(전년 -0.49).</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>Voyager와 결정적으로 다른 점</b>이다 — Redwire는 GAAP(-1.41 → -0.19)과 조정(-0.31 → -0.09)이 같은 방향으로 개선됐음. Voyager는 GAAP만 개선되고 조정은 악화됐음. 즉 Redwire의 개선은 <b>희석 효과만이 아니라 실질</b>이라는 뜻임.<details class="more"><summary>근거 펼치기</summary>다만 주식수가 146% 늘었으므로 <b>절대 손실액</b>도 함께 봐야 한다 — 보통주주 귀속 순손실이 -$12,672만 → -$4,148만으로 67% 축소됐으므로 이 역시 실질 개선임.</p>
+<p><b>Book-to-bill ($천)</b> — <b>분기</b>: Space 수주 20,648(전년 9,537)·매출 55,192(56,682)·<b>B/B 0.37</b>(0.17) / Defense Tech 수주 145,139(81,026)·매출 61,882(5,078)·<b>B/B 2.35</b>(15.96) / 총 수주 165,787(90,563)·매출 117,074(61,760)·<b>B/B 1.42</b>(1.47). <b>LTM</b>: Space 수주 309,733(138,789)·매출 208,871(220,304)·<b>B/B 1.48</b>(0.63) / Defense Tech 수주 337,255(88,269)·매출 217,401(41,049)·<b>B/B 1.55</b>(2.15) / 총 수주 646,988(227,058)·매출 426,272(261,353)·<b>B/B 1.52</b>(0.87). ⚠ 회사 주석: 이번 분기·LTM 수주에는 인수 승계 계약가치가 $0이며, 전년 동기에는 <b>Edge Autonomy $7,370만</b>, 전년 LTM에는 여기에 <b>Hera Systems $2,190만</b>이 추가로 포함됐음.</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>이 주석이 매우 중요함</b>. 전년 Q2 수주 $9,056만 중 <b>$7,370만(81%)이 인수 승계분</b>이었으므로 <b>자체 수주는 $1,686만</b>에 불과했음. 이번 분기 $16,579만은 <b>전액 자체 수주</b>이므로 실질 증가는 <b>1.83배가 아니라 9.8배</b>임. 마찬가지로 <b>LTM B/B가 0.87 → 1.52</b>로 전환한 것도, 전년 LTM에 인수분 $9,560만이 포함됐음을 감안하면 <b>실질 개선폭은 더 큼</b>. 반대로 <b>Space Q2 B/B 0.37</b>은 변명의 여지가 없는 약세이지만, <b>LTM 0.63 → 1.48</b>로 크게 개선됐으므로 CFO의 "lumpiness" 설명은 <b>데이터로 뒷받침됨</b>.</details></div>
+<p><b>백로그 ($천)</b> — 유기적 백로그 기초 <b>411,246</b>(FY25 기초 296,652) → 유기적 추가 <b>+352,316</b>(441,478) → 유기적 매출인식 <b>-214,046</b>(-335,381) → 외화환산 <b>-7,389</b>(+8,497) → <b>기말 542,127</b>(411,246). 인수 관련 계약가치는 <b>기초·기말 모두 $0</b>. 부문별: <b>Space 321,950</b>(299,804), <b>Defense Tech 220,177</b>(111,442). 회사 주석: 계약 백로그 중 <b>시점 인식 잔여 계약가치가 $186.2백만</b>(전년말 $81.0백만).</p>
+<div class="interp"><span class="tag">🔎 의견</span> 시점인식 계약이 $8,100만 → $1.862억으로 2.3배 늘었다는 것이 실무적으로 가장 중요한 디테일임. 이는 <b>UAS 물량이 백로그에 대거 들어왔다</b>는 뜻이고, <b>인도 시점에 매출이 한꺼번에 인식</b>되므로 <b>하반기 분기별 매출 변동성이 커짐</b>.<details class="more"><summary>근거 펼치기</summary>동시에 이것이 CFO가 <b>재고를 늘려 납기를 단축</b>하려는 직접적 이유다 — 인도를 못 하면 백로그가 매출로 전환되지 않음. <b>3분기 재고 추가 증가 예고</b>와 <b>하반기 매출 축적 기대</b>가 하나의 논리로 연결됨.</details></div>
+<p>대차대조표 주요 항목 ($천, 2026-06-30) — 총자산 <b>1,943,344</b>(전년말 1,449,137) / 자본잉여금 <b>2,377,689</b>(1,678,799) / 누적결손금 <b>-739,235</b>(-621,762) / 자기주식 -7,342 / 기타포괄손익 -1,280(+10,302) / <b>총자본 1,629,857</b>(1,060,016).</p>
+<div class="interp"><span class="tag">🔎 의견</span> 자본잉여금이 반기에 $6,989억천(약 $6.99억) 증가했다 — ATM 조달과 우선주 전환이 반영된 결과임. 총자본이 $10.6억 → $16.3억으로 54% 증가했고 총자산 대비 <b>84%</b>가 자기자본임. <b>부채비율이 극도로 낮아진 상태</b>이며, 이는 <b>M&amp;A 여력</b>과 <b>추가 차입 여력</b>을 동시에 의미함.<details class="more"><summary>근거 펼치기</summary>다만 <b>누적결손금이 반기에 $1.175억 증가</b>해 -$7.392억이 됐다는 점도 함께 봐야 한다 — 이 회사는 <b>아직 누적으로 $7.4억을 잃은 상태</b>임.</details></div>
+</div>
+</details>
+
+<details class="src">
+<summary>D. 주가 반응 — 발표 후 흐름과 해석</summary>
+<div class="note" style="margin-top:10px; font-size:13px; line-height:1.7">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>일자</th><th>종가</th><th>변동</th><th>거래량</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr><td>2026-07-31 (발표 전 영업일)</td><td>$8.62</td><td>—</td><td>19,007,710</td><td class="rel">기준점</td></tr>
+<tr><td>2026-08-03</td><td>$9.64</td><td class="up">▲ +11.8%</td><td>19,150,380</td><td class="rel">발표 전 선반영(섹터 동반 상승 추정)</td></tr>
+<tr><td>2026-08-04</td><td>$10.63</td><td class="up">▲ +10.3%</td><td>20,152,560</td><td class="rel">Voyager 실적(8/03~8/04) 영향 동반 상승</td></tr>
+<tr class="hl"><td><b>2026-08-05 (보도자료 당일)</b></td><td><b>$10.72</b></td><td class="up">▲ +0.8%</td><td>19,835,210</td><td class="rel">보도자료 발표. <b>반응이 크지 않았다</b></td></tr>
+<tr class="hl"><td><b>2026-08-06 (컨콜 당일)</b></td><td><b>$11.83</b></td><td class="up">▲ <b>+10.4%</b></td><td><b>33,295,920</b></td><td class="rel">거래량 <b>1.7배</b>. 컨콜 내용(GPM·백로그·Starfall)에 반응</td></tr>
+<tr class="hl"><td>2026-08-07</td><td><b>$13.59</b></td><td class="up">▲ <b>+57.7%</b> (7/31 대비)</td><td><b>33,000,040</b></td><td class="rel">추가 <b>+14.9%</b> 급등. 거래량 고공 유지</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> <b>흥미로운 패턴</b>이다 — 보도자료 당일(8/05)에는 <b>+0.8%</b>에 그쳤는데 <b>컨콜 당일(8/06) +10.4%</b>, 그 다음날 <b>+14.9%</b>로 폭발했음. 즉 <b>숫자보다 컨콜의 서사</b>에 시장이 반응했다는 뜻임.<details class="more"><summary>근거 펼치기</summary>반응을 이끈 요소로는 ①CFO의 <b>가시성 90%</b> 정량 제시 ②<b>자본구조 정상화</b>의 구체적 수치(부채 -75%, 이자비용 -96.6%, 우선주 전환 완료) ③<b>NATO 다년계약·대만 판매</b> 등 Defense Tech 탄력 ④<b>Starfall</b>(다만 애널리스트 질문은 없었다)이 꼽힘. <b>맥락</b>: 같은 주에 Voyager도 <b>+70.6%</b> 급등했으므로 <b>우주·방산 소형주 전반의 재평가</b> 국면이 상당 부분 작용했다고 봐야 함. <b>어디를 의심할까</b>: 이 재평가는 <b>손익 흑자 전환이 반영되지 않은 상태</b>에서 일어났다 — 조정EBITDA는 여전히 <b>-$323만</b>이고 CFO는 <b>GPM을 낮춰</b> 안내했으며 <b>이익 가이던스는 아예 없음</b>. 3분기에 anniversary 효과로 전년 대비 성장률이 급락하고 <b>GPM이 low~mid 20%대</b>로 내려오면 되돌림 리스크가 있음.</details></div>
+<p class="note"><b>출처</b>: Nasdaq historical quote API(2026-08-08 조회). ⚠ <b>발표 타이밍</b>: 보도자료 8/05, 컨퍼런스콜 8/06 09:00 ET. 8/03~8/04의 상승은 <b>실적 발표 전</b>이므로 종목 고유 요인이 아니라 <b>섹터 동반 상승</b>(Voyager 실적 등)으로 보는 것이 타당하다. 시가총액은 발행주식수 <b>2억4,990만주</b>(CFO 컨콜 발언) × $13.59 ≈ <b>$34.0억</b>이며, FY26 매출 가이던스 중간값 $4.75억 대비 <b>PSR 약 7.2배</b>다.</p>
+</div>
+</details>
+
+<details class="src">
+<summary>E. 방법론·검산 노트</summary>
+<div class="note" style="margin-top:10px; font-size:13px; line-height:1.7">
+<ul class="blt">
+<li><b>전년 대비 검산</b>: 117,074 ÷ 61,760 − 1 = <b>+89.56%</b> (보도자료 "89.6%" ✓)</li>
+<li><b>전분기 대비 검산</b>: 117,074 ÷ 96,970 − 1 = <b>+20.73%</b> (CEO "20.7%" ✓)</li>
+<li><b>GPM 직접 계산</b>: 32,544 ÷ 117,074 = <b>27.80%</b> ✓ / 전년 -19,064 ÷ 61,760 = <b>-30.87%</b>. ⚠ 회사는 <b>조정</b>GPM을 전년 <b>-27.0%</b>로 표기했는데 이는 취득원가배분 +$2,418천을 되돌린 값이다(-16,646 ÷ 61,760 = -26.95% ✓). <b>GAAP GPM은 -30.9%</b>가 맞다</li>
+<li><b>영업이익률</b>: -22,090 ÷ 117,074 = <b>-18.87%</b> / 순이익률(보통주주 귀속) -41,475 ÷ 117,074 = <b>-35.43%</b></li>
+<li><b>부문 매출 증감</b>: Space 55,192 ÷ 56,682 − 1 = <b>-2.63%</b> / Defense Tech 61,882 ÷ 5,078 − 1 = <b>+1,118.6%(12.19배)</b></li>
+<li><b>매출 증가 기여도</b>: 총 증가 55,314 중 Defense Tech +56,804, Space -1,490 → Defense Tech가 102.7%, Space가 -2.7%. 즉 <b>증가분의 전부가 Defense Tech</b></li>
+<li><b>부문 조정EBITDA 방향 검증</b>: Space +1,040 → <b>-4,203</b>(적자 전환, -$5,243천) / Defense Tech -15,041 → <b>+14,083</b>(흑자 전환, +$29,124천). 반기로도 Space +8,484 → <b>-5,732</b>(-$14,216천)</li>
+<li><b>주식수 증가율</b>: 220,466,669 ÷ 89,554,940 − 1 = <b>+146.2%</b>. 현재 발행 249,900,000주는 Q2 가중평균 대비 <b>+13.4%</b> → 3분기 EPS에 추가 희석</li>
+<li><b>GAAP·조정 EPS 방향 일치 확인</b>: GAAP -1.41 → -0.19(개선 86.5%) / 조정 -0.31 → -0.09(개선 71.0%) → <b>같은 방향</b> ✓ (Voyager는 반대 방향이었다). 절대 손실도 보통주주 귀속 -126,718 → <b>-41,475(67.3% 축소)</b>로 실질 개선 ✓</li>
+<li><b>서프라이즈 검산</b>: 조정EPS -0.09 vs 컨센 -0.18 → 손실이 <b>$0.09 작음</b> = <b>+50.0%</b> (Nasdaq 공시 "50" ✓)</li>
+<li><b>Book-to-bill</b>: 165,787 ÷ 117,074 = <b>1.416</b>(공시 1.42 ✓) / LTM 646,988 ÷ 426,272 = <b>1.518</b>(공시 1.52 ✓) / Space 20,648 ÷ 55,192 = <b>0.374</b>(0.37 ✓) / Defense Tech 145,139 ÷ 61,882 = <b>2.345</b>(2.35 ✓)</li>
+<li><b>실질 수주 증가 재계산</b>: 전년 Q2 수주 90,563 − 인수 승계분 <b>73,700</b> = <b>자체 수주 16,863</b>. 당분기 165,787(전액 자체) ÷ 16,863 = <b>9.83배</b> — 표면 1.83배와 크게 다르다</li>
+<li><b>백로그 관계식 검증</b>: 411,246 + 352,316 − 214,046 − 7,389 = <b>542,127</b> ✓ 공시치와 완전 일치</li>
+<li><b>부문 백로그 합계 검증</b>: Space 321,950 + Defense Tech 220,177 = <b>542,127</b> ✓ 완전 일치</li>
+<li><b>백로그 증가 기여도</b>: 반기 증가 130,881 중 Space +22,146(<b>16.9%</b>), Defense Tech +108,735(<b>83.1%</b>)</li>
+<li><b>백로그 커버리지</b>: 542,127 ÷ 475,000(FY26 중간값) = <b>1.141년</b> (참고: 노스롭 2.38년, 록히드 2.85년, Voyager 1.16년)</li>
+<li><b>FY25 B/B 역산</b>: 유기적 추가 441,478 ÷ 매출 335,381 = <b>1.32x</b></li>
+<li><b>하반기 필요액</b>: 중간값 475,000 − 상반기 214,046 = <b>$260,954천</b> = 상반기의 <b>1.219배</b>, 분기 평균 <b>$130,477천</b>(Q2의 <b>1.114배</b>). 범위: 하단 450,000 − 214,046 = <b>$235,954천</b>, 상단 500,000 − 214,046 = <b>$285,954천</b></li>
+<li><b>하반기 전년 대비 성장률 범위 검증</b>: 전년 하반기 = 103,430 + 108,790 = <b>212,220</b>. 하단 235,954 ÷ 212,220 − 1 = <b>+11.2%</b> / 상단 285,954 ÷ 212,220 − 1 = <b>+34.7%</b> → 애널리스트 지적 "11%~35%" ✓ 정확</li>
+<li><b>가시성 90%의 함의</b>: 475,000 × 10% = <b>$47,500천이 미확보</b>. 하반기 필요액 $260,954천 중 약 18%에 해당 → <b>하단은 사실상 확보, 상단은 추가 수주 필요</b></li>
+<li><b>전년 대비 성장률 급락 예고 검산</b>: 26Q3가 25Q3(103,430) 대비 Q2와 같은 $117,074를 낸다고 가정하면 전년 대비 <b>+13.2%</b>에 그친다(Q2는 +89.6%) → <b>anniversary 효과의 크기</b></li>
+<li><b>R&amp;D 제외 조정EBITDA</b>: -3,232 + 12,547 = <b>+$9,315천</b> → R&amp;D 투자를 빼면 이미 흑자다. 이 회사의 현재 위치를 보여주는 지표</li>
+<li><b>이자 절감 효과 연환산</b>: (23,755 − 796) × 4 = <b>약 $91,836천/년</b> 절감 + 우선주 배당 소멸((29,739 − 504) × 4 ≈ $116,940천/년, 단 전년 수치엔 전환 관련 일회성이 포함됐을 수 있어 보수적으로 봐야 함)</li>
+<li><b>회계기준 처리</b>: 헤드라인·②·③ 표를 <b>GAAP</b>으로 통일하고 Non-GAAP 5종(조정EBITDA·조정GPM·부문 조정EBITDA·조정EPS·FCF)을 <b>별도 라벨로 병기</b>했다. ⚠ 단 <b>컨센서스 비교는 조정EPS로</b> 했는데, 데이터 제공사(Nasdaq)의 실제치(-$0.09)가 <b>조정EPS와 일치</b>하기 때문이다 — 기준을 맞추지 않으면 서프라이즈가 왜곡된다</li>
+<li><b>미보고 지표</b>: 부문별 GPM·순손익은 공시되지 않아(매출·조정EBITDA만 부문 공시) 부문 표에서 제외했다. FY25 연간 수주액·FY25Q2 백로그 절대값도 미공시라 <b>역산 추정</b>임을 명시했다</li>
+<li><b>수치 불일치 기록</b>: 보도자료 각주 4는 총 유동성 $607.8M을 현금 $557.0M + 리볼버 $50.0M + 제한현금 $0.8M으로, 컨콜은 <b>$557.8M(제한현금 포함) + $50M</b>으로 설명했다 — <b>합계는 동일</b>하며 제한현금 표기 방식 차이다. 이 리포트는 현금·현금성자산을 <b>$557,752천</b>(현금흐름표 기말잔액 $557,718천 + 반올림)으로 표기했다</li>
+</ul>
+</div>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+
+/* ===== 렌더 (실데이터) ===== */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+
+const YRS=['FY21','FY22','FY23','FY24','FY25','TTM'];
+const QTRS=['21Q3','21Q4','22Q1','22Q2','22Q3','22Q4','23Q1','23Q2','23Q3','23Q4','24Q1','24Q2','24Q3','24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:360,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[137.60,160.55,243.80,304.10,335.38,426.27]},
+    {name:'영업손익',color:PAL[1],data:[-70.19,-146.45,-15.55,-42.20,-229.68,-215.26]},
+    {name:'순손익',color:PAL[4],data:[-61.54,-132.38,-47.28,-155.37,-272.33,-258.71]}
+  ],
+  overlayLines:[{name:'GPM',color:C.warn,unit:'%',data:[21.4,17.9,23.8,14.6,5.2,20.1]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'GPM',color:PAL[0],unit:'%',data:[21.4,17.9,23.8,14.6,5.2,20.1]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[-51.0,-91.2,-6.4,-13.9,-68.5,-50.5]},
+    {name:'순이익률',color:PAL[2],unit:'%',data:[-44.7,-82.5,-19.4,-51.1,-81.2,-60.7]}
+  ]});
+
+createToggleBarChart($('ch-seg'),{labels:['Space','Defense Tech'],legendId:'lg-seg',h:340,unit:'$천',
+  series:[
+    {name:'FY26Q2 매출',color:PAL[0],data:[55192,61882]},
+    {name:'FY25Q2 매출',color:PAL[5],data:[56682,5078]},
+    {name:'FY26Q2 조정EBITDA',color:PAL[1],data:[-4203,14083]},
+    {name:'FY25Q2 조정EBITDA',color:PAL[7],data:[1040,-15041]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QTRS,legendId:'lg-quarter',h:360,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[32.68,41.08,32.87,36.73,37.25,53.71,57.61,60.10,62.61,63.49,87.79,78.11,68.64,69.56,61.40,61.76,103.43,108.79,96.97,117.07]},
+    {name:'영업손익',color:PAL[1],data:[-31.05,-16.34,-17.55,-92.80,-10.32,-25.79,-2.22,-3.86,-2.72,-6.76,-3.58,-7.13,-12.51,-18.98,-14.32,-91.89,-41.85,-81.62,-69.70,-22.09]},
+    {name:'순손익',color:PAL[4],data:[-24.25,-13.71,-17.29,-77.03,-10.42,-27.63,-11.62,-10.26,-9.13,-16.27,-11.14,-27.79,-24.34,-92.10,-6.48,-126.72,-42.83,-96.40,-78.01,-41.48]}
+  ],
+  overlayLines:[{name:'GPM',color:C.warn,unit:'%',data:[18.0,17.7,15.7,19.0,21.3,16.0,24.7,26.5,27.3,16.9,16.9,16.6,17.5,6.6,14.7,-30.9,16.3,9.7,26.6,27.8]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QTRS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'GPM',color:PAL[0],unit:'%',data:[18.0,17.7,15.7,19.0,21.3,16.0,24.7,26.5,27.3,16.9,16.9,16.6,17.5,6.6,14.7,-30.9,16.3,9.7,26.6,27.8]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[-95.0,-39.8,-53.4,-252.7,-27.7,-48.0,-3.9,-6.4,-4.3,-10.6,-4.1,-9.1,-18.2,-27.3,-23.3,-148.8,-40.5,-75.0,-71.9,-18.9]},
+    {name:'순이익률',color:PAL[2],unit:'%',data:[-74.2,-33.4,-52.6,-209.7,-28.0,-51.4,-20.2,-17.1,-14.6,-25.6,-12.7,-35.6,-35.5,-132.4,-10.6,-205.2,-41.4,-88.6,-80.4,-35.4]}
+  ]});
+
+createToggleBarChart($('ch-orders'),{labels:['FY25Q2','FY26Q2'],legendId:'lg-orders',h:320,unit:'$M',
+  series:[
+    {name:'분기 수주',color:PAL[1],data:[90.6,165.8]},
+    {name:'  └ 자체 수주',color:PAL[3],data:[16.9,165.8]},
+    {name:'분기 매출',color:PAL[0],data:[61.8,117.1]}
+  ],
+  overlayLines:[{name:'기말 백로그',color:C.primary,unit:'M',data:[329.5,542.1]}]});
+
+createToggleBarChart($('ch-guide'),{labels:['25Q3','25Q4','26Q1','26Q2','26Q3(E)','26Q4(E)'],legendId:'lg-guide',h:340,unit:'$M',
+  series:[
+    {name:'실적 매출',color:PAL[0],unit:'$M',data:[103.43,108.79,96.97,117.07,null,null]},
+    {name:'가이던스 함의',color:PAL[1],unit:'$M',data:[null,null,null,null,130.5,130.5]}
+  ],
+  overlayLines:[{name:'GPM',color:C.warn,unit:'%',data:[16.3,9.7,26.6,27.8,23.0,23.0]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='RDW_FY26Q2_20260805_annotations';
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

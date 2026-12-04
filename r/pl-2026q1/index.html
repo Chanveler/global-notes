@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  플래닛랩스 (PL) FY2027 1분기 실적 리뷰 — 2026-06-04 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 스웨덴 최초 주권 정찰위성을 「계약 서명 넉 달 만에」 궤도에 올렸음
+  · 「열 해 안에 우주에서 하는 것이 지상보다 분명히 더 싸질 것」 — 구글 선캐처
+  · 매출 사상 최고 $9,400만 +42% · 백로그 $9.06억 +72% · 3분기 연속 40의 법칙
+  · 국방·정보 매출 +65% 초과 · EMEA 매출 +86% · 순달러유지율 113%
+  · 브라질 사업 실측 — 정부 투자 $5,900만 → 총효과 $53억, 불법 벌채 3년 60% 초과 감소
+  · 2세대 펠리컨 기술 시연 — 30cm급 + 위성 간 통신 + 엔비디아 칩, 지연 「몇 시간 → 몇 분」
+  · ⚠ 중동 영상 공개가 14일 지연 → 무기한 제한(핵심 고객은 접근 유지)
+  · ⚠ 회계 순손실이 영업손실보다 훨씬 큼(워런트 평가로 보임) · 한국 언급 없음
+════════════════════ -->
+<title>플래닛랩스 (PL) FY2027 1분기 실적 리뷰</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">플래닛랩스</span>
+  <span class="tb-code">PL · 뉴욕</span>
+  <span class="tb-price">매출 $9,400만</span>
+  <span class="tb-chg">전년 +42%</span>
+  <span class="tb-badge">백로그 $9.06억</span>
+  <span class="tb-date">FY2027 <b>1분기</b> · <b>1월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>플래닛랩스 (PL) FY2027 1분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+지구 관측 — 「스웨덴과도 … 계약을 받은 지 넉 달 만에 발사가 이루어졌습니다 …
+전통 항공우주 산업은 여러 해, 보통은 수십 년이 걸립니다」,
+「열 해 안에 우주에서 하는 것이 지상보다 분명히 더 싸질 것입니다」 |
+실적 이벤트 리포트 | FY2027 <b>1분기</b>(2~4월) · <b>1월 결산</b> · 콜 <b>2026-06-04</b> |
+회계 <b>미국 회계기준</b> · 통화 <b>USD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 주권 위성이 사업 모형이 됐다</span>
+    <span class="badge b-green">매출 +42%</span>
+    <span class="badge b-green">백로그 +72%</span>
+    <span class="badge b-amber">회계 순손실</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li>1분기 매출 사상 최고 $9,400만 — 전년 +약 42% ·
+            <b>비회계 매출총이익률 56%</b>(전년 59%) ·
+            <b>세 분기 연속 40의 법칙 달성</b>(매출 성장률 + 조정 EBITDA 마진)</li>
+        <li><b>기말 백로그 약 $9.06억 +약 72%</b> ·
+            <b>잔여 이행 의무 약 $8.16억 +80% 초과</b>.
+            ⚠ 다만 12개월 안 인식은 백로그의 40%, 잔여 이행 의무의 35%</li>
+        <li><b>국방·정보 매출 +65% 초과</b> ·
+            <b>상업 +20% 초과</b> · ⚠ <b>민간 정부 거의 보합</b>(미 항공우주국 계약 축소).
+            지역별 — 유럽·중동·아프리카 +86% · 아태·북미 +약 25% · 중남미 +7%</li>
+        <li>어느 해외 국방·정보 고객과 여덟 자리 1년 전용 용량 계약 ·
+            <b>미 국가지리정보국 $2,190만 1년 연장</b>(해양 감시) ·
+            <b>미 해군 $750만 6개월 갱신</b> · <b>국가지리정보국 위기 대응 신규 수주</b></li>
+        <li><b>계약 질 지표</b> — <b>반복 연간 계약가치가 99%</b> ·
+            <b>연간·다년 계약이 92%</b> · <b>순달러유지율 113%</b>(되찾은 고객 포함 114%)</li>
+        <li><b>조정 EBITDA 손실 $100만</b>(예상보다 나음) ·
+            <b>영업활동 순현금 $1,500만</b> · <b>잉여현금흐름 −$250만</b> ·
+            <b>설비투자 약 $1,800만</b></li>
+        <li><b>현금·현금성·단기투자 약 $7.31억</b> — <b>전년 +$5억 초과</b>
+            (전환사채 발행 · 12개월 잉여현금흐름 흑자 · <b>공모 워런트 행사 $1.08억</b>)</li>
+        <li>연간 안내 상향 — 매출 $4.25~4.41억(중간값 +약 41%) ·
+            <b>비회계 매출총이익률 52~54%</b>(이전보다 개선) ·
+            <b>조정 EBITDA 손익분기~$1,000만 유지</b> ·
+            <b>연간 잉여현금흐름 흑자 유지</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li>「계약에서 궤도까지 넉 달」이 이 회사의 사업 모형이 됐음 —
+            「스웨덴과도 … 계약을 받은 지 넉 달 만에 발사가 이루어졌습니다 …
+            사실상 저희만 그것을 할 수 있습니다. 정말 들어 본 적 없는 일입니다.
+            전통 항공우주 산업은 그런 능력을 갖추는 데 여러 해, 보통은 수십 년이
+            걸립니다」.
+            「궤도에 있는 저희 위성에서 자료와 인공지능 기반 해법을 곧바로 얻고,
+            주권 위성을 우주에 빠르게 올릴 수 있습니다」 —
+            즉시 서비스 + 뒤이은 자체 위성이라는 두 단 구조임</li>
+        <li><b>우주 데이터센터에 시점을 붙였음</b> —
+            「이것이 재무적으로도 공학적으로도 말이 될 것이라는 점이 제게는 아주
+            분명합니다. 열 해 안에 우주에서 하는 것이 지상보다 분명히 더 싸질 것입니다」.
+            <b>병목은 발사비가 아니라고 짚었음</b> —
+            「많은 사람이 발사 비용에만 집중한다고 봅니다만, 사실은 칩의 효율과 크게
+            관련이 있습니다. 남는 에너지를 열로 내보내야 하기 때문에」.
+            ⚠ 구글과의 선캐처는 「문샷」이며 연산 밀도 수치는 밝히지 않았음</li>
+        <li><b>공공 사업의 투자 회수를 숫자로 공개했음</b>(브라질) —
+            정부 투자 $5,900만 → 벌금·압류·자산동결에서 총 $53억 추정 효과 ·
+            아마존 불법 벌채 2022년 19,000km² 초과 → 2025년 7,500km² 미만(3년 만에
+            60% 초과 감소) · <b>등록 사용자 13.3만 명 · 기관 730곳</b>.
+            지리공간 자료의 공공 부문 투자 회수를 이만큼 구체적으로 제시한 사례가 드묾</li>
+        <li>2세대 펠리컨의 핵심은 해상도가 아니라 지연이라고 밝혔음 —
+            「위성 간 통신과 엔비디아 칩의 조합이 사진을 찍은 뒤 분석을 얻기까지 몇
+            시간이던 지연을 몇 분으로 줄입니다. 그것이 가장 큰 개선입니다.
+            해상도 개선보다 그것이 더 중요하다고 하겠습니다」.
+            해상도 로드맵 — 3.7m → 3m(샤프닝) → 2m(슈퍼레스) → 1m(아울) ·
+            펠리컨은 50cm → 30cm</li>
+        <li>⚠ <b>회계 순손실이 영업손실보다 훨씬 큼</b> —
+            1분기 영업손실 −$2,868만에 순손실 −$1.389억.
+            워런트 평가 등 영업 밖 항목으로 보이나 콜에서 설명하지 않았음 — 「확인 불가」.
+            ⚠ 중동 영상 공개가 14일 지연 → 무기한 제한으로 바뀌었음
+            (핵심 고객 접근은 유지, 언론은 「밀어 주는 방식」)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2022~FY2026 · 12개월 이동)</h2>
+<p class="sub">1월 결산(FY2026 = 2025년 2월~2026년 1월) · 단위 $백만 · 회계기준 · 마진은 원자료에서 직접 계산했음</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="64" x2="856" y1="241.6" y2="241.6" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="245.6" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="187.2" y2="187.2" stroke="#252d3a" stroke-width="1"></line><text x="56" y="191.2" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><line x1="64" x2="856" y1="132.8" y2="132.8" stroke="#252d3a" stroke-width="1"></line><text x="56" y="136.8" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><line x1="64" x2="856" y1="78.39999999999998" y2="78.39999999999998" stroke="#252d3a" stroke-width="1"></line><text x="56" y="82.39999999999998" text-anchor="end" font-size="11" fill="#b9c2d0">300</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">400</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="88.17599999999999" y="170.2272" width="34.016" height="71.37279999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="165.2272" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">131</text><rect x="126.19199999999998" y="215.3792" width="34.016" height="26.220799999999997" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="210.3792" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">48</text><rect x="164.20799999999997" y="241.6" width="34.016" height="28.56000000000003" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="283.16" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-53</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="246.57600000000002" y="137.5328" width="34.016" height="104.06719999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="132.5328" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">191</text><rect x="284.59200000000004" y="190.464" width="34.016" height="51.135999999999996" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="185.464" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">94</text><rect x="322.608" y="241.6" width="34.016" height="45.9136" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="300.5136" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-84</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="404.976" y="121.5392" width="34.016" height="120.0608" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="116.5392" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">221</text><rect x="442.992" y="179.7472" width="34.016" height="61.8528" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="174.7472" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">114</text><rect x="481.008" y="241.6" width="34.016" height="48.25280000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="302.8528" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-89</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="563.3760000000001" y="108.6464" width="34.016" height="132.9536" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="103.6464" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">244</text><rect x="601.392" y="164.9504" width="34.016" height="76.64959999999999" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="159.9504" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">141</text><rect x="639.4080000000001" y="241.6" width="34.016" height="31.932800000000015" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="286.5328" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-59</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><rect x="721.7760000000001" y="74.21119999999999" width="34.016" height="167.3888" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="69.21119999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">308</text><rect x="759.792" y="147.5968" width="34.016" height="94.00319999999999" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="142.5968" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">173</text><rect x="797.8080000000001" y="210.21120000000002" width="34.016" height="31.388799999999975" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="205.21120000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">58</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="143.2,129.17333333333335 301.6,72.95999999999998 460,62.53333333333336 618.4000000000001,34.42666666666668 776.8000000000001,41.22666666666663" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="129.17333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="72.95999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="62.53333333333336" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="34.42666666666668" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="41.22666666666663" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>잉여현금흐름</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·잉여현금흐름, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><polyline points="66,97.31199999999998 262,82.928 458,80.26000000000002 654,73.06800000000001 850,74.80800000000002" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="97.31199999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="82.928" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="80.26000000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="73.06800000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="74.80800000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,252.172 262,246.604 458,224.912 654,188.72 850,171.43599999999998" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="252.172" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="246.604" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="224.912" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="188.72" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="171.43599999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률(회계)</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>131.2</td><td class="up">191.3</td><td class="up">220.7</td><td class="up">244.4</td><td class="hl up"><b>307.7</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>48.2</td><td class="up">94.0</td><td class="up">113.7</td><td class="up">140.9</td><td class="hl up"><b>172.8</b></td></tr>
+<tr><td>영업이익 ($백만) ⚠</td><td>-126.9</td><td class="dn">-175.7</td><td class="up">-161.6</td><td class="up">-102.7</td><td class="hl up"><b>-83.4</b></td></tr>
+<tr><td>순이익 ($백만) ⚠</td><td>-137.1</td><td class="dn">-162.0</td><td class="up">-140.5</td><td class="up">-123.2</td><td class="hl dn"><b>-246.9</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>36.8</td><td class="up">49.2</td><td class="up">51.5</td><td class="up">57.7</td><td class="hl dn"><b>56.2</b></td></tr>
+<tr><td>영업이익률 (%) ⚠</td><td>-96.7</td><td class="up">-91.9</td><td class="up">-73.2</td><td class="up">-42.0</td><td class="hl up"><b>-27.1</b></td></tr>
+<tr><td>EPS ($)</td><td>-1.72</td><td class="up">-0.61</td><td class="up">-0.50</td><td class="up">-0.42</td><td class="hl dn"><b>-0.80</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>-52.5</td><td class="dn">-84.4</td><td class="dn">-88.7</td><td class="up">-58.7</td><td class="hl up"><b>57.7</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>FY2026이 이 회사의 전환점임</b> —
+  잉여현금흐름이 −$58.7백만 → +$57.7백만으로 처음 흑자가 됐고 매출총이익률은 36.8% → 56.2%임.
+  ⚠ 다만 회계 순손실은 오히려 커졌음(−$123.2백만 → −$246.9백만).</div>
+<p class="note">⚠ 이 회사는 회계 순손실과 현금 흑자가 반대 방향으로 가고 있음 —
+  차이의 상당 부분이 주식보상과 워런트 등 영업 밖 평가 항목으로 보임.
+  회사가 앞세우는 잣대는 40의 법칙(매출 성장률 + 조정 EBITDA 마진)이며,
+  세 분기 연속 달성했다고 밝혔음.
+  이 회사를 볼 때는 ① 매출 성장률 ② 백로그 ③ 연간 잉여현금흐름 세 축으로 봐야 함.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 사업 지표</h2>
+<p class="sub">단위 $백만 · FY27Q1 은 2026년 2~4월 · 회계기준</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">90</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">120</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q1</text><rect x="99.19999999999999" y="145.72" width="42" height="150.28" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="120.19999999999999" y="140.72" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">66</text><rect x="145.2" y="213.04000000000002" width="42" height="82.95999999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="166.2" y="208.04000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">37</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q2</text><rect x="257.6" y="129.62666666666667" width="42" height="166.37333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="278.6" y="124.62666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">73</text><rect x="303.6" y="200.12" width="42" height="95.88" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="324.6" y="195.12" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q3</text><rect x="416" y="111.72" width="42" height="184.28" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="106.72" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">81</text><rect x="462" y="190.37333333333333" width="42" height="105.62666666666667" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="185.37333333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">47</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q4</text><rect x="574.4000000000001" y="99.25333333333336" width="42" height="196.74666666666664" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="595.4000000000001" y="94.25333333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">87</text><rect x="620.4000000000001" y="188.78666666666666" width="42" height="107.21333333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="641.4000000000001" y="183.78666666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">47</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27Q1</text><rect x="732.8000000000001" y="82.47999999999999" width="42" height="213.52" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="753.8000000000001" y="77.47999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">94</text><rect x="778.8000000000001" y="181.98666666666668" width="42" height="114.01333333333332" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="799.8000000000001" y="176.98666666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">50</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="143.2,45.30666666666667 301.6,34.879999999999995 460,36.24000000000001 618.4000000000001,48.93333333333334 776.8000000000001,53.46666666666664" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="45.30666666666667" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="34.879999999999995" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="36.24000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="48.93333333333334" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="53.46666666666664" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·매출총이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-60</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">-30</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q1</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q2</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q3</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q4</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27Q1</text><polyline points="66,33.08666666666667 262,28.640000000000015 458,29.220000000000027 654,34.633333333333326 850,36.56666666666666" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="33.08666666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="28.640000000000015" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="29.220000000000027" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="34.633333333333326" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="36.56666666666666" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,205.34666666666666 262,187.36666666666667 458,180.40666666666667 654,198.77333333333334 850,198.96666666666667" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="205.34666666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="187.36666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="180.40666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="198.77333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="198.96666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률(회계)</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY26Q1</th><th>FY26Q2</th><th>FY26Q3</th><th>FY26Q4</th><th>FY27Q1</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>66.3</td><td class="up">73.4</td><td class="up">81.3</td><td class="up">86.8</td><td class="hl up"><b>94.2</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>36.6</td><td class="up">42.3</td><td class="up">46.6</td><td class="up">47.3</td><td class="hl up"><b>50.3</b></td></tr>
+<tr><td>영업이익 ($백만) ⚠</td><td>-22.4</td><td class="up">-18.0</td><td class="up">-17.0</td><td class="dn">-26.4</td><td class="hl dn"><b>-28.7</b></td></tr>
+<tr><td>순이익 ($백만) ⚠</td><td>-12.6</td><td class="dn">-22.6</td><td class="dn">-59.2</td><td class="dn">-152.5</td><td class="hl up"><b>-138.9</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>55.3</td><td class="up">57.6</td><td class="dn">57.3</td><td class="dn">54.5</td><td class="hl dn"><b>53.5</b></td></tr>
+<tr><td>영업이익률 (%) ⚠</td><td>-33.8</td><td class="up">-24.5</td><td class="up">-20.9</td><td class="dn">-30.4</td><td class="hl dn"><b>-30.5</b></td></tr>
+<tr><td>EPS ($)</td><td>-0.04</td><td class="dn">-0.07</td><td class="dn">-0.19</td><td class="dn">-0.48</td><td class="hl up"><b>-0.40</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>9.2</td><td class="up">47.5</td><td class="dn">1.9</td><td class="dn">-1.0</td><td class="hl dn"><b>-1.9</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출이 다섯 분기 연속 늘어 $66.3백만 → $94.2백만으로 42% 자랐음 —
+  그런데 회계 영업손실은 −$22.4백만 → −$28.7백만으로 커졌음.
+  차세대 위성과 인공지능 투자를 앞세우는 선택의 결과임.</div>
+<p class="note">⚠ <b>순손실이 영업손실보다 훨씬 큼</b> —
+  FY26Q4 영업 −$26.4백만 대 순 −$152.5백만, FY27Q1 영업 −$28.7백만 대 순 −$138.9백만.
+  워런트 등 영업 밖 평가 항목으로 보이나 콜에서 다루지 않았음 — 「확인 불가」.
+  ⚠ 회사가 밝힌 비회계 매출총이익률 56%는 집계 회계 53.5%와 다름.
+  ⚠ 회사 발표 잉여현금흐름 −$250만은 집계 −$187만과 다름 — 산정 범위 차이로 보임.</p>
+
+<h3>사업 지표 · 회사 발표 기준</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>지표</th><th>값</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>백로그</td><td class="up"><b>약 $9.06억</b>(+72%)</td>
+  <td class="rel"><b>40%가 12개월 · 69%가 24개월</b> · <b>해지 조항 포함</b></td></tr>
+<tr class="hl"><td>잔여 이행 의무</td><td class="up"><b>약 $8.16억</b>(+80% 초과)</td>
+  <td class="rel"><b>35%가 12개월 · 66%가 24개월</b></td></tr>
+<tr class="hl"><td>국방·정보</td><td class="up"><b>+65% 초과</b></td>
+  <td class="rel"><b>「지정학 배경이 받치는 저희 강점 영역」</b> ·
+    <b>자료 구독 해법과 위성 서비스가 이끔</b></td></tr>
+<tr><td>상업</td><td class="up"><b>+20% 초과</b></td>
+  <td class="rel"><b>농업 사업 모형을 고객에 맞춰 다시 놓았음</b> ·
+    <b>에너지 부문 해양 상황 인식 첫 판매</b></td></tr>
+<tr><td>⚠ 민간 정부</td><td><b>거의 보합</b></td>
+  <td class="rel">⚠ <b>미 항공우주국 계약 축소</b> — 다만 <b>그리스·체코·스코틀랜드 신규 수주</b></td></tr>
+<tr class="hl"><td>지역별</td><td class="rel">—</td>
+  <td class="rel">유럽·중동·아프리카 +86% · 아태·북미 +약 25% · 중남미 +7%.
+    <b>「유럽이 아마 가장 강한 영역」</b>이며 베를린에 펠리컨 제조 시설을 열어
+    제조 능력을 대략 두 배로</td></tr>
+<tr><td>계약 질</td><td class="rel">—</td>
+  <td class="rel">반복 연간 계약가치 99% · 연간·다년 92% · 순달러유지율 113%(윈백 114%)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 백로그 +72%가 매출 +42%를 앞지르고 있으므로
+  앞으로 몇 분기의 매출 가속이 계약으로 이미 확보되어 있음.
+  ⚠ 다만 12개월 안 인식이 40%이므로 나머지는 2027년 이후임.</div>
+
+<h3>해상도·지연 로드맵</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>단계</th><th>해상도</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr><td>지난해</td><td><b>3.7m → 3m급</b></td><td class="rel">선명화 기술(일간 촬영)</td></tr>
+<tr class="hl"><td>올해 — 슈퍼레스</td><td><b>2m급</b></td>
+  <td class="rel"><b>플래닛스코프 자료를 인공지능으로 높임</b> — 사람이 고리 안에 있는 분석용</td></tr>
+<tr class="hl"><td>아울 위성군(계획)</td><td><b>1m급</b></td>
+  <td class="rel"><b>일간 감시 자료를 1m급으로</b> · <b>첫 기술 시연 우주선 올해 말 예정</b> ·
+    <b>선캐처와 같은 본체, 다른 탑재체</b></td></tr>
+<tr><td>펠리컨 1세대</td><td><b>50cm</b></td><td class="rel">올해 3기 발사(스웨덴용 포함)</td></tr>
+<tr class="hl"><td>펠리컨 2세대(시연)</td><td><b>30cm급</b></td>
+  <td class="rel">「위성 간 통신과 엔비디아 칩의 조합이 몇 시간이던 지연을 몇 분으로 …
+    해상도 개선보다 그것이 더 중요」 · <b>펠리컨 11호가 밴덴버그로 이송됨</b></td></tr>
+<tr><td>타나거 SWIR 전용</td><td class="rel">—</td>
+  <td class="rel"><b>관측 폭 약 5배</b>(카본 매퍼 + 미 항공우주국 제트추진연구소)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026-06-04 · 윌 마셜 최고경영자 겸 공동창업자 · 애슐리 존슨 최고재무책임자 ·
+클레오 파머포로너 투자자관계 이사 · 애널리스트 9명
+(질의응답 전 문항과 축어 전문은 부록)</p>
+
+<h3>주권 위성 · 「넉 달」이 만든 자리</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>인도 속도</td>
+  <td class="rel">「스웨덴과도 … 그 계약의 첫 위성이 가장 최근의 펠리컨 세 기
+    발사에 올라갔습니다 … 계약을 받은 지 넉 달 만에 발사가 이루어졌습니다」 ·
+    「사실상 저희만 그것을 할 수 있습니다. 정말 들어 본 적 없는 일입니다.
+    전통 항공우주 산업은 여러 해, 보통은 수십 년이 걸립니다. … 이 분야에서 전례가
+    없습니다」</td></tr>
+<tr class="hl"><td>두 단 구조</td>
+  <td class="rel">「궤도에 있는 저희 위성에서 자료와 인공지능 기반 해법을 곧바로
+    얻고, 주권 위성을 우주에 빠르게 올릴 수 있습니다」.
+    「전용 용량 서비스나 임무 부여 크레딧으로 아주 비용 효율적으로 그들을 굴러가게
+    해서, 주변에서 무슨 일이 벌어지는지 이해할 눈을 곧바로 갖게 합니다」.
+    독일(지난여름)도 다음 로켓 발사에 첫 위성을 올렸음</td></tr>
+<tr><td>수요의 성격</td>
+  <td class="rel">「여러 나라가 우주에 대한 주권적 접근을 확보하고, 자기 지역의 위협을
+    이해하고, 국방 능력을 현대화하고, 전략적 우위를 지켜야 한다는 급한 필요를 밝히고
+    있습니다」 ·
+    「정치적 불확실성 때문에 수요가 생깁니다 … 유럽이 아마 그런 상황에 가장
+    짓눌려 있을 것입니다」</td></tr>
+<tr><td>경쟁</td>
+  <td class="rel">「경쟁 구도가 크게 바뀌었다고 보지 않습니다 … 저희 차별점은 검증된
+    이력과 인도 속도, 그리고 비용 성능입니다. … 예전에 한 기를 발사하던 비용으로 열
+    기를 발사할 수도 있습니다」.
+    ⚠ <b>최소 거래 규모 질문에는 답하지 않았음</b></td></tr>
+<tr><td>⚠ 발사·공급망</td>
+  <td class="rel">⚠ 「발사가 예전보다 조금 더 경쟁적인 것을 보고 있습니다」
+    (로켓 40기, 발사체 10종 경험).
+    「부품을 미리 사서 공급망 위험을 낮추는 것 … 그것이 수익성보다 성장에 더
+    집중하는 이유 가운데 하나」</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — <b>이 회사가 파는 것은 위성이 아니라 넉 달임</b>.
+  「즉시 서비스 → 뒤이은 자체 위성」이라는 두 단 구조가 전통 항공우주가 흉내 낼 수 없는
+  차별점이며, 이것이 백로그 +72%의 뿌리임.</div>
+
+<h3>우주 데이터센터 · 구글 「선캐처」</h3>
+<ul class="blt">
+<li>「이것이 재무적으로도 공학적으로도 말이 될 것이라는 점이 제게는 아주
+  분명합니다. 열 해 안에 우주에서 하는 것이 지상보다 분명히 더 싸질 것입니다」</li>
+<li><b>병목이 발사비가 아니라고 짚었음</b> —
+  「연산과 방열기, 그리고 모든 위성 사이의 연결, 그리고 위성 하나에 실린 여러
+  컴퓨터 사이의 연결과 관련해 서로 얽힌 과제가 여럿 있습니다. … 많은 사람이 발사 비용에만
+  집중한다고 봅니다만, 사실은 칩의 효율과 크게 관련이 있습니다. 남는 에너지를 열로
+  내보내야 하기 때문에 칩 효율이 정말 중요한 몫을 하고, 그것을 함께 잇는 네트워킹과
+  모든 것을 최적화하는 펌웨어도 그렇습니다」</li>
+<li><b>시험 항목</b> — 구글의 텐서처리장치 구조가 우주에서 작동하는지 · 위성 간 링크 ·
+  전력을 위한 방열기.
+  「저희는 이미 빠른 컴퓨터, 곧 엔비디아 그래픽처리장치를 우주에 올렸습니다」</li>
+<li>⚠ 「구글이 말하듯 이것은 지금으로서는 정말 문샷입니다」 —
+  연산 밀도(톤당 킬로와트) 수치는 「이 단계에서 말하지 않겠다」고 밝혔음</li>
+<li>아울 첫 기술 시연 우주선이 선캐처와 같은 본체임 —
+  「같은 본체, 다른 탑재체이며, 타나거와 펠리컨에서 했던 것과 같습니다」</li>
+</ul>
+
+<h3>인공지능 · 「해법 간극」을 메우는 시도</h3>
+<ul class="blt">
+<li>「플래닛이 역사적으로 해법 간극을 마주해 왔다는 점입니다. 곧 원리적으로 저희
+  자료가 많은 질문에 답할 수 있는데 실제로는 어렵다는 것입니다. 그 해법을 만들어야
+  합니다」</li>
+<li><b>AI 앱(비공개 베타)</b> — 「플래닛의 거대한 세계 자료 보관소를 자연어로 물을
+  수 있게 하는 선구적인 도구 … 기술을 잘 모르는 사용자도 공간과 시간을 가로질러 자료를
+  찾고 복잡한 시계열 분석을 하고 … 분석 보고서까지 빠르고 규모 있게」.
+  ⚠ 「이른 시험 단계라 구체적인 숫자까지는 말씀드리지 않겠습니다」</li>
+<li><b>남다름의 근거를 일간 촬영으로 규정했음</b> —
+  「지구 관측 분야에서 적어도 상업적으로는 아무도 그런 일간 촬영을 하지 않습니다.
+  그것이 위성에 임무를 주지 않아도 관심 있는 모든 땅을 이미 덮는 … 이 모든 응용의
+  바탕입니다」</li>
+<li>「지구 영상 자료와 인공지능, 대형 언어 모형의 결합이 지구 영상 자료에 잠재된
+  가치를 새로운 방식으로 풀고 진입 문턱을 낮추고 있다는 것입니다」 ·
+  「더 나은 현실 세계 모형이 오늘 지상의 실제 응용, 곧 농업과 에너지, 보험 같은
+  것을 열어 줍니다」</li>
+<li><b>장기 구도</b> — 「장기적으로 민간과 상업 부문이 국방·정보보다 커질 것이라고
+  봅니다 … 상업과 민간에 수백억 달러 규모의 참여 가능 시장이 있다고 봅니다」.
+  ⚠ 다만 「당장의 집중으로는 국방·정보가 집중하기 가장 좋은 곳」</li>
+</ul>
+
+<h3>공공 사업의 투자 회수 · 브라질과 파나마</h3>
+<ul class="blt">
+<li><b>브라질</b>(2020년 9월 시작, 협력사 SCCON) —
+  등록 사용자 13만 3,000명 초과 · 기관 730곳 ·
+  「2026년 4월 기준으로 이 사업에 대한 정부의 5,900만 달러 투자가 벌금과 압류,
+  자산 동결에서 총 53억 달러로 추정되는 효과를 냈고, 아마존의 불법 벌채 면적을 2022년
+  1만 9,000제곱킬로미터 초과에서 2025년 7,500제곱킬로미터 미만으로 줄였습니다.
+  세 해 만에 60% 넘게 줄어든 것입니다」</li>
+<li><b>파나마 환경부</b> — 「전국 5만 헥타르 넘는 지역을 감시하며, 사후 감시에서
+  거의 실시간 모형으로 넘어갔고 화재와 벌채에 대한 대응 시간을 몇 주에서 며칠로
+  줄이는 데 성공」</li>
+<li><b>다른 민간 정부 수주</b> — 그리스(유럽우주국 통해, 2년 7자리) ·
+  체코 국가농업개입기금(2년 7자리, 농업 경영체 2만 5,000곳) ·
+  스코틀랜드 농업·농촌경제국(컴퓨타센터 협력)</li>
+</ul>
+
+<h3>질의응답 전 문항</h3>
+
+<div class="qa"><div class="q">Q1. (콜린 캔필드 · 캔터) <b>$30~40억 파이프라인</b> 에서 남은 기회를 정보 고객·해외·미국으로 나눠 순위를 매겨 달라.</div>
+<div class="a">(애슐리 존슨) ⚠ 「파이프라인의 구체적인 내용은 많이 말씀드리지 않겠습니다.
+  계속 튼튼하다고 말씀드리겠습니다」 ·
+  「독일 정부가 자금을 댄 기회를 계약했을 때 다음 로켓 발사에 첫 위성을 올려
+  드릴 수 있었습니다. 스웨덴과도 마찬가지」 ·
+  <b>「지역적으로 균형이 잡혀 있고」</b>.
+  (윌 마셜) 「계약 서명 넉 달 만에 그것을 내놓고 있습니다. 이 분야에서 전례가
+  없습니다. … 그래서 정부가 그런 해법을 찾아 플래닛에 옵니다」.</div></div>
+
+<div class="qa"><div class="q">Q1-1. (콜린 캔필드) <b>우주 데이터센터</b> — 구글과 칩 공급사 논의, 투자자가 봐야 할 공학적 이정표는.</div>
+<div class="a">(윌 마셜) 「칩 쪽에서는 모두 그들의 텐서처리장치 구조를 살려 우주에서
+  작동하는지 시험하는 것 … 위성 간 링크 … 전력을 위한 방열기」 ·
+  「열 해 안에 우주에서 하는 것이 지상보다 분명히 더 싸질 것입니다」 ·
+  「저희는 이미 빠른 컴퓨터, 곧 엔비디아 그래픽처리장치를 우주에 올렸습니다」.</div></div>
+
+<div class="qa"><div class="q">Q2. (에디슨 유 · 도이체방크) 앞으로 몇 해에 현실적인 <b>연산 밀도(톤당 킬로와트)</b> 는.</div>
+<div class="a">(윌 마셜) ⚠ 「이 단계에서 그런 기술 수치까지는 들어가지 않겠습니다. … 구글이
+  말하듯 이것은 지금으로서는 정말 문샷입니다」 ·
+  「많은 사람이 발사 비용에만 집중한다고 봅니다만, 사실은 칩의 효율과 크게 관련이
+  있습니다. 남는 에너지를 열로 내보내야 하기 때문에」 ·
+  「아주 복잡한 절충 공간이며, 플래닛이 정말 잘하는 것 하나가 그런 우주선 체계의
+  비용을 낮추는 좋은 시스템 공학입니다」.</div></div>
+
+<div class="qa"><div class="q">Q2-1. (에디슨 유) 최근 낸 <b>「행성 지능」 에세이</b> 가 앞으로 두세 해에 사업·산업에서 어떻게 나타나는지.</div>
+<div class="a">(윌 마셜) 「지구 영상 자료와 인공지능, 대형 언어 모형의 결합이 지구 영상
+  자료에 잠재된 가치를 새로운 방식으로 풀고 진입 문턱을 낮추고 있다는 것입니다.
+  … 우주 연산의 다음 단계 같은 것에 기대지 않습니다」 ·
+  「행성 차원의 감지가 우주에서 이루어지는 것은 자연스럽습니다 … 연산이 따라올
+  것이고, 그것이 모두 이 새로운 행성 지능 시대로 이어집니다」.</div></div>
+
+<div class="qa"><div class="q">Q3. (제프 밴 리 · 크레이그핼럼) <b>AI 앱 베타</b> 의 규모와 정식 출시 시점, 설득력 있는 쓰임은.</div>
+<div class="a">(윌 마셜) ⚠ 「이른 시험 단계라 구체적인 숫자까지는 말씀드리지 않겠습니다만,
+  베타 시험 집단이 있어서 어디에 가장 값진 쓰임이 있는지 찾고」 ·
+  「플래닛이 역사적으로 해법 간극을 마주해 왔다 … 원리적으로 저희 자료가 많은
+  질문에 답할 수 있는데 실제로는 어렵다」 ·
+  「지구 관측 분야에서 적어도 상업적으로는 아무도 그런 일간 촬영을 하지
+  않습니다」.</div></div>
+
+<div class="qa"><div class="q">Q3-1. (제프 밴 리) <b>2세대 펠리컨</b> 의 기술 시연 기간과 상업 배치 시점은.</div>
+<div class="a">(윌 마셜) ⚠ <b>「그것은 구체적으로 말씀드리지 않겠습니다」</b> ·
+  「30센티미터에 이르도록 조금 더 큰 망원경 … 엔비디아 칩과 함께 위성 간 통신 …
+  그 조합이 사진을 찍은 뒤 분석을 얻기까지 몇 시간이던 지연을 몇 분으로 … 해상도
+  개선보다 그것이 더 중요하다고 하겠습니다」.
+  (애슐리 존슨) 「저희 위성 함대 전반에서 부품을 많이 다시 쓴다는 점 … 그 덕에
+  하드웨어, 특히 우주에서 보통 보는 것보다 훨씬 빠른 속도로 되풀이할 수 있습니다」.</div></div>
+
+<div class="qa"><div class="q">Q4. (마이크 라티모어 · 노스랜드) <b>유럽</b> 이 여전히 가장 뜨거운 곳인지, 급함이 넓어지고 있는지.</div>
+<div class="a">(윌 마셜) 「아주 세계적이라고 하겠습니다 … 다만 유럽이 아마 가장 강한
+  영역입니다」 ·
+  「정치적 불확실성 때문에 수요가 생깁니다. 이 불확실함 속에서 사람들은 자기
+  주권 우주 능력, 자기 이웃의 위협에 대한 자기 정보 접근을 원하며, 저희는 그것을 비교적
+  빠르고 값싸게 제공할 수 있습니다」 ·
+  「베를린에 가장 앞선 펠리컨 우주선 제조 시설도 열고 있으며 제조 능력이 대략 두
+  배가 됩니다」.</div></div>
+
+<div class="qa"><div class="q">Q4-1. (마이크 라티모어) <b>상업 부문</b> 의 흐름 변화가 이어질 수 있는지, 일회성인지.</div>
+<div class="a">(윌 마셜) 「아주 이어질 수 있다고 봅니다 … 농업 협력사의 사업 모형에 저희
+  모형을 정말 맞추는 지점까지 돌려놓았다는 것입니다. 그들이 잘되면 저희도 잘됩니다」.
+  (애슐리 존슨) 「금융 서비스 부문에서도 글로벌 모니터링 서비스나 해양 상황
+  인식이 … 세계 공급망과 양상의 변화를 들여다보고 양상 변화가 어떤 경제 지표 변화나
+  시장 영향으로 이어질 수 있는지 이해하는 것을 정말 열어 줍니다」.</div></div>
+
+<div class="qa"><div class="q">Q5. (가비 크나펠먼 · 모건스탠리) <b>중동 영상 접근</b> 이 14일 지연에서 무기한 제한으로 바뀐 뒤 고객 행동 변화와 복원 시점은.</div>
+<div class="a">(윌 마셜) ⚠ 「분쟁이 있을 때 작전 보안 필요와 공공의 이익 사이에서 늘 균형을
+  잡아야 합니다」 ·
+  「저희 핵심 고객은 모두 그 지역에서 바로 접근을 계속하고 있습니다. 이것은
+  작전 보안 문제로 이어질 수 있는 공개에 대한 것」 ·
+  <b>「분쟁이 풀리면 그것을 되돌리려는 뜻입니다」</b> ·
+  ⚠ <b>언론 고객은 밀어 주는 방식으로 바뀌었음</b>. ⚠ <b>복원 시점표는 제시하지 않았음</b>.</div></div>
+
+<div class="qa"><div class="q">Q5-1. (가비 크나펠먼) 앞을 볼 때 <b>민간·상업 대 국방·정보</b> 의 크기와 성장을 어떻게 봐야 하는지.</div>
+<div class="a">(윌 마셜) 「장기적으로 민간과 상업 부문이 국방·정보보다 커질 것이라고 봅니다.
+  지금은 수요가 그토록 강하기 때문에 당연히 국방·정보에 기대고 있고, 그렇게 하는 것이
+  말이 됩니다」 ·
+  「상업과 민간에 수백억 달러 규모의 참여 가능 시장이 있다고 봅니다」.
+  (애슐리 존슨) 「아주 정교한 고객이어서 저희 해법을 더 튼튼하게 만들어 주는
+  피드백을 주고, 끝내는 훨씬 넓게 쓸 수 있게 해 준다고 봅니다」.</div></div>
+
+<div class="qa"><div class="q">Q6. (제러미 제이슨 · 씨티) <b>아울</b> 을 비롯한 핵심 사업의 다가오는 이정표와 시점은.</div>
+<div class="a">(윌 마셜) 「첫 기술 시연 우주선을 만들고 있고 올해 말로 잡혀 있습니다.
+  선캐처와 시너지가 많아서 같은 본체를 쓰고 있습니다 … 같은 본체, 다른 탑재체이며
+  타나거와 펠리컨에서 했던 것과 같습니다」.
+  ⚠ 「이른 시기입니다. 갱신할 것이 있으면 알려 드리겠습니다」.</div></div>
+
+<div class="qa"><div class="q">Q7. (트레버 월시 · 시티즌스) <b>주권 위성 경쟁</b> 이 늘고 있는지, 최소 거래 규모가 있는지.</div>
+<div class="a">(윌 마셜) 「경쟁 구도가 크게 바뀌었다고 보지 않습니다 … 저희 차별점은 … 검증된
+  이력과 인도 속도 … 여기에 비용 성능도 더하겠습니다. … 예전에 한 기를 발사하던
+  비용으로 열 기를 발사할 수도 있습니다」.
+  (애슐리 존슨) 「저희는 … 이 고객이 굴러가게 만들 수 있는 유일한 곳입니다 …
+  위성을 인도하는 데 최고 수준이라는 것만이 아니라, 위성 망과 능력, 일간 촬영, 그리고 그
+  위의 분석 해법이 있어서 첫날부터 가치를 준다는 점입니다」.
+  ⚠ <b>최소 거래 규모는 답하지 않았음</b>.</div></div>
+
+<div class="qa"><div class="q">Q8. (라이언 쿤츠 · 니덤) <b>매출총이익률 상방</b> 의 구성을 풀어 달라.</div>
+<div class="a">(애슐리 존슨) 「제가 가장 좋아하는 종류의 상방입니다. 영업 실적입니다.
+  … 저희는 자체 계획 목적상 영업 실행이 하반기에 실리는 것으로 잡는 편입니다」 ·
+  「여덟 자리 해외 거래 같은 것을 일찍 가져와 자료와 해법 매출을 만들면, 그것이
+  아주 마진 높은 상방이 됩니다」 ·
+  「자료를 제공하는 한계 비용이 비교적 낮으므로, 매출에서 상방을 내면 그것이
+  아래로 떨어지는 것이 보입니다」.</div></div>
+
+<div class="qa"><div class="q">Q9. (스티븐 바르하프티그 · 웨드부시) <b>자본 배분</b> 의 우선순위와 인수합병 기회는.</div>
+<div class="a">(애슐리 존슨) 「저희가 하는 투자는 성장과 시장 확보를 정말 앞세운다고
+  하겠습니다 … 40의 법칙 틀 … 이익을 내고 잉여현금흐름을 내는 좋은 사업을 굴리며,
+  규모가 커지면서 이익률과 잉여현금흐름률이 어떻게 넓어질 수 있는지 늘 살피는 균형」.
+  (윌 마셜) 「저희는 주로 실행에 집중하고 있고 필요한 것을 대부분 갖고 있습니다.
+  베드록 인수처럼 인공지능 기반 해법을 정말 좋게 높여 주는 것은 하겠습니다」.</div></div>
+
+<div class="qa"><div class="q">Q10. (그레그 펜디 · 클리어스트리트) 올해 후반 아울과 2027년 발사에서 <b>공급망이나 발사의 압박 지점</b> 이 있는지.</div>
+<div class="a">(윌 마셜) ⚠ 「발사가 예전보다 조금 더 경쟁적인 것을 보고 있습니다」
+  (로켓 40기, 발사체 10종 경험) ·
+  「새 참여자가 많이 들어오고 있습니다. … 발사 분야의 경쟁이 커지는 것에도
+  설레고 있습니다」 ·
+  「부품을 미리 사서 공급망 위험을 낮추는 것 … 그것이 저희가 수익성보다 성장에 더
+  집중하는 이유 가운데 하나」.
+  (애슐리 존슨) 「미리 많이 사서 더 나은 가격을 받으려고 설비투자를 늘렸습니다」.</div></div>
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>주권 위성 시장의 형성</b> <span class="to">· 갈림</span> — 「 계약을 받은 지 넉 달 만에 발사 … 사실상 저희만 그것을 할 수 있습니다 … 전통 항공우주 산업은 여러 해, 보통은 수십 년이 걸립니다 」. 스웨덴·독일이 자체 개발이 아니라 상용 위성 구매로 갔다는 점이 중요함 — 중견국의 정찰위성 조달 경로가 국책 개발 → 상용 구매로 갈리고 있음. ⚠ 국내 위성 산업이 국책 개발 중심</li>
+<li><b>우주 데이터센터 시점</b> <span class="to">· 참고</span> — 「 열 해 안에 우주에서 하는 것이 지상보다 분명히 더 싸질 것입니다 」. 병목을 발사비가 아니라 칩 효율과 방열로 규정했음 — 「 남는 에너지를 열로 내보내야 하기 때문에 칩 효율이 정말 중요한 몫 」. 즉 이 시장이 열리면 저전력 반도체와 열 관리가 핵심이며, 국내 반도체·소재에 먼 기회임. ⚠ 다만 회사</li>
+<li><b>위성에 실린 가속기</b> <span class="to">· 우호</span> — 「 저희는 이미 빠른 컴퓨터, 곧 엔비디아 그래픽처리장치를 우주에 올렸습니다 」 · 2세대 펠리컨에 엔비디아 칩 + 위성 간 통신으로 지연을 몇 시간 → 몇 분. 궤도 위 추론이 실제 제품 사양이 됐다는 뜻이며, 우주급 저전력 연산·메모리에 새 수요 갈래가 생김</li>
+<li><b>지정학 수요</b> <span class="to">· 우호</span> — 「 정치적 불확실성 때문에 수요가 생깁니다 … 사람들은 자기 주권 우주 능력, 자기 이웃의 위협에 대한 자기 정보 접근을 원하며 」 · 유럽·중동·아프리카 매출 +86%. 국내 방산의 유럽 수출과 같은 배경이며, 위성·정보 영역으로도 번지고 있음</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">⚠ <b>이 통화에 한국이 한 번도 언급되지 않았음</b> —
+다만 「주권 위성을 넉 달 만에」라는 사업 모형과 「우주 데이터센터 열 해」 판단이
+국내 우주·방산과 데이터센터 판단에 그대로 걸림</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th>방향</th><th class="rel">근거와 🔎 해석</th></tr></thead>
+<tbody>
+<tr class="hl"><td>주권 위성 시장의 형성</td><td><span class="badge b-amber">갈림</span></td>
+  <td class="rel">「계약을 받은 지 넉 달 만에 발사 … 사실상 저희만 그것을 할 수
+    있습니다 … 전통 항공우주 산업은 여러 해, 보통은 수십 년이 걸립니다」.
+    스웨덴·독일이 자체 개발이 아니라 상용 위성 구매로 갔다는 점이 중요함 —
+    중견국의 정찰위성 조달 경로가 국책 개발 → 상용 구매로 갈리고 있음.
+    ⚠ 국내 위성 산업이 국책 개발 중심이라면 이 흐름의 반대편임.
+    반대로 「비용 성능」을 무기로 수출 모형을 짤 여지도 열림</td></tr>
+<tr class="hl"><td>우주 데이터센터 시점</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「열 해 안에 우주에서 하는 것이 지상보다 분명히 더 싸질 것입니다」.
+    병목을 발사비가 아니라 칩 효율과 방열로 규정했음 —
+    「남는 에너지를 열로 내보내야 하기 때문에 칩 효율이 정말 중요한 몫」.
+    즉 이 시장이 열리면 저전력 반도체와 열 관리가 핵심이며,
+    국내 반도체·소재에 먼 기회임.
+    ⚠ 다만 회사 스스로 「문샷」이라고 했고 수치는 밝히지 않았음</td></tr>
+<tr class="hl"><td>위성에 실린 가속기</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">「저희는 이미 빠른 컴퓨터, 곧 엔비디아 그래픽처리장치를 우주에
+    올렸습니다」 ·
+    2세대 펠리컨에 엔비디아 칩 + 위성 간 통신으로 지연을 몇 시간 → 몇 분.
+    궤도 위 추론이 실제 제품 사양이 됐다는 뜻이며,
+    우주급 저전력 연산·메모리에 새 수요 갈래가 생김</td></tr>
+<tr><td>지정학 수요</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">「정치적 불확실성 때문에 수요가 생깁니다 … 사람들은 자기 주권 우주
+    능력, 자기 이웃의 위협에 대한 자기 정보 접근을 원하며」 ·
+    <b>유럽·중동·아프리카 매출 +86%</b>.
+    국내 방산의 유럽 수출과 같은 배경이며, 위성·정보 영역으로도 번지고 있음</td></tr>
+<tr><td>「투자 회수」의 실측</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">브라질 — 정부 투자 $5,900만 → 총효과 $53억 추정,
+    아마존 불법 벌채 3년 만에 60% 초과 감소 ·
+    <b>파나마 — 대응 시간 몇 주 → 며칠</b>.
+    공공 지리공간 사업의 투자 회수를 이 정도로 구체적으로 낸 사례가 드묾 —
+    국내 공공 위성 활용 사업의 예산 논거로 참고할 수 있음.
+    ⚠ 다만 협력사(SCCON) 제공 수치이며 독립 검증이 아님</td></tr>
+<tr><td>농업 사업 모형</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「농업 협력사의 사업 모형에 저희 모형을 정말 맞추는 지점까지
+    돌려놓았다 … 그들이 잘되면 저희도 잘됩니다」(존디어 사례).
+    자료 판매에서 성과 연동으로 옮겨 가는 것이며, 이 라운드의 성과 기반 가격과 같은 방향임</td></tr>
+<tr><td>⚠ 손익 구조</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">⚠ <b>회계 순손실이 영업손실보다 훨씬 큼</b>(1분기 −$1.389억 대 −$2,868만).
+    ⚠ 워런트 등 영업 밖 평가 항목으로 보이나 콜에서 설명하지 않았음.
+    국내 우주·방산 신생 기업을 볼 때도 회계 손익과 현금·백로그를 따로 봐야 함</td></tr>
+<tr><td>⚠ 한국 언급</td><td><span class="badge b-gray">언급 없음</span></td>
+  <td class="rel">⚠ <b>이 통화에 한국이 한 번도 나오지 않았음</b> —
+    지역별로도 <b>「아시아·태평양 +약 25%」</b>로만 묶였음.
+    ⑤ 는 사업 모형과 기술 판단을 국내에 옮겨 읽은 것임</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 국내에 가장 값진 것은 중견국이 정찰위성을 사는 방식이 바뀌었다는
+  사실임.
+  스웨덴과 독일이 국책 개발이 아니라 상용 구매 + 즉시 서비스로 갔고,
+  결정적 이유가 넉 달 대 수십 년이라는 속도였음.</div>
+<p class="note"><b>두 갈래로 걸림</b> —
+  ① <b>조달</b>: 국내 위성 조달도 속도와 비용을 잣대로 삼으면 상용 구매 비중이 커질 수 있음,
+  ② <b>기술</b>: 궤도 위 가속기가 이미 제품 사양이고 우주 데이터센터가 열 해 시야에
+  들어왔으므로, 저전력 연산과 열 관리가 새 수요 갈래가 됨.
+  ⚠ 다만 우주 데이터센터는 회사 스스로 「문샷」이라고 했고 연산 밀도 수치도 밝히지 않았으므로
+  시나리오로만 써야 함.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub"><b>연간 매출 안내를 상향</b> — <b>$4.25~4.41억(중간값 +약 41%)</b></p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q1</text><rect x="109" y="179.092" width="42" height="76.90799999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="174.092" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">66</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q2</text><rect x="241" y="170.856" width="42" height="85.144" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="165.856" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">73</text><text x="394" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q3</text><rect x="373" y="161.692" width="42" height="94.30799999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="156.692" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">81</text><text x="526" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q4</text><rect x="505" y="155.312" width="42" height="100.68799999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="150.312" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">87</text><text x="658" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27Q1</text><rect x="637" y="146.728" width="42" height="109.27199999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="141.728" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">94</text><text x="790" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY27Q2E</text><rect x="769" y="134.78" width="42" height="121.22" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="129.78" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">105</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="182.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="105.33333333333334" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="130,42.173333333333346 262,33.27999999999997 394,34.44 526,45.26666666666668 658,49.133333333333326 790,49.133333333333326" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="42.173333333333346" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="33.27999999999997" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="34.44" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="45.26666666666668" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="49.133333333333326" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="49.133333333333326" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 분기 매출(FY27Q2 는 안내 중간값), 선은 매출총이익률(우축)</p>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>항목</th><th>FY27 2분기</th><th>FY27 연간</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td><b>$1.02~1.07억</b><br>(중간값 +약 42%)</td>
+  <td><b>$4.25~4.41억</b><br>(중간값 +약 41%)</td>
+  <td class="rel"><b>연간 안내 상향</b> ·
+    「1분기 실적과 백로그가 훌륭한 가시성을 준다」</td></tr>
+<tr class="hl"><td>비회계 매출총이익률</td><td><b>52~55%</b></td><td><b>52~54%</b>(개선)</td>
+  <td class="rel">⚠ <b>2분기는 1분기(56%) 대비 소폭 하락</b> —
+    위성 서비스 실행 · 인공지능 협력 해법 구성 · <b>펠리컨 발사에 따른 감가상각 증가</b></td></tr>
+<tr class="hl"><td>조정 EBITDA</td><td><b>손익분기~$500만</b></td><td><b>손익분기~$1,000만</b>(유지)</td>
+  <td class="rel"><b>「연간 기준 EBITDA 흑자를 내겠다는 뜻」</b></td></tr>
+<tr><td>설비투자</td><td><b>$2,100~2,700만</b></td><td><b>$8,000~9,500만</b></td>
+  <td class="rel">1분기 $1,800만(안내 하단) · <b>차세대 위성 투자</b> ·
+    <b>샌프란시스코·베를린 제조 능력 확대</b></td></tr>
+<tr class="hl"><td>잉여현금흐름</td><td class="rel">—</td><td><b>연간 흑자 유지</b></td>
+  <td class="rel">⚠ <b>「분기마다 꽤 크게 달라질 수 있습니다」</b> — 1분기는 −$250만</td></tr>
+<tr><td>40의 법칙</td><td class="rel">—</td><td><b>연간 달성 목표</b></td>
+  <td class="rel"><b>세 분기 연속 달성 중</b></td></tr>
+<tr><td>제품 일정</td><td class="rel">—</td><td class="rel">—</td>
+  <td class="rel"><b>아울 첫 기술 시연 우주선 올해 말</b> ·
+    <b>펠리컨 11호(2세대 시연) 발사 대기</b> · <b>AI 앱 비공개 베타</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="judge">💡 <b>핵심 판단</b> — 이 안내의 핵심은 성장을 유지하면서 흑자 전환을 미루지 않겠다는
+  선택임.
+  매출 +41%에 조정 EBITDA 흑자와 잉여현금흐름 흑자를 동시에 잡았고,
+  그 잣대가 40의 법칙임.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>주권 위성 계약</b> — <b>스웨덴·독일에 이은 다음 나라가 나오는지</b>.</li>
+<li><b>2세대 펠리컨</b> — 기술 시연에서 몇 분 지연이 실측으로 확인되는지.</li>
+<li><b>백로그</b> — +72%가 유지되는지, 12개월 인식 비중이 올라가는지.</li>
+<li><b>민간 정부</b> — 보합에서 회복되는지(미 항공우주국 축소 상쇄 여부).</li>
+<li><b>AI 앱</b> — 비공개 베타에서 정식 출시로 가는지, 상업 매출에 기여하는지.</li>
+<li><b>선캐처·아울</b> — <b>올해 말 첫 기술 시연 우주선이 일정대로인지</b>.</li>
+<li><b>매출총이익률</b> — 52~54%가 바닥인지 — 위성 서비스 비중이 커지면 더 내려가는지.</li>
+<li>⚠ <b>중동</b> — <b>영상 제한이 되돌려지는지</b>.</li>
+<li>⚠ <b>순손실</b> — <b>영업 밖 항목의 성격이 공시되는지</b>.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-06-04 「플래닛랩스 PBC FY2027 1분기 실적 컨퍼런스콜」 전문.
+  윌 마셜 최고경영자 겸 이사회 의장 겸 공동창업자, <b>애슐리 존슨 최고재무책임자</b>,
+  <b>클레오 파머포로너 투자자관계 이사</b>. 애널리스트 9명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음.
+  <b>1월 결산</b> · 통화 <b>USD</b> · <b>FY2027 1분기 = 2026년 2~4월</b></li>
+<li><b>제약</b>: ① ⚠ <b>표는 회계기준, 본문 강조 수치는 비회계기준임</b> —
+  회사 발표 매출총이익률 56% 대 집계 53.5%.
+  ② ⚠ <b>회계 순손실이 영업손실보다 훨씬 큼</b> —
+  영업 밖 항목(워런트 평가 등으로 보임)의 성격을 콜에서 설명하지 않았음 — 「확인 불가」.
+  ③ ⚠ <b>파이프라인의 구체 내용을 밝히기를 거부했음</b> — 「계속 튼튼하다」만 제시했음.
+  ④ ⚠ AI 앱 베타의 참가자 수와 정식 출시 시점을 밝히지 않았음.
+  ⑤ ⚠ 우주 데이터센터의 연산 밀도 수치를 밝히지 않았음 — 「문샷」이라고만 했음.
+  ⑥ ⚠ 2세대 펠리컨의 기술 시연 기간과 상업 배치 시점을 밝히지 않았음.
+  ⑦ ⚠ <b>주권 위성의 최소 거래 규모를 밝히지 않았음</b>.
+  ⑧ ⚠ 여덟 자리 해외 국방·정보 계약의 고객과 금액을 밝히지 않았음.
+  ⑨ ⚠ 중동 영상 제한의 복원 시점표를 제시하지 않았음.
+  ⑩ ⚠ 브라질 투자 회수 수치는 협력사(SCCON) 제공이며 독립 검증이 아님.
+  ⑪ ⚠ 백로그에 편의에 따른 해지 조항이 들어간 계약이 포함됨 —
+  잔여 이행 의무($8.16억)와 백로그($9.06억)의 차이가 그것임.
+  ⑫ <b>컨센서스 수치를 확보하지 못했음</b>.
+  ⑬ ⚠ <b>이 통화에 한국이 한 번도 나오지 않았음</b> —
+  ⑤ 는 사업 모형과 기술 판단을 국내에 옮겨 읽은 것임</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 플래닛랩스 2027 회계연도 1분기 컨퍼런스콜 — 2026년 6월 4일</p>
+<p>사회자: 함께해 주셔서 고맙습니다. 플래닛랩스 PBC 2027 회계연도 1분기 실적 통화에 오신 것을 환영합니다. 오늘 준비된 말씀 뒤에 질의응답을 진행합니다. 질문하실 분은 별표와 1을 눌러 손을 들어 주십시오. 투자자관계 이사 클레오 파머포로너 님께 넘기겠습니다.</p>
+<p>클레오 파머포로너: 고맙습니다. 안녕하십니까. 플래닛의 2027 회계연도 1분기 실적 통화에 오신 것을 환영합니다. 결과를 정리하고 현재 전망을 다룰 윌 마셜과 애슐리 존슨이 함께합니다. 오늘 통화의 실적 보도자료와 실적 갱신 발표 자료를 참고해 주시기 바라며, 투자자관계 웹사이트에서 보실 수 있습니다.</p>
+<p>시작하기 전에, 저희가 앞으로의 사건이나 재무 전망과 관련한 미래 예측 진술을 하게 된다는 점을 다시 말씀드립니다. 이 진술은 경영진의 현재 전망과 계획, 추정, 기대에 근거합니다. 그런 정보가 들어 있다고 해서 앞으로의 계획과 추정, 기대가 이루어진다고 플래닛이 보장하는 것으로 보아서는 안 됩니다. 이 진술은 증권거래위원회 제출 서류에 자세히 밝힌 여러 위험과 불확실성, 가정에 노출되어 있습니다. 실제 결과나 성과가 이 진술이 가리키는 것과 크게 다를 수 있습니다. 진술이 이루어진 날 뒤의 사건이나 상황을 반영해 이 진술을 갱신할 책임은 지지 않습니다.</p>
+<p>이 통화에서 과거와 앞으로의 비회계기준 재무 지표도 다룹니다. 저희는 재무·운영 의사결정과 기간 간 비교를 위해 이 지표를 씁니다. 이 지표가 운영 결과에 대한 쓸모 있는 정보를 주고 과거 재무 실적과 앞으로의 전망에 대한 전반적인 이해를 높이며, 경영진이 쓰는 핵심 지표에 대한 투명함을 준다고 봅니다. 비회계기준 재무 지표에 대한 자세한 내용은 오늘 낸 보도자료의 대조표를 봐 주십시오.</p>
+<p>또 이 통화 내내 경영진이 쓰고 업계 경쟁사도 흔히 쓰는 여러 핵심 성과 지표를 드립니다. 이 지표는 보도자료와 실적 갱신 발표 자료에 더 자세히 다뤄져 있습니다.</p>
+<p>이제 플래닛의 최고경영자이자 이사회 의장이며 공동창업자인 윌 마셜에게 넘기겠습니다.</p>
+<p>윌 마셜: 클레오, 고맙습니다. 오늘 함께해 주신 모든 분을 환영합니다.</p>
+<p>플래닛은 또 한 번 훌륭한 분기를 냈고, 사상 최고 매출을 냈으며 어느 해외 고객과 여덟 자리 규모 계약을 맺었습니다. 또 펠리컨 위성 세 기를 성공적으로 더 발사했고, 그 가운데 하나는 스웨덴을 위한 것으로 계약 서명 뒤 넉 달 만에 그 나라 최초의 주권 정찰위성이 되었습니다.</p>
+<p>결과를 짧게 정리하면, 사상 최고인 9,400만 달러 매출을 냈고 전년 대비 약 42% 성장입니다. 이번 분기 비회계기준 매출총이익률은 56%였습니다. 세 분기 연속으로 40의 법칙, 곧 매출 성장률에 조정 EBITDA 마진을 더한 값을 이뤘습니다. 기말 백로그는 약 9억 600만 달러로 전년 대비 약 72% 성장에 해당합니다.</p>
+<p>국방·정보는 지정학 배경이 받치는 저희 강점 영역으로 계속 남아 있습니다. 1분기 국방·정보 매출이 전년 대비 65% 넘게 자랐고, 자료 구독 해법과 위성 서비스의 강한 실적이 이끌었습니다.</p>
+<p>미국 정부와의 최근 수주를 몇 가지 짚겠습니다. 태평양 전역의 주요 관심 지역에 대한 선박 탐지와 감시로 미 해군에서 여섯 달 750만 달러 계약 갱신을 받았습니다. 오늘 알린 대로 미 국가지리정보국은 해양 작전·정찰용 고급 분석을 위한 루노 B 계약 아래 해양 감시로 플래닛에 2,190만 달러 1년 연장을 주었습니다. 또 위기 대응을 받치는 글로벌 모니터링 서비스로 국가지리정보국에서 새 수주를 받았습니다.</p>
+<p>이 수주는 상업 인공지능 기반 지리공간 정보를 국가 안보 구조에 넣겠다는 미국 정부의 다짐을 다시 보여 줍니다. 또 복잡한 무대에서 핵심 의사결정을 앞당길 지속 감시를 찾는 고객에게 저희가 꼭 필요한 협력자라는 자리를 뒷받침합니다.</p>
+<p>앞서 말씀드린 지정학이 이끄는 해외 정부 수요도 계속 튼튼합니다. 여러 나라가 우주에 대한 주권적 접근을 확보하고, 자기 지역의 위협을 이해하고, 국방 능력을 현대화하고, 전략적 우위를 지켜야 한다는 급한 필요를 밝히고 있습니다.</p>
+<p>예를 들어 어느 해외 국방·정보 고객과 새 전용 용량 계약을 맺었습니다. 이 여덟 자리 1년 계약으로 고객은 궤도에 있는 저희 위성의 전용 용량에 곧바로 접근하고, 펠리컨과 스카이샛, 플래닛스코프 위성군에 걸쳐 통합된 고급 분석 해법도 쓰게 됩니다.</p>
+<p>또 앞서 알린 위성 서비스 계약 실행에서도 훌륭한 진척을 내고 있습니다. 두드러진 예 하나를 들면, 지난달 스웨덴 국군을 위한 첫 펠리컨을 성공적으로 발사했습니다. 결정적으로 계약을 받은 지 넉 달 만에 발사가 이루어졌습니다. 스웨덴 대표단이 밴덴버그의 발사를 참관했습니다. 그들은 스웨덴 사상 최초의 주권 정찰위성을 올리는 것에 대한 설렘과 국가적 자부심을 나타냈습니다. 그들을 위해 그것을 해냈다는 것이 대단히 자랑스럽고, 길고 결실 있는 협력이 되기를 기대합니다.</p>
+<p>저희는 해외 고객 전반에서 실행과 인도에 계속 집중하고 있습니다. 즉각적인 전용 용량이든 빠른 궤도 진입이든, 고객을 빠르게 끌어올리고 가장 급한 필요를 다루는 능력이 계속 저희의 핵심 차별점이라고 봅니다.</p>
+<p>민간 정부 부문으로 넘어가면, 1분기 매출이 전년 대비 거의 보합이었고 주로 미 항공우주국과의 계약 축소 때문입니다. 그 역풍에도 유럽 고객에서 강한 흐름을 보았습니다.</p>
+<p>최근 주요 내용을 몇 가지 나누면, 그리스 정부의 국가 위성 우주 사업을 받치는 2년 일곱 자리 계약을 받았습니다. 유럽우주국을 통해 그리스 디지털행정부와 그리스우주센터를 대신해 서명한 이 계약은 과거 변화 분석과 추세 탐지, 핵심 사건 중 신속 대응, 그리고 국가 감시 작업 흐름에 위성 자료를 넣는 것을 받칩니다.</p>
+<p>체코 국가농업개입기금에 위성 영상과 인공지능 기반 분석을 제공하는 2년 일곱 자리 계약도 따냈습니다. 이 계약은 체코 전역 약 2만 5,000곳의 농업 경영체를 대상으로 하는 전국 농업 지급·감시 체계를 받칩니다.</p>
+<p>끝으로, 4분기 말에 마무리된 일곱 자리 수주에 이어 협력사 컴퓨타센터와 함께 스코틀랜드 농업·농촌경제국을 받아들였습니다. 플래닛스코프 자료와 고급 분석으로 농업 개혁 로드맵을 받칩니다. 플래닛의 깊은 자료 보관소와 인공지능 분석이 지속 가능한 식량 생산과 생물다양성, 순배출 제로에 집중하는 농민에게 보상함으로써 그 나라의 농업 전환을 도울 것입니다.</p>
+<p>상업 부문으로 넘어가면 매출이 전년 대비 20% 넘게 자랐고, 더 큰 기회를 따내고 넓히며 인공지능 기반 해법을 살리는 데 대한 저희 팀의 집중을 보여 줍니다. 농업 부문에서 긍정적인 흐름을 보았으며, 수확량을 높이고 비용을 줄이는 데 집중하는 고객의 사업 모형에 저희 모형을 맞춘 변화가 반영되었습니다. 에너지 부문에서 해양 상황 인식 해법을 처음 팔기도 했습니다.</p>
+<p>상업 부문의 구체적인 수주를 몇 가지 짚으면, 4월에 플래닛은 2025년 존디어 공급사 지속가능성상을 받았습니다. 이 상은 차세대 정밀 농업 기술을 돌리는 저희 자료의 값어치를 짚었고, 존디어의 농장 효율과 긍정적인 환경 영향을 높이는 데 도움이 되었습니다.</p>
+<p>고객 나베 애널리틱스를 갱신했습니다. 2022년부터 저희는 나베와 함께 토양 수분과 생물량 대리지표 같은 저희 행성 변수를 그들의 자료 융합 틀에 넣어 왔습니다. 나베의 제품은 농민과 그들이 믿는 자문가에게 밭의 모든 요소, 물 수지, 파종과 관개 결정 위험, 운영의 지속가능성 영향을 다루는 거의 실시간 흐름을 줍니다.</p>
+<p>최근 워치듀티를 새 고객으로 맞았습니다. 워치듀티는 실시간 산불 추적과 지도화, 긴급 경보를 제공하는 비영리 공공안전 플랫폼이며, 특히 미국의 외딴 지역에서 위성 영상이 무선 통신과 현장 보고의 핵심 빈틈을 메웁니다. 워치듀티는 에너지 부문의 공동 등대 고객을 위해 저희 영상과 자료를 플랫폼에 넣기 시작했습니다.</p>
+<p>끝으로 베이조스 어스 펀드의 지원을 받아, 플래닛의 열대림 관측소 사업이 환경·연구 기관 15곳에 12개월치 월간 모자이크와 플래닛스코프 자료를 제공하고 있습니다. 이 넓은 지역 감시 제품은 아마존 생물군계 전반의 변화를 좇는 데 쓰이며, 그 기관이 열대림 손실을 멈추고 되돌리도록 힘을 줍니다.</p>
+<p>제품 갱신으로 넘어가겠습니다.</p>
+<p>먼저 올해 핵심 집중 영역 가운데 하나인 인공지능입니다. 최근 새 AI 앱의 비공개 베타 시험 단계에 고객 조기 접근을 시작했습니다. 플래닛의 거대한 세계 자료 보관소를 자연어로 물을 수 있게 하는 선구적인 도구입니다. 플래닛의 날마다 쌓이는 자료를 살리고 대형 언어 모형을 넣어, 기술을 잘 모르는 사용자도 공간과 시간을 가로질러 자료를 찾고 복잡한 시계열 분석을 하고 답을 만들며, 자동 통찰과 분석 보고서까지 빠르고 규모 있게 낼 수 있게 돕습니다.</p>
+<p>앱은 아직 이른 시험 단계입니다만, 저희 사업을 새 시장으로 넓히는 것을 앞당길 수 있다는 점에 설레고 있습니다. 전문가가 아닌 새 사용자가 전에는 답할 수 없던 세상에 대한 질문에 답하도록 진입 문턱을 크게 낮출 잠재력이 있고, 맞춤 해법을 만들 바탕도 줍니다.</p>
+<p>또 슈퍼레스라는 새 기능을 내놓았습니다. 플래닛스코프 자료의 해상도를 2미터급 시각 제품으로 높이는 인공지능 기반 기술이며, 사람이 고리 안에 있는 분석에 속도와 빈도를 갖춘 선명함을 줍니다.</p>
+<p>저희는 자료 제품을 계속 최고 수준으로 개선해 고객에게 더 나은 결과를 내고 있습니다. 지난해에는 선명화 기술로 날마다 하는 촬영의 해상도를 3.7미터에서 3미터급으로 높였습니다. 올해는 슈퍼레스를 내놓았고, 앞서 알린 대로 계획 중인 아울 위성군은 저희 일간 감시 자료를 1미터급 제품으로 올리도록 설계될 것입니다.</p>
+<p>최근 협력사 카본 매퍼, 미 항공우주국 제트추진연구소와 함께 타나거 위성의 단파적외선 전용 판본을 설계하기로 합의했다고 알렸습니다. 이 설계는 관측 폭을 약 다섯 배 넓혀 한 번에 더 넓은 영역을 담을 수 있게 합니다. 이 새 위성은 대기 가스 탐지를 높이고 산불 연료 감시 같은 상업적 쓰임을 받쳐 기존 타나거 임무를 앞당기고 그 위에 쌓는 것을 겨냥합니다.</p>
+<p>이번 주 초에 플래닛은 펠리컨 11호 위성이 스페이스X 의 다가오는 트랜스포터 17 임무에 실려 발사되기에 앞서 캘리포니아 밴덴버그 우주군 기지로 실려 갔다고 알렸습니다. 이 기술 시연은 2세대 펠리컨 위성의 첫 사례이며, 30센티미터급 영상까지 나아갈 것으로 봅니다.</p>
+<p>정리하면, 이번 분기에 강한 매출 성장과 세 분기 연속 40의 법칙을 냈습니다. 국방·정보의 강한 실적은 복잡한 지정학 환경에서 저희 자료의 필수적 성격을 보여 줍니다. 펠리컨 세 기를 더 발사했고 그 가운데 스웨덴을 위한 첫 위성이 있습니다. 첫 2세대 펠리컨 기술 시연을 비롯해 앞으로도 발사가 여럿 대기하고 있습니다. 끝으로 인공지능 투자가 플래닛을 업계 맨 앞에 놓아, 행성 규모의 통찰을 그 어느 때보다 많은 사용자가 쓰고 실행할 수 있게 합니다.</p>
+<p>재무를 다룰 애슐리에게 넘기겠습니다.</p>
+<p>애슐리 존슨: 윌, 고맙습니다. 올해는 정말 강하게 출발했고 사업 전반의 가속을 보는 것이 설렙니다.</p>
+<p>재무로 들어가기 전에 최근 파나마에서 열린 고객 행사 「플래닛 온 더 로드」 출장을 잠깐 돌아보고 싶습니다.</p>
+<p>저희의 가장 영향력 있는 사업 하나로 시작하지 않을 수 없습니다. 오랜 협력사 SCCON, 그리고 브라질 정부와 함께 불법 벌채와 싸워 온 일입니다. 이 사업은 2020년 9월에 시작해 등록 사용자 13만 3,000명 넘게, 기관 730곳을 받치는 규모로 자랐습니다.</p>
+<p>SCCON 이 준 갱신 수치에 따르면 2026년 4월 기준으로 이 사업에 대한 정부의 5,900만 달러 투자가 벌금과 압류, 자산 동결에서 총 53억 달러로 추정되는 효과를 냈고, 아마존의 불법 벌채 면적을 2022년 1만 9,000제곱킬로미터 초과에서 2025년 7,500제곱킬로미터 미만으로 줄였습니다. 세 해 만에 60% 넘게 줄어든 것입니다.</p>
+<p>행사에서 저희는 다리엔 갭을 지키는 선구적인 활동으로 파나마 환경부에 플래닛 사회영향상을 드렸습니다. 플래닛의 능동적 조기 경보 체계를 써서 이 부처는 이제 전국 5만 헥타르 넘는 지역을 감시하며, 사후 감시에서 거의 실시간 모형으로 넘어갔고 화재와 벌채에 대한 대응 시간을 몇 주에서 며칠로 줄이는 데 성공했습니다.</p>
+<p>전체적으로 아주 성공적인 행사였고, 민간 정부부터 금융, 물류, 항공, 교육·연구에 이르는 산업에서 150명 넘게 참석했습니다. 참석자는 20개국에서 왔고, 저희 자료로 지구의 가장 급한 과제를 푸는 고객·협력사와 직접 이어지는 훌륭한 기회였습니다.</p>
+<p>재무 결과로 넘어가겠습니다.</p>
+<p>1분기 매출은 사상 최고인 9,400만 달러로 전년 대비 약 42% 성장입니다. 이번 분기의 초과 달성은 주로 새 수주가 이끌었습니다. 1분기에 국방·정보 부문 매출이 전년 대비 65% 넘게 자랐습니다. 상업 부문은 전년 대비 20% 넘게 올랐고, 민간 정부 매출은 거의 보합이었습니다.</p>
+<p>지역별 매출을 보면 성장이 계속 세계에 고르게 퍼져 있습니다. 이번 분기에 매출 성장은 아시아·태평양과 북미에서 전년 대비 약 25%, 유럽·중동·아프리카에서 86%, 중남미에서 7%였습니다.</p>
+<p>연간 계약가치 지표로 넘어가기 전에, 저희 지표에서 위성 서비스는 빠져 있음을 다시 말씀드립니다. 재무 보고 목적상 위성 서비스는 주권 위성 소유와 직접 접근 서비스, 관리형 운영으로 정의합니다. 전용 용량 계약은 플래닛이 가진 위성과 기반으로 제공되고 매출이 기간에 걸쳐 인식되므로 연간 계약가치 지표에 들어갑니다.</p>
+<p>반복 연간 계약가치가 기말 연간 계약가치 사업의 99%였으며, 일회성 전문 서비스나 엔지니어링 서비스가 아니라 구독 자료 계약과 해법을 파는 데 계속 집중하고 있음을 보여 줍니다. 기말 연간 계약가치 사업의 약 92%가 연간 또는 다년 계약입니다. 1분기 말 순달러유지율은 113%였고 되찾은 고객을 포함하면 114%였습니다.</p>
+<p>1분기 비회계기준 매출총이익률은 56%로 2026 회계연도 1분기의 59%와 견줍니다. 위성 서비스 계약과 새 위성 발사, 인공지능 기반 협력 해법을 받치는 투자를 보여 줍니다. 매출총이익률은 강한 수주와 이번 분기 매출 구성 덕에 예상보다 좋았습니다.</p>
+<p>1분기 조정 EBITDA 손실은 100만 달러였고, 매출 초과 달성이 대부분 아래로 떨어지면서 예상보다 좋았습니다.</p>
+<p>자본화한 소프트웨어 개발을 포함한 1분기 설비투자는 약 1,800만 달러였습니다. 조달 시점 때문에 안내 범위의 아래쪽이었습니다. 시장 수요에 기대고 샌프란시스코와 베를린의 제조 능력을 키우며 차세대 함대를 지으면서 앞으로 분기에는 설비투자가 늘 것으로 봅니다.</p>
+<p>재무상태표로 넘어가면, 현금과 현금성 자산, 단기 투자 약 7억 3,100만 달러로 분기를 마쳤고 전년 대비 5억 달러 넘게 늘었습니다. 전환사채 발행과 최근 12개월 잉여현금흐름 흑자, 그리고 공모 워런트 행사에서 나온 약 1억 800만 달러가 이끌었습니다.</p>
+<p>이번 분기에 영업활동에서 순현금 약 1,500만 달러를 만들었고 잉여현금흐름은 마이너스 250만 달러였습니다.</p>
+<p>1분기 말 잔여 이행 의무는 약 8억 1,600만 달러로 전년 대비 80% 넘게 올랐으며, 그 가운데 약 35%가 앞으로 12개월, 66%가 앞으로 24개월에 해당합니다. 편의에 따른 해지 조항이 들어간 계약까지 포함한 백로그는 약 9억 600만 달러로 전년 대비 약 72% 오른 것으로 봅니다. 백로그의 약 40%가 앞으로 12개월, 69%가 앞으로 24개월에 해당합니다.</p>
+<p>이제 2분기와 2027 회계연도 연간 전망으로 넘어가겠습니다.</p>
+<p>2분기 매출은 1억 200만에서 1억 700만 달러로 보며, 중간값 기준 전년 대비 약 42% 성장에 해당하고 강한 수주 성장과 백로그 인도가 이끕니다. 이번 분기 비회계기준 매출총이익률은 52에서 55%로 보며, 위성 서비스 실행과 인공지능 기반 협력 해법이 들어간 거래 구성, 그리고 최근 펠리컨 발사에 따른 감가상각 증가로 1분기 대비 소폭 낮아집니다. 2분기 조정 EBITDA은 손익분기에서 500만 달러 사이로 보며, 이어지는 성장을 밀기 위한 투자를 반영합니다. 이번 분기 설비투자는 약 2,100만에서 2,700만 달러로 잡고 있습니다.</p>
+<p>2027 회계연도 연간으로는 매출 기대를 4억 2,500만에서 4억 4,100만 달러로 올리며, 중간값 기준 약 41% 성장에 해당합니다. 1분기 실적과 백로그가 매출 전망에 훌륭한 가시성을 준다고 봅니다. 이 가시성 덕에 올해 성장 기대를 굳힐 수 있고, 앞으로 몇 해 동안 높은 성장을 이어 갈 계획에 투자할 자신도 생깁니다.</p>
+<p>연간 비회계기준 매출총이익률은 52에서 54%로 보며 이전 기대보다 낫습니다. 성장 투자의 회수가 실현되면서 앞으로 몇 해에 걸쳐 마진이 넓어질 것으로 봅니다.</p>
+<p>2027 회계연도 조정 EBITDA은 손익분기에서 1,000만 달러 사이로 보던 이전 기대를 그대로 둡니다. 우주 시스템 능력과 인공지능 기반 해법, 세계 영업·마케팅 조직에 계속 투자하면서도 연간 기준 EBITDA 흑자를 내겠다는 뜻을 담고 있습니다. 또 이번 회계연도에 40의 법칙을 내는 것도 목표로 합니다.</p>
+<p>연간 설비투자는 약 8,000만에서 9,500만 달러로 잡고 있으며, 빨라지는 시장 수요를 맞추기 위한 차세대 위성 투자를 반영합니다. 설비투자 인식은 조달과 발사, 부동산 구축의 시점에 따라 분기마다 달라질 수 있습니다.</p>
+<p>이 운영·자본 지출에도 2027 회계연도에 연간 기준 잉여현금흐름 흑자를 낼 것으로 봅니다. 다시 말씀드리면 잉여현금흐름은 현금 수금과 조달 지출 시점에 따라 분기마다 꽤 크게 달라질 수 있습니다만, 저희 집중은 자료 해법과 위성 서비스에서 나오는 매출의 효율적인 성장으로 지속 가능한 연간 잉여현금흐름을 내는 데 있습니다.</p>
+<p>마무리하면, 이 놀라운 한 해의 출발은 영향력 큰 지리공간 자료와 주권 우주 능력에 대한 커지는 세계 수요를 보여 줍니다. 사상 최고 1분기 매출과 42% 매출 성장률로 저희는 사업을 키우고 시장을 넓히는 능력을 보여 주고 있으며, 40의 법칙 실적과 올린 연간 안내가 재무 절제를 지키고 있음을 보여 줍니다.</p>
+<p>브라질에서 스웨덴까지, 그리고 세계 곳곳에서 저희 일이 고객과 저희 모두에게 손에 잡히는 투자 회수를 내고 있습니다. 차세대 위성과 선구적인 지리공간 인공지능 해법을 위한 전략적 투자 주기에 들어가면서도, 날마다 벌어지는 세계의 변화를 실행 가능한 정보로 바꾸겠다는 다짐을 굳게 지키겠습니다.</p>
+<p>저희는 오래가는 매출 성장과 지속 가능한 연간 잉여현금흐름을 내는 한 해를 보낼 좋은 자리에 있으며, 변하는 세상에 없어서는 안 될 자료 층으로 흐름을 쌓고 있습니다.</p>
+<p>윌과 저는 세계 플래닛 팀의 훌륭한 실적과 끊임없는 혁신에 다시 한번 놀랐습니다. 해 주시는 모든 일에 감사드립니다.</p>
+<p>사회자, 저희 말씀은 여기까지입니다. 이제 질문을 받겠습니다.</p>
+<p>사회자: 고맙습니다. 이제 질의응답을 시작합니다. 질문 하나와 후속 하나로 제한해 주십시오. 첫 질문은 캔터의 콜린 캔필드 님입니다.</p>
+<p>콜린 캔필드: 질문 고맙습니다. 남은 기회에 대해 말씀해 주시겠습니까. 9월 인베스터 데이 자료의 대략 30억에서 40억 달러 파이프라인 맥락에서요. 정보 고객 사이에서 남은 기회의 순위를 매기고 해외와 미국으로 나눠 주실 수 있습니까. 가까운 시일의 기회가 그 안에서 어떻게 나뉘는지 짚어 주시면 좋겠습니다. 고맙습니다.</p>
+<p>윌 마셜: 애슐리, 답해 주시겠습니까.</p>
+<p>애슐리 존슨: 콜린, 당연히 파이프라인의 구체적인 내용은 많이 말씀드리지 않겠습니다. 계속 튼튼하다고 말씀드리겠습니다. 지난 분기에 애널리스트 데이 이후 늘었다고 갱신해 드렸습니다.</p>
+<p>이미 갖고 있는 증거만으로도 저희는 아주 좋은 자리에 있습니다. 기억하시겠지만 지난여름 독일 정부가 자금을 댄 기회를 계약했을 때 저희는 다음 로켓 발사에 첫 위성을 올려 드릴 수 있었습니다. 스웨덴과도 마찬가지로 그 계약의 첫 위성이 가장 최근의 펠리컨 세 기 발사에 올라갔다고 방금 알렸습니다.</p>
+<p>저희는 훌륭한 해법을 갖고 있다는 점에서 아주 좋은 자리에 있습니다. 이 고객을 저희 자료와 인공지능 기반 해법으로 아주 빠르게 굴러가게 하면서, 동시에 생산 라인으로 빠르게 밀어 첫 주권 위성을 궤도에 올릴 수 있습니다. 강한 파이프라인이 계속 아주 건강합니다. 지역적으로 균형이 잡혀 있고 플래닛이 좋은 자리에 있다고 봅니다. 윌, 덧붙일 것이 있습니까.</p>
+<p>윌 마셜: 여기서 정말 튼튼한 수요를 보고 있다는 것뿐입니다. 지난번에 규모와 거래 수 양쪽에서 적어도 질적으로 늘었다고 말씀드렸습니다.</p>
+<p>애슐리가 짚은 대로 저희는 정말 빠르게 실행할 수 있습니다. 나라들이 그것을 아주 좋아합니다. 궤도에 있는 저희 위성에서 자료와 인공지능 기반 해법을 곧바로 얻고, 주권 위성을 우주에 빠르게 올릴 수 있습니다.</p>
+<p>스웨덴 사례를 다시 짚고 싶습니다. 저희 위성에서 곧바로 자료 서비스를 받았고, 그다음 넉 달 안에 첫 주권 위성이 궤도에 올랐습니다. 사실상 저희만 그것을 할 수 있습니다. 정말 들어 본 적 없는 일입니다. 전통 항공우주 산업은 그런 능력을 갖추는 데 여러 해, 보통은 수십 년이 걸립니다. 여기서 저희는 계약 서명 넉 달 만에 그것을 내놓고 있습니다. 이 분야에서 전례가 없습니다. 저희 차별점을 말해 주며, 그래서 정부가 그런 해법을 찾아 플래닛에 옵니다.</p>
+<p>콜린 캔필드: 좋습니다. 데이터센터로 넘어가서, 여러분과 구글이 칩 공급사와 나누고 있는 초기 논의를 짚어 주시고, 플래닛이 궤도 연산으로 올라서는 데 투자자가 봐야 할 핵심 공학적 이정표가 무엇인지 말씀해 주시겠습니까.</p>
+<p>윌 마셜: 아주 설레는 영역입니다. 구글과 하고 있는 것은 초기 기술 시연이며, 칩 쪽에서는 모두 그들의 텐서처리장치 구조를 살려 우주에서 작동하는지 시험하는 것입니다. 그것이 질문 가운데 하나인데 저는 그쪽은 꽤 자신이 있습니다.</p>
+<p>위성 간 링크 같은 것도 시험하고 있습니다. 이런 위성을 편대 비행으로 함께 돌릴 것이기 때문입니다. 전력을 위한 방열기 같은 다른 기술도 있습니다. 여기서 저희가 조금 더 개발해야 할 핵심 기술 가운데 하나입니다.</p>
+<p>조금 물러서서 말씀드리면, 이것이 재무적으로도 공학적으로도 말이 될 것이라는 점이 제게는 아주 분명합니다. 열 해 안에 우주에서 하는 것이 지상보다 분명히 더 싸질 것입니다. 지금부터 그때까지 얼마나 빨리 할 수 있는지는 이 초기 기술 시연에서 다룰 공학적 질문에 달려 있다고 봅니다.</p>
+<p>다시 말씀드리지만 이른 시기입니다. 아주 설레는 분야이고 여러 참여자가 들어오는 것이 보입니다. 저희는 전에 수백 기의 위성을 다뤄 온 역사 때문에 플래닛이 좋은 자리에 있다고 봅니다. 그것을 해낸 몇 안 되는 참여자입니다. 저희는 이미 빠른 컴퓨터, 곧 엔비디아 그래픽처리장치를 우주에 올렸습니다. 아시다시피 인공지능으로 이미 많은 것을 하고 있습니다. 이 분야에 좋은 자리에 있습니다.</p>
+<p>콜린 캔필드: 훌륭합니다. 고맙습니다.</p>
+<p>애슐리 존슨: 고맙습니다.</p>
+<p>사회자: 다음 질문은 도이체방크의 에디슨 유 님입니다.</p>
+<p>에디슨 유: 고맙습니다. 먼저 전체 데이터센터에 대해 이어서 여쭙겠습니다. 초기 공학 작업에서 앞으로 몇 해에 현실적인 연산 밀도가 어느 정도라고 보십니까. 톤당 킬로와트 같은 틀이 나오고 있는데 어떻게 보십니까. 80이나 100 같은 것이 현실적입니까. 일단 여기까지 여쭙겠습니다.</p>
+<p>윌 마셜: 에디슨, 질문 고맙습니다. 이 단계에서 그런 기술 수치까지는 들어가지 않겠습니다. 구글이 말하듯 이것은 지금으로서는 정말 문샷입니다. 우주에서 능력을 되풀이해 다듬어 가는 일이 될 것입니다.</p>
+<p>다만 연산과 방열기, 그리고 모든 위성 사이의 연결, 그리고 위성 하나에 실린 여러 컴퓨터 사이의 연결과 관련해 서로 얽힌 과제가 여럿 있다는 점은 짚겠습니다. 그 복잡한 절충 공간에서 많은 사람이 발사 비용에만 집중한다고 봅니다만, 사실은 칩의 효율과 크게 관련이 있습니다. 남는 에너지를 열로 내보내야 하기 때문에 칩 효율이 정말 중요한 몫을 하고, 그것을 함께 잇는 네트워킹과 모든 것을 최적화하는 펌웨어도 그렇습니다. 아주 복잡한 절충 공간이며, 플래닛이 정말 잘하는 것 하나가 그런 것이고, 그런 우주선 체계의 비용을 낮추는 좋은 시스템 공학입니다. 다시 말씀드리지만 이른 시기이고, 그런 문제를 다루고 있습니다.</p>
+<p>에디슨 유: 알겠습니다. 최근에 내신 에세이에 대해 여쭙고 싶습니다.</p>
+<p>윌 마셜: 행성 지능에 대한 것이지요.</p>
+<p>에디슨 유: 예. 아주 깊고 생각할 거리를 주는 아이디어라고 봅니다. 조금 더 운영 관점에서, 앞으로 두세 해는 어떻게 보십니까. 그것이 사업이나 산업에서 어떻게 나타나는 것을 보게 됩니까. 상업·운영 차원에서 그것이 나타날 경로로 무엇을 그리십니까.</p>
+<p>윌 마셜: 그 에세이에서 제가 말한 첫 부분이 바로 그것입니다. 지구 영상 자료와 인공지능, 그리고 대형 언어 모형의 결합이 지구 영상 자료에 잠재된 가치를 새로운 방식으로 풀고 진입 문턱을 낮추고 있다는 것입니다. 그것이 가장 설레는 것이라고 봅니다. 우주 연산의 다음 단계 같은 것에 기대지 않습니다. 그 단계에 이르면 그것이 이 흐름을 크게 밀어 올릴 것이라고 봅니다.</p>
+<p>행성 차원의 감지가 우주에서 이루어지는 것은 자연스럽습니다. 저희는 여러 해 그것을 해 왔습니다. 연산이 따라올 것이고, 그것이 모두 이 새로운 행성 지능 시대로 이어집니다.</p>
+<p>그보다 훨씬 앞서, 지금 지구 영상 자료와 다른 우주 자료 집합, 그리고 인공지능이 더 나은 현실 세계 모형을 만들게 하고 있습니다. 더 나은 현실 세계 모형이 오늘 지상의 실제 응용, 곧 농업과 에너지, 보험 같은 것을 열어 줍니다. 오늘 저희가 상대하는 대부분은 큰 정부와 큰 기업 고객입니다. 원리적으로 이것이 그 문턱을 낮출 수 있습니다. 지금으로서는 그것이 가장 설레는 것이고, 저희가 주로 집중하는 것입니다. 우주 연산 기술 시연도 멋진 일입니다. 장기적으로 그것도 아주 설렐 수 있기 때문입니다.</p>
+<p>에디슨 유: 대단히 고맙습니다.</p>
+<p>애슐리 존슨: 에디슨, 고맙습니다.</p>
+<p>사회자: 다음 질문은 크레이그핼럼 캐피털 그룹의 제프 밴 리 님입니다.</p>
+<p>제프 밴 리: 질문 받아 주셔서 고맙습니다. 윌, 인공지능 쪽이 흥미롭고 설렙니다. 자연어 질의로 베타 프로그램을 하고 계신데 시험 규모를 말씀해 주시겠습니까. 참가자가 몇 곳이고, 정식 출시 시점은 어떻게 보시는지요. 그리고 지금 사람들이 다루고 있는 것 가운데 더 설득력 있는 쓰임 두어 가지를 듣고 싶습니다.</p>
+<p>윌 마셜: 먼저 아주 이른 시기입니다. 준비된 말씀에서 말씀드린 대로 베타 시험 단계에 있습니다. 앞 질문의 답과 마찬가지로, 이것은 저희 자료에 잠재된 가치를 더 쉽고 더 단순하게 푸는 일이며, 특히 그 가치를 아주 빠르게 얻을 수 있는 사용자 수를 늘리는 것입니다. 속도와 규모, 단순함이 한꺼번에 있는 것입니다.</p>
+<p>시험이 이른 시기라 구체적인 숫자까지는 말씀드리지 않겠습니다만, 베타 시험 집단이 있어서 어디에 가장 값진 쓰임이 있는지 찾고, 그 쓰임을 더 잘 받치도록 제품을 어떻게 개선할지 보고 있습니다.</p>
+<p>아주 이른 시기입니다만 흥미로운 것은, 플래닛이 역사적으로 해법 간극을 마주해 왔다는 점입니다. 곧 원리적으로 저희 자료가 많은 질문에 답할 수 있는데 실제로는 어렵다는 것입니다. 그 해법을 만들어야 합니다. 저희는 특히 국방·정보에서 인공지능 기반 해법에 집중해 왔습니다.</p>
+<p>원리적으로 이 방향은 사람들이 저희 자료 위에 이런 기술을 살려 맞춤 해법을 만들 수 있게 함으로써 다른 많은 이를 도울 수 있습니다. 그 가치가 거기 있다는 것을 알고, 인공지능이 그것에 더 빨리 닿도록 도울 준비가 되어 있다고 봅니다. 그것이 설레는 점이고, 플래닛이 남다르게 자리 잡은 이유이기도 합니다. 이 모든 것이 저희의 날마다 하는 촬영 덕분이기 때문입니다.</p>
+<p>저희 일간 촬영은 정말 남다릅니다. 지구 관측 분야에서 적어도 상업적으로는 아무도 그런 일간 촬영을 하지 않습니다. 그것이 위성에 임무를 주지 않아도 관심 있는 모든 땅을 이미 덮는, 농업이든 에너지든 넓은 지역에 걸친 이 모든 응용의 바탕입니다. 그것이 이 인공지능 모형에 정말 좋습니다.</p>
+<p>제프 밴 리: 상업과 민간의 참여 가능 시장을 열어젖힐 잠재력이 분명히 있다고 봅니다.</p>
+<p>윌 마셜: 그렇습니다.</p>
+<p>제프 밴 리: 마지막으로 짧게 하나만 더 여쭙겠습니다. 1세대 펠리컨이 올라가 잘 늘고 있고 50센티미터입니다. 2세대 기술 시연이 30센티미터로 간다고 하셨는데, 앞선 경험을 바탕으로 기술 시연이 얼마나 걸릴 것으로 보시는지, 2세대 펠리컨이 언제쯤 상업적으로 올라가기 시작할지 대략 말씀해 주시겠습니까.</p>
+<p>윌 마셜: 그것은 구체적으로 말씀드리지 않겠습니다. 올해 발사가 여럿 더 있습니다. 아시다시피 1세대 펠리컨은 속도를 내고 있습니다. 올해 초에 이미 세 기를 발사했고 스웨덴을 위한 첫 위성도 그 안에 있습니다.</p>
+<p>2세대에 설레고 있습니다. 이 단계에서는 기술 시연입니다. 30센티미터에 이르도록 조금 더 큰 망원경이 있고, 다른 위성에 실려 나는 엔비디아 칩과 함께 위성 간 통신도 있습니다. 그 조합이 사진을 찍은 뒤 분석을 얻기까지 몇 시간이던 지연을 몇 분으로 줄여 더 실시간에 가까운 통찰을 가능하게 합니다. 그것이 가장 큰 개선입니다. 둘 다 중요합니다만 해상도 개선보다 그것이 더 중요하다고 하겠습니다. 궤도에 올려 어떻게 작동하는지 보고 나서 다시 말씀드리겠습니다. 다만 그 함대를 키울 준비가 되어 있고 이 사업에 설레고 있습니다.</p>
+<p>애슐리 존슨: 아시다시피 저희 위성 함대 전반에서 부품을 많이 다시 쓴다는 점을 짚는 것이 중요합니다. 지연을 줄이든 해상도를 위해 탑재체를 개선하든, 여러 면을 되풀이해 다듬으면서도 공통점이 많습니다. 그 덕에 하드웨어, 특히 우주에서 보통 보는 것보다 훨씬 빠른 속도로 되풀이할 수 있습니다. 계속 지켜봐 주십시오. 재미있는 것이 많이 옵니다.</p>
+<p>제프 밴 리: 대단히 고맙습니다.</p>
+<p>애슐리 존슨: 고맙습니다.</p>
+<p>윌 마셜: 고맙습니다.</p>
+<p>사회자: 다음 질문은 노스랜드 캐피털 마켓의 마이크 라티모어 님입니다.</p>
+<p>마이크 라티모어: 고맙습니다. 이번 분기를 축하드립니다. 지난 몇 분기 동안 유럽을 급함과 수요 증가의 영역으로 짚어 오셨습니다. 여전히 파이프라인에서 가장 뜨거운 곳입니까, 아니면 급함이 넓어지고 있습니까.</p>
+<p>윌 마셜: 아주 세계적이라고 하겠습니다. 아시아와 미국, 북미에서도 관심이 강합니다. 다만 말씀이 맞습니다. 유럽이 아마 가장 강한 영역입니다. 지역별로 보셨듯 유럽·중동·아프리카가 강하고 그 지역 성장이 아주 강합니다.</p>
+<p>당연히 세계의 모든 관심은 이 지정학 흐름이 많이 이끌고 있습니다. 정치적 불확실성 때문에 수요가 생깁니다. 이 불확실함 속에서 사람들은 자기 주권 우주 능력, 자기 이웃의 위협에 대한 자기 정보 접근을 원하며, 저희는 그것을 비교적 빠르고 값싸게 제공할 수 있습니다. 나라들이 저희에게 오고 있습니다. 유럽이 아마 그런 상황에 가장 짓눌려 있을 것입니다. 당연히 그것이 그곳의 강한 수요를 이끌고 있습니다.</p>
+<p>물론 저희는 유럽 기반도 아주 튼튼합니다. 유럽에 직원 수백 명과 여러 시설이 있고 베를린에 임무통제센터가 있습니다. 아시다시피 이제 베를린에 가장 앞선 펠리컨 우주선 제조 시설도 열고 있으며 제조 능력이 대략 두 배가 됩니다. 그 시장 기회에 정말 기대고 있습니다. 플래닛이 그곳에서도 좋은 자리에 있습니다.</p>
+<p>마이크 라티모어: 좋습니다. 상업 쪽에서 이번 분기 흐름이 좋게 바뀌었습니다. 그 변화의 축이 이어질 수 있습니까, 아니면 이번 분기에 일회성이 있었습니까.</p>
+<p>윌 마셜: 아주 이어질 수 있다고 봅니다. 말씀드린 농업 협력의 한 가지 특징은, 저희가 함께하는 농업 협력사, 예를 들어 알린 존디어 건처럼 그 사업 모형에 저희 모형을 정말 맞추는 지점까지 돌려놓았다는 것입니다. 그들이 잘되면 저희도 잘됩니다. 그 영역에서 한 번 다시 놓았고 이제 키우고 있어서 좋게 느낍니다. 그 성장에 아주 만족합니다. 애슐리, 덧붙일 것이 있습니까.</p>
+<p>애슐리 존슨: 앞서 드린 말씀만 덧붙이겠습니다. 저희가 가진 인공지능 해법과 이 새 자연어 기반 인터페이스 베타가, 역사적으로 지리정보 자료를 자기 모형과 분석에 어떻게 넣을지 생각해 본 적 없던 고객과 만나게 해 주고 있습니다.</p>
+<p>금융 서비스 부문에서도 글로벌 모니터링 서비스나 해양 상황 인식이 무엇을 할 수 있는지 생각해 보면, 세계 공급망과 양상의 변화를 들여다보고 양상 변화가 어떤 경제 지표 변화나 시장 영향으로 이어질 수 있는지 이해하는 것을 정말 열어 줍니다.</p>
+<p>설레고 있습니다. 인공지능 응용은 분명히 이른 시기이고, 처음에 주로 국방·정보에서 탐색한 해법이 상업 부문의 기회를 여는 것도 이제 살펴보고 있습니다. 상업 부문이 앞으로 몇 해 동안 저희의 큰 성장 축이 될 수 있다는 데 아주 낙관합니다.</p>
+<p>마이크 라티모어: 좋습니다. 고맙습니다.</p>
+<p>애슐리 존슨: 고맙습니다.</p>
+<p>사회자: 다음 질문은 모건스탠리의 크리스틴 리웨그 님입니다.</p>
+<p>가비 크나펠먼: 크리스틴을 대신한 가비 크나펠먼입니다. 질문 받아 주셔서 고맙고 이번 분기를 축하드립니다. 지난 분기 이후 플래닛은 중동 영상 접근을 14일 지연에서 분쟁 지역 영상의 무기한 제한으로 옮겼습니다. 그 결과 고객 행동에 변화가 있었습니까. 4월 초에 소식이 나왔고 최근 휴전 논의도 있는데, 중동 위성 영상 접근을 되돌릴 시점이나 틀이 있습니까.</p>
+<p>윌 마셜: 질문 고맙습니다. 세계 곳곳에 분쟁이 있을 때 저희는 그 지역 민간인이나 군인의 작전 보안 필요와 공공의 이익 사이에서 늘 균형을 잡아야 합니다.</p>
+<p>언론 보도에서 조금 헷갈린 것 같아 짚자면, 저희 핵심 고객은 모두 그 지역에서 바로 접근을 계속하고 있습니다. 이것은 작전 보안 문제로 이어질 수 있는 공개에 대한 것이고, 사람들이 정당하게 걱정하는 부분이라 저희가 지연을 두고 있는 것입니다. 저희 핵심 고객 대부분은 날마다 접근을 계속하고 있습니다.</p>
+<p>물론 분쟁이 풀리면 그것을 되돌리려는 뜻입니다. 이사회 안팎의 이해관계자가 이것에 관심이 있고 저희도 그렇습니다. 그런데도 그 지역에서 본 강한 수요가 훌륭하다고 봅니다.</p>
+<p>아시도록 말씀드리면 언론 고객을 위한 관리형 접근 프로그램도 있습니다. 다만 밀어 주는 방식으로 옮겼고, 이는 지구 관측 분야의 다른 곳과 더 비슷합니다. 필요할 때 저희가 할 수 있는 한, 그리고 그 지역의 보안 작전을 해치지 않는 선에서 영상을 제공합니다. 그래서 언론 기사도 계속 나옵니다.</p>
+<p>가비 크나펠먼: 알겠습니다. 아주 도움이 됩니다. 짧게 후속으로, 국방·정보가 분명히 매출의 더 큰 몫이 되고 있고 꽤 오랫동안 가장 빠르게 자라고 있습니다. 이번 분기에 민간 정부와 상업에서도 좋은 수주를 짚으셨습니다. 앞을 볼 때 국방·정보 대비 민간과 상업의 크기와 성장을 어떻게 봐야 합니까.</p>
+<p>윌 마셜: 훌륭한 질문이라고 봅니다. 제가 보는 방식은, 장기적으로 민간과 상업 부문이 국방·정보보다 커질 것이라고 봅니다. 지금은 수요가 그토록 강하기 때문에 당연히 국방·정보에 기대고 있고, 그렇게 하는 것이 말이 됩니다. 저희가 아주 필요합니다.</p>
+<p>방금 인공지능 이야기를 했듯, 그것이 이 다른 영역을 여는 데 도움이 됩니다. 그것이 옳게 보는 방식이라고 봅니다. 그것이 그 시점을 앞당기도록 돕습니다. 상업의 쓰임 폭, 앞서 말한 모든 부문에서 상업과 민간에 수백억 달러 규모의 참여 가능 시장이 있다고 봅니다. 그것을 좇을 것입니다. 다만 당장의 집중으로는 수요가 그토록 강하니 국방·정보가 집중하기 가장 좋은 곳이라고 봅니다.</p>
+<p>애슐리 존슨: 또 아주 정교한 고객이어서 저희 해법을 더 튼튼하게 만들어 주는 피드백을 주고, 끝내는 훨씬 넓게 쓸 수 있게 해 준다고 봅니다.</p>
+<p>가비 크나펠먼: 좋습니다. 대단히 고맙습니다.</p>
+<p>사회자: 시간 관계상 앞으로는 질문 하나로 제한해 주십시오. 다음 질문은 씨티의 존 고딘 님입니다.</p>
+<p>제러미 제이슨: 존 고딘을 대신한 제러미 제이슨입니다. 이번 분기를 축하드립니다. 명확히 하기 위해, 앞두고 계신 핵심 사업의 이정표가 무엇인지 여쭙고 싶습니다. 시점을 짚어 주실 수 있습니까.</p>
+<p>윌 마셜: 어떤 핵심 사업을 말씀하시는 것입니까.</p>
+<p>제러미 제이슨: 예를 들어 아울입니다. 준비된 말씀에서 언급하셨습니다.</p>
+<p>윌 마셜: 아, 기술 시연 말씀이군요. 첫 기술 시연 우주선을 만들고 있고 올해 말로 잡혀 있습니다. 선캐처와 시너지가 많아서 같은 본체를 쓰고 있습니다. 선캐처는 우주 연산을 위한 구글과의 사업입니다. 같은 본체에 다른 탑재체이며, 타나거와 펠리컨에서 했던 것과 같습니다. 그것을 만들고 있고 진척에 아주 만족합니다. 지금도 만드는 중입니다. 이른 시기입니다. 갱신할 것이 있으면 알려 드리겠습니다.</p>
+<p>제러미 제이슨: 훌륭합니다. 대단히 고맙습니다.</p>
+<p>애슐리 존슨: 고맙습니다.</p>
+<p>사회자: 다음 질문은 시티즌스의 트레버 월시 님입니다.</p>
+<p>트레버 월시: 안녕하십니까. 질문 받아 주셔서 고맙습니다. 윌, 애슐리도 덧붙이고 싶으시면 좋겠습니다. 4월 말, 곧 여러분 분기 말에 자기 주권 위성 계약을 알린 더 작은 경쟁사가 있었습니다. 여러분이 수주한 어떤 것보다 훨씬 작습니다만, 여러분의 성공이 널리 알려진 것을 바탕으로 특히 그 영역에서 경쟁이 더 늘고 있는지 궁금합니다. 그리고 관련해서, 주권 주체가 실제 위성을 소유하는 형태로 짜는 데 최소 거래 규모가 있습니까. 고맙습니다.</p>
+<p>윌 마셜: 좋은 질문입니다. 경쟁 구도가 크게 바뀌었다고 보지 않습니다. 어떤 계약을 말씀하시는지는 모르겠습니다만, 나라를 위해 지구 영상 위성을 만들 수 있는 다른 참여자가 있는 것은 당연합니다.</p>
+<p>말씀드린 대로 저희 차별점은 전에 수백 기의 지구 영상 위성을 발사한 검증된 이력과 인도 속도입니다. 여러 해, 때로는 이런 체계에 수십 년이 걸리는 대신 몇 달 안에 인도합니다. 여기에 비용 성능도 더하겠습니다. 그 긴 이력 덕에 저희 위성 비용을 많이 낮췄습니다. 때로는 근본적으로 훨씬 낮은 비용입니다. 예전에 한 기를 발사하던 비용으로 열 기를 발사할 수도 있습니다.</p>
+<p>그 모든 차별점이 시장에서 저희를 강하게 만들며, 다른 곳과 겨루는 경우를 그리 많이 겪지 않았습니다. 꽤 강하다고 느낍니다.</p>
+<p>애슐리 존슨: 덧붙이면 저희는 윌이 말한 속도와 성능, 비용 효율 모든 점에서 겨룰 수 있습니다. 또 이 고객이 굴러가게 만들 수 있는 유일한 곳입니다.</p>
+<p>윌 마셜: 곧바로요.</p>
+<p>애슐리 존슨: 즉시요. 저희가 가진 위성 망 위에서 말입니다. 일간 촬영과 그 위의 분석을 합치면 어디를 봐야 하는지, 어떻게 최적화해야 하는지 알려 줍니다. 주권 능력을 갖춰 가면서, 저희가 지어 줄 함대에서 끝내 최고의 성능을 내려면 궤도에 어떻게 두고 싶은지까지 포함해서요.</p>
+<p>저희는 전용 용량 서비스나 임무 부여 크레딧으로 아주 비용 효율적으로 그들을 굴러가게 해서, 주변에서 무슨 일이 벌어지는지 이해할 눈을 곧바로 갖게 합니다. 위성을 인도하는 데 최고 수준이라는 것만이 아니라, 저희에게 위성 망과 능력, 일간 촬영, 그리고 그 위의 분석 해법이 있어서 첫날부터 가치를 준다는 점입니다.</p>
+<p>트레버 월시: 알겠습니다. 두 분 다 고맙습니다.</p>
+<p>애슐리 존슨: 고맙습니다.</p>
+<p>사회자: 다음 질문은 니덤 앤드 컴퍼니의 라이언 쿤츠 님입니다.</p>
+<p>라이언 쿤츠: 고맙습니다. 애슐리께 매출총이익률 질문입니다. 이번에도 상방에 놀랐습니다. 구성에서 어디가 상방이었는지 다리를 놓아 주시겠습니까. 당연히 위성 서비스 계약이 있는데, 마진이 낮은 그것이 아직 그만큼 기여하지 않는 것입니까. 구성을 조금 풀어 주십시오. 고맙습니다.</p>
+<p>애슐리 존슨: 예. 제가 가장 좋아하는 종류의 상방입니다. 영업 실적입니다. 아시다시피 저희는 자체 계획 목적상 영업 실행이 하반기에 실리는 것으로 잡는 편입니다. 그것이 이 부분에서 여유를 줍니다.</p>
+<p>여덟 자리 해외 거래 같은 것을 일찍 가져와 자료와 해법 매출을 만들면, 그것이 이번 분기에 아주 마진 높은 상방이 됩니다. 저는 이것을 저희 영업 팀의 훌륭한 실적, 그리고 그 고객을 굴러가게 해서 계약에서 매출까지 아주 빠르게 가게 만드는 인도 팀 덕이라고 봅니다.</p>
+<p>저희 사업 모형은 자료를 제공하는 한계 비용이 비교적 낮으므로, 매출에서 상방을 내면 그것이 아래로 떨어지는 것이 보이며, 이번에는 분명히 매출총이익률에서 한 번 멈춰 상방을 만들었습니다.</p>
+<p>라이언 쿤츠: 애슐리, 그것이 이번 분기에 서명하신 그 거래 말씀입니까.</p>
+<p>애슐리 존슨: 그렇습니다.</p>
+<p>라이언 쿤츠: 좋습니다. 고맙습니다.</p>
+<p>애슐리 존슨: 고맙습니다.</p>
+<p>사회자: 다음 질문은 웨드부시 증권의 스티븐 바르하프티그 님입니다.</p>
+<p>스티븐 바르하프티그: 질문 받아 주셔서 고맙습니다. 모두 이번 분기를 축하드립니다. 애슐리께 여쭙겠습니다. 자본 투자의 초점이 여러 곳으로 보입니다. 새 인공지능 기반 해법의 연구개발도 생각하시고 설비투자 확대도 생각하십니다. 재무상태표가 정말 튼튼합니다. 자본 배분 관점에서 우선순위가 무엇입니까. 하나만 덧붙이면, 인수합병 기회도 계속 보고 계십니까. 피하지 않으신다는 것은 압니다만 조금 더 짚어 주시면 좋겠습니다. 고맙습니다.</p>
+<p>애슐리 존슨: 질문 고맙습니다. 저희 재무상태표가 아주 자랑스럽고 훌륭한 자산입니다. 특히 아주 중요한 고객에게 필수적인 서비스를 내놓을 때 그렇습니다. 튼튼한 사업과 그에 맞는 튼튼한 재무상태표를 함께 보는 것이 그들에게 큰 안심을 줍니다.</p>
+<p>자본 배분을 생각하면, 짐작하시듯 저희는 아주 혁신적인 회사이고 아이디어가 모자란 적이 없습니다. 늘 고객을 한가운데 두고, 시장 기회를 정말 열어 줄 무엇이 고객에게 필요한지 이해하는 데 집중합니다.</p>
+<p>저희가 하는 투자는 성장과 시장 확보를 정말 앞세운다고 하겠습니다. 어떻게 성장률을 지키거나 더 넓히고, 그다음 높은 마진을 계속 낼 것인가입니다. 매출 성장률에 EBITDA 마진을 더한 40의 법칙 틀을 드렸는데, 이 투자를 하면서도 이익을 내고 잉여현금흐름을 내는 좋은 사업을 굴리며, 규모가 커지면서 이익률과 잉여현금흐름률이 어떻게 넓어질 수 있는지 늘 살피는 균형을 잡는 한 가지 방법입니다.</p>
+<p>설레는 일이 많고 대단히 혁신적인 팀이 있습니다만, 그것도 시장 확보와 고객 가치를 위해 하는 것입니다.</p>
+<p>윌 마셜: 인수합병에 대해서는, 저희는 주로 실행에 집중하고 있고 필요한 것을 대부분 갖고 있습니다. 베드록 인수처럼 인공지능 기반 해법을 정말 좋게 높여 주는 것은 하겠습니다. 참고로 그 팀이 아주 잘하고 있고 특히 국방·정보 영역에서 저희 인공지능 기반 해법에 아주 잘 녹아들었습니다. 특히 핵심 사업 제품이나 사업 시너지에 보탬이 될 수 있는 것을 계속 살피겠습니다. 다시 말씀드리면 필요한 것을 대부분 갖고 있습니다. 주로 지금 가진 계약을 실행하는 데 머리를 숙이고 집중하고 있습니다.</p>
+<p>스티븐 바르하프티그: 알겠습니다. 고맙습니다.</p>
+<p>애슐리 존슨: 고맙습니다.</p>
+<p>사회자: 다음 질문은 클리어스트리트의 그레그 펜디 님입니다.</p>
+<p>그레그 펜디: 질문 받아 주셔서 고맙습니다. 짧게 하나만 여쭙겠습니다. 특히 올해 후반 첫 아울과 2027년에 이어질 발사까지 하실 일이 많은데, 공급망이나 발사에서 일정을 흔들 만한 압박 지점이 있습니까. 고맙습니다.</p>
+<p>윌 마셜: 예, 발사가 예전보다 조금 더 경쟁적인 것을 보고 있습니다. 플래닛은 여러 참여자와 일하는 데 익숙합니다. 로켓 40기를, 열 가지 다른 발사체로 발사한 것 같습니다. 그것을 어떻게 하는지 알고 여러 발사 제공사와 긴 역사와 관계가 있습니다.</p>
+<p>지금 자리를 두고 경쟁이 조금 더 있기는 합니다만, 새 참여자가 많이 들어오고 있습니다. 그들에게 설레고 있습니다. 그들이 무엇을 내놓을 수 있는지, 발사 분야의 경쟁이 커지는 것에도 설레고 있습니다.</p>
+<p>공급망은 짚을 만한 큰 것이 없습니다만, 저희가 물론 보는 것 하나는 부품을 미리 사서 공급망 위험을 낮추는 것입니다. 그것이 저희가 필요할 때 수익성보다 성장에 더 집중하는 이유 가운데 하나입니다. 덧붙일 것이 있습니까.</p>
+<p>애슐리 존슨: 앞선 분기에도 말씀드렸듯 미리 사서 공급망 위험을 없앨 수 있는 영역을 살피고, 동시에 미리 많이 사서 더 나은 가격을 받으려고 설비투자를 늘렸다는 점만 말씀드리겠습니다. 계속 지켜보고 꽤 성공적으로 관리하고 있다고 봅니다. 전반적으로 팀이 아주 회복력 있는 공급망을 갖고 있습니다.</p>
+<p>그레그 펜디: 아주 도움이 됩니다. 대단히 고맙습니다.</p>
+<p>애슐리 존슨: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 오늘 질문을 받을 시간은 여기까지입니다. 마무리 말씀을 위해 최고경영자이자 공동창업자 윌 마셜 님께 넘기겠습니다.</p>
+<p>윌 마셜: 모두 고맙습니다. 올해를 훌륭하게 출발했다고 느낍니다. 정말 좋은 흐름입니다.</p>
+<p>재무 쪽에서 42% 성장에 이르고 세 분기 연속 40의 법칙을 이루고 백로그 9억 달러를 낸 것이 훌륭했습니다. 재무에 아주 든든하게 느낍니다.</p>
+<p>우주 쪽에서도 첫 발사를 하고, 첫 2세대 기술 시연 위성을 발사장으로 보내고, 스웨덴 최초의 주권 위성을 올린 것이 훌륭했습니다. 우주 쪽과 인공지능 쪽, 그리고 제품의 다른 부분에서 진척이 많았습니다. 초해상도를 냈고 앱의 베타 단계를 열었으며, 인공지능 투자가 저희 자료에 잠재된 가치를 많이 풀고 있습니다.</p>
+<p>이 모든 결과로 이끈 이번 분기의 일이 정말 자랑스럽습니다. 오늘 이것을 가능하게 한 훌륭한 팀과 그들의 모든 노력에 감사드립니다. 들어 주셔서 대단히 고맙습니다.</p>
+<p>사회자: 이것으로 오늘 통화를 마칩니다. 참석해 주셔서 고맙습니다. 이제 연결을 끊으셔도 됩니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Thank you for joining us, welcome to the Planet Labs PBC first quarter of fiscal 2027 earnings call. After today&#x27;s prepared remarks, we will host a question and answer session. If you would like to ask a question, please press star one to raise your hand. To withdraw your question, please press star one again. I will now hand the conference over to Cleo Palmer-Poroner, Director of Investor Relations. Please go ahead.
+
+Cleo Palmer-Poroner: Thanks, operator, and hello everyone. Welcome to Planet&#x27;s first quarter of fiscal year 2027 earnings call. I&#x27;m joined by Will Marshall and Ashley Johnson, who will provide a recap of our results and discuss our current outlook. We encourage everyone to please reference the earnings press release and earnings update presentation for today&#x27;s call, which are available on our investor relations website. Before we begin, we&#x27;d like to remind everyone that we will make forward-looking statements related to future events or our financial outlook. Any forward-looking statements are based on management&#x27;s current outlook plans, estimates, expectations, and projections. The inclusion of such forward-looking information should not be regarded as a representation by Planet that future plans, estimates, or expectations will be achieved. Such forward-looking statements are subject to various risks and uncertainties and assumptions as detailed in our SEC filings, which can be found at www.sec.gov. Our actual results or performance may differ materially from those indicated by such forward-looking statements. We undertake no responsibility to update such forward-looking statements to reflect events or circumstances after the date on which the statement is made or to reflect the occurrence of unanticipated events. During the call, we will also discuss historic and forward-looking non-GAAP financial measures. We use these non-GAAP financial measures for financial and operational decision-making and as a means to evaluate period-to-period comparisons. We believe that these measures provide useful information about operating results, enhance the overall understanding of past financial performance and future prospects, and allow for greater transparency with respect to key metrics used by management in its financial and operational decision-making. For more information on the non-GAAP financial measures, please see the reconciliation tables provided in our press release issued earlier today, which is available on our website at investors.planet.com. Further, throughout this call, we provide a number of key performance indicators used by management and often used by competitors in our industry. These and other key performance indicators are discussed in more detail in our press release and earnings update presentation, which are intended to accompany our prepared remarks. At this point, I&#x27;d now like to turn the call over to Will Marshall, Planet&#x27;s CEO, Chairperson, and Co-Founder. Over to you, Will.
+
+Will Marshall: Thanks, Cleo. Welcome everyone joining us today. Planet had another excellent quarter, delivering record revenue and signing an eight-figure deal with an international customer. We also successfully launched three additional Pelican satellites, including one for Sweden, their first sovereign reconnaissance satellites just four months after contract signing. To briefly summarize the results, we generated a record $94 million in revenue, representing approximately 42% year-over-year growth. Non-GAAP gross margin was 56% for the quarter. For the third sequential quarter, we achieved Rule of 40, which is our revenue growth rate plus adjusted EBITDA margin. End-of-period backlog was approximately $906 million, equating to approximately 72% growth year-on-year. Defense and intelligence continues to be an area of strength for us, underpinned by the geopolitical backdrop. First quarter D&amp;I revenue grew over 65% year-on-year, driven by strong performance in our data subscription solutions and satellite services. I&#x27;d like to highlight a few recent customer wins with the U.S. government. We were awarded a six-month, $7.5 million contract renewal by the U.S. Navy for vessel detection and monitoring over key areas of interest throughout the Pacific. As we announced earlier today, the U.S. National Geospatial-Intelligence Agency, the NGA, awarded Planet a $21.9 million one-year contract extension for maritime surveillance under the Luno B IDIQ for advanced analytics for maritime operations and reconnaissance. We also received a new award from the NGA for our global monitoring service to support crisis response. These awards reinforce the U.S. government&#x27;s commitment to integrating commercial AI-enabled geospatial intelligence into its national security architectures. They underscore our position as a vital partner for customers seeking persistent monitoring to accelerate critical decision-making in a complex arena. We&#x27;re very proud to have received these awards and eager to deliver for this critical customer. We also continue to see robust international government demand driven by the aforementioned geopolitics. Nations are articulating an urgent imperative to secure sovereign access to space, understand threats in their region, modernize their defense capabilities, and maintain their strategic edge. For example, we signed a new dedicated capacity deal with an international defense and intelligence customer. This eight-figure one-year contract will give the customer immediate access to dedicated capacity from our satellites in orbit, as well as advanced analytical solutions integrated across our Pelican, SkySat, and PlanetScope constellations. Also, we&#x27;re making excellent progress executing against our previously announced satellite services deals. To highlight one prominent example, last month, we successfully launched the first Pelican for the Swedish Armed Forces. Critically, the launch occurred just four months after we were awarded the contract. Members of the Swedish delegation attended the launch at Vandenberg. They expressed their excitement and national pride in launching Sweden&#x27;s first ever sovereign reconnaissance satellite. We&#x27;re incredibly proud to have delivered it for them and look forward to what we hope is a long and fruitful partnership. We&#x27;re continuing to focus on execution and delivery for our international customers across the board. We believe our ability to ramp them quickly and address their most urgent needs, whether through immediate dedicated capacity or speedy launch to orbit, continues to be a key differentiator for us. With our reliable track record and agile aerospace approach, we&#x27;re able to deliver a suite of solutions that meet our customers&#x27; critical needs. Turning to the civil government sector, where first quarter revenue was roughly flat year-over-year, primarily due to the reduction in our contract with NASA. In spite of that headwind, we&#x27;ve seen some strong momentum with our customers in Europe. To share some recent highlights, we were awarded a two-year, seven-figure agreement with the Greek government in support of the country&#x27;s national satellite space project. Signed through the European Space Agency on behalf of the Hellenic Ministry of Digital Governance and the Hellenic Space Center, this contract will support historical change analysis, trend detection, rapid response during critical events, and the integration of satellite data into national monitoring workflows. We won a two-year, seven-figure contract to provide satellite imagery and AI-powered analytics to the State Agricultural Intervention Fund of the Czech Republic. This deal will support the countrywide agricultural payments and monitoring system, serving approximately 25,000 agricultural holdings across the Czech Republic. Last but not least, we onboarded the Scottish Agriculture and Rural Economy Directorate with our partner, Computacenter, following a seven-figure award closed at the end of Q4 for PlanetScope data and advanced analytics to support the agricultural reform route map. Planet&#x27;s deep archive of data and AI analysis will aid in the country&#x27;s agricultural transition by rewarding farmers who focus on sustainable food production, biodiversity, and net zero emissions. Shifting to the commercial sector, where revenue grew over 20% year-over-year, reflecting the focus from our teams on landing and expanding in larger opportunities and leveraging AI-enabled solutions. We saw positive trends in the agriculture sector, reflecting our shift in the sector to align our business model with that of our customers, focused on improving yields and decreasing costs. We also had our first maritime domain awareness solution sale in the energy sector. To highlight a few specific wins in the commercial sector then, in April, Planet was awarded a John Deere Supplier Sustainability Award for 2025. This award highlighted the value of our data in powering next generation precision agricultural technologies, helping to improve on-farm efficiency and positive environmental impact for John Deere. We renewed our customer, Nave Analytics. Since 2022, we have partnered with Nave to incorporate our Planetary Variables, such as our Soil Moisture and Biomass Proxy, into their data fusion framework. Nave&#x27;s products provide farmers and their trusted advisors with near real-time streams covering all components of the field, water balance, planting and irrigation decision risks, and operational sustainability impacts. We recently signed Watch Duty as a new customer. Watch Duty is a nonprofit public safety platform that provides real-time wildfire tracking, mapping, and emergency alerts, particularly in remote regions of the U.S., where satellite imagery fills critical gaps in radio traffic and on-the-ground reporting. Watch Duty has begun integrating our imagery and data into their platform for a mutual lighthouse customer in the energy sector. We&#x27;re excited about this new integration and look forward to building on this foundation. Finally, supported by funding from the Bezos Earth Fund, Planet&#x27;s Tropical Forest Observatory program is providing 15 environmental and research institutions with 12 months of monthly mosaics and PlanetScope data. These broad area monitoring products are utilized to track changes across the Amazon biome, empowering those institutions to help halt and reverse tropical forest loss. Turning to product updates. Firstly, in AI, one of our key focus areas for the year. We recently started early customer access to a private beta testing phase of our new AI App, a pioneering tool aimed at making Planet&#x27;s massive global data archive queryable through natural language. By leveraging Planet&#x27;s daily data and integrating large language models, it can help non-technical users to search the data through space and time, conduct complex time-series analysis, generate answers, and produce automatic insights and even analytic reports at speed and scale. Although the App is still in early testing, we&#x27;re excited about how it can help accelerate the expansion of our business into new markets, and it has the potential to significantly lower the barrier to entry for new non-expert users to answer previously unanswerable questions about the world, as well as provide the foundations to build bespoke solutions. We also launched a new feature called SuperRes, an AI-powered technology to improve the resolution of our PlanetScope data into a 2 m class resolution visual product, providing clarity for human-in-the-loop analysis with speed and frequency. We are constantly improving our data products to be best in class and deliver better results for our customers. Just last year, we leveraged sharpening technology to take the resolution of our daily scan from 3.7 m to 3 m class product. This year, we introduced SuperRes, and as previously announced, our planned Owl constellation will be designed to upgrade our daily monitoring data to a 1 m class resolution product. We recently announced our agreement with our partners, Carbon Mapper and NASA&#x27;s Jet Propulsion Laboratory, to design a specialized shortwave infrared-only iteration of the Tanager spacecraft. This design would expand the swath width of the instrument approximately fivefold, enabling more imagery area per collect. This new satellite is aimed at accelerating and building upon the existing Tanager satellite mission by enhancing atmospheric gas detection and supporting commercial use cases like fire fuel monitoring. Earlier this week, Planet announced that the Pelican 11 satellite was shipped to Vandenberg Space Force Base in California ahead of its launch aboard the upcoming Transporter 17 mission with SpaceX. This technology demonstration is the first of the Gen 2 Pelican satellites, which are expected to progress to providing up to 30 cm class imagery. In summary, this quarter, we delivered strong revenue growth and our third consecutive quarter achieving Rule of 40. Our strong performance in defense and intelligence demonstrates the mission-critical nature of our data in a complex geopolitical landscape. We launched three more Pelican satellites, including our first for Sweden. We have many additional launches on deck, including our first Gen 2 Pelican tech demo. Last but not least, our investments in AI position Planet at the forefront of the industry, making planetary-scale insights accessible and actionable to more users than ever before. I&#x27;ll turn over to Ashley to discuss our financials. Over to you, Ash.
+
+Ashley Johnson: Thanks, Will. The year is indeed off to a strong start, and it&#x27;s exciting to see the acceleration across the business. Before I dive into the financials, I want to take a brief moment to reflect on my recent trip to Panama for our Planet on the Road customer conference. It is hard not to start with one of our most impactful programs, the work we&#x27;ve been doing with our long-term partner, SCCON, and the Brazilian government to fight illegal deforestation. This program began in September 2020 and has grown to support over 133,000 registered users and 730 institutions. According to the updated figures provided by SCCON, as of April 2026, the government&#x27;s investment of $59 million into the program has generated an estimated $5.3 billion in total impact from fines, seizures, and asset freezes while reducing the amount of illegal deforestation in the Amazon from over 19,000 sq km in 2022 to under 7,500 sq km in 2025, a decrease of over 60% in three years. At our event, we also recognized the Panamanian Ministry of the Environment with Planet&#x27;s Social Impact Award for its pioneering work in protecting the Darién Gap. Utilizing Planet&#x27;s proactive early warning systems, the ministry now monitors over 50,000 hectares nationwide, transitioning from reactive monitoring to a near real-time model and successfully improving response times for fires and deforestation from weeks to mere days. Overall, it was a very successful event with over 150 attendees from industries spanning civil government to finance, logistics, airlines, and education and research. Attendees hailed from 20 different countries, providing a fantastic opportunity to connect directly with our customers and partners, the people who are leveraging our data to help solve some of the planet&#x27;s most pressing challenges. Turning to our financial results. Revenue for the first quarter came in at a record $94 million, representing approximately 42% year-over-year growth. The outperformance in the quarter was driven primarily by new wins. During the first quarter, our defense and intelligence sector revenue grew more than 65% year-on-year. The commercial sector was up more than 20% year-on-year, and civil government revenue was approximately flat. Turning to our regional revenue breakdown, growth continues to be distributed around the globe. During the quarter, revenue growth was approximately 25% year-over-year in Asia-Pacific and North America, 86% in EMEA, and 7% in Latin America. Before I turn to our ACV metrics, I want to remind you that our ACV metrics exclude satellite services, which for the purposes of our financial reporting, we define as sovereign satellite ownership, direct access services, and managed operations. Our ACV metrics do include dedicated capacity contracts as they are delivered using Planet-owned satellites and infrastructure, and revenue for these services is recognized ratably. Recurring ACV was 99% of our end-of-period ACV book of business, reflecting our continued focus on selling subscription data contracts and solutions as opposed to one-time professional or engineering services. Approximately 92% of our end-of-period ACV book of business consists of annual or multi-year contracts. Net dollar retention rate at the end of the first quarter was 113%, and net dollar retention rate with win backs was 114%. Our non-GAAP gross margin for the first quarter was 56%, compared to 59% in the first quarter of fiscal 2026, reflecting investments in support of our satellite services contracts, new satellite launches, and our AI-enabled partner solutions. Our gross margins came in better than expected, driven by the strong bookings and our revenue mix in the quarter. Adjusted EBITDA loss was $1 million for the first quarter, better than expected as the revenue outperformance largely dropped to the bottom line. Capital expenditures in Q1, which include our capitalized software development, were approximately $18 million. This was on the lower end of our guidance range based on timing of procurements. We expect CapEx to increase in future quarters as we lean into market demand, scale up our manufacturing capacity in San Francisco and Berlin, and build out our next-generation fleets. Turning to the balance sheet, we ended the quarter with approximately $731 million of cash, cash equivalents, and short-term investments, an increase of over $500 million year-on-year, driven by our issuance of convertible debt, positive trailing 12 months free cash flow, and approximately $108 million in proceeds from exercises of our public warrants. During the quarter, we generated approximately $15 million in net cash from operating activities, while free cash flow was a $-2.5 million. At the end of Q1, our remaining performance obligations or RPOs were approximately $816 million, up over 80% year-over-year, of which approximately 35% apply to the next 12 months and 66% to the next 24 months. We estimate our backlog, which includes contracts with the termination for convenience clause, to be approximately $906 million, up approximately 72% year-over-year. Approximately 40% of our backlog applies to the next 12 months and 69% to the next 24 months. Let me now turn to our guidance for the second quarter and full fiscal year 2027. In Q2, we&#x27;re expecting revenue to be between $102 million and $107 million, which represents approximately 42% year-on-year growth at the midpoint, driven by strong bookings growth and delivery on our backlog. We expect non-GAAP gross margin for the quarter to be between 52% and 55%, a modest step-down from Q1 as a result of our satellite services execution, the mix of deals with AI-enabled partner solutions, and increased depreciation from the recent launches of our Pelicans. Q2 adjusted EBITDA profit is expected to be between breakeven and $5 million, reflecting our investments to drive sustained growth. We are planning for capital expenditures of approximately $21 million-$27 million in the quarter. For the full fiscal year 2027, we are raising our revenue expectations to be between $425 million and $441 million, representing approximately 41% growth at the midpoint. We believe our Q1 performance and backlog provide us with excellent visibility to our revenue projections. The visibility enables us to shore up our growth expectations for the year and provides us with the confidence to invest behind initiatives to sustain high growth into future years. Our non-GAAP gross margin for the year is expected to be between 52% and 54%, better than our prior expectations. We anticipate margins will expand in subsequent years as we realize returns on our growth investments. We are maintaining our prior expectations for fiscal year 2027 adjusted EBITDA profit to be between breakeven and $10 million, reflecting our desire to drive EBITDA profitability on an annual basis, even as we continue to invest in our space systems capabilities, AI-powered solutions, and our global sales and marketing organization. We also aim to deliver Rule of 40 for this fiscal year, where Rule of 40 is calculated as our revenue growth rate plus adjusted EBITDA margin. We are planning for approximately $80 million-$95 million in capital expenditures for the year, reflecting the necessary investments in our next-generation satellites to meet accelerating market demand. CapEx recognition can vary quarter to quarter based on the timing of our procurements, launches, and real estate build-outs. Even with these operating and capital expenditures, we expect to be free cash flow positive on an annual basis again in fiscal year 2027. As a reminder, while free cash flow can vary quite significantly quarter to quarter based on the timing of cash collections and capital outlays for procurements, our focus remains on generating sustainable annual free cash flow through efficient growth in revenue from our data solutions and satellite services. In closing, the incredible start to the year is a testament to the growing global demand for high-impact geospatial data and sovereign space capabilities. With record first quarter revenue and a 42% revenue growth rate, we are demonstrating the ability to scale the business and expand our market while maintaining financial discipline, as evidenced by our Rule of 40 performance and improved full-year guidance. From Brazil to Sweden and around the globe, our work is yielding tangible ROI for both our customers and our Planet. As we lean into a strategic investment cycle for our next-generation satellites and pioneering geospatial AI solutions, we remain steadfast in our commitment to turning daily global change into actionable intelligence. We are well-positioned for a year of delivering durable revenue growth and sustainable annual free cash flow, building our momentum as the indispensable data layer for a changing world. Will and I are once again blown away by the excellent performance and constant innovation of the Global Planet team. Thank you for all that you do. Operator, that concludes our comments. We can now take questions.
+
+Operator: Thank you. We will now begin the question and answer session. Please limit yourself to one question and one follow-up. If you would like to ask a question, please press star one to raise your hand. To withdraw your question, please press star one again. We ask that you pick up your handset when asking a question to allow for optimum sound quality, and if you are muted locally, please remember to unmute your device. Please stand by while we compile the Q&amp;A roster. Your first question comes from the line of Colin Canfield from Cantor. Your line is now open.
+
+Colin Canfield: Hey, thank you for the question. Maybe if you could talk about the remaining opportunities, all within the context of if you go back to September&#x27;s Investor Day slides and call it roughly $3 billion-$4 billion pipeline. Can you maybe rank order the remaining opportunities among intelligence customers and maybe split that out between international and then U.S.? If you can provide any color on kind of how you think about maybe near-term board opportunities and how it splits within that matrix. Thank you.
+
+Will Marshall: Do you want to take this, Ashley?
+
+Ashley Johnson: Obviously, Colin, we&#x27;re not going to give too much color on the specifics of our pipeline. What we&#x27;d say is it continues to be robust. We updated last quarter that it had increased since our Analyst Day. We continue to be very well-positioned just with the proof points that we actually already have. As you recall, when we signed the opportunity funded by the German government last summer, we were able to get them their first satellite on the next rocket launch. With Sweden, we similarly just announced that the first satellite for their contract went up on our most recent launch of three Pelicans. We are very well positioned on the basis that we&#x27;ve got great solutions. We can get these customers up and running on our data and AI-based solutions very quickly, while we also rapidly move them through our pipeline of production or our production line to get their first sovereign satellites into orbit. Strong pipeline continues to be very healthy. It is balanced geographically, and I think Planet&#x27;s well positioned. Anything you&#x27;d add, Will?
+
+Will Marshall: No, I think it&#x27;s just we&#x27;re seeing really robust demand here. We said last time how that had increased in at least qualitative way, both in size and in number of deals. As Ashley was pointing out, what we have here is that we can execute really fast. Countries really like that. They can get immediate access to our satellites that are in orbit for both the data and the AI-enabled solutions, and quickly get sovereign satellites up in space. The one with Sweden I&#x27;d also point out as a great example. They got immediate data services from our satellites, then within four months, the first sovereign satellite in orbit. Basically we&#x27;re the only ones that can do that. It&#x27;s really unheard of. Traditional aerospace industry would take years, normally decades, to do that sort of capability. Here we are offering that just four months after signing a contract. That&#x27;s unprecedented in the sector. It speaks to our differentiation, and that&#x27;s why governments are coming to Planet for that kind of solution.
+
+Colin Canfield: That&#x27;s great. No, I appreciate the color. Maybe pivoting over to data centers, if you could talk about kind of any color on initial discussions that you and Google are having with the chip suppliers, and then maybe talk about what do you think are the key engineering signposts that investors should look for as Planet on-ramps for orbital compute?
+
+Will Marshall: Yeah. Well, it&#x27;s a very exciting area. Obviously, what we&#x27;re doing with Google is an early tech demo, and on the chip side, it&#x27;s all leveraging their TPU architecture, testing those work in space, which is one of the questions. I&#x27;m pretty confident about that side of it. We&#x27;re also testing things like intersatellite links because we&#x27;ll be formation flying these sort of satellites together, and other technologies, the radiators for the power. That&#x27;s one of the other core technologies that we have to develop a little bit here. Stepping back a little bit, what I&#x27;d say is that it&#x27;s very clear to me that this is going to make sense fiscally and from an engineering standpoint. Within 10 years, it will definitely be cheaper to do it in space than on the ground. As to exactly how fast we can do it between now and then, I think that depends on some of these engineering questions that we&#x27;ll be tackling in these early tech demos. Again, early days, but a really exciting field and you see there&#x27;s a lot of players going into it, and we think Planet is well positioned because of our history of doing hundreds of satellites before. We&#x27;re one of the few players that has done that. We&#x27;ve already put fast computers, GPUs, NVIDIA GPUs in space. We already do a lot of stuff with AI, as you&#x27;re aware. We&#x27;re well positioned for this sector.
+
+Colin Canfield: That&#x27;s great. Thank you.
+
+Ashley Johnson: Thank you.
+
+Operator: Thank you for your question. Your next question comes from the line of Edison Yu from Deutsche Bank. Edison, your line is now open. Please go ahead.
+
+Edison Yu: Great. Thank you for taking our questions. I wanted to first follow up on the overall data center. In your kind of early work around the engineering, do you have a sense on what kind of compute density is realistic in the next couple of years? I think the framework that&#x27;s been thrown around is sort of kilowatts per ton. Any sense on what you guys are seeing there? Is it realistic to be like 80, 100? I&#x27;ll stop there for now.
+
+Will Marshall: Well, thanks for the question, Edison. I&#x27;m not going to get into those sort of technical specifics at this stage. Remember, this is really, as Google likes to put it, a moonshot at the present time. It&#x27;s going to be an iterative project that we iterate the capabilities in space. I will point out that there&#x27;s several interlaced challenges to do with the compute, the radiators, and the interconnects between all the different satellites as well as the computers on board any one satellite, and there will be multiple. That complex trade space, I think that a lot of people are focused just on the launch costs, but it is a lot to do with the efficiency of your chips, and because the excess energy you have to give up in heat, you have to radiate out. Efficiency of chips plays a really important part, as well as the networking of those together and the firmware to optimize all of it. It&#x27;s a very complex trade space, and one of the things Planet is really good at is that sort of thing and doing really good systems engineering to bring down costs for that sort of spacecraft system. Again, early days, but those are the kind of problems we&#x27;re tackling.
+
+Edison Yu: Understood. I wanted to ask you about the essay you put out very recently.
+
+Will Marshall: On planetary intelligence.
+
+Edison Yu: On planetary.
+
+Will Marshall: Yeah.
+
+Edison Yu: Yes. Obviously, I think some very profound and I think thought-provoking ideas. I guess in a more kind of operational sense, what do you think is kind of the next, call it, two or three years? How do we see that sort of manifest either in the business or in the industry? What are some paths you could envision to see that manifest more on a commercial operational basis?
+
+Will Marshall: Well, that&#x27;s very much the first part of what I was talking to in that planetary intelligence essay, which is the merger of Earth imaging data with AI and the large language models that are really unlocking the value latent in Earth imaging data in new ways and lowering the barriers to entry. I think that&#x27;s what is most exciting. It doesn&#x27;t depend on the future phases of compute in space or something. I think that that sort of supercharges this when we get to that phase. It&#x27;s natural that sensing for at a planetary level is done in space. We&#x27;ve done that for years. The compute is going to follow, and they all lead into this sort of new planetary intelligence era. Way before that, right now, Earth imaging data and other sort of space data sets and AI are enabling us to do more real-world models. More real-world models open up real-world applications on the ground today in farming, in energy, in insurance, and so on. Most of the entities that we serve today are big governments, big enterprise commercial players. This, in principle, can enable that to be lowered. I think that&#x27;s the most exciting thing now. So that&#x27;s what we&#x27;re mostly focused on. It&#x27;s cool to do the tech demos for compute in space as well, because the long term, that could be very exciting, too.
+
+Edison Yu: Thank you very much.
+
+Ashley Johnson: Great. Thanks, Edison.
+
+Operator: Your next question comes from the line of Jeff Van Rhee from Craig-Hallum Capital Group. Your line is now open.
+
+Jeff Van Rhee: Great. Thanks for taking the questions. Will, on the AI side, interesting, exciting. You&#x27;ve got the beta program now up with a natural language query. Can you just talk about the scope of the trial?
+
+Will Marshall: Yeah.
+
+Jeff Van Rhee: How many participants, thoughts on when that goes GA? I&#x27;d love to hear is kind of maybe in your mind, what are a couple of more compelling use cases you&#x27;re seeing people playing with right now?
+
+Will Marshall: Well, firstly, it&#x27;s very early days. Let me just say, we&#x27;re in a beta testing mode, as I mentioned in the prepared remarks. Again, just like the answer to the prior question, this is about unlocking the latent value in our data more easily and more simply, especially expanding the number of users that could get value out of that really fast. Speed, scale, and simplicity, basically, all in one. It&#x27;s early days in the testing, so I&#x27;m not going to get into specific numbers, but we have a cohort of beta testers just so that we can find where are the best value use cases that we could dive into, and how do we improve that product so that it&#x27;s better able to serve those use cases. Very early days, but what&#x27;s tantalizing about it is that Planet historically has faced this solution gap, that is that our data in principle can answer a lot of questions. In practice, it&#x27;s difficult. You have to build these solutions. We&#x27;ve been focused on these AI-powered solutions, especially with defense and intelligence, MDA, GMS. In principle, this direction can help a lot of others by enabling people to be able to build bespoke solutions on top of our data, leveraging this kind of technology, which can unlock that for a lot more players. We know that value is there, and AI is ready to help us to get to that quicker, I think. That&#x27;s the exciting thing, and it&#x27;s also where Planet is so uniquely positioned, because all of this is because of our daily scan. Our daily scan is really so unique because no one else in the Earth observation sector really is doing that sort of daily scan, at least not commercially. That is the basis for all these applications across wider areas where you don&#x27;t have to task a satellite, but it already covers all the land you&#x27;re interested, whether it&#x27;s for agriculture, energy, and so on. That&#x27;s really great for these AI models.
+
+Jeff Van Rhee: I think it certainly has potential to break open the commercial and civil TAMs for you.
+
+Will Marshall: Yeah.
+
+Jeff Van Rhee: Maybe one last quick one for you. On the Pelican 1&#x27;s up and ramping nicely, 50 cm. You talked about the tech demo on Pelican 2 going to 30 cm. Just any crew swags on based on prior experience, how long you would expect a tech demo for and broad brush sort of strokes on when you think those Pelican 2 to start going up commercially?
+
+Will Marshall: I won&#x27;t comment on that specifically. We have got a bunch more launches this year. We are ramped and at pace on the Pelican Gen 1s as you&#x27;re aware. We already launched three of those earlier this year, including that first one for Sweden. We&#x27;re excited about that Gen 2. It is a tech demo at this stage. A couple of technologies that it has on it&#x27;s got a bit of a bigger telescope to enable it to get to that 30 cm, and it also has satellite to satellite communications as well as the NVIDIA chips that we&#x27;re flying with the other ones. That in combination is what enables the more real-time insights going from hours latency for getting analysis of after you take a picture to minutes. That&#x27;s the biggest improvement. It&#x27;s even more important, I would say, than the resolution improvement, although both are important. We&#x27;ll get back to you once we get that in orbit, start seeing how it performs, but we&#x27;re ready to scale that fleet, too, and excited about the program.
+
+Ashley Johnson: Yeah, I think it&#x27;s important just to highlight that across our satellite fleets, as you know, we tend to repurpose a lot of the components. There&#x27;s a lot of commonalities, even as we iterate on various aspects, whether that&#x27;s improving latency, improving the payload for resolution. That enables us to have a much faster pace of.
+
+Will Marshall: Iteration
+
+Ashley Johnson: Iteration than you might typically see in hardware iterations, especially in space. I would say stay tuned. There&#x27;s a lot of fun stuff coming.
+
+Jeff Van Rhee: Great. Thanks so much. Thanks.
+
+Ashley Johnson: Thank you.
+
+Will Marshall: Thank you.
+
+Operator: Your next question comes from Mike Latimore from Northland Capital Markets. Your line is now open.
+
+Mike Latimore: All right. Great. Yeah. Thank you. Congrats on the quarter. Over the last several quarters, you&#x27;ve highlighted Europe as being an area of urgency and increasing demand. I guess, is that still kind of the most hot spot within the pipeline, or is the pipeline urgency broadening?
+
+Will Marshall: I&#x27;d say it&#x27;s very global. We have strong interest in Asia, U.S. as well, North America. It&#x27;s strong. I think you&#x27;re right. Europe is probably our strongest area. EMEA is strong as you saw in the breakdown, very strong growth in that region. Obviously all of the global interest is driven by a lot of this geopolitical trends. It&#x27;s driving demand because of political uncertainty. In this uncertainty, people want their own sovereign space capabilities, their own access to information about threats in their neighborhood, and we can provide that relatively quickly and affordably. Countries are coming to us. Europe is perhaps most stressed by that kind of situation. Obviously that is driving strong demand there. Of course, we also have a very strong European base. We have hundreds of employees in Europe and a lot of facilities, Mission Control Center in Berlin. As you&#x27;re aware, we&#x27;re now opening a manufacturing site for our most advanced Pelican spacecraft in Berlin as well, approximately doubling our manufacturing capacity. We&#x27;re really leaning into that market opportunity. Planet&#x27;s well-positioned there as well.
+
+Mike Latimore: Great. On the commercial side, nice change in the trajectory there this quarter.
+
+Will Marshall: Yes.
+
+Mike Latimore: Are the drivers of that change sustainable, or was there some one-offs this quarter? How should we think about commercial?
+
+Will Marshall: I think it&#x27;s very sustainable. One of the things about the agriculture partnerships that we mentioned is that we&#x27;ve really turned it around to a point where we&#x27;ve really aligned that business model with the agricultural partners that we&#x27;re doing with, like the John Deere piece that we announced. As they do well, we do well. We took a reset in that area, but now we&#x27;re growing it, and so we feel good. I&#x27;m very happy about that growth as well. Ashley, anything to add?
+
+Ashley Johnson: Yeah. I would just say the comments that we made earlier, both around the AI solutions that we have, things like GMS or MDA as well as this beta of a new natural language-based interface is really enabling us to engage with customers that haven&#x27;t historically really thought about how they might integrate GIS into, or GIS data sets into their modeling and analysis. Even in financial services sector, when you think about what things like GMS or MDA can do, it&#x27;s really unlocking kind of a view into changes in global supply chains and patterns and understanding when a change in pattern could lead to some type of economic indicator of change or market impact. We&#x27;re excited. We are early days certainly in the AI application, also even in exploring how the solutions that we&#x27;ve initially explored primarily in defense and intelligence are unlocking opportunities for us in the commercial sector. We remain very optimistic about how the commercial sector can be a major growth vector for us in the years to come.
+
+Mike Latimore: Okay, great. Thank you.
+
+Ashley Johnson: Thank you.
+
+Operator: Your next question comes from the line of Kristine Liwag from Morgan Stanley. Your line is now open.
+
+Gaby Knafelman: Hi, this is Gaby Knafelman on for Kristine. Thanks for taking the question and congratulations on the quarter. Since last quarter, Planet moved from a 14-day delay in Middle East imagery access to an indefinite restriction for imagery in the conflict region. Have you seen any change in customer behavior as a result? Since the news came out in early April and with recent ceasefire talks, is there any anticipated timeline or framework for restoring satellite imagery access in the Middle East?
+
+Will Marshall: Yeah. Thanks for the question, Kristine. Yeah. When there are conflicts around the world, we always have to balance operational security needs for civilians or military personnel in the area with public interest. I just note something that&#x27;s I think been confused a little bit in media reporting on this, is that all of our core customers continue to have access in that area straight away. It&#x27;s really about publication that could lead to operational security challenges that folks are worried about legitimately and that we&#x27;re putting a delay in place for. Most of our core customers continue to have day-to-day access. Of course, the intent is to unwind that as the conflict resolves. Our stakeholders obviously around the board care about this and we do too. I think that the strong demand we&#x27;ve seen in the region is excellent despite that. Just so you&#x27;re aware, we do have a managed access program for media clients as well. It&#x27;s just moved to a push model, which is rather more similar to other folks in the Earth observation sector, where we provide imagery on an as-needed basis, where we can, and where it&#x27;s not going to hurt security operations in the region. That means that articles continue to happen in the press as well.
+
+Gaby Knafelman: Got it. That&#x27;s super helpful color. Thank you for the clarity. A quick follow-up. Defense and intelligence is clearly becoming a larger portion of revenue and has been the fastest grower for quite some time now. You also highlighted some nice civil government and commercial wins during the quarter. As we look ahead, how should we think about the size and growth of civil and commercial relative to defense and intelligence?
+
+Will Marshall: Well, I think that&#x27;s an excellent question. The way I view it is, long term, I believe the civil and commercial sectors will be bigger than defense intelligence. We&#x27;re obviously leaning into defense intelligence right now because there is such strong demand, and it makes sense for us to lean in there. We&#x27;re very needed. As we were just talking about AI, that helps us unlock these other areas. I think that&#x27;s the right way to think about it. It helps us to accelerate that. Yeah, just the breadth of use cases in commercial, all the sectors we&#x27;ve talked about before, we believe there&#x27;s many tens of billion dollars of TAM to go after in commercial and civil. We&#x27;re going to go after those. I think for the immediate focus, defense and intelligence is the best place to focus because there&#x27;s such strong demand.
+
+Ashley Johnson: Also a very sophisticated customer that provides us with feedback that helps makes our solutions even stronger and we think ultimately much more broadly applicable.
+
+Gaby Knafelman: Great. Thanks so much.
+
+Operator: Thank you for your question. In the interest of time moving forward, please limit yourself to one question. Your next question comes from the line of John Godyn from Citi. Your line is now open.
+
+Jeremy Jason: Hi, this is Jeremy Jason on for John Godyn. Congrats on the quarter. I just wanted to ask what are the upcoming milestones for the key programs that you&#x27;re looking forward to, just for clarity&#x27;s sake? Can you provide any color on the timeline for those?
+
+Will Marshall: Which key programs are you referring to?
+
+Jeremy Jason: Involvement in, for example, Owl. You guys mentioned that in the prepared remarks.
+
+Will Marshall: Oh, like the tech demos. Yeah. There we&#x27;re building our first tech demo spacecraft, scheduled for the end of this year. It&#x27;s a lot of synergy with the Suncatcher, so we&#x27;re using the same bus as the Suncatcher. That&#x27;s the project with Google for compute in space. Same bus, different payload, just like we did with Tanager and Pelican, same bus, different payload. We&#x27;re building that. We&#x27;re very pleased with how that&#x27;s progressing. It&#x27;s still being built right now. It&#x27;s early days. We&#x27;ll let you know when there&#x27;s updates.
+
+Jeremy Jason: Awesome. Thank you so much.
+
+Ashley Johnson: Thank you.
+
+Operator: Thank you for your question. Your next question comes from the line of Trevor Walsh from Citizens. Your line is now open.
+
+Trevor Walsh: Great. Hey, all. Thanks for taking the question. Will, and maybe Ashley, if you want to add as well. There was a smaller competitor, but a competitor that announced a win in late April, end of your quarter, of their own satellite sovereign deal. Much smaller than anything you guys have booked, but I was just curious if you&#x27;re seeing, just based on your own success and that being pretty widely known and publicized, if you&#x27;re seeing more competition specifically in that space, kind of working for government agencies, international, et cetera. Then kind of relatedly, is there a minimum deal size that you all would entertain as far as structuring more where the sovereign or the entity owns the actual satellite, so something more in a JSAT kind of realm? Thanks.
+
+Will Marshall: Yeah, good question. I don&#x27;t think competitive landscape has changed very much. I don&#x27;t know which deal you&#x27;re referring to, but obviously there are other players that can build Earth imaging satellites for countries. Really our differentiator, as I mentioned, is proven track record, having launched hundreds of satellites doing Earth imaging before, and the speed of delivery. The speed of delivery in months rather than years, sometimes decades for these systems. Also cost performance that I would add. Having had that long track record, we&#x27;ve got the cost down of our satellites a lot. Sometimes these things are radically lower cost. We might be launching 10 satellites at the same cost as people were before or companies were before launching just one or more. All those differentiators make us strong in the market, and we haven&#x27;t had too many cases where we see others competing with us. We feel pretty strong.
+
+Ashley Johnson: I would just add, we&#x27;re able to compete on all of the points that Will just made in terms of speed and performance and cost effectiveness. We also are the only ones that can enable these customers to get up and running.
+
+Will Marshall: Straight away.
+
+Ashley Johnson: Immediately.
+
+Will Marshall: Yeah.
+
+Ashley Johnson: On the network of satellites that we have. A combination of the daily scan and the analytics on top, which help inform them where to look and how to best optimize. The sovereign capabilities as they&#x27;re building them out, including how they want those in orbit so that they can get the best performance ultimately out of the fleet that we would build for them. We can very cost effectively get them up and running through a dedicated capacity service or tasking credits so that they immediately are getting the eyes that they need to understand what&#x27;s going on around them. It&#x27;s not just the ability to be best in class in delivering satellites, which obviously we are, but it&#x27;s also the fact that we have the network of satellites and capabilities, the daily scan, and the analytic solutions on top of it that bring value on day one.
+
+Trevor Walsh: Got it. Thanks both.
+
+Ashley Johnson: Thank you.
+
+Operator: Your next question comes from the line of Ryan Koontz from Needham &amp; Company. Your line is now open.
+
+Ryan Koontz: Great, thanks. A question for Ashley on gross margins. Surprised again at the upside here. Can you maybe give us a bridge or unpack what the upside was on mix? Obviously, satellite services deals. Are those lower margins not contributing as much? Maybe help unpack the mix a little bit for us. Thank you.
+
+Ashley Johnson: Yeah. It&#x27;s my favorite kind of upside. It&#x27;s sales performance. As you know, we typically, for the purposes of our own planning, assume pretty back half-weighted sales execution. That just gives us headroom on that front. When they bring in something like an eight figure international deal early and that drives data and solutions revenue, that&#x27;s very high margin upside in the quarter. I really attribute this to the excellent performance of our sales team and the delivery teams that get those customers up and running so that we&#x27;re going from contract to revenue very quickly. The business model that we have, we&#x27;re delivering data comes at relatively low marginal cost, means that when we drive upside on revenue, you see that fall to the bottom line and in this case, it definitely stopped by gross margin along the way and drove upside.
+
+Ryan Koontz: Ashley, that was for your deal you signed in this quarter?
+
+Ashley Johnson: That&#x27;s right.
+
+Ryan Koontz: Great. Thanks.
+
+Ashley Johnson: Thank you.
+
+Operator: Your next question comes from the line of Steven Wahrhaftig from Wedbush Securities. Your line is now open.
+
+Steven Wahrhaftig: Thanks for taking the question. Congrats on the quarter, everybody. Ashley, just a question for you, because it seems like there&#x27;s a lot of different focuses for capital investments. You&#x27;re thinking about the R&amp;D for new AI-enabled solutions. You&#x27;re thinking about the CapEx ramp. You really do have a strong balance sheet. What would you say is the priority from a capital allocation perspective? If I can add just one more onto that, is the company still looking at M&amp;A opportunities? I know that you haven&#x27;t shied away from it, but want to get a little more color on that opportunity. Thanks.
+
+Ashley Johnson: Yeah, thank you for the question. We&#x27;re obviously very proud of our balance sheet, and it&#x27;s a great asset, especially when we&#x27;re delivering such a mission-critical service to really important customers there. It gives them a lot of comfort to see that we have both a strong business and a strong balance sheet to go with it. When we think about capital allocation, as you might imagine, we are very innovative company, and we are never short on ideas. We always have the customer at the center of what we do and our understanding what do customers need that can really unlock market opportunity for us. I&#x27;d say the investments that we&#x27;re making are really prioritizing growth and market capture. How can we sustain or even expand our growth rates and then continue to drive high margins? We gave the Rule of 40 framework, revenue growth rate plus EBITDA margin as one way that we think about making sure that we&#x27;re balancing making these investments, but also running a good business that generates profits, that generates free cash flow, and always has an eye to how with scale our profit margins and free cash flow margins can expand. A lot of exciting things, incredibly innovative teams, but also really doing it in service of market capture and delivering value to customers.
+
+Will Marshall: On the M&amp;A side that you brought up, we&#x27;re mainly focused on execution and have most of what we need. We will do things like the Bedrock acquisition that we did that enhances our AI-powered solutions in really good ways, and that team&#x27;s working really well, by the way, and very integrated into our AI-powered solutions, especially in the defense intelligence space. We&#x27;ll continue to look out for things that could be accretive, especially to the core business product or business synergies. Again, I think we have most of what we need. We&#x27;re mainly heads down focused on executing on the deals we have.
+
+Steven Wahrhaftig: I got it. Thank you.
+
+Ashley Johnson: Thank you.
+
+Operator: Your next question comes from the line of Greg Pendy from Clear Street. Greg, your line is now open.
+
+Greg Pendy: Hey, guys. Thanks for taking my question. Just a real quick one. As you have so many things that&#x27;s going on, especially later in this year with the first Owl and then subsequent launches to follow in 2027, are there any stress areas in either the supply chain or launch that could move things around? Thanks.
+
+Will Marshall: Yeah, we&#x27;re seeing launch be a little bit more competitive than it used to be. Planet is used to working with a lot of players. We&#x27;ve launched 40 rockets, I think on 10 different launch vehicles. We know how to do that, and we have a long history and relationship with various launch providers. I would also say, despite a little bit of extra competition for the space right now. There&#x27;s a lot of new players coming onto the fore right now. We&#x27;re excited about them. We&#x27;re excited about what they can offer as well, and increase competitiveness in the launch sector. As for supply chain, nothing material to point out, but one of the things we of course look at is buying down risk in supply chain by buying components. That&#x27;s one of the reasons that we&#x27;re focused more on growth than profitability, where we need to do that to show up risk. Anything to add to that?
+
+Ashley Johnson: No, I&#x27;d just say, in some of our prior quarters, we&#x27;ve talked about the fact that we&#x27;ve taken up our CapEx, capital expenditures, specifically to make sure we&#x27;re looking at those areas where we can buy in advance to de-risk any supply chain, but also get better pricing by buying more upfront. It is something that we keep an eye on and manage, I think, quite successfully. Generally speaking, the team has a very resilient supply chain.
+
+Greg Pendy: That&#x27;s very helpful. Thanks a lot.
+
+Ashley Johnson: Thank you.
+
+Operator: Thank you. That&#x27;s all the time we have for questions today. I will now turn the call back to Will Marshall, CEO and Co-Founder, for closing remarks.
+
+Will Marshall: Thanks, everyone. We feel like we had an excellent start to the year. A really good momentum. On the financial side, it was great that we got to 42% growth, hitting Rule of 40 for a third consecutive quarter, $900 million in backlog. We feel very solid about the finances. Obviously, it was great on the space side to have our first launch, to send our first Gen 2 tech demo to the launch site, launch Sweden&#x27;s first sovereign satellite. Lots of progress on the space side and on the AI side and other pieces of the product. We did the Super Resolution, the beta stage of our app, and investing in AI is unlocking a lot of the value latent in our data. Really proud of the work done in this quarter that led us to all these results. Thank you to the incredible team and all the efforts that they do to enable this today. Thanks a lot for tuning in.
+
+Operator: This concludes today&#x27;s call. Thank you for attending. You may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 플래닛랩스 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2022','FY2023','FY2024','FY2025','FY2026'];
+const QS=['FY26Q1','FY26Q2','FY26Q3','FY26Q4','FY27Q1'];
+const QG=['FY26Q1','FY26Q2','FY26Q3','FY26Q4','FY27Q1','FY27Q2E'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[131.2,191.3,220.7,244.4,307.7]},
+    {name:'매출총이익',color:PAL[2],data:[48.2,94.0,113.7,140.9,172.8]},
+    {name:'잉여현금흐름',color:PAL[1],data:[-52.5,-84.4,-88.7,-58.7,57.7]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[36.8,49.2,51.5,57.7,56.2]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[36.8,49.2,51.5,57.7,56.2]},
+    {name:'영업이익률(회계)',color:PAL[1],unit:'%',data:[-96.7,-91.9,-73.2,-42.0,-27.1]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[66.3,73.4,81.3,86.8,94.2]},
+    {name:'매출총이익',color:PAL[2],data:[36.6,42.3,46.6,47.3,50.3]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[55.3,57.6,57.3,54.5,53.5]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[55.3,57.6,57.3,54.5,53.5]},
+    {name:'영업이익률(회계)',color:PAL[1],unit:'%',data:[-33.8,-24.5,-20.9,-30.4,-30.5]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:QG,legendId:'lg-guide',h:300,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[66.3,73.4,81.3,86.8,94.2,104.5]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[55.3,57.6,57.3,54.5,53.5,53.5]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='PL_FY27Q1_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

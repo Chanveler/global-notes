@@ -1,0 +1,1621 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  GE Vernova (GEV) FY26Q2 실적 리뷰 — 2026-07-22 발표
+  · 리포트_스켈레톤_템플릿.html 복제본 (v1·v2 는 스켈레톤 미사용이라 _구규격 으로 내림)
+  · 원천: 회사 보도자료·10-Q + 2026-07-22 컨퍼런스콜 전문(부록 C)
+  · 색 컨벤션: 미국식 — 상승 초록(.up), 하락 빨강(.down)
+════════════════════ -->
+<title>GE Vernova (GEV) FY26Q2 실적 리뷰 — 2026-07-22</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">GE Vernova</span>
+  <span class="tb-code">GEV · NYSE</span>
+  <span class="tb-price">FY26Q2 매출 US$111.0억</span>
+  <span class="tb-chg">조정 EBITDA 마진 11.3% · GAAP EPS US$2.47</span>
+  <span class="tb-badge">매출 상회 · EPS 하회</span>
+  <span class="tb-date">발표일 <b>2026-07-22</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>GE Vernova (GEV) FY26Q2 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+가스터빈·전력망 기자재·풍력 — GE 에서 2024년 분사한 전력 설비 종합회사 | 실적 이벤트 리포트 |
+발표일 <b>2026-07-22</b> · 분기종료 <b>2026-06-30</b> | 회계 <b>US GAAP</b>(부문 지표는 조정 EBITDA) ·
+통화 <b>USD</b> | 데이터: 회사 IR 보도자료 · 2026-07-22 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">수주·현금흐름 서프라이즈</span>
+    <span class="badge b-blue">가이던스 상향</span>
+    <span class="badge b-red">발표 당일 −5.9%</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출</b> US$111.0억 (<span class="up">전분기 대비 +18.9%</span>,
+            <span class="up">전년 대비 +22%</span>, 유기적 +12%) — 컨센서스 US$107.2억을
+            <span class="up">3.5% 상회</span></li>
+        <li><b>조정 EBITDA</b> US$12.5억 · 마진 11.3% (전년 대비 +280bp, 유기적 +340bp) —
+            볼륨·가격·생산성이 물가 상승을 넘어섬</li>
+        <li><b>희석 EPS(GAAP)</b> US$2.47 (<span class="up">전년 대비 +33%</span>, 전년 US$1.86) —
+            시장 예상 약 US$3.17을 <span class="down">하회</span>.
+            다만 회사가 조정 EPS 를 공시하지 않아 비교에 한계가 있음</li>
+        <li><b>수주</b> US$242억 (<span class="up">+88%</span>) · <b>수주잔고</b> US$1,760억
+            (전분기 대비 +US$130억) · 수주÷매출 2배 초과</li>
+        <li><b>잉여현금흐름</b> US$51억 (전년 US$1.9억) — <b>2025년 연간 전체를 한 분기에 상회</b></li>
+        <li><b>가이던스</b>: FY2026 매출 US$455~465억으로 상향, 잉여현금흐름 US$115~125억으로
+            대폭 상향(직전 US$65~75억), 조정 EBITDA 마진 12~14% 유지</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>기대치 부담</b> — 연초 이후 +62% 오른 뒤의 발표였고, 수주·현금흐름이 강했음에도
+            GAAP EPS 가 시장 눈높이를 밑돌아 당일 −5.9%. 주가가 이미 슈퍼사이클을 반영함</li>
+        <li><b>풍력 적자</b> — 수주 −40%, 부문 EBITDA −US$2.75억. 가스·전력망의 이익을
+            갉아먹는 구조가 아직 풀리지 않음</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">매출</div><div class="kpi-val">US$111.0억</div><div class="kpi-sub"><span class="up">전년 대비 +22%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">조정 EBITDA 마진</div><div class="kpi-val">11.3%</div><div class="kpi-sub"><span class="up">+280bp</span></div></div>
+    <div class="kpi"><div class="kpi-lab">수주</div><div class="kpi-val">US$242억</div><div class="kpi-sub"><span class="up">+88%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">수주잔고</div><div class="kpi-val">US$1,760억</div><div class="kpi-sub"><span class="up">+US$130억</span></div></div>
+    <div class="kpi"><div class="kpi-lab">잉여현금흐름</div><div class="kpi-val">US$51억</div><div class="kpi-sub"><span class="up">전년 US$1.9억</span></div></div>
+    <div class="kpi"><div class="kpi-lab">EPS(GAAP)</div><div class="kpi-val">US$2.47</div><div class="kpi-sub"><span class="up">전년 대비 +33%</span></div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — 실적의 질은 <b>매우 강함</b>: 수주 +88%·수주잔고 US$1,760억·
+    잉여현금흐름이 작년 연간치를 한 분기에 상회, 가이던스도 매출·현금흐름 양쪽 상향.
+    다만 주가가 슈퍼사이클을 이미 반영해 EPS 컨센서스 하회와 겹치며 단기 차익실현 압력임.</div>
+  <p class="note">회계기준 US GAAP · 통화 USD. 부문 지표는 회사가 제시한 조정 EBITDA 기준이며
+    준비발언의 성장률은 별도 표기가 없으면 Prolec GE 인수 효과를 뺀 유기적 기준임.
+    컨센서스는 2026-07-22 발표 직전 시장 추정치이며 2차 자료임.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (2021~2025)</h2>
+<p class="sub">2024년 4월 GE 에서 분사했으므로 2021~2023년은 분사 전 카브아웃 재무제표 기준임.
+US GAAP 로 통일했고 부문 조정 EBITDA 와는 기준이 다름.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-20,000</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">US$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2021</text><rect x="88.17599999999999" y="55.706133333333355" width="34.016" height="149.6272" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="50.706133333333355" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">33,006</text><rect x="126.19199999999998" y="205.33333333333334" width="34.016" height="4.007466666666659" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="222.3408" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-884</text><rect x="164.20799999999997" y="205.33333333333334" width="34.016" height="3.2821333333333484" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="221.6154666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-724</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022</text><rect x="246.57600000000002" y="70.90186666666668" width="34.016" height="134.43146666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="65.90186666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,654</text><rect x="284.59200000000004" y="205.33333333333334" width="34.016" height="13.060533333333325" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="231.39386666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-2,881</text><rect x="322.608" y="205.33333333333334" width="34.016" height="12.339733333333328" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="230.67306666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-2,722</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023</text><rect x="404.976" y="54.64986666666667" width="34.016" height="150.68346666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="49.64986666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">33,239</text><rect x="442.992" y="205.33333333333334" width="34.016" height="4.184266666666673" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="222.51760000000002" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-923</text><rect x="481.008" y="205.33333333333334" width="34.016" height="2.148799999999966" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="220.4821333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-474</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024</text><rect x="563.3760000000001" y="46.96133333333333" width="34.016" height="158.372" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="41.96133333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">34,935</text><rect x="601.392" y="203.19813333333332" width="34.016" height="2.135200000000026" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="198.19813333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">471</text><rect x="639.4080000000001" y="198.26586666666668" width="34.016" height="7.067466666666661" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="193.26586666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,559</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025</text><rect x="721.7760000000001" y="32.758399999999995" width="34.016" height="172.57493333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="27.758399999999995" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">38,068</text><rect x="759.792" y="199.04106666666667" width="34.016" height="6.292266666666677" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="194.04106666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,388</text><rect x="797.8080000000001" y="183.21519999999998" width="34.016" height="22.11813333333336" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="178.21519999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,879</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="164" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="143.2,92 301.6,136.88 460,98.80000000000001 618.4000000000001,59.36000000000004 776.8000000000001,26.720000000000027" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="92" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="136.88" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="98.80000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="59.36000000000004" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="26.720000000000027" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익(US$백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-10</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025</text><polyline points="66,62.66666666666666 262,88.18666666666667 458,66.53333333333333 654,44.106666666666655 850,25.546666666666653" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="62.66666666666666" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="88.18666666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="66.53333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="44.106666666666655" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="25.546666666666653" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,199.54666666666668 262,253.68 458,200.32 654,167.84 850,150.05333333333334" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="199.54666666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="253.68" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="200.32" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="167.84" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="150.05333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,195.68 262,249.81333333333333 458,189.49333333333334 654,143.86666666666667 850,79.68" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="195.68" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="249.81333333333333" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="189.49333333333334" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="143.86666666666667" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="79.68" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+<tbody>
+<tr><td>매출 (US$M)</td><td>33,006</td><td>29,654</td><td>33,239</td><td>34,935</td><td>38,068</td></tr>
+<tr><td>영업이익 (US$M)</td><td>-884</td><td>-2,881</td><td>-923</td><td>471</td><td>1,388</td></tr>
+<tr><td>순이익 (US$M)</td><td>-724</td><td>-2,722</td><td>-474</td><td>1,559</td><td>4,879</td></tr>
+<tr><td>매출총이익률 (%)</td><td>15.0</td><td>11.7</td><td>14.5</td><td>17.4</td><td>19.8</td></tr>
+<tr><td>영업이익률 (%)</td><td>-2.7</td><td>-9.7</td><td>-2.8</td><td>1.4</td><td>3.7</td></tr>
+<tr><td>순이익률 (%)</td><td>-2.2</td><td>-9.2</td><td>-1.4</td><td>4.5</td><td>12.8</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 2022년 바닥(영업손실 −US$28.8억)에서
+  2025년 흑자 전환까지의 궤적이 이 회사의 전부임. 2025년 순이익률 12.8%는 영업이익률 3.7%의
+  세 배가 넘는데, 영업 밖 항목이 실린 숫자라 <b>영업이익률로 추세를 봐야 함</b>.</div>
+<p class="note"><b>출처</b>: 회사 IR 재무제표 및 stockanalysis 집계. 2021~2023년은 분사 전
+  카브아웃 기준이라 분사 후와 완전히 같은 잣대는 아님.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 부문별 실적</h2>
+<p class="sub">분기 매출은 14개 분기(2023Q1~2026Q2). 분기 영업이익·순이익 시계열은 분사 전 구간이
+섞여 같은 잣대로 잇지 못해 싣지 않았고, 대신 회사가 공시하는 <b>부문별 조정 EBITDA</b>로 대신함.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">US$M</text><text x="92.28571428571428" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q1</text><rect x="73.91999999999999" y="203.2208" width="36.731428571428566" height="92.7792" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="92.28571428571428" y="198.2208" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,822</text><text x="148.85714285714286" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q2</text><rect x="130.49142857142857" y="185.5816" width="36.731428571428566" height="110.41839999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="148.85714285714286" y="180.5816" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,119</text><text x="205.42857142857142" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q3</text><rect x="187.06285714285713" y="183.7592" width="36.731428571428566" height="112.24080000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="205.42857142857142" y="178.7592" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,253</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q4</text><rect x="243.6342857142857" y="159.388" width="36.731428571428566" height="136.612" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="154.388" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,045</text><text x="318.57142857142856" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q1</text><rect x="300.2057142857143" y="197.264" width="36.731428571428566" height="98.73599999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="318.57142857142856" y="192.264" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,260</text><text x="375.1428571428571" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q2</text><rect x="356.77714285714285" y="184.4256" width="36.731428571428566" height="111.5744" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="375.1428571428571" y="179.4256" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,204</text><text x="431.7142857142857" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q3</text><rect x="413.34857142857146" y="174.78320000000002" width="36.731428571428566" height="121.21679999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="431.7142857142857" y="169.78320000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,913</text><text x="488.2857142857143" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q4</text><rect x="469.92" y="152.41119999999998" width="36.731428571428566" height="143.58880000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="488.2857142857143" y="147.41119999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,558</text><text x="544.8571428571429" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q1</text><rect x="526.4914285714286" y="186.76479999999998" width="36.731428571428566" height="109.23520000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="544.8571428571429" y="181.76479999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,032</text><text x="601.4285714285714" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q2</text><rect x="583.0628571428572" y="172.0904" width="36.731428571428566" height="123.90960000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="601.4285714285714" y="167.0904" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,111</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q3</text><rect x="639.6342857142857" y="160.4216" width="36.731428571428566" height="135.5784" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="155.4216" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,969</text><text x="714.5714285714286" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q4</text><rect x="696.2057142857143" y="146.9984" width="36.731428571428566" height="149.0016" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="714.5714285714286" y="141.9984" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,956</text><text x="771.1428571428572" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q1</text><rect x="752.777142857143" y="168.9896" width="36.731428571428566" height="127.0104" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="771.1428571428572" y="163.9896" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,339</text><text x="827.7142857142858" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q2</text><rect x="809.3485714285715" y="144.9856" width="36.731428571428566" height="151.0144" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="827.7142857142858" y="139.9856" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,104</text></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>분기 매출</label></div>
+<p class="cap">막대 = 분기 매출(US$백만). 2026Q2 US$11,104M 은 분기 사상 최대임.</p>
+
+<h3>부문별 실적 (2026Q2)</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#252d3a" stroke-width="1"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-2,000</text><line x1="64" x2="856" y1="198" y2="198" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">US$M</text><text x="196" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Power</text><rect x="152" y="39.167" width="42" height="158.833" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="173" y="34.167" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,477</text><rect x="198" y="168.101" width="42" height="29.899" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="219" y="163.101" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,031</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Electrification</text><rect x="416" y="92.52700000000002" width="42" height="105.47299999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="87.52700000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,637</text><rect x="462" y="178.541" width="42" height="19.459000000000003" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="173.541" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">671</text><text x="724" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Wind</text><rect x="680" y="139.246" width="42" height="58.75399999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="701" y="134.246" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,026</text><rect x="726" y="198" width="42" height="7.974999999999994" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="747" y="218.975" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-275</text><text x="864" y="260" font-size="11" fill="#fbbf24">-20%</text><text x="864" y="202" font-size="11" fill="#fbbf24">-10%</text><text x="864" y="144" font-size="11" fill="#fbbf24">0%</text><text x="864" y="86" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="196,30.960000000000008 460,33.28 724,218.88" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="196" cy="30.960000000000008" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="33.28" r="3.5" fill="#fbbf24"></circle><circle cx="724" cy="218.88" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>부문 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>조정 EBITDA</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>EBITDA 마진</label></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>매출 (US$M)</th><th>조정 EBITDA (US$M)</th><th>EBITDA 마진</th><th>수주 성장률</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Power (가스·원자력)</td><td>5,477</td><td>1,031</td><td>18.8% (+320bp)</td><td class="up">+135%</td></tr>
+<tr class="hl"><td>Electrification (전력망)</td><td>3,637</td><td>671</td><td>18.4% (+700bp)</td><td class="up">+93%</td></tr>
+<tr><td>Wind (풍력)</td><td>2,026</td><td>-275</td><td>-13.6%</td><td class="down">-39%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> Power 와 Electrification 의 EBITDA 마진이
+  <b>18%대로 나란히 붙었음</b>. 전력망 부문이 700bp 뛰어 가스와 같은 수익성에 올라선 것이
+  이번 분기의 구조 변화이며, 두 부문 합산 이익이 풍력 적자를 덮고도 남음.</div>
+
+<h3>가스터빈 계약 물량</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>구분</th><th>2026Q1</th><th>2026Q2</th><th>연말 목표</th></tr></thead>
+<tbody>
+<tr class="hl"><td>계약 물량 합계</td><td>100GW</td><td>116GW</td><td>125GW 이상</td></tr>
+<tr><td>수주잔고</td><td>44GW</td><td>53GW</td><td>슬롯 예약 초과 전환</td></tr>
+<tr><td>슬롯 예약 계약</td><td>56GW</td><td>63GW</td><td>순차 수주 전환</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">2026Q2 신규 서명 20GW(중장비 52기·에어로 61기). 고객 약 100곳·26개국이며
+  이 가운데 약 80%가 전통 고객, 20%가 데이터센터임. 출하는 29기(+38%, 에어로 16기 포함).</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜</h2>
+<p class="sub">2026-07-22 · 4.1 준비발언 핵심 · 4.2 질의응답 전 문항. 원문은 부록 참조.</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">수주 US$242억 · 수주잔고 US$1,760억</div>
+  장비 수주가 두 배 넘게 늘고 서비스 수주가 15% 증가함. 수주잔고는 전분기 대비 US$130억 늘었고
+  <b>2027년 US$2,000억</b> 도달 궤도임. 장비 잔고 US$880억(전년 대비 +77%),
+  서비스 잔고 US$880억(+12%)으로 절반씩임.
+</div>
+<div class="comment">
+  <div class="h">가스터빈 생산능력 20GW → 24GW → 30GW</div>
+  분기 3GW 출하에서 <b>3분기부터 분기 5GW</b>로 올라가 연 20GW 궤도에 들어감.
+  가스 공장에 기계 325대를 설치했고 연말까지 약 400대가 됨. 2028년 24GW, 2030년 30GW 계획이며
+  기존 공장 안에서 증설하는 방식이라 자본 부담이 작고 <b>고객 선수금으로 조달</b>함.
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 「고객 선수금으로 증설을 조달한다」가 핵심임.
+  잉여현금흐름 US$51억 가운데 운전자본 기여가 US$64억이라는 사실과 같은 이야기이며,
+  현금흐름을 영업 성과로만 읽으면 안 되는 이유임.</div>
+<div class="comment">
+  <div class="h">가격 — 상반기 장비 수주 단가가 2025년 4분기 대비 20% 이상 높음</div>
+  높은 가격에 잡아둔 슬롯 예약이 수주로 전환되며 단가가 올라감. 하반기 가스 장비 수주의
+  kW당 단가는 2025년 4분기 대비 <b>10~20%p 범위의 상단</b>을 예상함. 서비스도 물량과 가격이 함께
+  좋아 거래성 수주의 대당 금액이 매년 두 자릿수로 오르는 중임.
+</div>
+<div class="comment">
+  <div class="h">Electrification 데이터센터 수주 상반기 US$50억 초과</div>
+  2026Q2에만 데이터센터 수주 US$27억을 잡았고 상반기 누계가 US$50억을 넘어
+  <b>2025년 연간의 두 배 이상</b>임. 장비 수주잔고가 US$400억을 넘어섬. Prolec 인수 덕에
+  상반기 미국 변압기 수주 US$8억을 <b>해외 공장으로 소화</b>했는데 이는 지분을 다 갖기 전에는
+  할 수 없던 일임.
+</div>
+<div class="comment">
+  <div class="h">풍력 — 수주 −40%, 부문 EBITDA −US$2.75억</div>
+  미국 육상 신규 장비 수요가 약한 상태가 이어짐. 인허가 지연과 관세 불확실성 탓에 반등 시점을
+  짚기 어렵다고 밝힘. 다만 육상 서비스는 <b>3개 분기 연속</b> 전년 대비 마진이 크게 개선됐고,
+  3분기 부문 EBITDA 는 <b>대체로 손익분기</b>를 예상함.
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 풍력의 손익분기 복귀 경로가 신규 장비가 아니라
+  <b>서비스</b>라는 점이 중요함. 타워·부품을 대는 국내 공급사에는 물량 회복 신호가 아니며,
+  미국 관세(2-3-2) 결론이 나오기 전까지 수주 가시성이 없음.</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">애널리스트 10명 · 10문항. 사회자가 1인 1문항을 요청해 추가 질문이 거의 없었음.
+  문항을 고르지 않고 전부 실음.</p>
+
+<h3>Nicole DeBlase — Deutsche Bank</h3>
+<div class="qa"><div class="q">Q1. 2030년 30GW 는 새로운 숫자임. 대규모 증설은 여전히 검토 대상이 아닌지,
+  그리고 그린빌 공장은 3분기 가동 계획대로인지.</div>
+<div class="a">(Strazik) 3분기부터 분기 3GW 출하를 <b>5GW 로 올림</b> — 계획대로이며 하반기 두 분기 모두
+  연 20GW 궤도로 인도함. 가스 공장에 기계 <b>325대</b>가 설치됐고 연말까지 약 400대가 됨.
+  2028년 24GW 로 가는 주조·단조품이 2027년에 들어오는 것이 눈에 보임. 린 생산으로 공장 안에
+  공간을 더 만들었고 7월에 Robotech Automation 인수를 마쳐 자동화로 기존 부지 안에서 생산능력을 더 얻음.
+  중요한 점은 이 생산능력의 일부가 결국 <b>서비스용</b>으로 필요하다는 것임 —
+  HA 는 지금 130기가 돌고 325기가 계약돼 있는데 기저부하로 4년마다 대정비를 받으므로
+  다음 10년 중반이면 정비 물량이 크게 늘어남.</div></div>
+<div class="interp"><span class="tag">🔎 해석</span> 주조·단조품이 2027년에 들어오는 것이 보인다는
+  발언이 국내와 가장 가까움. 두산에너빌리티·태웅 등 대형 단조 업체의 발주가 2026년 하반기에서
+  2027년에 걸쳐 잡힌다는 뜻이며, 30GW 계획은 그 뒤를 잇는 물량임.</div>
+
+<h3>Andrew Obin — Bank of America</h3>
+<div class="qa"><div class="q">Q2. 북미 수요는 가시성이 있으나 북미 밖 수요는 어떤지. 미국은 전력망 제약이
+  있을 텐데 향후 5년 국제 가스 기회를 설명해줄 수 있는지.</div>
+<div class="a">(Strazik) 대만은 중요한 시장이며 이미 <b>10GW 넘는 HA</b>가 계약돼 가동 중이거나 실행 중임.
+  사우디도 실질 수요가 있음. 멕시코는 전력망 재정비를 두고 논의가 활발함. 동남아는 전력망보다
+  <b>EPC 역량</b>을 어떻게 활용할지에 논의가 몰려 있는데 <b>90일 전보다 목소리가 커졌음</b>.
+  이번 분기 카타르에서 계약을 체결했음. 미국만이 아니라 여러 글로벌 시장에서 건강한 수요가 이어짐.</div></div>
+
+<h3>Nigel Coe — Wolfe Research</h3>
+<div class="qa"><div class="q">Q3. 연말까지 설치되는 기계만으로 6GW 증설을 달성하는 것인지, 인력 확충은 어떤지.
+  그리고 2031년이 연내 거의 다 차면 2032년·2033년 수요는 어떤지.</div>
+<div class="a">(Strazik) 2031년은 연말까지 <b>절반 이상</b> 계약됨. 2032년 이후도 논의가 진행 중이나
+  계약 시점을 말하려면 시간이 더 필요함 — 6년 앞을 보는 일이라 하반기에 훨씬 많이 알게 됨.
+  기계는 연말 약 400대까지 가고, 30GW 로 가려면 <b>400대를 넘어 추가 투자</b>가 필요하나 지금 넣는 것과
+  같은 장비이고 기존 부지 안이라 <b>설비투자 규모는 크지 않음</b>.
+  (Parks) 인력은 15GW 에서 20GW 로 넘어가는 것을 대비해 <b>1년 전부터</b> 뽑아 기존 인력 옆에서
+  훈련시켰음. 훈련 기간이라 가동률이 낮은 인력을 안고도 마진은 계속 확대됐음.</div></div>
+
+<h3>Andrew Kaplowitz — Citi</h3>
+<div class="qa"><div class="q">Q4. 올해 데이터센터 수주가 US$50억을 넘었고 상반기 전체 수주 US$140억 가운데 상당 부분임.
+  원래 제시한 GW당 US$2~3억 규모를 크게 넘는데, 고체상 변압기와 중전압 무정전 전원까지 넣으면
+  잠재 규모는 얼마나 되는지.</div>
+<div class="a">(Strazik) 숫자는 모두 정확함 — 상반기 수주 약 US$140억 중 데이터센터가 약 US$50억임.
+  다만 그 US$50억에는 <b>고체상 변압기 수주가 아직 하나도 없음</b>. 5MW 시제품을 지난주 실물로 봤고
+  연내 고객에 인도하나 수주는 <b>2027년이 가장 이름</b>. 중전압 무정전 전원 블록은 고체상 변압기보다
+  먼저 수주가 나올 수 있음. 지금 투자 중인 것만 합쳐도 GW당 공급 범위는 현재의
+  <b>2~3배</b>가 될 것으로 보며, 그 증분은 2026년보다 <b>2027년 수주</b>에서 기대하는 편이 타당함.</div></div>
+<div class="interp"><span class="tag">🔎 의견</span> 데이터센터 전력 공급 범위가 GW당 2~3배로 넓어진다는 것은
+  같은 데이터센터 한 곳에서 뽑는 매출이 배로 늘어난다는 뜻임. 다만 회사 스스로 2027년 이야기라고
+  못박았으므로 2026년 실적에 넣어 추정하면 앞서감.</div>
+
+<h3>Ameet Thakkar — BMO Capital Markets</h3>
+<div class="qa"><div class="q">Q5. 작년 12월에 짚었던 고체산화물 연료전지는 8~9개월이 지났는데 진척이 있는지.</div>
+<div class="a">(Strazik) 기술 진척에 매우 고무돼 있음. 12월에는 연구실 수준이었으나 지금은
+  <b>자동화 라인</b>을 짓고 있고 7월에 직접 봤음. 연료전지의 근본 질문인 <b>수명</b>을 여러 시험실에서
+  검증하는 중임. 열용사 기술로 <b>설비투자 효율</b>이 좋다는 점도 계속 확인됨. 다만 고객과의 상업 논의는
+  2026년이 아니라 <b>2027년</b> 이야기이며 2026년은 기술 검증의 해임.</div></div>
+
+<h3>David Arcaro — Morgan Stanley</h3>
+<div class="qa"><div class="q">Q6. 2026년이 가스터빈 수주의 정점이 될 가능성을 어떻게 보는지,
+  그것이 성장 전망에 무엇을 뜻하는지.</div>
+<div class="a">(Strazik) 계약 물량은 올해를 넘어 계속 늘어날 <b>분명한 경로</b>가 보임. 지금 116GW,
+  연말 125GW 이상이며 하반기부터 연 20GW 궤도라 <b>앞으로 여섯 분기에 최소 30GW</b>를 출하함.
+  2027년 말 계약 물량은 2026년 말보다 건강하게 더 늘 것으로 봄. 관건은 고객이 몇 년 앞까지 계약할
+  준비가 됐는지, 그리고 EPC 확약을 얼마나 빨리 받아 슬롯 예약을 수주로 바꿀 수 있는지임.
+  <b>일정에 확실한 경로가 없으면 수주로 넣지 않음</b>. 한 걸음 물러서 보면 US$1,760억 잔고의
+  절반이 서비스이며, 지금 쌓는 장비가 다음 10년 서비스 성장을 만듦.</div></div>
+<div class="interp"><span class="tag">🔎 해석</span> 「일정에 확실한 경로가 없으면 수주로 넣지 않는다」는
+  수주 인식 기준의 보수성을 밝힌 것임. 슬롯 예약 63GW 가 언제 수주로 바뀌는지가 실적 인식의
+  <b>속도 변수</b>이며, 잔고 숫자만 비교하면 회사 간 기준 차이를 놓침.</div>
+
+<h3>Joe Ritchie — Goldman Sachs</h3>
+<div class="qa"><div class="q">Q7. 업계 전체 생산능력을 어떻게 보는지. 지금 나와 있는 증설 계획이 수요 대비
+  과한 것은 아닌지 우려 수준을 듣고 싶음.</div>
+<div class="a">(Strazik) 중장비 가스터빈은 향후 6년 업계 가용 생산능력을 꽤 정밀하게 보고 있으며
+  <b>수요 대비 균형</b>이라고 봄. 덜 분명한 것은 중장비 물량이 제한된 틈을 노린
+  <b>소형 응용</b>에서 얼마나 공급이 생길지인데, 5~6년 뒤를 정확히 알기 어려움. 다만 그 영역과는
+  경쟁이라기보다 <b>보완</b> 관계이며 중장비의 효율 경쟁력이 매우 높음. 그리고 30GW 생산능력의 일부는
+  다음 10년 중반의 <b>정비 물량</b>에 필요함.</div></div>
+
+<h3>Julien Dumoulin-Smith — Jefferies</h3>
+<div class="qa"><div class="q">Q8. 2026년 수주 정점 논쟁을 좀 더 쪼개고 싶음. 터빈이 아닌 나머지 품목은 어떻게 보는지,
+  그리고 하반기 2029년 물량의 EPC 상황은.</div>
+<div class="a">(Strazik) 고객이 슬롯 예약을 실제 프로젝트로 <b>일정대로 구체화</b>하는 데 좋은 진척을 내고 있음.
+  그래서 하반기에 수주잔고 물량이 슬롯 예약 물량을 넘어서는 변곡점에 도달한다고 말한 것임.
+  장기 슬롯 예약을 쥔 고객들이 운영상 진도를 내는 것이 하반기 수주 전환을 만드는 힘이며,
+  대체로 고무적임.</div></div>
+
+<h3>Chris Dendrinos — RBC Capital Markets</h3>
+<div class="qa"><div class="q">Q9. 이번 분기는 에어로 파생형 비중이 높았음. 중장비 터빈에 대한 고객의 관심은 여전한지,
+  아니면 에어로 수요가 더 강해진 것인지.</div>
+<div class="a">(Strazik) 중장비 수요는 매우 강함. 상당수 경우 에어로는 장기적으로 중장비의
+  <b>보완재</b>임. 중장비가 설치·시운전될 때까지 고객이 에어로로 먼저 버티는 구조임.
+  출하 간격이 24개월이어도 에어로 시운전은 <b>6개월</b> 정도로 빠른 반면 중장비는 출하 후
+  현장에서 <b>18개월</b>이 더 걸림. 즉 에어로가 <b>첫 전력을 앞당겨 주는 다리</b> 역할을 하며
+  그동안 고객은 2030년대 초 EPC 역량을 확보함.</div></div>
+<div class="interp"><span class="tag">🔎 해석</span> 에어로 비중 상승을 <b>수요 약화가 아니라 시차 메우기</b>로
+  설명함. 이번 분기 kW당 단가가 오른 것도 에어로 믹스 때문이라 했으므로, 단가 상승을
+  가격 결정력으로만 읽으면 과대 해석임.</div>
+
+<h3>Sunaina Ocalan — Barclays</h3>
+<div class="qa"><div class="q">Q10. 고체상 변압기가 시험을 지나면 기회를 어떻게 봐야 하는지. 최초 제품인 만큼
+  시험 기간에 고객과 개발비 분담이나 위험 분담 계약이 있는지.</div>
+<div class="a">(Strazik) 첫 5MW 실내용은 하이퍼스케일러와 <b>연구개발비를 나눈 것</b>이며 연내 인도해
+  시험 기간을 거침. 그 이후의 수주는 다른 사업과 다르지 않은 <b>통상적 거래</b>가 됨.
+  준비발언에서 말한 6MW 실외용은 <b>다른 하이퍼스케일러</b>와 향후 18개월에 걸쳐 역시 개발비를 나눔.
+  중전압 무정전 전원은 고체상 변압기보다 먼저 수주로 들어올 수 있음. 남은 관건은
+  AI 데이터센터가 얼마나 빨리 800V 직류로 옮겨가느냐이며, 그 확신이 서면 시제품 단계에서
+  대량 수주로 넘어감.</div></div>
+
+<p class="note">발언 수치는 회사 보도자료로 교차검증했음. 확보하지 못한 항목은 지어내지 않았음.
+  영문 전문은 부록 참조.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">GE Vernova 자료에 직접 명시된 관계와 밸류체인 추정을 구분해 표기했음.
+  종목마다 관계 한 줄과 근거를 함께 실었음.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>전력기기(변압기·개폐기)</b>: 우호적임. GEV 전력망 부문 수주 +93%·장비 잔고 US$400억은
+  <b>미국 전력망 투자가 계획이 아니라 집행 단계</b>임을 보여줌. 국내 3사는 GEV 의 공급사가 아니라
+  <b>같은 파이를 두고 겨루는 경쟁자</b>이나, 파이 자체가 커지는 국면이라 수혜로 읽음.</li>
+<li><b>대형 단조·주조</b>: 우호적임. CEO 가 2028년 24GW 를 위한 주조·단조품이 2027년에 들어오는 것이
+  보인다고 직접 말했음. 발주가 2026년 하반기~2027년에 걸쳐 잡힌다는 뜻임.</li>
+<li><b>풍력 기자재</b>: 부담임. GEV 풍력 수주 −40%, 부문 EBITDA −US$2.75억이며 회사가
+  <b>반등 시점을 짚기 어렵다</b>고 밝혔음. 손익분기 복귀 경로도 신규 장비가 아니라 서비스임.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr><td>두산에너빌리티</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel">GE Hitachi 소형모듈원자로 BWRX-300 주기기 공급 협력. 이번 콜에서 GEV 가
+    온타리오 소형모듈원자로 진척과 미국 신규 선정 2건을 밝힘. 대형 가스터빈 부품 협력 이력도 있음</td>
+  <td>콜 직접 언급(소형모듈원자로) + 밸류체인 추정(가스 부품)</td></tr>
+<tr><td>태웅 · 현진소재</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel">대형 단조. CEO 가 2028년 24GW 증설용 주조·단조품이 2027년에 들어온다고 명시했으나
+    국내사 이름은 거론하지 않았음</td>
+  <td>콜 언급(품목) + 밸류체인 추정(업체)</td></tr>
+<tr><td>HD현대일렉트릭 · 효성중공업</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel">미국 변압기 현지 생산·수출. GEV 전력망 수주 +93%는 전방 수요를 확인해주는 숫자이나
+    양사는 공급사가 아니라 경쟁자임. 파이 확대에 따른 간접 수혜임</td>
+  <td>밸류체인 추정 · GEV 자료 직접 명시 아님</td></tr>
+<tr><td>LS ELECTRIC · 제룡전기</td><td><span class="badge b-gray">중립~수혜</span></td>
+  <td class="rel">배전기기·미국향 변압기 수출. 전력망 투자 사이클에는 우호적이나 GEV 와의
+    직접 거래 근거를 확인하지 못했음</td>
+  <td>밸류체인 추정 · 직접 관계 미확인</td></tr>
+<tr><td>씨에스윈드</td><td><span class="badge b-red">부담</span></td>
+  <td class="rel">서구 풍력 원청향 타워 공급. GEV 풍력 수주 −40%와 미국 육상 부진은
+    전방 수요 위축을 그대로 보여줌</td>
+  <td>콜 직접 언급(풍력 수주) + 밸류체인 추정(납품 관계)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ GEV 자료에 직접 명시되지 않은 연결은 「밸류체인 추정」으로 표기했음.
+  실제 판단은 각 기업 사업보고서로 익스포저를 따로 확인해야 함.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>대형 단조·주조</td><td>A. 전방 설비투자</td><td>●●●</td>
+  <td class="rel">2028년 24GW·2030년 30GW 증설의 장납기 병목 품목. CEO 가 2027년 입고를 명시해
+    발주 시점이 특정됨</td></tr>
+<tr><td>변압기·개폐기</td><td>A. 전방 설비투자</td><td>●●</td>
+  <td class="rel">전력망 수요 확대의 동반 수혜이나 국내사는 GEV 공급사가 아닌 경쟁자라 간접임</td></tr>
+<tr><td>소형모듈원자로 주기기</td><td>B. 기술·사양 강도</td><td>●●</td>
+  <td class="rel">GEV 가 미국 신규 선정 2건과 온타리오 진척을 밝힘. 물량이 아직 작아 강도는 중간임</td></tr>
+<tr><td>풍력 타워·부품</td><td>A. 전방 설비투자(역방향)</td><td>●</td>
+  <td class="rel">수주 −40%로 전방 발주가 줄어드는 방향임. 회복 신호가 서비스에 있어 부품에는 닿지 않음</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">엔진: A. 전방 설비투자·증설(넓고 얕게) / B. 기술·사양 강도 상승(좁고 깊게) /
+  C. 고부가 제품 사이클 증폭. 시차: 단조·주조는 증설 결정에서 입고까지 12~18개월 선행함.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">3분기 부문별 전망과 FY2026 연간 가이던스 전부. 직전 가이던스 대비 방향을 함께 표기했음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">US$M</text><text x="90.4" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q1</text><rect x="73.39200000000001" y="203.2208" width="15.008" height="92.7792" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="80.89600000000002" y="198.2208" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,822</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q2</text><rect x="126.192" y="185.5816" width="15.008" height="110.41839999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="133.696" y="180.5816" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,119</text><text x="196" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q3</text><rect x="178.992" y="183.7592" width="15.008" height="112.24080000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186.49599999999998" y="178.7592" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,253</text><text x="248.79999999999998" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q4</text><rect x="231.79199999999997" y="159.388" width="15.008" height="136.612" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="239.29599999999996" y="154.388" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,045</text><text x="301.59999999999997" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q1</text><rect x="284.592" y="197.264" width="15.008" height="98.73599999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="292.096" y="192.264" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,260</text><text x="354.4" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q2</text><rect x="337.392" y="184.4256" width="15.008" height="111.5744" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="344.896" y="179.4256" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,204</text><text x="407.19999999999993" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q3</text><rect x="390.19199999999995" y="174.78320000000002" width="15.008" height="121.21679999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="397.69599999999997" y="169.78320000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,913</text><text x="459.99999999999994" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q4</text><rect x="442.99199999999996" y="152.41119999999998" width="15.008" height="143.58880000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="450.496" y="147.41119999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,558</text><text x="512.8" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q1</text><rect x="495.792" y="186.76479999999998" width="15.008" height="109.23520000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="503.296" y="181.76479999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,032</text><text x="565.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q2</text><rect x="548.592" y="172.0904" width="15.008" height="123.90960000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="556.096" y="167.0904" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,111</text><text x="618.4" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q3</text><rect x="601.3919999999999" y="160.4216" width="15.008" height="135.5784" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="608.896" y="155.4216" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,969</text><text x="671.1999999999999" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q4</text><rect x="654.1919999999999" y="146.9984" width="15.008" height="149.0016" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="661.6959999999999" y="141.9984" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,956</text><text x="723.9999999999999" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q1</text><rect x="706.9919999999998" y="168.9896" width="15.008" height="127.0104" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="714.4959999999999" y="163.9896" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,339</text><text x="776.8" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q2</text><rect x="759.7919999999999" y="144.9856" width="15.008" height="151.0144" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="767.2959999999999" y="139.9856" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,104</text><text x="829.5999999999999" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26(E)/4</text><rect x="831.5999999999999" y="141.3" width="15.008" height="154.7" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="839.1039999999999" y="136.3" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,375</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>실적 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>가이던스 중값</label></div>
+<p class="cap">막대 = 분기 매출 실적(US$백만) / 마지막 막대 = FY2026 가이던스 중값의 분기 환산.</p>
+
+<h3>FY2026 연간 가이던스</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>이번 발표</th><th>직전</th><th>방향</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>US$455~465억</td><td>US$445~455억</td><td><span class="up">▲ 상향</span></td></tr>
+<tr class="hl"><td>잉여현금흐름</td><td>US$115~125억</td><td>US$65~75억</td><td><span class="up">▲ 대폭 상향</span></td></tr>
+<tr><td>조정 EBITDA 마진</td><td>12~14%</td><td>12~14%</td><td>– 유지</td></tr>
+<tr><td>Power 유기적 매출성장</td><td>18~20%</td><td>16~18%</td><td><span class="up">▲ 상향</span></td></tr>
+<tr><td>Electrification 매출</td><td>US$145~150억</td><td>US$140~145억</td><td><span class="up">▲ 상향</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3분기 부문별 전망</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>매출</th><th>EBITDA</th><th class="rel">단서</th></tr></thead>
+<tbody>
+<tr><td>Power</td><td class="up">+17~19%</td><td>마진 17~18%</td>
+  <td class="rel">3분기는 서비스가 계절적으로 가장 약한 분기임</td></tr>
+<tr><td>Electrification</td><td>US$38~40억</td><td>2분기 대비 소폭 확대</td>
+  <td class="rel">물량·생산성·가격이 함께 작용함</td></tr>
+<tr><td>Wind</td><td class="down">두 자릿수 초반 감소</td><td>대체로 손익분기</td>
+  <td class="rel">육상 서비스 개선과 해상 원가 하락이 장비 감소를 상쇄함</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="blt">
+<li><b>주주환원</b>: 2분기에 자사주 매입과 배당으로 US$25억을 돌려줬고 연초 이후 약 US$40억으로
+  <b>2025년 연간을 이미 넘김</b>. US$100억 자사주 프로그램 가운데 누적 약 US$70억(1,240만주·
+  평균 US$560)을 집행했고 US$30억이 남았음.</li>
+<li><b>투자</b>: FY2026 연구개발비와 설비투자를 합쳐 전년 대비 약 <b>30% 증액</b>함.
+  구조조정은 대부분 마무리돼 연 US$2.5억 절감이 예상되며, 2028년까지 판관비 US$6억 절감 목표는 유지함.</li>
+<li><b>현금 배분</b>: 최대 연금에 US$5억을 자발적으로 추가 출연했고, 중국 XD Grid 잔여 지분을
+  세전 약 US$6억에 매각했음. 현금은 US$130억으로 전분기 대비 US$30억 늘었음.</li>
+</ul>
+<div class="judge">💡 <b>핵심 판단</b> — 매출·현금흐름을 동시에 올리고 Power·Electrification 부문
+  가이던스까지 상향해 <b>명백한 상향 사이클</b>임. 다만 현금흐름 가이던스가 거의 두 배로 뛴 원인이
+  <b>슬롯 예약 선수금</b>이라 회사 스스로 하반기 현금흐름이 상반기보다 크게 낮다고 밝혔음.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>수주잔고 물량이 슬롯 예약 물량을 넘어서는지</b> — 회사가 하반기 변곡점으로 지목한 지표임.
+  53GW 대 63GW 의 역전 여부가 수요의 실체를 가름함.</li>
+<li><b>3분기 분기 5GW 출하 달성 여부</b> — 연 20GW 궤도의 첫 검증이며, 못 맞추면 24GW·30GW 계획 전체가 밀림.</li>
+<li><b>하반기 잉여현금흐름의 낙폭</b> — 선수금 효과가 빠진 뒤의 정상 현금창출력이 드러남.</li>
+<li><b>풍력 3분기 손익분기 달성 여부</b> — 서비스 개선만으로 적자를 메울 수 있는지의 시험대임.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차</b>: GE Vernova 2026년 2분기 실적 보도자료 및 10-Q —
+  <a href="https://www.gevernova.com/investors" target="_blank" rel="noopener">gevernova.com/investors</a></li>
+<li><b>컨퍼런스콜</b>: 2026-07-22 2026년 2분기 실적 발표 콜 전문 —
+  <a href="https://stockanalysis.com/stocks/gev/transcripts/" target="_blank" rel="noopener">stockanalysis.com/stocks/gev/transcripts</a>
+  (전문은 부록 C)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계. 2021~2023년은 GE 분사 전 카브아웃 기준임</li>
+<li><b>컨센서스</b>: 2026-07-22 발표 직전 시장 추정치(매출 US$107.2억, EPS 약 US$3.17). 2차 자료임</li>
+<li><b>제약</b>: ① 회사가 <b>조정 EPS 를 공시하지 않아</b> EPS 컨센서스 비교의 기준이 어긋남.
+  ② 분기 영업이익·순이익 시계열은 분사 전후 기준이 달라 싣지 않았음.
+  ③ 한국 밸류체인 종목 가운데 두산에너빌리티의 소형모듈원자로 관계 외에는
+  GEV 자료에 직접 명시된 거래 관계를 확인하지 못했음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 컨퍼런스콜 트랜스크립트 전문</h2>
+<p class="sub">2026-07-22 컨퍼런스콜 원문(영문). 축약 없이 전문을 실음.</p>
+<details class="src" open>
+<summary>C. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p><b>진행 — Michael Lapides (IR)</b><br>
+GE Vernova 2026년 2분기 실적 발표에 오신 것을 환영합니다. 오늘은 CEO 스콧 스트래직, CFO 켄 파크스와 함께합니다.
+발표에는 GAAP 과 비GAAP 지표가 함께 나옵니다. 두 기준의 조정표는 오늘 낸 10-Q 보도자료와 발표자료에 있고 모두 홈페이지에서 보실 수 있습니다.
+따로 말씀드리지 않는 한, 준비발언에서 언급하는 수주·매출·조정 EBITDA·부문 EBITDA 와 마진의 전년 대비 수치는 <b>유기적 기준</b>입니다.
+Prolec GE 인수 효과를 뺀 숫자라는 뜻입니다. 앞으로의 전망에 관한 발언도 있겠으나 이는 오늘 시점의 시각이며,
+SEC 제출 서류에 적은 대로 위험과 불확실성에 따라 실제 결과는 크게 달라질 수 있습니다. 그럼 스콧에게 넘기겠습니다.</p>
+<p>CEO — Scott Strazik · 준비발언<br>
+고맙습니다, 마이클. 안녕하십니까. 전력과 전기화 수요가 빨라지는 가운데 저희 팀이 잘 해내고 있습니다.
+2분기 장비 수주는 <b>두 배 넘게</b> 늘었고 서비스 수주는 15% 증가했습니다.
+총 수주잔고는 <b>$1,760억</b>에 이르렀고 마진도 좋아지고 있습니다. 전분기보다 $130억 늘어난 수치이며
+<b>2027년 $2,000억</b> 도달 궤도에 있습니다. 장주기 전력 산업은 수십 년에 걸친 성장의 초입에 있고,
+저희는 여기서 큰 가치를 만들 자리에 서 있습니다.</p>
+<p>세 부문의 수요를 차례로 짚겠습니다. <b>Power</b> 는 장비와 서비스 모두 전 세계 수요가 강합니다.
+가스 부문은 이번 분기에 <b>3GW 를 출하</b>하면서 미국·브라질·카타르 등에서 <b>20GW 의 수주와 슬롯 예약 계약</b>에 서명했고,
+계약 물량은 100GW 에서 <b>116GW</b> 로 늘었습니다. 중장비 52기와 에어로 파생형 61기가 여기 들어갑니다.
+계약된 물량의 <b>절반 이상이 가장 크고 효율이 좋은 HA 터빈</b>인데, 기저부하로 돌 기계라 다음 10년의 서비스 성장을 크게 키워 줍니다.
+수주잔고는 44GW 에서 53GW 로, 슬롯 예약은 56GW 에서 63GW 로 늘었습니다.
+고객 구성도 다양합니다 — <b>26개국 약 100곳</b>이고 그중 80%가 전통 고객, 20%가 데이터센터입니다.
+연말에는 계약 물량이 <b>최소 125GW</b> 가 될 것으로 봅니다. 상반기가 좋았고 이제 <b>2031년 물량까지</b> 계약이 잡혀 있습니다.
+하반기에는 슬롯 예약을 수주로 상당수 전환할 계획이라 수주잔고가 계속 늘 것이고,
+<b>수주잔고 물량이 슬롯 예약 물량을 넘어서는</b> 중요한 변곡점을 지나게 됩니다. 2027년에도 계약 물량은 계속 늘 것으로 봅니다.</p>
+<p>가스 가격도 계속 좋습니다. 장비 쪽을 보면 2026년 상반기 수주 단가가 2025년 4분기보다 20% 이상 높았습니다.
+비싸게 잡아 둔 슬롯 예약이 수주잔고로 넘어온 결과입니다. 2분기에는 중장비 대비 에어로 파생형 비중이 높았고
+슬롯 예약이 수주로 바뀌며 복합화력 장비가 더해져 kW당 단가가 올라갔습니다. 슬롯 예약 잔량이 많은 만큼
+하반기 가스 장비 수주의 kW당 단가는 2025년 4분기 대비 <b>10~20%p 범위의 위쪽</b>에 놓일 것으로 봅니다.
+서비스는 물량과 가격이 함께 좋습니다. 장기 서비스 계약만이 아니라 거래성 수주에서도 그렇습니다.
+고객이 업그레이드와 정비 범위 확대에 투자하면서 <b>거래성 수주의 대당 금액이 매년 두 자릿수로</b> 오르고 있습니다.</p>
+<p><b>Electrification</b> 은 유례없는 전력 수요 증가, 계통 안정성 요구, 국가 안보라는 세 가지가 겹쳐 수요가 견고합니다.
+수주잔고 증가는 전통 고객과 데이터센터 양쪽에서 나왔고 <b>장비 수주잔고가 $400억</b>을 넘었습니다.
+2분기에만 데이터센터 수주 <b>$27억</b>을 잡아 상반기 누계가 <b>$50억</b>을 넘었는데, 2025년 연간의 두 배가 넘습니다.
+Prolec 도 잘하고 있습니다. 통합 초기 반응이 좋고, 특히 북미 고객을 훨씬 잘 지원할 수 있게 됐습니다.
+상반기에 미국 변압기 수주 <b>$8억</b>을 받아 해외 공장에서 소화했는데, 지분을 온전히 갖기 전에는 못 하던 일입니다.</p>
+<p><b>Wind</b> 는 통제할 수 있는 것에 집중하며 규율 있게 실행하고 있습니다. 육상 쪽은 서비스 수익성을 계속 끌어올려
+<b>3개 분기 연속</b> 전년 대비 마진이 크게 개선됐습니다. 미국 육상 신규 장비 시장은 여전히 약합니다.
+풍력 개발에 영향을 주는 <b>2-3-2 관세</b> 결론을 지켜보는 중이며, 하반기에 수주 가시성이 좀 더 생길 수 있습니다.</p>
+<p><b>하나의 GE Vernova</b> 로 해법을 묶는 일도 진전이 있습니다. 예를 들어 전기화 팀이 가스 에어로 팀과 함께
+터빈·전기·제어 인터페이스를 하나로 맞추면서 <b>연 $5억</b>의 추가 수주 기회를 보고 있습니다.
+부문을 가로질러 통합 해법을 파는 기회는 상당하고, 아직 할 수 있는 일이 훨씬 많습니다.</p>
+<p>마진도 계속 크게 넓어지고 있습니다. <b>2026년 상반기 마진 10.5%</b> 로 2025년 상반기보다 <b>360bp</b> 올랐습니다.
+장비 매출이 서비스보다 빨리 늘어 전체에서 차지하는 비중이 커지는 와중에 이룬 것입니다.
+전력과 전기화의 물량·가격이 좋았고 전사 차원의 생산성 개선이 뒷받침했습니다.</p>
+<p>재무 상태도 튼튼합니다. 연초 이후 <b>잉여현금흐름 약 $100억</b>을 만들어 2025년 실적의 2.5배를 넘었고,
+사업을 단순하게 만드는 과정에서 <b>매각으로 $15억</b>을 확보했습니다. 7월 초에는 로보틱스·자동화 배치를 앞당겨 줄
+엔지니어 조직 <b>Robotech Automation</b> 인수를 마쳤습니다. 작은 거래지만 생산성을 높이는 데 도움이 됩니다.
+현금은 <b>$130억</b>으로 늘렸고, 연구개발과 설비투자에 합쳐 $14억을 쓰면서도 올해 자사주와 배당으로
+<b>약 $40억</b>을 주주에게 돌려줬습니다 — 이미 2025년 연간을 넘어선 금액입니다.</p>
+<p>전력 투자 슈퍼사이클의 초입에 있고 앞으로 기회가 훨씬 크다고 봅니다. 상반기 성과와 연간 궤도에 대한 자신감을 근거로
+2026년 매출과 잉여현금흐름 가이던스를 올립니다. 자세한 것은 켄이 설명하겠습니다.</p>
+<p>이어서 장기 성장의 촉매와 저희 투자 계획을 말씀드리겠습니다. 첫째, 빨라지는 수요에 대응하려고
+전력·전기화의 생산능력을 <b>린 생산과 자본 효율적인 투자</b>로 늘리고 있습니다. 가스는 연 20GW 궤도에 이미 올라섰고
+2028년 24GW 가 예정돼 있는데, 여기에 더해 <b>2030년 연 30GW</b> 까지 갈 길이 보입니다.
+기존 공장 안에서 기계를 조금씩 늘리는 방식이라 자본이 적게 들고, 공급망 물량도 이미 상당 부분 확보했으며
+<b>전부 고객 선수금으로 조달</b>합니다. 앞서 말씀드린 대로 연말 계약 물량이 최소 125GW 가 되면
+<b>2030년까지는 사실상 다 팔린</b> 셈이고, 2031년 생산 슬롯 30GW 중 절반 이상도 연내 팔릴 것으로 봅니다.
+고객은 늘어나는 전력 수요를 마주하고 있고, 새 가스터빈을 놓는 데 실질적인 경제성이 있다고 판단하고 있습니다.</p>
+<p>전기화는 여러 제품군에서 산출을 늘리고 있습니다. 한 가지만 예로 들면 <b>기중 절연 개폐장치</b>가
+전기화 장비 수주잔고에서 약 <b>$50억</b>을 차지하는데, 여러 해에 걸쳐 매출로 나옵니다.
+작년에 약 9,000대를 출하했고 올해는 약 10,500대를 계획하고 있으며, 펜실베이니아 공장을 포함한 기존 공장에서
+2027년에는 증가 속도가 더 빨라질 것으로 봅니다. 린 생산, 교대 추가, 자동화와 로보틱스 도입으로 해낸 일입니다.</p>
+<p>설치기반이 크고 계속 커지는 것도 장비와 서비스 양쪽에서 좋은 마진을 낼 바탕이 됩니다.
+이번 분기 <b>HA 누적 가동 400만 시간</b>을 넘었습니다. 1년 남짓 만에 100만 시간이 늘었고,
+출시 10년 만의 뜻깊은 이정표입니다. 지금 계약된 물량만으로도 앞으로 <b>HA 대수가 두 배</b>가 될 것으로 봅니다.
+에어로 파생형 서비스에도 투자하고 있습니다. 자체 정비 역량을 키우고 산업화해 10년 안에 정비 처리 능력을 크게 늘릴 계획입니다.
+HA 와 에어로 모두 2030년대까지 이어지는 <b>고마진 서비스 매출</b>로 이어집니다.</p>
+<p>육상 풍력에서는 고객이 기존 단지를 <b>리파워링</b> 하는 기회를 봅니다. 미국 설치기반 가운데 약 <b>10GW</b> 가
+리파워링 여지가 있고 이미 새 생산세액공제 자격을 갖췄습니다.</p>
+<p>마지막으로 장기 투자입니다. 원자력에서는 소형모듈원자로의 <b>양산 산업화</b>를 계속 진전시키고 있고,
+온타리오에서 진행 중인 프로젝트가 그 증거입니다. 2분기에는 미국에서 소형모듈원자로 <b>기술 선정 2건과 선행 작업 계약</b>을 추가로 확보했습니다.
+전기화에서는 <b>고체상 변압기</b> 개발이 진척되고 있습니다. 지난주에 실내용 <b>5MW 시제품</b>이 완성된 것을 직접 봤고
+연내 첫 하이퍼스케일러 고객에 인도합니다. 동시에 실외용 <b>6MW</b> 개발도 시작했습니다.
+데이터센터의 전기 효율과 복원력을 높여 줄 <b>중전압 무정전 전원 블록</b> 같은 해법도 개발 중입니다.</p>
+<p>정리하면, 저희는 운영 방식을 개선해 더 나은 수익을 내면서 고객에게 제공할 해법의 폭을 넓히고 있습니다.
+규율 있게 자본을 배분해 앞으로 큰 가치를 만들겠습니다. 이제 켄에게 넘기겠습니다.</p>
+<p><b>CFO — Ken Parks · 준비발언</b><br>
+고맙습니다, 스콧. 5쪽입니다. 2026년 2분기는 수주가 탄탄했고 수주잔고와 매출이 늘었으며 마진이 넓어지고
+현금흐름도 크게 만들어진 좋은 분기였습니다.</p>
+<p>수주는 <b>$242억</b>으로 전년 대비 <b>88%</b> 늘었고 수주÷매출은 2배를 조금 넘었습니다. 장비와 서비스 모두 성장했습니다.
+스콧이 말한 대로 수주잔고는 <b>$1,760억</b>으로 전년 대비로도 전분기 대비로도 크게 늘었습니다.
+장비 수주잔고는 <b>$880억</b>으로 전분기 대비 약 $120억, 전년 대비 77% 늘었는데 Power 와 Electrification 이 함께 끌었고
+Prolec GE 잔고가 여기 포함됩니다. 장비 잔고의 마진도 건전합니다. 가격이 좋았고 인수 심사를 규율 있게 해 온 결과입니다.
+서비스 수주잔고는 약 $100억, 12% 늘어 <b>$880억</b>이 됐고 Power 가 이끌었습니다.</p>
+<p>매출은 12% 늘었습니다. 장비 매출이 14% 늘었는데 전기화 36%, 전력 30% 성장이 예상됐던 풍력 감소를 덮고도 남았습니다.
+서비스 매출은 10% 늘어 전 부문이 성장했고 Power 와 육상 풍력이 앞장섰습니다. 가격은 계속 플러스였습니다.
+조정 EBITDA 는 61% 늘어 <b>$12억</b>이 됐고 Power 와 Electrification 이 이끌었습니다.
+조정 EBITDA 마진은 <b>340bp</b> 넓어졌습니다. 수익성 좋은 물량, 높아진 가격, 생산성 개선이 물가 상승을 넘어섰습니다.
+구매 절감과 변동비 생산성은 린 도구로 이제 막 시작한 단계이고 앞으로 할 일이 더 많습니다.
+구매 지출 자료를 표준화하고 분석해 규모의 힘을 쓰려 하고 있습니다. 그 결과 추가로 약 <b>$3억</b> 규모의 지출에서
+약 <b>20% 절감</b>을 이끌어 냈습니다. 이 절감은 다음 기간부터 실적에 반영됩니다.</p>
+<p>조정 EBITDA 가 좋았고 운전자본 관리가 더해져 2분기 잉여현금흐름은 <b>$51억</b>이었습니다.
+운전자본이 <b>$64억</b>의 현금 기여를 했는데, 대부분 Power 의 수주와 슬롯 예약이 늘며 들어온 선수금이고
+전기화의 수주 증가도 보탰습니다. 전년 대비로는 잉여현금흐름이 $49억 늘었습니다. 운전자본 기여와 조정 EBITDA 개선이 끌었고
+세금과 생산능력 확충을 위한 설비투자 증가가 일부를 상쇄했습니다.
+아울러 가장 큰 연금에 <b>약 $5억</b>을 자발적으로 추가 출연해 앞으로의 적립 부담과 연간 보험료를 줄였습니다.
+현금이 넉넉한 만큼, 경제성이 확실한 기회가 있으면 현금을 적극적으로 쓸 생각입니다.</p>
+<p>포트폴리오 단순화도 진전이 있습니다. 이번 분기에 중국 XD Grid 잔여 지분을 <b>세전 약 $6억</b>에 정리했습니다.
+2분기를 <b>현금 약 $130억</b>으로 마쳤고 1분기 말보다 $30억 늘었습니다. 같은 분기에 자사주와 배당으로 $25억을 돌려주고 난 뒤의 숫자입니다.
+$100억 자사주 프로그램에서 지금까지 <b>약 $70억</b>, 주식 수로 1,240만 주를 평균 $560 에 매입했습니다.
+$30억이 남아 있고 앞으로도 규율 있게 집행하겠습니다. 무엇보다 <b>탄탄한 투자등급 대차대조표</b>를 지키겠다는 약속은 그대로입니다.</p>
+<p><b>부문별 — Power</b><br>
+6쪽입니다. 수요가 탄탄했고 매출이 크게 늘었으며 EBITDA 마진도 견고하게 넓어진 또 한 번의 좋은 분기였습니다.
+Power 수주는 두 배 넘게 늘었고 가스 장비 수주는 <b>약 4배</b>가 됐습니다. HA 와 에어로 파생형 모두 물량과 가격이 좋았습니다.
+Power 서비스 수주는 12% 늘었고 원자력과 가스가 끌었습니다. 매출은 14% 늘었습니다.
+장비 매출 증가는 주로 가스에서 나왔고 터빈 물량 증가와 유리한 가격이 배경입니다.
+이번 분기 가스터빈은 <b>29기</b>를 출하해 전년 대비 38% 늘었고 에어로 파생형 16기가 여기 포함됩니다.
+서비스 매출도 원자력과 가스 성장으로 늘었습니다. EBITDA 마진은 <b>320bp</b> 넓어져 <b>18.8%</b> 가 됐습니다.
+유리한 가격과 물량 증가가 물가 상승을 넘어섰고, 가스 생산능력 투자와 연구개발에 따른 추가 비용도 함께 흡수했습니다.</p>
+<p>3분기 Power 는 가스 장비 수주가 계속 강할 것으로 봅니다. 매출은 <b>17~19%</b> 성장을 예상하는데
+가스 장비 출하의 연환산 속도를 올리는 데다 서비스도 계속 늘기 때문입니다. EBITDA 마진은 <b>17~18%</b> 로 봅니다.
+물량·가격·생산성이 물가 상승과 생산능력·연구개발 추가 비용을 넘어설 것으로 보되,
+앞서 말씀드린 대로 <b>3분기는 서비스가 계절적으로 가장 약한 분기</b>입니다.</p>
+<p><b>부문별 — Electrification</b><br>
+7쪽입니다. 수주와 매출이 크게 늘고 EBITDA 마진도 넓어진 분기였습니다.
+수주는 매출의 약 1.7배로 강했고 전년 대비 66% 늘어 <b>약 $63억</b>이 됐습니다.
+계통 장비 수요가 커진 덕이고 데이터센터 건설이 일부를 뒷받침했습니다. 변전소·개폐장치·변압기가 크게 늘었습니다.
+장비 수주 증가는 <b>북미</b>에서 특히 강해 전년 대비 약 4배가 됐습니다.
+이렇게 수주가 좋아지면서 Prolec 잔고를 포함한 북미가 이제 전기화 장비 수주잔고에서 가장 큰 비중이 됐고,
+유럽을 비롯한 모든 지역이 여전히 성장하고 있습니다. 장비 수주가 매출을 계속 앞질러
+장비 수주잔고는 <b>$410억</b>으로 늘었는데 2025년 2분기 대비 69%, 약 $170억 증가입니다.
+매출은 Prolec 을 포함한 보고 기준으로 68%, <b>유기적으로 29%</b> 늘었고 전 지역이 성장했습니다.
+송전 쪽 물량이 늘었는데 주로 개폐장치와 변압기입니다. Prolec 도 <b>매출 약 $9억</b>으로 견실했습니다.
+계통 시스템 통합 매출은 변전소와 초고압직류송전 장비 물량 증가로 늘었습니다.
+전기화 부문 EBITDA 는 전년 대비 두 배를 넘었고 마진은 <b>700bp</b> 넓어져 <b>18.4%</b> 가 됐습니다.
+탄탄한 물량, 생산성, 유리한 가격이 이끌었습니다.</p>
+<p>3분기 전기화는 장비 수주가 계속 견실하고 마진도 건전할 것으로 봅니다.
+매출은 <b>$38억~40억</b>으로 전년 대비 크게 늘 것이고, EBITDA 마진도 물량·생산성·가격 덕에
+전년 대비 크게 넓어지면서 2분기 수준보다 조금 더 올라갈 것으로 봅니다.</p>
+<p><b>부문별 — Wind</b><br>
+8쪽입니다. 통제할 수 있는 것에 집중하고 있습니다. 2분기에는 육상 풍력 서비스 성과가 계속 좋아졌고
+Dogger Bank B 설치와 시운전도 잘 진행됐습니다. 풍력 수주는 <b>40% 감소</b>했는데
+주로 북미 육상 장비 수주가 줄어든 탓이며 서비스 증가가 일부를 메웠습니다.
+고객이 여전히 인허가 지연과 관세 불확실성을 마주하고 있어 <b>미국 수주의 반등 시점을 짚기는 어렵습니다.</b>
+풍력 매출은 이번 분기 11% 줄었습니다. 2025년 상반기 수주가 약했던 탓에 육상 장비 인도가 줄었고,
+육상 서비스 증가와 Dogger Bank B 의 인도·설치 증가에 따른 해상 매출이 일부를 상쇄했습니다.
+풍력 EBITDA 손실은 <b>$2.75억</b>으로 예상 범위였습니다. 전년 대비 손실이 커진 것은
+육상 장비 인도 감소와 해상 프로젝트 원가 상승 때문이고 육상 서비스 개선이 일부를 덜어 줬습니다.</p>
+<p>2026년 3분기 풍력 매출은 육상 장비 인도 감소로 전년 대비 <b>두 자릿수 초반</b> 줄 것으로 봅니다.
+EBITDA 는 <b>대체로 손익분기</b>를 예상합니다. 육상 서비스 수익성이 계속 좋아지고 해상 프로젝트 원가가 낮아지는 것을
+육상 장비 인도 감소가 일부 상쇄하는 그림입니다. 하반기에는 풍력 매출과 EBITDA 가 나아질 것으로 봅니다.
+2025년 장비 수주의 70%가 하반기에 있었고 그 물량이 2026년 하반기에 인도되기 때문입니다.
+또 상반기에 출하한 물량은 관세 시행 전에 계약한 것이라 <b>관세 보호 조항이 적었습니다.</b></p>
+<p><b>2026년 가이던스</b><br>
+9쪽입니다. 3분기는 방금 말씀드린 부문 전망을 바탕으로 매출이 전년 대비 계속 늘고 조정 EBITDA 마진도 넓어질 것으로 봅니다.
+유입과 유출 시점을 맞추는 데 계속 신경 쓰고 있고 수주 시점과 맞물린 선수금도 있어 <b>잉여현금흐름은 플러스</b>를 예상합니다.</p>
+<p>연간으로는 상반기 실적이 좋았고 사업의 힘이 이어지고 있어 <b>가이던스를 올립니다.</b>
+매출은 <b>$455억~465억</b>으로 종전보다 $10억 높였습니다. 전기화와 전력의 추가 성장 덕입니다.
+EBITDA 마진 가이던스는 <b>12~14%</b> 로 유지합니다. 수주와 그에 따른 선수금이 강했고 조정 EBITDA 도 좋아
+2026년 잉여현금흐름 가이던스를 종전 $65억~75억에서 <b>$115억~125억</b>으로 올립니다.
+올해 마진과 현금을 크게 만들면서도 사업에 계속 투자하고 있습니다. 2026년 가이던스에는
+연구개발과 설비투자를 합쳐 전년 대비 <b>약 30% 늘리는</b> 계획이 들어 있습니다.
+앞서 알린 구조조정은 대부분 마무리됐고 <b>연 약 $2.5억</b> 절감이 예상되며 대부분 판관비에서 나옵니다.
+2028년까지 판관비 <b>$6억</b> 절감 목표도 그대로입니다.</p>
+<p>부문별로 보면 Power 는 유기적 매출 성장을 <b>18~20%</b> 로 올렸습니다. 장비와 서비스 모두 물량과 가격이 좋기 때문입니다.
+Power EBITDA 마진은 생산성 개선 효과를 반영해 <b>17~19%</b> 를 유지합니다.
+전기화는 생산능력 계획을 앞당긴 데다 Prolec 매출이 좋아 매출 전망을 $5억 올려 <b>$145억~150억</b>으로 봅니다.
+전기화 EBITDA 마진은 <b>18~20%</b> 를 유지합니다. 풍력은 수주 부진으로 육상 장비 매출이 줄어
+유기적 매출이 두 자릿수 초반 감소할 것으로 봅니다. EBITDA 손실은 <b>약 $4억</b>을 유지하는데,
+육상 서비스와 해상 개선이 육상 장비 물량 감소를 상쇄하는 구조입니다.</p>
+<p>2026년 조정 EBITDA 는 2025년보다 <b>하반기에 더 실릴</b> 것으로 보며 매출과 EBITDA 모두 <b>4분기가 가장 큽니다.</b>
+이번 분기부터 연 생산능력을 20GW 로 올리면서 하반기에 가스터빈을 더 출하하기 때문에 가스 매출이 커지고,
+가스 서비스도 4분기에 정비 물량이 가장 많은 통상적인 계절성을 따릅니다.
+전기화 EBITDA 는 생산능력 확충과 신제품 투자를 하면서도 연중 계속 늘어날 것으로 봅니다.
+풍력은 앞서 말씀드린 대로 하반기 육상 터빈 출하가 늘고 서비스 수익성도 좋아집니다.
+본사 비용은 보상 시점과 금융 자회사의 포트폴리오 활동 탓에 분기마다 들쭉날쭉합니다.
+2026년 연간 본사 비용은 <b>$4.5억~5억</b>을 유지하며, 중장기 생산성을 위해 AI·로보틱스·자동화 투자를 이어 갑니다.</p>
+<p>2026년 현금 흐름의 모양을 말씀드리면, 상반기에 가스에서 서명한 많은 슬롯 예약 계약의 선수금이 크게 들어왔습니다.
+그래서 가이던스가 시사하는 대로 <b>상반기 잉여현금흐름이 하반기보다 훨씬 큽니다.</b>
+슬롯 예약이 수주로 바뀌는 시점이기 때문입니다.</p>
+<p>상반기 성과는 전반적으로 좋았습니다. 커지는 수요, 꾸준히 나아지는 실행, 사업 투자, 그리고 Prolec GE 인수 완료가 겹쳐
+앞으로가 든든합니다. 스콧에게 다시 넘기겠습니다.</p>
+<p><b>CEO 마무리</b><br>
+고맙습니다, 켄. 전 세계에서 전력 수요가 빨라지고 있습니다. 경제 성장, 계통 현대화, 전기화, 데이터센터 확장,
+그리고 더 믿을 수 있고 복원력 있는 전력에 대한 요구가 그 배경입니다.
+지난 몇 분기가 보여 준 대로 이런 흐름이 저희 해법에 대한 지속적인 수요를 만들고 있습니다.
+규모·기술·설치기반·수주잔고를 갖춘 GE Vernova 는 이 국면에 대응하고 세계 전력 시스템의 전환을 이끌 독보적인 자리에 있습니다.
+전 세계 <b>8만 5천 명</b> 임직원의 헌신에 감사드립니다. 앞으로 기회가 크다고 보며, 매출과 이익 양쪽에서 효율을 높이고
+모든 이해관계자를 위한 가치를 만드는 일을 계속하겠습니다.
+저희의 잠재력은 계속 커지고 있고, 사업을 더 군더더기 없고 수익성 있게, 그리고 인재에게 좋은 곳으로 만들기 위해 투자하고 있습니다.
+고객 수요에 맞춘 생산능력 확충, 연구개발, 더 똑똑하게 일하기 위한 로보틱스와 AI, 린을 통한 재무·운영 개선,
+그리고 특히 전기화에서의 기회 있는 인수가 여기 들어갑니다.
+이런 노력이 사업을 좋게 만들면서 동시에 자사주와 배당으로 주주에게 계속 돌려줄 수 있게 해 줍니다.
+지금은 저희에게 신나는 시기이고, 질의응답을 기대합니다. 마이클에게 넘기겠습니다.</p>
+<p><b>진행</b><br>
+질문을 받기 전에, 최대한 많은 분께 기회가 가도록 <b>한 분당 한 문항</b>만 여쭤 주시기를 부탁드립니다.
+추가 질문이 있으시면 다시 대기열에 서 주십시오. 교환원, 연결해 주십시오.</p>
+<p>Q1. Nicole DeBlase (Deutsche Bank)<br>
+발표자료의 생산능력 이야기를 좀 더 듣고 싶습니다. <b>2030년 30GW</b> 는 새로운 숫자인데, 놀랍지는 않습니다.
+린이 시간이 지나며 변수가 되리라는 건 알고 있었으니까요. 스콧, 대규모 증설은 여전히 검토 대상이 아닌지 확인하고 싶고,
+그린빌 진행 상황도 알려 주시겠습니까. 3분기 가동 계획대로인 것 같은데요.</p>
+<p><b>A1. Strazik</b><br>
+말씀하신 마지막 부분부터 답하겠습니다. 그동안 분기 3GW 정도였던 출하를 <b>3분기부터 분기 5GW</b> 로 올립니다.
+계획대로 잘 가고 있고 하반기 두 분기 모두 말씀드린 연 20GW 궤도로 인도할 것입니다.
+가스 공장에 기계 <b>325대</b>를 이미 설치했고 연말까지 약 <b>400대</b>가 됩니다.
+그리고 지금 눈에 보이는 것은 다음 단계를 위한 공급망의 진척입니다. 무슨 뜻이냐면,
+2028년 24GW 로 올라가기 위한 주조·단조품이 2027년에 들어오는 것이 분명히 보인다는 이야기입니다.
+이 모든 면에서 계획대로입니다. 지금 수준에 이르면서도 효율을 높일 기회를 계속 찾고 있습니다.
+린으로 공장 안에 공간을 더 만들었고, 7월에 Robotech Automation 인수를 마쳐 공장 자동화에서 실질적인 진전을 내고 있습니다.
+기존 부지 안에서 생산능력을 더 얻는 길입니다. 지난 90일 동안에도 10년 후반의 추가 산출,
+그러니까 30GW 를 뒷받침할 공급 확보에 계속 진전이 있었습니다. 앞서 말씀드린 대로
+2030년 30GW 는 대부분 올해 안에 팔릴 것이고 2031년 물량도 절반 이상이 연말까지 계약될 것입니다.
+한 가지 꼭 짚고 싶은 게 있습니다, 니콜. 다음 10년을 길게 보면 이 생산능력의 일부는 결국 <b>서비스</b>에 필요합니다.
+지금 HA 가 <b>130기</b> 돌고 있고 계약된 것은 <b>325기</b>입니다. 이 기계들이 기저부하로 돌면서 4년마다 대정비를 받으면,
+다음 10년 중반쯤에는 정비 일정과 그에 따라 저희가 감당해야 할 서비스 매출이 이 투자를 필요로 하게 됩니다.
+계약된 기계가 2030년대 초에 다 돌기 시작하고 그로부터 4년 뒤 첫 정비 주기에 들어가는, 다음 10년 중반의 이야기입니다.
+운영 상태에 아주 만족하고 있고, 커지는 수요에 계속 대응할 수 있다는 점에도 만족합니다.
+공급망에서 효율과 기회를 계속 찾겠습니다.</p>
+<p>Q2. Andrew Obin (Bank of America)<br>
+니콜 질문에 이어서 여쭙겠습니다. 저희가 시장을 돌면서 받는 질문인데, 북미 수요는 가시성이 있다고 봅니다.
+그런데 <b>북미 밖 수요</b>는 어떻습니까. 이 증설을 뒷받침할 만한 수요 말입니다.
+미국은 계통 제약이 있을 텐데, 미국 밖에서 장기적으로 무언가 보고 계실 것 같습니다.
+향후 5년 가스의 국제 기회를 설명해 주시겠습니까.</p>
+<p><b>A2. Strazik</b><br>
+그러겠습니다, 앤드류. <b>대만</b>은 기회의 흐름이 아주 건강합니다. 저희에게 중요한 시장이고
+이미 <b>10GW 가 넘는 HA</b> 가 계약돼 가동 중이거나 실행 중입니다. <b>사우디</b>에도 실질적인 수요가 계속 있습니다.
+<b>멕시코</b>는 지금 논의가 아주 활발한데, 전력망을 되살리려는 현 정부를 지원하는 성격입니다.
+<b>동남아</b>에서는 가스 건설을 두고 고객과의 논의가 늘고 있습니다. 다만 그쪽은 계통 문제라기보다
+세계 다른 지역의 가스 건설에 동남아의 EPC 역량을 어떻게 쓸 것이냐에 가까운 이야기입니다.
+솔직히 그 논의는 <b>90일 전보다 목소리가 커졌습니다.</b> 이번 분기에는 <b>카타르</b>에서 계약을 체결했고요.
+미국만이 아니라 여러 글로벌 시장에서 아주 건강한 수요를 보고 있고, 그 시장들을 열심히 챙기겠습니다.</p>
+<p>Q3. Nigel Coe (Wolfe Research)<br>
+생산능력 확충으로 돌아가겠습니다, 스콧. 연말까지 설치되는 기계만으로 이걸 달성하는 게 맞는지 확인하고 싶습니다.
+인력도 늘려야 할 텐데요. 기존 설비 위에서 <b>6GW 를 어떻게 더</b> 뽑아내는지 좀 더 설명해 주시겠습니까.
+자본이 적게 드는 방식으로 들리는데 맞는지 확인하고 싶습니다. 그리고 2031년이 연말이면 거의 다 찰 것 같은데
+<b>2032년, 2033년</b> 수요는 어떤지도 궁금합니다.</p>
+<p><b>A3. Strazik</b><br>
+나이젤, 말씀드린 대로 2031년은 연말까지 <b>절반 이상</b> 계약될 것입니다.
+2032년 이후도 논의가 활발하지만, 계약 시점을 말씀드리려면 시간이 좀 더 필요합니다.
+6년 앞을 내다보는 일이라 하반기에 훨씬 많은 것을 알게 될 것입니다.
+확실한 것은 2031년의 50% 이상이 계약되리라는 점, 그리고 2032년 이후로도 건강한 논의가 있다는 점입니다.
+고객과 그 작업을 하도록 시간을 주십시오. 기계 이야기로 넘어가면, 연말까지 가스 공장에 약 400대가 들어갑니다.
+그 정도면 내년 20GW 성장과 2028년을 위한 주조·단조품 확대를 상당 부분 뒷받침합니다.
+30GW 까지 가려면 400대를 넘겨 기계를 더 넣어야 합니다. 다만 지금 넣고 있는 것과 거의 같은 장비이고
+기존 산업 설비를 그대로 활용합니다. 같은 건물 안이라는 뜻입니다. 400대에서 끝나지는 않겠지만,
+필요한 설비투자를 수주잔고와 선수금 흐름에 견줘 보면 올해 이후 추가 기계에 드는 설비투자는 크지 않습니다.</p>
+<p><b>A3-1. Parks</b><br>
+나이젤, 인력 질문에 답하겠습니다. 그린빌을 15GW 에서 20GW 로 올리는 전환을 대비해 저희는 <b>1년도 더 전부터</b> 사람을 뽑아 왔습니다.
+훈련을 시키고 기존 인력 옆에 앉혀 두어, 생산능력이 실제로 붙을 때 훈련된 인력이 생산성 상승을 최대한 빨리 도울 수 있게 준비한 것입니다.
+분기를 지나오며 가볍게 언급해 왔습니다만, 초기에는 훈련 중이라 상대적으로 놀고 있는 인력을 안고 가면서도
+<b>그 기간 내내 마진이 계속 넓어졌다</b>는 점을 말씀드리고 싶습니다.</p>
+<p>Q4. Andrew Kaplowitz (Citi)<br>
+스콧, 올해 데이터센터 고객 수주가 <b>$50억</b>을 넘었다고 하셨습니다. 전체 $135억 정도 가운데 말입니다.
+특히 데이터센터 고객을 위한 통합 해법 역량을 키우는 데 집중해 오신 걸로 아는데,
+처음 말씀하셨던 <b>MW당 $2억~3억</b> 수준의 잠재 규모보다 훨씬 큰 것으로 보입니다.
+게다가 그건 개발 중인 고체상 변압기와 중전압 무정전 전원 효과가 들어가기 전인데요.
+앞으로 잠재 규모를 어떻게 봐야 할지, 그리고 2028년 달성 목표인 <b>전기화 연 매출 $200억</b>에 견주면 어떤 의미인지 짚어 주시겠습니까.</p>
+<p><b>A4. Strazik</b><br>
+앤드류, 말씀하신 숫자는 전부 정확합니다. 상반기 수주 약 $140억 가운데 데이터센터가 약 $50억입니다.
+이 고객군이 얼마나 중요한지, 저희가 어느 정도 진전을 내고 있는지 대략 보여 주는 숫자입니다.
+현재 저희 공급 범위 안에서 실질적인 진전이 있습니다. 전에도 말씀드린 <b>에너지 관리 해법</b>은
+데이터센터와 발전 설비 사이를 잇는 소프트웨어와 제어에 가깝습니다.
+말씀하신 대로 상반기 $50억 안에 <b>고체상 변압기 수주는 하나도 없습니다.</b>
+지난주에 5MW 고체상 변압기의 실물 완성을 봤다고 말씀드렸고 연내 고객에 인도합니다만,
+<b>수주는 빨라야 2027년</b>입니다. 중전압 무정전 전원 블록, 그러니까 안정화 블록도 고객과 실질적인 진전을 내고 있는데
+고체상 변압기보다 먼저 수주가 나올 수도 있습니다. 계속 다듬어 가는 중이고 대화는 고무적입니다.
+현재 GW당 $3억 정도인 공급 범위는, 중전압 무정전 전원과 고체상 변압기, 그리고 지금 하고 있는 다른 일들까지 넣으면
+<b>지금의 2~3배</b>가 될 잠재력이 있다고 봅니다. 그리고 그중 어느 것도 $50억 안에 없습니다.
+중전압 무정전 전원은 하반기부터 조금씩 들어올 수도 있겠습니다만,
+지금 고객과의 진척 상황으로 보면 그 증분 범위 2~3배는 <b>2026년보다 2027년 수주</b>에서 기대하는 편이 더 타당합니다.</p>
+<p>Q5. Ameet Thakkar (BMO Capital Markets)<br>
+고체상 변압기에서 넘어가서, 작년 12월에 짚으셨던 신제품 개발 가운데 <b>고체산화물 연료전지</b>가 있었습니다.
+8~9개월쯤 지났는데 그 제품이 무엇이 될 수 있고 무엇이 되기 어려운지 업데이트해 주시겠습니까.</p>
+<p><b>A5. Strazik</b><br>
+기술 진척에 아주 고무돼 있습니다. 12월에 있던 것은 연구실 수준의 개발이었다면
+지금은 <b>자동화 라인</b>을 짓고 있습니다. 7월에 그 라인을 직접 봤습니다.
+지금은 여러 시험실에서 연료전지의 근본 질문, 즉 <b>수명</b>을 두고 스스로를 시험하고 있습니다.
+12월에 2026년의 상당 부분과 2027년까지를 써서 수명 내구성에 확신을 얻겠다고 말씀드렸습니다.
+이 기술에 쓰는 <b>열용사 기술</b> 덕에 설비투자 효율이 좋다는 점도 계속 확인되고 있습니다.
+오늘 시점에서 이건 2026년보다 <b>2027년에 고객과 나눌 이야기</b>입니다.
+2026년은 기술 검증의 해입니다. 올해 기술 면에서 낸 진전에 아주 만족하고 있고,
+계속 밀고 나가 여기서 1년 더 시험한 결과를 안고 2027년에 상업 논의를 시작하겠습니다.</p>
+<p>Q6. David Arcaro (Morgan Stanley)<br>
+<b>2026년이 가스터빈 수주의 정점</b>이 될 가능성을 어떻게 보시는지 궁금합니다.
+어떤 맥락에서 보아야 하는지, 그리고 그것이 성장 전망에 무엇을 뜻하는지요.</p>
+<p><b>A6. Strazik</b><br>
+데이비드, 앞서 말씀드린 대로 계약된 물량은 올해를 넘어 계속 늘어날 <b>아주 분명한 경로</b>가 있습니다.
+지금 116GW 이고 연말이면 최소 125GW 입니다. 하반기부터 연 20GW 궤도로 올라가니
+앞으로 1년 반을 보면 <b>여섯 분기 동안 최소 30GW</b> 를 출하하게 된다고 자신 있게 말씀드릴 수 있습니다.
+지금 이 연환산 속도에 올라선 상태에서 보이는 기회를 감안하면,
+2027년 계약 물량은 2026년 말의 125GW 보다 건강하게 더 늘어날 것으로 봅니다.
+다만 상당 부분은 고객이 <b>몇 년 앞까지 계약할 준비가 되었는가</b>에 달려 있습니다.
+정점 논의라는 관점에서 보면, 슬롯 예약을 수주로 옮기기 위해 고객이 <b>EPC 확약</b>을 얼마나 빨리 받아 오느냐도 변수입니다.
+저희는 일정에 확실한 경로가 없으면 수주 장부에 넣지 않습니다. 배관도, EPC 도 포함해서 말입니다.
+그 부분은 계속 지켜봐야 합니다. 확실한 것은 눈앞의 여섯 분기 동안 계약 잔고가 분명히 계속 늘어난다는 점이며,
+출하량이 늘어나는 와중에도 그렇습니다. 그다음은 상황을 보며 판단하겠습니다.
+한 걸음 물러서서 보면 $1,760억 수주잔고의 절반이 장비, 절반이 서비스입니다.
+서비스 쪽 절반은 평소에 많이 이야기하지 않지만, 지금 쌓는 이 장비가 모두 다음 10년의 서비스 성장을 훨씬 크게 만듭니다.</p>
+<p>Q7. Joe Ritchie (Goldman Sachs)<br>
+올해 생산능력에 관심이 많이 쏠려 있습니다. 예전에 수주잔고와 슬롯 예약이 생산능력의 5배를 넘으면
+추가 증설을 검토할 수 있다고 말씀하신 적이 있습니다. 제 질문은 <b>업계 전체의 생산능력</b>에 관한 것입니다.
+스콧, 지금 나와 있는 계획들이 지금 보고 계신 수요와 견줘 어느 정도 우려스러운지 듣고 싶습니다.</p>
+<p><b>A7. Strazik</b><br>
+중장비 쪽은 향후 6년 업계 가용 생산능력을 꽤 탄탄하게 보고 있습니다. 저희끼리는 박스 차트라고 부릅니다, 조.
+공급 대비 수요가 <b>아주 균형 잡혀 있다</b>고 봅니다. 덜 분명한 부분은,
+중장비 산출이 한정된 시장을 노려 <b>훨씬 작은 응용</b>에서 공급이 얼마나 만들어질 수 있느냐입니다.
+5~6년 뒤에 그쪽 산출이 정확히 얼마일지는 저도 알기 어렵습니다.
+다만 그 공급에 대해 저희의 경제적 위치가 아주 마음에 들고, <b>경쟁이라기보다 보완</b>에 가깝습니다.
+저희 중장비 가스터빈의 효율 수준은 대단히 경쟁력이 있습니다.
+그 지형을 전체로 놓고 보면 향후 5~6년 공급 대 수요는 아주 편안합니다.
+다시 말씀드리지만 2030년과 2031년에 낼 수 있는 30GW 의 일부도 다음 10년 중반의 <b>정비 물량</b>에 필요합니다.
+지금 계약된 325기 상당수가 그때 첫 정비에 들어가기 때문입니다.</p>
+<p>Q8. Julien Dumoulin-Smith (Jefferies)<br>
+2026년 수주 정점 문제를 조금 더 쪼개 보고 싶습니다. 괜찮으시다면,
+그 논쟁에서 <b>터빈이 아닌 나머지 품목</b>은 어떻게 보시는지 짚어 주시겠습니까.
+2031년을 얹으면서 분명히 예외적인 해였는데, 앞서 2029년과 2030년에 대해 말씀하신 것도 있고요.
+그 안에서 <b>하반기 2029년 물량의 EPC 상황</b>을 좀 더 설명해 주시겠습니까.</p>
+<p><b>A8. Strazik</b><br>
+고객이 저희와 함께 슬롯 예약을 <b>일정대로 굴러가는 실제 프로젝트로 구체화</b>하는 데 아주 좋은 진전을 내고 있습니다.
+그래서 앞서 하반기에 아주 중요한 변곡점, 즉 <b>수주잔고 물량이 슬롯 예약 물량을 넘어서는</b> 시점에 이른다고 말씀드린 것입니다.
+장주기 슬롯 예약을 쥔 고객들이 운영 면에서 진도를 내고 있고, 그것이 하반기 수주 전환을 만들고 있습니다.
+이 흐름은 앞으로도 계속될 것으로 보며 전반적으로 고무적입니다.</p>
+<p>Q9. Chris Dendrinos (RBC Capital Markets)<br>
+중장비 터빈과 에어로 파생형 수주를 이어서 여쭙겠습니다. 이번 분기는 <b>에어로 쪽이 무거웠는데요.</b>
+고객과의 대화나 흐름을 보면 여전히 중장비 터빈을 확보하는 데 무게가 실려 있습니까,
+아니면 에어로 쪽 수요가 더 강해진 것입니까.</p>
+<p><b>A9. Strazik</b><br>
+중장비 수요는 아주 강합니다. 여러 경우에 에어로는 길게 보면 <b>중장비의 보완재</b>입니다.
+이렇게 생각해 보시면 됩니다. 고객이 중장비를 설치하고 시운전할 때까지 먼저 에어로를 씁니다.
+출하 시점이 에어로와 중장비 사이에 24개월 벌어져 있더라도, <b>에어로의 시운전은 6개월</b> 정도로 꽤 빠릅니다.
+반면 중장비는 그린빌에서 출하된 뒤 현장에서 <b>18개월</b>이 더 걸릴 수 있습니다.
+그래서 에어로가 실질적으로 또 하나의 통합 해법이 됩니다.
+에어로가 <b>다리</b> 역할을 해 주는 것이죠. 첫 전력을 앞당겨 주면서 고객이 2030년대 초의 EPC 역량을 확보할 시간을 벌어 줍니다.
+오늘 말씀드린 계약들은 이미 2030년·2031년 물량으로 서명된 것입니다.
+2030년은 대부분 팔렸고 2031년도 절반 이상이 될 텐데, 그 안에는 먼저 오는 에어로와 2030·2031년에 출하될 중장비가
+짝을 이루는 구조가 들어 있습니다. 중장비는 현장에서 2032년, 2033년에 실제로 시운전됩니다.</p>
+<p>Q10. Sunaina Ocalan (Barclays)<br>
+끼워 주셔서 감사합니다. 전기화로 잠깐 돌아가겠습니다. <b>고체상 변압기</b>가 시험 단계를 지나면
+그 기회를 어떻게 봐야 합니까. 최초 제품인 만큼 시험 기간에 고객과 <b>개발비 분담이나 위험 분담</b> 계약을 생각하고 계신지요.</p>
+<p><b>A10. Strazik</b><br>
+그렇습니다. 첫 5MW 실내용 고체상 변압기는 하이퍼스케일러 한 곳과 <b>연구개발비를 나눈</b> 것이고
+연내 인도해 시험 기간을 거칩니다. 그 이후의 수주는 다른 사업과 다를 것 없는 <b>통상적인 거래</b>가 됩니다.
+앞서 준비발언에서 말씀드린 실외용 6MW 는 <b>다른 하이퍼스케일러</b>와 함께하는 것인데,
+앞으로 18개월 남짓에 걸친 제품 개발에 역시 연구개발비 분담이 붙습니다.
+시제품 이후는 다시 아주 통상적인 수급 사업입니다. 저희 팀이 보여 주는 혁신에 크게 고무돼 있습니다.
+앞서 말씀드린 안정화 블록 기술, 즉 중전압 무정전 전원도 실질적인 진전을 내고 있는데
+고체상 변압기보다 먼저 수주 장부에 들어올 수도 있습니다.
+고체상 변압기에서 아직 남아 있는 열린 질문은 AI 팩토리가 얼마나 빨리 800V 직류로 옮겨 가느냐입니다.
+그 확신이 생기는 시점이 지금의 시제품·연구개발 분담 단계에서 <b>대량 수주</b>로 넘어가는 방아쇠가 됩니다.
+다시 말씀드리지만 고체상 변압기는 2027년 이후로 보셔야 하고,
+중전압 무정전 전원은 최대한 빨리 수주로 끌어들이려고 열심히 하고 있습니다.</p>
+<p><b>CEO 폐회</b><br>
+마이클, 그리고 여러분, 오늘 시간 내 주셔서 감사합니다. 저희 팀에게는 매일 해 주는 일에 감사하다는 말을 전하고 싶습니다.
+고객 여러분, 저희를 믿어 주시는 그 마음이 이 순간을 함께 감당할 힘이 됩니다.
+협력사 여러분, 여러분 없이는 못 하는 일이고 늘 고맙게 생각합니다.
+GE Vernova 가 이제 막 시작한 이 신나는 여정에 함께해 주신 모든 분께 감사드립니다.
+오늘 한 시간을 내 주신 모든 분께 감사드리며, 앞으로 며칠, 몇 주 안에 더 이야기 나눌 기회를 기대하겠습니다. 감사합니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>C-1. 원문 (영문) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good day, ladies and gentlemen, and welcome to GE Vernova&#x27;s second quarter 2026 earnings conference call. At this time, all participants are in listen only mode. My name is Liz and I will be your conference coordinator today. If you experience issues with the webcast slides refreshing, or there appears to be delays in the slide advancement, please hit F5 on your keyboard to refresh. As a reminder, this conference is being recorded. I would now like to turn the program over to your host for today&#x27;s conference, Michael Lapides, Vice President of Investor Relations. Please proceed.
+
+Michael Lapides: Thank you. Welcome to GE Vernova&#x27;s second quarter 2026 earnings call. I&#x27;m joined today by our CEO, Scott Strazik , and CFO, Ken Parks. Our conference call remarks will include both GAAP and non-GAAP financial results. Reconciliations between GAAP and non-GAAP measures can be found in today&#x27;s Form 10-Q press release and the presentation slides, all of which are available on our website. Please note that unless otherwise specified, our year-over-year commentary or variances on orders, revenue, adjusted, and segment EBITDA and margin discussed during our prepared remarks are on an organic basis, which includes the removal of the impact of our Prolec GE acquisition. We will make forward-looking statements about our performance. These statements are based on how we see things today. While we may elect to update these forward-looking statements at some point in the future, we do not undertake any obligation to do so. As described in our SEC filings, actual results may differ materially due to risks and uncertainties. With that, I&#x27;ll hand the call over to Scott.
+
+Scott Strazik: Thank you, Michael. Good morning, and welcome to GE Vernova&#x27;s Q2 2026 earnings call. Our team is executing well as the demand for our solutions in power and electrification accelerates. In Q2, our equipment orders more than doubled and service orders grew 15%. Our total backlog has reached $176 billion with improving margins. This is up $13 billion from last quarter and is on track to reach $200 billion in 2027. The long-cycle electric power industry is in the early stages of a multi-decade growth opportunity, and we are well-positioned to create substantial value. Let me walk through the demand environment across our three segments. In power, we continue to see strong global demand for our equipment and services. In Gas Power, we shipped three gigawatts while signing 20 gigawatts of orders and slot reservation agreements in the quarter in countries like the U.S., Brazil, and Qatar to grow our total gigawatts under contract from 100 to 116 gigawatts sequentially. This includes orders for 52 Heavy-Duty units and 61 aero-derivatives in the quarter. More than half of the gigawatts that are now under contract are for our largest, most efficient HA turbines, units expected to run base load and provide substantial services growth for us in the next decade. Backlog grew from 44 to 53 gigawatts, and SRAs increased from 56 to 63 gigawatts. For our total gigawatts under contract, demand remains diverse with approximately 100 customers in 26 different countries, of which approximately 80% are traditional customers and 20% are for data centers. We now expect at least 125 gigawatts under contract by the end of the year. We had a strong first half and now have agreements signed into 2031. In the second half of the year, we expect to convert many of these SRAs into orders, driving continued growth in our backlog while achieving an important inflection point with gigawatts and backlog greater than SRAs. In 2027, we expect our combined gigawatts under contract to continue to grow. We continue to see strong pricing in gas to deliver and service our critical equipment needed to electrify the world. On the equipment side, first half 2026 orders were priced more than 20% above Q4 2025 equipment orders, reflecting a conversion of higher-priced SRAs to backlog. In Q2, we booked a higher dollar per kW price in orders, given a higher mix of aero-derivatives versus Heavy-Duty gas turbines and incremental combined cycle equipment as SRAs converted to orders. Given our large SRA balance, we would expect gas equipment orders in the second half to have a dollar per kW that is at the higher end of the range of 10 to 20 points versus Q4 2025 orders. For services, we continue to benefit from increased volume and solid pricing. This is happening not only on long-term service agreements, but also on transactional orders. We&#x27;ve seen transactional orders per unit continue to rise by double digits annually as customers invest in upgrades and greater scope and outages, all at higher prices. In Electrification, we continue to see robust demand from unprecedented electricity demand growth, increasing grid stability needs, and national security interests. Our backlog growth at Electrification has been driven from both traditional customers and data centers, with equipment backlog rising above $40 billion. In Q2, we booked $2.7 billion of data center orders in Electrification, bringing total segment data center orders to over $5 billion in the first half of 2026, more than double full year 2025. Prolec is also performing well, and we like the early traction we are seeing in this business&#x27;s integration and how it equips us to better serve our customers, especially in North America. In the first half of the year, we have booked $800 million in orders for transformers in the U.S. that will be fulfilled by our global factories, something we could not do when we did not fully own Prolec. In Wind, the team is executing with discipline and focused on the factors within our control. In onshore, we continue to drive a more profitable service business with significant margin expansion versus the prior year for the third quarter in a row. While the U.S. market for new onshore equipment remains soft, we are monitoring the outcome of 2-3-2 tariffs that impact wind development, which could lead to more orders clarity in the second half of the year. We are also making progress in how we integrate solutions as one GE Vernova to bring incremental value to our customers. For example, our electrification team sees up to $500 million in incremental orders each year as they partner with the gas power aeroderivative team to align turbine, electrical, and control interfaces together as one. The opportunity to create value for our customers with integrated solutions across GEV is meaningful, but there&#x27;s still so much more we can and will do. We&#x27;re also delivering continued significant margin expansion. In the first half of 2026, we have grown margins to 10.5%, up 360 basis points from the first half of 2025, even as equipment revenue grows faster than services and becomes a larger percentage of total revenue. We are benefiting from strong volume and price in power and electrification while driving productivity and operational improvements across the company. GE Vernova is operating from a position of financial strength, and we are executing our capital allocation strategy with discipline. Year-to-date, we have generated approximately $10 billion in free cash flow, more than 2.5 times our 2025 results, as well as realizing $1.5 billion from dispositions as we further simplify our businesses. In early July, we completed an acquisition of Robotech Automation , a specialized team of engineers that can accelerate deployment of robotics and automation across GEV. This is a small transaction, but one that can help us improve our productivity and deliver more for our customers. We&#x27;ve grown our cash balance to $13 billion while investing $1.4 billion in R&amp;D and CapEx combined, all while returning approximately $4 billion to shareholders this year through share repurchases and the dividend, already more than the full year of 2025. We are in the early stages of this electricity investment super cycle, and we continue to see significant opportunity ahead. Given the strength of first half performance and confidence in our full-year trajectory, as Ken will go into further detail, we are raising our revenue and free cash flow guidance for 2026. Turning to page four, I will discuss multiple catalysts we see for long-term growth and how we are investing to meet this moment. First, to serve this accelerating demand, we are expanding our production capacity and power and electrification through lean and capital-efficient investments. In gas power, given that we&#x27;ve now reached our 20-gigawatt annualized run rate and are on track for 24 gigawatts in 2028, we now see further opportunity to serve this growing demand with 30 gigawatts of annual output in 2030 in a capital-efficient manner, utilizing lean and incremental machinery in our existing factory footprint, and have already secured significant supply chain capacity, all funded by customer down payments. As I mentioned earlier, we expect to end the year with at least 125 gigawatts under contract, making us mostly sold out through 2030, and to have sold more than half of the 30 gigawatts of 2031 production slots by the end of this year. Customers face growing electricity demand and see real economic value in deploying new gas turbines to serve this demand. In Electrification, we are increasing our output across multiple product lines. To highlight one example, air-insulated switchgears comprise approximately $5 billion of Electrification&#x27;s equipment backlog that will drive revenue growth for multiple years. We shipped approximately 9,000 units last year, plan to do approximately 10,500 this year, and expect growth to accelerate in 2027 from our existing factories, including our Pennsylvania facility. We&#x27;ve done this utilizing lean, adding shifts, and incorporating more automation and robotics into the factory. Our large and growing install base is positioning us well to continue generating growth at healthy margins, both on equipment and services. We reached 4 million operating hours for our HA this quarter, up 1 million hours in just over a year, a significant milestone since its launch nearly 10 years ago. This growth in HA provides us with a strong foundation for service agreements and lifecycle support. We expect the HA fleet size to double in the years to come based on units under contract today. We are also investing in Aero-derivative services, increasing and further industrializing our in-house capabilities to significantly expand our shop visit capacity by the end of the decade. Both HA and Aero will lead to growth in high-margin services revenue well into the 2030s. In onshore wind, we see opportunity as customers repower their existing projects. In our install base in the U.S., there are approximately 10 gigawatts of units with repowering potential, projects that have already qualified for the new production tax credits. Finally, we are investing for the long term. On nuclear, we continue advancing the SMR for industrialization at scale, as evidenced by our progress on the existing project underway in Ontario. In Q2, we secured two more tech selects and early work agreements for our SMR in the U.S. In Electrification, we&#x27;re making progress on solid-state transformers. Last week, I saw the complete build-out of our 5 megawatt SST prototype for indoor application that will be delivered to our first hyperscaler later this year and in parallel have started development of a 6 megawatt SST for outdoor applications. We&#x27;re also developing solutions like MV-UPS blocks that would improve the electrical efficiency and resiliency of data centers. In summary, we are improving how we operate, generating better returns while expanding the platform of solutions we provide customers as their need for infrastructure accelerates. We are allocating capital in a disciplined manner that will create substantial value going forward. With that, I&#x27;ll turn the call over to Ken for more details on our Q2 performance as well as our financial outlook.
+
+Ken Parks: Thanks, Scott. Turning to slide five, we delivered strong results in Q2 2026 with robust orders, growing backlog and revenues, margin expansion, and significant free cash flow generation. In the second quarter, we booked orders of $24.2 billion, an 88% increase year-over-year, and a book-to-bill ratio of slightly more than two times with growth in both equipment and services. As Scott mentioned, our backlog expanded to $176 billion, a significant year-over-year and sequential increase. Equipment backlog increased to $88 billion, up approximately $12 billion sequentially and 77% year-over-year, driven by both Power and Electrification, which incorporates Prolec GE backlog. Equipment backlog margins remain healthy, reflecting favorable price and our continued focus on disciplined underwriting. Our services backlog grew approximately $10 billion or 12% year-over-year to $88 billion, led by Power. Revenue increased 12%. Equipment revenue rose 14% year-over-year as 36% growth at Electrification and 30% growth at Power more than offset anticipated lower wind revenues. Services revenue increased 10% year-over-year, with growth in all segments led by Power and Onshore Wind. Price remained positive. Adjusted EBITDA grew 61% year-over-year to $1.2 billion, led by Power and Electrification. Adjusted EBITDA margin expanded 340 basis points with more profitable volume, higher price, and further productivity more than offsetting inflation. We&#x27;re in the early stages of driving sourcing savings and variable cost productivity using lean tools with more ahead. We&#x27;re standardizing and evaluating our sourcing spend data in order to leverage our scale. As a result, we&#x27;ve negotiated approximately 20% savings on an additional approximately $300 million of spend. These savings will flow through in future periods. The strong Adjusted EBITDA and working capital management drove $5.1 billion of free cash flow in the second quarter. Working capital was a $6.4 billion cash benefit, driven primarily by higher down payments on increased orders and slot reservations at Power, as well as higher orders at Electrification. Year-over-year, free cash flow increased $4.9 billion, driven by higher positive benefits from working capital and stronger Adjusted EBITDA, partially offset by higher taxes and CapEx investments supporting capacity expansion. We also made a voluntary contribution of approximately $500 million to our largest pension plan to reduce future funding requirements and annual plan premiums. With our strong cash position, we&#x27;ll continue to seek opportunities to utilize cash proactively when those opportunities generate solid economic returns. We continue to make progress in simplifying our portfolio. This quarter, we completed the disposition of our remaining ownership stake in the China XD Grid business for approximately $600 million of pre-tax proceeds. We ended Q2 with a healthy cash balance of approximately $13 billion, a $3 billion increase from the end of Q1, after returning $2.5 billion of cash to shareholders through share repurchases and dividends in the quarter. Under our $10 billion share repurchase program, we&#x27;ve returned approximately $7 billion in share repurchases in total, representing 12.4 million shares at an average price of $560 per share. With $3 billion remaining, we&#x27;ll continue to be disciplined in returning capital to shareholders. Importantly, we remain committed to maintaining a strong investment-grade balance sheet. We&#x27;re encouraged by our strong financial performance in the first half of the year. Our growing backlog with healthy margin continues to provide an excellent foundation for further improvement in our financial performance moving forward. Turning to Power on Slide six, the segment delivered another strong quarter with robust demand, strong revenue growth, and solid EBITDA margin expansion. Power orders more than doubled as Gas Power equipment increased by approximately four times year-over-year on higher volume and pricing from both HA and aeroderivative units. Power services orders increased 12%, driven by Nuclear Power and Gas Power. Revenue increased 14%. Equipment revenue increased primarily from Gas Power, driven by higher turbine volume and favorable price. We shipped a total of 29 gas turbines in the quarter, a 38% increase year-over-year, including 16 aeroderivatives. Services revenue also increased due to growth at Nuclear Power and Gas Power. EBITDA margins expanded 320 basis points to 18.8%, mainly driven by favorable price and higher volume, more than offsetting inflation, as well as additional expenses to support capacity investments at Gas along with R&amp;D. Looking to the third quarter of 2026 at Power, we expect continued strong gas equipment orders. We also anticipate 17%-19% revenue growth driven by higher equipment as we increase our annualized run rate for gas power equipment shipments and continued higher services. We expect an EBITDA margin of approximately 17%-18% as volume price and productivity should more than offset inflation, as well as additional expenses to support capacity and R&amp;D investments. As we&#x27;ve previously discussed, Q3 is our seasonally lowest quarter in services. Turning to Electrification on slide seven, we had another quarter of significant orders and revenue growth, as well as EBITDA margin expansion. Orders remained strong at roughly 1.7 times revenue and increased 66% year-over-year to approximately $6.3 billion due to growing grid equipment demand, partially to support data center development. We saw significant growth in substations, switchgear, and transformers. Equipment orders growth was particularly strong in North America, up approximately four times year-over-year. With this strong performance in orders, North America, which includes Prolec&#x27;s backlog, is now the largest portion of our Electrification equipment backlog, while all regions, including Europe, are still growing. Electrification equipment orders continued outpacing revenue and further increased our equipment backlog to $41 billion, up 69%, or roughly $17 billion compared to the second quarter of 2025. Revenue increased 68% on a reported basis, inclusive of Prolec, and 29% organically, with growth across all regions. We saw increased volume at Power Transmission, primarily from switchgear and transformers. Prolec also delivered solid performance with nearly $900 million of revenue. Grid systems integration revenue increased due to higher substation and HVDC equipment volumes. Electrification segment EBITDA more than doubled year-over-year with margin expansion of 700 basis points to 18.4%, led by strong volume, productivity, and favorable pricing. Looking to the third quarter of 2026, we anticipate continued solid equipment orders with healthy margins. Third quarter Electrification revenues should be between $3.8 billion and $4 billion, a significant year-over-year increase. We also expect strong year-over-year EBITDA margin expansion from higher volume, productivity, and favorable price, with a margin rate continuing to expand modestly above Q2 2026 levels. Turning to slide eight on Wind, we remain focused on what we can control. In the second quarter, the team continued to deliver improving performance in onshore wind services while making good progress on Dogger Bank B installation and commissioning . Wind orders declined 40%, mainly due to lower onshore equipment orders, primarily in North America, partially offset by higher services. It remains difficult to call an inflection point in U.S. orders as customers still face permitting delays and tariff uncertainty. Wind revenue decreased 11% in the quarter, given lower onshore equipment deliveries as a result of soft orders in the first half of 2025, partially offset by higher onshore services as well as offshore revenues, driven by higher deliveries and installations at Dogger Bank B. Wind EBITDA losses were $275 million in the quarter, in line with our expectations. The anticipated year-over-year increase in losses was primarily the result of lower equipment deliveries at onshore Wind and higher projects cost at offshore Wind, partially offset by improved onshore services. For third quarter 2026, we anticipate Wind revenue to decline at a low double-digits rate year-over-year due to lower onshore equipment deliveries. We expect EBITDA to be approximately break-even due to continued improvement in onshore services, profitability, and lower project costs for offshore, partially offset by lower onshore equipment deliveries. We expect improvement in wind revenue and EBITDA in the second half of the year, given 70% of 2025 equipment orders were in the second half and will be delivered in the second half of 2026. Also, the volume we&#x27;ve shipped in this first half had fewer contractual protections for tariffs since we signed these orders before their implementation. Moving to slide nine to discuss 2026 GE Vernova guidance. For the third quarter, we expect continued year-over-year revenue growth and Adjusted EBITDA margin expansion based on our expectations for the segments as we just outlined. We also expect to deliver positive free cash flow given our ongoing focus on aligning the timing of inflows and outflows, along with the impact of down payments, which correlate with the timing of orders. For the full year, we&#x27;re raising our guidance based on the strong first-half results and the continued momentum we see in our business. For revenue, we now expect to be in the range of $45.5 billion-$46.5 billion, up $1 billion compared to our previous expectation due to additional growth at Electrification and Power. We&#x27;re maintaining our EBITDA margin guidance of 12%-14%. Given the strength we&#x27;ve seen in orders and resulting down payments, in addition to the higher Adjusted EBITDA, we&#x27;re increasing our 2026 free cash flow guidance to between $11.5 billion and $12.5 billion, up from $6.5 billion-$7.5 billion. We&#x27;re generating significant margin expansion and cash flow this year while still investing in the business. Our 2026 guidance includes an approximately 30% year-over-year combined increase in R&amp;D and CapEx to support innovation and growth. In addition, we&#x27;ve substantially completed previously announced restructuring actions expected to generate approximately $250 million in annual savings, the majority of which will impact G&amp;A. We remain on track to achieve our $600 million G&amp;A cost reduction target by 2028. By segment for 2026, we now expect 18%-20% of organic revenue growth in Power, largely driven by higher volume and price in both equipment and services. We continue to anticipate Power EBITDA margins to be between 17%-19% as we see the benefits of our productivity efforts. In Electrification, we&#x27;re raising our revenue expectations by $500 million to $14.5 billion-$15 billion due to accelerated output on our capacity plans and better Prolec revenue. We continue to expect Electrification EBITDA margin to be 18%-20%. In Wind, we continue to anticipate organic revenue to be down low double digits due to decreased onshore equipment revenues, given the softness in orders. We still expect EBITDA losses to be approximately $400 million in 2026, as improvement in onshore wind services and offshore wind offset the lower onshore equipment volume. We continue to expect 2026 GE Vernova Adjusted EBITDA to be more second-half weighted than 2025, with the highest revenue and EBITDA in Q4 20 26. We expect higher second-half Gas Power revenue as we ship more gas turbines in the second half of the year, as we increase annual production capacity to 20 gigawatts starting this quarter. We also anticipate typical gas services seasonality with the highest outage volume in the fourth quarter. We continue to expect Electrification EBITDA to increase sequentially through the year, even while we invest in our ongoing capacity expansions and new products. As mentioned earlier in Wind, we expect higher second-half onshore turbine shipments and better services profitability. At Corporate, costs are typically uneven across quarters due to compensation timing and portfolio activity at our financial services business. We continue to expect full-year 2026 corporate costs to be between $450 million-$500 million as we continue investing in AI, robotics, and automation to drive productivity over the medium and long term. In terms of our 2026 cash profile, in the first half of the year, we received a significant amount of down payments for the large number of slot reservation agreements signed at Gas Power. As a result, and as our guidance implies, we expect our free cash flow in the first half of the year to be substantially higher than the second half, as many of these slot reservations convert to orders. Overall, we delivered strong results in the first half of the year. The combination of rising demand with consistently stronger execution, investments into our business, and the completed acquisition of Prolec GE sets us up nicely going forward. With that, I&#x27;ll turn it back to Scott.
+
+Scott Strazik: Thanks, Ken. Around the world, electricity demand is accelerating, driven by economic growth, grid modernization, electrification, data center expansion, and the need for more reliable, resilient power. As we&#x27;ve seen over the past few quarters, these trends are creating sustained demand for our platform of solutions. With our scale, technology, install base, and backlog, GE Vernova is uniquely positioned to help meet this moment and lead the transformation of the global electricity system. I want to thank our team of 85,000 people around the world for their ongoing commitment to excellence. We see significant opportunities ahead, collectively continue to take actions to drive efficiencies on the top and bottom line and create value for all our stakeholders. Our potential continues to grow, and we are investing to make our businesses leaner, more profitable, and a great place for talent. This includes investing in capacity expansions to meet growing demand from our customers, investing in R&amp;D, robotics and AI to work smarter, continue driving financial and operational performance through Lean, and pursuing opportunistic inorganic growth, especially in electrification. These initiatives will better our businesses while simultaneously enabling us to continue returning capital to our shareholders through buybacks and dividends. This is an exciting time for us, and I look forward to our Q and A discussion. With that, I&#x27;ll hand it over to Michael.
+
+Michael Lapides: Before we open the line, I&#x27;d ask everyone in the queue to consider your fellow analysts and ask just one question so we can get to as many people as possible. Please return to the queue if you have follow-ups. Operator, please open the line.
+
+Operator: Ladies and gentlemen, if you wish to ask a question, please press star one one on your telephone. If you wish to withdraw your question or your question has already been answered, please press star one one. Our first question comes from Nicole DeBlase with Deutsche Bank. Please proceed.
+
+Nicole DeBlase: Yeah, thanks. Good morning, guys.
+
+Scott Strazik: Good morning, Nicole.
+
+Ken Parks: Good morning, Nicole.
+
+Nicole DeBlase: Hi there. If we could just talk a little bit more about the capacity discussion in the slides. I think the 30 gigawatts by 2030 is new, although not surprising. We kind of knew that Lean would be a factor here over time. I guess, Scott, can you talk a little bit more about your view on major capacity adds, confirm that&#x27;s still kind of off the table versus what you&#x27;re seeing now, and update us on Greenville? Sounds like that&#x27;s kind of on track to come online as expected in Q3.
+
+Scott Strazik: You bet, Nicole. I&#x27;d start exactly as where you ended. We will make the jump from where we&#x27;ve been, which has been about three gigawatts of output a quarter to five gigawatts of output a quarter, starting in the third quarter. That&#x27;s very well on track, and we will deliver that in the second half of the year, both in Q3 and Q4 on the 20 gigawatts annualized that we&#x27;ve talked about. We have 325 machines in our gas factories that have now been installed, and we&#x27;re on track to have approximately 400 new machines installed in Gas Power by the end of this year. What we also can see at this point is the progress the supply chain is making to meet our next step in the ladder. What I mean by that is we can see clearly the castings and forgings arriving in 2027 for that next step up in output in 2028 to 24 gigawatts annualized. In all these regards, things are on track. As we continue to reach operationally where we are today, we continue to identify opportunities to drive efficiency. We&#x27;ve created more space in our factories by driving Lean. We just closed on the Robotech Automation acquisition in July, and we&#x27;re making real progress with automation into our factories that gives us more capacity within our existing footprint. Over the course of the last 90 days, have continued to make progress for later in the decade to get incremental supply output that can support this 30 gigawatts. As we said on the call to start, most of that 30 gigawatts for 2030 will already be sold this year, and over half of the 31 gigawatts will be on contract by the end of this year. The only other thing that I do think is really important to note here, Nicole, and for everyone, is we&#x27;re going to ultimately need some of this capacity as you look over the long-term next decade for the services business. We only have 130 of our HAs running right now. We have 325 on contract. As these run baseload and every four years they go through a major outage, by the time you get to the middle of the next decade, the outage profile with the HAs and the service revenue we need to fulfill, that&#x27;s driving some of this investment also that we&#x27;ll need to utilize. That&#x27;s more of a middle-of-the-next-decade dynamic once these units are all running by, call it, the beginning of next decade, then four years later, they reach their first outage cycle. We&#x27;re very pleased with where we are operationally. We&#x27;re very pleased with our ability to continue to serve this market with growing demand, we&#x27;ll continue to look for efficiency and opportunity in our supply chains to serve the market.
+
+Operator: Our next question comes from Andrew Obin with Bank of America. Please proceed.
+
+Scott Strazik: Morning, Andrew.
+
+Andrew Obin: Good morning. Just a follow-up to Nicole&#x27;s question, maybe. When we&#x27;ve been marketing, we&#x27;ve been getting questions, I think there is visibility on North American demand. Folks are asking, what kind of demand are you seeing outside of North America to drive these capacity additions? Because I would imagine in the U.S., we are constrained in terms of grid. You must be seeing something in terms of long-term outside of the U.S. Can you just talk about international opportunities over the next five years on gas? Thank you.
+
+Scott Strazik: You bet, Andrew. We continue to see a very healthy pipeline of opportunities in Taiwan. That&#x27;s an important market for us, where we have north of 10 gigawatts of HAs on contract already that are either running or in execution right now. We continue to see real demand in Saudi. There&#x27;s a lot of iteration happening in Mexico right now, as an example, to support that administration as they revitalize their electric grid. There are more discussions happening within customers today on gas build-out in Southeast Asia. Those discussions are less about the grid and more about Southeast Asian EPC capability to utilize gas build-out in other parts of the world. Those discussions, I would say, are a little bit louder today than maybe they were even 90 days ago for Southeast Asia. We signed contracts in Qatar this quarter as an example. We continue to see very healthy demand, not just in the U.S., but in a number of our global markets. We&#x27;re going to work really hard to serve those global markets.
+
+Operator: Our next question comes from Nigel Coe with Wolfe.
+
+Ken Parks: Hey, Nigel.
+
+Scott Strazik: Morning, Nigel.
+
+Nigel Coe: Thanks. Good morning, guys. How are you? I wanted to go back to the capacity expansion, Scott, and just want to make sure that you&#x27;re achieving this with the existing machines installed by year-end. I&#x27;m assuming there&#x27;s going to be some labor ramp-ups associated with this. Just wanted to get a bit more information in terms of how you&#x27;re achieving a 6 gigawatt increase in capacity on existing infrastructure. It sounds like it&#x27;s capital light, but just want to make sure that&#x27;s the case. Just maybe just think about the appetite for project bookings beyond 2031, because it sounds like you&#x27;re going to be pretty much booked out on 2031 by year-end. I&#x27;m just wondering what the appetite is out there right now for 2032, 2033.
+
+Scott Strazik: Nigel, I think as we said, for 2031, yes, we&#x27;ll be more than halfway contracted by the end of the year. There are active discussions for 2032 and beyond, but I would say we need more time before we can articulate the timing of contracting 2032. I think we have to remember when you go six years out, we&#x27;ll learn a lot more the second half of the year. What we are highly confident in is more than 50% of 2031 will be contracted, and there&#x27;s healthy discussions for 2032 and beyond, but let us do that work with our customers. On the machines, we&#x27;ll be through about 400 machines installed into our gas factories by the end of this year. That largely supports a lot of the growth next year at 20 gigawatts and the ramp-up in castings and forgings for 2028. We will invest in incremental machines beyond 400 to ultimately get to the 30 gigawatts, very much the same equipment that we are installing today, leveraging the existing industrial footprint we have. Within the same walls, we won&#x27;t be done at 400 machines, but certainly when we project our continued progress streams relative to the CapEx required, the CapEx with the incremental machines beyond this year relative to the backlog and progress streams, the CapEx is modest.
+
+Ken Parks: Nigel, to your question on labor, we&#x27;ve been actually investing in labor to support this transition from the 15 to 20 gigawatts out of Greenville well back a year ago. We started hiring labor in to make sure that we were training them, and they were sitting alongside our existing workforce, so that way, as that incremental capacity came on board, we had trained workers ready to help with the productivity ramp as quickly as we could. We&#x27;ve referenced that just lightly as we&#x27;ve gone through the quarters to talk about the fact that even with that incremental labor, which in the early stages is relatively underutilized because they&#x27;re in a training mode. Th e business has continued to see margin expansion through those periods.
+
+Operator: Our next question comes from Andrew Kaplowitz with Citi.
+
+Scott Strazik: Morning, Andrew.
+
+Andrew Kaplowitz: Good morning.
+
+Ken Parks: Good morning.
+
+Andrew Kaplowitz: Good morning, everyone. Scott, I think you mentioned you now have this year over $5 billion of orders for data center customers. I think that&#x27;s versus $13.5 billion in total. I know you&#x27;ve been focused on improving your integrated solution capability, particularly to data center customers, but again, this seems like a lot more than that original $200 million-$300 million per megawatt of entitlement that you gave us, and that&#x27;s before an impact from SSTs in development and the MV-UPS. Maybe just help us think about what entitlement might be moving forward or maybe what that entitlement can mean versus the $20 billion annual Electrification revenue you&#x27;re projecting to reach by 2028.
+
+Scott Strazik: Andrew, all your numbers are exactly right. About $5 billion of our orders the first half of the year with data centers on the about $14 billion of orders in total in the first half. That gives you the directional amount of the first half, how important this customer set is and the progress we&#x27;re making with them. We are making real progress within our scope today. We&#x27;ve talked in the past on our EMS solutions, our Energy Management solution that integrates more. It&#x27;s really more software and controls between the data center and the power generation equipment. You&#x27;re right, in our orders still in the first half of the year, the $5 billion, there isn&#x27;t an SST order. I cited that I saw the physical build-out of the 5-megawatt SST last week, and we&#x27;ll deliver it to the customer later this year, but 2027 is as early as orders will come. The Medium Voltage Uninterruptible Power Supply block, the stability block, also we&#x27;re driving real progress with customers, and it&#x27;s possible orders come for that before the SST. We continue to work our way through that and are having encouraging conversations. That $300 million directional of scope per gigawatt today, if you include the MV-UPS, if you include the SST and some of the other things we&#x27;re working on, we certainly think entitlement just with the things we&#x27;re already investing in is 2 to 3 times what our scope per gigawatt is today, and none of that is in the $5 billion. Potentially, MV-UPS starts to come through the second half of the year, but I think about that incremental scope at 2 to 3 times being more credibly expected in our 2027 orders than in 2026, at least based on where our iteration is today with the customers.
+
+Operator: Our next question comes from Ameet Thakkar with BMO Capital Markets.
+
+Scott Strazik: Morning, Ameet.
+
+Ken Parks: Good morning.
+
+Ameet Thakkar: Hi, good morning. Thanks for the updates today. I guess, kind of moving on from solid-state transformers to one of the other kind of new product developments you highlighted back in December was, I think, solid oxide fuel cells. It&#x27;s been kind of eight or nine months. I was just wondering if you had an update there on what you think that product could or could not be. Thanks.
+
+Scott Strazik: Very encouraged with the technical progress. I would say what we had in December was more of a research lab in development. Now we have an automated line that we are building. I visited the line in July. We have a number of test labs right now that are challenging ourselves on what I think is the fundamental question with fuel cells generally, which is life. We talked about in December that we were going to use the better part of 2026 into 2027 to gain conviction on the life durability of our fuel cells. We continue to see real CapEx efficiency using the thermal spray efficiency technology that we are for this technology. As we sit here today, that&#x27;s something that&#x27;s more of a 2027 discussion with customers than 2026. 2026, this continues to be about technology validation. I&#x27;m very pleased with the progress that we&#x27;ve made from a technology perspective in 2026. We&#x27;re going to keep going and start to advance commercial discussions in 2027 with the benefit of another full year of testing here right now.
+
+Operator: As a reminder, if you&#x27;d like to ask a question at this time, please press star one one. Our next question comes from David Arcaro with Morgan Stanley.
+
+Scott Strazik: Morning, David.
+
+Ken Parks: Morning, David.
+
+David Arcaro: Hey, thanks so much. Good morning. I was wondering if you could characterize whether 2026 could be the year of peak orders for gas turbines. Just how you think about that, putting it into context, what does it mean for the growth outlook?
+
+Scott Strazik: Well, what I would say, David, is we articulated earlier in the discussion that we see a very clear pathway to continuing to grow our contracted gigawatts on order beyond this year. We sit here at 116 gigawatts right now. We&#x27;ll end the year with at least 125 gigawatts. We can look ahead the next year and a half and tell you with confidence, with the ramp up to 20 gigawatts annualized for the second half of this year, next year, i.e., that we&#x27;re going to ship over the next six quarters at least 30 gigawatts of output. Now that we&#x27;re at this annualized rate, that with the pipeline we see, we continue to see very healthy growth above 125 gigawatts in 2027 relative to year-end 2026. Now, a lot of this comes down to how many years out are customers ready to contract, and also, from peak orders perspective, how quickly they can get the commitment with the EPCs for us to transition things also from slot reservation agreement to orders. Because we&#x27;re not putting things in our order book without a firm pathway to the schedule, which includes the pipelines, it includes the EPCs, and we&#x27;re going to have to monitor that. What we are confident of is very clearly continuing to grow the contracted backlog for the better part of the next six quarters that we see in front of us, even with the higher output. We&#x27;re going to monitor that from there. As all of that happens, as I said earlier, what we also have is you take a step back and that $176 billion backlog, it&#x27;s about 50% equipment, 50% services. We don&#x27;t spend as much time talking about that 50% that&#x27;s services, all of this incremental equipment is going to drive a lot more services growth into the next decade.
+
+Operator: Our next question comes from Joe Ritchie with Goldman Sachs.
+
+Scott Strazik: Morning, Joe.
+
+Joe Ritchie: Hey, guys. Good morning.
+
+Scott Strazik: Hey, guys.
+
+Joe Ritchie: The capacity. A lot of focus on the capacity this year. You guys have said in the past when your backlog and SRAs get above 5x your capacity, that you could potentially see some additional capacity increases going forward. My question is around the industry capacity. Scott, I&#x27;d be curious to hear what level of concern you have based on the plans that are out there today, consistent with the demand environment that you&#x27;re seeing.
+
+Scott Strazik: From a Heavy-Duty equipment capacity that we&#x27;ve got very sound, we call them box charts, Joe, views on available industry capacity for the next six years. We feel very balanced with demand relative to supply. Where it can get a little bit less clear to us is exactly how much demand, supply can be created with much smaller applications that are trying to take advantage of the market where there&#x27;s only so much Heavy-Duty output. That&#x27;s a little harder for me to know exactly how much output there will be here 5 to 6 years. What I&#x27;ll tell you is I love our economic positioning relative to that part of supply, and it&#x27;s less of a competition and more complementary. The efficiency levels on where we are with our Heavy-Duty gas turbines are incredibly competitive. When we look at that landscape in totality, we&#x27;re very comfortable looking out over the next five to six years with supply relative demand. Again, we&#x27;re going to need some of this capacity, even the 30 gigawatts we&#x27;ll be able to deliver in 2030 and 2031 for outages by the time you get to the middle of the next decade. A lot of the 325 units that are on contract today start to go through their first outage event.
+
+Operator: Our next question comes from Julien Dumoulin-Smith with Jefferies.
+
+Scott Strazik: Morning, Julien.
+
+Julien Dumoulin-Smith: Good morning.
+
+Ken Parks: Hey.
+
+Julien Dumoulin-Smith: Good morning, team. Thank you, guys, very much appreciated. Let me break down that peak 2026 order question a little bit, if you don&#x27;t mind. Also, can you elaborate a little bit more about how you think about the other pieces, the non-turbine components into that peak order debate? As much as clearly it&#x27;s just been an exceptional year as you layer in 2031, obviously, you made your commentary earlier about the 2029 and 2030. Maybe within that, can you elaborate a little bit about the EPC dynamics in 2029, specifically in the back half of this year?
+
+Scott Strazik: Yeah. Our customers in partnership with us are making very good progress on operationalizing the slot reservations into projects that are on schedule largely. That&#x27;s why we said in the earlier comments that we&#x27;re going to reach a very important inflection point as I see it, the second half of this year, where orders in backlog will be greater than gigawatts on slot reservation agreement. That is happening because the convergence of customers with slot reservation agreements on long cycle are making progress operationally, that&#x27;s what&#x27;s driving the conversion to orders in the second half of the year. That I think is going to continue from here, I would say we&#x27;ve generally been encouraged with that progress.
+
+Operator: Our next question comes from Chris Dendrinos with RBC Capital Markets.
+
+Scott Strazik: Good morning, Chris.
+
+Chris Dendrinos: Morning. Yeah. Thank you. Morning. I wanted to follow up just on the orders here for Heavy-Duty turbines and aeroderivatives, this quarter was heavy on the aeroderivative side. Can you maybe just speak to the kind of t rends or conversations you&#x27;re having with customers, is there still a very heavy focus on getting Heavy-Duty turbines? Are you seeing a stronger demand component from the aerospace? Thanks.
+
+Scott Strazik: Demand is very strong for the Heavy-Duty. In a number of cases, the aero are complementary to the Heavy-Duty over the longer term. Think to yourself, customers in earlier periods leveraging the aero derivatives until the Heavy-Duty can ultimately be installed and commissioned. Because we also need to remember, even if the shipments are 24 months apart between an aero and a Heavy-Duty, the commissioning of that aero derivative is reasonably quick. It could be six months, whereas the ultimate commissioning of the Heavy-Duty could take another 18 months at site after it&#x27;s actually shipped from Greenville. They&#x27;re, in very real ways, providing another level of integrated solutions for us where the aero derivatives are providing the bridge. They&#x27;re buying customer time with the first tranche of incremental electrons while they&#x27;re securing the EPC capacity for the early 2030s. On those contracts that we&#x27;re citing today are already signed for 2030 and 2031. That will be largely sold out of 2030 and more than half of 2031. Part of that dynamic is the complement of aero that comes first and Heavy-Duty that will be shipped in 2030, 2031. Really commissioned in 2032 and 2033, at site.
+
+Michael Lapides: Liz, we have time for about one more question, please.
+
+Operator: This question will come from Sunaina Ocalan with Bernstein.
+
+Scott Strazik: Good morning.
+
+Sunaina Ocalan: Hey, good morning, Scott.
+
+Scott Strazik: Good morning.
+
+Sunaina Ocalan: Morning, Scott and team. Thank you for squeezing me in. Quick question on, maybe I&#x27;ll move it back to electrification for just a second. On the solid-state transformers, how should we think about this opportunity once it moves past testing? Since it&#x27;s first of a kind, is there any shared development cost or risk-sharing agreement that you&#x27;re thinking about with the customer during the test period? How are you thinking about this?
+
+Scott Strazik: Yep. The first five-megawatt indoor application SST is R&amp;D-shared with a hyperscaler that will receive it later this year and then go through a testing period. On the other side of that, the orders would be traditional transaction at that point, no different than other business. What I cited in the prepared remarks earlier with a six-megawatt outdoor application is with a different hyperscaler that also would have R&amp;D sharing attached with the development of the product over the better part of the next 18 months. On the other side of the prototype would be, again, very traditional supply and demand business. We&#x27;re very motivated with the innovation that we&#x27;re seeing from our teams there. As I said on the earlier comment, the stability block technology, the MV-UPS, Medium Voltage Uninterruptible Power Supply, we&#x27;re also making real progress with, that could cut into traditional orders even sooner than SST. I think SST, the open question that I do think is still remaining is how quickly do the AI factories shift towards 800-volt DC? As that conviction happens, that will be more of a triggering to go from where we are right now with SST, which is more prototype R&amp;D sharing, to orders at scale. Again, I think for SST, you have to think 2027 and beyond. For MV-UPS, we&#x27;re working really hard for that to cut into our orders book as quickly as possible.
+
+Michael Lapides: Operator, thank you. Before we wrap up, let me turn it back to Scott for closing comments.
+
+Scott Strazik: Michael, team, everyone, I appreciate everyone giving us the time today. I would just reinforce for my teams, I appreciate what you&#x27;re doing every day. For our customers, your faith in us motivates us to help you meet this moment together. For our partners, we can only do this with you and are humbled and appreciative with all the stakeholders along on these early stages of a very exciting journey we&#x27;re on in GE Vernova. For all of you that are giving us time today for this hour, thank you, and we look forward to the opportunity to talk further in the days and weeks ahead. Thanks, everyone.
+
+Operator: Thank you, ladies and gentlemen. This concludes today&#x27;s conference call. Thank you for participating. You may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — GEV 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['2021','2022','2023','2024','2025'];
+const QTRS=['23Q1','23Q2','23Q3','23Q4','24Q1','24Q2','24Q3','24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2'];
+
+/* ② 연간: 매출·영업이익·순이익 + 매출총이익률 */
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'US$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[33006,29654,33239,34935,38068]},
+    {name:'영업이익',color:PAL[1],data:[-884,-2881,-923,471,1388]},
+    {name:'순이익',color:PAL[4],data:[-724,-2722,-474,1559,4879]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[15.0,11.7,14.5,17.4,19.8]}]});
+
+/* ② 연간 마진 3종 */
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[15.0,11.7,14.5,17.4,19.8]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[-2.7,-9.7,-2.8,1.4,3.7]},
+    {name:'순이익률',color:PAL[2],unit:'%',data:[-2.2,-9.2,-1.4,4.5,12.8]}
+  ]});
+
+/* ③ 분기 매출 14분기 */
+createToggleBarChart($('ch-quarter'),{labels:QTRS,legendId:'lg-quarter',h:340,unit:'US$M',
+  series:[
+    {name:'분기 매출',color:PAL[0],data:[6822,8119,8253,10045,7260,8204,8913,10558,8032,9111,9969,10956,9339,11104]}
+  ]});
+
+/* ③ 부문별 매출 + EBITDA 마진 (2026Q2) */
+createToggleBarChart($('ch-quarter-mgn'),{labels:['Power','Electrification','Wind'],
+  legendId:'lg-quarter-mgn',h:300,unit:'US$M',
+  series:[
+    {name:'부문 매출',color:PAL[0],data:[5477,3637,2026]},
+    {name:'조정 EBITDA',color:PAL[1],data:[1031,671,-275]}
+  ],
+  overlayLines:[{name:'EBITDA 마진',color:C.warn,unit:'%',data:[18.8,18.4,-13.6]}]});
+
+/* ⑥ 가이던스: 분기 매출 실적 + FY2026 가이던스 중값의 분기 환산 */
+createToggleBarChart($('ch-guide'),{labels:[...QTRS,'FY26(E)/4'],legendId:'lg-guide',h:340,unit:'US$M',
+  series:[
+    {name:'실적 매출',color:PAL[0],unit:'US$M',
+     data:[6822,8119,8253,10045,7260,8204,8913,10558,8032,9111,9969,10956,9339,11104,null]},
+    {name:'가이던스 중값',color:PAL[1],unit:'US$M',
+     data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,11375]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='GEV_FY2Q26_20260722_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

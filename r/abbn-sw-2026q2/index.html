@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ═══════════════════════════════════════════════════════════════════
+  외국계 실적 리포트 — 재사용 스켈레톤 템플릿
+  · 사용법: 이 파일을 복제 → 파일명 {티커}_{FYxxQx}_실적리뷰_v1_{YYYYMMDD}.html
+    → [플레이스홀더]와 "예시 데이터"를 실제 값으로 교체.
+  · 지시서: 해외실적리포트_지시서_v3.md 참조 (섹션 ①~⑥ + 부록).
+  · 색 컨벤션: 미국식 — 상승 초록(.up), 하락 빨강(.down). ▲▼ 병기.
+  · 차트 엔진: createToggleBarChart / createStackedBarChart / createLineChart (viewBox W=920)
+  · ⚠ 교체 체크: <title>, 상단바, KEY(주석 저장키), 각 차트 데이터, 표, 출처
+═══════════════════════════════════════════════════════════════════ -->
+<title>ABB (ABBN.SW / ABBNY) FY26Q2 실적 리뷰 — 2026-07-16</title>
+<!-- Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 -->
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+.ph{color:var(--warn); background:#241d10; border:1px dashed #4a3a1a; border-radius:4px; padding:0 4px}
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+
+
+/* ── 이 리포트 고유 규칙 (다크 색으로 옮김) ── */
+.phx{color:inherit}
+details.more{margin-top:8px;border-top:1px dashed var(--line2);padding-top:7px}
+details.more summary{cursor:pointer;font-weight:800;color:var(--primary);font-size:12px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:before{content:"▸ ";font-size:9px}
+details.more[open] summary:before{content:"▾ "}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">ABB</span>
+  <span class="tb-code">ABBN.SW / ABBNY · SIX 스위스 · 나스닥 스톡홀름 · OTC ADR</span>
+  <span class="tb-price">FY26Q2 매출 $9,475M</span>
+  <span class="tb-chg">Operational EBITA 마진 20.2% · EPS $0.68</span>
+  <span class="tb-badge">수주 사상 최대 · 가이던스 상향</span>
+  <span class="tb-date">발표일 <b>2026-07-16</b> · 분기종료 2026-06-30</span>
+</div>
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>ABB (ABBN.SW / ABBNY) FY26Q2 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+전기화(Electrification)·모션·오토메이션 — 데이터센터 전력 인프라 핵심 공급자 | 실적 이벤트 리포트 | 발표일 <b>2026-07-16</b> ·
+분기종료 <b>2026-06-30</b> | 회계 US GAAP + Operational EBITA(Non-GAAP) 병기 · 통화 <b>USD(백만달러)</b> |
+데이터: ABB Q2 2026 보도자료·중간보고서 · 컨콜 트랜스크립트 · stockanalysis
+</p>
+
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">수주 사상 최초 $12bn · +30%</span>
+    <span class="badge b-blue">가이던스 상향</span>
+    <span class="badge b-amber">EPS는 컨센 하회</span>
+    <span class="badge b-gray">Rotork $5.5bn 인수</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <p class="note" style="margin:0 0 8px">▶️ FY26Q2 실적 (US GAAP + Operational EBITA 병기) · 분기 종료일 2026-06-30 · 단위 백만달러</p>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출액</b> $9,475M (<span class="up">전분기 대비 +8.5%</span>, <span class="up">전년 대비 +14%</span>, comparable +12%) — 컨센서스 <b>$9.34bn 대비 상회</b></li>
+        <li><b>GPM</b> 40.0% (<span class="down">전년 대비 -0.5%p</span>) — 미실현 FX·원자재 파생 영향. 컨센서스 미제공</li>
+        <li><b>Operational EBITA</b> $1,925M (<span class="up">전년 대비 +20%</span>) · 마진 <b>20.2%</b> (<span class="up">전년 대비 +0.9%p</span>) — 회사 헤드라인 지표</li>
+        <li><b>영업이익(GAAP)</b> $1,585M (<span class="up">전년 대비 +8%</span>) · 마진 16.7% (<span class="down">전년 대비 -1.0%p</span>) — 비경상 약 $130M 반영</li>
+        <li><b>EPS</b> $0.68 (<span class="up">전년 대비 +8%</span>) — 컨센서스 <b>$0.79 대비 -$0.13 하회</b></li>
+        <li><b>수주</b> $12,042M (<span class="up">전년 대비 +30%</span>, comp +28%) · book-to-bill <b>1.27</b> · 수주잔고 $30,007M (<span class="up">+27%</span>)</li>
+        <li><b>가이던스</b>: FY2026 comparable 매출 성장률 low double-digit~low-teens로 <span class="up">상향</span> · Q3 low~mid-teens + 마진 순차 개선</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>GAAP과 Non-GAAP이 방향까지 갈림.</b> Operational EBITA 마진은 <span class="up">+0.9%p</span> 개선인데 GAAP 영업이익률은 <span class="down">-1.0%p</span> 악화임. 차이는 비경상 약 <b>$130M</b>(미확정 법적 청구·정화 충당 $100M, 지분투자 공정가치 $30M) + 미실현 파생 $60M. <b>어느 지표로 말하는지 반드시 확인해야 한다</b></li>
+        <li><b>EPS는 컨센을 못 맞췄다</b>($0.68 vs $0.79). 수주·매출은 사상 최대인데 주당이익이 하회한 이유가 위 비경상 항목이다</li>
+        <li><b>데이터센터 의존도</b>: CEO 스스로 "매 분기 기록을 계속 세우겠다고 약속할 수 없음. <b>수주에는 변동이 있을 것</b>"이라고 경고했다</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">수주</div><div class="kpi-val">$12,042M</div><div class="kpi-sub"><span class="up">전년 대비 +30% · 사상 최대</span></div></div>
+    <div class="kpi"><div class="kpi-lab">매출액</div><div class="kpi-val">$9,475M</div><div class="kpi-sub"><span class="up">전년 대비 +14%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">Op. EBITA 마진</div><div class="kpi-val">20.2%</div><div class="kpi-sub"><span class="up">전년 대비 +0.9%p</span></div></div>
+    <div class="kpi"><div class="kpi-lab">GAAP 영업이익률</div><div class="kpi-val">16.7%</div><div class="kpi-sub"><span class="down">전년 대비 -1.0%p</span></div></div>
+    <div class="kpi"><div class="kpi-lab">EPS</div><div class="kpi-val">$0.68</div><div class="kpi-sub"><span class="down">컨센 $0.79 하회</span></div></div>
+    <div class="kpi"><div class="kpi-lab">book-to-bill</div><div class="kpi-val">1.27</div><div class="kpi-sub">백로그 $30.0bn</div></div>
+  </div>
+  <p class="note">회계기준: 재무제표는 US GAAP, 회사 헤드라인은 Operational EBITA(Non-GAAP). 둘의 차이가 이번 분기엔 <b>부호까지 갈리므로</b> 본문에서 항상 병기했음. 컨센서스 출처 = MarketBeat(EPS $0.79, 매출 $9.34bn).</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (최근 5개 연도)</h2>
+<p class="sub">US GAAP 기준으로 통일(stockanalysis, ADR 기준 USD). ABB는 12월 결산이라 회계연도 = 캘린더연도임.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="316" y2="316" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="320" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="243" y2="243" stroke="#252d3a" stroke-width="1"></line><text x="56" y="247" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="170" y2="170" stroke="#252d3a" stroke-width="1"></line><text x="56" y="174" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="97" y2="97" stroke="#252d3a" stroke-width="1"></line><text x="56" y="101" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="84.48" y="104.70150000000001" width="27.679999999999996" height="211.2985" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="99.70150000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,945</text><rect x="116.16" y="274.2586" width="27.679999999999996" height="41.7414" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="269.2586" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,718</text><rect x="147.84" y="282.8142" width="27.679999999999996" height="33.18579999999997" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="277.8142" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,546</text><text x="262" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="216.48000000000002" y="101.04420000000002" width="27.679999999999996" height="214.95579999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="96.04420000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,446</text><rect x="248.16000000000003" y="291.6399" width="27.679999999999996" height="24.36009999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="286.6399" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,337</text><rect x="279.84000000000003" y="297.9325" width="27.679999999999996" height="18.067499999999995" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="292.9325" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,475</text><text x="394" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="348.48" y="80.68449999999999" width="27.679999999999996" height="235.31550000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="75.68449999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">32,235</text><rect x="380.16" y="280.4417" width="27.679999999999996" height="35.558299999999974" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="275.4417" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,871</text><rect x="411.84000000000003" y="288.6615" width="27.679999999999996" height="27.33850000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="283.6615" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,745</text><text x="526" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="480.48" y="92.7441" width="27.679999999999996" height="223.2559" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="87.7441" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">30,583</text><rect x="512.1600000000001" y="281.4345" width="27.679999999999996" height="34.565499999999986" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="276.4345" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,735</text><rect x="543.84" y="287.2745" width="27.679999999999996" height="28.72550000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="282.2745" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,935</text><text x="658" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="612.48" y="73.494" width="27.679999999999996" height="242.506" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="68.494" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">33,220</text><rect x="644.16" y="271.8569" width="27.679999999999996" height="44.143100000000004" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="266.8569" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,047</text><rect x="675.84" y="281.4418" width="27.679999999999996" height="34.5582" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="276.4418" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,734</text><text x="790" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">TTM
+(26.6)</text><rect x="744.48" y="50.688800000000015" width="27.679999999999996" height="265.3112" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="45.688800000000015" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">36,344</text><rect x="776.16" y="268.3164" width="27.679999999999996" height="47.68360000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="263.3164" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,532</text><rect x="807.84" y="279.2372" width="27.679999999999996" height="36.76280000000003" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="274.2372" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,036</text><text x="864" y="320" font-size="11" fill="#fbbf24">0%</text><text x="864" y="174" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="130,27.649999999999977 262,150.582 394,95.394 526,89.99199999999999 658,50.28000000000003 790,53.638000000000034" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="27.649999999999977" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="150.582" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="95.394" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="89.99199999999999" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="50.28000000000003" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="53.638000000000034" r="3.5" fill="#fbbf24"></circle></svg></div>
+<div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($M) / 우축 점선 = 영업이익률(%). <b>FY2022의 마진 붕괴(11.3%)</b>는 러시아 사업 철수 등 일회성 영향이며, 이후 3년 연속 개선돼 FY2025 18.2%에 도달했음.</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">TTM
+(26.6)</text><polyline points="66,129.52133333333333 222.8,128.47733333333332 379.6,121.47866666666667 536.4000000000001,104.27199999999999 693.2,97.23466666666667 850,100.75333333333333" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="129.52133333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="128.47733333333332" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="121.47866666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="104.27199999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="97.23466666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="100.75333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,179.63333333333333 222.8,212.19066666666666 379.6,197.57466666666667 536.4000000000001,196.144 693.2,185.62666666666667 850,186.51600000000002" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="179.63333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="212.19066666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="197.57466666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="196.144" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="185.62666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="186.51600000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,192.81866666666667 222.8,221.35466666666667 379.6,209.832 536.4000000000001,208.904 693.2,201.90533333333332 850,201.98266666666666" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="192.81866666666667" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="221.35466666666667" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="209.832" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="208.904" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="201.90533333333332" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="201.98266666666666" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div>
+<div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<p class="cap">GPM이 FY2022 33.0% → FY2025 <b>41.1%</b>로 8.1%p 상승했음. 포트폴리오를 전기화·자동화 고마진 쪽으로 재편한 결과이며, TTM 기준으로도 40.2%를 유지 중임.</p>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표 ($M)</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>TTM<br>(26.6)</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>28,945</td><td>29,446</td><td>32,235</td><td>30,583</td><td>33,220</td><td><b>36,344</b></td></tr>
+<tr><td>영업이익</td><td>5,718</td><td>3,337</td><td>4,871</td><td>4,735</td><td>6,047</td><td>6,532</td></tr>
+<tr><td>순이익</td><td>4,546</td><td>2,475</td><td>3,745</td><td>3,935</td><td>4,734</td><td>5,036</td></tr>
+<tr><td>매출총이익률(%)</td><td>32.71</td><td>32.98</td><td>34.79</td><td>39.24</td><td>41.06</td><td>40.15</td></tr>
+<tr class="hl"><td>영업이익률(%)</td><td>19.75</td><td>11.33</td><td>15.11</td><td>15.48</td><td>18.20</td><td>17.97</td></tr>
+<tr><td>순이익률(%)</td><td>16.34</td><td>8.96</td><td>11.94</td><td>12.18</td><td>13.99</td><td>13.97</td></tr>
+<tr><td>EPS($)</td><td>2.25</td><td>1.30</td><td>2.01</td><td>2.13</td><td>2.59</td><td>2.77</td></tr>
+<tr><td>잉여현금흐름(FCF)</td><td>2,510</td><td>525</td><td>3,520</td><td>3,876</td><td>4,468</td><td>4,850</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>수주 · 백로그 (연간 병기)</h3>
+<p class="sub">ABB는 <b>수주와 기말 수주잔고를 모두 공시</b>하는 몇 안 되는 기업이다(화낙·야스카와는 백로그 미공시). 따라서 관계식과 커버리지를 실제로 계산할 수 있음.</p>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>항목 ($M)</th><th>H1 2025</th><th>H1 2026</th><th>Q2 2025</th><th>Q2 2026</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>수주액</td><td>17,843</td><td><b>23,340</b></td><td>9,254</td><td><b>12,042</b></td><td class="rel">H1 <span class="up">+31%</span>(comp +26%), Q2 <span class="up">+30%</span>(comp +28%)</td></tr>
+<tr><td>매출액</td><td>15,677</td><td>18,209</td><td>8,295</td><td>9,475</td><td class="rel">H1 <span class="up">+16%</span>, Q2 <span class="up">+14%</span></td></tr>
+<tr class="hl"><td>book-to-bill</td><td>1.14</td><td><b>1.28</b></td><td>1.12</td><td><b>1.27</b></td><td class="rel">전 사업부 1.0 초과 — 백로그 순증 국면</td></tr>
+<tr><td>기말 수주잔고</td><td>—</td><td colspan="3"><b>30,007</b> (<span class="up">+27%</span>, comp <span class="up">+28%</span>)</td><td class="rel"><b>사상 최대</b></td></tr>
+<tr class="hl"><td>백로그 커버리지</td><td colspan="4"><b>0.83년</b> (백로그 $30,007M ÷ TTM 매출 $36,344M)</td><td class="rel">약 <b>10개월치</b> 매출 가시성</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>커버리지 해석</b>: 0.83년은 전력기기 중장기 프로젝트 기업(Siemens Energy 등 2~3년치)보다 짧음. ABB 매출의 상당 부분이 <b>단기 사이클(short-cycle) 제품</b>이기 때문이며, 이는 백로그 소진이 빠른 대신 <b>수요 변화에 즉각 노출</b>된다는 뜻이기도 함. <b>출처</b>: ABB Q2 2026 보도자료·중간보고서, stockanalysis.com/quote/otc/ABBNY.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (최근 20분기 · 계절성)</h2>
+<p class="sub">②와 동일 지표를 분기 단위로. ADR(ABBNY) 기준 US GAAP.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="316" y2="316" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="320" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="243" y2="243" stroke="#252d3a" stroke-width="1"></line><text x="56" y="247" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><line x1="64" x2="856" y1="170" y2="170" stroke="#252d3a" stroke-width="1"></line><text x="56" y="174" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><line x1="64" x2="856" y1="97" y2="97" stroke="#252d3a" stroke-width="1"></line><text x="56" y="101" text-anchor="end" font-size="11" fill="#b9c2d0">9,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">12,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="83.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 21</text><rect x="71.544" y="144.98533333333333" width="5.504" height="171.01466666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="74.29599999999999" y="139.98533333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,028</text><rect x="81.048" y="295.26800000000003" width="5.504" height="20.73199999999997" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="83.8" y="290.26800000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">852</text><rect x="90.55199999999999" y="300.13466666666665" width="5.504" height="15.865333333333353" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="93.30399999999999" y="295.13466666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">652</text><text x="123.39999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 21</text><rect x="111.14399999999999" y="131.86966666666666" width="5.504" height="184.13033333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="113.89599999999999" y="126.86966666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,567</text><rect x="120.648" y="243.60833333333335" width="5.504" height="72.39166666666665" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="123.39999999999999" y="238.60833333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,975</text><rect x="130.152" y="251.76" width="5.504" height="64.24000000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="132.904" y="246.76" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,640</text><text x="163" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 22</text><rect x="150.744" y="146.51833333333332" width="5.504" height="169.48166666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="153.496" y="141.51833333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,965</text><rect x="160.248" y="295.14633333333336" width="5.504" height="20.85366666666664" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="290.14633333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">857</text><rect x="169.752" y="301.30266666666665" width="5.504" height="14.697333333333347" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="172.50400000000002" y="296.30266666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">604</text><text x="202.60000000000002" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 22</text><rect x="190.34400000000002" y="139.55900000000003" width="5.504" height="176.44099999999997" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="193.09600000000003" y="134.55900000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,251</text><rect x="199.848" y="301.71633333333335" width="5.504" height="14.283666666666647" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="202.60000000000002" y="296.71633333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">587</text><rect x="209.35200000000003" y="306.7776666666667" width="5.504" height="9.222333333333324" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="212.10400000000004" y="301.7776666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">379</text><text x="242.20000000000002" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 22</text><rect x="229.94400000000002" y="135.78733333333335" width="5.504" height="180.21266666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="232.69600000000003" y="130.78733333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,406</text><rect x="239.448" y="298.772" width="5.504" height="17.22800000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="242.20000000000002" y="293.772" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">708</text><rect x="248.95200000000003" y="307.24" width="5.504" height="8.759999999999991" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="251.70400000000004" y="302.24" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">360</text><text x="281.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 22</text><rect x="269.544" y="125.61599999999999" width="5.504" height="190.38400000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="272.296" y="120.61599999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,824</text><rect x="279.048" y="287.165" width="5.504" height="28.83499999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="281.8" y="282.165" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,185</text><rect x="288.55199999999996" y="288.45466666666664" width="5.504" height="27.54533333333336" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="291.304" y="283.45466666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,132</text><text x="321.40000000000003" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 23</text><rect x="309.144" y="124.76433333333333" width="5.504" height="191.23566666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="311.896" y="119.76433333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,859</text><rect x="318.648" y="286.84866666666665" width="5.504" height="29.151333333333355" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="321.40000000000003" y="281.84866666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,198</text><rect x="328.152" y="290.79066666666665" width="5.504" height="25.209333333333348" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="330.904" y="285.79066666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,036</text><text x="361" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 23</text><rect x="348.744" y="117.36699999999999" width="5.504" height="198.633" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="351.49600000000004" y="112.36699999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,163</text><rect x="358.24800000000005" y="284.41533333333336" width="5.504" height="31.584666666666635" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361.00000000000006" y="279.41533333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,298</text><rect x="367.752" y="293.954" width="5.504" height="22.045999999999992" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="370.504" y="288.954" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">906</text><text x="400.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 23</text><rect x="388.34400000000005" y="122.112" width="5.504" height="193.888" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="391.09600000000006" y="117.112" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,968</text><rect x="397.84800000000007" y="285.3643333333333" width="5.504" height="30.63566666666668" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="400.6000000000001" y="280.3643333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,259</text><rect x="407.35200000000003" y="294.538" width="5.504" height="21.46199999999999" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="410.10400000000004" y="289.538" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">882</text><text x="440.20000000000005" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 23</text><rect x="427.9440000000001" y="115.37166666666664" width="5.504" height="200.62833333333336" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="430.6960000000001" y="110.37166666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,245</text><rect x="437.4480000000001" y="288.844" width="5.504" height="27.156000000000006" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="440.2000000000001" y="283.844" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,116</text><rect x="446.95200000000006" y="293.589" width="5.504" height="22.411" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="449.70400000000006" y="288.589" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">921</text><text x="479.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 24</text><rect x="467.544" y="124.49666666666664" width="5.504" height="191.50333333333336" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="470.296" y="119.49666666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,870</text><rect x="477.048" y="286.3863333333333" width="5.504" height="29.61366666666669" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="479.8" y="281.3863333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,217</text><rect x="486.55199999999996" y="293.97833333333335" width="5.504" height="22.021666666666647" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="489.304" y="288.97833333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">905</text><text x="519.4" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 24</text><rect x="507.144" y="115.51766666666666" width="5.504" height="200.48233333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="509.896" y="110.51766666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,239</text><rect x="516.648" y="282.51733333333334" width="5.504" height="33.48266666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="519.4" y="277.51733333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,376</text><rect x="526.152" y="289.3306666666667" width="5.504" height="26.669333333333327" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="528.904" y="284.3306666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,096</text><text x="559" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 24</text><rect x="546.744" y="117.65899999999999" width="5.504" height="198.341" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="549.496" y="112.65899999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,151</text><rect x="556.248" y="284.1476666666667" width="5.504" height="31.85233333333332" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="279.1476666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,309</text><rect x="565.7520000000001" y="292.9563333333333" width="5.504" height="23.043666666666695" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="568.504" y="287.9563333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">947</text><text x="598.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 24</text><rect x="586.344" y="121.43066666666667" width="5.504" height="194.56933333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="589.096" y="116.43066666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,996</text><rect x="595.8480000000001" y="289.3793333333333" width="5.504" height="26.620666666666693" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="598.6" y="284.3793333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,094</text><rect x="605.3520000000001" y="291.983" width="5.504" height="24.016999999999996" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="608.104" y="286.983" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">987</text><text x="638.1999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 25</text><rect x="625.944" y="136.37133333333335" width="5.504" height="179.62866666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="628.6959999999999" y="131.37133333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,382</text><rect x="635.448" y="280.13266666666664" width="5.504" height="35.86733333333336" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="638.1999999999999" y="275.13266666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,474</text><rect x="644.952" y="289.18466666666666" width="5.504" height="26.815333333333342" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="647.704" y="284.18466666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,102</text><text x="677.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 25</text><rect x="665.544" y="114.155" width="5.504" height="201.845" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="668.2959999999999" y="109.155" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,295</text><rect x="675.048" y="280.32733333333334" width="5.504" height="35.67266666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="677.8" y="275.32733333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,466</text><rect x="684.552" y="287.99233333333336" width="5.504" height="28.007666666666637" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="687.304" y="282.99233333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,151</text><text x="717.4" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 25</text><rect x="705.144" y="94.98033333333333" width="5.504" height="221.01966666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="707.896" y="89.98033333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,083</text><rect x="714.648" y="275.558" width="5.504" height="40.44200000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="717.4" y="270.558" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,662</text><rect x="724.152" y="286.6053333333333" width="5.504" height="29.394666666666694" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="726.904" y="281.6053333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,208</text><text x="757" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 25</text><rect x="744.744" y="95.73466666666667" width="5.504" height="220.26533333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="747.496" y="90.73466666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,052</text><rect x="754.248" y="279.37833333333333" width="5.504" height="36.62166666666667" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="274.37833333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,505</text><rect x="763.7520000000001" y="285.02366666666666" width="5.504" height="30.976333333333343" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="766.504" y="280.02366666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,273</text><text x="796.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 26</text><rect x="784.344" y="103.47266666666667" width="5.504" height="212.52733333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="787.096" y="98.47266666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,734</text><rect x="793.8480000000001" y="272.68666666666667" width="5.504" height="43.31333333333333" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="796.6" y="267.68666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,780</text><rect x="803.3520000000001" y="283.78266666666667" width="5.504" height="32.21733333333333" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="806.104" y="278.78266666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,324</text><text x="836.1999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 26</text><rect x="823.944" y="85.44166666666666" width="5.504" height="230.55833333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="826.6959999999999" y="80.44166666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,475</text><rect x="833.448" y="277.4316666666667" width="5.504" height="38.56833333333333" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="836.1999999999999" y="272.4316666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,585</text><rect x="842.952" y="286.04566666666665" width="5.504" height="29.954333333333352" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="845.704" y="281.04566666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,231</text><text x="864" y="320" font-size="11" fill="#fbbf24">0%</text><text x="864" y="247" font-size="11" fill="#fbbf24">10%</text><text x="864" y="174" font-size="11" fill="#fbbf24">20%</text><text x="864" y="101" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="83.8,227.524 123.39999999999999,28.964 163,226.21 202.60000000000002,256.943 242.20000000000002,246.212 281.8,205.40499999999997 321.40000000000003,204.748 361,199.93 400.6,200.66 440.20000000000005,217.231 479.8,203.142 519.4,194.09 559,198.762 598.6,216.13600000000002 638.1999999999999,170.219 677.8,187.009 717.4,182.41 757,194.601 796.6,167.22600000000003 836.1999999999999,193.87099999999998" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="83.8" cy="227.524" r="3.5" fill="#fbbf24"></circle><circle cx="123.39999999999999" cy="28.964" r="3.5" fill="#fbbf24"></circle><circle cx="163" cy="226.21" r="3.5" fill="#fbbf24"></circle><circle cx="202.60000000000002" cy="256.943" r="3.5" fill="#fbbf24"></circle><circle cx="242.20000000000002" cy="246.212" r="3.5" fill="#fbbf24"></circle><circle cx="281.8" cy="205.40499999999997" r="3.5" fill="#fbbf24"></circle><circle cx="321.40000000000003" cy="204.748" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="199.93" r="3.5" fill="#fbbf24"></circle><circle cx="400.6" cy="200.66" r="3.5" fill="#fbbf24"></circle><circle cx="440.20000000000005" cy="217.231" r="3.5" fill="#fbbf24"></circle><circle cx="479.8" cy="203.142" r="3.5" fill="#fbbf24"></circle><circle cx="519.4" cy="194.09" r="3.5" fill="#fbbf24"></circle><circle cx="559" cy="198.762" r="3.5" fill="#fbbf24"></circle><circle cx="598.6" cy="216.13600000000002" r="3.5" fill="#fbbf24"></circle><circle cx="638.1999999999999" cy="170.219" r="3.5" fill="#fbbf24"></circle><circle cx="677.8" cy="187.009" r="3.5" fill="#fbbf24"></circle><circle cx="717.4" cy="182.41" r="3.5" fill="#fbbf24"></circle><circle cx="757" cy="194.601" r="3.5" fill="#fbbf24"></circle><circle cx="796.6" cy="167.22600000000003" r="3.5" fill="#fbbf24"></circle><circle cx="836.1999999999999" cy="193.87099999999998" r="3.5" fill="#fbbf24"></circle></svg></div>
+<div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($M) / 우축 점선 = 영업이익률(%). 2025년 이후 매출 수준이 계단식으로 올라섰다(분기 $8bn대 → $9bn대). Q2 2026 $9,475M은 표시 구간 전체의 최고치.</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 21</text><text x="107.26315789473685" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 21</text><text x="148.5263157894737" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 22</text><text x="189.78947368421052" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 22</text><text x="231.05263157894737" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 22</text><text x="272.3157894736842" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 22</text><text x="313.57894736842104" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 23</text><text x="354.8421052631579" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 23</text><text x="396.10526315789474" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 23</text><text x="437.36842105263156" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 23</text><text x="478.63157894736844" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 24</text><text x="519.8947368421052" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 24</text><text x="561.1578947368421" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 24</text><text x="602.421052631579" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 24</text><text x="643.6842105263158" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 25</text><text x="684.9473684210526" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 25</text><text x="726.2105263157895" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 25</text><text x="767.4736842105264" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 25</text><text x="808.7368421052631" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 26</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 26</text><polyline points="66,129.79199999999997 107.26315789473685,133.504 148.5263157894737,129.36666666666667 189.78947368421052,133.89066666666668 231.05263157894737,126.46666666666667 272.3157894736842,124.64933333333335 313.57894736842104,122.368 354.8421052631579,119.19733333333332 396.10526315789474,121.98133333333334 437.36842105263156,122.44533333333334 478.63157894736844,105.47066666666666 519.8947368421052,107.05599999999998 561.1578947368421,102.06799999999998 602.421052631579,111.81200000000001 643.6842105263158,92.47866666666667 684.9473684210526,99.28399999999999 726.2105263157895,98.39466666666667 767.4736842105264,99.74799999999999 808.7368421052631,103.69200000000001 850,101.21733333333333" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="129.79199999999997" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="133.504" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="129.36666666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="133.89066666666668" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="126.46666666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="124.64933333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="122.368" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="119.19733333333332" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="121.98133333333334" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="122.44533333333334" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="105.47066666666666" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="107.05599999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="102.06799999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="111.81200000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="92.47866666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="99.28399999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="98.39466666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="99.74799999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="103.69200000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="101.21733333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,209.136 107.26315789473685,103.96266666666668 148.5263157894737,208.44 189.78947368421052,224.71866666666668 231.05263157894737,219.03466666666665 272.3157894736842,197.42000000000002 313.57894736842104,197.072 354.8421052631579,194.51999999999998 396.10526315789474,194.90666666666667 437.36842105263156,203.684 478.63157894736844,196.22133333333335 519.8947368421052,191.42666666666668 561.1578947368421,193.90133333333333 602.421052631579,203.10399999999998 643.6842105263158,178.78266666666667 684.9473684210526,187.676 726.2105263157895,185.24 767.4736842105264,191.69733333333335 808.7368421052631,177.19733333333335 850,191.31066666666666" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="209.136" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="103.96266666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="208.44" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="224.71866666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="219.03466666666665" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="197.42000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="197.072" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="194.51999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="194.90666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="203.684" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="196.22133333333335" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="191.42666666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="193.90133333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="203.10399999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="178.78266666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="187.676" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="185.24" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="191.69733333333335" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="177.19733333333335" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="191.31066666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,220.11733333333333 107.26315789473685,121.09199999999998 148.5263157894737,222.476 189.78947368421052,235.77733333333333 231.05263157894737,237.208 272.3157894736842,200.04933333333332 313.57894736842104,205.03733333333332 354.8421052631579,213.07999999999998 396.10526315789474,213.196 437.36842105263156,212.80933333333334 478.63157894736844,211.53333333333333 519.8947368421052,204.57333333333332 561.1578947368421,211.06933333333333 602.421052631579,208.28533333333334 643.6842105263158,198.27066666666667 684.9473684210526,202.33066666666667 726.2105263157895,204.57333333333332 767.4736842105264,201.63466666666667 808.7368421052631,197.38133333333334 850,205.772" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="220.11733333333333" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="121.09199999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="222.476" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="235.77733333333333" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="237.208" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="200.04933333333332" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="205.03733333333332" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="213.07999999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="213.196" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="212.80933333333334" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="211.53333333333333" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="204.57333333333332" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="211.06933333333333" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="208.28533333333334" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="198.27066666666667" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="202.33066666666667" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="204.57333333333332" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="201.63466666666667" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="197.38133333333334" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="205.772" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div>
+<div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<p class="cap">GPM은 40% 선을 방어했으나 이번 분기 영업이익률(16.7%)이 직전 분기(20.4%)에서 크게 밀렸음. 비경상 $130M과 미실현 파생 $60M이 원인이며, 같은 기간 Operational EBITA 마진은 오히려 개선(20.2%)됐다는 점이 대비됨.</p>
+
+<h3>분기 수주 추이 + book-to-bill</h3>
+<div class="chart" id="ch-orders" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="196" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 2025</text><rect x="152" y="170.1456" width="42" height="125.8544" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="173" y="165.1456" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,254</text><rect x="198" y="183.188" width="42" height="112.81200000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="219" y="178.188" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,295</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 2026</text><rect x="416" y="142.34720000000002" width="42" height="153.65279999999998" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="137.34720000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,298</text><rect x="462" y="177.2176" width="42" height="118.7824" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="172.2176" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,734</text><text x="724" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 2026</text><rect x="680" y="132.2288" width="42" height="163.7712" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="701" y="127.2288" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,042</text><rect x="726" y="167.14" width="42" height="128.86" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="747" y="162.14" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,475</text><text x="864" y="300" font-size="11" fill="#34d399">0배</text><text x="864" y="164" font-size="11" fill="#34d399">1배</text><text x="864" y="28" font-size="11" fill="#34d399">2배</text><polyline points="196,143.67999999999998 460,120.56 724,123.28" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="196" cy="143.67999999999998" r="3.5" fill="#34d399"></circle><circle cx="460" cy="120.56" r="3.5" fill="#34d399"></circle><circle cx="724" cy="123.28" r="3.5" fill="#34d399"></circle></svg></div>
+<div class="legend" id="lg-orders" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(196, 165, 253);"></span>수주액</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출액</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(52, 211, 153); height: 0px; border-radius: 0px;"></span>book-to-bill</label></div>
+<p class="cap">막대 = 분기 수주·매출($M) / 우축 점선 = book-to-bill. <b>수주가 매출을 4개 분기 연속 앞질렀고</b> 격차가 이번 분기에 최대로 벌어졌다(1.27). 이 갭이 곧 백로그 순증($30bn)임.</p>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표 ($M)</th><th>Q2 2025</th><th>Q3 2025</th><th>Q4 2025</th><th>Q1 2026</th><th>Q2 2026</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>8,295</td><td>9,083</td><td>9,052</td><td>8,734</td><td><b>9,475</b></td></tr>
+<tr><td>매출총이익</td><td>3,362</td><td>3,702</td><td>3,658</td><td>3,440</td><td>3,793</td></tr>
+<tr><td>영업이익(GAAP)</td><td>1,466</td><td>1,662</td><td>1,505</td><td>1,780</td><td>1,585</td></tr>
+<tr><td>순이익</td><td>1,151</td><td>1,208</td><td>1,273</td><td>1,324</td><td>1,231</td></tr>
+<tr><td>매출총이익률(%)</td><td>40.53</td><td>40.76</td><td>40.41</td><td>39.39</td><td><b>40.03</b></td></tr>
+<tr class="hl"><td>영업이익률(%)</td><td>17.67</td><td>18.30</td><td>16.63</td><td>20.38</td><td><b>16.73</b></td></tr>
+<tr><td>순이익률(%)</td><td>13.88</td><td>13.30</td><td>14.06</td><td>15.16</td><td><b>12.99</b></td></tr>
+<tr><td>EPS($)</td><td>0.63</td><td>0.66</td><td>0.70</td><td>0.73</td><td><b>0.68</b></td></tr>
+<tr class="hl"><td>수주</td><td>9,254</td><td>—</td><td>—</td><td>11,298</td><td><b>12,042</b></td></tr>
+<tr><td>book-to-bill</td><td>1.12</td><td>—</td><td>—</td><td>1.29</td><td><b>1.27</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Q1 2026 수주 $11,298M은 H1 합계 $23,340M에서 Q2 $12,042M을 차감해 산출했다(회사 공시 H1 수치 기반). Q3·Q4 2025 수주는 이번 자료 범위 밖이라 <b>공란</b>으로 두었다 — 추정치를 만들지 않음.</p>
+
+<h3>사업부별 실적 · Electrification 견인</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>사업부</th><th>수주<br>Q2 26</th><th>수주 전년 대비<br>(comp)</th><th>백로그</th><th>매출<br>Q2 26</th><th>매출 전년 대비<br>(comp)</th><th>Op.EBITA<br>마진</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td><b>Electrification</b></td><td><b>7,231</b></td><td class="up">+60%<br>(+58%)</td><td>13,676<br><span class="up">+57%</span></td><td>5,200</td><td class="up">+20%<br>(+19%)</td><td class="up"><b>24.9%</b><br>(+1.0%p)</td><td class="rel"><b>사상 첫 $7bn 돌파.</b> 데이터센터 세 자릿수 성장. 6분기 연속 B/B 플러스(이번 1.39). 마진도 사상 최고</td></tr>
+<tr><td><b>Motion</b></td><td>2,592</td><td class="up">+23%<br>(+20%)</td><td>6,953<br><span class="up">+14%</span></td><td>2,217</td><td class="up">+7%<br>(+4%)</td><td class="down">18.5%<br>(-1.3%p)</td><td class="rel">수주는 사상 최대(동기조상기 $150M 포함)인데 <b>마진은 훼손</b> — Gamesa 인수분 적자가 70bp 희석</td></tr>
+<tr><td><b>Automation</b></td><td>2,454</td><td class="down">-13%<br>(-14%)</td><td>10,544<br><span class="up">+12%</span></td><td>2,193</td><td class="up">+9%<br>(+7%)</td><td class="up">15.4%<br>(+1.2%p)</td><td class="rel">감소는 <b>전년 $600M 단일 대형 수주</b> 기저 탓. 절대 수준은 역대 최강급. B/B 1.12. 마진에 일회성 충당 환입 70bp 포함</td></tr>
+<tr><td>Corporate/기타</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="down">-$127M</td><td class="rel">E-mobility -$18M(전년 -$42M), 스탠디드 코스트 -$25M, 본사비용 등 -$84M</td></tr>
+<tr class="total"><td>ABB 그룹</td><td><b>12,042</b></td><td class="up">+30%<br>(+28%)</td><td><b>30,007</b><br><span class="up">+27%</span></td><td><b>9,475</b></td><td class="up">+14%<br>(+12%)</td><td class="up"><b>20.2%</b><br>(+0.9%p)</td><td class="rel">B/B 1.27</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>지역별 (Q2 2026)</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지역</th><th>수주 ($M)</th><th>수주 전년 대비 (comp)</th><th>매출 ($M)</th><th>매출 전년 대비 (comp)</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr><td>Europe</td><td>3,360</td><td class="up">+16% (+12%)</td><td>2,994</td><td class="up">+7% (+3%)</td><td class="rel">독일은 감소, 다른 대형 국가들이 상쇄</td></tr>
+<tr class="hl"><td>The Americas</td><td>5,728</td><td class="up"><b>+53% (+52%)</b></td><td>3,788</td><td class="up">+20% (+19%)</td><td class="rel"><b>미국 단독 +62%</b>. 대형 수주 포함이나 기본 수주도 약 +30%</td></tr>
+<tr><td>Asia, ME &amp; Africa</td><td>2,954</td><td class="up">+13% (+12%)</td><td>2,693</td><td class="up">+14% (+13%)</td><td class="rel">중국 수주 +17%(comp +10%)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">출처 = ABB Q2 2026 보도자료 "Orders by region" / "Revenues by region" 및 사업부별 섹션.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 (2026-07-16) · 주요 코멘트 + Q&amp;A 전문</h2>
+<p class="sub">참석: Morten Wierod(CEO) · Christian Nilsson(CFO) · Ann-Sofie Nordh(IR). 트랜스크립트 전문 확보(Quartr 경유). Q&amp;A는 <b>애널리스트 이름·소속으로 묶어 전량 수록</b>했음.</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언)</h3>
+
+<div class="comment">
+  <div class="h">수주 사상 최초 $12bn — 그리고 "선주문은 없다":</div>
+  <div>CEO는 "주문과 매출 모두 <b>또 한 번의 기록 분기</b>"라고 열었음. comparable 수주 <b>+28%</b>는 대부분의 고객 세그먼트에 걸친 광범위한 활동에서 나왔고, "우리는 <b>선구매(pre-buy) 패턴을 보지 않음</b>. 수요는 오히려 <b>에너지 확장·에너지 효율·에너지 회복력</b>이라는 구조적 메가트렌드에 따른 지속적 고객 투자에 뒷받침된다"고 못박았음. 그룹 수주 증가를 오히려 <b>억제한 쪽은 Automation</b>인데, 이는 시장이 나빠서가 아니라 전년의 매우 높은 기저 때문이라고 설명했음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> "선구매 없음"은 이 분기 가장 중요한 방어 논리임. 관세·가격 인상을 앞두고 고객이 미리 주문을 당겨온 것이라면 수주 +30%는 <b>미래 수요를 빌려온 것</b>이 되고 2027년에 공백이 생김. CEO가 리드타임 불변까지 근거로 든 것은 이 의심을 정면으로 차단하려는 것임.<details class="more"><summary>근거 펼치기</summary>한국 전력기기 3사(HD현대일렉트릭·효성중공업·LS일렉트릭)를 볼 때도 같은 질문이 유효하다 — <b>수주 급증이 실수요인가 선구매인가.</b></details></div>
+
+<div class="comment">
+  <div class="h">Electrification 수주 $7.2bn — 3분기 연속 신기록, 데이터센터 세 자릿수:</div>
+  <div>CFO는 Electrification이 "사실상 모든 헤드라인 수치에서 신기록"이라며 comparable 수주 <b>+58%</b>, 절대 수주 최초 <b>$7bn 돌파</b>, <b>6분기 연속 플러스 book-to-bill</b>(이번 1.39), 백로그 <b>+59% $13.7bn</b>, Operational EBITA 마진 <b>24.9% 사상 최고</b>를 나열했음. 데이터센터는 <b>세 자릿수 수주 증가</b>. 결정적으로 "데이터센터 세그먼트를 제외해도 Electrification 수주는 두 자릿수 증가"라고 밝혔고, 육상 인프라(터널·도로·철도) 현대화를 별도 강조했음. CEO는 분기별 궤적을 "Q4에 처음 약 $5bn, Q1에 처음 약 $6bn, 이번에 처음 약 <b>$7bn</b>"으로 요약했음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>"데이터센터 제외해도 두 자릿수"</b>가 핵심 문장임. AI 테마 종목의 가장 큰 리스크는 단일 수요원 의존인데, ABB는 그 의존을 정량적으로 부인했음.<details class="more"><summary>근거 펼치기</summary>한국 전력기기 밸류체인에 대입하면 — 북미 전력 인프라 수요가 데이터센터 하나로 서 있는 게 아니라 <b>노후 계통 교체·인프라 현대화</b>라는 더 넓은 바닥을 갖고 있다는 교차 증거임. 다만 순차(전분기 대비) 개선의 최대 동인은 명백히 데이터센터라고 CEO가 별도 답변에서 인정했으므로, "증분"과 "기반"을 구분해 읽어야 함.</details></div>
+
+<div class="comment">
+  <div class="h">Motion — 수주는 최대인데 마진은 훼손, 원인 3가지를 CFO가 분해:</div>
+  <div>Motion 수주 <b>$2.6bn(comp +20%)</b>으로 계절성을 거슬러 순차 증가. 동기조상기(플라이휠) 대형 수주 약 <b>$150M</b> 포함. 반면 Operational EBITA 마진은 <b>130bp 하락한 18.5%</b>. CFO가 원인을 셋으로 쪼갰다 — ①Gamesa Electric 인수분이 적자 운영 중이라 <b>약 70bp 희석</b>(Q1과 동일 패턴, <b>올해 남은 기간에도 희석 지속 전망</b>) ②<b>High Power 사업부의 운영 비효율</b>(단 <b>하반기 중 해소</b> 예상) ③Traction 사업부의 <b>생산 물량 타이밍</b> 영향.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 좋은 수주와 나쁜 마진이 한 사업부에서 동시에 나타났고, 회사가 원인별로 <b>해소 시점을 다르게</b> 제시했다는 점이 중요하다 — Gamesa는 연내 지속, High Power는 하반기 해소. 즉 Motion 마진은 <b>연내 완전 회복이 어렵다</b>는 뜻이며, Q3 가이던스도 "Q2와 유사"로 제시됐음.<details class="more"><summary>근거 펼치기</summary>인수를 통한 성장의 비용이 어떻게 마진에 찍히는지 보여주는 사례임.</details></div>
+
+<div class="comment">
+  <div class="h">Automation 수주 -13%의 진짜 의미 — 기저 효과이지 수요 붕괴가 아니다:</div>
+  <div>CFO는 Automation 수주가 "<b>순차적으로는 $2.5bn 수준에서 안정적</b>이며 실제로 <b>역대 가장 강한 분기 중 하나</b>"인데, 전년에 포함된 <b>단일 $600M 초대형 수주</b> 때문에 전년 대비로는 -14%(comp)가 됐다고 설명했음. 해양·항만 자동화 수요는 강하고, 기계 제작사(machine builder) 수주는 전년 대비 급증했으나 <b>물량은 여전히 코로나 이전 수준</b>. 원자력 고객 활동 증가. 오일&amp;가스는 견조하며 중동 분쟁 영향은 <b>현지 시장에 국한</b>. 약한 곳은 펄프·제지, 화학, 광산. 마진은 <b>120bp 개선된 15.4%</b>인데 여기에 프로젝트 정산에 따른 <b>충당금 환입 약 70bp가 포함</b>돼 있다고 CFO가 자진 공개했음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> CFO가 <b>마진 개선분의 절반 이상이 일회성</b>임을 스스로 밝힌 대목은 신뢰도 측면에서 높이 평가할 만함. 15.4% 중 70bp를 걷어내면 실질은 14.7%로, 전년 대비 개선폭은 <b>120bp가 아니라 50bp</b>다. 성장률·마진을 그대로 받아쓰지 말라는 이 SOP의 원칙이 정확히 적용되는 지점임.</div>
+
+<div class="comment">
+  <div class="h">Rotork $5.5bn 인수 — "Sense-Control-Act" 루프의 마지막 조각:</div>
+  <div>CEO는 자동화를 "<b>피드백 제어 루프를 닫는 일</b>"로 정의하며 인수 논리를 세웠음. 센서가 압력·온도·유량·화학 조성을 읽고(Sense), DCS가 상태를 추론해 보정을 계산하며(Control), 액추에이터가 밸브를 움직여 실행(Act)함. "ABB의 위치는 지금까지 <b>DCS와 센싱 쪽에 치우쳐</b> 있었고, Rotork는 전기 액추에이터에 특히 강한 독립 액추에이터 선두"라는 것임. 조건: 주당 <b>503펜스</b>, 약 <b>$5.5bn</b>, 2025년 매출 GBP 777M·조정 영업이익률 <b>24.6%</b>, EV/Sales 5.3배·EV/EBITDA 19.5배(<b>시너지 반영 시 mid-teens</b>), ABB 자체 멀티플 대비 <b>5~25% 할인</b>. 편입 시 ABB 2025년 매출 +약 3%, Operational EBITA 마진 +약 20bp. <b>2년차 EPS 증가</b>(1년차는 인수 비용 부담). <b>Automation 내 별도 사업부로 운영</b>하며 해당 사업부 매출의 약 12% 추가, 사업부 마진은 <b>15.2%로 120bp 상승</b> 효과. 2027년 상반기 클로징 예상. 자금은 ABB Robotics 매각 순현금 약 $4.8bn(2026년 하반기 완료 예상)을 재배치.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이 딜의 본질은 <b>"로봇을 팔아 액추에이터를 산다"</b>는 포트폴리오 교체임. ABB는 산업용 로봇 글로벌 4강 중 하나였는데 그 사업을 매각하고, 그 돈으로 프로세스 산업용 액추에이터를 사는 것임.<details class="more"><summary>근거 펼치기</summary>한국 밸류체인 관점에서 두 가지 함의 — ①<b>글로벌 로봇 경쟁 구도가 바뀐다</b>: ABB Robotics가 별도 회사로 떨어져 나오면 화낙·야스카와·쿠카와의 경쟁 지형, 그리고 국내 로봇 업체가 마주하는 상대가 달라진다 ②ABB의 무게중심이 전기화·프로세스 자동화로 완전히 이동한다 — 즉 앞으로 ABB는 국내 로봇주의 비교 대상이 아니라 <b>전력기기 3사의 비교 대상</b>으로 봐야 함.</details></div>
+
+<div class="comment">
+  <div class="h">가격 +2% — 그리고 지역별로 다르다:</div>
+  <div>CEO는 분기 가격 기여를 <b>약 2%</b>로 밝히고 Q1보다 상승했다고 했음. "연초에 본 원가 상승을 완전히 보전하려면 <b>시차가 있고</b>, 우리는 그 계획대로 실행 중임. <b>연말까지는 원가를 초과 보전</b>할 것이라는 앞선 발언은 여전히 유효함." 장기 계약(long-cycle)은 원자재 헤지와 고정계약이 가능하지만 단기 사이클(short-cycle)은 더 빠르고 동적인 가격 조정이 필요하다고 구분했음. 지역별로는 "인플레가 가장 높은 미주에서 가격 효과가 가장 크고, 중국은 1년 전의 가격 하락이 <b>반전</b>됐음. 유럽은 그 중간"이라고 정리했음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>"중국 가격 하락의 반전"</b>은 조용하지만 중요한 신호임. 중국발 가격 덤핑이 완화되면 글로벌 전력기기 가격 환경 전반이 개선되고, 이는 <b>한국 전력기기 3사의 수출 마진</b>에도 우호적임.<details class="more"><summary>근거 펼치기</summary>다만 ABB의 가격 기여가 2%에 그친 이유를 애널리스트가 "데이터센터 구축 비용이 다 오르는데 왜 당신들 기자재만 안 오르나"라고 직격했고, CEO가 "하이퍼스케일러는 매우 큰 고객이라 가격 협상력이 있다"고 인정한 점은 새겨둘 만하다 — 전방 수요가 폭발해도 <b>공급자가 가격을 다 가져가진 못함</b>.</details></div>
+
+<div class="comment">
+  <div class="h">현금흐름과 자본 배분:</div>
+  <div>FCF <b>$881M</b>으로 전년 $845M 대비 소폭 개선. CFO는 "통상 분기가 갈수록 FCF가 순차 증가하는 패턴이 이번엔 없었는데, Q1이 부동산 매각 약 $425M으로 부풀려졌기 때문"이라고 설명하며, "작년의 강한 수준인 <b>$4.6bn에서 더 개선</b>하는 궤도에 있다"고 했음. 무역순운전자본은 매출 대비 <b>11.9%</b>(전년 13.8%)로 개선. 순부채 <b>$2,320M</b>, Net debt/EBITDA <b>0.3배</b>. 자사주 프로그램($2bn 한도)으로 Q2에 1,528,217주·약 $147M 매입.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> CFO가 Q1 FCF의 부동산 매각익 $425M을 자진해서 걷어내고 비교한 점, 그리고 가이던스에서도 "부동산 매각익을 제외해도 마진 개선"이라고 단서를 단 점은 공시 품질이 좋다는 신호임. 이 SOP가 경계하는 <b>일회성 이익으로 부풀린 성장률</b>을 회사가 먼저 분리해 준 사례임.</div>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전문 · 애널리스트별)</h3>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Martin Wilkie — Citi</h4>
+<div class="qa">
+  <div class="q">Q1: Electrification 수주가 이미 몇 분기 강했는데 또 경이적임. 선구매가 없다고 했는데, 그렇다면 이게 리드타임이 길어져 2028년 이후 인도분까지 미리 잡힌 것인가, 아니면 2027년에 실제로 땅에 묻힐 근거리 수요인가? 백로그의 <b>듀레이션</b>을 어떻게 보나?</div>
+  <div class="a">A1 (CEO): 모든 섹터에서 강한 성장을 봄. <b>리드타임은 예전과 같거나 유사</b>하고 선구매도, 리드타임 관점의 변화도 없음. 그보다는 캐파가 온라인으로 올라오고 있어서 우리 쪽에서 더 많은 수주를 받을 수 있게 된 것임. 이번 분기와 연간 매출 가이던스를 올린 것에도 그게 반영돼 있음. 순수하게 <b>높은 활동 수준과 좋은 시장 수요</b>가 동인임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 답변의 핵심은 "수요가 늘어서"가 아니라 <b>"우리가 받을 수 있게 되어서"</b>다. 즉 ABB의 수주 급증에는 <b>캐파 제약 완화</b>라는 공급 측 요인이 섞여 있음.<details class="more"><summary>근거 펼치기</summary>이는 시장 전체 수요 증가율보다 ABB 수주 증가율이 높을 수 있다는 뜻이며, 동시에 경쟁사(한국 전력기기 포함)가 가져갈 몫이 줄 수 있다는 해석도 가능함.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Magnus — Nordea</h4>
+<div class="qa">
+  <div class="q">Q2: Q2 수주에서 <b>데이터센터를 제외한 성장률</b>이 Q1(teens 수준)보다 둔화됐나?</div>
+  <div class="a">A2 (CFO): 아님. 데이터센터 외 두 자릿수 성장은 Q2에도 분명히 있었고 Q1과 유사한 패턴임. 좋은 성과의 연장선임. (IR 보강) Electrification에서는 이번 분기 <b>유틸리티 세그먼트의 기저가 매우 높아</b> 그 부문 수주 성장이 뒷받침되지 않았을 뿐, 나머지는 다 좋음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> "데이터센터 외에도 두 자릿수"라는 답을 <b>두 번 반복해서 확인</b>받은 셈임. AI 수요 하나에 얹힌 실적이 아니라는 회사 측 방어가 일관됨.</div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Benjamin Heelan — 온라인 질의 (2건)</h4>
+<div class="qa">
+  <div class="q">Q3: Electrification과 Automation의 <b>가격 추세</b>는? 지역별 차이가 있나?</div>
+  <div class="a">A3 (CEO): 이번 분기 가격 <b>약 +2%</b>로 Q1보다 상승. 연초 원가 상승을 완전히 보전하는 데는 <b>시차</b>가 있고 계획대로 실행 중이며, <b>연말까지 원가를 초과 보전</b>한다는 기존 입장은 유효함. 장기 계약은 원자재 헤지·고정계약이 가능하지만 <b>단기 사이클은 더 빠른 가격 조정</b>이 필요함. 지역별로는 <b>인플레가 높은 미주에서 가격 효과가 가장 크고</b>, 중국은 1년 전의 가격 하락이 <b>반전</b>됐음. (CFO) 유럽은 그 중간임.</div>
+  <div class="q" style="margin-top:12px">Q4: Electrification 수주의 <b>순차(전분기 대비) 개선</b>은 전 전방시장에 걸친 것인가, 데이터센터에 집중된 것인가?</div>
+  <div class="a">A4 (CEO): 순차 기준으로 보면 <b>가장 큰 동인은 명백히 데이터센터</b>임. 유틸리티도 강했음. 큰 그림에서 이번 분기 Electrification의 순차 개선 주동인은 데이터센터임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> A2와 A4를 <b>겹쳐 읽어야</b> 정확하다 — 기반(전년 대비 두 자릿수)은 데이터센터 없이도 존재하지만 <b>증분(전분기 대비)은 데이터센터가 만듬</b>. 국내 전력기기주를 볼 때도 "AI 데이터센터 없이 성립하는 수요"와 "AI가 얹은 증분"을 나눠 봐야 한다는 뜻임.</div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Andre — UBS</h4>
+<div class="qa">
+  <div class="q">Q5: Rotork 인수 — 지난 10년간 여러 번 거론됐는데 <b>왜 지금인가</b>? 그리고 Rotork는 석유화학·오일&amp;가스 노출이 큰 반면 ABB의 DCS 강점은 금속·광산·펄프제지·수처리 쪽인데, <b>고객 접점을 어떻게 시너지</b>화하나?</div>
+  <div class="a">A5 (CEO): 오랫동안 지켜봤고 성과에 감명받았음. 마음에 든 것은 <b>기술 리더십과 시장 리더십</b> 두 가지이며 ABB의 전기화·자동화 포커스와 잘 맞음. 고객 노출을 보면 <b>겹침이 오히려 좋다</b> — Rotork 사업의 40%가 오일&amp;가스인데, ABB 전체로 보면 오일&amp;가스 노출이 <b>0.5%p 늘어나는 정도</b>임. 우리 DCS의 센싱·제어 리더십에 <b>액추에이터(Act)</b>를 연결하는 보완재로 봄. Rotork가 훨씬 넓은 ABB 네트워크를 쓰게 되면 <b>서비스 확장 기회</b>도 커짐. 매출·비용 양쪽에서 시너지가 있음. <b>왜 지금인가</b>에 대해서는 — ABB가 <b>강한 성과를 내는 회사로 운영되고 있고</b> ABB Way 거버넌스 모델이 잘 정착돼 있어, <b>더 큰 자산을 편입하기에 적기</b>라고 봄.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> "오일&amp;가스 노출이 0.5%p 늘 뿐"이라는 답은 <b>포트폴리오 리스크 우려를 수치로 차단</b>한 좋은 답변임. 반면 "왜 지금인가"에 대한 답("우리가 준비됐다")은 재무적 근거라기보다 <b>경영 자신감의 표현</b>에 가깝음.<details class="more"><summary>근거 펼치기</summary>실제 타이밍의 핵심은 따로 있다 — 로보틱스 매각 대금 $4.8bn이 하반기에 들어온다는 것. 자금이 생기는 시점에 맞춰 딜을 짠 것으로 보는 편이 자연스럽음.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Delphine — 온라인 질의</h4>
+<div class="qa">
+  <div class="q">Q6: Rotork의 <b>중기 매출 성장률</b> 가정은?</div>
+  <div class="a">A6 (CEO): 전망에 대해서는 언급하지 않겠음. <b>아직 별개 회사</b>이므로 그쪽에서 할 일임.</div>
+</div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Will Mackie — Kepler</h4>
+<div class="qa">
+  <div class="q">Q7: 올해 달성한 <b>데이터센터 수주의 연속성</b>이 관건임. 파이프라인이 Q3·Q4에 어떻게 수주로 성숙하나? 지금 수준의 수요가 <b>향후 몇 분기 지속 가능</b>한가?</div>
+  <div class="a">A7 (CEO): Electrification이 Q4에 처음 약 $5bn, Q1에 처음 약 $6bn, 이번에 처음 약 <b>$7bn</b>으로 계속 기록을 세웠음. 다만 그런 일이 늘 일어나는 건 아니라는 점도 인식해야 함. 전반적으로 파이프라인은 매우 강하고 대형 고객들의 <b>자본 배분·투자 계획이 분명히 존재</b>함. 우리는 제대로 된 납기를 약속할 수 없는 수주는 받지 않음. 데이터센터 섹터의 미래 전망은 강하고 긍정적임. 다만 매 분기 그런 기록을 계속 세우겠다고 약속할 수는 없음. <b>수주 인테이크에는 변동이 있을 것임</b>. 작년 Q1에 대형 수주가 없어 부킹이 적었던 것을 기억할 것임. 장기 전망은 매우 강함.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>CEO가 직접 눈높이를 낮춘 대목</b>이라 이번 콜에서 가장 중요한 리스크 발언임. "매 분기 신기록을 약속할 수 없다", "수주에는 변동이 있을 것"은 다음 분기 수주가 꺾여도 구조적 훼손이 아니라는 사전 방어막임.<details class="more"><summary>근거 펼치기</summary>한국 전력기기주를 볼 때도 동일하게 적용할 관점 — 분기 수주의 변동성과 사이클의 방향을 혼동하면 안 됨.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Max — Morgan Stanley</h4>
+<div class="qa">
+  <div class="q">Q8: Electrification 수주가 분기 $6.5~7bn이면 연 $27bn+인데, 올해 매출은 약 $21bn임. <b>이 백로그를 얼마나 빨리 매출로 전환</b>할 수 있고 <b>캐파는 얼마나 되나</b>? 내년에 $25~26bn이 현실적인가?</div>
+  <div class="a">A8 (CEO): 2027년 얘기를 하기엔 이르다 — <b>1월에 2027년 가이던스</b>를 줌. 다만 캐파 확충에 대해서는 말할 수 있음. 우리는 수년간 설비투자를 늘려왔다 — <b>미국·중국·인도 투자</b>, 그리고 이번 분기에 발표한 <b>유럽 $200M 증설</b>. 미국·데이터센터 얘기를 많이 하지만 유럽도 이번 분기 +12%, 아시아·중동·아프리카도 +12%로 강함. 늘어난 백로그를 감당하려 캐파를 더함. 앞서 말했듯 제때 납품할 수 있다고 완전히 확신하지 않는 수주는 받지 않는다 — 과거의 교훈이며, 이것이 우리가 가장 신뢰할 만한 파트너로 인식되어 점유율을 얻는 이유 중 하나임. 오늘 보여준 수주는 <b>이미 확보했거나 구축 중인 캐파에 근거</b>함. 가이던스를 올린 이유도 과거 투자로 지금 온라인화되는 캐파가 기대한 효과를 내고 있기 때문임.
+  <br><br><b>보충 질의</b> — 백로그에 이미 <b>2028년</b>으로 넘어가는 물량이 있나? (CEO) 있음. 특히 Automation 쪽 — 예컨대 <b>크루즈 선박</b> 파이프라인은 훨씬 길음. Electrification에서도 일부는 크루즈선·광산·데이터센터로 들어가며 전부 2027년용이 아니라 2028년 물량도 있음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 두 가지 정보가 값짐. ①<b>수주 증가의 물리적 근거가 캐파</b>라는 점을 CEO가 재차 확인 — "받을 수 있어서 받았다". ②백로그 일부가 <b>2028년까지 뻗어 있다</b>는 것은 커버리지 0.83년(10개월)이라는 평균치 뒤에 <b>장기 프로젝트와 단기 제품이 섞여 있음</b>을 뜻함.<details class="more"><summary>근거 펼치기</summary>한국 전력기기 3사가 북미 초고압 변압기에서 2~3년치 백로그를 확보한 것과 비교하면, ABB는 <b>더 짧고 더 회전이 빠른</b> 포트폴리오임.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">James Moore — Rothschild</h4>
+<div class="qa">
+  <div class="q">Q9: Electrification 수주 $7.2bn과 매출 $5.2bn 중 <b>데이터센터 비중</b>은? 고객 믹스(콜로케이션 vs 네오클라우드 vs 하이퍼스케일러)와 제품 믹스(중전압 vs 저전압 UPS·PDU)는 어떤가?</div>
+  <div class="a">A9 (CEO): 제품 믹스에서 두드러지는 건 없음. 대부분 프로젝트는 <b>중전압·저전압 스위치기어</b>이며 UPS 쪽에서 차이가 있다 — 우리는 <b>중전압 쪽이 훨씬 강함</b>. 다만 그 사이의 실질적 전환은 없음. 우리가 확실한 트랙션과 <b>점유율을 얻은 곳은 중전압 UPS</b>이며, 이 기술을 선호하는 고객이 늘어 더 많이 수주했음. (CFO) 수주 비중에 대해서는 — 데이터센터가 세 자릿수로 성장하니 산술적으로 Electrification 내 비중이 커지는 것은 사실임. (CEO) 다만 하이퍼스케일러와 콜로케이션 간 믹스 변화는 없음. 동일한 고객 기반, 동일한 제품 믹스에서 <b>활동 수준만 높아진 것</b>임. 지리적으로도 미국이 여전히 견인하지만 이번 분기 유럽과 아시아에서도 데이터센터 부문 의미 있는 수주를 따냈음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> ABB가 데이터센터 수주 비중을 끝내 숫자로 공개하지 않았다는 점을 기록해 둔다(애널리스트가 명시적으로 물었으나 CFO가 정성적으로만 답변). 투자자가 가장 알고 싶어하는 수치가 비공개라는 것은 <b>의존도 판단에 정보 공백</b>이 있다는 뜻임.<details class="more"><summary>근거 펼치기</summary>한편 <b>"중전압 UPS에서 점유율을 얻었다"</b>는 것은 구체적 경쟁 우위 주장으로, HiPerGuard 34.5kV 출시와 맞물림.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Jonathan — BNP Paribas</h4>
+<div class="qa">
+  <div class="q">Q10: Rotork 액추에이터의 <b>부품표(BOM)</b>에서 ABB가 만들 수 있는 부분이 얼마나 되나(모터·컨트롤러 등)? 원가 시너지 여지는? 밸브 같은 더 아래 계층으로 갈 의향도 있나? 그리고 E-mobility 손실이 $18M까지 줄었는데 <b>연말 손익분기</b>는 여전히 유효한가, 그러면 <b>2027년 매각</b> 가능성이 열리나?</div>
+  <div class="a">A10 (CEO): 시너지는 <b>대부분 매출 쪽</b>이다 — 제품을 결합해 더 강한 최종 사용자 선호를 만들고 성장을 끌어내는 것. 특히 <b>서비스</b> 분야에서, ABB가 자체 조직이나 서비스 파트너를 통해 사실상 어디에나 있기 때문에 상당한 신규 서비스 기회가 열림. 물론 <b>부품 조달(procurement)</b> 차원에서도 둘 사이 최적 구매를 보고 더 큰 볼륨을 레버리지하는 작업은 항상 하는 일임. E-mobility는 Q1 대비 손실이 크게 줄었고 <b>연말 손익분기 계획은 유효</b>함. 매출 계획이 지켜지면 도달 가시성이 있음. 다만 <b>매각은 2027년 이벤트</b>다 — 제품 포트폴리오 업그레이드는 끝났고, 사업을 손익분기/흑자로 만드는 작업이 진행 중이며, 준비되면 마지막 단계를 밟음. (CFO 보충) 명확히 하자면 <b>손익분기는 연말의 해당 분기 기준</b>이고, <b>연간으로는 약 $50M 손실</b>을 예상함.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> CFO가 끼어들어 "손익분기는 <b>연말 그 분기</b> 기준이고 <b>연간은 여전히 $50M 적자</b>"라고 정정한 대목이 중요함. CEO 답변만 들으면 연간 흑자로 오해할 수 있는 지점을 <b>회사 스스로 바로잡았음</b>.<details class="more"><summary>근거 펼치기</summary>또한 ABB가 로보틱스 매각 → Rotork 인수 → E-mobility 2027년 매각으로 이어지는 대규모 포트폴리오 재편 중임이 이 답변으로 확인됨.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Karri — SB1 Markets</h4>
+<div class="qa">
+  <div class="q">Q11: 상반기 데이터센터 수주 100%+ 성장 중 <b>물량·점유율·가격</b>의 기여를 각각 얼마로 보나?</div>
+  <div class="a">A11 (CEO): 가격은 앞서 말한 대로 <b>전체 약 2%</b>이며 특정 세그먼트가 튀지 않으니 동일하게 적용해도 됨. 지역 믹스로는 미주뿐 아니라 <b>유럽·아시아에서도 좋은 탄력</b>이 있음. 고객 믹스에도 실질적 변화가 없고 <b>단지 활동 수준이 높아진 것</b>임. 대형 파트너·고객과 일해 보면 신규 프로젝트 전망이 강하고 자본 약정도 이뤄지고 있음. 돌아보면 <b>최소 Q1부터 이 세그먼트에서 점유율을 얻었고</b>, 이번 분기에도 그 추세가 이어졌다고 봄. 전체 보고가 나와야 단정할 수 있지만, 고객 밀착과 우리 제품이 승리 조합이었음.
+  <br><br><b>추가 질의</b> — 데이터센터 구축 비용이 전반적으로 크게 오르는데 <b>왜 당신들 기자재 가격은 더 오르지 않나</b>? (CEO) 앞서 말했듯 지역차가 있고 중국은 미국보다 낮음. 그리고 많은 하이퍼스케일러가 매우 큰 고객이라 가격 협상에서 레버리지를 갖음. 우리는 가격 운영을 통해 <b>마진을 방어하면서 동시에 점유율을 얻는</b> 공식을 따라왔음. 물론 <b>가격을 테이블에 두고 오지는 않지만</b>, 올바른 균형을 찾아야 하고 지금 균형은 꽤 좋다고 봄.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이번 콜에서 가장 날카로운 질문이었고 CEO가 <b>"하이퍼스케일러는 협상력이 있다"</b>고 인정한 답변이 값짐. AI 데이터센터 붐이 공급자에게 무제한 가격 결정력을 준다는 통념에 대한 <b>1차 자료 반증</b>임.<details class="more"><summary>근거 펼치기</summary>한국 전력기기·부품 기업의 마진을 전망할 때도 같은 논리가 적용된다 — 수요가 폭발해도 고객이 초대형이면 가격은 다 못 올림. ABB조차 전사 가격 기여가 2%에 그친다는 사실이 그 상한을 보여줌.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Thomas Jaeger — 온라인 질의</h4>
+<div class="qa">
+  <div class="q">Q12: 역사적으로 Q3 마진은 Q2 대비 대체로 <b>플랫</b>이었는데, 이번엔 <b>순차 개선</b>을 가이던스했음. 무엇이 그것을 만드나?</div>
+  <div class="a">A12 (CEO): 맞다, 최근 4년간 Q2와 Q3 마진은 매우 플랫이었음. 이번엔 <b>소폭 개선</b>을 예상하고 가이던스함. 근거는 우리가 함께 가이던스한 <b>강한 매출 성장</b>이고, 특히 Electrification 등 제품 관련 사업에서는 매출 증가가 마진으로 잘 떨어진다(drop-through). (CFO 보강) <b>가격 대 원가</b> 추세와도 부합한다 — Q1에 컸던 갭을 Q2에 조금 줄였고, 앞서 말한 대로 <b>하반기에 더 개선</b>될 것으로 봄.</div>
+</div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Sean — HSBC</h4>
+<div class="qa">
+  <div class="q">Q13: Motion의 수주 세그먼트에 <b>데이터센터 냉각</b>을 처음 명시했음. Motion 내 비중은? 여기도 세 자릿수 성장인가? 냉각에서 부품 공급자라고 했는데 성장 동인은?</div>
+  <div class="a">A13 (CEO): Motion은 드라이브와 모터로 <b>냉각 회사들에 부품을 공급하는 포지션</b>임. 데이터센터에 들어가는 공랭식·대형 칠러 유닛을 만드는 <b>전 세계 모든 주요 냉각 업체와 파트너십</b>을 맺고 있음. <b>액랭</b>에서도 마찬가지다 — 결국 <b>액체를 랙으로 밀어넣는 펌프</b>가 있고, 액랭에서 우리 <b>모터·드라이브·전기화 제품</b>이 상당한 수혜를 받음. 우리는 냉각 사업자가 아니므로 파트너로 참여함. 최종 사용자나 하이퍼스케일러가 어느 냉각 회사와 일할지 정하면 <b>전기 부분은 우리가, 냉각 부분은 그들이</b> 맡음. Motion은 이번 분기에도 comparable 수주 <b>+18%</b>로 강했고 그중 일부가 데이터센터에서 왔음. HVAC·냉각 사업을 통해 Motion에서 점점 중요한 부분이 되고 있음. Electrification처럼 정확한 퍼센트를 공개하지는 않았음. 다만 데이터센터에 들어가는 유닛과 대형 상업건물 옥상에 올라가는 유닛은 <b>매우 유사</b>해서 구분이 큰 의미가 없음. (IR) 다만 성장률은 Electrification만큼 높지 않다고 보는 게 타당함.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 액랭 전환의 수혜 경로가 "펌프 → 모터·드라이브"라고 명확히 정리된 답변임. 야스카와가 같은 분기에 "서버 냉각용 순환 펌프 채택 확대"를 보고한 것과 <b>정확히 일치</b>한다 — 서로 다른 두 기업이 같은 현상을 독립적으로 확인해 준 셈임.<details class="more"><summary>근거 펼치기</summary>국내에서는 냉각 완제품보다 <b>펌프·모터·인버터·전력 부품</b> 쪽 연결이 데이터 들어맞는다는 뜻임.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Daniela — Goldman Sachs</h4>
+<div class="qa">
+  <div class="q">Q14: <b>800V DC</b> 관련 — 아시아 경쟁사들이 MOU를 맺기 시작했음. 탄력이 보이나? 이미 관련 수주가 있나?</div>
+  <div class="a">A14 (CEO): 800V DC 데이터센터 관련 수주는 백로그에 제로임. 아무도 없음. <b>NVIDIA 등의 부품 가용성</b>을 기다리고 있기 때문임. 그게 다음 단계임. 우리는 그 아키텍처를 지원할 <b>완전한 포트폴리오를 구축</b>하는 중이며, 상업적 영향은 <b>2027년 말 또는 2028년 이후</b>부터 시작될 것임. 지금 하는 투자는 기술 쪽임. DC는 우리에게 오랫동안 고관심 분야였고 <b>DC 스위치·차단기·부품에서 이미 선도적</b>임. 새 아키텍처에서는 상당 부분이 <b>중전압 쪽으로 이동</b>할 것이고, 이는 다시 우리 <b>중전압 UPS에 기회</b>가 됨. R&amp;D를 많이 배분하고 있고, 며칠 전 발표한 프랑스 <b>Advantics 인수</b>(DC 기술·<b>실리콘카바이드</b>)도 Electrification 팀에 합류해 DC·데이터센터를 지원함. 참고로 우리는 <b>선박용 DC 그리드를 세계 최초로 제안</b>한 회사이며(오늘날 표준), 그 노하우를 데이터센터로 가져오고 있음. 이 주제는 연중 더 다룰 예정임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>"800V DC 수주는 전 세계 누구도 없다"</b>는 발언은 이 분기 자료 전체에서 가장 유용한 <b>팩트체크 도구</b>임. 국내에서도 800V DC 관련 수혜주 서사가 돌지만, 글로벌 1위 전기화 업체 CEO가 백로그 제로 + 상업화는 2027년 말~2028년이라고 못박았음.<details class="more"><summary>근거 펼치기</summary>지금 시점의 800V DC 수주 기대는 <b>근거가 없다</b>고 봐야 하며, 이 문장을 그대로 인용해 검증에 쓸 수 있음. 동시에 실리콘카바이드(SiC)가 이 전환의 핵심 부품이라는 점도 확인됨.</details></div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Kulwinder — AlphaValue</h4>
+<div class="qa">
+  <div class="q">Q15: Rotork의 <b>서비스 침투율</b>(2025년 매출의 약 24%)을 ABB가 어디까지 끌어올릴 수 있나? Rotork가 <b>데이터센터 냉각·원자력</b> 쪽 기회도 주나?</div>
+  <div class="a">A15 (CEO): 숫자는 이후 단계에서 다루겠음. 다만 ABB의 서비스 네트워크가 이미 잘하고 있는 Rotork 서비스 사업을 가속할 수 있다고 봄. 좋은 기회 중 하나임. 언급한 <b>데이터센터(냉각용 액추에이터)</b>, <b>해양</b>, <b>전력의 원자력</b> 쪽 모두 전기 액추에이터가 필요하고 유익한 영역이며, 탐색할 대상임. 거래 종결 후 사업을 합칠 때 더 다루겠음.</div>
+</div>
+
+<h4 style="margin:18px 0 4px; font-size:14px; color:#1e3a8a">Alessandro — Octavian</h4>
+<div class="qa">
+  <div class="q">Q16: 인수 멀티플과 mid-teens 시너지를 감안해 계산하면 $5.5bn에 대한 <b>ROIC가 5~10%</b> 정도로 나옴. 내 생각엔 <b>EBIT를 두 배</b>로 만들어야 할 것 같은데 동의하나? 계획이 있나?</div>
+  <div class="a">A16 (CFO): 계산을 반박하려는 건 아니지만, 우리가 말했듯 <b>인수 멀티플 19.5배</b>이고 시너지 기회가 그것을 mid-teens로 낮출 것으로 봄. 그 시너지는 비용 측면도 있지만 <b>대부분 상업·성장 측면</b>임. EBIT를 두 배로 만들어야 한다는 계산에는 이르지 않음. 이것은 <b>이미 고성과를 내는 사업</b>이고 ABB에 증분이 되며 <b>2년차에 EPS 증가</b>가 됨. 높은 성과 수준으로 편입되며 시너지를 활용할 것임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 애널리스트가 <b>ROIC 5~10%</b>라는 불편한 숫자를 직접 들이댔고 CFO는 <b>구체적 수치로 반박하지 못한 채</b> "그 계산에 이르지 않는다"고만 답했음.<details class="more"><summary>근거 펼치기</summary>Rotork 딜의 가장 약한 고리가 여기다 — EV/EBITDA 19.5배는 결코 싼 가격이 아니며, ABB 스스로 밝힌 시너지 후 mid-teens도 자본비용을 크게 웃도는 수익률을 보장하지 않음. 이 딜은 <b>재무적 매력보다 전략적 포지셔닝(Act 확보)</b>으로 정당화되는 거래로 읽는 것이 정확함.</details></div>
+
+<p class="note">위 Q&amp;A는 2026-07-16 컨콜 트랜스크립트(Quartr 제공, stockanalysis 경유)에서 <b>확보된 전량</b>을 애널리스트별로 재구성한 것임. 일부 발언자는 트랜스크립트에 소속만 표기되고 이름이 "Speaker N"으로 처리돼 있어, <b>IR 담당자가 호명한 이름·소속</b>을 기준으로 복원했음. 발언 내용은 직역이 아니라 논리를 보존한 한국어 재작성이며, 모든 수치는 보도자료로 교차검증했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">결론 중심. 거론하는 모든 종목에 연결 관계 한 줄 + 출처를 붙였음. 근거를 못 대는 종목은 싣지 않았다(하단 제외 리스트).</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>전력기기 섹터 — 강한 우호적</b>: ABB Electrification 수주 <b>+60%</b>, 미국 수주 <b>+62%</b>, 백로그 <b>+57%</b>는 북미 전력 인프라 수요가 실제로 폭발하고 있다는 최상급 1차 증거임. ABB는 HD현대일렉트릭·효성중공업·LS일렉트릭이 <b>같은 시장에서 마주치는 글로벌 경쟁자</b>이므로, ABB의 수주 급증은 <b>시장 크기 확인(우호)</b>과 <b>경쟁 심화(부담)</b>의 양면을 동시에 갖음.</li>
+<li>"데이터센터 제외해도 두 자릿수" — 국내 전력기기 논리의 보강: 국내 전력기기주에 대한 최대 반론이 "AI 데이터센터 하나에 얹힌 테마 아니냐"인데, ABB CFO가 데이터센터를 빼도 Electrification 수주가 두 자릿수 성장이라고 명시했음. 노후 계통 교체·인프라 현대화라는 더 넓은 수요 기반이 존재한다는 교차 증거임.</li>
+<li><b>가격 전가력의 상한 — 경계 신호</b>: ABB 전사 가격 기여가 <b>약 2%</b>에 그쳤고, CEO가 그 이유로 "하이퍼스케일러는 매우 큰 고객이라 가격 협상력이 있다"고 인정했음. 수요가 폭발해도 공급자가 가격을 다 가져가지 못한다는 뜻이며, 국내 전력기기·부품사의 마진 전망에도 <b>동일한 상한</b>이 적용됨.</li>
+<li>800V DC 테마는 아직 실체가 없다 — 팩트체크: CEO가 "800V DC 데이터센터 관련 수주는 <b>백로그에 제로이고 아무도 없음</b>. NVIDIA 등의 부품 가용성을 기다리는 중이며 상업적 영향은 <b>2027년 말~2028년</b>부터"라고 못박았음. 현 시점 국내 800V DC 수혜 서사는 <b>발주 근거가 없다</b>고 봐야 함.</li>
+<li><b>액랭 냉각의 수혜 경로가 확정됐다</b>: ABB — "액랭에서도 결국 <b>액체를 랙으로 밀어넣는 펌프</b>가 있고 거기에 모터·드라이브·전기화 제품이 들어간다". 야스카와도 같은 분기에 "서버 냉각용 <b>순환 펌프</b> 채택 확대"를 보고했음. <b>두 글로벌 기업이 독립적으로 같은 경로를 확인</b>했다는 점에서 신뢰도가 높다 — 국내에서도 냉각 완제품보다 <b>펌프·모터·인버터·전력부품</b> 연결이 데이터 들어맞음.</li>
+<li><b>로봇 섹터 — 경쟁 구도 자체가 바뀐다</b>: ABB가 <b>ABB Robotics를 매각</b>(순현금 약 $4.8bn, 2026년 하반기 완료 예상)하고 그 돈으로 Rotork를 삼. 산업용 로봇 글로벌 4강(화낙·ABB·야스카와·쿠카) 중 하나가 <b>독립 회사로 분리</b>되는 것이며, 국내 로봇 업체가 마주하는 경쟁 지형과 밸류에이션 비교군이 재편됨.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계 (경쟁·시장·기술)</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td><b>HD현대일렉트릭</b> (267260)<br><b>효성중공업</b> (298040)<br><b>LS일렉트릭</b> (010120)</td><td><span class="badge b-green">수혜</span> / <span class="badge b-amber">경쟁</span></td><td class="rel"><b>직접 경쟁자이자 동일 시장 참여자.</b> ABB Electrification은 북미 데이터센터·유틸리티向 중전압·저전압 배전 기자재 시장에서 국내 3사와 <b>같은 발주처를 놓고 경쟁</b>함. ABB 미국 수주 <b>+62%</b>(기본 수주도 +30%)·백로그 <b>+57%</b>는 <b>시장 크기의 확인</b>이라는 점에서 우호적임. 실제로 국내 3사도 AI 데이터센터 전력 인프라 수주를 늘리고 있다(LS일렉트릭 — GS건설과 AI 데이터센터 전력 인프라 협력, 반도체·운영·시공사로 동맹 확대). 다만 ABB가 <b>유럽 중전압에 3년간 $200M 증설</b>, 미국·중국·인도 설비투자 확대를 진행 중이라 <b>공급 부족 완화 = 가격 협상력 약화</b>라는 부담도 동시에 발생함. <b>자료 직접 명시 아님 · 경쟁 구도 기반 판정</b>.</td><td><a href="http://www.finomy.com/news/articleView.html?idxno=258795">파이낸셜투데이 (LS일렉트릭·GS건설 AI DC 전력 협력)</a> · <a href="https://www.asiaa.co.kr/news/articleView.html?idxno=258177">아시아에이 (LS일렉트릭 AI DC 동맹 확대)</a></td></tr>
+<tr><td><b>두산로보틱스</b> (454910)<br><b>레인보우로보틱스</b> (277810)</td><td><span class="badge b-gray">중립</span></td><td class="rel"><b>경쟁 구도 재편 요인.</b> ABB Robotics는 산업용 로봇 글로벌 4강 중 하나로 국내 로봇 업체의 직접 경쟁자였음. ABB가 이를 <b>매각</b>(순현금 약 $4.8bn 유입, 2026년 하반기 완료 예상)하고 Rotork 인수 자금으로 재배치한다고 이번 컨콜에서 확인했음. 분리 후 ABB Robotics가 독립 경영으로 공격적으로 나올지, 매각 과정에서 탄력을 잃을지에 따라 국내 로봇 업체의 경쟁 환경이 양방향으로 갈릴 수 있다 — 현 시점에서 방향을 단정할 근거가 없어 <b>중립</b>으로 둠. 증권가에서 두산·레인보우 멀티플이 해외 동종 대비 과도하다는 지적은 별개로 존재함.</td><td><a href="https://www.thebell.co.kr/free/content/ArticleView.asp?key=202601160148539540107478">더벨 2026-01-16 (해외 동종 대비 멀티플)</a> · ABB Q2 2026 컨콜(로보틱스 매각 대금 $4.8bn 언급)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ <b>거론 제외</b>(관계·출처를 확인하지 못해 의도적으로 싣지 않은 종목): 대한전선 · LS전선 · 제룡전기 · 일진전기 · 산일전기 · 비츠로테크 · 서진시스템. 전력기기·케이블 밸류체인에서 자주 묶이나, ABB와의 개별 납품·계약·경쟁 관계를 뒷받침하는 1차 근거를 이번 조사에서 확보하지 못했음. 특히 800V DC·실리콘카바이드(SiC) 관련 국내 수혜주는 ABB CEO가 "관련 수주는 백로그에 <b>제로</b>"라고 명시한 만큼, 현 시점 실적 연결 근거가 없어 <b>전면 제외</b>함.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>카테고리</th><th>전이 엔진</th><th>강도</th><th class="rel">밸류체인 위치 · 강도 판정 근거</th></tr></thead>
+<tbody>
+<tr><td>북미 전력기기(변압기·배전반)</td><td>A. 전방 설비투자·증설</td><td><b>●●●</b></td><td class="rel">ABB 미국 수주 <b>+62%</b>, 기본 수주도 +30%, 백로그 +57%. 국내 3사가 <b>동일 발주처를 놓고 경쟁</b>하는 시장의 크기가 확인됐음. 단 <b>경쟁 심화</b>가 동반되므로 순수 수혜가 아님</td></tr>
+<tr><td>데이터센터 냉각(펌프·모터·인버터)</td><td>A. 전방 설비투자</td><td><b>●●</b></td><td class="rel">ABB·야스카와가 <b>독립적으로 같은 경로</b>(액랭 = 펌프 + 모터·드라이브)를 확인. 다만 <b>한국 기업 실명 연결은 미확인</b>이라 볼륨 비례 등급</td></tr>
+<tr><td>중전압 UPS·스위치기어</td><td>B. 기술·사양 강도</td><td><b>●●</b></td><td class="rel">ABB가 <b>중전압 UPS에서 점유율 획득</b>(HiPerGuard 34.5kV)을 명시. 기술 사양이 중전압으로 올라가는 방향성은 확인되나 국내 기업의 해당 사양 대응력은 별도 확인 필요</td></tr>
+<tr><td>800V DC · SiC 관련</td><td>—</td><td><b>✗ (해당 없음)</b></td><td class="rel">ABB CEO — <b>"백로그에 제로, 아무도 없다"</b>. 상업화는 2027년 말~2028년. 현 시점 <b>전이 경로가 존재하지 않는다</b>는 것이 이번 분기의 판정</td></tr>
+<tr><td>산업용 로봇</td><td>C. 경쟁 구도 재편</td><td><b>●</b></td><td class="rel">ABB Robotics 매각으로 4강 구도 변화. 방향이 양쪽 모두 가능해 <b>간접</b> 등급</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><b>다음 분기 체크포인트</b>: ① Electrification 수주가 $7bn대를 유지하는가 — CEO가 "매 분기 기록을 약속할 수 없다"고 예고한 만큼 변동 자체는 정상 ② 가격 기여가 2%를 넘어서는가(하이퍼스케일러 협상력의 상한 테스트) ③ ABB Robotics 매각 완료 시점·인수 주체 — 국내 로봇 경쟁 구도의 분기점 ④ Motion 마진이 18.5%에서 회복되는가(Gamesa 희석은 연내 지속 전망)</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">ABB는 이 리포트 5개사 중 <b>유일하게 분기 가이던스를 제시</b>하며, 사업부별로도 각각 줌. 이번엔 통년 매출 성장률을 <b>상향</b>했음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">9,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">12,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 2025</text><rect x="86" y="107.97999999999999" width="42" height="188.02" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="107" y="102.97999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,295</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 2025</text><rect x="218" y="90.11866666666666" width="42" height="205.88133333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="239" y="85.11866666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,083</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q4 2025</text><rect x="350" y="90.82133333333334" width="42" height="205.17866666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="371" y="85.82133333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,052</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q1 2026</text><rect x="482" y="98.02933333333334" width="42" height="197.97066666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="503" y="93.02933333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,734</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q2 2026</text><rect x="614" y="81.23333333333335" width="42" height="214.76666666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="635" y="76.23333333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,475</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">Q3 2026(E)</text><rect x="792" y="71.60000000000002" width="42" height="224.39999999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="813" y="66.60000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,900</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">10%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="130,121.01333333333335 526,82.02666666666664 658,112.85333333333332" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="121.01333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="82.02666666666664" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="112.85333333333332" r="3.5" fill="#fbbf24"></circle></svg></div>
+<div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>실적 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>Q3 가이던스(중간값 환산)</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>Op.EBITA 마진</label></div>
+<p class="cap">막대 = 분기 매출($M), 마지막은 Q3 2026 가이던스(comparable +13% 중간값 기준 환산 $9.9bn 내외). 우축 = Operational EBITA 마진. 매출은 우상향하는데 마진은 Q3에 "순차 개선"을 약속했다는 점이 이 차트의 요지임.</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>이번 발표 (2026-07-16)</th><th>직전 (2026-04-22)</th><th>방향</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td><b>FY2026 comparable 매출</b></td><td>low double-digit ~ low-teens 성장</td><td>이전 레인지 대비 상향</td><td><span class="up">▲ 상향</span></td><td class="rel">CEO — "성장 가이던스를 올린다". 근거는 <b>캐파 온라인화</b></td></tr>
+<tr><td>FY2026 book-to-bill</td><td>positive 유지</td><td>positive</td><td><span style="color:var(--muted)">– 유지</span></td><td class="rel">Q2 실적 1.27로 이미 충족</td></tr>
+<tr class="hl"><td>FY2026 Op.EBITA 마진</td><td>전년 대비 개선<br>(<b>Q1 부동산 매각익 제외해도</b>)</td><td>전년 대비 개선</td><td><span style="color:var(--muted)">– 유지 (질은 강화)</span></td><td class="rel"><b>단서를 회사가 자진 추가</b> — 일회성을 빼고도 개선한다는 뜻</td></tr>
+<tr><td><b>Q3 2026 comparable 매출</b></td><td><b>low ~ mid-teens</b> 성장</td><td>—</td><td><span class="up">▲</span></td><td class="rel">Q2(comp +12%)보다 가속을 제시</td></tr>
+<tr class="hl"><td><b>Q3 2026 Op.EBITA 마진</b></td><td>Q2 대비 <b>순차 개선</b></td><td>—</td><td><span class="up">▲</span></td><td class="rel">역사적으로 Q2→Q3는 플랫이었으므로 <b>이례적 약속</b></td></tr>
+<tr><td>└ Electrification Q3</td><td>매출 성장 <b>최소 Q2 수준</b>(comp +19%) 유지<br>마진 <b>24.9%에서 개선</b></td><td>—</td><td><span class="up">▲</span></td><td class="rel">사상 최고 마진에서 <b>더 올린다</b>는 가이던스</td></tr>
+<tr><td>└ Motion Q3</td><td>매출 <b>mid~high single-digit</b><br>마진 <b>Q2와 유사</b>(18.5%)</td><td>—</td><td><span style="color:var(--muted)">–</span></td><td class="rel">Gamesa 희석이 <b>연내 지속</b> 전망이라 마진 회복 미제시</td></tr>
+<tr><td>└ Automation Q3</td><td>매출 <b>mid single-digit</b><br>마진 <b>전년 대비 개선</b></td><td>—</td><td><span class="up">▲</span></td><td class="rel">Q2 마진 15.4%엔 일회성 70bp 포함</td></tr>
+<tr class="hl"><td>가격 vs 원가</td><td>통년 <b>최소 중립</b>, 연말까지 <b>초과 보전</b></td><td>동일 입장</td><td><span style="color:var(--muted)">– 유지</span></td><td class="rel">Q1 갭 &gt; Q2 갭, 하반기 추가 축소 전망</td></tr>
+<tr><td>E-mobility</td><td><b>연말 분기 손익분기</b><br>연간 손실 약 <b>$50M</b></td><td>—</td><td><span class="up">▲ 개선</span></td><td class="rel">Q2 손실 -$18M(전년 -$42M). <b>매각은 2027년 이벤트</b></td></tr>
+<tr><td>Rotork 클로징</td><td><b>2027년 상반기</b> 예상</td><td>—</td><td>신규</td><td class="rel">주주총회·규제 승인 후. <b>2년차 EPS 증가</b></td></tr>
+<tr><td>ABB Robotics 매각</td><td><b>2026년 하반기</b> 완료 예상<br>순현금 약 <b>$4.8bn</b></td><td>—</td><td>진행</td><td class="rel">Rotork 인수 자금으로 재배치</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>회사 발언 원문 뉘앙스</h3>
+<ul class="blt" style="font-size:13.5px">
+<li>CEO 마무리 발언: "우리는 <b>강한 시장에서 플레이함</b>. 수주잔고가 늘고 있고 단기 사이클 사업도 분명히 우호적임. 연간 comparable 매출 성장 가이던스를 low double-digit에서 low teens 증가로 올림. 이는 현재의 마진 전망에 <b>확신을 더한다</b> — <b>Q1의 부동산 매각익을 제외하더라도</b> 전년 대비 개선한다는 전망 말임."</li>
+<li>Q3 마진 개선 근거(A12): "<b>강한 매출 성장</b>에서 옴. 특히 Electrification 등 제품 관련 사업은 <b>매출 증가가 마진으로 잘 떨어짐</b>." CFO 보강 — "Q1에 컸던 가격-원가 갭을 Q2에 줄였고 하반기에 더 개선될 것."</li>
+<li>⚠ CEO의 <b>자발적 리스크 경고</b>(A7): "매 분기 그런 기록을 계속 세우겠다고 약속할 수는 없음. 수주 인테이크에는 변동이 있을 것임. 다만 장기 전망은 매우 강함." — 가이던스 상향과 함께 나온 이 발언을 반드시 세트로 읽어야 함.</li>
+<li>2027년 가이던스는 <b>2027년 1월</b>에 제시 예정(A8).</li>
+</ul>
+
+<ul class="blt">
+<li><b>주주환원</b>: 자사주 매입 프로그램 <b>최대 $2bn</b>(2026-02-09 개시). Q2에 <b>1,528,217주·약 $147M</b> 매입. 분기말 자기주식 포함 총 발행주식 <b>1,823,154,373주</b>. 순부채 $2,320M·Net debt/EBITDA <b>0.3배</b>로 "추가 인수와 자사주 프로그램 활용 여력이 있다"고 CEO가 명시. 출처 = 보도자료 「Share buyback program」 + CEO 코멘트.</li>
+</ul>
+
+<div class="judge"><b>💡 핵심 판단</b><ul>
+<li>가이던스 순효과 = 명확한 상향이고 질도 좋음. 매출 성장률을 올리면서 마진 전망에 <b>"부동산 매각익 제외"</b>라는 단서를 <b>회사가 스스로 추가</b>했음. 일회성으로 부풀린 개선이 아니라는 자기 검증이며, 이 SOP가 경계하는 함정을 발행사가 먼저 제거한 사례임.</li>
+<li><b>Q3 마진 "순차 개선"은 이례적 약속임.</b> CEO 스스로 "최근 4년간 Q2→Q3 마진은 매우 플랫이었다"고 인정한 뒤 개선을 가이던스했음. 근거(매출 드롭스루 + 가격-원가 갭 축소)가 구체적이지만, <b>가장 검증하기 쉬운 약속</b>이므로 Q3 실적의 핵심 판정 기준이 됨.</li>
+<li><b>단, 마진의 실질은 사업부별로 갈림.</b> Electrification은 사상 최고(24.9%)에서 더 올린다는데, Motion은 Gamesa 희석으로 <b>연내 회복을 제시하지 못했고</b>, Automation Q2 마진 15.4%엔 <b>일회성 충당 환입 70bp</b>가 들어 있다(CFO 자진 공개). 전사 20.2%를 그대로 받으면 이 편차를 놓침.</li>
+</ul></div>
+</div>
+
+<h3>다음 분기 점검 항목</h3><div class="card" style="border-left:4px solid var(--accent)">
+<h2>✅ 투자 관점 체크포인트</h2>
+<ul class="blt" style="font-size:14px">
+<li><b>수주의 질</b>: 최상급. <b>$12,042M</b>(<span class="up">+30%</span>, comp +28%)으로 사상 최초 $12bn 돌파, book-to-bill <b>1.27</b>, 백로그 <b>$30,007M</b>(+27%). 결정적으로 CEO가 <b>선구매(pre-buy) 부재 + 리드타임 불변</b>을 명시했고, 증가 원인을 "수요 폭발"이 아니라 <b>"캐파가 늘어 더 받을 수 있게 됐다"</b>는 공급 측 설명으로 제시했음.</li>
+<li><b>GAAP vs Non-GAAP 부호 역전</b>: 반드시 구분할 것. Operational EBITA 마진은 <span class="up">+0.9%p</span> 개선(20.2%)인데 <b>GAAP 영업이익률은 -1.0%p 악화</b>(16.7%)다. 차이는 비경상 약 <b>$130M</b>(미확정 법적 청구·정화 충당 $100M + 지분투자 공정가치 $30M)과 미실현 FX·원자재 파생 $60M. <b>EPS $0.68이 컨센 $0.79를 하회</b>한 이유가 여기다 — 영업은 좋았고 <b>회계상 비경상이 주당이익을 눌렀음</b>.</li>
+<li><b>수요 기반의 넓이</b>: 긍정. 데이터센터 수주가 세 자릿수로 성장했지만 CFO가 "데이터센터를 제외해도 Electrification 수주는 두 자릿수 증가"라고 두 차례 확인했음. 다만 <b>순차(전분기 대비) 개선의 주동인은 데이터센터</b>라고 CEO가 별도로 인정했으므로 <b>기반과 증분을 나눠</b> 읽어야 함.</li>
+<li><b>가격 전가력의 상한</b>: 경계. 전사 가격 기여는 <b>약 2%</b>에 그쳤고, "데이터센터 구축 비용이 다 오르는데 왜 기자재만 안 오르나"는 질문에 CEO가 "하이퍼스케일러는 매우 큰 고객이라 협상 레버리지가 있다"고 인정했음. 전방 수요 폭발이 곧 공급자 가격결정력은 아니라는 <b>1차 자료 반증</b>임.</li>
+<li><b>사업부 편차</b>: Electrification 마진 <b>24.9% 사상 최고</b>(+1.0%p) vs Motion <b>18.5%</b>(-1.3%p, Gamesa 적자가 70bp 희석·<b>연내 지속 전망</b>) vs Automation 15.4%(+1.2%p이나 <b>일회성 충당 환입 70bp 포함</b> → 실질 개선은 50bp). 전사 20.2%를 그대로 받으면 이 편차를 놓침.</li>
+<li><b>포트폴리오 대개편</b>: 로보틱스를 팔아($4.8bn) 액추에이터를 산다(Rotork $5.5bn). 전략적으로는 "Sense-Control-<b>Act</b>" 루프 완성이라는 논리가 선명하지만, 재무적으로는 <b>EV/EBITDA 19.5배</b>(시너지 후 mid-teens)로 싸지 않음. 애널리스트가 <b>ROIC 5~10%</b>를 제기했을 때 CFO가 수치로 반박하지 못한 점은 이 딜의 약한 고리임. E-mobility도 <b>2027년 매각</b> 예정.</li>
+<li><b>800V DC — 실체 없음(팩트체크)</b>: CEO가 "800V DC 데이터센터 관련 수주는 <b>백로그에 제로이고 아무도 없음</b>. NVIDIA 등 부품 가용성 대기 중이며 상업적 영향은 <b>2027년 말~2028년</b>부터"라고 명시. 현 시점의 800V DC 수혜 서사는 <b>발주 근거가 없음</b>.</li>
+<li><b>한국 밸류체인 함의</b>: <b>HD현대일렉트릭·효성중공업·LS일렉트릭</b>에 양면적임. ABB 미국 수주 <b>+62%</b>·백로그 <b>+57%</b>는 이들이 경쟁하는 <b>시장 크기의 확인</b>(●●●)이고, "데이터센터 제외해도 두 자릿수"는 국내 전력기기 논리의 <b>수요 기반 보강</b>임. 반면 ABB가 <b>유럽 중전압 $200M 증설</b> 등 캐파를 늘리는 중이라 <b>공급 부족 완화 = 가격 협상력 약화</b>가 뒤따르고, ABB의 가격 기여가 2%에 그친 사실은 국내 기업 마진에도 <b>동일한 상한</b>이 있음을 시사함. 로봇 쪽에서는 <b>ABB Robotics 분리</b>가 국내 로봇 업체의 경쟁 지형·비교군을 재편하는 변수임.</li>
+</ul>
+</div>
+</section>
+
+
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 — Q2 2026 보도자료 및 중간보고서</b>: ABB Ltd, "Q2 2026 results — Record-high orders, strong operational execution and value creation through M&amp;A", Zurich, 2026-07-16 (61쪽, SIX 상장규정 제53조 ad hoc 공시). 수주·매출·Operational EBITA·사업부별·지역별·재무상태·현금흐름·자사주의 정본.</li>
+<li><b>1차 — Q2 2026 결과 프레젠테이션</b>: ABB, "Q2 2026 RESULTS", 2026-07-16 (20쪽, Morten Wierod CEO · Christian Nilsson CFO).</li>
+<li><b>1차 — 컨퍼런스콜 트랜스크립트 전문</b>: ABB Ltd (SWX:ABBN) Q2 2026 Earnings Call, 2026-07-16. Quartr 제공, <a href="https://stockanalysis.com/quote/swx/ABBN/transcripts/536681-q2-2026/">stockanalysis 경유 확보</a>. 준비발언 + 애널리스트 Q&amp;A 16문 전량.</li>
+<li><b>5년 연간·20분기 재무</b>: <a href="https://stockanalysis.com/quote/otc/ABBNY/financials/">stockanalysis.com/quote/otc/ABBNY</a> (US GAAP, ADR 기준 USD).</li>
+<li><b>컨센서스</b>: <a href="https://www.marketbeat.com/stocks/OTCMKTS/ABBNY/earnings/">MarketBeat</a> — 2026-07-16 발표, EPS 컨센 <b>$0.79</b> vs 실제 $0.66(ADR 조정 기준)·GAAP $0.68, 매출 컨센 <b>$9.34bn</b> vs 실제 <b>$9.48bn</b>. (2차 자료)</li>
+<li><b>주가</b>: stockanalysis — ABBN.SW 2026-08-10 종가 <b>CHF 81.80</b>(+0.05%).</li>
+<li><b>한국 밸류체인</b>: <a href="http://www.finomy.com/news/articleView.html?idxno=258795">파이낸셜투데이</a>(LS일렉트릭·GS건설 AI 데이터센터 전력 인프라 협력) · <a href="https://www.asiaa.co.kr/news/articleView.html?idxno=258177">아시아에이</a>(LS일렉트릭 AI 데이터센터 동맹 확대) · <a href="https://www.thebell.co.kr/free/content/ArticleView.asp?key=202601160148539540107478">더벨</a>(국내 로봇주 멀티플).</li>
+</ul>
+<h3>제약 · 미확인 항목</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>데이터센터 수주·매출의 정확한 비중</b>: <b>회사가 공개를 거부했음.</b> James Moore(Rothschild)가 명시적으로 물었으나 CFO는 "세 자릿수 성장이니 산술적으로 비중이 커진다"는 정성적 답변에 그쳤음. 의존도의 정량 판단에 <b>정보 공백</b>이 있음.</li>
+<li><b>Q3·Q4 2025 분기 수주액</b>: 이번 자료(Q2 2026 보도자료)는 Q2·H1 비교만 제공함. 해당 분기 수주는 <b>공란</b>으로 두었다 — 추정치를 만들지 않음.</li>
+<li><b>Rotork 인수의 시너지 금액</b>: 회사가 "EV/EBITDA 19.5배 → 시너지 반영 시 mid-teens"라고만 밝히고 <b>구체적 시너지 금액·시기를 제시하지 않았음</b>. Alessandro(Octavian)가 ROIC 5~10%를 제기했을 때도 수치 반박이 없었음.</li>
+<li><b>Rotork 중기 성장률 가정</b>: CEO가 "아직 별개 회사이므로 언급하지 않겠다"며 답변을 거부(Q6).</li>
+<li><b>Motion 내 데이터센터 냉각 비중</b>: "Electrification처럼 정확한 퍼센트를 공개하지 않았다"고 CEO가 명시(Q13).</li>
+<li>ADR(ABBNY) EPS와 본주 EPS의 대조: MarketBeat는 reported EPS $0.66 / GAAP EPS $0.68로 표기하고, 회사 보도자료는 기본 EPS $0.68임. ADR 비율·환산 차이로 보이나 <b>정확한 조정 내역은 확인하지 못했음</b>. 본문에서는 <b>회사 공시 기준 $0.68</b>을 사용했음.</li>
+<li><b>ABB Robotics 매각의 인수 주체</b>: 이번 자료에 언급이 없다(순현금 약 $4.8bn, 2026년 하반기 완료 예상만 명시).</li>
+</ul>
+<p class="note">모든 수치는 위 1차 자료에서 인용했고 증감률·마진·book-to-bill·백로그 커버리지는 직접 계산해 검산했음. Q&amp;A는 트랜스크립트 원문의 논리를 보존한 한국어 재작성임.</p>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 1차 자료 한국어 정리 + 🔎 의견</h2>
+<p class="sub">보도자료·중간보고서·컨콜의 영문 원문을 <b>한국어로 다시 쓴 것</b>이며, 중요 대목에는 🔎 우리 의견을 붙였다(사실=회사 발언 / 🔎=우리 판단).</p>
+
+<details class="src" open>
+<summary>A. 그룹 핵심 지표 (보도자료 KEY FIGURES)</summary>
+<div class="tbl-wrap" style="margin-top:10px">
+<table class="wide">
+<thead><tr><th>($M, 별도 표기 제외)</th><th>Q2 2026</th><th>Q2 2025</th><th>USD 증감</th><th>comparable</th><th>H1 2026</th><th>H1 2025</th><th>USD 증감</th></tr></thead>
+<tbody>
+<tr class="hl"><td>수주</td><td>12,042</td><td>9,254</td><td class="up">+30%</td><td class="up">+28%</td><td>23,340</td><td>17,843</td><td class="up">+31%</td></tr>
+<tr><td>매출</td><td>9,475</td><td>8,295</td><td class="up">+14%</td><td class="up">+12%</td><td>18,209</td><td>15,677</td><td class="up">+16%</td></tr>
+<tr><td>매출총이익</td><td>3,793</td><td>3,362</td><td class="up">+13%</td><td>—</td><td>7,233</td><td>6,484</td><td class="up">+12%</td></tr>
+<tr><td>└ 매출 대비(%)</td><td>40.0%</td><td>40.5%</td><td class="down">-0.5%p</td><td>—</td><td>39.7%</td><td>41.4%</td><td class="down">-1.7%p</td></tr>
+<tr><td>영업이익(GAAP)</td><td>1,585</td><td>1,466</td><td class="up">+8%</td><td>—</td><td>3,365</td><td>2,940</td><td class="up">+14%</td></tr>
+<tr class="hl"><td><b>Operational EBITA</b></td><td><b>1,925</b></td><td>1,598</td><td class="up">+20%</td><td class="up">+18%</td><td>3,974</td><td>3,093</td><td class="up">+28%</td></tr>
+<tr><td>└ 마진(%)</td><td><b>20.2%</b></td><td>19.3%</td><td class="up">+0.9%p</td><td>—</td><td>21.8%</td><td>19.8%</td><td class="up">+2.0%p</td></tr>
+<tr><td>계속영업 세후이익</td><td>1,218</td><td>1,113</td><td class="up">+9%</td><td>—</td><td>2,569</td><td>2,168</td><td class="up">+18%</td></tr>
+<tr class="hl"><td>ABB 귀속 순이익</td><td>1,231</td><td>1,151</td><td class="up">+7%</td><td>—</td><td>2,555</td><td>2,253</td><td class="up">+13%</td></tr>
+<tr><td>기본 EPS($)</td><td>0.68</td><td>0.63</td><td class="up">+8%</td><td>—</td><td>1.41</td><td>1.23</td><td class="up">+14%</td></tr>
+<tr><td>영업활동 현금흐름</td><td>1,150</td><td>1,059</td><td class="up">+9%</td><td>—</td><td>2,179</td><td>1,743</td><td class="up">+25%</td></tr>
+<tr><td>└ 계속영업 기준</td><td>1,303</td><td>971</td><td class="up">+34%</td><td>—</td><td>2,315</td><td>1,579</td><td class="up">+47%</td></tr>
+<tr><td>잉여현금흐름(FCF)</td><td>881</td><td>845</td><td class="up">+4%</td><td>—</td><td>2,131</td><td>1,497</td><td class="up">+42%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> 이 표에서 가장 중요한 것은 영업이익(GAAP) +8% vs Operational EBITA +20%의 12%p 격차임. 같은 분기, 같은 사업인데 회사가 어느 지표로 말하느냐에 따라 서사가 완전히 달라짐.<details class="more"><summary>근거 펼치기</summary>GAAP 마진은 <b>16.7%로 1.0%p 악화</b>, Operational EBITA 마진은 <b>20.2%로 0.9%p 개선</b> — <b>부호가 반대</b>임. 이 SOP가 경계하는 정확한 함정이며, 언론이 "ABB 마진 개선"이라고 쓸 때 어느 쪽인지 반드시 확인해야 함. 또 하나: <b>H1 FCF가 +42%인데 Q2 단독은 +4%</b>다. 차이는 Q1의 부동산 매각 $425M이며 CFO가 자진해서 이를 걷어내고 설명했음. 반기 숫자를 인용할 때는 이 일회성이 들어 있음을 기억해야 함.</details></div>
+</details>
+
+<details class="src">
+<summary>B. GAAP 영업이익을 눌린 비경상 항목 — 이번 분기 EPS 하회의 실체</summary>
+<div style="margin-top:10px; font-size:13.5px">
+<p>회사 설명 원문 요지: "영업이익은 $1,585M으로 전년 대비 8% 증가했고 마진은 <b>16.7%로 100bp 하락</b>했다. 증가는 주로 강한 영업 성과에서 왔으나, 미실현 FX·원자재 파생상품 시가평가 관련 비용 약 $60M 증가로 일부 상쇄됐다. 추가 악영향으로는 미확정 법적 청구 및 정화(remediation) 충당금 약 $100M과 <b>지분투자 공정가치 조정 관련 비용 약 $30M</b>이 있다."</p>
+<p>매출총이익 측면: "매출총이익은 13%(현지통화 10%) 증가한 $3,793M, 매출총이익률 <b>40.0%로 50bp 하락</b>. 하락은 주로 <b>미실현 FX·원자재 파생상품</b> 영향이며, 3개 사업부 중 2개에서 매출총이익률을 훼손했다."</p>
+<p>CEO 컨콜 발언: "미실현 파생의 영향은 영업이익(EBIT)으로 흘러간다. <b>약 $130M의 특별 비영업 항목</b>이 강한 사업 성과를 부분적으로 상쇄했다. 총계로 영업이익과 주당이익 모두 8% 개선했다."</p>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> EPS $0.68이 컨센 $0.79를 하회한 원인이 정확히 이 블록임. 합산하면 미실현 파생 $60M + 법적/정화 충당 $100M + 지분투자 $30M = <b>약 $190M</b>이 GAAP 이익을 눌렀다(회사는 "특별 비영업 항목 약 $130M"으로 요약).<details class="more"><summary>근거 펼치기</summary>세 가지를 구분해서 봐야 한다 — ①<b>미실현 파생 $60M</b>은 시가평가일 뿐 현금 유출이 아니며 환율·원자재가 되돌면 <b>반대로 환입</b>된다 ②<b>법적 청구·정화 충당 $100M</b>은 "미확정(unasserted)" 청구에 대한 선제 충당으로, 실제 지출로 이어질지는 미지수지만 <b>반복될 수 있는 성격</b>이다 ③<b>지분투자 공정가치 $30M</b>은 일회성. 결론적으로 <b>영업의 질은 훼손되지 않았고</b>(Operational EBITA +20%), 주당이익 하회는 회계 항목 탓임. 다만 "미확정 법적 청구" 충당이 <b>어떤 사안인지 회사가 구체적으로 밝히지 않았다</b>는 점은 추적 대상임.</details></div>
+</details>
+
+<details class="src">
+<summary>C. 사업부별 상세 (보도자료 Electrification / Motion / Automation)</summary>
+<div class="tbl-wrap" style="margin-top:10px">
+<table class="wide">
+<thead><tr><th>Electrification ($M)</th><th>Q2 2026</th><th>Q2 2025</th><th>USD</th><th>comp</th><th>H1 2026</th><th>H1 2025</th></tr></thead>
+<tbody>
+<tr class="hl"><td>수주</td><td><b>7,231</b></td><td>4,518</td><td class="up">+60%</td><td class="up">+58%</td><td>13,878</td><td>8,912</td></tr>
+<tr><td>수주잔고</td><td>13,676</td><td>8,685</td><td class="up">+57%</td><td class="up">+59%</td><td>13,676</td><td>8,685</td></tr>
+<tr><td>매출</td><td>5,200</td><td>4,331</td><td class="up">+20%</td><td class="up">+19%</td><td>9,813</td><td>8,156</td></tr>
+<tr><td>매출총이익률</td><td>40.3%</td><td>41.7%</td><td class="down">-1.4%p</td><td>—</td><td>40.2%</td><td>42.2%</td></tr>
+<tr class="hl"><td>Operational EBITA</td><td>1,301</td><td>1,033</td><td class="up">+26%</td><td>—</td><td>2,406</td><td>1,919</td></tr>
+<tr><td>└ 마진</td><td><b>24.9%</b></td><td>23.9%</td><td class="up">+1.0%p</td><td>—</td><td>24.5%</td><td>23.6%</td></tr>
+<tr><td>영업현금흐름</td><td>1,253</td><td>956</td><td class="up">+31%</td><td>—</td><td>2,264</td><td>1,477</td></tr>
+<tr><td>임직원(FTE)</td><td>55,800</td><td>52,800</td><td class="up">+6%</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>Motion ($M)</th><th>Q2 2026</th><th>Q2 2025</th><th>USD</th><th>comp</th><th>Automation ($M)</th><th>Q2 2026</th><th>Q2 2025</th><th>USD</th></tr></thead>
+<tbody>
+<tr class="hl"><td>수주</td><td>2,592</td><td>2,112</td><td class="up">+23%</td><td class="up">+20%</td><td>수주</td><td>2,454</td><td>2,814</td><td class="down">-13%</td></tr>
+<tr><td>수주잔고</td><td>6,953</td><td>6,102</td><td class="up">+14%</td><td class="up">+14%</td><td>수주잔고</td><td>10,544</td><td>9,450</td><td class="up">+12%</td></tr>
+<tr><td>매출</td><td>2,217</td><td>2,065</td><td class="up">+7%</td><td class="up">+4%</td><td>매출</td><td>2,193</td><td>2,010</td><td class="up">+9%</td></tr>
+<tr><td>매출총이익률</td><td>37.0%</td><td>38.2%</td><td class="down">-1.2%p</td><td>—</td><td>매출총이익률</td><td>38.1%</td><td>38.2%</td><td class="down">-0.1%p</td></tr>
+<tr class="hl"><td>Op.EBITA</td><td>413</td><td>407</td><td class="up">+1%</td><td>—</td><td>Op.EBITA</td><td>338</td><td>288</td><td class="up">+17%</td></tr>
+<tr><td>└ 마진</td><td class="down"><b>18.5%</b></td><td>19.8%</td><td class="down">-1.3%p</td><td>—</td><td>└ 마진</td><td class="up"><b>15.4%</b></td><td>14.2%</td><td class="up">+1.2%p</td></tr>
+<tr><td>임직원(FTE)</td><td>23,800</td><td>22,600</td><td class="up">+5%</td><td>—</td><td>임직원(FTE)</td><td>26,200</td><td>25,900</td><td class="up">+1%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> 세 사업부를 나란히 놓으면 ABB의 실체가 보임. Electrification 하나가 전사 수주 증가분의 대부분을 만들었다 — 그룹 수주 증가 $2,788M 중 Electrification이 <b>$2,713M</b>(97%)임. 백로그도 Electrification만 +57%($8.7bn→$13.<details class="more"><summary>근거 펼치기</summary>7bn)로 그룹 백로그 증가의 대부분을 설명함. 반면 Motion은 수주 +23%인데 Operational EBITA는 +1%에 그쳤다 — 성장이 이익으로 전환되지 않은 유일한 사업부임. Automation은 <b>수주 -13%인데 마진 +1.2%p</b>로 정반대 패턴이다(다만 70bp가 일회성). 투자 판단에서 "ABB를 산다"는 것은 사실상 "Electrification을 사고 Motion·Automation을 덤으로 받는다"에 가깝음. 매출총이익률이 3개 사업부 <b>전부 하락</b>한 점(-1.4/-1.2/-0.1%p)도 기록해 둔다 — 미실현 파생과 가격-원가 갭이 전사적으로 작용했음.</details></div>
+</details>
+
+<details class="src">
+<summary>D. Rotork 인수 상세 (컨콜 준비발언 + 보도자료)</summary>
+<div class="tbl-wrap" style="margin-top:10px">
+<table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>인수 대상</td><td>Rotork plc — 액추에이터(actuator) 제조 선두, <b>전기 액추에이터에 특히 강함</b>. 전기 액추에이터가 Rotork 매출의 <b>절반 이상</b></td></tr>
+<tr><td>가격</td><td>주당 <b>503펜스</b>, 총 현금 약 <b>$5.5bn</b> — <b>ABB 사상 최대 인수</b></td></tr>
+<tr><td>Rotork 실적(2025)</td><td>매출 <b>GBP 777M</b>, 조정 영업이익률 <b>24.6%</b>. 서비스 비중 약 24%. 오일&amp;가스 비중 <b>40%</b></td></tr>
+<tr><td>멀티플</td><td>EV/Sales <b>5.3배</b>, EV/EBITDA <b>19.5배</b> (2025년 기준). <b>시너지 반영 시 mid-teens</b>. ABB 자체 멀티플 대비 <b>5~25% 할인</b></td></tr>
+<tr class="hl"><td>ABB에 대한 효과</td><td>2025년 기준 편입 시 ABB 매출 <b>+약 3%</b>, Operational EBITA 마진 <b>+약 20bp</b>. <b>2년차부터 EPS 증가</b>(1년차는 인수 관련 비용 부담)</td></tr>
+<tr><td>운영 방식</td><td><b>Automation 내 별도 사업부</b>로 운영. 해당 사업부 매출 <b>+약 12%</b>. 사업부 Operational EBITA 마진은 2025년 실적 기준 <b>15.2%로 120bp 상승</b> 효과</td></tr>
+<tr><td>자금 조달</td><td>ABB Robotics 매각 순현금 약 $4.8bn(2026년 하반기 완료 예상)을 재배치</td></tr>
+<tr><td>일정</td><td>Rotork 주주총회 및 규제 승인 후 <b>2027년 상반기 클로징</b> 예상. Rotork 이사회 <b>지지·권고</b></td></tr>
+<tr><td>전략 논리</td><td>"Sense–Control–<b>Act</b>" 자동화 루프 완성. ABB는 지금까지 <b>DCS·센싱에 치우침</b>, Rotork가 <b>Act(액추에이터)</b>를 채움</td></tr>
+<tr><td>시너지</td><td><b>대부분 매출·성장 측면</b>(제품 결합, ABB 서비스 네트워크를 통한 서비스 확장). 비용 측면은 부품 조달 볼륨 레버리지 정도</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:13px; margin-top:8px"><b>함께 발표된 소규모 인수 2건</b>: <b>Specialtrasfo</b>(이탈리아, 중전압 변압기 — CEO가 "<b>일반 전력변압기 사업 재진입은 아니다</b>, 산업·에너지용 맞춤 설계 부품"이라고 명시. Motion High Power 사업부에 편입해 대형 모터·드라이브와 통합 파워트레인 구성) · <b>Høglund</b>(선박 자동화, Automation의 Marine &amp; Ports 사업부). 3건 합산 2025년 매출의 약 <b>3.5%</b>. 별도로 프랑스 <b>Advantics</b>(DC 기술·실리콘카바이드) 인수도 발표.</p>
+<div class="interp"><span class="tag">🔎 의견</span> 이 딜의 성격은 <b>"로봇을 팔아 액추에이터를 산다"</b>는 한 문장으로 요약됨. 전략 논리(Sense-Control-Act 루프 완성)는 설득력이 있고, 편입 시 마진이 올라간다는 점(Automation 사업부 +120bp)도 명확함. 하지만 <b>가격은 싸지 않다</b> — EV/EBITDA 19.<details class="more"><summary>근거 펼치기</summary>5배는 산업재 인수로는 높은 편이고, 시너지 후 mid-teens라 해도 $5.5bn 투하자본에 대한 수익률은 애널리스트 계산(Alessandro, Octavian)으로 <b>ROIC 5~10%</b>였음. CFO는 "그 계산에 이르지 않는다"고만 답하고 <b>대안 수치를 내놓지 못했음</b>. 게다가 시너지가 "대부분 매출 측면"이라는 것은 <b>가장 실현이 불확실한 종류</b>다(비용 시너지는 계획대로 나오지만 매출 시너지는 자주 미달한다). 이 딜은 재무적 매력보다 <b>전략적 포지셔닝으로 정당화되는 거래</b>로 읽는 것이 정확함. 한국 관점에서 더 중요한 것은 자금 출처 — <b>ABB Robotics 매각</b>이 실제로 진행 중이며, 글로벌 로봇 4강 구도가 바뀐다는 사실임.</details></div>
+</details>
+
+<details class="src">
+<summary>E. 지역별 수주·매출 + 세그먼트별 수요 코멘트</summary>
+<div class="tbl-wrap" style="margin-top:10px">
+<table class="wide">
+<thead><tr><th>지역</th><th>수주 Q2 26</th><th>수주 Q2 25</th><th>USD</th><th>comp</th><th>매출 Q2 26</th><th>매출 Q2 25</th><th>USD</th><th>comp</th></tr></thead>
+<tbody>
+<tr><td>Europe</td><td>3,360</td><td>2,903</td><td class="up">+16%</td><td class="up">+12%</td><td>2,994</td><td>2,793</td><td class="up">+7%</td><td class="up">+3%</td></tr>
+<tr class="hl"><td>The Americas</td><td>5,728</td><td>3,746</td><td class="up"><b>+53%</b></td><td class="up"><b>+52%</b></td><td>3,788</td><td>3,146</td><td class="up">+20%</td><td class="up">+19%</td></tr>
+<tr><td>Asia, ME &amp; Africa</td><td>2,954</td><td>2,605</td><td class="up">+13%</td><td class="up">+12%</td><td>2,693</td><td>2,356</td><td class="up">+14%</td><td class="up">+13%</td></tr>
+<tr class="total"><td>ABB 그룹</td><td>12,042</td><td>9,254</td><td class="up">+30%</td><td class="up">+28%</td><td>9,475</td><td>8,295</td><td class="up">+14%</td><td class="up">+12%</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:13px; margin-top:8px"><b>세그먼트별 수요(보도자료 원문 요지)</b> — <b>데이터센터</b>: 수주 성장이 "exceptional", 세 자릿수 · <b>유틸리티</b>: 전년 높은 기저로 성장 제한적이나 노후 자산 교체·전력 수요 증가로 투자 필요성은 견고 · <b>건물</b>: 미국·유럽 상업용 투자로 개선, <b>주거용은 광범위한 약세</b> · <b>기계 제작사</b>: 수주 급증했으나 <b>물량은 코로나 이전 수준에 머묾</b> · <b>운송</b>: 철도 강세 지속, <b>해양은 전년 초고수준 대비 감소</b>, 공항·터널 등 육상 인프라 전기 설비 업그레이드 수혜 · <b>오일&amp;가스</b>: 심리는 견조하나 타이밍 영향으로 수주 감소 · <b>원자력</b>: 고객 활동 증가 · <b>광산</b>: 설비투자 위축 환경에서 대체로 안정</p>
+<div class="interp"><span class="tag">🔎 의견</span> 미주 수주 +53%(미국 +62%)와 매출 +20%의 격차가 이 표의 핵심임. 수주가 매출의 3배 속도로 늘고 있다는 것은 <b>미국 백로그가 급격히 쌓이는 중</b>이라는 뜻이며, 2027년 미주 매출의 가시성이 매우 높음.<details class="more"><summary>근거 펼치기</summary>한국 전력기기 3사가 북미에서 경쟁하는 시장이 실제로 그만큼 커지고 있다는 <b>가장 강력한 교차 증거</b>임. 반면 <b>유럽 매출 comparable +3%</b>는 수주 +12%에 크게 못 미친다 — 유럽은 아직 수주가 매출로 전환되지 않은 초기 국면이며, ABB가 유럽 중전압에 $200M을 증설하는 이유이기도 함. 세그먼트 코멘트 중 주목할 것은 "기계 제작사 수주는 급증했으나 물량은 코로나 이전 수준" — 일반 산업 자동화 수요가 <b>바닥에서 반등했을 뿐 정상화되지 않았다</b>는 뜻으로, 화낙·야스카와의 로봇 부문 부진과 정확히 같은 그림임. <b>주거용 건물의 광범위한 약세</b>도 3사 모두 공통임.</details></div>
+</details>
+
+<details class="src">
+<summary>F. 재무상태·현금흐름·자사주 (보도자료 Balance sheet &amp; Cash flow)</summary>
+<div class="tbl-wrap" style="margin-top:10px">
+<table>
+<thead><tr><th>($M)</th><th>2026-06-30</th><th>2025-06-30</th><th>2025-12-31</th></tr></thead>
+<tbody>
+<tr><td>단기차입금·유동성장기차입</td><td>1,610</td><td>557</td><td>475</td></tr>
+<tr><td>장기차입금</td><td>6,567</td><td>8,249</td><td>7,829</td></tr>
+<tr><td>총차입금</td><td>8,177</td><td>8,806</td><td>8,304</td></tr>
+<tr><td>현금및현금성자산</td><td>3,867</td><td>3,266</td><td>4,640</td></tr>
+<tr><td>유가증권·단기투자</td><td>1,990</td><td>1,846</td><td>1,981</td></tr>
+<tr><td>현금+유가증권</td><td>5,857</td><td>5,112</td><td>6,621</td></tr>
+<tr class="hl"><td><b>순부채</b></td><td><b>2,320</b></td><td>3,694</td><td>1,683</td></tr>
+<tr><td>Net debt / EBITDA</td><td><b>0.3</b></td><td>0.6</td><td>0.3</td></tr>
+<tr><td>Net debt / Equity</td><td>0.14</td><td>0.25</td><td>0.10</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:13px; margin-top:8px"><b>무역순운전자본</b> $4,327M(전년 $4,646M에서 감소). 매출 대비 평균 <b>11.9%</b>(전년 13.8%) — 재고·매출채권 증가를 매입채무·고객선수금 증가가 더 크게 상쇄. <b>설비투자</b>: 계속영업 유형·무형자산 취득 $236M(전년 $202M), 그룹 합산 현금유출 $294M(전년 $224M). <b>자사주</b>: $2bn 한도 프로그램(2026-02-09 개시), Q2에 1,528,217주·약 <b>$147M</b> 매입. 분기말 자기주식 포함 총 발행주식 <b>1,823,154,373주</b>.</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>운전자본 11.9%</b>가 조용한 하이라이트임.<details class="more"><summary>근거 펼치기</summary>매출이 14% 늘고 백로그가 27% 늘어나는 국면에서 <b>운전자본 비율이 오히려 1.9%p 개선</b>됐다는 것은 실행력의 증거다 — 보통 고성장 국면에서는 재고·매출채권이 먼저 불어나 현금을 잡아먹는데, ABB는 <b>고객선수금(customer advances)</b>으로 이를 막았음. 데이터센터 프로젝트에서 <b>선수금을 받는 협상력</b>이 있다는 뜻이기도 함. 반면 순부채가 Q4 $1,683M → Q2 $2,320M으로 늘었고 단기차입금이 $475M → $1,610M으로 3배 이상 급증한 점은 기록해 둔다 — Rotork $5.5bn 인수를 앞둔 자금 포지셔닝일 가능성이 있으나 <b>회사가 그 관련성을 명시하지는 않았음</b>. Net debt/EBITDA 0.3배는 여전히 매우 낮아 CEO가 "추가 인수와 자사주 활용 여력이 있다"고 말한 근거가 됨.</details></div>
+</details>
+
+<details class="src">
+<summary>G. 분기 중 주요 이벤트 (보도자료 Events from the quarter)</summary>
+<div style="margin-top:10px; font-size:13.5px">
+<p><b>VoltaGrid 파트너십 확대</b>(CEO가 "the Power of ABB" 사례로 강조): Motion이 플라이휠 기술 기반 동기조상기(synchronous condenser)를 공급 — 계통에 <b>즉각적 관성(instant inertia)</b>을 제공해 "전기의 충격 흡수기"처럼 전압을 안정화. Automation은 <b>프리팹 e-House 유닛</b>(저압·중압 배전반, 가변주파수 컨버터, 전력 제어용 PLC)을 함께 공급. 이 시스템들은 VoltaGrid의 behind-the-meter 전력 솔루션 내 <b>핵심 안정화 자산</b>으로, <b>차세대 AI 칩이 요구하는 전압 안정성</b>을 가능하게 한다. Motion에 <b>약 $150M 대형 수주</b>로 계상.</p>
+<p><b>HiPerGuard 34.5kV 출시</b>: 중전압 UPS의 신버전. 데이터센터가 <b>전압 변환 없이 계통에 직결</b>될 수 있게 해 변환 에너지 손실과 인프라 복잡도를 줄인다. 마이크로그리드 대응 아키텍처로 <b>배터리 저장·가스터빈·재생에너지</b>를 유연하게 통합하고 계통 지원·피크 셰이빙 기능 제공.</p>
+<p><b>유럽 중전압 생산 증설</b>: 향후 <b>3년간 약 $200M</b>을 유럽 중전압 제조 역량에 투자 — 생산 캐파 확대, 차세대 배전 기술로의 전환 가속, 전력 인프라를 현대화하는 고객 공급 강화.</p>
+<p><b>고객 사례</b>: Rockwool — 에너지 진단 후 레거시 모터를 IE4/IE5 SynRM 모터 + ACS880 드라이브로 교체, 연간 <b>738MWh 전력 절감·CO₂ 142톤 회피</b>하며 고객의 투자회수 목표 충족. CoolCo — LNG 운반선 <b>9척의 추진 드라이브 현대화</b>로 전면 교체 대신 표적 업그레이드를 통해 운항 수명 <b>10년 이상 연장</b>, 신뢰성·가용성 개선과 함께 자재 사용·내재탄소 절감.</p>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> VoltaGrid 사례가 이번 분기 기술 스토리의 압권임. <b>"차세대 AI 칩이 요구하는 전압 안정성"</b>이라는 표현은 AI 데이터센터의 전력 문제가 <b>용량(GW)만이 아니라 품질(전압 안정성)</b>로 옮겨가고 있음을 보여줌.<details class="more"><summary>근거 펼치기</summary>GPU 부하는 순간적으로 급변하기 때문에 계통에 충격을 주고, 그래서 <b>동기조상기·플라이휠 같은 관성 공급 장치</b>가 필요해진다 — 이건 전통 전력계통 기술이 AI 시대에 재발견되는 국면임. 한국 밸류체인에서 <b>동기조상기·계통 안정화 설비</b>는 아직 테마로 부각되지 않았으나, ABB가 단일 수주 $150M을 잡았다는 사실은 <b>시장이 실재한다는 증거</b>임. HiPerGuard 34.5kV의 "변환 없이 계통 직결"도 같은 맥락 — 중전압 기술의 사양이 올라가고 있으며, ABB가 <b>중전압 UPS에서 점유율을 얻고 있다</b>고 밝힌 것과 이어짐. 다만 이 영역에서 한국 기업의 대응력은 이번 조사로 확인하지 못했음.</details></div>
+</details>
+
+<details class="src">
+<summary>H. Corporate and Other 상세 + E-mobility</summary>
+<div class="tbl-wrap" style="margin-top:10px">
+<table>
+<thead><tr><th>Operational EBITA ($M)</th><th>Q2 2026</th><th>Q2 2025</th></tr></thead>
+<tbody>
+<tr><td>E-mobility</td><td class="down">(18)</td><td class="down">(42)</td></tr>
+<tr><td>Stranded corporate costs</td><td class="down">(25)</td><td class="down">(33)</td></tr>
+<tr><td>본사비용·내부거래 제거·기타</td><td class="down">(84)</td><td class="down">(55)</td></tr>
+<tr class="total"><td>합계</td><td class="down">(127)</td><td class="down">(130)</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:13px; margin-top:8px"><b>기타 재무</b>: 순금융수익 <b>+$32M</b>(전년 +$35M). 법인세비용 <b>$416M</b>, 유효세율 <b>25.5%</b>.<br>
+<b>E-mobility 가이던스</b>(컨콜 A10): 손실이 Q1 대비 크게 축소. <b>연말 해당 분기 기준 손익분기</b> 목표는 유효하나, CFO가 명확히 정정하기를 <b>"연간으로는 약 $50M 손실 예상"</b>. <b>매각은 2027년 이벤트</b> — 제품 포트폴리오 업그레이드는 완료, 손익분기/흑자화 진행 중, 준비되면 최종 단계.</p>
+<div class="interp"><span class="tag">🔎 의견</span> E-mobility 손실이 -$42M → -$18M으로 57% 줄었다는 것은 실질적 개선임.<details class="more"><summary>근거 펼치기</summary>다만 CEO가 "연말 손익분기"라고 말한 것을 CFO가 즉석에서 "그건 해당 분기 기준이고 연간은 $50M 적자"라고 정정한 대목은 두 가지를 시사한다 — ①공시 정확성에 대한 CFO의 규율이 있다(긍정) ②CEO의 발언이 낙관 쪽으로 기울 수 있다(주의). 투자자는 경영진 발언 중 <b>CFO가 정정한 부분</b>을 기준으로 삼는 편이 안전함. 한편 본사비용이 -$55M → -$84M으로 53% 증가한 점은 설명 없이 지나갔는데, Rotork 등 M&amp;A 관련 비용이 포함됐을 가능성이 있으나 <b>회사가 밝히지 않아 확인 불가</b>임.</details></div>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — ABB Q2 2026 실제 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021','FY2022','FY2023','FY2024','FY2025','TTM\n(26.6)'];
+const QTRS=['Q3 21','Q4 21','Q1 22','Q2 22','Q3 22','Q4 22','Q1 23','Q2 23','Q3 23','Q4 23','Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'];
+
+/* ② 연간 ($M) */
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:360,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[28945,29446,32235,30583,33220,36344]},
+    {name:'영업이익',color:PAL[1],data:[5718,3337,4871,4735,6047,6532]},
+    {name:'순이익',color:PAL[4],data:[4546,2475,3745,3935,4734,5036]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[19.75,11.33,15.11,15.48,18.20,17.97]}]});
+
+/* ② 연간 마진 3종 */
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[32.71,32.98,34.79,39.24,41.06,40.15]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[19.75,11.33,15.11,15.48,18.20,17.97]},
+    {name:'순이익률',color:PAL[2],unit:'%',data:[16.34,8.96,11.94,12.18,13.99,13.97]}
+  ]});
+
+/* ③ 분기 20분기 ($M) */
+createToggleBarChart($('ch-quarter'),{labels:QTRS,legendId:'lg-quarter',h:360,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[7028,7567,6965,7251,7406,7824,7859,8163,7968,8245,7870,8239,8151,7996,7382,8295,9083,9052,8734,9475]},
+    {name:'영업이익',color:PAL[1],data:[852,2975,857,587,708,1185,1198,1298,1259,1116,1217,1376,1309,1094,1474,1466,1662,1505,1780,1585]},
+    {name:'순이익',color:PAL[4],data:[652,2640,604,379,360,1132,1036,906,882,921,905,1096,947,987,1102,1151,1208,1273,1324,1231]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[12.12,39.32,12.30,8.09,9.56,15.15,15.24,15.90,15.80,13.53,15.46,16.70,16.06,13.68,19.97,17.67,18.30,16.63,20.38,16.73]}]});
+
+/* ③ 분기 마진 3종 */
+createLineChart($('ch-quarter-mgn'),{labels:QTRS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[32.64,31.68,32.75,31.58,33.50,33.97,34.56,35.38,34.66,34.54,38.93,38.52,39.81,37.29,42.29,40.53,40.76,40.41,39.39,40.03]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[12.12,39.32,12.30,8.09,9.56,15.15,15.24,15.90,15.80,13.53,15.46,16.70,16.06,13.68,19.97,17.67,18.30,16.63,20.38,16.73]},
+    {name:'순이익률',color:PAL[2],unit:'%',data:[9.28,34.89,8.67,5.23,4.86,14.47,13.18,11.10,11.07,11.17,11.50,13.30,11.62,12.34,14.93,13.88,13.30,14.06,15.16,12.99]}
+  ]});
+
+/* ③ 분기 수주 + book-to-bill ($M) — 공시 확보 분기만 */
+const OQ=['Q2 2025','Q1 2026','Q2 2026'];
+createToggleBarChart($('ch-orders'),{labels:OQ,legendId:'lg-orders',h:340,unit:'$M',
+  series:[
+    {name:'수주액',color:PAL[3],data:[9254,11298,12042]},
+    {name:'매출액',color:PAL[0],data:[8295,8734,9475]}
+  ],
+  overlayLines:[{name:'book-to-bill',color:C.accent,unit:'배',data:[1.12,1.29,1.27]}]});
+
+/* ⑥ 가이던스: 최근 분기 매출 + Q3 2026 가이던스 환산 */
+createToggleBarChart($('ch-guide'),{labels:['Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026(E)'],legendId:'lg-guide',h:340,unit:'$M',
+  series:[
+    {name:'실적 매출',color:PAL[0],unit:'$M',data:[8295,9083,9052,8734,9475,null]},
+    {name:'Q3 가이던스(중간값 환산)',color:PAL[1],unit:'$M',data:[null,null,null,null,null,9900]}
+  ],
+  overlayLines:[{name:'Op.EBITA 마진',color:C.warn,unit:'%',data:[19.3,null,null,23.6,20.2,null]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='ABB_FY26Q2_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

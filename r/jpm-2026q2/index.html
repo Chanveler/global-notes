@@ -1,0 +1,1802 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  JP모건체이스 (JPM) 2026년 2분기 실적 리뷰 — 2026-07-14 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 「한국 주식시장에서 아주 복잡한 역학」이 주식 매출 +86%의 요인으로 실명 거명됨
+  · 「AI 의 궁극적 수혜자는 고객」 — 마진으로 남지 않는다는 다이먼의 규정
+  · 토큰 비용을 비용 항목으로 처음 다뤘음 — 「상반기 사소, 하반기 뜻있게 가속」
+  · 설비투자 실측 — 세계 $4조/년 중 AI 가 「지난해 $4,000억 → 올해 $7,000억 → 내년 $1조 초과」
+  · 데이터센터 대출 심사에서 「그건 안 하겠다」며 거른 거래가 있었음
+  · 주식 +86% · IB 수수료 +30% · CIB 매출 +27% · AWM 순유입 $500억
+  · ⚠ 「최고에 가까워지고 있다. 얼마나 오래갈지 모를 뿐」(다이먼)
+  · ⚠ 집계 순이익($207.5억)이 회사 발표($169억)와 다름 — 주요 항목 처리 차이로 보임
+════════════════════ -->
+<title>JP모건체이스 (JPM) 2026년 2분기 실적 리뷰</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">JP모건체이스</span>
+  <span class="tb-code">JPM · 뉴욕</span>
+  <span class="tb-price">순이익 $169억</span>
+  <span class="tb-chg">매출 +15%</span>
+  <span class="tb-badge">ROTCE 23%</span>
+  <span class="tb-date">2026년 <b>2분기</b> · <b>12월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-mix">매출 믹스·부문</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>JP모건체이스 (JPM) 2026년 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+은행 — 「한국 주식시장에서 아주 복잡한 역학이 있었습니다」(주식 매출 +86%의 요인),
+「인공지능의 궁극적 수혜자는 이 경우 저희 고객이 될 것입니다」 |
+실적 이벤트 리포트 | 2026년 <b>2분기</b> · <b>12월 결산</b> · 콜 <b>2026-07-14</b> |
+회계 <b>미국 회계기준</b> · 통화 <b>USD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 최고에 가까운 분기 · 지속성은 미지수</span>
+    <span class="badge b-green">주식 +86%</span>
+    <span class="badge b-green">ROTCE 23%</span>
+    <span class="badge b-amber">비용 +15%</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적 (FY26Q2 · 2026년 4~6월 · 미국 회계기준)</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li>순이익 $169억 · 주당순이익 $6.14 · 유형자기자본이익률 23%
+            (주요 항목 포함) · <b>주요 항목 제외 매출 +15%</b></li>
+        <li><b>상업·투자은행 매출 $249억 +27%</b> —
+            투자은행 수수료 +30%(전 상품 두 자릿수, 주식 인수 특히 강함) ·
+            <b>채권 +6%</b> · <b>주식 +86%</b>(「대단히 강한 분기」) ·
+            <b>부문 순이익 $97억</b></li>
+        <li>소비자·커뮤니티뱅킹 순이익 $53억 · 매출 $203억 +8% —
+            <b>순신규 당좌계좌 50만 계좌 초과</b> · <b>고객 투자자산 +21%</b> ·
+            <b>평균 예금 전년 +3%</b></li>
+        <li>자산·자산관리 순이익 $20억 · 매출 $69억 +19% · 세전 마진 38% —
+            <b>장기 순유입 $500억</b> · <b>운용자산 $5.1조 +18%</b> ·
+            <b>고객 자산 $7.7조 +19%</b></li>
+        <li>⚠ <b>비용 $273억 +15%</b> — 물량·매출 관련 비용과 <b>프런트오피스 채용·인건비 상승</b>.
+            <b>신용비용 $25억</b>(순대손상각 $24억, 순충당금 적립 $1.49억)</li>
+        <li><b>표준방식 보통주자본비율 14.1%</b>(직전 분기 −20bp) ·
+            <b>표준방식 위험가중자산 약 +$1,030억</b>(시장 부문 금융 확대와 전통 대출 성장) ·
+            <b>분기 배당 주당 $1.65로 인상</b>(3분기부터)</li>
+        <li><b>연간 전망 상향</b> — <b>시장 제외 순이자수익 약 $965억</b>(기존 $950억) ·
+            <b>총 순이자수익 약 $1,055억</b> · ⚠ <b>조정 비용 약 $1,075억(+$25억 상향)</b> ·
+            <b>카드 순대손상각률 약 3.2%</b>(예상보다 나은 소비자 신용)</li>
+        <li><b>비용 상향의 60%는 이미 발생한 실적 연동분</b> —
+            「상반기에 자본시장 복합체가 당시 기대를 65억 달러 웃돌았습니다.
+            저희는 상반기에 그것에 딸린 추가 비용 15억 달러를 계상했습니다」</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>한국 주식시장이 실명으로 거명됐음</b> —
+            주식 매출 +86%의 예외 요인을 묻자
+            「주요 기업공개가 몇 건 있었습니다. 주요 지수 재조정이 있었습니다.
+            한국 주식시장에서 아주 복잡한 역학이 있었습니다. 아시아에서 활동이
+            많았습니다」.
+            세계 최대 은행이 분기 실적의 세 손가락 안에 한국 증시를 꼽았음.
+            ⚠ 다만 「되풀이되리라고 상상하기가 조금 어렵습니다」 라고 덧붙였음</li>
+        <li>「인공지능의 이득은 회사가 아니라 고객에게 간다」고 못 박았음 —
+            「인공지능의 궁극적 수혜자는 이 경우 저희 고객이 될 것입니다 …
+            아, 이것이 우리 마진을 올릴 테니 우리가 그것을 지키겠다라고 말할 수는 없습니다.
+            그것이 사실이라면 지난 20년의 전산화 때문에 저희 마진은 오늘 80%일 것입니다」.
+            <b>다만 실행은 이미 진행 중임</b> —
+            「거의 1,000개 사용 사례 … 정말 중요한 것은 50개 정도」 ·
+            「일자리를 30%나 40% 줄인 개별 영역이 있었고, 그 사람 대부분에게 다른 자리를
+            제안했습니다」</li>
+        <li><b>토큰 비용을 비용 항목으로 처음 다뤘음</b> —
+            「상반기에는 사소한 숫자입니다. 하반기에는 그 숫자가 뜻있게 빨라질
+            것으로 봅니다. 그래도 연간 기여는 여전히 사소하고」 ·
+            「프런티어 연구소의 말을 들으면 지수적 증가와 사용의 가속을 이야기하는데,
+            그것이 그들 매출을 이끌고 있고 누군가는 그 청구서를 내고 있습니다」.
+            <b>대응은 모형 선택임</b> —
+            「애널리스트 보고서를 요약하는 데 최신 최첨단의 엄청나게 비싼 모형이 정말
+            필요하지 않습니다 … 알맞은 목적에 알맞은 모형을 쓰고, 적절한 곳에서는 공개
+            소스에 대해 똑똑하게」</li>
+        <li>세계 설비투자에서 인공지능 비중을 숫자로 제시했음(다이먼) —
+            「설비투자가 한 해 약 4조 달러이고 인공지능은 지난해 4,000억 달러에서
+            올해 7,000억 달러로 갔습니다 … 내년에는 1조 달러를 조금 넘고 비인공지능
+            설비투자는 조금 줄 수 있습니다」.
+            ⚠ 「같은 사람들이 같은 일을 하고 있어서 가려내기 어렵습니다」</li>
+        <li>데이터센터 대출 심사를 업계 온도계로 지목했고, 거절한 거래가 있었음 —
+            「데이터센터 인수 심사 영역이 사람들이 무엇을 하고 있는지의 지표로 저에게
+            와닿습니다 … 핵심 질문은 전력 공급이 어떻게 되는가, 임차인이 어떻게 되는가입니다 …
+            몇몇 거래가 들어왔을 때 저희는 그저 그건 안 하겠다였습니다」.
+            ⚠ 「데이터센터를 짓는 것이 신생 성격의 주체일 때 그 공간에서 관계 대출
+            요소가 아이러니하게 일어나고 있습니다」</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~FY2025 · 12개월 이동)</h2>
+<p class="sub">12월 결산 · 단위 $백만 · 집계 기준 · 은행이므로 매출총이익 개념을 쓰지 않음</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">100,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="99.19999999999999" y="117.97872000000001" width="42" height="178.02128" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="120.19999999999999" y="112.97872000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">130,898</text><rect x="145.2" y="232.75592" width="42" height="63.24408" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="166.2" y="227.75592" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">46,503</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="257.6" y="129.66384" width="42" height="166.33616" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="278.6" y="124.66384" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">122,306</text><rect x="303.6" y="247.18688" width="42" height="48.81312" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="324.6" y="242.18688" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">35,892</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="416" y="97.88879999999997" width="42" height="198.11120000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="92.88879999999997" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">145,670</text><rect x="462" y="231.0464" width="42" height="64.9536" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="226.0464" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">47,760</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="574.4000000000001" y="69.18599999999998" width="42" height="226.81400000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="595.4000000000001" y="64.18599999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">166,775</text><rect x="620.4000000000001" y="218.65952" width="42" height="77.34048000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="641.4000000000001" y="213.65952" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">56,868</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="732.8000000000001" y="67.2004" width="42" height="228.7996" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="753.8000000000001" y="62.2004" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">168,235</text><rect x="778.8000000000001" y="220.27384" width="42" height="75.72616" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="799.8000000000001" y="215.27384" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">55,681</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,54.60000000000002 301.6,96.75999999999999 460,72.96000000000001 618.4000000000001,64.12 776.8000000000001,70.91999999999999" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="54.60000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="96.75999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="72.96000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="64.12" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="70.91999999999999" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>순이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>순이익률</label></div>
+<p class="cap">막대는 매출·순이익, 선은 순이익률(우축)</p>
+
+<h3>주당순이익 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><text x="10" y="16" font-size="11" fill="#b9c2d0">$</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><polyline points="66,137.216 262,162.50400000000002 458,130.488 654,103.26666666666668 850,101.17866666666666" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="137.216" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="162.50400000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="130.488" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="103.26666666666668" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="101.17866666666666" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>EPS</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>130,898</td><td class="dn">122,306</td><td class="up">145,670</td><td class="up">166,775</td><td class="hl up"><b>168,235</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>46,503</td><td class="dn">35,892</td><td class="up">47,760</td><td class="up">56,868</td><td class="hl dn"><b>55,681</b></td></tr>
+<tr><td>순이익률 (%)</td><td>35.5</td><td class="dn">29.3</td><td class="up">32.8</td><td class="up">34.1</td><td class="hl dn"><b>33.1</b></td></tr>
+<tr><td>EPS ($)</td><td>15.36</td><td class="dn">12.09</td><td class="up">16.23</td><td class="up">19.75</td><td class="hl up"><b>20.02</b></td></tr>
+<tr><td>12개월 이동 매출 ($백만)</td><td colspan="4" class="rel">—</td><td class="hl up"><b>186,328</b></td></tr>
+<tr><td>12개월 이동 순이익 ($백만)</td><td colspan="4" class="rel">—</td><td class="hl up"><b>63,634</b></td></tr>
+<tr><td>12개월 이동 EPS ($)</td><td colspan="4" class="rel">—</td><td class="hl up"><b>23.30</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 12개월 이동 기준으로 매출이 $1,863억, 순이익이 $636억임 —
+  FY2025 대비 매출 +10.8%, 순이익 +14.3%.
+  2026년 상반기의 자본시장 초과 달성이 그대로 12개월 이동에 실렸음.</div>
+<p class="note">⚠ 은행이므로 매출총이익 개념을 쓰지 않으며, 표는 집계 기준임.
+  ⚠ 회사가 강조하는 잣대는 유형자기자본이익률(이번 분기 23%)이며 손익 비율이 아님.
+  다이먼이 「목표는 17% 회수로 자본을 배치하는 것」 이라고 밝혔음 —
+  즉 23%는 목표가 아니라 지금이 좋은 국면이라는 뜻임.
+  <b>출처</b>: stockanalysis 집계(2차 자료).</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이</h2>
+<p class="sub">단위 $백만 · 26.2Q 는 2026년 4~6월 · 집계 기준</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="99.19999999999999" y="105.3144" width="42" height="190.6856" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="120.19999999999999" y="100.3144" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42,063</text><rect x="145.2" y="229.67733333333334" width="42" height="66.32266666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="166.2" y="224.67733333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,630</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="257.6" y="100.95786666666669" width="42" height="195.0421333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="278.6" y="95.95786666666669" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,024</text><rect x="303.6" y="232.3384" width="42" height="63.66159999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="324.6" y="227.3384" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,043</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="416" y="109.48506666666668" width="42" height="186.51493333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="104.48506666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">41,143</text><rect x="462" y="238.472" width="42" height="57.52799999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="233.472" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,690</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="574.4000000000001" y="81.44186666666664" width="42" height="214.55813333333336" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="595.4000000000001" y="76.44186666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">47,329</text><rect x="620.4000000000001" y="222.79573333333332" width="42" height="73.20426666666668" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="641.4000000000001" y="217.79573333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">16,148</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="732.8000000000001" y="47.428266666666644" width="42" height="248.57173333333336" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="753.8000000000001" y="42.428266666666644" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">54,832</text><rect x="778.8000000000001" y="201.92426666666665" width="42" height="94.07573333333335" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="799.8000000000001" y="196.92426666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">20,752</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,59.36000000000004 301.6,74.32 460,86.56 618.4000000000001,64.12 776.8000000000001,38.960000000000036" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="59.36000000000004" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="74.32" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="86.56" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="64.12" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="38.960000000000036" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>순이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>순이익률</label></div>
+<p class="cap">막대는 매출·순이익, 선은 순이익률(우축)</p>
+
+<h3>주당순이익 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">2</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">4</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">6</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">8</text><text x="10" y="16" font-size="11" fill="#b9c2d0">$</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><polyline points="66,104.03999999999999 262,108.97 458,121.72999999999999 654,83.73999999999998 850,32.69999999999999" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="104.03999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="108.97" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="121.72999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="83.73999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="32.69999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>EPS</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.2Q</th><th>25.3Q</th><th>25.4Q</th><th>26.1Q</th><th>26.2Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>42,063</td><td class="up">43,024</td><td class="dn">41,143</td><td class="up">47,329</td><td class="hl up"><b>54,832</b></td></tr>
+<tr><td>순이익 ($백만) ⚠</td><td>14,630</td><td class="dn">14,043</td><td class="dn">12,690</td><td class="up">16,148</td><td class="hl up"><b>20,752</b></td></tr>
+<tr><td>순이익률 (%)</td><td>34.8</td><td class="dn">32.6</td><td class="dn">30.8</td><td class="up">34.1</td><td class="hl up"><b>37.8</b></td></tr>
+<tr><td>EPS ($) ⚠</td><td>5.24</td><td class="dn">5.07</td><td class="dn">4.63</td><td class="up">5.94</td><td class="hl up"><b>7.70</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 집계 기준 분기 매출이 $421억 → $548억으로 +30% 늘었음 —
+  회사가 밝힌 주요 항목 제외 +15%의 두 배임.
+  차이가 주요 항목이며, 회사 발표 순이익($169억)과 집계($207.5억)의 차이도 같은 이유로 보임.</div>
+<p class="note">⚠ 집계 순이익 $207.5억·주당순이익 $7.70이 회사 발표 $169억·$6.14와 다름 —
+  「주요 항목」의 처리 차이로 보이나 콜에서 그 내용을 설명하지 않았음 — 「확인 불가」.
+  본문의 부문별·전망 수치는 회사 발표를 그대로 씀.
+  ⚠ 부문 매출 합계(CCB $203억 + CIB $249억 + AWM $69억 + 코퍼레이트 $60억 = $581억)도
+  집계 매출($548억)과 다름 — <b>부문 간 조정과 관리회계 기준 차이로 보임</b>.</p>
+
+<h3>자본·주주환원</h3>
+<ul class="blt">
+<li><b>표준방식 보통주자본비율 14.1%</b>(직전 분기 −20bp) —
+  「순이익보다 위험가중자산 증가와 자본 배분이 더 컸기 때문」</li>
+<li><b>표준방식 위험가중자산 약 +$1,030억</b> —
+  「주로 시장 사업 전반의 금융 확대와 전통 대출 성장이 이끌었습니다」</li>
+<li><b>분기 배당 주당 $1.65로 인상</b>(3분기부터) · <b>상업·투자은행에 자본 배분 확대</b></li>
+<li><b>초과 자본을 「배치하겠다」고 밝혔음</b> —
+  「저희는 여전히 그 숫자를 대략 400억 달러 정도로 봅니다. 이제 시간이 가면서 실제로
+  그것을 배치하게 될 것으로 봅니다 … 세계 기반 시설, 세계의 재무장, 진행 중인 무역의
+  재구성, 정부의 엄청난 필요를 말하는 것입니다」</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<!-- ══════════ 🧩 매출 믹스 & 부문 전망 ══════════ -->
+<section id="s-mix">
+<div class="card">
+<h2>🧩 매출 믹스 &amp; 부문 전망</h2>
+<p class="sub">③ 에 있던 부문 표를 ASML 골격의 🧩 자리로 옮겼음 — 회사 발표 기준, 단위 $백만. 자본·주주환원은 매출 믹스가 아니므로 ③ 에 남겼음.</p>
+
+<h3>부문별 · 회사 발표 기준</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>부문</th><th>매출</th><th>전년</th><th>순이익</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>상업·투자은행</td><td><b>$249억</b></td><td class="up"><b>+27%</b></td><td><b>$97억</b></td>
+  <td class="rel"><b>투자은행 수수료 +30%</b>(전 상품 두 자릿수, 주식 인수 특히 강함) ·
+    <b>채권 +6% · 주식 +86%</b>.
+    「파이프라인이 여전히 꽤 튼튼하고 현재 활동 수준이 오히려 더 많은 활동을
+    부르는 것으로 보입니다」</td></tr>
+<tr class="hl"><td>소비자·커뮤니티</td><td><b>$203억</b></td><td class="up"><b>+8%</b></td><td><b>$53억</b></td>
+  <td class="rel"><b>카드 순이자수익 증가(회전 잔액)</b> · <b>순신규 당좌계좌 50만 초과</b> ·
+    <b>고객 투자자산 +21%</b> · <b>6월 사파이어 프리퍼드 새 단장</b></td></tr>
+<tr class="hl"><td>자산·자산관리</td><td><b>$69억</b></td><td class="up"><b>+19%</b></td><td><b>$20억</b></td>
+  <td class="rel"><b>세전 마진 38%</b> · <b>장기 순유입 $500억</b> ·
+    운용자산 $5.1조(+18%) · 고객 자산 $7.7조(+19%)</td></tr>
+<tr><td>코퍼레이트</td><td><b>$60억</b></td><td class="rel">—</td><td><b>$42억</b></td>
+  <td class="rel">⚠ <b>「주요 항목」이 여기에 들어 있음</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이번 분기 초과분의 원천은 주식 +86% 하나임.
+  회사도 「그 특정한 일의 조합은 되풀이되리라고 상상하기가 조금 어렵습니다」 라고
+  스스로 단서를 달았음.</div>
+</div>
+</section>
+
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 · 주요 코멘트 + 주요 Q&amp;A</h2>
+<p class="sub">2026-07-14 · 제이미 다이먼 회장 겸 최고경영자 · 제러미 바넘 최고재무책임자 ·
+애널리스트 10명 (질의응답 전 문항과 축어 전문은 부록)</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언 핵심)</h3>
+<h3>한국 주식시장 언급 · 주식 +86%의 요인</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>원문</td>
+  <td class="rel">「주요 기업공개가 몇 건 있었습니다. 주요 지수 재조정이 있었습니다.
+    한국 주식시장에서 아주 복잡한 역학이 있었습니다. 아시아에서 활동이 많았습니다.
+    전반적인 환경이 아주 여러 면에서 역동적이고 흥미로웠습니다. 고객이 대단히 활발했습니다」.
+    세계 최대 은행이 분기 주식 매출 +86%의 요인을 넷으로 꼽으면서 한국을 세 번째로 들었음</td></tr>
+<tr class="hl"><td>⚠ 단서</td>
+  <td class="rel">⚠ 「당연히 그것이 되풀이될 수도 있습니다. 저는 그저 통계적으로 그
+    특정한 효과의 조합이 다시 나타나기는 어려워 보인다고 봅니다」.
+    다이먼도 「뉴욕증권거래소와 시카고상업거래소의 물량, 헤지펀드를 통한 물량으로
+    이 대부분을 날마다 보실 수 있습니다. 비밀이 아닙니다. 신용거래 대출도요」 라고 덧붙였음</td></tr>
+<tr><td>성격</td>
+  <td class="rel">「자금 흐름이 강했고 파생과 현물 모두에서 거래가 유리했으며,
+    프라임은 늘어난 고객 활동과 잔액의 덕을 봤습니다」.
+    즉 방향성 베팅이 아니라 중개·자금 공급에서 나온 매출임</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 발언은 국내 증시의 2026년 2분기 거래 폭발을
+  세계 최대 딜러의 손익에서 되짚어 확인해 주는 것임.
+  다만 회사가 「되풀이되기 어렵다」고 봤으므로, 국내 증권사 실적을 볼 때도 분기 성격으로
+  읽어야 함.</div>
+
+<h3>인공지능 · 「이득은 고객에게 간다」</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>이득의 귀속</td>
+  <td class="rel">「어느 정도는 남보다 앞설 수 있겠지만 늘 벌어지는 일은 이득이 이
+    경우 JP모건이 아니라 고객에게 돌아간다는 것입니다. 다른 사람도 같은 일을 하고 있고,
+    짐작건대 그것이 더 낮은 비용과 더 낮은 오류율로 이어지기 때문입니다」 ·
+    「아, 당신 자기자본이익률이 50%로 가서 거기 머물 것이라고 말할 수는 없습니다 …
+    50년이나 60년 뒤에는 아마 미국 국내총생산의 100%가 될 것입니다」</td></tr>
+<tr class="hl"><td>실행 현황</td>
+  <td class="rel">「오늘 거의 1,000개 사용 사례가 있다고 보며, 정말 중요한 것은 위험과
+    사기, 마케팅, 헤징, 발굴, 기록, 아이디어 생성, 문서 읽기에 걸친 50개 정도」 ·
+    「일자리를 30%나 40% 줄인 개별 영역이 있었고, 그 사람 대부분에게 다른 자리를
+    제안했습니다」</td></tr>
+<tr class="hl"><td>토큰 비용</td>
+  <td class="rel">「상반기에는 사소한 숫자입니다. 하반기에는 그 숫자가 뜻있게
+    빨라질 것으로 봅니다. 그래도 연간 기여는 여전히 사소하고 … 현재 전망 수정에 뜻있는
+    축이 결코 아닙니다」 ·
+    「프런티어 연구소의 말을 들으면 지수적 증가와 사용의 가속을 이야기하는데,
+    그것이 그들 매출을 이끌고 있고 누군가는 그 청구서를 내고 있습니다. 어떤 뜻에서 저희는
+    경제 전체의 대표 같은 것이어서 최첨단 채택과 사용에서 조금 뒤처져 있고 저희 회사의
+    성격상 그래야 합니다」</td></tr>
+<tr><td>모형 선택 전략</td>
+  <td class="rel">「애널리스트 보고서를 요약하는 데 최신 최첨단의 엄청나게 비싼 모형이
+    정말 필요하지 않습니다 … 생각은 알맞은 목적에 알맞은 모형을 쓰고, 적절한 곳에서는
+    공개 소스에 대해 똑똑하게 굴며, 끝내 값어치를 얻도록 하는 것입니다」.
+    SAP(07-23)의 「어떤 프런티어 모형에도 묶이지 않는다」와 같은 결론임</td></tr>
+<tr><td>⚠ 확산의 대칭성</td>
+  <td class="rel">⚠ 「시간이 가면 이것이 파이서브와 FIS, 다른 핀테크 회사를 통해 더
+    작은 경쟁사에도 제공될 것」 —
+    <b>규모의 이점이 영구적이지 않다는 진단임</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 라운드에서 인공지능의 이익 귀속을 가장 회의적으로
+  규정한 발언임.
+  세일즈포스·SAP 가 「가격을 다시 놓겠다」고 한 것과 정반대이며,
+  파는 쪽과 쓰는 쪽의 시각 차이를 그대로 보여 줌.</div>
+
+<h3>설비투자와 데이터센터 대출</h3>
+<ul class="blt">
+<li><b>세계 설비투자 실측</b>(다이먼) —
+  「설비투자가 한 해 약 4조 달러이고 인공지능은 지난해 4,000억 달러에서 올해
+  7,000억 달러로 갔습니다. 사람들이 예상하고 저희 팀도 그렇게 보는데, 내년에는 1조 달러를
+  조금 넘고 비인공지능 설비투자는 조금 줄 수 있습니다」.
+  ⚠ 「같은 사람들이 같은 일을 하고 있어서 가려내기 어렵습니다」</li>
+<li><b>「인공지능 아닌 설비투자」의 구분이 흐려짐</b> —
+  「데이터센터 이야기가 결국 배관공과 전기 기술자 수요를 많이 만든다는 것과 같습니다.
+  조금 뻔하지 않은 곳에서도 나타나게 되고, 겉으로 인공지능과 관련 없어 보이는 어떤 대출
+  성장이나 설비투자도 여전히 인공지능일 수 있고 아닐 수도 있습니다」</li>
+<li><b>데이터센터 대출을 업계 온도계로 지목했음</b> —
+  「데이터센터 인수 심사 영역이 사람들이 무엇을 하고 있는지의 지표로 저에게
+  와닿습니다 … 핵심 질문은 전력 공급이 어떻게 되는가, 임차인이 어떻게 되는가입니다 …
+  저희는 그런 위험 전반에서 무엇을 할 뜻이 있고 무엇을 하지 않을지 다스리는 꽤 정밀한 틀이
+  있습니다. 몇몇 거래가 들어왔을 때 저희는 그저 그건 안 하겠다였습니다」.
+  ⚠ 「데이터센터를 짓는 것이 신생 성격의 주체일 때 그 공간에서 관계 대출 요소가
+  아이러니하게 일어나고 있습니다」</li>
+<li><b>대출이 예금을 만든다</b> —
+  「일부는 대출 환경이기도 하며 특히 금융기관 영역과 데이터센터 관련이 많습니다 …
+  대출이 예금을 만드는 역학이 조금 있고, 그것이 도매에 유난히 나타납니다」</li>
+<li>⚠ <b>인수 심사 기준의 가벼운 악화를 인정했음</b>(다이먼) —
+  「매출 성장 가정, 비용의 되더하기, 현물 대신 이자를 얹는 방식이 늘어난 것 …
+  약해진 약정, 만기 연장 위험을 더 지는 곳 … 그 스펙트럼에 걸쳐 조금씩 약해진 것이
+  보입니다」 ·
+  「신용 주기가 올 텐데 그때 모두가 어떻게 버티느냐입니다. 실적이 종 모양으로
+  나오지는 않을 것 … 몇몇 아웃라이어가 있을 것」</li>
+</ul>
+
+<h3>소비자와 예금 · 「K자 서사를 뒷받침할 것이 많지 않다」</h3>
+<ul class="blt">
+<li>「연체는 예상보다 조금 낮습니다. 그것도 신용점수 구간 전반에서 대체로 나은
+  실적입니다. 최근 연준에서 나온 경제 이질성 자료도 K자 서사를 크게 뒷받침하지 않는다고
+  봅니다」.
+  연간 카드 순대손상각률 전망을 약 3.2%로 낮췄음</li>
+<li>「소비자 신용 실적에 관한 한 그것은 노동시장에 달렸습니다 … 놀랄 만큼 회복력이
+  있었습니다」.
+  ⚠ 다만 「실질 임금 성장이 마이너스인 소비자 집단 … 그것은 아마 지켜볼 영역」</li>
+<li>금리가 더 오르면 예금 비용이 비선형으로 튈 수 있다고 밝혔음 —
+  「음의 볼록성 … 이번 금리 주기 초에 물으셨다면 지금쯤 그 효과를 겪고 있을 것이라고
+  했을 텐데, 그렇지 않습니다 … 상식적으로 보면 어느 시점에 그것이 나타난다고 믿어야
+  합니다」 ·
+  「7% 금리 환경이 훌륭하다고 스스로를 설득할 수 있습니다. 예금 조직을 지키려고
+  사실상 대규모로 다시 사들여야 한다면 그것은 사실이 아닐 것입니다」</li>
+</ul>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전 문항)</h3>
+
+<div class="qa"><div class="q">Q1. (켄 어스딘 · 오토노머스) <b>경영진 변화</b> 와 공동 사장 승진, 최고경영자 임기에 뜻하는 바는.</div>
+<div class="a">(제이미 다이먼) 「이사회는 공동 사장 두 명을 두기로 결정했고 … 시간표나 다른
+  것이 바뀌지는 않았습니다 … 그는 그 계획을 알고 나서 여기 남기보다 은퇴하겠다고
+  결정했습니다. 수수께끼는 없습니다」.</div></div>
+
+<div class="qa"><div class="q">Q1-1. (켄 어스딘) 투자은행·시장의 <b>지속 가능성</b> 을 어떻게 판단하는지, 위험 선호는.</div>
+<div class="a">(제러미 바넘) <b>투자은행</b> — 「역사적 기준으로 괜찮았습니다만 최고점 수준은
+  아니었습니다 … 얼마간 앞당김이 있었고 대형 거래가 뜻있게 기여한 것도 분명합니다.
+  동시에 파이프라인이 실제로 꽤 튼튼하고 … 이번 분기 활동의 유명한 성격 자체가 더
+  많은 활동을 낳고 있는 것처럼 느껴집니다」.
+  <b>주식</b> — 「이번 분기 주식에서 벌어진 그 특정한 일의 조합은 되풀이되리라고
+  상상하기가 조금 어렵습니다」.
+  「시장은 분명히 대단히 위험을 지고 있고 저희는 그것을 받는 쪽입니다」.</div></div>
+
+<div class="qa"><div class="q">Q2. (크리스 매그래티 · KBW) <b>예금 성장</b> 과 소매 시장점유율 15% 목표를 향한 진전은.</div>
+<div class="a">(제러미 바넘) 「도매 예금 성장이 이번 분기에 실제로 꽤 강했고 상반기 내내
+  그랬습니다 … 일부는 대출 환경이기도 하며 특히 금융기관 영역과 데이터센터 관련이
+  많습니다 … 대출이 예금을 만드는 역학」 ·
+  「순신규 당좌계좌 성장과 수익률을 좇는 자금 이동의 균형 … 금리 환경이 조금
+  더 매파적이라는 점에서 … 여전히 요인이고 아마 조금 위험」 ·
+  「15%는 그 결과일 것이라는 시각이며 여전히 좋게 느낍니다」.</div></div>
+
+<div class="qa"><div class="q">Q2-1. (크리스 매그래티) 지점 구축·인공지능 투자·은행원 채용의 <b>회수</b> 와 투자 주기의 위치는.</div>
+<div class="a">(제이미 다이먼) 「여러 해 동안 해 온 것의 완전한 연장이라고 말하겠습니다.
+  어떤 변화도 기대하지 마십시오」.
+  (제러미 바넘) 「이 조직의 힘이 커서 미래에 공격적으로 투자하면서도 남다른 현재
+  회수를 낼 수 있다는 것입니다 … 이런 수준의 회수를 내고 있을 때는 정말 모든 실린더가
+  돌고 있는 것입니다」.</div></div>
+
+<div class="qa"><div class="q">Q3. (존 맥도널드 · 트루이스트) <b>시장 제외 순이자수익 상향</b> 의 축과 하반기 흐름, 마감 수준은.</div>
+<div class="a">(제러미 바넘) 「가장 큰 단일 요인은 도매와 소비자 양쪽의 예금 잔액입니다.
+  전체 규모도 그렇고 그 안에서 마진이 조금 더 높은 쪽으로의 구성 변화도 … 대부분은
+  잔액 전체입니다」 ·
+  「소비자 예금 금리 반응이 모형보다 나았기 때문이며 그 차이는 아마 단기 쪽에
+  유난히 몰려 있습니다」.</div></div>
+
+<div class="qa"><div class="q">Q3-1. (존 맥도널드) 금리 전망이 높은데 <b>시장 순이자수익 안내도 높은</b> 이유는.</div>
+<div class="a">(제러미 바넘) 「차이는 재무상태표 구성 변화입니다. 곧 하반기에 재무상태표에
+  이자를 받지 않는 자산이 더 적을 것으로 보는 것 … 이 금리 수준에서는 그런 자산의 한
+  단위가 숫자를 꽤 크게 움직입니다」 ·
+  「상업·투자은행에 배분한 자본을 늘렸습니다 … 그 순이자수익이 시장을 뺀 순이자수익에서
+  시장 순이자수익으로 옮겨 갑니다 … 아마 1억 5,000만 달러 정도」.</div></div>
+
+<div class="qa"><div class="q">Q4. (에리카 나자리안 · UBS) <b>승계</b> — 새 지도자에게서 찾는 특성과 남은 임기는.</div>
+<div class="a">(제이미 다이먼) 「관리를 잘해야 하고, 사람을 잘 다뤄야 하고, 분석적이어야 하고,
+  세부에 밝아야 하고, 문화를 나르는 사람이어야 하고 … 운영센터에 걸어 들어갈 수도 있고
+  최고경영자나 총리와도 함께할 수 있어야 합니다」 ·
+  「투자은행이나 거래, 큰 최고경영자에게만 기울지 않고 회사 전체에 걸쳐 … 세계에
+  30만 명의 직원 … 지점에 5만 명 … 운영센터와 콜센터에 15만 명」 ·
+  ⚠ 「지난번에 말한 것과 똑같습니다 … 몇 해 … 온전히 이사회에 달렸지 제게 달린 것이
+  아닙니다」.</div></div>
+
+<div class="qa"><div class="q">Q5. (짐 미첼 · 시포트 글로벌) 인공지능·기술의 이득으로 <b>비용 증가가 느려지고 영업 지렛대</b> 가 나올 시기가 있는지.</div>
+<div class="a">(제이미 다이먼) 「어떻게든 영원히 영업 지렛대를 키울 수 있다는 생각은 미친
+  생각입니다 … 20년 전을 돌아보면 은행이 무너진 이유의 한 부분이 그것이라고 봅니다」 ·
+  「2027년이나 2028년에 성장이 느려지는 것을 실제로 보실 수도 있다고 봅니다」 ·
+  「인공지능의 궁극적 수혜자는 이 경우 저희 고객이 될 것입니다 … 그것이 사실이라면
+  지난 20년의 전산화 때문에 저희 마진은 오늘 80%일 것입니다」.</div></div>
+
+<div class="qa"><div class="q">Q5-1. (짐 미첼) <b>규제 제안</b> 의 조정 가능성에 갱신이 있는지.</div>
+<div class="a">(제이미 다이먼) <b>네 가지를 짚었음</b> —
+  ① <b>운영위험자본의 이중 계산 제거</b>, ② <b>시장위험자본의 이중 계산 제거</b>
+  (「저희는 시장위험자본이 800억 달러 이상인데, 저희가 겪은 가장 큰 분기 손실은
+  14억 달러였습니다」), ③ 세계적 시스템 중요 은행 가산을 2015년 기준으로 조정,
+  ④ <b>단기 도매 조달 처리를 공정하게</b> ·
+  「자본을 더 들고 있어야 한다고 본다면 10% 더 들라고 요구하면 되고 기꺼이
+  그렇게 하겠습니다. 이 숫자를 거짓되게 만드는 것이 기쁘지 않을 뿐입니다」.
+  (제러미 바넘) ⚠ 「시장과 은행 사업, 그리고 전통 소비자 사업을 함께 가진 은행에
+  부담을 유난히 크게 지운 것입니다 … 은행이 실물 경제를 받칠 능력을 유난히
+  해치기 때문입니다」.</div></div>
+
+<div class="qa"><div class="q">Q6. (맷 오코너 · 도이체방크) <b>지금이 최고인지</b>, 아니면 인공지능·국방비·공급망 때문에 오히려 주기의 이른 시점인지.</div>
+<div class="a">(제이미 다이먼) 「최고에 가까워지고 있습니다. 얼마나 오래갈지 모를 뿐입니다」.
+  <b>뒤에 덧붙였음</b> — 「아주 건강하고 활발하고 들뜬 시장, 아주 높은 값과 아주 큰
+  물량 속에 있고 저희가 그 덕을 보고 있다고 봅니다 … 이보다 훨씬 좋아질 수 있느냐고요.
+  좋아질 수 있습니다만 얼마나요. 모르겠습니다」.</div></div>
+
+<div class="qa"><div class="q">Q6-1. (맷 오코너) 금리가 오르면 <b>예금 행동</b> 이 바뀌는 임계점이 있는지.</div>
+<div class="a">(제러미 바넘) 「음의 볼록성 … 이번 금리 주기 초에 물으셨다면 지금쯤 그 효과를
+  겪고 있을 것이라고 했을 텐데 그렇지 않습니다 … 상식적으로 보면 어느 시점에 그것이
+  나타난다고 믿어야 합니다」 ·
+  「7% 금리 환경이 훌륭하다고 스스로를 설득할 수 있습니다. 예금 조직을 지키려고
+  대규모로 다시 사들여야 한다면 그것은 사실이 아닐 것입니다」.</div></div>
+
+<div class="qa"><div class="q">Q7. (마이크 메이오 · 웰스파고) <b>영업 지렛대</b> 를 어떻게 보는지, 그리고 비용 안내 상향의 내용은.</div>
+<div class="a">(제이미 다이먼) 「매출이 10% 오를 때 전체 마진이 25%라면, 간접비를 다 더하지
+  않으므로 그 증분의 한계 회수는 25%보다 훨씬 클 것입니다」.
+  (제러미 바넘) 「상반기에 자본시장 복합체가 당시 기대를 65억 달러 웃돌았습니다.
+  저희는 상반기에 그것에 딸린 추가 비용 15억 달러를 계상했습니다 … 안내를 올린 25억 달러
+  가운데 15억 달러는 사실상 이미 계상되었고 … 하반기에 암묵적으로 10억 달러를
+  더했습니다」.
+  ⚠ 「매출 환경에 대한 저희 기대라는 면에서 거기서 결론을 너무 많이 끌어내지는
+  마십시오」.</div></div>
+
+<div class="qa"><div class="q">Q7-1. (마이크 메이오) <b>트로이</b> 가 소비자 사업을 이끌 옳은 사람이라는 자신은 어디서 오는지.</div>
+<div class="a">(제이미 다이먼) 「그는 시장과 투자은행에서 그것을 보여 주었습니다. 투자은행조차
+  방대한 운영 기능과 후선 기능, 기술 기능이 있고 거기서 훌륭한 전문성을 보여 주었습니다」 ·
+  「투자은행만 아는 사람이 큰 은행을 맡아 투자은행만 챙기는 것을 본 적이 있는데 …
+  나머지 조직이 고생할 수 있습니다. 나머지 조직에 대한 존중이 필요합니다」.</div></div>
+
+<div class="qa"><div class="q">Q8. (사울 마르티네스 · HSBC) <b>인공지능의 효율 이득</b> 을 크게 과소평가하고 있다는 주장이 가능한지.</div>
+<div class="a">(제이미 다이먼) 「전혀 민감한 주제가 아닙니다 … 오늘 거의 1,000개 사용 사례 …
+  정말 중요한 것은 50개 정도」 ·
+  「일자리를 30%나 40% 줄인 개별 영역이 있었고, 그 사람 대부분에게 다른 자리를
+  제안했습니다」 ·
+  ⚠ 「파이서브와 FIS, 다른 핀테크 회사를 통해 더 작은 경쟁사에도 제공될 것」 ·
+  「이득이 이 경우 JP모건이 아니라 고객에게 돌아간다는 것입니다」.</div></div>
+
+<div class="qa"><div class="q">Q8-1. (사울 마르티네스) <b>주식 부문</b> 에서 가장 예외적이었던 것이 무엇인지.</div>
+<div class="a">(제러미 바넘) 「주요 기업공개가 몇 건 있었습니다. 주요 지수 재조정이 있었습니다.
+  한국 주식시장에서 아주 복잡한 역학이 있었습니다. 아시아에서 활동이 많았습니다」 ·
+  ⚠ 「통계적으로 그 특정한 효과의 조합이 다시 나타나기는 어려워 보인다고 봅니다」.</div></div>
+
+<div class="qa"><div class="q">Q9. (이브라힘 푸나왈라 · 뱅크오브아메리카) <b>실물 경제</b> 와 소비자, 그리고 인공지능 너머로 설비투자가 넓어지는지.</div>
+<div class="a">(제러미 바넘) 「겉으로는 그 일부가 인공지능과 관련 없어 보입니다. 다만 그 결론을
+  너무 강하게 끌어내기는 조금 망설여집니다 … 데이터센터 이야기가 결국 배관공과 전기
+  기술자 수요를 많이 만든다는 것과 같습니다」.
+  (제이미 다이먼) 「설비투자가 한 해 약 4조 달러이고 인공지능은 지난해 4,000억
+  달러에서 올해 7,000억 달러로 갔습니다 … 내년에는 1조 달러를 조금 넘고 비인공지능
+  설비투자는 조금 줄 수 있습니다」.
+  (제러미 바넘) 소비자 — 「연체는 예상보다 조금 낮습니다 … K자 서사를 크게
+  뒷받침하지 않는다고 봅니다」.</div></div>
+
+<div class="qa"><div class="q">Q9-1. (이브라힘 푸나왈라) 유형자산의 세 배에서 <b>왜 자사주를 되사는지</b>, 자본 배치 계획은.</div>
+<div class="a">(제이미 다이먼) 「저희는 여전히 그 숫자를 대략 400억 달러 정도로 봅니다.
+  이제 시간이 가면서 실제로 그것을 배치하게 될 것으로 봅니다 … 세계 기반 시설, 세계의
+  재무장, 진행 중인 무역의 재구성, 정부의 엄청난 필요 … 세계 재정적자가 거의 4.5%나 5%」 ·
+  「자사주를 되사는 것은 주주에게 돈을 돌려주는 것이 아닙니다. 투자 결정을 하는
+  것입니다」 ·
+  「목표는 17% 회수로 자본을 배치하는 것입니다」 ·
+  경쟁사로 골드만삭스와 스트라이프·페이팔·캐시앱·블록·차임·소파이·레볼루트를 들었음.</div></div>
+
+<div class="qa"><div class="q">Q10. (글렌 쇼어 · 에버코어) <b>스마트 캐시 도구</b> 의 상태와, 유럽 소비자 은행 목표는.</div>
+<div class="a">(제이미 다이먼) 「아직 시험 사례입니다 … 좁은 계좌 구간에 해당하며 그들의
+  투자 사업과 예금 사업을 놓고 겨루는 곳입니다 … 올해 안에 무언가 보시게 됩니다」 ·
+  유럽 — 「체이스 영국을 네다섯 해 전에 시작했습니다 … 영국에 고객이 거의 300만 명,
+  250만 명쯤 … 베를린에도 열었습니다. 독일에서 생각보다 훨씬 잘했고 아직 수익이 나지는
+  않습니다 … 범유럽 성공 디지털 은행이 되는 것이 꿈입니다」.</div></div>
+
+<div class="qa"><div class="q">Q11. (제라드 캐시디 · RBC) 경쟁사의 <b>신용 인수 심사</b> 에서 무엇을 보고 있는지, 그리고 규제 안정기가 올 수 있는지.</div>
+<div class="a">(제러미 바넘) 「데이터센터 인수 심사 영역이 사람들이 무엇을 하고 있는지의
+  지표로 저에게 와닿습니다 … 몇몇 거래가 들어왔을 때 저희는 그저 그건 안 하겠다였습니다」.
+  (제이미 다이먼) ⚠ 「아주 가벼운 것으로 말했다고 봅니다만 여러 축에 걸쳐 있습니다 …
+  신용 주기가 올 텐데 그때 모두가 어떻게 버티느냐입니다」.
+  규제 — 「실리콘밸리은행과 퍼스트리퍼블릭은 벌어지지 않았을 것이라고 봅니다.
+  그저 공시되어 있던 금리 위험을 너무 많이 졌다는 그 하나 때문입니다」 ·
+  「정리 절차는 통하지 않았습니다. 정리와 회생은 통하지 않습니다」.</div></div>
+
+<div class="qa"><div class="q">Q12. (마난 고살리아 · 모건스탠리) 비용 항목에서 <b>기술·마케팅 지출을 앞당기고</b> 있는지, 그리고 상업·투자은행 자본 배분의 여지는.</div>
+<div class="a">(제러미 바넘) <b>토큰 비용을 짚었음</b> —
+  「상반기에는 사소한 숫자입니다. 하반기에는 뜻있게 빨라질 것으로 봅니다 …
+  누군가는 그 청구서를 내고 있습니다 … 알맞은 목적에 알맞은 모형을 쓰고 … 공개 소스에
+  대해 똑똑하게」 ·
+  자본 배분 — 「헤지펀드처럼 사람들에게 자금을 주고 가서 쓰라고 하는 것처럼 생각합니다.
+  그렇게 굴러가지 않습니다. 정반대입니다 … 고객 필요에 대한 저희의 응답입니다」 ·
+  ⚠ 「체계는 자본은 꽤 넉넉한데 한계에서 유동성은 덜 넉넉합니다 … 유동성 규제에
+  얼마간 조정이 필요합니다. 그것이 다음 의제입니다」.</div></div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub"><b>한국이 실명으로 거명됐음</b> —
+「한국 주식시장에서 아주 복잡한 역학이 있었습니다」.
+세계 최대 은행이 분기 주식 매출 +86%의 요인 넷 가운데 하나로 국내 증시를 꼽았음</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th>방향</th><th class="rel">근거와 🔎 해석</th></tr></thead>
+<tbody>
+<tr class="hl"><td>한국 증시의 무게</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">「주요 기업공개가 몇 건 … 주요 지수 재조정 … 한국 주식시장에서
+    아주 복잡한 역학 … 아시아에서 활동이 많았습니다」.
+    국내 증시의 거래 폭발이 세계 최대 딜러의 손익에서 되짚어 확인됐음 —
+    국내 증권사의 위탁·파생·프라임 실적을 볼 때 업계 공통 요인이 있었다는 근거임.
+    ⚠ 다만 회사가 「되풀이되기 어려워 보인다」 고 단서를 달았으므로
+    분기 성격으로 읽어야 함</td></tr>
+<tr class="hl"><td>AI 이익 귀속의 회의론</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">「인공지능의 궁극적 수혜자는 이 경우 저희 고객이 될 것입니다 …
+    다른 사람도 같은 일을 하고 있고 … 더 낮은 비용과 더 낮은 오류율로 이어지기
+    때문입니다 … 그것이 사실이라면 지난 20년의 전산화 때문에 저희 마진은 오늘 80%일
+    것입니다」.
+    세일즈포스·SAP 가 「인공지능으로 가격을 다시 놓겠다」고 한 것과 정반대임 —
+    <b>파는 쪽과 쓰는 쪽의 시각이 갈렸음</b>.
+    ⚠ 국내 기업의 인공지능 도입 효과를 손익으로 잡을 때 경쟁이 그것을 먹는다는
+    반대 가정을 함께 둬야 함.
+    또 「파이서브와 FIS … 를 통해 더 작은 경쟁사에도 제공될 것」 —
+    <b>규모의 이점이 영구적이지 않음</b></td></tr>
+<tr class="hl"><td>세계 설비투자의 실측</td><td><span class="badge b-blue">기준</span></td>
+  <td class="rel">「설비투자가 한 해 약 4조 달러이고 인공지능은 지난해 4,000억
+    달러에서 올해 7,000억 달러로 … 내년에는 1조 달러를 조금 넘고 비인공지능 설비투자는
+    조금 줄 수 있습니다」.
+    국내 반도체·장비·전력기기의 전방 시장 크기를 잡는 기준 숫자임 —
+    인공지능 설비투자가 두 해 만에 2.5배가 된다는 뜻.
+    ⚠ 다만 「비인공지능 설비투자는 조금 줄」 이라는 대목이 함께 있음 —
+    <b>총량이 아니라 이동일 수 있음</b></td></tr>
+<tr class="hl"><td>토큰 비용의 손익 반영</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「상반기에는 사소한 숫자 … 하반기에는 뜻있게 빨라질 것 …
+    누군가는 그 청구서를 내고 있습니다」.
+    SAP(07-23)가 토큰 비용을 부서에 배분 청구한 것과 같은 방향이며,
+    금융권에서도 비용 항목으로 등장하기 시작했음.
+    대응은 공통 — 「알맞은 목적에 알맞은 모형 … 공개 소스에 대해 똑똑하게」 —
+    <b>작고 싼 모형의 자리가 커진다는 근거임</b></td></tr>
+<tr><td>데이터센터 금융의 문턱</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">「핵심 질문은 전력 공급이 어떻게 되는가, 임차인이 어떻게 되는가입니다 …
+    몇몇 거래가 들어왔을 때 저희는 그저 그건 안 하겠다였습니다」 ·
+    ⚠ 「신생 성격의 주체일 때 … 관계 대출 요소가 아이러니하게 일어나고 있습니다」.
+    국내 데이터센터 개발·금융에서도 전력 확보와 임차 확정이 대출 가능 여부를
+    가르는 두 잣대임.
+    ⚠ 인수 심사 기준이 가볍게 악화되고 있다는 진단도 함께 나왔음</td></tr>
+<tr><td>금리와 예금</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">「음의 볼록성 … 7% 금리 환경이 훌륭하다고 스스로를 설득할 수
+    있습니다. 예금 조직을 지키려고 대규모로 다시 사들여야 한다면 그것은 사실이 아닐
+    것입니다」.
+    국내 은행의 금리 상승 = 순이자마진 개선 가정에도 임계점이 있다는 잣대임</td></tr>
+<tr><td>자본 배치의 방향</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「세계 기반 시설, 세계의 재무장, 진행 중인 무역의 재구성, 정부의
+    엄청난 필요 … 세계 재정적자가 거의 4.5%나 5%인데 같은 자본을 놓고 겨룹니다」.
+    세계 최대 은행이 초과 자본 $400억의 배치처로 기반 시설·방산·무역 재편을 들었음 —
+    국내 방산·조선·건설의 자금 조달 환경에 우호적인 배경임</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 국내에 가장 값진 것은 한국 주식시장이 세계 최대 은행의 분기
+  실적 설명에 실명으로 들어갔다는 사실임.
+  다만 회사가 스스로 「되풀이되기 어렵다」고 했으므로, 국내 증권업 실적을 구조가 아니라
+  분기 사건으로 읽어야 함.</div>
+<p class="note"><b>세 갈래로 읽어야 함</b> —
+  ① <b>증권</b>: 국내 증시의 2분기 거래 폭발이 세계 딜러 손익에서 확인됐으나 지속성은 부정됨,
+  ② <b>설비투자</b>: 인공지능 설비투자 $4,000억 → $7,000억 → $1조 초과라는 기준 숫자가 나왔음,
+  ③ <b>인공지능 손익</b>: 「이득은 고객에게 간다」는 반대편 시각이 나왔으므로,
+  국내 기업의 인공지능 효과 추정에 경쟁 소진 가정을 함께 둬야 함.
+  ⚠ 데이터센터 대출에서 전력과 임차인이 문턱이며, 인수 심사가 가볍게 악화되고 있다는
+  경고도 함께 나왔음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub"><b>순이자수익과 비용을 함께 상향</b> — <b>카드 손실률은 하향</b></p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="122.19999999999999" y="93.35640000000001" width="42" height="162.6436" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="88.35640000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42,063</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="280.6" y="89.64053333333334" width="42" height="166.35946666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="84.64053333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,024</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="439" y="96.91373333333334" width="42" height="159.08626666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="91.91373333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">41,143</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="597.4000000000001" y="72.99453333333332" width="42" height="183.00546666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="67.99453333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">47,329</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="755.8000000000001" y="43.982933333333335" width="42" height="212.01706666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="38.982933333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">54,832</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="202" font-size="11" fill="#fbbf24">10%</text><text x="864" y="144" font-size="11" fill="#fbbf24">20%</text><text x="864" y="86" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,54.160000000000025 301.6,66.91999999999999 460,77.35999999999999 618.4000000000001,58.22 776.8000000000001,36.76000000000002" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="54.160000000000025" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="66.91999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="77.35999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="58.22" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="36.76000000000002" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>순이익률</label></div>
+<p class="cap">막대는 분기 매출, 선은 순이익률(우축)</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>2026년 연간</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>시장 제외 순이자수익</td><td class="up"><b>약 $965억</b>(기존 $950억)</td>
+  <td class="rel">「가장 큰 단일 요인은 예금 잔액 … 대부분은 잔액 전체」 ·
+    <b>「더 높은 마감 진행률을 뜻합니다」</b></td></tr>
+<tr class="hl"><td>총 순이자수익</td><td class="up"><b>약 $1,055억</b></td>
+  <td class="rel">시장 순이자수익 <b>약 $90억</b>(재무상태표 구성 변화가 금리 효과를 압도)</td></tr>
+<tr class="hl"><td>⚠ 조정 비용</td><td class="dn"><b>약 $1,075억</b>(+$25억)</td>
+  <td class="rel">⚠ 「25억 달러 가운데 15억 달러는 사실상 이미 계상되었고 … 하반기에
+    암묵적으로 10억 달러」 —
+    <b>매출 초과 달성의 직접 결과임</b></td></tr>
+<tr class="hl"><td>카드 순대손상각률</td><td class="up"><b>약 3.2%</b>(하향)</td>
+  <td class="rel"><b>「예상보다 나은 소비자 신용 실적」</b> ·
+    <b>「연체는 예상보다 조금 낮습니다」</b></td></tr>
+<tr><td>배당</td><td><b>주당 $1.65</b>(3분기부터)</td>
+  <td class="rel">감독 스트레스 테스트 결과에 따른 인상</td></tr>
+<tr><td>⚠ 자본</td><td class="rel">—</td>
+  <td class="rel">⚠ <b>초과 자본 약 $400억을 배치할 뜻</b> ·
+    <b>목표 17% 회수</b> · ⚠ <b>「시장에 무엇을 할지 말하지는 않겠습니다」</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="judge">💡 <b>핵심 판단</b> — 이번 안내의 성격은 호황을 인정하되 지속을 약속하지 않는 것임.
+  순이자수익을 올리면서 비용도 올렸고, 그 비용의 60%가 이미 발생한 실적 연동분임.
+  다이먼이 「최고에 가까워지고 있습니다. 얼마나 오래갈지 모를 뿐입니다」 라고
+  직접 밝혔음.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>주식 부문</b> — +86%가 되돌아오는지 — 회사가 「어렵다」고 한 예측이 맞는지.</li>
+<li><b>토큰 비용</b> — <b>하반기 뜻있는 가속이 금액으로 공시되는지</b>.</li>
+<li><b>투자은행 파이프라인</b> — <b>「앞당김」의 되돌림이 나오는지</b>.</li>
+<li><b>데이터센터 대출</b> — 거절 사례가 늘어나는지, 인수 심사가 더 악화되는지.</li>
+<li><b>비용</b> — <b>$1,075억 안내가 다시 올라가는지</b>.</li>
+<li><b>예금 반응 계수</b> — <b>음의 볼록성이 나타나기 시작하는지</b>.</li>
+<li><b>자본 배치</b> — <b>$400억 초과 자본이 어디로 가는지</b>.</li>
+<li><b>카드 손실률</b> — <b>3.2%가 더 내려가는지</b>.</li>
+<li>⚠ <b>승계</b> — <b>「몇 해」의 시간표가 구체화되는지</b>.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-07-14 「JP모건체이스 2026년 2분기 실적 컨퍼런스콜」 전문.
+  <b>제이미 다이먼 회장 겸 최고경영자</b>, <b>제러미 바넘 최고재무책임자</b>.
+  애널리스트 10명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). <b>12월 결산</b> · 통화 <b>USD</b>.
+  은행이므로 <b>매출총이익 개념을 쓰지 않음</b></li>
+<li><b>제약</b>: ① ⚠ 집계 순이익($207.5억)·주당순이익($7.70)이 회사 발표($169억·$6.14)와 다름 —
+  「주요 항목」의 처리 차이로 보이나 콜에서 그 내용을 설명하지 않았음 — 「확인 불가」.
+  ② ⚠ 부문 매출 합계($581억)가 집계 매출($548억)과 다름 — 부문 간 조정과 관리회계 기준 차이로 보임.
+  ③ ⚠ 「주요 항목」의 성격과 금액을 콜에서 밝히지 않았음 — 발표 자료에만 있음.
+  ④ ⚠ <b>주식 +86%의 구성비를 밝히지 않았음</b> — 요인 넷을 열거했을 뿐임.
+  ⑤ ⚠ 「한국 주식시장의 복잡한 역학」의 내용을 밝히지 않았음.
+  ⑥ ⚠ <b>토큰 비용의 절대 금액을 밝히지 않았음</b> — 「사소하다」는 표현만 제시했음.
+  ⑦ ⚠ 인공지능으로 일자리를 30~40% 줄인 영역의 범위와 인원을 밝히지 않았음.
+  ⑧ ⚠ 거절한 데이터센터 거래의 건수와 규모를 밝히지 않았음.
+  ⑨ ⚠ <b>초과 자본 $400억의 배치처를 밝히지 않았음</b> — 「시장에 무엇을 할지 말하지 않겠다」.
+  ⑩ ⚠ <b>내부 자본 한도에 대한 논의를 거부했음</b>.
+  ⑪ ⚠ 세계 설비투자 $4조와 인공지능 $7,000억은 회사 추정이며 출처를 밝히지 않았음.
+  ⑫ <b>컨센서스 수치를 확보하지 못했음</b></li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ JP모건체이스 2026년 2분기 컨퍼런스콜 — 2026년 7월 14일</p>
+<p>사회자: 안녕하십니까. JP모건체이스 2026년 2분기 실적 통화에 오신 것을 환영합니다. 이 통화는 녹음되고 있습니다. 통화 내내 여러분의 회선은 음소거됩니다. 이제 발표를 생중계로 연결하겠습니다. 이 발표에 들어 있는 미래 예측 진술과 비회계기준 재무 지표에 대한 정보는 투자자관계 웹사이트에 올라온 JP모건체이스의 실적 보도자료와 투자자 발표 자료에서 보실 수 있습니다. 이제 JP모건체이스의 회장 겸 최고경영자 제이미 다이먼과 최고재무책임자 제러미 바넘에게 넘기겠습니다. 바넘 님, 시작해 주십시오.</p>
+<p>제러미 바넘: 어맨다, 고맙습니다. 안녕하십니까.</p>
+<p>해당 페이지에 적힌 주요 항목을 포함해 회사는 순이익 169억 달러, 주당순이익 6.14달러, 유형자기자본이익률 23%를 냈습니다.</p>
+<p>주요 항목을 뺀 매출은 전년 대비 15% 올랐으며, 주로 시장 부문 매출과 자산·자산관리 및 소비자 부문의 높아진 자산관리 수수료, 높아진 투자은행 매출, 그리고 늘어난 예금과 대출 잔액이 이끌었고, 낮아진 금리의 영향이 일부 상쇄했습니다.</p>
+<p>비용은 273억 달러로 전년 대비 15% 올랐으며, 주로 물량과 매출에 딸린 비용, 그리고 프런트오피스 채용 증가와 인건비 상승이 이끌었습니다.</p>
+<p>신용비용은 25억 달러였고 순대손상각 24억 달러와 순충당금 적립 1억 4,900만 달러였습니다.</p>
+<p>재무상태표에서는 표준방식 보통주자본비율 14.1%로 분기를 마쳤고 직전 분기 대비 20베이시스포인트 내렸습니다. 순이익보다 위험가중자산 증가와 자본 배분이 더 컸기 때문입니다. 이번 분기 표준방식 위험가중자산이 약 1,030억 달러 늘었는데, 주로 시장 사업 전반의 금융 확대와 전통 대출 성장이 이끌었습니다.</p>
+<p>6월 감독 스트레스 테스트 보도자료에서 보셨듯 이사회는 3분기부터 분기 배당을 주당 1.65달러로 올릴 뜻입니다.</p>
+<p>사업 부문으로 넘어가겠습니다.</p>
+<p>소비자·커뮤니티뱅킹은 순이익 53억 달러를 냈습니다. 매출 203억 달러는 전년 대비 8% 올랐으며, 주로 회전 잔액 증가에 따른 카드 순이자수익 증가, 그리고 자동차의 운용리스 수익과 자산관리의 자산관리 수수료 증가가 이끌었습니다.</p>
+<p>몇 가지 짚겠습니다. 소비자와 소기업은 높은 휘발유 값과 물가 상승에도 계속 회복력을 보이고 있으며, 늘어난 세금 환급과 탄탄한 노동시장이 강한 지출 성장에 이바지했습니다. 은행·자산관리에서 평균 예금이 전년 대비 3%, 직전 분기 대비 2% 늘었고, 이번 분기 순신규 당좌계좌가 50만 계좌 넘게 늘어난 것이 이끌었습니다. 고객 투자자산은 시장 실적과 강한 유입에 힘입어 전년 대비 21% 올랐습니다. 카드 서비스에서는 지난 12개월 동안 여러 제품을 성공적으로 새로 단장한 데 이어 6월에 사파이어 프리퍼드 카드를 새로 단장했습니다.</p>
+<p>상업·투자은행 부문은 순이익 97억 달러를 냈습니다. 매출 249억 달러는 전년 대비 27% 올랐으며 사업 전반의 강한 실적이 이끌었습니다.</p>
+<p>투자은행 수수료는 전년 대비 30% 올랐고 모든 상품에서 두 자릿수 성장을 보였으며, 특히 주식 인수가 강했습니다. 이번 분기 실적은 몇몇 대형 주식자본시장 거래와 일부 인수합병 거래의 마무리가 앞당겨진 데 힘입었습니다만, 파이프라인이 여전히 꽤 튼튼하고 현재 활동 수준이 오히려 더 많은 활동을 부르는 것으로 보입니다. 따라서 전환은 당연히 시장 상황에 달려 있겠으나 활동 수준은 건강하게 이어질 것으로 봅니다.</p>
+<p>시장에서는 채권이 전년 대비 6% 올랐고, 신용과 통화, 신흥시장, 금리에서 탄탄한 실적을 냈으며 원자재의 낮아진 매출이 일부 상쇄했습니다. 주식 사업은 대단히 강한 분기를 냈고 매출이 전년 대비 86% 올랐으며, 대단히 역동적인 시장 상황을 보여 줍니다. 상품과 지역 전반에서 힘을 보았습니다. 자금 흐름이 강했고 파생과 현물 모두에서 거래가 유리했으며, 프라임은 늘어난 고객 활동과 잔액의 덕을 봤습니다.</p>
+<p>자산·자산관리로 넘어가면 순이익 20억 달러, 세전 마진 38%를 냈습니다. 매출 69억 달러는 전년 대비 19% 올랐고, 높아진 평균 시장 수준과 강한 순유입에 따른 관리 수수료 증가, 그리고 투자 평가이익과 늘어난 대출 잔액, 늘어난 중개 활동이 이끌었습니다. 장기 순유입은 500억 달러였고 채권과 주식 전반에서 힘이 이어졌습니다. 운용자산 5조 1,000억 달러는 전년 대비 18% 올랐고, 고객 자산 7조 7,000억 달러는 전년 대비 19% 올랐으며 높아진 시장 수준과 이어지는 순유입이 이끌었습니다.</p>
+<p>전망으로 넘어가기 전에, 코퍼레이트 부문은 매출 60억 달러에 순이익 42억 달러를 냈으며 발표 자료에 적힌 주요 항목이 들어 있습니다.</p>
+<p>2026년 연간 전망으로는, 이제 시장을 뺀 순이자수익을 약 965억 달러로 보고, 시장 순이자수익이 약 90억 달러로 늘면서 총 순이자수익을 약 1,055억 달러로 봅니다.</p>
+<p>새 조정 비용 전망은 약 1,075억 달러이며, 증가분은 주로 활동 수준과 그에 딸린 매출 초과 달성이 이끈 물량·매출 관련 비용 때문입니다.</p>
+<p>끝으로 이제 카드 순대손상각률을 약 3.2%로 보며, 예상보다 나은 소비자 신용 실적을 보여 줍니다.</p>
+<p>그럼 질문을 받겠습니다. 회선을 열어 주십시오.</p>
+<p>사회자: 고맙습니다. 애널리스트 회선으로 참여하신 분 가운데 질문하실 분은 별표와 1을 눌러 대기열에 들어와 주십시오. 질문 하나와 관련된 후속 하나만 부탁드립니다. 첫 질문은 오토노머스 리서치의 켄 어스딘 님입니다.</p>
+<p>켄 어스딘: 안녕하십니까. 제이미, 최근의 경영진 변화와 더그와 트로이를 공동 사장으로 올린 것을 평가해 주시고, 이사회 관점에서 최고경영자 임기에 뜻하는 바가 있는지 말씀해 주시겠습니까.</p>
+<p>제이미 다이먼: 보도자료에서 완전히 분명하게 밝히려 했다고 봅니다. 마리앤은 사람으로서도, 지도자로서도, 당연히 경영자로서도 남다른 사람입니다. 이사회는 공동 사장 두 명을 두기로 결정했고, 그것은 그들이 회사에서 훨씬 더 많은 일을 할 준비를 하게 하는 것입니다. 시간표나 다른 것이 바뀌지는 않았고, 당연히 마리앤에게 최선을 빕니다. 그 결과 그는 그 계획을 알고 나서 여기 남기보다 은퇴하겠다고 결정했습니다. 그것이 전부입니다. 수수께끼는 없습니다.</p>
+<p>켄 어스딘: 알겠습니다. 제러미, 투자은행과 시장 전반에서 보고 계신 힘에 대한 후속입니다. 전환 기회와 환경에 달려 있다는 것은 압니다만, 이것은 분명히 누구도 예상하지 못했을 훨씬 높은 활동 수준입니다. 지속 가능성을 어떻게 판단하시고, 여러 사업에 걸쳐 위험 선호가 얼마나 높다고 보십니까.</p>
+<p>제러미 바넘: 좋은 질문입니다, 켄. 저는 그것을 투자은행과 시장으로 조금 나누겠습니다. 역사적 기준으로 투자은행 수수료는 괜찮았습니다만 최고점 수준은 아니었습니다. 조금 더 올라갈 여지가 있었습니다.</p>
+<p>저희가 살펴본 것 하나는, 이번 분기의 앞당김으로 앞으로의 파이프라인이 얼마나 잠식되었을까 하는 것입니다. 또는 이번 분기 결과가 몇몇 대형 유명 기업공개와 다른 자본 조달 때문에 특히 높아진 것은 아닐까 하는 것입니다. 분명히 얼마간 앞당김이 있었고, 대형 거래가 이번 분기 결과에 뜻있게 기여한 것도 분명합니다.</p>
+<p>동시에 파이프라인이 실제로 꽤 튼튼하고, 어느 정도는, 물론 저희도 짐작하는 것입니다만, 이번 분기 활동의 유명한 성격과 전반적으로 튼튼한 환경 자체가 더 많은 활동을 낳고 있는 것처럼 느껴집니다. 당연히 안내를 드리려는 것은 아니고 어차피 저희도 짐작일 뿐입니다. 파이프라인의 튼튼함과 이번 분기에 앞당김과 예외적인 사건이 있었다는 사실 사이의 균형을 저희가 어떻게 생각하는지에 대한 맥락입니다.</p>
+<p>시장 쪽에서는 채권과 주식을 나누겠습니다. 늘 하는 단서를 달자면 저희도 모르고 무슨 일이든 일어날 수 있습니다. 분명히 시장 매출은 전반적으로 한동안 꽤 높고 강했습니다. 다만 짚었듯 그것은 고객을 받치는 데 훨씬 많은 재무 자원을 투입하는 것과도 이어져 있습니다.</p>
+<p>이번 분기 주식에서 벌어진 그 특정한 일의 조합은 되풀이되리라고 상상하기가 조금 어렵습니다. 배경 환경은 꽤 우호적입니다. 무슨 일이 벌어질지 보겠습니다. 결국 저희는 고객을 받치고 위험을 관리하며 정당한 몫을 얻으려 할 뿐입니다.</p>
+<p>전반적으로 환경은 꽤 좋게 느껴집니다. 위험 선호에 대해 물으셨는데, 얼마나 위험을 지고 있느냐고요. 따지려는 것은 아닙니다만 그 「저희」가 중요하다고 봅니다. 시장은 분명히 대단히 위험을 지고 있고 저희는 그것을 받는 쪽입니다. 저희는 모든 고객을 받치는 것과, 복잡한 역학이 얼마간 들어 있는 환경에서 알맞게 조심하는 것 사이에서 옳은 균형을 잡으려 하고 있습니다.</p>
+<p>켄 어스딘: 되었습니다. 고맙습니다.</p>
+<p>사회자: 다음 질문은 KBW 의 크리스 매그래티 님입니다.</p>
+<p>크리스 매그래티: 안녕하십니까. 예금에서 저에게 눈에 띈 것은 이번 분기 소비자 부문의 성장이었습니다. 전에 말씀하신 소매 시장점유율 15%를 향한 진전과, 금리가 더 오래 높은 것이 점유율 확대 속도에 어떤 영향을 줄지 궁금합니다.</p>
+<p>제러미 바넘: 회사 전체의 가까운 시일 예금부터 짧게 말씀드리겠습니다. 도매부터 시작하겠습니다.</p>
+<p>도매 예금 성장은 이번 분기에 실제로 꽤 강했고 상반기 내내 그랬습니다. 기억하시면 지난해가 특히 강했습니다. 올해는 괜찮되 조금 덜 강할 것으로 봤는데, 상반기가 기대를 웃돌았습니다. 당연히 그 상당 부분은 조직의 힘과 거래를 따내고 점유율을 가져오는 것입니다만, 일부는 대출 환경이기도 하며 특히 금융기관 영역과 데이터센터 관련이 많습니다. 어떻게 보든 대출이 예금을 만드는 역학이 조금 있고, 그것이 도매에 유난히 나타납니다. 그것이 도매에 조금 순풍입니다.</p>
+<p>소비자에서는 올해 한 자릿수 초반 성장을 본다고 말씀드렸는데 그 기대는 그대로입니다. 바뀌지 않았고, 여러 움직이는 조각이 다르게 흘러갈 수도 있었으므로 좋은 일입니다. 그 조각이 무엇이었는지 보면, 근본적으로 계속 아주 튼튼한 순신규 당좌계좌 성장과, 수익률을 좇는 자금 이동이 계좌당 평균 잔액에 주는 영향의 균형이었습니다. 이번 분기에 순신규 당좌계좌가 아주 강한 것을 보셨습니다. 금리 환경이 조금 더 매파적이라는 점에서 수익률을 좇는 자금 이동은 여전히 요인이고 아마 조금 위험입니다. 전체적으로 그림은 올해 저희 기대에 맞고, 좋은 일입니다.</p>
+<p>그것이 15%로 어떻게 이어지느냐면, 저희는 조직에 대해 아주 좋게 느끼고 모든 것이 잘 가고 있다고 느끼며, 그 바람이나 목표에 변화는 없습니다. 그것은 저희가 믿는 전략을 여러 요소에 걸쳐 실행한 자연스러운 장기 결과로 봐야 한다고 봅니다. 주거래 은행 관계에 대한 집중, 지점 확장, 제품 가치 제안의 심화 같은 것입니다. 15%는 그 결과일 것이라는 시각이며 여전히 좋게 느낍니다.</p>
+<p>크리스 매그래티: 좋습니다. 후속으로 더 큰 그림의 비용 질문입니다. 지점 구축과 인공지능 투자, 은행원 채용에서 얻는 회수는 어떻습니까. 결국 투자 주기의 어디쯤에 있고, 그것이 중기 영업 지렛대 전망에 어떻게 이어집니까.</p>
+<p>제이미 다이먼: 저는 그저 여러 해 동안 해 온 것의 완전한 연장이라고 말하겠습니다. 어떤 변화도 기대하지 마십시오.</p>
+<p>제러미 바넘: 저도 그렇게 말하려 했습니다. 이번 분기에 다른 비용 역학도 당연히 있습니다만 다른 질문을 위해 남겨 두겠습니다.</p>
+<p>결국 저희는 투자하고 있고 늘 투자할 것입니다. 지금까지의 회수가 분명히 스스로 말해 줍니다. 오랫동안 말씀드려 온 것은, 이 조직의 힘이 커서 앞으로의 회수를 위해, 그리고 조직의 경쟁 위치를 굳히기 위해 미래에 공격적으로 투자하면서도 남다른 현재 회수를 낼 수 있다는 것입니다. 저희가 15%, 16%, 17% 회수를 내고 있어도 그것은 사실일 것입니다. 당연히 이런 수준의 회수를 내고 있을 때는 정말 모든 실린더가 돌고 있는 것입니다.</p>
+<p>크리스 매그래티: 대단히 고맙습니다.</p>
+<p>사회자: 다음 질문은 트루이스트 증권의 존 맥도널드 님입니다.</p>
+<p>존 맥도널드: 고맙습니다. 제러미, 시장을 뺀 순이자수익 상향의 축과 3분기·4분기의 흐름을 말씀해 주시겠습니까. 내년으로 들어가는 마감 수준을 생각하면서요.</p>
+<p>제러미 바넘: 예, 존. 연간으로 950억에서 965억 달러로 올렸고 상반기 실적이 나와 있으니 하반기를 추론하실 수 있습니다. 제이미가 늘 좋아하는 말대로 중요한 것은 진행률과 마감 수준입니다. 그 계산을 해 보시면 더 높은 마감 진행률을 뜻하며, 중심 시나리오에서 수익률 곡선이 현재 선도금리대로 흘러가고 예금과 다른 요인이 저희 기대에 맞는다면 그것이 저희가 보는 것입니다.</p>
+<p>상향의 축을 기계적으로 말씀드리면, 가장 큰 단일 요인은 도매와 소비자 양쪽의 예금 잔액입니다. 전체 규모도 그렇고 그 안에서 마진이 조금 더 높은 쪽으로의 구성 변화도 그렇습니다. 금리도 앞서 안내드릴 때보다 조금 높고, 단기와 장기 모두 그렇습니다. 아시다시피 저희는 양쪽에 민감합니다. 아마 실제 민감도는 지금 공시된 것보다 조금 클 텐데, 소비자 예금 금리 반응이 모형보다 나았기 때문이며 그 차이는 아마 단기 쪽에 유난히 몰려 있습니다. 그것을 모아 보면 증가분의 일부는 높아진 금리 때문이지만 대부분은 잔액 전체입니다.</p>
+<p>존 맥도널드: 순이자수익에 대해 마무리하겠습니다. 금리 전망도 조금 높은데 시장 순이자수익 안내도 조금 높습니다. 그 축은 무엇입니까. 재무상태표 구성과 다른 요인입니까.</p>
+<p>제러미 바넘: 훌륭한 질문입니다, 존. 시장 순이자수익 수치가 다른 조건이 같다면 부채 민감적이라고 앞서 말씀드린 것을 정확히 짚으셨습니다. 그리고 저희가 늘 말씀드리듯 시장 순이자수익의 변화는, 특히 금리가 이끄는 경우, 거의 언제나 비이자수익을 통해 손익에서 완전히 상쇄됩니다.</p>
+<p>맞습니다. 이번 분기에 다른 조건이 같다면 높아진 금리 때문에 시장 순이자수익이 내려갈 것으로 예상하셨을 텐데 전망은 오히려 올랐습니다. 차이는 재무상태표 구성 변화입니다. 곧 하반기에 재무상태표에 이자를 받지 않는 자산이 더 적을 것으로 보는 것입니다. 이 금리 수준에서는 그런 자산의 한 단위가 숫자를 꽤 크게 움직이고 금리 효과를 압도할 수 있습니다.</p>
+<p>30초만 덧붙이자면 흥미로운 뉘앙스가 또 있습니다. 이번 분기에 저희가 상업·투자은행 부문에 배분한 자본을 실제로 늘렸다는 점을 보셨을 것입니다. 고객을 받치는 성장의 규모와 그것이 위험가중자산에 나타나는 방식을 보면 꽤 분명한 이유입니다. 그 결과 자본 일부가 코퍼레이트에서 상업·투자은행으로 옮겨 가고 그 상당수가 시장입니다. 당연히 그것에 순이자수익이 조금 딸려 오고, 그 순이자수익이 시장을 뺀 순이자수익에서 시장 순이자수익으로 옮겨 갑니다. 시장 순이자수익 변화가 손익에서 상쇄된다는 규칙의 드문 예외입니다. 이 부분은 솔직히 꽤 작아서 아마 1억 5,000만 달러 정도인데, 다른 조건이 같다면 손익에서 상쇄되지 않을 증가분의 한 부분입니다. 당연히 회사 차원에서는 왼쪽 주머니, 오른쪽 주머니입니다.</p>
+<p>존 맥도널드: 도움이 됩니다. 고맙습니다.</p>
+<p>사회자: 다음 질문은 UBS 의 에리카 나자리안 님입니다.</p>
+<p>에리카 나자리안: 안녕하십니까. 질문 하나만 드리겠습니다. 승계에 대한 질문을 다시 꺼내고 싶은데, 현재 투자자 다수에게 아주 중요하기 때문입니다. 제이미, 다르게 여쭙겠습니다. 이사회와 함께 JP모건의 새 지도자에게서 어떤 특성을 찾고 계십니까. 바통을 넘길 때 앞으로 남다른 최고경영자를 만드는 것이 무엇이라고 보십니까. 또 일부 투자자는 이번 발표, 특히 마리앤의 퇴임을 임기 연장으로 읽었을 수 있습니다. 남은 임기를 더 고정된 것으로 봐야 합니까, 아니면 여전히 유동적인 은퇴 시점과 더 긴 집행 의장 재임을 생각해야 합니까.</p>
+<p>제이미 다이먼: 답은, 시점은 사실상 같고 당연히 온전히 이사회에 달렸습니다만 바뀌지 않았습니다. 이 일을 어떻게 진행할지에 대한 자연스러운 변화일 뿐입니다.</p>
+<p>그 질문이 분명히 중요합니다. 저는 늘 말해 왔습니다. 관리를 잘해야 하고, 사람을 잘 다뤄야 하고, 분석적이어야 하고, 세부에 밝아야 하고, 문화를 나르는 사람이어야 하고, 호기심이 있어야 하고, 마음이 있어야 하고, 끈기가 있어야 하고, 영혼이 있어야 하고, 일에 대한 자세가 있어야 하고, 다닐 수 있어야 하고, 운영센터에 걸어 들어갈 수도 있고 최고경영자나 총리와도 함께할 수 있어야 합니다. 그 모두입니다. 긴 목록을 드릴 수 있습니다만 그 모두입니다.</p>
+<p>결국 저희는 넓은 스펙트럼에 걸쳐 문화를 잘 나르는 사람이 많은 복을 받았습니다. 아무도 그 모두를 완벽하게 갖추지는 않았고, 어떤 것은 배우고 어떤 것은 나아집니다. 보면 압니다.</p>
+<p>저희에게는 남다른 공동 사장이 둘 있고, 문화를 잘 나르는 다른 사람도 있습니다. 그것이 바라는 바입니다. 투자은행이나 거래, 큰 최고경영자에게만 기울지 않고 회사 전체에 걸쳐 그러기를 바랍니다. 저희에게는 세계에 30만 명의 직원이 있습니다. 지점에 최고 수준의 인력 5만 명이 있습니다. 운영센터와 콜센터에 15만 명이 있습니다. 이 새롭고 커지는 복잡한 세상을 다루려면 유연한 머리가 필요합니다.</p>
+<p>저희에게는 팀이 있습니다. 아시다시피 젠 피엡샤크를 최고운영책임자로, 메리 어도스가 자산·자산관리를 계속 이끄는 복을 받았다고 짚는 것이 중요합니다. 훌륭한 팀이며, 제가 트럭에 치이더라도, 그것을 바라지는 않습니다만, 저희는 괜찮을 것이라고 완전히 자신합니다.</p>
+<p>에리카 나자리안: 죄송합니다만 후속을 하나 드리겠습니다. 시점에 변화가 없다는 것은 무슨 뜻입니까.</p>
+<p>제이미 다이먼: 지난번에 말한 것과 똑같습니다. 지난번에 말한 무엇이든, 시간표는 사실상 같습니다. 몇 해, 몇 년 정도, 더하거나 빼거나로 쓰셔도 되고, 당연히 온전히 이사회에 달렸지 제게 달린 것이 아닙니다.</p>
+<p>에리카 나자리안: 알겠습니다. 고맙습니다.</p>
+<p>사회자: 다음 질문은 시포트 글로벌 증권의 짐 미첼 님입니다.</p>
+<p>짐 미첼: 안녕하십니까. 제러미, 앞선 비용과 영업 지렛대 질문에 이어서요. 장기적으로 어떤 은행도 영구히 영업 지렛대를 낼 수 없다는 것은 완전히 이해합니다. 올해 지금까지 결과를 보면 강한 매출 환경이었습니다만, 조정 기준 영업 지렛대는 마이너스였다고 봅니다. 일회성 비용을 언급하셨습니다. 크게 투자하고 계시고 그래야 한다는 데 이견이 없습니다. 다만 인공지능과 기술의 이득을 생각하면, 중기 어느 시점에 비용 증가가 조금 느려지고 영업 지렛대가 더 그럴듯해지는 시기가 있다고 보십니까.</p>
+<p>제이미 다이먼: 저는 그저 이렇게 답하겠습니다. 훌륭한 회수와 아주 좋은 마진을 갖고 있고 이번 분기에 마진이 실제로 내려간 것이 아니라 올라갔는데—</p>
+<p>짐 미첼: 예.</p>
+<p>제이미 다이먼: 어떻게든 영원히 영업 지렛대를 키울 수 있다는 생각은 미친 생각입니다. 저희는 그런 생각이 없습니다. 20년 전을 돌아보면 은행이 무너진 이유의 한 부분이 그것이라고 봅니다. 저희는 절대 그런 시각을 갖지 않을 것입니다.</p>
+<p>인공지능은 주고받는 것이 있을 것입니다. 저희도 예측할 수 없습니다. 다만 2027년이나 2028년에 성장이 느려지는 것을 실제로 보실 수도 있다고 봅니다. 팀이 저희 모든 기회를 살펴보고 있고, 저희는 예금 투자 회수와 함께 마케팅에 돈을 더 쓸 기회가 있으면 그렇게 할 것이라고 몇 번이고 짚었습니다. 저희는 거짓 신을 두지 않을 것입니다. 정말 똑똑한 일을 할 수 없기를 빌어야 할 판입니다.</p>
+<p>또 계속 짚어 왔듯 어떤 비용은 투자로 회계 처리했다면 아주 좋은 회수를 내는데 단기에는 비쌉니다.</p>
+<p>인공지능은 아직 봐야 합니다. 인공지능에 대해 제가 다른 모두와 조금 다르게 생각하는 것 하나는, 인공지능에서 여러분만 이득을 보는 것이 아니라는 점입니다. 인공지능의 궁극적 수혜자는 이 경우 저희 고객이 될 것입니다. 경쟁적인 자본주의 세상에서 저희는 늘 인공지능을 고객을 위해 더 잘하는 데 쓸 것이고, 「아, 이것이 우리 마진을 올릴 테니 우리가 그것을 지키겠다」라고 말할 수는 없습니다. 그것이 사실이라면 지난 20년의 전산화 때문에 저희 마진은 오늘 80%일 것입니다.</p>
+<p>짐 미첼: 예. 모두 맞는 말씀입니다. 규제에 대해 짧게 하나만 여쭙겠습니다. 규제 제안의 조정 가능성에 대한 생각에 갱신이 있습니까. 여러분과 동종 업체가 세계적 시스템 중요 은행 가산과 바젤 III 의 일부 요소에 대해 특히 목소리를 내 오신 것을 알기에 여쭙습니다.</p>
+<p>제이미 다이먼: 그들이 해야 할 명백한 변화가 넷 있습니다. 저는 그들이 말하는 것을 들을 때 불공정하다고 봅니다. 숫자를 옳은 방식으로 내야 하고, 여러분도 그것을 요구해야 합니다. 숫자를 옳은 방식으로 내십시오. 더 보수적으로 가고 싶으면 보수성을 더하면 됩니다. 숫자를 더 크게 만들려고 거짓된 방식으로 계산해서는 안 됩니다. 그것이 지적 명료함이고 정직함이라고 봅니다.</p>
+<p>운영위험자본의 이중 계산을 없애야 합니다. 시장위험자본의 이중 계산도 없애야 합니다. 저희는 지금 시장위험자본이 800억 달러 이상인데, 저희가 겪은 가장 큰 분기 손실은 14억 달러였습니다. 감독 스트레스 테스트의 시장 손실조차 140억이나 150억 달러 정도라고 봅니다.</p>
+<p>세계적 시스템 중요 은행 가산을 2015년으로 거슬러 올라가 원래대로 조정해야 합니다. 그리고 단기 도매 조달을 다루는 방식을 모두에게 공정하게 바꿔야 합니다. 이것이 그들이 해야 할 일입니다. 숫자는 숫자여야 합니다. 자본을 더 들고 있어야 한다고 본다면 10% 더 들라고 요구하면 되고 저는 기꺼이 그렇게 하겠습니다. 이 숫자를 거짓되게 만드는 것이 기쁘지 않을 뿐입니다.</p>
+<p>제러미 바넘: 예. 단기 도매 조달에 대해 짧게 덧붙이면, 저희 의견서에서 아주 분명히 밝힌 경쟁 역학 측면에서 중요한 대목이 있습니다. 미묘한 것이니 모두 읽어 보시기를 권합니다만, 짚어 보면 요점이 아주 분명해집니다.</p>
+<p>단기 도매 조달에 대한 이 변경으로 그들이 결국 한 일은, 사업 구성이 다른 예전 투자은행 경쟁사에 견주어 저희와 뱅크오브아메리카처럼 시장과 은행 사업, 그리고 전통 소비자 사업을 함께 가진 은행에 부담을 유난히 크게 지운 것입니다. 누군가는 그것을 정책 결과로 원할 수도 있겠습니다만, 왜 그것을 정책 결과로 원하는지 이해할 수 없습니다. 그것이 은행이 실물 경제를 받칠 능력을 유난히 해치기 때문입니다. 누군가 그것을 원한다면 그렇다고 말해야 하고, 원하지 않는다면 세계적 시스템 중요 은행 점수의 단기 도매 조달 기여에서 위험가중자산을 분모에서 빼는 것처럼 아주 기술적으로 보이는 일의 결과로 그것이 우연히 벌어지게 두어서는 안 됩니다. 제이미가 「숫자를 옳게 내고 정책 목표를 분명히 하라」고 말하는 것이 바로 이런 것입니다.</p>
+<p>짐 미첼: 전적으로 동의합니다. 생각을 나눠 주셔서 고맙습니다.</p>
+<p>사회자: 다음 질문은 도이체방크의 맷 오코너 님입니다.</p>
+<p>맷 오코너: 안녕하십니까. 거래와 투자은행, 대출, 신용 등 대부분 또는 모든 실린더가 도는 것 같습니다. 이것이 최고인가요, 아니면 인공지능과 세계 국방비의 큰 증가, 세계 공급망 관리를 감안하면 오히려 주기의 이른 시점이라는 주장도 가능합니까. 그 모두를 합치면 어떻게 보십니까.</p>
+<p>제이미 다이먼: 최고에 가까워지고 있습니다. 얼마나 오래갈지 모를 뿐입니다.</p>
+<p>맷 오코너: 알겠습니다. 금리 기대가 계속 흔들리고 있고, 금리가 오르면 더 버는 자리에 있다고 보여 주셨습니다. 예금 행동이 물량과 반응 계수 양쪽에서 바뀌는 임계점이 있습니까. 반응 계수는 지금까지 예상보다 나았다고 하셨는데, 금리가 일정 폭 오르면 뜻있는 변화가 있을 수 있다고 보십니까.</p>
+<p>제러미 바넘: 좋은 질문입니다, 맷. 짧게 답하면 저희도 정말 모릅니다.</p>
+<p>두어 해 전에 이 질문을 하셨다면, 특히 소비자 예금에서 지급 금리 역학의 볼록성, 정확히 말해 음의 볼록성에 대한 질문이라고 답했을 것입니다. 이번 금리 주기 초에 물으셨다면 지금쯤 그 효과를 겪고 있을 것이라고 했을 텐데, 그렇지 않습니다.</p>
+<p>상식적으로 보면 어느 시점에 그것이 나타난다고 믿어야 합니다. 스트레스 테스트를 할 때, 그리고 조금 더 높은 물가 상승 환경과 조금 더 공격적인 연준 대응만이 아니라 크게 다른 것, 곧 실제 체제 변화가 있는 진짜 스트레스를 생각할 때, 저희가 스트레스에서 보는 것 하나가 「그런 환경의 결과로 지급 금리의 그런 가속이 어느 시점에 오는가」입니다.</p>
+<p>그래서 높은 금리에 대해 순진해서는 안 됩니다. 지금의 공시 민감도를 그대로 받아들이고, 실증 민감도가 공시보다 아마 크다는 것을 인정하더라도 볼록성 역학을 무시하면, 7% 금리 환경이 훌륭하다고 스스로를 설득할 수 있습니다. 예금 조직을 지키려고 사실상 대규모로 다시 사들여야 한다면 당연히 그것은 사실이 아닐 것입니다.</p>
+<p>제이미 다이먼: 저희는 그중 일부를 가정하고 있습니다.</p>
+<p>제러미 바넘: 저희가 생각하는 것입니다. 모형에 들어 있습니다. 절제의 큰 부분입니다. 문제는 언제냐이고, 당연히 경쟁 역학과 특히 예금 조직의 온전한 가치 제안이라는 더 큰 질문이 있습니다.</p>
+<p>맷 오코너: 도움이 됩니다. 고맙습니다.</p>
+<p>사회자: 다음 질문은 웰스파고의 마이크 메이오 님입니다.</p>
+<p>마이크 메이오: 안녕하십니까. 앞 질문에서 영업 지렛대가 마이너스인지 물으셨고 이유를 말씀하셨습니다. 그것이 여러분이 보는 방식입니까. 전년 대비 매출을 15% 키우면 비율로는 마이너스지만 금액으로는 2쪽을 볼 때 플러스라고 봅니다.</p>
+<p>제이미 다이먼: 플러스입니다.</p>
+<p>마이크 메이오: 그 숫자를 빼더라도 제가 서사를 만들지는 않겠습니다.</p>
+<p>제이미 다이먼: 분명히 플러스였습니다.</p>
+<p>제러미 바넘: 제가—</p>
+<p>제이미 다이먼: 하나만 더 짚겠습니다. 플러스였습니다만, 매출이 10% 오를 때 전체 마진이 25%라면, 간접비를 다 더하지 않으므로 그 증분의 한계 회수는 25%보다 훨씬 클 것입니다.</p>
+<p>마이크 메이오: 예, 알겠습니다.</p>
+<p>제이미 다이먼: 사람들이 그것을 잊는 편입니다.</p>
+<p>마이크 메이오: 그렇습니다.</p>
+<p>제이미 다이먼: 당연히 매출의 빠른 증가가 영업 지렛대의 큰 증가를 이끕니다.</p>
+<p>제러미 바넘: 제이미가 방금 말한 것에 동의합니다. 이것에 대한 질문이 몇 번 나왔고 저희가 올해 비용 안내를 25억 달러 올린 것도 작은 숫자가 아니니, 조금 더 분명하게 모아서 말씀드리겠습니다.</p>
+<p>먼저 저희가 지난해 4분기에 회사 연간으로 드린 안내를 기억하시고, 당시 시장 환경과 나머지 회사의 시장 제외 순이자수익에 대해 합리적인 가정을 하셨다면, 마이크, 정확히 무엇을 갖고 계셨는지는 모르겠습니다만 컨센서스는 올해 숫자에서 어떻게 정의하든 뜻있는 마이너스 영업 지렛대를 봤을 것입니다. 그래서 회사 설명회에서 제이미가 늘 말하는, 장기적으로 주기에 걸쳐 영업 지렛대가 성립하지 않는 이유를 길게 말씀드린 것입니다. 적어도 저희처럼 이런 회수를 내는 회사에는요.</p>
+<p>그 근본 원인은 제이미가 방금 말한 대로 고정비 기반과 변동비 기반이 있다는 것입니다. 변동비 기반은 넓게 정의한 자본시장 복합체에 유난히 딸려 있습니다. 저희는 금리 인상 주기의 뒤편에서 나오면서 예금 성장이 비교적 완만했고 순이자수익이 아직 역풍에서 빠져나오는 중이었습니다. 그동안 물가 상승과 투자, 늘 하는 것이 비용 기반을 밀었습니다. 그것이 올해의 영업 지렛대 그림이었습니다.</p>
+<p>제이미의 요점대로, 그 뒤 올해 상반기에 자본시장 복합체가 당시 기대를 65억 달러 웃돌았습니다. 저희는 상반기에 그것에 딸린 추가 비용 15억 달러를 계상했습니다. 그것이 한계 영업 지렛대에 대해 많은 것을 말해 줍니다. 안내를 올린 25억 달러 가운데 15억 달러는 사실상 이미 계상되었고, 남다르게 강한 실적의 반가운 직접 결과입니다. 하반기에 대해 암묵적으로 10억 달러를 더했고 몇 가지 뉘앙스가 있습니다. 매출 환경에 대한 저희 기대라는 면에서 거기서 결론을 너무 많이 끌어내지는 마십시오. 다른 요인과 시점 문제가 있습니다.</p>
+<p>높은 수준에서 하반기는 그렇게 될 것입니다. 회수와 판관비율 등 올해 갱신된 모형이 보여 주는 어떤 지표를 보시든, 실제로 중요한 회수의 관점에서 분명히 남다른 실적입니다.</p>
+<p>제이미 다이먼: 자산·자산관리에도 그런 것이 조금 있고, 신용카드 지출에도 조금 있고, 다른 사업에도 조금 있습니다.</p>
+<p>제러미 바넘: 그래서 제가 자본시장 복합체가 사실상 회사 전체이기도 하다고 말하는 것입니다.</p>
+<p>제이미 다이먼: 그렇습니다.</p>
+<p>마이크 메이오: 방금 주신 숫자를 바탕으로 하면 한계 마진이 77%입니다. 왜 그것이 최고인가요. 매출 환경이 최고일 수 있다는 말씀입니까, 아니면 보수적으로 말씀하시는 것입니까.</p>
+<p>제이미 다이먼: 아닙니다. 저는 그저 저희가 아주 건강하고 활발하고 들뜬 시장, 아주 높은 값과 아주 큰 물량 속에 있고 저희가 그 덕을 보고 있다고 봅니다. 얼마나 이어질지 모를 뿐입니다. 이보다 훨씬 좋아질 수 있느냐고요. 좋아질 수 있습니다만 얼마나요. 모르겠습니다.</p>
+<p>마이크 메이오: 두 번째 질문은 경영진 변화, 그리고 트로이가 소비자 은행을 맡는 것과 관련됩니다. 저희는 마리앤만큼 트로이를 잘 알지 못합니다. 여러분은 안에서 훨씬 많은 정보를 갖고 계십니다. 지나치게 단순화하고 과장하자면, 이제 외환 트레이더가 주택담보대출과 신용카드, 예금을 파는 셈입니다. 일부러 단순하게 말했습니다만, 과거에 그 경험이 없는 트로이가 소비자 사업을 이끌 옳은 사람이라는 자신은 어디서 오십니까.</p>
+<p>제이미 다이먼: 훌륭한 질문입니다, 마이크. 먼저 말씀드린 대로 사람을 평가하는 방식은 분석력이고 두뇌이며 감성이고 마음이고 영혼이고 문화를 나르는지입니다. 운영에 걸어 들어갈 수 있는가. 그는 시장과 투자은행에서 그것을 보여 주었습니다. 투자은행조차 방대한 운영 기능과 후선 기능, 기술 기능이 있고 거기서 훌륭한 전문성을 보여 주었습니다. 저희는 그것에 완전히 편안합니다.</p>
+<p>사람들이 회사 전반에서 경험을 갖는 것이 아주 중요하다고 봅니다. 투자은행만 아는 사람이 큰 은행을 맡아 투자은행만 챙기는 것을 본 적이 있는데, 믿어 주십시오, 나머지 조직이 고생할 수 있습니다. 나머지 조직에 대한 존중이 필요합니다. 그에게도 좋고 회사에도 좋다고 봅니다. 이미 들떠 있습니다. 늘 지점에 다니고 돌아다녔고, 앞으로 더 나아갈 것입니다.</p>
+<p>제러미 바넘: 마이크, 작은 정정입니다. 외환 현물 트레이더인 제 오랜 친구들에게 실례가 되지 않기를 바랍니다만, 트로이는 사실 옵션 트레이더였습니다. 저도 거기서 시작했고, 그가 기록을 바로잡아 주기를 바랄 것 같습니다.</p>
+<p>마이크 메이오: 알겠습니다. 고맙습니다.</p>
+<p>제이미 다이먼: 옵션 트레이더입니다.</p>
+<p>사회자: 다음 질문은 HSBC 의 사울 마르티네스 님입니다.</p>
+<p>사울 마르티네스: 안녕하십니까. 질문 받아 주셔서 고맙습니다. 인공지능에 대한 더 넓은 질문입니다. 효율에 대한 잠재적 이득과 회사 운영 방식에 대한 영향을 우리가 크게 과소평가하고 있다는 주장이 가능합니까. 블록은 여러 면에서 여러분과 아주 다른 회사입니다만, 인력의 40%를 줄이면서 인공지능 도구의 발전을 감안할 때 조직 구조를 백지에서 다시 보면 훨씬 가벼울 수 있고 제품 속도와 상업적 성과를 희생하지 않는다고 주장했습니다. 은행에도 그런 유사점이 있어서 다른 구조로 훨씬 민첩하고 효율적으로 굴러갈 수 있다고 보십니까. 민감한 주제인 것은 압니다.</p>
+<p>제이미 다이먼: 전혀 민감한 주제가 아닙니다. 저희는 인공지능을 고객을 위해 더 잘하는 데 쓸 것입니다. 그것이 저희 일입니다. 회사의 어떤 부분에서는 엄청난 효율이 있을 것으로 충분히 봅니다. 늘 분석하고 있습니다. 앞서 말씀드린 대로 거기에 꽤 많은 돈을 씁니다. 최소 기능 제품이 많습니다. 지금 회사 전체가 이것을 하고 있습니다.</p>
+<p>오늘 거의 1,000개 사용 사례가 있다고 보며, 정말 중요한 것은 위험과 사기, 마케팅, 헤징, 발굴, 기록, 아이디어 생성, 문서 읽기에 걸친 50개 정도라고 하겠습니다. 이제 막 시작한 셈입니다. 그것을 기대합니다.</p>
+<p>머리 한구석에 두셔야 할 것은, 어차피 하고 싶던 것을 그저 앞당기게 되는 영역도 있다는 점입니다. 어떤 응용과 고객 대면 같은 것을 생각해 보십시오.</p>
+<p>저희는 사람을 다시 교육할 수 있도록 준비하고 있습니다. 일자리를 30%나 40% 줄인 개별 영역이 있었고, 그 사람 대부분에게 다른 자리를 제안했습니다. 그것을 기대합니다.</p>
+<p>또 시간이 가면 이것이 파이서브와 FIS, 다른 핀테크 회사를 통해 더 작은 경쟁사에도 제공될 것을 기억해야 한다고 봅니다. 저희는 큰 컴퓨터와 메인프레임, 응용 프로그래밍 인터페이스, 여러 도구와 요령으로 25년 동안 쉬지 않고 이것을 해 왔습니다. 늘 더 효율적인 것을 만들려 해 왔습니다. 이번에는 더 빠를 것입니다. 극적일 것입니다. 회사 전체가 관여하고 있습니다. 7월에 임원 워크숍을 하면 프런트오피스부터 미들오피스, 백오피스, 마케팅, 위험까지 어디서나 큰 주제일 것이라고 상상하실 수 있습니다. 저희는 이 작은 혁명의 한가운데에 있고 계속 보고드리겠습니다.</p>
+<p>또 하나 짚고 싶은 것은, 어느 정도는 남보다 앞설 수 있겠지만 늘 벌어지는 일은 이득이 이 경우 JP모건이 아니라 고객에게 돌아간다는 것입니다. 다른 사람도 같은 일을 하고 있고, 짐작건대 그것이 더 낮은 비용과 더 낮은 오류율로 이어지기 때문입니다. 「아, 당신 자기자본이익률이 50%로 가서 거기 머물 것」이라고 말할 수는 없습니다. 자기자본이익률이 50%이고 한 해 10%씩 자란다면 50년이나 60년 뒤에는 아마 미국 국내총생산의 100%가 될 것입니다.</p>
+<p>사울 마르티네스: 예, 알겠습니다. 고맙습니다. 주식에 대해 후속으로 여쭙겠습니다. 제러미, 제 기억이 맞다면 이번 분기에 벌어진 그 특정한 일의 조합은 되풀이되기 어렵다고 하셨습니다. 이번 분기에 가장 예외적이었던 것이 무엇인지 조금 더 말씀해 주시겠습니까. 일부 동종 업체는 아시아와 그곳의 프라임 브로커리지를 말했고, 파생과 현물이 강했다고 하셨습니다. 이번 분기 힘에서 특히 눈에 띄고 앞으로 이어지기 어려운 영역이나 상품, 지역이 있습니까.</p>
+<p>제러미 바넘: 예. 제 말 뒤에 그리 대단한 것은 없습니다. 사실상 어떤 상용 인공지능 모형에게, 그것도 두 세대 이전 판본에게 이 질문을 해도 나올 답입니다. 다시 말해 널리 보도된 뻔한 것 전부입니다.</p>
+<p>주요 기업공개가 몇 건 있었습니다. 주요 지수 재조정이 있었습니다. 한국 주식시장에서 아주 복잡한 역학이 있었습니다. 아시아에서 활동이 많았습니다. 전반적인 환경이 아주 여러 면에서 역동적이고 흥미로웠습니다. 고객이 대단히 활발했습니다. 시장을 이끈 것은 기본적으로 그 모든 헤드라인입니다.</p>
+<p>당연히 그것이 되풀이될 수도 있습니다. 저는 그저 통계적으로 그 특정한 효과의 조합이 다시 나타나기는 어려워 보인다고 봅니다. 당연히 그럴 수도 있습니다.</p>
+<p>제이미 다이먼: 눈여겨보시는 분은 뉴욕증권거래소와 시카고상업거래소의 물량, 헤지펀드를 통한 물량으로 이 대부분을 날마다 보실 수 있습니다. 비밀이 아닙니다. 신용거래 대출도요. 분기 중에 이것이 벌어지는 것을 많이 보실 수 있습니다.</p>
+<p>사울 마르티네스: 알겠습니다. 고맙습니다.</p>
+<p>제이미 다이먼: 사울, 고맙습니다.</p>
+<p>사회자: 다음 질문은 뱅크오브아메리카의 이브라힘 푸나왈라 님입니다.</p>
+<p>이브라힘 푸나왈라: 안녕하십니까. 월가 쪽 배경은 많이 다뤘습니다. 제러미, 미국 경제의 실물 쪽을 말씀해 주시겠습니까. 주택과 부동산을 보면 취약함이 있다는 느낌이 있고 금리가 더 오를 수도 있습니다. 소비자 쪽에서 무엇을 보고 계신지, 금리가 오르면 회복력이 어떨지 감을 주십시오. 상업 대출 활동에서도 인공지능 너머로 설비투자가 넓어지는 것을 보고 계십니까, 아니면 아주 인공지능 중심입니까.</p>
+<p>제러미 바넘: 순서를 거꾸로 하겠습니다. 인공지능 설비투자 질문부터 짧게 다루겠습니다.</p>
+<p>저희는 조직 전반에서 꽤 괜찮은 설비투자와 그에 딸린 대출 성장을 보고 있으며, 적어도 겉으로는 그 일부가 인공지능과 관련 없어 보입니다. 다만 그 결론을 너무 강하게 끌어내기는 조금 망설여집니다. 인공지능 주제가 경제의 아주 여러 부분에 퍼지기 시작했기 때문입니다. 데이터센터 이야기가 결국 배관공과 전기 기술자 수요를 많이 만든다는 것과 같습니다. 조금 뻔하지 않은 곳에서도 나타나게 되고, 겉으로 인공지능과 관련 없어 보이는 어떤 대출 성장이나 설비투자도 여전히 인공지능일 수 있고 아닐 수도 있습니다.</p>
+<p>제이미 다이먼: 큰 숫자를 드리면, 설비투자가 한 해 약 4조 달러이고 인공지능은 지난해 4,000억 달러에서 올해 7,000억 달러로 갔다고 봅니다. 사람들이 예상하고 저희 팀도 그렇게 보는데, 내년에는 1조 달러를 조금 넘고 비인공지능 설비투자는 조금 줄 수 있습니다. 같은 사람들이 같은 일을 하고 있어서 가려내기 어렵습니다.</p>
+<p>제러미 바넘: 예. 며칠 전에 저희 경제학자와 반도체 법의 설비투자 영향에 대해 이야기했는데, 그중 일부가 끝나면서 더 직접적인 인공지능 지출로 대체되고 있습니다. 전체를 풀어내기가 조금 어렵습니다.</p>
+<p>소비자로 잠깐 가면, 몇 가지는 이미 다뤘습니다. 첫째, 지출은 괜찮고 튼튼하며 소득 구간 전반에서 그렇습니다. 세금 환급에서 순풍이 조금 있는 것 같습니다. 연체는 예상보다 조금 낮습니다. 그것도 신용점수 구간 전반에서 대체로 나은 실적입니다. 최근 연준에서 나온 경제 이질성 자료도 K자 서사를 크게 뒷받침하지 않는다고 봅니다. 저희는 이것을 생각하고 걱정하고 들여다보는데, 저희 관점에서 여러 면으로 봐도 K자 서사를 뒷받침할 것이 그리 많지 않습니다.</p>
+<p>취약함과 금리, 주택에 대한 말씀은, 물론 저희는 평소보다 조금 높은 물가 상승 환경에 있습니다. 마리앤이 어느 시점에 실질 임금 성장이 마이너스인 소비자 집단과 그것이 그 사람들에게 얼마간 어려움을 만들 수 있다는 말을 했다고 봅니다. 통계적으로 그 일부는 어느 시점 어느 집단에서든 늘 사실이겠습니다만, 그것은 아마 지켜볼 영역입니다.</p>
+<p>전반적으로 오랫동안 이어진 긴 확장이었습니다. 경제가 위쪽으로 놀라게 했고 소비자의 힘도 위쪽으로 놀라게 했습니다. 그것이 필연적으로 모두를 취약함과 그것을 바꿀 수 있는 것에 대해 걱정하게 만듭니다. 제가 늘 말하듯 소비자 신용 실적에 관한 한 그것은 노동시장에 달렸습니다. 노동시장에 대해 새롭거나 남다른 이야기를 제게서 듣지는 못하실 것입니다. 우리 모두 같은 숫자를 보고 있고 놀랄 만큼 회복력이 있었습니다. 지금으로서는 그것이 서사입니다.</p>
+<p>이브라힘 푸나왈라: 알겠습니다. 자본에 대해 후속으로 여쭙겠습니다. 초과 자본이 있고 자기자본이익률이 강합니다. 여기서 왜 유형자산의 세 배에 자사주를 되사십니까. 상황이 이토록 좋을 때 나쁜 일이 생길 수 있으니, 만일을 위해 초과 자본을 더 쌓지 않는 이유는 무엇입니까.</p>
+<p>제이미 다이먼: 답하기 전에, 저는 주말 노트를 늘 즐겨 읽는다고 말씀드리고 싶습니다. 통찰이 있고 때로 아주 재미있습니다. 고맙습니다.</p>
+<p>이브라힘 푸나왈라: 고맙습니다.</p>
+<p>제이미 다이먼: 말씀이 정확히 맞습니다. 저희는 값이 오르면 자사주를 덜 사고 값이 내리면 더 사고 싶다고 늘 말해 왔습니다. 두 해 전이라면 초과 자본이 많아 고민이었습니다. 저희는 여전히 그 숫자를 대략 400억 달러 정도로 봅니다. 이제 시간이 가면서 실제로 그것을 배치하게 될 것으로 봅니다.</p>
+<p>세상이 커졌습니다. 더 복잡해졌습니다. 방금 유럽 순방에서 돌아왔습니다. 저희 보안 회복력 계획, 초대형 클라우드 사업자, 필요가 그저 큽니다. 인공지능만이 아닙니다. 세계 기반 시설, 세계의 재무장, 진행 중인 무역의 재구성, 정부의 엄청난 필요를 말하는 것입니다. 세계 재정적자가 거의 4.5%나 5%인데 아주 큰 숫자이고 같은 자본을 놓고 겨룹니다.</p>
+<p>저희는 그것이 배치될 것으로 보며 그것은 결과가 따릅니다. 시장에 무엇을 할지 말하지는 않겠습니다만 대체로 동의합니다. 배치할 수 있다고 보면 그것은 자사주를 되사는 것과 아주 다릅니다.</p>
+<p>또 저는 「주주에게 돌려준 돈」이라는 그 숫자를 없애고 싶다고 늘 생각해 왔습니다. 그것을 보는 것조차 싫습니다. 자사주를 되사는 것은 주주에게 돈을 돌려주는 것이 아니기 때문입니다. 투자 결정을 하는 것이지 주주에게 돈을 돌려주는 결정을 하는 것이 아닙니다.</p>
+<p>변화가 일어나는 것을 보실 수 있습니다. 무엇인지 말씀드리지 않을 뿐입니다. 지난번에 200억 달러를 언급한 것이 실수였습니다. 그보다 훨씬 많이 할 수도 있고 전혀 안 할 수도 있습니다. 짚으려던 것은 저희가 있는 모든 사업에서 유기적 성장의 엄청난 기회가 있다는 것입니다. 유기적 성장은 어렵습니다. 기술이고 사람이고 시스템이고 지점이고 은행원이고 채용이고 교육입니다.</p>
+<p>유럽 일부에서 저희가 어떤 영역에서 점유율을 두 배로 올렸는데도 훨씬 더 할 수 있다고 그들이 본다는 것을 알고 놀랐습니다. 나라별로, 그리 잘 안 되고 있다고 하는 나라까지 포함해서요. 여기서도 사실이라고 봅니다. 미국에 지점이 있습니다. 신용카드 사업이 있습니다. 한때 애플 사업이 있었고, 더 나은 제품과 서비스를 내놓는다면 꽤 큰 기대를 걸고 있습니다.</p>
+<p>목표는 17% 회수로 자본을 배치하는 것입니다. 그것이 목표이고 시간이 가면 할 수 있다고 봅니다.</p>
+<p>늘 비유기적인 것도 봐야 합니다. 저희가 원치 않는 것은 비유기적인 것을 유기적인 것에 대한 약함의 표시로 보는 것이며, 회사들이 때로 그렇게 한다고 봅니다. 어떤 영역에서 왜 잘하지 못하는지에 집중해야 할 때 인수합병에 대해 헛소리를 합니다.</p>
+<p>참고로 저희에게는 경쟁이 많고 전에도 짚었습니다. 아주 좋은 경쟁입니다. 훌륭히 하고 있는 골드만삭스만이 아닙니다. 오늘 아침 숫자를 안 보셨다면 저는 봤습니다. 스트라이프와 페이팔, 캐시앱, 블록, 차임, 소파이, 레볼루트가 있고 그들은 잘합니다. 그들을 따라잡거나 바라건대 일부보다 더 잘하려면 일정한 투자를 해야 합니다. 그 모두를 하고 있습니다.</p>
+<p>회사에 좋을 수 있는 것을 비유기적으로도 늘 살펴야 합니다. 올해 여러 건을 했습니다. 아시다시피 대부분 좋았습니다. 몇 건은 그리 좋지 않았습니다. 계속 살펴볼 것이고 열린 마음입니다. 어떤 특정한 것이나 특정한 곳이 아니었습니다. 인접 영역일 수도, 자료 관련일 수도, 여러 영역일 수도 있습니다. 여러 시험 과제가 진행 중입니다. 체이스 영국이 시간이 가면서 훌륭한 유럽 디지털 은행이 되도록 계속 키우기를 바랍니다. 그렇게 하려면 많은 시간과 노력이 들 것입니다. 좋은 지적을 하셨습니다.</p>
+<p>이브라힘 푸나왈라: 읽고 계시다니 기쁩니다. 제 부모님이 자랑스러워하실 것입니다. 제이미, 고맙습니다.</p>
+<p>제이미 다이먼: 물론 그분들이 그를 고용했지요.</p>
+<p>사회자: 다음 질문은 에버코어의 글렌 쇼어 님입니다.</p>
+<p>글렌 쇼어: 고맙습니다. 짧은 후속 두 가지입니다. 지난 몇 번 공개적으로 말씀하실 때 작업 중인 스마트 캐시 도구에 대한 언급이 있었습니다. 아직 초기라고 하셨습니다만 기술은 때로 빠릅니다. 그 도구의 상태와 언제 누구에게 내놓을지, 그리고 시간이 가면 돈에 더 값을 치러야 한다는 말씀도 조금 더 듣고 싶습니다.</p>
+<p>제이미 다이먼: 예. 앞서 제러미가 말한 돈의 속도와 그것이 새 세상에서 어떻게 움직일지와 이어집니다. 저희는 그것에 얼마간 준비되어 있습니다.</p>
+<p>이것은 아직 시험 사례입니다. 사람마다 처지가 다르고, 실제로 계좌를 보면 이것이 모든 계좌에 해당하지는 않습니다. 좁은 계좌 구간에 해당하며 그들의 투자 사업과 예금 사업을 놓고 겨루는 곳입니다. 일정한 시험이 나오는 것을 보시게 될 것이고, 그다음 저희가 무엇을 할 수 있고 없는지 알게 되실 것입니다. 그중 일부를 해 보면서 많이 배울 것입니다. 고객에게도 저희에게도 좋을 수 있다고 봅니다. 저희는 그저 돈을 낭비할 방법을 찾는 것이 아닙니다.</p>
+<p>글렌 쇼어: 알겠습니다. 올해 안에 나오는 것이지요.</p>
+<p>제이미 다이먼: 예. 올해 안에 무언가 보시게 됩니다.</p>
+<p>글렌 쇼어: 좋습니다. 방금 짧게 짚으신 유럽 소비자 은행 목표를 어떻게 정리하시겠습니까. 유럽 주요 시장 전반에서 소비자 은행으로 무엇이 되려 하십니까.</p>
+<p>제이미 다이먼: 벽돌과 시멘트만 이야기하던 때는 지역 은행의 브랜드와 능력에 맞서 겨룰 수 없어서 그러지 않으려 했습니다. 미국과 달리 그곳에서는 모든 간접비와 다른 언어, 다른 규제 체계를 더해야 합니다. 그럴 이유가 없었는데 디지털이 그것을 바꿨을 수 있습니다.</p>
+<p>체이스 영국을 네다섯 해 전에 시작했습니다. 완전한 신생 사업이었고 시작과 멈춤이 조금 있었습니다만 영국에 고객이 거의 300만 명, 250만 명쯤 있다고 봅니다. 베를린에도 열었습니다. 독일에서 생각보다 훨씬 잘했고 아직 수익이 나지는 않습니다.</p>
+<p>거기서 봐야 할 것은 플랫폼이 있다는 점입니다. 플랫폼은 돈이 들지만 더 많은 고객과 더 많은 나라에 나눠 쓸 수 있습니다. 손익분기에 이르고 그다음 바라건대 수익을 낼 수 있습니다. 영국에 투자 상품을 더했습니다. 다른 곳에도 더하려 할 것이고 아마 신용카드도요. 바라건대 JP모건체이스의 강점 위에 세운 범유럽 성공 디지털 은행이 되는 것이 꿈입니다.</p>
+<p>저희는 프라이빗뱅크입니다. 여기에 고급 부문 큰 사업이 있습니다. 국경을 넘나드는 고객이 많습니다. 교육 능력과 인수 능력, 리서치 능력이 많습니다. 시간이 가면서 계속 조정되고 있습니다. 저희는 늘 이것을 완전히 새로운 것이 아니라 시간이 가면서 커지는 것이라고 불렀습니다. 큰 기대를 걸고 있습니다. 경영진이 훌륭히 하고 있습니다. 저희는 「무엇을 하고 싶은지, 무엇을 다르게 하고 싶은지, 무엇을 배웠는지 계속 와서 말해 달라」고 합니다. 저희는 얼마간 인내심이 있습니다.</p>
+<p>글렌 쇼어: 저희도요. 제이미, 고맙습니다.</p>
+<p>사회자: 다음 질문은 RBC 의 제라드 캐시디 님입니다.</p>
+<p>제라드 캐시디: 고맙습니다. 두 분은 지난해 말 인수 심사와 신용에서 얼마간 과열을 보고 있다고 말씀하셨습니다. 제러미는 자본시장의 위험 선호를 말씀하셨습니다. 경쟁사의 신용 인수 심사에서 무엇을 보고 계십니까. 더 미쳐 가고 있습니까, 아니면 여전히 꽤 괜찮습니까.</p>
+<p>제러미 바넘: 미쳤다는 것은 강한 말입니다만, 한 주 전에 이 문제를 들여다보는 데 시간을 좀 썼고 몇 가지 사례를 들었습니다. 어떤 이유에서인지 데이터센터 인수 심사 영역이 사람들이 무엇을 하고 있는지의 지표로 저에게 와닿습니다.</p>
+<p>저희는 몇몇 거래를 넘겼습니다. 데이터센터를 볼 때 핵심 질문은 전력 공급이 어떻게 되는가, 임차인이 어떻게 되는가이기 때문입니다. 널리 논의된 것이고, 저희는 그런 위험 전반에서 무엇을 할 뜻이 있고 무엇을 하지 않을지 다스리는 꽤 정밀한 틀이 있습니다. 몇몇 거래가 들어왔을 때 저희는 그저 「그건 안 하겠다」였습니다.</p>
+<p>보통 있는 일이라고 봅니다. 경쟁적이고 사람들이 참여하고 싶어 합니다. 어떤 경우에는 데이터센터를 짓는 것이 신생 성격의 주체일 때 그 공간에서 관계 대출 요소가 아이러니하게 일어나고 있습니다. 그것도 이야기의 한 부분입니다.</p>
+<p>인수 심사가 그렇게까지 나빠졌다고 지붕 위에서 외치고 있지는 않다고 봅니다만, 보통의 압력은 보인다고 봅니다. 저희는 늘 하던 방식으로 그것을 헤쳐 갑니다. 곧 특히 중요한 고객을 위해, 그리고 그것이 옳다고 느끼는 상황에서는 어느 정도 유연하게 갑니다. 다만 전반적으로 저희는 선을 지키는 쪽이 되려 하고, 저희 자신의 위험 선호와 환경에 대한 알맞게 회의적인 시각에 이끌리도록 합니다.</p>
+<p>제이미 다이먼: 저희는 신용 인수 기준의 큰 악화를 말한 것이 아닙니다. 아주 가벼운 것으로 말했다고 봅니다만, 여러 축에 걸쳐 있습니다. 사람들의 매출 성장 가정, 비용의 되더하기, 현물 대신 이자를 얹는 방식이 늘어난 것 같은 것입니다. 참고로 전면적인 것은 아닙니다. 다른 곳보다 심한 참여자가 있습니다. 약해진 약정도 있고, 만기 연장 위험을 더 지는 곳도 있습니다. 곧 금리가 오르면 기초 노출과 달리 금리 노출을 얼마나 지느냐 같은 것입니다.</p>
+<p>그 스펙트럼에 걸쳐 조금씩 약해진 것이 보입니다. 저희가 늘 짚으려는 것은, 신용 주기가 올 텐데 그때 모두가 어떻게 버티느냐입니다. 실적이 종 모양으로 나오지는 않을 것이라고 봅니다. 몇몇 아웃라이어가 있을 것이며, 참고로 세계 금융위기 때도 그랬습니다.</p>
+<p>제라드 캐시디: 제이미, 전적으로 동의합니다. 순진하게 들리고 싶지 않습니다만 규제 전망에 대한 질문입니다. 바젤 III 마무리가 있고 바라건대 연말쯤 성문화될 것입니다. 내년에는 바라건대 차등 적용이 있을 것입니다. 규제 당국이 그저 정착하는 시기를 그려 보실 수 있습니까. 지난 20년 동안 규제 당국이 은행업에 영향을 주는 변화가 끊이지 않았습니다. 은행주 가치 평가를 높일 수 있는 규제 안정기에 들어갈 수 있습니까.</p>
+<p>제러미 바넘: 질문을 둘로 나누겠습니다. 안정을 그려 볼 수 있는가, 그리고 가치 평가에 대한 영향입니다.</p>
+<p>안정에 대해서는 규제 안정이 바람직하다고 말하는 것이 순진하다고 보지 않습니다. 오히려 상당히 초당파적인 생각이라고 봅니다. 위기에 큰 반응이 있었고 그다음 그 반응에 대한 반응이 있었으며, 그 진폭이 줄어들어 대체로 옳은 자리에 이르는 것이 이해할 만하고 옳다고 봅니다.</p>
+<p>솔직히 은행이 여러 형태의 규제 제약을 지키는 데 주로 집중하는 것이 아니라, 그것은 대체로 최후의 보루로 작동해야 하고, 오히려 자기 기준이 무엇이고 자기 위험 선호가 무엇인지 생각하며 그것이 어떤 결정이든 진북이 되는 곳에 이르는 것이 좋습니다. 저희는 그 상태에 가까워지고 있다고 보며 좋은 일일 것입니다.</p>
+<p>그 상태에 이르는 것이 은행주 가치 평가에 특히 우호적일지는 여러분께 맡기겠습니다. 적어도 저희 같은 은행에는 그것이 지금 큰 부담이거나 최근에 그랬다고 확신하지 않습니다.</p>
+<p>제이미 다이먼: 저는 하나 덧붙이겠습니다. 대통령이 많은 사람을 더 쉽게 교체할 수 있게 한 대법원 결정 하나가 규제가 왔다 갔다 할 가능성을 줄입니다. 이제 정말 벌어져야 할 일은 입법할 때 의도와 원하는 바를 더 분명히 쓰는 것이라고 봅니다. 「이것을 독립으로 두고 싶다」거나 「이만큼만 교체할 수 있다」거나 「규제가 뒤집히는 것을 원하지 않는다」고 쓸 수 있었을 것입니다.</p>
+<p>미키 보먼과 케빈 워시가 한 걸음 물러서서 20년 동안 광범위했던 변화 전반을 살펴보는 것이 정말 마음에 듭니다. 끝이 없었습니다. 흔히 궁극적인 의도나 의도된 결과 없이요. 체계 안이든 밖이든 그들이 원하는 것이 무엇인지가 체계를 더 안전하게 만듭니다. 저는 실제로 체계를 훨씬 더 안전하게 만들 수 있다고 봅니다. 훨씬 더요. 그것이 진짜 목표여야 합니다. 관료적 보고를 층층이 더하는 것이 아니라요.</p>
+<p>일부 규제 당국이 이제부터 안전성과 건전성에 집중하겠다고 했습니다. 그렇게 한다면 저희에게 시정 요구가 하나도 없었을 것입니다. 그 가운데 어느 것도 저희 안전성과 건전성과 관련이 없었기 때문입니다. 다른 문제와 관련되었습니다. 안전성과 건전성에 관한 것이었다면 실리콘밸리은행과 퍼스트리퍼블릭은 벌어지지 않았을 것이라고 봅니다. 그저 공시되어 있던 금리 위험을 너무 많이 졌다는 그 하나 때문입니다.</p>
+<p>어쨌든 한 걸음 물러서서 이것을 밝은 데서 보고, 무엇이 통했고 무엇이 통하지 않았는지 아주 정직하게 보는 것이 목표여야 한다고 봅니다. 정리 절차는 통하지 않았습니다. 정리와 회생은 통하지 않습니다. 재할인 창구도 다르게 봐야 합니다. 그것이 이루어지면 은행이 무너질 때마다 숨죽이지 않아도 되는 더 안전한 은행 체계를 가질 수 있다고 봅니다.</p>
+<p>제라드 캐시디: 제 생각과 똑같습니다. 제이미, 제러미, 고맙습니다.</p>
+<p>제이미 다이먼: 이런 것을 아주 잘 아는 분들이 규제 당국에 그런 권고를 하셔야 합니다. 체계가 더 나아지는 것은 우리 모두의 이익입니다. 우리 가운데 하나가 아니라 우리 모두입니다.</p>
+<p>제라드 캐시디: 동의합니다. 고맙습니다.</p>
+<p>사회자: 마지막 질문은 모건스탠리의 마난 고살리아 님입니다.</p>
+<p>마난 고살리아: 안녕하십니까. 제러미, 연초에 짚으신 여러 비용 항목, 곧 물량 관련 비용과 은행원, 기술, 마케팅을 생각하면 비용 안내 증가의 대부분이 매출 관련 항목에서 온다는 것은 압니다. 이 환경을 감안해 기술이나 마케팅 지출을 앞당기면서 다른 범주도 올리고 계십니까.</p>
+<p>제러미 바넘: 예, 그런 것이 얼마간 있습니다. 저는 단순하게 유지하면서 큰 축, 곧 물량과 매출 관련 비용에 유난히 집중하려 합니다. 늘 그렇듯 오르내리는 것이 있고 일부는 마케팅 전략 같은 것과 관련되는데 그것은 아마 공개하고 싶지 않습니다.</p>
+<p>올해 재무적으로 뜻있지는 않지만 흥미롭고 앞으로 그렇게 될 수 있다고 보는 주제 하나는 토큰 비용 문제입니다. 저희가 시간을 꽤 쓰고 있는 것이고, 아마 미국 기업계 거의 모두가 그럴 것입니다.</p>
+<p>오해가 없도록 말씀드리면 상반기에는 사소한 숫자입니다. 하반기에는 그 숫자가 뜻있게 빨라질 것으로 봅니다. 그래도 연간 기여는 여전히 사소하고, 당연히 얼마간 예산에 넣었으므로 현재 전망이나 전망 수정에 뜻있는 축이 결코 아닙니다.</p>
+<p>프런티어 연구소의 말을 들으면 지수적 증가와 사용의 가속을 이야기하는데, 그것이 당연히 그들 매출을 이끌고 있고 누군가는 그 청구서를 내고 있습니다. 어떤 뜻에서 저희는 경제 전체의 대표 같은 것이어서, 아마 최첨단 채택과 사용에서 조금 뒤처져 있고 저희 회사의 성격상 그래야 합니다.</p>
+<p>내년과 그 이후로 가면서 저희에게 중요한 질문입니다. 좋은 소식은 이것에 대해 아주 질 높은 생각을 많이 했다는 것이고, 지난 두어 해 동안 쌓은 기반의 상당 부분이 알맞은 목적에 알맞은 모형을 쓰는 데 꽤 정교해질 자리에 저희를 놓을 것입니다.</p>
+<p>시의적절한 예 하나만 들면, 조금 긴 보고서를 쓰시는 분들께 실례가 되지 않기를 바랍니다만, 짐작하시듯 사람들이 인공지능 도구로 그 보고서를 요약하기를 좋아합니다. 아시다시피 도구가 그것을 꽤 잘합니다. 애널리스트 보고서를 요약하는 데 최신 최첨단의 엄청나게 비싼 모형이 정말 필요하지 않습니다.</p>
+<p>생각은 알맞은 목적에 알맞은 모형을 쓰고, 적절한 곳에서는 공개 소스에 대해 똑똑하게 굴며, 끝내 값어치를 얻도록 하는 것입니다. 결국 저희는 훨씬 큰 능력을 갖거나 훨씬 큰 효율을 갖거나 둘 다이거나, 더 나은 매출 결과를 내거나 더 효과적으로 겨루게 될 것이고, 그것을 다루는 데 절제가 필요합니다. 지금 진행 중인 작업입니다.</p>
+<p>마난 고살리아: 아주 도움이 됩니다. 상업·투자은행의 자본 배분 증가에 대해서요. 얼마나 민첩할 것으로 보십니까. 지금이 배분의 정점이라고 보십니까. 부딪히고 있는 내부 한도가 있습니까. 환경이 지금 같다면 그 사업에 재무상태표를 더 배분할 여지가 있습니까.</p>
+<p>제러미 바넘: 내부 한도 관리에 대한 논의는 확실히 하지 않겠습니다. 언론 통화에서 이 질문을 받았고 여러분 가운데 못 들으신 분도 있을 텐데, 정확히 말씀하셨습니다만 정밀하게 짚고 싶습니다.</p>
+<p>사람들이 때로 자본 배분을 마치 헤지펀드처럼, 곧 사람들에게 자금을 주고 가서 쓰라고 하는 것처럼 생각합니다. 그렇게 굴러가지 않습니다. 정반대입니다. 다시 말해 저희에게는 고객을 여러 방식으로 받쳐 달라는 수요가 있습니다.</p>
+<p>분명히 하자면 수동적 효과라고 부를 만한 것도 있습니다. 당연히 변동성이 커지면 시장위험자본이 수동적으로 올라가고, 세계 주식시장이 오르는 것만으로도 프라임 사업 같은 것에 딸린 위험가중자산이 늘어납니다. 능동적 효과와 수동적 효과가 있는데, 능동적 효과는 고객 필요에 대한 저희의 응답입니다.</p>
+<p>당연히 회사로서 초과 자본이 아주 많고, 제이미가 말한 대로 저희 주된 목표는 그것을 유기적으로 배치하는 것입니다. 상업·투자은행 고객이 여러 방식으로 받쳐 주기를 원하고 저희가 위험 선호와 회수 관점에서 말이 되는 방식으로 그것을 할 수 있으면, 저희에게는 그렇게 할 자본이 충분합니다. 그렇게 합니다.</p>
+<p>때로는 다른 재무 자원 제약이 있고, 그것을 관리하는 것이 저희가 하는 일의 한 부분입니다. 회사 설명회에서 조금 말씀드렸는데, 지금 체계는 자본은 꽤 넉넉한데 한계에서 유동성은 덜 넉넉합니다. 특히 연준 재무상태표 축소라는 밝힌 목표를 감안하면 그것은 당연히 저희가 목소리를 내는 영역입니다. 그것을 하려면 지급준비금에 대한 은행 수요를 정말 줄여야 하고, 그러려면 아마 유동성 규제에 얼마간 조정이 필요합니다. 그것이 다음 의제입니다.</p>
+<p>제이미 다이먼: 맞습니다. 저희 위험 기준은 바뀌지 않았습니다. 사람들이 스스로 골라 다른 곳을 택하면서 이런 것이 얼마간 바뀔 수도 있고, 저희는 그래도 괜찮습니다.</p>
+<p>마난 고살리아: 알겠습니다. 고맙습니다.</p>
+<p>제러미 바넘: 대단히 고맙습니다.</p>
+<p>사회자: 고맙습니다.</p>
+<p>제이미 다이먼: 고맙습니다.</p>
+<p>사회자: 고맙습니다. 더는 질문이 없습니다. 오늘 통화에 참여해 주신 모든 분께 감사드립니다. 이제 연결을 끊으셔도 되며 좋은 하루 되십시오.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good morning, ladies and gentlemen. Welcome to JPMorgan Chase&#x27;s second quarter 2026 earnings call. This call is being recorded. Your line will be muted for the duration of the call. We will now go live to the presentation. Information concerning forward-looking statements and non-GAAP financial measures included in this presentation can be found in JPMorgan Chase&#x27;s earnings press release and investor presentation posted on the investor relations website. Please stand by. At this time, I would like to turn the call over to JPMorgan Chase&#x27;s Chairman and CEO, Jamie Dimon, and Chief Financial Officer, Jeremy Barnum. Mr. Barnum, please go ahead.
+
+Jeremy Barnum: Thanks, Amanda, and good morning, everyone. Including the significant items noted on the page, the firm delivered net income of $16.9 billion, EPS of $6.14, and an ROTCE of 23%. Excluding the significant items, revenue was up 15% year-on-year, predominantly driven by markets revenue, higher asset management fees in AWM and CCB, higher investment banking revenue, and higher deposit and loan balances, partially offset by the impact of lower rates. Expenses of $27.3 billion were up 15% year-on-year, largely driven by volume and revenue-related expense, as well as growth in front office hiring and labor inflation. Credit costs were $2.5 billion, with net charge-offs of $2.4 billion and a net reserve build of $149 million. In terms of the balance sheet, we ended the quarter with a standardized CET1 ratio of 14.1%, down 20 basis points versus the prior quarter, as net income was more than offset by higher RWA and capital distributions. This quarter&#x27;s standardized RWA increase of approximately $103 billion is largely driven by increases in financing across our markets business, as well as growth in traditional lending. As you saw in our CCAR press release in June, the board intends to increase the quarterly dividend to $1.65 per share, effective in the third quarter. Moving to our businesses. CCB reported net income of $5.3 billion. Revenue of $20.3 billion was up 8% year-on-year, predominantly driven by higher card NII, largely on higher revolving balances, as well as higher operating lease income in auto and asset management fees in wealth management. A few points to highlight. Consumers and small businesses continue to show resilience despite elevated gas prices and inflation, with higher tax refunds and a solid labor market contributing to strong spend growth. In banking and wealth management, average deposits were up 3% year-on-year and 2% quarter-on-quarter, driven by strong net new checking account growth of over 500,000 accounts this quarter. Client investment assets were up 21% year-on-year, driven by market performance along with strong flows. In card services, we refreshed the Sapphire Preferred card in June, following the successful refresh of several other products over the last 12 months. The CIB reported net income of $9.7 billion. Revenue of $24.9 billion was up 27% year-on-year, driven by strong performance across the businesses. IB fees were up 30% year-on-year, reflecting double-digit growth across all products, with particularly strong performance in equity underwriting. While this quarter&#x27;s performance was supported by both some large ECM deals and the acceleration of the closure of some M&amp;A transactions, the pipeline remains quite robust, and the current activity levels seem to be encouraging more activity. As a result, while conversion will obviously be dependent on market conditions, we expect activity levels to remain healthy. In markets, fixed income was up 6% year-on-year, with solid performance in credit, currencies in emerging markets, and rates, partially offset by lower revenue and commodities. The equities business delivered an exceptionally strong quarter, with revenue up 86% year-on-year, reflecting the highly dynamic market conditions. We saw strength across products and regions. Flows were strong, and trading was favorable in both derivatives and cash, and Prime benefited from higher client activity and balances. Turning to asset and wealth management, AWM reported net income of $2 billion, with pre-tax margin of 38%. Revenue of $6.9 billion was up 19% year-on-year, driven by growth in management fees on higher average market levels and strong net inflows, as well as investment valuation gains, higher loan balances, and higher brokerage activity. Long-term net inflows were $50 billion, with continued strength across fixed income and equity. AUM of $5.1 trillion was up 18% year-on-year, and client assets of $7.7 trillion were up 19% year-on-year, driven by higher market levels and continued net inflows. Before turning to the outlook, corporate reported net income of $4.2 billion on revenue of $6 billion, which includes the significant items noted in the presentation. In terms of the full year 2026 outlook, we now expect NII ex-Markets to be about $96.5 billion, and total NII to be approximately $105.5 billion as a function of markets NII increasing to about $9 billion. The new adjusted expense outlook is about $107.5 billion, with the increase primarily due to higher volume and revenue-related expenses driven by the activity levels and associated revenue outperformance. Finally, we now expect card net charge-off rate to be approximately 3.2%, reflecting better-than-expected consumer credit performance. With that, we&#x27;re now happy to take your questions, so let&#x27;s open the line for Q&amp;A.
+
+Operator: Thank you. For participants dialed in on the analyst side of today&#x27;s conference call, if you would like to ask a question, please press star one to be entered into the queue. We kindly request that you ask one question and only one related follow-up. If you would like to ask an additional question, please press star one to be re-entered into the queue. For our first question, we will go to the line of Ken Usdin with Autonomous Research. Your line is open.
+
+Ken Usdin: Thanks. Hi, good morning. Jamie, I was just wondering if you could start by just evaluating on the recent management changes and elevation of Doug and Troy to co-presidents, and just anything we should be thinking about in terms of the ongoing development of the leadership team and anything it may mean in terms of your tenure as a CEO from the board&#x27;s perspective. Thanks.
+
+Jamie Dimon: It&#x27;s exactly, I think we try to be totally clear on the press release, which is, look, Marianne is an exceptional individual as a human being, as a leader, and is obviously an executive. The board made a decision to go ahead with making two co-presidents, which will be preparing them to do far more at the company, be prepared. Hasn&#x27;t changed the timetable or anything, and obviously wish Marianne the best. As a result, she decided, when she knew about the plans, that she&#x27;d rather retire than stay here. That&#x27;s it. No mystery.
+
+Ken Usdin: Okay. Very good. Jeremy, on your follow-up to the strength that you&#x27;re seeing across investment banking and markets, I know it depends on conversion opportunities and just the environment, but this is clearly far higher level of activity than anyone would have expected. How do you judge the sustainability, and how do you judge just how risk-on are we across the various businesses? Thanks.
+
+Jeremy Barnum: Good question, Ken. I would actually bifurcate that a little bit between investment banking and markets, in the sense that by historical standards, investment banking fees were fine, but they weren&#x27;t at sort of super peak level. They had some room to come up a little bit. One of the things we looked at is, okay, how much cannibalization of the future pipeline might have happened through the acceleration this quarter? Or to what extent were this quarter&#x27;s results particularly elevated as a result of some of the large high-profile IPOs and other capital raisings in particular. I think clearly there was some pull forward, and clearly the large deals contributed meaningfully to this quarter of results. At the same time, the pipeline is actually quite robust, and to some degree, it feels a little bit, we&#x27;re guessing here obviously, but it feels a little bit as if the high profile nature of the activity this quarter and just the generally robust environment is itself begetting more activity. I obviously don&#x27;t want to get into guiding you, and in any case, we&#x27;re just guessing. That&#x27;s maybe just a little bit of context about how we&#x27;re thinking about the trade-off between the robustness of the pipeline and the fact that there was some pull forward and some kind of exceptional events this quarter. On the market side, I would probably separate between fixed income and equities. All the normal caveats, like we don&#x27;t know, anything can happen. Clearly, markets revenues in general have been quite elevated and strong for some time, although, as we pointed out, that also is associated with much more financial resource deployment in support of our clients. I think the particular set of things that happened in equities this quarter, it&#x27;s a little bit hard to imagine that being repeated. The background environment is quite supportive. We&#x27;ll see what happens. In the end, we&#x27;re just trying to serve the clients and manage the risk and get our fair share of the business. Overall, obviously, the environment feels pretty good. I guess you did say something about risk on, and you said how risk on are we. Not to be pedantic, but I think the question, the we matters, right? The market is clearly extremely risk on, and we&#x27;re kind of takers of that. We&#x27;re trying to strike the right balance between supporting all our clients and being appropriately cautious in an environment that has some complicated dynamics in it.
+
+Operator: Does that conclude your question?
+
+Ken Usdin: All set. Thank you.
+
+Operator: Thank you. Our next question comes from Chris McGratty with KBW. Your line is open.
+
+Chris McGratty: Good morning. Thanks for the question. On deposits, what stuck out was slide four to me, the growth in CCB in the quarter. Interested in kind of the progression towards that 15% retail market share that you&#x27;ve talked about in the past, and really how higher for longer may impact the pace of market share gains over time. Thanks.
+
+Jeremy Barnum: Sure. Let me just do near-term deposits for the company quickly. Let me actually start with wholesale. Wholesale deposit growth was quite strong this quarter, actually, and has been for the first half of the year. If you recall, last year was particularly strong. I think this year we were expecting it to be sort of fine, but slightly less strong. So far, the first sort of half of the year has outperformed our expectations. Obviously, a lot of that is the strength of the franchise and winning deals and taking share, but some of it is also the kind of lending environment, particularly the sort of BFI space and a lot of the data center stuff. However you look at it, you have a little bit of the dynamic of loans creating deposits, and that&#x27;s going to disproportionately show up in wholesale. That&#x27;s probably a little bit of a tailwind for wholesale. On consumer, we talked about expecting low single-digit growth this year, that expectation is still in effect. It&#x27;s unchanged, which is good because I think there were some different moving pieces there and they could have played out differently in some sense. If you look at what those pieces were, it was fundamentally the balance between ongoing very robust net new checking account growth and the question of yield-seeking flows and the impact that that was having or not having on average balances per account. You saw obviously very strong net new checking accounts this quarter. In light of the fact that the rate environment is a little bit more hawkish, yield-seeking flows are still a factor and probably a little bit of a risk. On balance, the picture is in line with our expectations for this year, which is good. The question is, how does that all feed into the 15%? What I would say about that is, we feel great about the franchise, and we feel great about how everything is going, and there&#x27;s no change to that sort of hope or aspiration. I would think about that as a kind of natural long-term consequence of executing the strategy that we believe in across all the various components of it. From focus on primary bank relationships, branch expansion, deepening product-value proposition, et cetera. The view is that the 15% will be an outcome of that, and we still feel good about it.
+
+Chris McGratty: That&#x27;s great. For my follow-up bigger picture question on the expenses. Really, the returns that you&#x27;re getting from the branch build-out, the AI investments, the hire of the bankers. Ultimately, I guess the question is, where are we in the investment cycle? Really, how does it play into the operating leverage outlook over the medium term? Thanks.
+
+Jamie Dimon: I would just say it&#x27;s a complete continuation of what we&#x27;ve been doing for years. You shouldn&#x27;t really expect any change.
+
+Jeremy Barnum: That&#x27;s what I was going to say too. Obviously there are other expense dynamics this quarter, which maybe I&#x27;ll save for another question. In the end, we&#x27;re investing, we&#x27;re always going to invest. It&#x27;s been working, obviously, the returns so far speak for themselves. I think the thing that we&#x27;ve been saying for a long time is that the power of this franchise is such that we are able to aggressively invest for the future for the sake of generating future returns and to solidify the competitive position of the franchise while still delivering exceptional current returns. I think that would be true if we were delivering 15%, 16%, 17% returns. Obviously, when we&#x27;re delivering these types of returns, it really is firing on all cylinders.
+
+Chris McGratty: Thanks so much.
+
+Operator: Thank you. Our next question comes from John McDonald with Truist Securities. Your line is open.
+
+John McDonald: Thank you. Good morning. Jeremy, I was wondering if you could talk a little bit about the drivers of the upward revision to the NII ex-Markets on perhaps the cadence too in third quarter, fourth quarter, as we think about the exit rate heading into next year.
+
+Jeremy Barnum: Sure, John. Revising up from $95 billion- $96.5 billion for the full year, and you see our first half actual, so you can infer the second half. As Jamie always likes to say, what matters is the run rates and the exit. If you sort of do that math, it does suggest a higher exit run rate, which, in the central case, assuming the yield curve plays out as the forwards currently forecast and the deposit and other drivers are in line with our current expectations, that&#x27;s what we would expect. Just mechanically, in terms of the drivers of the upward revision, the biggest single factor is deposit balances, I would say, across both wholesale and consumer. Both sort of the overall quantum of it, but also like mix shift inside of that in favor of slightly higher margin overall. Rates are a little bit higher than when we previously guided, both in the short end and in the back end. As you know, we&#x27;ve got sensitivity to both. Probably our actual sensitivity is a little bit more than the EAR suggests right now because of the outperformance of the consumer betas relative to the model, and that difference is probably disproportionately in the front end. When you assemble that together, you have a little bit of the increase as a function of higher rates, but most of it is balances overall.
+
+John McDonald: Okay. Just to finish up on the NII. The markets NII is guided a bit higher, even though the outlook for rates is also a little bit higher. I guess what are some of the drivers there? Is it balance sheet mix and some other factors?
+
+Jeremy Barnum: It&#x27;s a great question, John. You correctly allude to the fact that we&#x27;ve said previously that the markets NII number is actually liability sensitive, all else equal. Obviously in the context of what we always say, which is that in general, changes in the markets NII, especially when they are driven by rates, are almost always fully offset in the bottom line through NIR. You&#x27;re right. This quarter, all else equal, based on the higher rates, you would have expected markets NII to be down, and instead the forecast is up. The difference is changes in balance sheet composition, essentially expecting lower amounts of finance, non-interest-bearing assets on the balance sheet in the second half of the year. At this level of rates, one balance sheet unit of that stuff drives the number quite a bit if you think about it, and can overwhelm sort of the rate effect. That&#x27;s what&#x27;s going on there. To just indulge myself for 30 seconds, there&#x27;s also another interesting nuance, which is you will have noted that we actually increased the equity allocation to the CIB this quarter for reasons that I think are pretty obvious in light of the amount of growth of supporting clients that we&#x27;ve done and the way that&#x27;s playing through our RWA. The consequence of that is to move some equity essentially out of corporate into the CIB, a lot of that is markets. That obviously comes with a little bit of NII, that NII is moving out of NII ex-Markets into markets NII. It&#x27;s sort of a rare exception to the rule that changes in markets NII are offset in the bottom line. This piece, which to be fair, is quite small, it&#x27;s probably like $150 million, is a part of the increase that we would not expect to be offset on the bottom line, all else equal. Obviously it&#x27;s left pocket, right pocket at the level of the company.
+
+John McDonald: Okay, that&#x27;s helpful. Thank you.
+
+Operator: Thank you. Our next question comes from Erika Najarian with UBS. Your line is open.
+
+Erika Najarian: Hi. Good morning. I just had one question. I do want to revisit the succession line of questioning because it is so critical for a lot of your current investor base. Jamie, I guess maybe re-asking the question a different way. What characteristics are you and the board looking for in terms of the new leader of JPMorgan? What do you think makes an exceptional CEO in the future as you pass the baton on? Additionally, I think that some of your investors may have read the announcement, particularly Marianne&#x27;s departure as sort of an extension of your tenure. I&#x27;m wondering if we should think about your remaining tenure as more fixed or if investors are still thinking about a more rolling type of retirement date and a longer stay as executive chair.
+
+Jamie Dimon: The question to that is, though the timing&#x27;s essentially the same, obviously completely up to the board, but it hasn&#x27;t changed. It&#x27;s just a natural change that we have to go to about how we go about this. Look, that question is obviously critical, but I&#x27;ve always said you want to be good at management, you want to be good at people, you want to be analytical, you want to be detailed, you want to be a culture carrier, you want to be curious, you want to have heart, you want to have grit, you want to have soul, you want to have work ethic, you want to be able to travel, you want to be able to walk in operating centers and be with CEOs and prime ministers. It&#x27;s all of that. I could give you a long list of stuff, but it&#x27;s all of that. At the end of the day, we&#x27;re blessed with a lot of people who are great culture carriers across a broad spectrum. No one has all those things in a perfect way, and some of those things you learn, and some of those things you get better at. You know it when you see it. We have two exceptional co-presidents, we have other people at the company who are great culture carriers, but that&#x27;s what you want. You want it across the whole company, not weighted to investment banking or trading or just big CEOs, but also weighted to the fact that we&#x27;ve got 300,000 employees around the world. In our branches, we have 50,000 top-notch people. In our operating centers and our call centers, we have 150,000 people. You have to be a flexible mind to deal with this new growing complex world. We have teams of people. As you know, I think it&#x27;s important, we pointed out that we&#x27;re blessed to have Jen Piepszak as the Chief Operating Officer, and Mary Erdoes continuing to run Asset &amp; Wealth Management. It&#x27;s a great team of people, which I am fully confident if I was hit by a truck, which is not my preference, we would be fine.
+
+Erika Najarian: Just wanted to unpack, sorry, I am going to ask a follow-up question. What do you mean by no change in timing?
+
+Jamie Dimon: Exactly what we said last time. Whatever I said last time, the timetable is essentially the same. Several years, you can use a few years, you can use plus or minus, or obviously, it&#x27;s totally up to the board, not up to me.
+
+Erika Najarian: Okay. Thank you.
+
+Operator: Thank you. Our next question comes from Jim Mitchell with Seaport Global Securities. Your line is open.
+
+Jim Mitchell: Okay, good morning. Jeremy, maybe a follow-up on the expense question and operating leverage question earlier. Understand completely longer term, no bank can generate perpetual operating leverage. If we look at year-to-date results, it&#x27;s been a strong revenue environment, but I think operating leverage on an adjusted basis was negative. You alluded to some expense one-offs potentially. No question you&#x27;re investing heavily and should be, so I get all that. Just when I think about the benefits of AI and technology generally, is there a time over the intermediate term where you think expense growth could slow a little and operating leverage kind of becomes more likely in a period of time over the next few years?
+
+Jamie Dimon: I&#x27;m just going to answer that by saying when you have great returns and very good margins, which actually went up this quarter, not down
+
+Jim Mitchell: Yeah
+
+Jamie Dimon: The notion that somehow you can forever increase your operating leverage is a crazy notion. We don&#x27;t have that. I think it&#x27;s part of the reason why banks failed, if you go back 20 years ago. We&#x27;re never going to have that point of view. AI will have its gives and takes. We can&#x27;t project. I do think you might actually see a slowdown in growth, maybe a slowdown in 2027 or 2028. The teams are looking at all of our opportunities, and we pointed out over and over again when we have an opportunity to spend more money in marketing, with deposit ROI, we&#x27;re going to do it. We&#x27;re not going to have false gods. We have to pray that we can&#x27;t do something really smart. I&#x27;ve also pointed out over and continuously that some expenses, if you accounted for them as investments, that they have very good returns, but they&#x27;re expensive in the short run. AI still remains to be seen because the other thing I think about AI, which is a little bit different than everybody else, is you don&#x27;t uniquely benefit from AI. The ultimate beneficiary of AI will be our customers. In a competitive capitalist world, we always use AI to do a better job for the customers, and we can&#x27;t just say, &quot;Oh, it&#x27;s going to increase our margins and we&#x27;re going to keep that.&quot; If that were true, our margins would be 80% today because of computerization over the last 20 years.
+
+Jim Mitchell: Yeah. Well, all fair. Appreciate it. Just maybe a quick one on regulation. Is there any update on the thoughts on potential for adjustments to the regulatory proposals? Since I know you and your peers have been particularly vocal around the G-SIB surcharge, and some elements of Basel III. Just curious if there&#x27;s been any developments there.
+
+Jamie Dimon: There are four obvious changes they should make. I think it&#x27;s unfair when I hear them say, they should do the numbers the right way, and you guys should demand it. Do the numbers the right way. If they think they want to be more conservative, they should add conservatism. They should not do the numbers in a false way to make the number higher. I just think that&#x27;s intellectual clarity and honesty, and stuff like that. They should get rid of the double count in operating risk capital. They should get rid of the double count in market risk capital. We have $80 billion or more now of market risk capital, and the biggest quarterly loss we ever had was $1.4 billion. Even the CCAR market loss, I think it&#x27;s like $14 billion or $15 billion. They should adjust the G-SIB the way they&#x27;re supposed to going back to 2015, and they should change the way they&#x27;re doing short-term wholesale funding to be fair to everybody. Those are the things they should do. The number should be the number. If they think we should hold more capital, they should ask us to hold 10% more, and I&#x27;d be happy to do that. I&#x27;m not happy to have these numbers falsely done.
+
+Jeremy Barnum: Yeah. Just to briefly add on short-term wholesale funding, I think there&#x27;s an important point there in terms of the competitive dynamics that we were really quite explicit about in our comment letter, which I would encourage everyone to read because it&#x27;s a nuanced thing, but I think if you go through it makes the point very clearly. What they&#x27;ve wound up doing with this change to the short-term wholesale funding is essentially increase the burden on banks like us and Bank of America that have both markets and banking businesses as well as traditional consumer businesses, disproportionately relative to our former investment bank competitors who have a different business mix. I guess conceivably someone could want that as a policy outcome. I don&#x27;t understand why you would want that as a policy outcome, because it is disproportionately damaging the ability of banks to serve Main Street. If that&#x27;s what someone wants, they should say it, and if that&#x27;s not what they want, then they shouldn&#x27;t let it happen by accident as a result of a seemingly very technical thing, like removing RWA from the denominator of the short-term wholesale funding contribution to the G-SIB score. I mean, this is a little bit of what Jamie talks about when he&#x27;s saying like, do the numbers right and just be clear about your policy objectives.
+
+Jim Mitchell: No, absolutely. I appreciate the thoughts.
+
+Jeremy Barnum: Thanks.
+
+Operator: Thank you. Our next question comes from Matt O&#x27;Connor with Deutsche Bank. Your line is open.
+
+Matt O&#x27;Connor: Good morning. It seems like everything is firing on most or all cylinders, trading, investment banking, lending, credit. Is this as good as it gets, or, and I know you&#x27;ve kind of flagged some of the risks out there, but is there also an argument to be made that we&#x27;re earlier cycle given AI and what seems likely to be a big increase in global defense spending, global supply chains management? As we put all that together, what are your thoughts?
+
+Jamie Dimon: It&#x27;s getting close to as good as it gets. We just don&#x27;t know how long it&#x27;s going to last.
+
+Matt O&#x27;Connor: Okay. The rate expectations continue to move all over the place out there, and you show that you&#x27;re kind of well-positioned for higher rates, you make more money. Is there a tipping point where the deposit behavior changes, both from a volume perspective, and then betas, which you alluded to earlier, have been better than expected so far, if we go up a certain amount, do you think there could be a meaningful change in that?
+
+Jeremy Barnum: Yeah, that&#x27;s a good question actually, Matt. I think the short answer is we don&#x27;t really know. If you&#x27;d asked me that question a couple of years ago, I would have said that you&#x27;re essentially asking a question about the convexity of the rate paid dynamic, especially for consumer deposits, the negative convexity to be specific. If you&#x27;d asked me that at the beginning of this rate cycle, I would have said that we would be experiencing that effect right now, and we&#x27;re not. Just from a common sense perspective, you have to believe that at some point that kicks in. When we do our stress testing and when we think about not just a slightly more elevated inflation environment and a slightly more aggressive response from the Fed, but something that&#x27;s meaningfully different, that&#x27;s a true stress test with an actual change in regime, one of the things that we look at in stress is like, okay, at what point do you have that kind of acceleration and rate paid as a result of that type of environment? That&#x27;s one of the reasons why it&#x27;s important not to be naïve about higher rates. Because if you simply take our current EAR, even recognizing that locally the empirical EAR is probably higher than our reported EAR, and you ignore the convexity dynamics, you could convince yourself that a 7% rate environment is great. Obviously that wouldn&#x27;t be true if you had to do a massive repurchase of the deposit franchise in order to protect it, essentially.
+
+Jamie Dimon: We do assume some of that.
+
+Jeremy Barnum: It&#x27;s something that we think about. It&#x27;s in the models. It&#x27;s very much part of the discipline. The question is when, and obviously there&#x27;s the larger question of the competitive dynamics and the full value proposition of the deposit franchise especially.
+
+Matt O&#x27;Connor: Okay, that&#x27;s helpful. Thank you.
+
+Operator: Thank you. Our next question comes from Mike Mayo with Wells Fargo. Your line is open.
+
+Mike Mayo: Hi. In response to the earlier question, you were asked about operating negative as negative, and you gave the reasons for that. Is operating negative the way you look at things? When you grow revenues 15% quarter year-over-year, percentage wise it&#x27;s negative, but dollar wise, I think it&#x27;s positive when I look at slide two. I don&#x27;t know why.
+
+Jamie Dimon: It is positive
+
+Mike Mayo: I&#x27;m not going to create the narrative for you, even if you take out those numbers, if you.
+
+Jamie Dimon: Yeah. No, it definitely was positive.
+
+Jeremy Barnum: Let me.
+
+Jamie Dimon: Can I just point out another thing? It was positive, but when revenues go up 10%, if your margin overall is 25%, when revenues go up 10%, the marginal return on that, since you&#x27;re not adding all the overhead, is going to be a lot more than 25%.
+
+Mike Mayo: Yeah, I got it.
+
+Jamie Dimon: People kind of forget that.
+
+Mike Mayo: Exactly.
+
+Jamie Dimon: Obviously, a rapid increase in revenue drives a big increase in operating leverage.
+
+Jeremy Barnum: Yeah. I agree with what Jamie just said. Maybe just since we&#x27;ve had a couple of questions about this and obviously we did revise up this year&#x27;s expense guidance by $2.5 billion, which is not a trivial number. Maybe I can piece all this together to add a little bit of clarity here. First of all, if you remember the guidance that we gave in fourth quarter last year for the full year for the company, and if you made some kind of reasonable assumptions about what type of markets environment and NII ex-Markets for the rest of the company at the time, and you build out your models or whatever. I don&#x27;t remember exactly what you had, Mike, but I&#x27;m sure that the consensus was for meaningful negative operating leverage in this year&#x27;s numbers, however defined. That&#x27;s why at company update, I gave the long speech about sort of what Jamie always says about why operating leverage in the long term for the cycle is not a thing. Now for a company like us anyway producing the types of returns that we&#x27;re producing. The root cause of that was essentially that the, as Jamie just said, there&#x27;s a fixed expense base and there&#x27;s a variable expense base. The variable expense base is disproportionately associated with kind of capital markets complex, broadly defined. We were in a moment where coming out of the back of the rate hiking cycle and relatively modest deposit growth, et cetera, the NII was still working its way out of the headwinds. In the meantime, we had inflation and investment and the usual stuff driving the expense base. That sort of was the operating leverage picture for the year. To Jamie&#x27;s point, since then, in the first half of this year, the capital markets complex has outperformed our then expectations by $6.5 billion. We have booked in the first half of the year, $1.5 billion of additional expenses associated with that. That says a lot about that kind of marginal operating leverage point. Of the $2.5 billion that we increased guidance, $1.5 billion is essentially already booked in a direct sort of happy consequence of the exceptionally strong performance. We&#x27;ve implicitly added $1 billion for the second half of the year, and there are some nuances. I wouldn&#x27;t draw too many conclusions from that in terms of our expectations about the revenue environment because there are some other factors and there&#x27;s some timing or whatever. At a high level, that gives you the picture of the second half of the year will be what it&#x27;ll be. I think when you look at returns, overhead ratio, any metric that your updated models show for this year, it&#x27;s obviously exceptional performance principally through the lens of returns, which is what actually matters.
+
+Jamie Dimon: There&#x27;s a little bit of that in Asset &amp; Wealth Management, a little bit of that in credit card spend, a little bit of that other parts of the business too.
+
+Jeremy Barnum: That&#x27;s why I say a capital markets complex is really the whole company as well.
+
+Jamie Dimon: Yeah, exactly.
+
+Mike Mayo: Your marginal margin based on the number you just gave is 77% on that. Why is that as good as it gets? Are you referring to the revenue environment may be as good as it gets, Jamie? Or are you just being conservative or what?
+
+Jamie Dimon: No, I just think we&#x27;re in a very healthy, active, exuberant market with very high prices and very high volumes, and we benefit from that. We just don&#x27;t know how long it will continue. Could it get a lot better than this? It can get better, but how much better? I don&#x27;t know.
+
+Mike Mayo: The second question does relate to the management changes and Troy taking over the consumer bank. We don&#x27;t know Troy as well as we did Marianne. You have a lot more information internally. To oversimplify and exaggerate, we have an FX trader now selling mortgage, credit cards, and deposits. I&#x27;m being simplistic for a reason, but what gives you confidence that Troy is the right person to run the consumer business when he doesn&#x27;t have that experience in the past?
+
+Jamie Dimon: Yeah. Mike, it&#x27;s a great question. First of all, like I mentioned, how you evaluate people is their analytics, it&#x27;s their brain power, it&#x27;s their EQ, it&#x27;s their heart, their soul, their culture carrier. Can they walk into operating? He&#x27;s exhibited that in markets, in investment banking. Remember, even the IB is an extensive operations function and back office function, technology function where he&#x27;s exhibited great expertise. We&#x27;re completely comfortable with that. I do think it&#x27;s very important that people have experience across the company. When I&#x27;ve seen investment banks, big banks taken over by someone only from the investment bank who only cares about the investment bank Believe me, the rest of the franchise can suffer. You need respect for the rest of the franchise. I think it&#x27;s great for him. It&#x27;s great for the company. He&#x27;s already excited. He&#x27;s always been to branches and out and about, and he&#x27;ll take it hopefully onward and upward.
+
+Jeremy Barnum: Mike, just a minor correction. Troy, with no offense intended to my old good friends who are foreign exchange spot traders, but Troy was actually an options trader, which is also where I started, so I think he would want me to correct the record on that.
+
+Mike Mayo: All right. Thank you.
+
+Jamie Dimon: Options trader.
+
+Operator: Thank you. Our next question comes from Saul Martinez with HSBC. Your line is open.
+
+Saul Martinez: Hi. Good morning. Thanks for taking my question. I have a broader question on AI, and it is: is there an argument that we&#x27;re vastly underestimating the potential benefits to efficiency and the impacts on how companies can run their businesses? I know Block is a really different animal than you are on a lot of levels, but they argued when they cut 40% of their workforce that given the advancement in AI tools, if they look at their organizational structure with a blank sheet of paper, they could be much leaner and not sacrifice on product velocity and commercial outcomes. I guess I&#x27;m asking if you think there could be a parallel with banks where you can operate with a different structure, be much more agile, be more efficient over time. I know it&#x27;s a sensitive topic. I&#x27;m curious how you think about these questions and how you&#x27;re positioning yourself for this world.
+
+Jamie Dimon: It&#x27;s not a sensitive topic at all. We are going to use AI to do a better job for our clients. That&#x27;s our job. We fully expect it&#x27;ll have huge efficiency in certain parts of the company. We analyze it all the time. I think we&#x27;ve mentioned in the past, we spend quite a bit of money on it. We have a lot of MVPs that we know we have. The whole company&#x27;s working this at this point. I think there&#x27;s almost 1,000 use cases today, though we&#x27;d say that the really important ones are 50 across risk, fraud, marketing, hedging, prospecting, note-taking, idea generation, document reading. It&#x27;s kind of just starting. We do expect that. I think you have to put in the back of your mind that there are areas where we may just accelerate what we do that we&#x27;d want to get done anyway. Think of certain applications and customer-facing things and stuff like that. We are preparing to make sure we can retrain our people. We have had discrete areas where we did reduce jobs by 30% or 40%, and most of those people offered jobs elsewhere. We do expect that. I also think that over time, remember, this will be offered to smaller competitors too, through Fiserv and FIS and other fintech companies. Over time, we&#x27;ve been doing this nonstop for 25 years with just large computers and mainframes and APIs and various tools and tricks we use. We&#x27;ve always been trying to create more efficient stuff like this. This will be faster. This will be dramatic. The whole company&#x27;s involved in it. When we have our offsite in July, you can imagine this is a big topic everywhere from front office to mid office to back office to marketing to risk to you name the subject, and more to come. We&#x27;re kind of in the midst of this mini revolution, and we&#x27;ll report to you. I do also want to point out, maybe you could be ahead of other people, kind of, but what always happens is the benefit accrues to the customer, not to JPMorgan in this case. Because other people are doing the same thing and presumably it leads to lower costs and lower error rates and a bunch of things. You can&#x27;t just say, &quot;Well, your ROE is going to go to 50% and stay there.&quot; If we had a 50% ROE and growing at 10% a year, we&#x27;d probably have, in 50 or 60 years, you&#x27;d probably be 100% of the GDP of the United States of America.
+
+Saul Martinez: Yeah. Okay. Thank you for that. To follow up on equities, I think, Jeremy, you said, and if I recall correctly, that the particular set of things that happened this quarter are difficult to see repeated. Can you just maybe elaborate on what was most exceptional this quarter? I think some of your peers have talked about Asia, prime brokerage there, I think you mentioned derivatives and cash being strong. Are there any areas or products or geographies that were particularly noteworthy in terms of the strength this quarter that may be difficult to sustain going forward?
+
+Jeremy Barnum: Yeah. There&#x27;s really not a lot behind my comment. It&#x27;s essentially what you would get from asking any of the commercial AI models this question, and the two stages old version of the model. In other words, it&#x27;s all the obvious stuff that&#x27;s been heavily reported. We had some major IPOs. We had some major index rebalancing. We had some very complicated dynamics in the Korean equity market. There&#x27;s been a lot of activity in Asia. The overall environment has been dynamic and interesting across a whole variety of dimensions. The clients have been extremely active. It&#x27;s all the headlines basically that have driven the market. Of course, that could obviously repeat, I just think statistically, it seems improbable that that particular combination of effects would repeat itself. It obviously could.
+
+Jamie Dimon: You guys, those who pay attention, you can see most of this on a daily basis through volumes of the New York Stock Exchange, the CME, volumes through hedge funds. It&#x27;s not a secret. Margin loans. You can see a lot of this taking place during the course of a quarter.
+
+Saul Martinez: Got it. Thank you.
+
+Jamie Dimon: Thanks, Saul.
+
+Operator: Thank you. Our next question comes from Ebrahim Poonawala with Bank of America. Your line is open.
+
+Ebrahim Poonawala: Hey, good morning. I guess maybe a lot of discussion on the strong Wall Street backdrop. Maybe Jeremy, just talk about the Main Street part of the U.S. economy. There is a sense that there&#x27;s a fragility when you look at housing, real estate, rates potentially could go higher. Give us a sense around what you&#x27;re seeing on the consumer side, the ability to sort of pull forward and resiliency if rates go up. Are you seeing any broadening in CapEx beyond AI, or is it very AI-centric in terms of what you&#x27;re seeing on even commercial lending activity? Thanks.
+
+Jeremy Barnum: Okay. Let me do these in reverse order, actually, because I&#x27;ll just address your AI CapEx question quickly. We do see some decent kind of CapEx and associated loan growth across the franchise, and at least on the surface, some of that does not appear to be AI related. However, I would be a little reluctant to draw that conclusion too strongly just because the AI theme has started to proliferate in so many different parts of the economy, right? It&#x27;s like the comments about data centers wind up creating a lot of demand for plumbers and electricians, right? You wind up seeing it in sort of slightly non-obvious places, and any given bit of loan growth or CapEx that you see that doesn&#x27;t superficially look like it&#x27;s AI related might still be, but on the other hand, it might not.
+
+Jamie Dimon: To give you the big numbers, I think CapEx is about $4 trillion a year, AI went from $400 billion last year to $700 billion this year. People project, which so do our people, it will be like a little over a trillion next year and maybe a little reduction in the non-AI CapEx. That&#x27;s hard to figure out because some of the same people are doing the same.
+
+Jeremy Barnum: Yeah. I was talking to our economist the other day about the CapEx impact of CHIPS Act and some of that&#x27;s kind of rolled off and it&#x27;s getting replaced by more direct AI stuff. It&#x27;s a little bit hard to untangle the whole thing. Going to the consumer for a second. A few things I guess I&#x27;ve kind of already covered. Number one, spend is kind of fine, robust and across income segments. Seems like a bit of a tailwind there from tax refunds. Delinquencies are a little lower than we expected. Again, that&#x27;s a better performance you see pretty much across the board by kind of FICO score. There&#x27;s some of that economic heterogeneity data came out from the Fed recently, which also I think doesn&#x27;t give a lot of support to the K-shape narrative essentially. Again, we think about this, we worry about this, we look at it, from our perspective, through all the various dimensions, there&#x27;s not like that much there in terms to support the K-shape narrative. To your point about fragility and rates and housing and stuff like that, it is of course, we are in a slightly higher than normal inflationary environment. I think Marianne had made some comments at some point about a cohort of consumers who are experiencing negative real wage growth and that potentially creating some distress for those folks. Some of that statistically is kind of always going to be true in any moment in time in any cohort, but that&#x27;s probably a watch area. I think generally, obviously it&#x27;s been a long expansion that&#x27;s gone on for a long time. I think the economy is surprised on the upside. Consumer strength is surprised on the upside. That inevitably makes everyone worry about fragility and about the thing that could change it. As I always say, when it comes to consumer credit performance, it&#x27;s just about the labor market. You&#x27;re not going to hear anything from me that&#x27;s new or differentiated about the labor market. We all see the same numbers and it&#x27;s been surprisingly resilient. For now, that&#x27;s the narrative.
+
+Ebrahim Poonawala: Got it. I guess just a follow-up, on the capital front, you have excess capital, strong ROEs. I guess the question would be why buy back stock here at three times tangible book when things are so good, bad things could happen? Why not just have even more excess capital for a rainy day if things go south? Just talk to us in terms of how you&#x27;re thinking about buybacks at these levels. I know Jamie&#x27;s talked about potential M&amp;A at some point, maybe asset management, fintechs. Yeah, would love to revisit that. Thanks.
+
+Jamie Dimon: Yeah. Before I answer that, I want to tell you I always enjoy reading your weekend notes. They&#x27;re insightful and sometimes quite funny. Thank you for that.
+
+Ebrahim Poonawala: Thank you.
+
+Jamie Dimon: Look, you&#x27;re absolutely correct. I mean, we&#x27;ve always said we want to buy back less stock as the price goes up and more stock as the price goes down. We had a lot of excess capital, we were struggling with that if you&#x27;re talking about two years ago. We still think the number use just approximately $40 billion. I think we now think we actually deployed it over time. The world&#x27;s gotten bigger. It&#x27;s got more complex. I just got back from a tour of Europe. Our security resiliency initiative, the hyperscalers, the needs are just big. It&#x27;s not just AI. You&#x27;re talking about global infrastructure, the remilitarization of the world, the restructuring of trade is taking place, the enormous need of governments. You have global deficits are almost 4.5% or 5%, which is a very big number competing for the same capital. We do think it&#x27;ll deploy and that has consequences. We&#x27;re not going to tell the market what we&#x27;re going to do, but we agree with you generally. If we think we can deploy, it&#x27;s very different than buying back stock. I&#x27;ve also never thought that I actually want to get rid of that number, money returned to shareholders. I just don&#x27;t even like seeing it because buying back stock is not returning money to shareholders. You&#x27;re making an investment decision. You&#x27;re not making a return money to shareholders decisions. I actually do want to borrow all the reports. You can see changes taking place. We&#x27;re just not going to tell you what they are. I made a mistake last time mentioning $20 billion. We could obviously do far more than that or nothing at all. What I was trying to point out is we have huge opportunities for organic growth in every single business we&#x27;re in. Organic growth is hard. It&#x27;s technology, it&#x27;s people, it&#x27;s systems, it&#x27;s branches, it&#x27;s bankers, it&#x27;s hiring, it&#x27;s training, it&#x27;s recruiting. I was surprised to find out in parts of Europe that while we&#x27;ve doubled our share in certain areas, they think that we could do a lot more there. Country by country, including countries that we say aren&#x27;t doing particularly well. I think that&#x27;s true here. We have our branch in the U.S. We&#x27;ve got a credit card business. We&#x27;ve got the app arsenal, the Apple business at one point, which we have pretty high hopes for if we come up with better products and better services. Yeah. The goal is to deploy our capital at a 17% return. That is the goal. Which we think we can do over time. We should always be looking at inorganic. What we don&#x27;t want to do is look at inorganic as a sign of weakness over organic, which I think companies do sometimes. They bullshit about M&amp;A when they should be focusing on why they&#x27;re not doing particularly well in an area or something like that. We have a lot of competition, by the way, and we&#x27;ve pointed out before. Very good competition. Not just Goldman Sachs, who&#x27;s doing a great job, if you didn&#x27;t read their numbers this morning, because I did, you&#x27;ve got Stripe and PayPal and Cash App and Block and Chime and SoFi and Revolut, and they&#x27;re good. We have to make certain investments to keep up with them, or to hopefully do a better job than some of them. We&#x27;re doing all of that. You should always be looking at things that could be good for your company inorganically. We&#x27;ve done a bunch of deals this year. As you know, most were good. A couple weren&#x27;t particularly good. We&#x27;re going to be looking, and we&#x27;re open-minded. It wasn&#x27;t any particular thing or any particular place. It might be adjacencies, it might be data-related, it might be a whole bunch of areas. We have a bunch of skunk works going on. We hope Chase U.K., that we continue to build that in a way that it becomes a great European digital bank over time. It&#x27;s going to take a lot of time and effort to do that. You raise a good point.
+
+Ebrahim Poonawala: Well, thank you. I&#x27;m glad to hear you&#x27;re reading. My parents will be proud. Thanks, Jamie.
+
+Jamie Dimon: They hired him, of course.
+
+Operator: Thank you. Our next question comes from Glenn Schorr with Evercore. Your line is open.
+
+Glenn Schorr: Hello. Thank you. Just two quick follow-ups. One, in the last couple of times you talked publicly, we had a couple of comments on the smart cash tool that you&#x27;re working on. I know you said it&#x27;s nascent and early, sometimes technology moves fast. Curious status of the tool, when you might roll it out, and to who, and maybe a little more on your comments on you&#x27;re gonna have to pay more for money over time. Just curious.
+
+Jamie Dimon: Yeah. It kind of relates to the thing that Jeremy was talking about before, about the velocity of money and how it&#x27;s going to move in a new world. We are kind of prepared for that. This is still a test case. Banks, people are in a different position, and if you actually look at accounts, these don&#x27;t relate to every account. They relate to a narrow segment of accounts and where you&#x27;re competing for their investment business and their deposit business. What you&#x27;re going to see is certain tests coming out, and then you&#x27;ll find out about what we can do, what we can&#x27;t do, and we&#x27;re going to learn a lot by doing some of that. We think it could be good for customers and good for us. We&#x27;re not just finding ways to waste money.
+
+Glenn Schorr: Okay. Still a this year thing, I take it?
+
+Jamie Dimon: Yes. You&#x27;ll see something this year.
+
+Glenn Schorr: Very cool. One other follow-up on, you just touched briefly on it. I&#x27;m just curious of how you&#x27;d state your European consumer banking aspirations. You mentioned opportunities. You do plenty of business there. You mentioned opportunities each country by country. Maybe you could just sum it up in aggregate of what are you trying to be as a consumer bank across the major markets in Europe?
+
+Jamie Dimon: Yeah. When we were talking about just bricks and mortar, we weren&#x27;t going to try to compete because we couldn&#x27;t have with local banks, their brands, their capabilities. Unlike the U.S., over there, we&#x27;d have to add all the overhead and different languages and different regulatory regimes, et cetera. We have no real reason to when digital may have changed that. We started Chase U.K., I forgot, like four or five years ago. It was a complete startup, and we made a little bit of fits and starts, but we have, I think almost 3 million or 2.5 million customers in the U.K. We&#x27;ve opened up in Berlin. We&#x27;ve actually done much better in Germany than we thought we were going to do, though it&#x27;s not quite profitable yet. What you got to look at there is you have a platform. The platform costs money as you can distribute across more and more clients and more and more countries. You can get to the point where you break even and then hopefully profitable. We&#x27;ve added the investment products in the U.K. You can assume we&#x27;re going to try to add them elsewhere, and probably credit card. Hopefully, the dream would be that it&#x27;d be a pan-European successful digital bank building off of JPMorgan Chase&#x27;s strengths. We are a private bank. We do have an upscale, a huge business here. We&#x27;ve got a lot of clients that go across border. We&#x27;ve got a lot of training capability and underwriting capability and research capability. It&#x27;s still adjusting over time. We&#x27;ve always called this like, it&#x27;s not a brand new thing, but it&#x27;s developing over time. I have high hopes for it. The management team is doing great. We tell them, &quot;Constantly come in and tell us what you want to do, what you want to do differently, and what we&#x27;ve learned.&quot; We&#x27;re kind of patient, kind of.
+
+Glenn Schorr: Us too. All right, thanks, Jamie.
+
+Operator: Thank you. Our next question comes from Gerard Cassidy with RBC. Your line is open.
+
+Gerard Cassidy: Thank you. Jamie and Jeremy, you guys have talked about you&#x27;re seeing some excesses in underwriting and credit late last year, I think it was Jamie. Jeremy, you talked about risk on in the capital markets. What are you guys seeing in credit underwriting from your competitors? Is it getting crazier or no, it&#x27;s still pretty good? What&#x27;s the outlook there, please?
+
+Jeremy Barnum: I mean, crazy is a strong word, but I spent some time looking into this issue a week ago, and we did hear some example. I mean, I don&#x27;t know. For whatever reason, I think the data center underwriting space is one that resonates with me as a kind of bellwether for what people are doing. We passed on some deals that obviously because when you look at the data center stuff, the key question is what happens with power supply? What happens with tenants? It&#x27;s a well-discussed thing, and we have a pretty precise framework to govern what we&#x27;re willing to do and what we&#x27;re not willing to do in that space across those types of risks. We saw some deals come through where we were just like, &quot;Yeah, we&#x27;re not doing that.&quot; It&#x27;s normal, I guess. It&#x27;s competitive, and people are eager to be involved. In some cases, there&#x27;s ironically some element of relationship lending that&#x27;s happening through the data center space when it&#x27;s kind of a startup entity that&#x27;s building the data center. That&#x27;s part of the story a little bit too. I don&#x27;t think we&#x27;re screaming from the rooftops that underwriting center is such a class, but I think you see normal pressures, and we&#x27;re navigating those in the way that we do, which is we do flex in some moments for particularly important clients in situations where we feel like it&#x27;s the right thing to do. In general, we try to be the one that holds the line and make sure that we&#x27;re guided by our own risk appetite and a kind of appropriately skeptical view of the environment.
+
+Jamie Dimon: We didn&#x27;t talk about a huge deterioration in credit underwriting standards. I think we talked about it as a very mild one, but it&#x27;s across several spectrum, which is people assumptions on revenue growth or add back of expenses, more PIK, and this is not across the board, by the way. It&#x27;s more some players than others. Some weaker covenants, some people taking more rollover risk. By that I mean if rates go up, how much interest rate exposure you&#x27;re taking as opposed to underlying exposure, and it&#x27;s just things like that. It is across that spectrum, you&#x27;ve seen a little bit of weakness. The only point we&#x27;re always trying to make is when there&#x27;s a credit cycle, and there will be a credit cycle, how will everybody perform? I don&#x27;t think it&#x27;s going to be like a bell curve of performance. I think there&#x27;ll be some outliers out there, just like there were, by the way, in the great financial crisis.
+
+Gerard Cassidy: I totally agree with you, Jamie, on that. I don&#x27;t want to sound Pollyannish, but on a question regarding the regulatory outlook, obviously we&#x27;ve got Basel III endgame. Hopefully, it&#x27;ll be codified maybe by the end of the year. I know you guys have put out your remarks on it. Next year, hopefully we get tailoring. Could you envision a period where, and again, I don&#x27;t want to sound Pollyannish, but a period where the regulators are just set, where you go, because the last 20 years there&#x27;s been constant change with the regulators affecting the banking industry. Could we enter a period where we have a stability in the regulatory environment which could enhance valuations possibly for bank stocks?
+
+Jeremy Barnum: Well.
+
+Jamie Dimon: Go ahead.
+
+Jeremy Barnum: I would break the question down into two parts, could we envision stability and impact on valuations? On the question of stability, I don&#x27;t think it&#x27;s Pollyannish to say that regulatory stability is a desirable thing. I actually think it&#x27;s a relatively nonpartisan idea. I think it&#x27;s understandable and correct that there would&#x27;ve been a big reaction to the crisis then maybe a reaction to the reaction, and that the sort of amplitude of those oscillations might be decreasing and we get to a place where we&#x27;ve got it about right. Frankly, we get to a point where banks are primarily focused not on complying with regulatory constraints of various types, which should probably, in general, operate as backstops, but rather thinking about what their own standards are and what their own risk appetite is and have that be kind of the true north of any given set of decisions. I think we&#x27;re getting closer to that state, which will be good. Whether achieving that state would be particularly supportive of bank stock valuations, I&#x27;ll leave that question to you. At least I think for banks like us, I&#x27;m not convinced that that&#x27;s a major drag right now, to be honest, or that it has been in the recent past.
+
+Jamie Dimon: Yeah. I would just add there&#x27;s one litigate Supreme Court decision that makes it less likely that we would have flip-flopping, which is a president can remove a lot of people more easily. I&#x27;m hoping what really should happen now is when they write legislation, they could be more clear about their intent and what they want because they could have written it and said, &quot;We want this independent,&quot; or, &quot;You can only replace so many,&quot; or, &quot;We don&#x27;t want flip-flopping regulations.&quot; I really like the fact that Miki Bowman and Kevin Warsh are taking a step back and looking at the broad range of changes which have been extensive over 20 years. It never ended. Often with no ultimate intent or intended consequence, whether they want in a system or outside a system, it makes it safer. I actually believe it can make the system much safer. Much safer. That should be the real goal. Not just adding layer upon layer of bureaucratic reporting. Some of the regulators said that from now on, they&#x27;re going to focus on safety and soundness. Well, if they do that, we would have no MRAs because none of them related to our safety and soundness. They related to other issues. I think had we related to safety and soundness, Silicon Valley Bank and First Republic wouldn&#x27;t have happened simply upon they were taking too much interest rate risk, which was disclosed. That one thing. I just think the goal should be to take a step back, look at these things in the open light, be very honest about what worked and what didn&#x27;t work. Like resolution did not work. Resolution recovery does not work. People should look at the discount window differently. Anyway, if those things are done, I think we can have a safer banking system where we don&#x27;t have to be breathless every time a bank fails.
+
+Gerard Cassidy: Thank you. My thoughts exactly. Thank you, Jamie.
+
+Jamie Dimon: You guys.
+
+Gerard Cassidy: Yeah, go ahead
+
+Jamie Dimon: You guys are the guys who know so much about this that should be making some of these recommendations to the regulators. It&#x27;s in all of our interest, the system be better. Not any one of us, all of us.
+
+Gerard Cassidy: Agreed. Thank you, Jamie, and thank you, Jeremy.
+
+Jamie Dimon: Thanks, Gerard.
+
+Operator: Thank you. For our final question, we will go to the line of Manan Gosalia from Morgan Stanley. Your line is open.
+
+Manan Gosalia: Hey, good morning. Jeremy, as we think about the various expense buckets you called out at the start of the year, the volume related expenses, bankers, tech, marketing, I know a majority of the increase in the expense guide is coming in the revenue related line, are you also bringing up some of the other categories, maybe pulling forward any tech or marketing spend given the environment?
+
+Jeremy Barnum: Yeah, there&#x27;s some of that stuff going on, I&#x27;m trying to sort of keep it simple and disproportionately focus on the big driver, which is obviously volume and revenue related expense. As is always the case, there are some ups and downs, some of which relates to things like our marketing strategy, which I probably don&#x27;t particularly want to disclose. I think one topic which is not financially meaningful this year, but which I think is interesting and may become in the future, is the question of token expense. That is something that we&#x27;re spending a bunch of time on, I think as probably pretty much everyone in corporate America is. Just for the avoidance of doubt, it is a trivial number for the first half of the year. We are forecasting some meaningful acceleration in that number for the second half of the year. Still, nonetheless, the full year contribution of that is still trivial, and obviously we had budgeted some of that, so it&#x27;s not in any way a meaningful driver of the current outlook or to the revision of the outlook. Obviously, when you listen to the Frontier Labs talk, they talk about the exponential and the acceleration of usage, which is obviously driving their revenues and someone&#x27;s paying those bills. We&#x27;re, in a sense, like a representation of the economy as a whole, that we&#x27;re probably lagging a little bit some of the cutting edge adoption and usage as we should given who we are as a company. It is an important question for us as we go into next year and the subsequent years. I think the good news is that we&#x27;ve done a lot of really high quality thinking on this, and a lot of the infrastructure that we&#x27;ve built over the last couple of years is going to position us to be quite sophisticated about using the right models for the right purpose. I mean, just to use one sort of topical example, and no offense intended to those of you who tend to write slightly long reports, but as you can imagine, sometimes people like to summarize those reports using AI tools. As you know, the tools are quite good at doing that, and you really don&#x27;t need the latest cutting edge incredibly expensive model to summarize an analyst report. The idea is use the right model for the right purpose, be smart about open source where appropriate, and ensure that you&#x27;re getting value out of it ultimately. In the end, either we&#x27;re going to have a lot more capacity or we&#x27;re going to have a lot more efficiency or both, or we&#x27;re going to have better revenue outcomes, or we&#x27;re going to compete more effectively, and we just need to be disciplined about how we handle that. That&#x27;s a body of work that&#x27;s happening right now.
+
+Manan Gosalia: Got it. Very helpful. Maybe just on CIB and the increased capital allocation there. How nimble do you expect to be there? Do you think we&#x27;re at peak allocation here? Are there any internal limits that you might be rubbing up against? Is there room to keep allocating more balance sheet to the business if the environment remains where it is?
+
+Jeremy Barnum: I&#x27;m definitely not going to get into discussions with you about internal limit management. It was on the press call, some of you didn&#x27;t hear this, but I did get a question about this, and I think you said this correctly, but I just want to err on the side of being precise here. Sometimes people think about capital allocation almost as if it&#x27;s a hedge fund where you&#x27;re giving a pot of people some capital and telling them to go use it. That&#x27;s not the way it works. It&#x27;s the opposite of that. In other words, we have demand from clients to support them in various ways. To be clear, we also have some what you might describe as passive effects. Obviously when volatility is higher, market risk capital goes up passively and simply the appreciation of global equity markets increases the RWA associated with things like the prime business. You&#x27;ve got active and passive effects, but the active effects are us responding to client needs. Obviously we&#x27;ve got a ton of excess as a company, and as Jamie said, our primary goal is to deploy that organically. When our CIB clients want us to serve them, and we can do that in ways that make sense for us from a risk appetite and from a returns perspective, we&#x27;ve got plenty of capital to do that. We do that. Sometimes there are other financial resource constraints, and that&#x27;s part of what we do for a living is try to manage that stuff. I talked a little bit at company update, if you recall, about the system and the fact that the system is currently quite flush with capital, but at the margin, less flush with liquidity. That&#x27;s obviously an area of advocacy, especially in light of the stated goal to reduce the size of the Fed balance sheet. You really need to reduce bank demand for reserves to get that done, that in turn probably requires some adjustment to liquidity regulation. That&#x27;s the next thing on the agenda.
+
+Jamie Dimon: Right. Our risk standards haven&#x27;t changed. It&#x27;s possible some of these things change because people self-select and pick somebody else, and that would be fine with us.
+
+Manan Gosalia: Got it. Thank you.
+
+Jeremy Barnum: Thank you very much.
+
+Operator: Thank you.
+
+Jamie Dimon: All right. Thank you.
+
+Operator: Thank you. We have no further. Thank you all for participating in today&#x27;s conference. You may disconnect at this time, and have a great rest of your day.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — JP모건체이스 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021','FY2022','FY2023','FY2024','FY2025'];
+const QS=['25.2Q','25.3Q','25.4Q','26.1Q','26.2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[130898,122306,145670,166775,168235]},
+    {name:'순이익',color:PAL[1],data:[46503,35892,47760,56868,55681]}
+  ],
+  overlayLines:[{name:'순이익률',color:C.warn,unit:'%',data:[35.5,29.3,32.8,34.1,33.1]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'$',
+  series:[
+    {name:'EPS',color:PAL[0],unit:'$',data:[15.36,12.09,16.23,19.75,20.02]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[42063,43024,41143,47329,54832]},
+    {name:'순이익',color:PAL[1],data:[14630,14043,12690,16148,20752]}
+  ],
+  overlayLines:[{name:'순이익률',color:C.warn,unit:'%',data:[34.8,32.6,30.8,34.1,37.8]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'$',
+  series:[
+    {name:'EPS',color:PAL[0],unit:'$',data:[5.24,5.07,4.63,5.94,7.70]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:QS,legendId:'lg-guide',h:300,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[42063,43024,41143,47329,54832]}
+  ],
+  overlayLines:[{name:'순이익률',color:C.warn,unit:'%',data:[34.8,32.6,30.8,34.1,37.8]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='JPM_FY26Q2_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  SAP (SAP.DE) 2026년 2분기 실적 리뷰 — 2026-07-23 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 한국이 「뛰어난 실적」 국가로 실명 거명됨(브라질·프랑스·독일·이탈리아·인도·한국·스페인)
+  · 「어떤 범용 프런티어 모형에도 묶이지 않는다」 — 모델 중립을 전략으로 못 박음
+  · 「독일에 본사를 둔」 회복력과 「주권 요건이 중심 무대로」 — 주권 AI 를 판매 논거로
+  · 현재 클라우드 백로그 €230억 +26% — 두 분기 만에 클라우드 매출 성장률을 다시 앞지름
+  · 「AI 로는 가격 수준을 완전히 다시 놓을 수 있다」 — 성과 기반 가격 리셋 선언
+  · R&D 생산성 +30% · 토큰 비용을 쓰는 부서에 배분 청구 · 채용 계획 하향
+  · ⚠ 영업이익 전망을 €1억 하향(드레미오·프라이어랩스 희석) · 라이선스 매출 −32%
+  · ⚠ 중동 분쟁이 고객 의사결정에 계속 부담
+════════════════════ -->
+<title>SAP (SAP.DE) 2026년 2분기 실적 리뷰</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">SAP</span>
+  <span class="tb-code">SAP · 프랑크푸르트</span>
+  <span class="tb-price">매출 €99억</span>
+  <span class="tb-chg">전년 +11%</span>
+  <span class="tb-badge">클라우드 백로그 +26%</span>
+  <span class="tb-date">2026년 <b>2분기</b> · <b>12월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-mix">매출 믹스·부문</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>SAP (SAP.DE) 2026년 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+기업용 소프트웨어 — 「브라질과 프랑스, 독일, 이탈리아, 인도, 한국, 스페인이 뛰어난
+실적을 냈고」,
+「어떤 범용 대형 언어 프런티어 모형에도 묶이지 않고 … 성능과 비용 양쪽으로 유연하게
+이득을 보겠다」 |
+실적 이벤트 리포트 | 2026년 <b>2분기</b> · <b>12월 결산</b> · 콜 <b>2026-07-23</b> |
+회계 <b>국제회계기준</b> · 통화 <b>EUR</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 무기가 된 모델 중립과 주권</span>
+    <span class="badge b-green">백로그 +26%</span>
+    <span class="badge b-green">클라우드 +24%</span>
+    <span class="badge b-amber">영업이익 전망 하향</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적 (FY26Q2 · 2026년 4~6월 · 국제회계기준)</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>현재 클라우드 백로그 거의 €230억 +26%</b> — <b>1분기 대비 가속</b>.
+            「두 분기 동안 이 백로그가 클라우드 매출 성장에 뒤처져 있었는데,
+            이 중요한 선행 지표에서 반가운 추세 반전이었습니다」.
+            ⚠ <b>렐티오 첫 편입 기여는 1%포인트 미만</b></li>
+        <li><b>클라우드 매출 €63억 +24%</b> · <b>총매출 €99억 +11%</b> ·
+            <b>비국제회계 영업이익 €27억 +9%</b>(국제회계 €26억 +8%)</li>
+        <li>클라우드 ERP 스위트 매출 +27% — 총 클라우드 매출의 88%.
+            ⚠ <b>소프트웨어 라이선스 매출 −32%</b> ·
+            ⚠ <b>서비스 매출 소폭 감소</b>(컨설턴트를 대리자 구축으로 재배치)</li>
+        <li>인공지능과 비즈니스 데이터 클라우드가 50대 거래의 90% 초과에 핵심 축으로 들어감</li>
+        <li><b>잉여현금흐름 €30억</b> ·
+            <b>국제회계 주당순이익 €1.89 +30%</b> · <b>비국제회계 €1.59 +6%</b> ·
+            클라우드 매출총이익률 74.6%(고정환율 −0.7%포인트)</li>
+        <li>간접 채널 성장이 직접 채널 클라우드 매출을 크게 앞질렀음 —
+            「지난 두 해 동안의 성공적인 시장 진출 전환을 보여 줍니다」</li>
+        <li><b>제품 일정</b> — <b>3분기 말까지 어시스턴트 거의 50개</b> ·
+            <b>연말까지 자율 스위트 대리자 400개 초과</b> ·
+            ERP 이전 어시스턴트 3개 + 하위 대리자 10개 ·
+            <b>줄 워크 3분기 출시</b>(사내 4,000명 사용 중)</li>
+        <li><b>자체 전환</b> — <b>연구개발 생산성 평균 +30%</b> ·
+            <b>대리자 완성 인도 3주 안 목표</b> ·
+            컨설턴트 3,000명 초과가 고객 2,000곳 초과와 직접 인공지능 채택 추진 ·
+            <b>직원 90% 초과 교육 목표</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>한국이 뛰어난 실적 국가로 실명 거명됐음</b> —
+            「브라질과 프랑스, 독일, 이탈리아, 인도, 한국, 스페인이 뛰어난
+            실적을 냈고, 호주와 싱가포르, 미국이 특히 강했습니다」.
+            국내 기업의 클라우드 ERP 전환이 세계 상위권 속도라는 뜻이며,
+            국내 시스템 통합·클라우드 업계에 직접 걸림</li>
+        <li><b>모델 중립을 전략으로 못 박았음</b> —
+            「저희는 어떤 범용 대형 언어 프런티어 모형에도 묶이지 않고 그들 사이의
+            활발한 경쟁에서 성능과 비용 양쪽으로 유연하게 이득을 보겠다는 전략이 옳다고
+            그 어느 때보다 확신합니다」.
+            <b>구현도 밝혔음</b> — 「고객의 SAP 환경 안에서 서로 다른 모형 사이를
+            안전하고 동적으로 바꿀 수 있습니다」 ·
+            줄 스튜디오에서 앤스로픽·코히어·구글·미스트랄·오픈AI와 공개 가중치 모형 선택</li>
+        <li><b>주권을 판매 논거로 전면에 세웠음</b> —
+            「지정학적 불확실성이 큰 시기에 고객은 실제로 독일에 본사를 둔 공급사가
+            내놓는 이 모형의 회복력을 높이 삽니다. 주권 요건이 갈수록 더 많은 고객에게
+            중심 무대에 오르고 있습니다」.
+            통치 층에서 130개국 초과 준법 틀과 개인정보 요건을 확인한다고 밝혔음</li>
+        <li><b>가격 리셋을 선언했음</b> —
+            「쉰 해 동안 이 회사는 기록 시스템을 팔았습니다 … 인공지능으로는 가격 수준을
+            완전히 다시 놓을 수 있습니다. 고객에게 가서 재무 마감을 하는 것이 당신의 최종
+            사용자도, 재무회계 팀도 아닙니다. 대리자가 자율적으로 합니다. 여기 성과 기반 가격이
+            있습니다라고 말합니다. 기록 시스템 가격에서 오면 견줄 것이 아무것도 없습니다」.
+            영업 인력에게 「서비스형 소프트웨어 세계로 가지도 말고 지금까지 준 가격
+            수준으로 가지도 말라」 고 지시했다고 밝혔음</li>
+        <li>⚠ <b>영업이익 전망을 €1억 내렸음</b>(€112~118억) —
+            <b>드레미오·프라이어랩스 인수 희석 반영</b>.
+            ⚠ 두 인수가 하반기에 아주 낮은 세 자릿수 백만 유로 부담 ·
+            「유기적 전망을 올려 그 위에서 이것을 흡수할지, 아니면 공격적인 성장을 밀
+            더 큰 여유를 남길지 논의했습니다. 저희는 후자를 골랐습니다」</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~FY2025 · 12개월 이동)</h2>
+<p class="sub">12월 결산 · 단위 €백만 · 집계 기준 · 마진은 원자료에서 직접 계산했음</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">€M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="88.17599999999999" y="112.71959999999999" width="34.016" height="183.28040000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="107.71959999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">26,953</text><rect x="126.19199999999998" y="161.8088" width="34.016" height="134.1912" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="156.8088" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">19,734</text><rect x="164.20799999999997" y="252.5616" width="34.016" height="43.4384" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="247.5616" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,388</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="246.57600000000002" y="95.26400000000001" width="34.016" height="200.736" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="90.26400000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,520</text><rect x="284.59200000000004" y="149.92239999999998" width="34.016" height="146.07760000000002" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="144.92239999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">21,482</text><rect x="322.608" y="254.85320000000002" width="34.016" height="41.146799999999985" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="249.85320000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,051</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="404.976" y="83.79240000000001" width="34.016" height="212.20759999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="78.79240000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">31,207</text><rect x="442.992" y="142.7756" width="34.016" height="153.2244" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="137.7756" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">22,533</text><rect x="481.008" y="255.1116" width="34.016" height="40.88839999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="250.1116" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,013</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="563.3760000000001" y="63.60319999999999" width="34.016" height="232.3968" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="58.60319999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">34,176</text><rect x="601.392" y="125.91840000000002" width="34.016" height="170.08159999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="120.91840000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,012</text><rect x="639.4080000000001" y="240.5596" width="34.016" height="55.44040000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="235.5596" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,153</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="721.7760000000001" y="45.75999999999999" width="34.016" height="250.24" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="40.75999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">36,800</text><rect x="759.792" y="111.41399999999999" width="34.016" height="184.586" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="106.41399999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">27,145</text><rect x="797.8080000000001" y="225.1576" width="34.016" height="70.8424" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="220.1576" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,418</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">20%</text><text x="864" y="164" font-size="11" fill="#fbbf24">40%</text><text x="864" y="96" font-size="11" fill="#fbbf24">60%</text><text x="864" y="28" font-size="11" fill="#fbbf24">80%</text><polyline points="143.2,47.120000000000005 301.6,48.48000000000002 460,50.51999999999998 618.4000000000001,47.120000000000005 776.8000000000001,45.08000000000001" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="47.120000000000005" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="48.48000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="50.51999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="47.120000000000005" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="45.08000000000001" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><polyline points="66,43.72 262,44.880000000000024 458,46.619999999999976 654,43.72 850,41.97999999999999" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="43.72" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="44.880000000000024" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="46.619999999999976" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="43.72" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="41.97999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,187.26999999999998 262,196.55 458,200.03 654,186.69 850,173.93" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="187.26999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="196.55" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="200.03" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="186.69" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="173.93" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr></thead>
+<tbody>
+<tr><td>매출 (€백만)</td><td>26,953</td><td class="up">29,520</td><td class="up">31,207</td><td class="up">34,176</td><td class="hl up"><b>36,800</b></td></tr>
+<tr><td>매출총이익 (€백만)</td><td>19,734</td><td class="up">21,482</td><td class="up">22,533</td><td class="up">25,012</td><td class="hl up"><b>27,145</b></td></tr>
+<tr><td>영업이익 (€백만)</td><td>6,388</td><td class="dn">6,051</td><td class="dn">6,013</td><td class="up">8,153</td><td class="hl up"><b>10,418</b></td></tr>
+<tr><td>순이익 (€백만) ⚠</td><td>5,256</td><td class="dn">2,284</td><td class="up">6,139</td><td class="dn">3,124</td><td class="hl up"><b>7,161</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>73.2</td><td class="dn">72.8</td><td class="dn">72.2</td><td class="up">73.2</td><td class="hl up"><b>73.8</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>23.7</td><td class="dn">20.5</td><td class="dn">19.3</td><td class="up">23.9</td><td class="hl up"><b>28.3</b></td></tr>
+<tr><td>EPS (€) ⚠</td><td>4.45</td><td class="dn">1.94</td><td class="up">5.20</td><td class="dn">2.65</td><td class="hl up"><b>6.10</b></td></tr>
+<tr><td>잉여현금흐름 (€백만)</td><td>5,522</td><td class="dn">4,770</td><td class="up">5,461</td><td class="dn">4,410</td><td class="hl up"><b>8,417</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이 회사의 클라우드 전환은 영업이익률 19.3% → 28.3%로 끝났음 —
+  FY2023 바닥에서 9%포인트 회복했고 잉여현금흐름은 1.9배임.
+  지금 시작하는 인공지능 전환은 그 성공을 되풀이할 수 있는지의 문제임.</div>
+<p class="note">⚠ <b>순이익과 주당순이익이 해마다 크게 흔들림</b> —
+  FY2022 €22.8억 → FY2023 €61.4억 → FY2024 €31.2억 → FY2025 €71.6억.
+  지분 평가손익과 구조조정 비용 때문이며 영업 실적과 다르게 움직임.
+  <b>이 회사는 영업이익과 잉여현금흐름으로 봐야 함</b>.
+  ⚠ 회사가 「한 분기만 보는 것은 그리 도움이 되지 않고 여러 분기에 걸쳐 봐야 합니다」
+  라고 직접 짚었음.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이</h2>
+<p class="sub">단위 €백만 · 26.2Q 는 2026년 4~6월 · 집계 기준</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">9,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">12,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">€M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="88.17599999999999" y="91.388" width="34.016" height="204.612" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="86.388" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,027</text><rect x="126.19199999999998" y="145.40266666666668" width="34.016" height="150.59733333333332" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="140.40266666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,644</text><rect x="164.20799999999997" y="237.76933333333335" width="34.016" height="58.23066666666665" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="232.76933333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,569</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="246.57600000000002" y="90.27733333333333" width="34.016" height="205.72266666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="85.27733333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,076</text><rect x="284.59200000000004" y="144.24666666666667" width="34.016" height="151.75333333333333" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="139.24666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,695</text><rect x="322.608" y="237.83733333333333" width="34.016" height="58.16266666666667" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="232.83733333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,566</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="404.976" y="76.49599999999998" width="34.016" height="219.50400000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="71.49599999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,684</text><rect x="442.992" y="133.36666666666667" width="34.016" height="162.63333333333333" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="128.36666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,175</text><rect x="481.008" y="231.876" width="34.016" height="64.124" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="226.876" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,829</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="563.3760000000001" y="79.41999999999999" width="34.016" height="216.58" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="74.41999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,555</text><rect x="601.392" y="136.99333333333334" width="34.016" height="159.00666666666666" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="131.99333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,015</text><rect x="639.4080000000001" y="230.96933333333334" width="34.016" height="65.03066666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="225.96933333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,869</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="721.7760000000001" y="72.12133333333335" width="34.016" height="223.87866666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="67.12133333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,877</text><rect x="759.792" y="131.71200000000002" width="34.016" height="164.28799999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="126.71200000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,248</text><rect x="797.8080000000001" y="234.16533333333334" width="34.016" height="61.834666666666664" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="229.16533333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,728</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">20%</text><text x="864" y="164" font-size="11" fill="#fbbf24">40%</text><text x="864" y="96" font-size="11" fill="#fbbf24">60%</text><text x="864" y="28" font-size="11" fill="#fbbf24">80%</text><polyline points="143.2,45.76000000000002 301.6,45.08000000000001 460,44.06000000000003 618.4000000000001,46.43999999999997 776.8000000000001,46.43999999999997" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="45.76000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="45.08000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="44.06000000000003" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="46.43999999999997" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="46.43999999999997" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><polyline points="66,42.56 262,41.97999999999999 458,41.110000000000014 654,43.139999999999986 850,43.139999999999986" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="42.56" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="41.97999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="41.110000000000014" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="43.139999999999986" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="43.139999999999986" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,173.35 262,173.93 458,171.32 654,169 850,175.95999999999998" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="173.35" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="173.93" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="171.32" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="169" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="175.95999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.2Q</th><th>25.3Q</th><th>25.4Q</th><th>26.1Q</th><th>26.2Q</th></tr></thead>
+<tbody>
+<tr><td>매출 (€백만)</td><td>9,027</td><td class="up">9,076</td><td class="up">9,684</td><td class="dn">9,555</td><td class="hl up"><b>9,877</b></td></tr>
+<tr><td>매출총이익 (€백만)</td><td>6,644</td><td class="up">6,695</td><td class="up">7,175</td><td class="dn">7,015</td><td class="hl up"><b>7,248</b></td></tr>
+<tr><td>영업이익 (€백만)</td><td>2,569</td><td class="dn">2,566</td><td class="up">2,829</td><td class="up">2,869</td><td class="hl dn"><b>2,728</b></td></tr>
+<tr><td>순이익 (€백만)</td><td>1,697</td><td class="up">2,004</td><td class="dn">1,680</td><td class="up">1,932</td><td class="hl up"><b>2,180</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>73.6</td><td class="up">73.8</td><td class="up">74.1</td><td class="dn">73.4</td><td class="hl">73.4</td></tr>
+<tr><td>영업이익률 (%)</td><td>28.5</td><td class="dn">28.3</td><td class="up">29.2</td><td class="up">30.0</td><td class="hl dn"><b>27.6</b></td></tr>
+<tr><td>EPS (€)</td><td>1.45</td><td class="up">1.71</td><td class="dn">1.43</td><td class="up">1.65</td><td class="hl up"><b>1.89</b></td></tr>
+<tr><td>잉여현금흐름 (€백만)</td><td>2,387</td><td class="dn">1,301</td><td class="dn">1,117</td><td class="up">3,275</td><td class="hl dn"><b>3,037</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 2분기 영업이익률이 30.0%에서 27.6%로 2.4%포인트 내렸음 —
+  회사가 다섯 가지 이유를 모두 일회성 또는 비교 기준으로 설명했음.
+  상반기를 합치면 고정환율 영업이익 성장이 16%이며 「테두리 안」이라고 밝혔음.</div>
+<p class="note">⚠ <b>표는 집계 기준이며 회사 발표와 다를 수 있음</b> —
+  회사 발표는 국제회계 영업이익 €26억, 비국제회계 €27억이고 표는 €27.28억임.
+  잉여현금흐름 €30.37억과 주당순이익 €1.89는 회사 발표와 일치함.
+  <b>회사가 밝힌 2분기 영업이익 둔화의 다섯 이유</b>:
+  ① <b>1분기 대비 낮은 클라우드·총매출 성장</b>(전년 비교 기준 효과),
+  ② <b>1분기의 이례적으로 낮았던 주식보상</b>(주가 €60쯤 하락 효과),
+  ③ <b>앞당긴 연구개발 투자</b>, ④ <b>자율 기업 발표 분기의 마케팅 비용</b>,
+  ⑤ <b>렐티오 인수(5/7 마감)의 소폭 희석</b>.</p>
+
+</div>
+</section>
+
+<!-- ══════════ 🧩 매출 믹스 & 부문 전망 ══════════ -->
+<section id="s-mix">
+<div class="card">
+<h2>🧩 매출 믹스 &amp; 부문 전망</h2>
+<p class="sub">③ 에 있던 클라우드·라이선스·서비스 구성과 지역별 표를 ASML 골격의 🧩 자리로 옮겼음 — 회사 발표 기준.</p>
+
+<h3>사업 지표 · 회사 발표 기준</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>지표</th><th>값</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>현재 클라우드 백로그</td><td class="up"><b>거의 €230억</b>(+26%)</td>
+  <td class="rel">1분기 대비 가속 · 두 분기 만에 클라우드 매출 성장률을 다시 앞지름.
+    ⚠ <b>렐티오 기여 1%포인트 미만</b> · <b>연말로 소폭 감속 전망은 유지</b></td></tr>
+<tr class="hl"><td>클라우드 매출</td><td class="up"><b>€63억</b>(+24%)</td>
+  <td class="rel">클라우드 ERP 스위트 +27% — 총 클라우드의 88%</td></tr>
+<tr><td>⚠ 소프트웨어 라이선스</td><td class="dn"><b>−32%</b></td>
+  <td class="rel">클라우드 전환의 예정된 감소</td></tr>
+<tr><td>⚠ 서비스</td><td class="dn"><b>소폭 감소</b></td>
+  <td class="rel">「컨설턴트를 대리자 구축과 인공지능 채택 촉진 쪽으로 재배치」</td></tr>
+<tr class="hl"><td>50대 거래</td><td><b>90% 초과</b></td>
+  <td class="rel">「인공지능과 비즈니스 데이터 클라우드가 핵심 축으로 들어갔고,
+    하반기에 대한 강한 자신을 줍니다」</td></tr>
+<tr><td>클라우드 매출총이익률</td><td class="dn"><b>74.6%</b>(−0.7%p)</td>
+  <td class="rel">⚠ 새 플랫폼·줄 워크 시험 환경 일회성 투자와 주권 환경 비용.
+    「초대형 클라우드 사업자가 하는 큰 몫에서는 비용 증가가 보이지 않습니다」</td></tr>
+<tr><td>간접 채널</td><td class="up"><b>직접 채널 크게 상회</b></td>
+  <td class="rel">「지난 두 해 동안의 성공적인 시장 진출 전환」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>지역별 · 회사 발표 그대로</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>구분</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>「뛰어난 실적」</td>
+  <td class="rel">「브라질과 프랑스, 독일, 이탈리아, 인도, 한국, 스페인이
+    뛰어난 실적을 냈고」 — <b>한국이 일곱 나라 가운데 하나로 거명됐음</b></td></tr>
+<tr><td>「특히 강함」</td>
+  <td class="rel"><b>「호주와 싱가포르, 미국이 특히 강했습니다」</b></td></tr>
+<tr><td>지역 묶음</td>
+  <td class="rel">아시아·태평양·일본과 유럽·중동·아프리카에서 특히 강함, 미주 탄탄함</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 한국이 클라우드 매출 실적이 뛰어난 나라로 실명 거명된 것이
+  이 리포트의 국내 최대 정보임.
+  국내 대기업의 구축형 ERP → 클라우드 ERP 전환이 세계 상위권 속도로 진행 중이라는 뜻임.</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 · 주요 코멘트 + 주요 Q&amp;A</h2>
+<p class="sub">2026-07-23 · 크리스티안 클라인 최고경영자 · 도미니크 아잠 최고재무책임자 ·
+알렉산드라 슈타이거 투자자관계 총괄 · 애널리스트 7명
+(질의응답 전 문항과 축어 전문은 부록)</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언 핵심)</h3>
+<h3>모델 중립과 주권 · 이 통화의 전략 축</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>모델 중립</td>
+  <td class="rel">「저희는 어떤 범용 대형 언어 프런티어 모형에도 묶이지 않고
+    그들 사이의 활발한 경쟁에서 성능과 비용 양쪽으로 유연하게 이득을 보겠다는 전략이
+    옳다고 그 어느 때보다 확신합니다」.
+    「고객의 SAP 환경 안에서 서로 다른 모형 사이를 안전하고 동적으로 바꿀 수
+    있습니다. 곧 저희는 어떤 곳에도 묶이지 않고 대리자를 돌리며 … 최고의 가격 대비 성과
+    비율을 지킨다는 뜻입니다」.
+    선택지로 앤스로픽·코히어·구글·미스트랄·오픈AI와 공개 가중치 모형을 들었음</td></tr>
+<tr class="hl"><td>원가 논리</td>
+  <td class="rel">「기업 대부분에서 토큰 비용이 폭발한다는 최근 논쟁은 … 한편으로
+    결정적이고 크게 확장할 수 있고 값싼 필수 기업 응용과, 다른 한편으로 확률적인 에이전트형
+    인공지능 해법이라는 남다른 결합을 살리는 저희 전략을 뒷받침합니다」.
+    「저희가 지금 개발하는 많은 대리자, 특히 줄 워크에서는 늘 비싼 프런티어 모형을
+    쓸 필요가 없다는 것을 이미 보고 있습니다」</td></tr>
+<tr class="hl"><td>주권</td>
+  <td class="rel">「지정학적 불확실성이 큰 시기에 고객은 실제로 독일에 본사를 둔
+    공급사가 내놓는 이 모형의 회복력을 높이 삽니다. 주권 요건이 갈수록 더 많은 고객에게
+    중심 무대에 오르고 있습니다」.
+    통치 층에서 「130개국이 넘는 준법 틀과 개인정보 요건을 대리자가 지키도록
+    하고, 모든 신원과 권한 규칙을 확인해 응답이 정확할 뿐 아니라 준법에도 맞도록」.
+    ⚠ 다만 주권 환경 때문에 클라우드 원가가 늘었다고도 밝혔음</td></tr>
+<tr><td>문제 진단</td>
+  <td class="rel">「오늘 많은 기업의 현실은 대형 언어 모형이 사업 자료와 절차, 통제를
+    이해하지 못한다는 것입니다. 인공지능 토큰 지출이 성과를 그대로 비추지 않습니다.
+    단일 프런티어 공급사에 묶이는 것이 커지는 걱정거리이며, 인공지능 주권이 더 중요해지고
+    있습니다」.
+    <b>이 네 문장이 이 회사가 파는 것의 정의임</b></td></tr>
+<tr><td>고객의 실패담</td>
+  <td class="rel">「솔직히 말해 많은 고객이 맞춤 대리자를 만듭니다. 그들이 모두 어떤
+    식으로든 돌아와 좋은 가격 대비 성과 비율이 정말 아쉽다. 기대했던 효율과 가치를 못 얻고
+    있다라고 했습니다. 또 정보기술 팀은 수백 개 나라에서 대리자를 관리하느라 완전히
+    벅찬 경우가 많습니다. 통치도 쉽지 않습니다」</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 회사는 인공지능에서 모형을 만드는 쪽이 아니라
+  모형을 갈아 끼우는 층에 자리를 잡았음.
+  토큰 값이 오를수록 싼 모형으로 갈아 끼우는 능력이 값어치가 커지는 구조이며,
+  이는 오라클의 변동가 조항과 반대 방향의 대응임.</div>
+
+<h3>가격 리셋 · 「견줄 것이 없다」</h3>
+<ul class="blt">
+<li>「쉰 해 동안 이 회사는 기록 시스템, 곧 ERP 를 팔았습니다 … 고객은 어느 정도의
+  할인 수준에 익숙해져 있었습니다 … 인공지능으로는 가격 수준을 완전히 다시 놓을 수
+  있습니다」</li>
+<li>「고객에게 가서 재무 마감을 하는 것이 당신의 최종 사용자도, 재무회계 팀도
+  아닙니다. 대리자가 자율적으로 합니다. 여기 성과 기반 가격이 있습니다라고 말합니다.
+  기록 시스템 가격에서 오면 견줄 것이 아무것도 없습니다」</li>
+<li><b>영업 조직에 대한 지시를 그대로 밝혔음</b> —
+  「저희 영업 인력에게도 분명한 과제입니다. 서비스형 소프트웨어 세계로 가지도 말고,
+  지금까지 준 가격 수준으로 가지도 말라는 것입니다」</li>
+<li>「새로운 파는 방식이고 저희 해법에 값을 매기는 새로운 방식입니다 … 다음
+  12개월에 인공지능 클라우드 매출의 가속으로, 그다음 아주 건강한 원가 마진으로 이어지기를
+  바랍니다」.
+  ⚠ <b>다만 인공지능 매출을 별도로 공시하지 않았음</b></li>
+</ul>
+
+<h3>자체 인공지능 전환 · 회사가 밝힌 숫자</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>값</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>연구개발 생산성</td><td class="up"><b>평균 +30%</b></td>
+  <td class="rel">「인공지능 생산성이 나타나기 시작했고, 실제로 토큰 소비가 가장 큰
+    곳이 연구개발이며 … 이제 사람을 더 뽑을 필요가 없습니다」</td></tr>
+<tr class="hl"><td>토큰 비용 배분</td><td class="rel">—</td>
+  <td class="rel">「인원보다 비용이 더 오른 것도 보이실 텐데 그것이 바로 토큰
+    효과입니다. 저희는 토큰을 쓰는 기능 부서에 그 비용을 청구합니다」.
+    <b>연구개발 인원 +3%에 비용 +14%</b></td></tr>
+<tr class="hl"><td>채용 계획</td><td class="dn"><b>크게 하향</b></td>
+  <td class="rel">「올해 연초에 뽑으려던 인원 근처에도 못 미치게 뽑을 것입니다.
+    내년에도 인공지능 토큰 소비와 자체 인원을 알맞게 균형 잡아 … 비용 대 매출 비율
+    80에서 90%에 이르는 생산성 증가를 보게 될 것」</td></tr>
+<tr><td>대리자 인도 속도</td><td><b>3주 안 목표</b></td>
+  <td class="rel">「대리자 완성 인도를 세 주 안으로 목표하고 있습니다」 ·
+    <b>로코드로 개발자 생산성 최대 +30%</b></td></tr>
+<tr><td>컨설팅 AI 팩토리</td><td><b>3,000명 초과</b></td>
+  <td class="rel">고객 2,000곳 초과와 직접 인공지능 채택 추진</td></tr>
+<tr><td>줄 워크 사내 사용</td><td><b>4,000명</b></td>
+  <td class="rel">「반응이 대단히 좋습니다. 그것도 3분기에 시장에 나옵니다」</td></tr>
+<tr><td>교육</td><td><b>직원 90% 초과 목표</b></td>
+  <td class="rel">코드 캠프와 대면 교육 · 「업계 최고의 자료 과학자와 인공지능 전문가를
+    데려오는 데 채용을 집중」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>고객 성과 사례 · 회사 제시</h3>
+<ul class="blt">
+<li><b>PwC</b> — <b>복잡한 청구 절차에서 <b>35분 작업을 5분</b>으로 줄이며 정확도와 만족도도 높였음</b></li>
+<li><b>덱스코</b> — 라이즈 이전으로 낡은 맞춤 개발의 97% 제거, 회계 마감 75% 빨라짐</li>
+<li><b>아마데우스</b> — 비정형 결제 자료를 자율 대사하는 대리자로 잘못된 거래 4만 건 정리</li>
+<li><b>렘비히뮐러(NTT 데이터)</b> — 구매 주문 검증에서 무접촉 처리 90% 초과, 대조 정확도 98%</li>
+<li><b>노스코트</b> — BI 구축 시간 75% 단축, 보고서 작성 50% 단축</li>
+<li><b>이전 비용</b> — 「ERP 이전 비용을 최대 30% 낮추고 있습니다」</li>
+<li><b>주요 라이즈 수주</b> — 쉘 · 모건스탠리 · 샘소나이트 · 보노비아 · 일라이 릴리 ·
+  쇼프라이트 · 일렉트로룩스.
+  <b>인공지능 수주</b> — <b>PwC · 부킹닷컴 · 골 · 오키전기공업</b></li>
+</ul>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전 문항)</h3>
+
+<div class="qa"><div class="q">Q1. (애덤 우드 · 모건스탠리) <b>2분기 영업이익이 약하고 연간 전망도 내렸는데</b>, 앞으로 12~24개월 마진 여지는 얼마이고 투자 초점이 옮겨 갔는지, 사내 인공지능 투자의 규모와 회수 시점은.</div>
+<div class="a">(도미니크 아잠) 「한 분기만 보는 것은 그리 도움이 되지 않고 여러 분기에 걸쳐
+  봐야 합니다 … 상반기를 보시면 운영 지렛대 테두리가 잘 지켜졌고 … 2026년 연간으로도
+  그 공식 안에 잘 들어갈 것」 ·
+  ⚠ 「물론 그것이 그 지점을 범위의 아래쪽으로 조금 더 밀기는 합니다」 ·
+  「모델 라우팅 기술 같은 것을 넣어 값어치를 최적화하고 있습니다」 ·
+  「기저 유기적 전망을 올려 그 위에서 흡수할지, 아니면 공격적인 성장을 밀 더 큰
+  여유를 남길지 논의했습니다. 저희는 후자를 골랐습니다」.
+  (크리스티안 클라인) 「이상적인 가격 대비 성과를 위해 늘 최선의 모형을 고를 수
+  있는 능력을 막을 것이 아무것도 없다는 점입니다」 ·
+  「클라우드 전환 때처럼 거대한 운영 조직을 세워야 하는 것 같은 일은 없습니다」 ·
+  「온톨로지 층을 세울 훌륭한 자료 과학자 몇 명을 뽑으면 됩니다」.</div></div>
+
+<div class="qa"><div class="q">Q2. (모하메드 모아왈라 · 골드만삭스) 남은 해의 <b>클라우드 매출 가시성</b> 과, 사파이어 이후 <b>파이프라인 변화</b>, 인공지능 수익화 시점은.</div>
+<div class="a">(크리스티안 클라인) 「한 해의 일곱 달이 지났으니 예측 가능성이 점점 좋아지고
+  있습니다 … 연간 안내를 맞출 것에 아주 자신이 있습니다」 ·
+  「사파이어 이후 하반기 파이프라인은 예상보다 낫고 지난해보다 더 두껍게 덮여
+  있습니다 … 수백 곳이 베타 시험에 들어가 있습니다」 ·
+  「고객 모두가 지금의 자료 품질, 지금의 ERP 환경 복잡함으로는 인공지능이 아무 데도
+  못 간다라고 했습니다 … 둘 다 해야 한다는 것을 깨닫고 있다는 점이 2분기에 정말
+  든든했습니다」.
+  (도미니크 아잠) 「2025년에는 예상보다 꽤 큰 감속이 있었습니다 … 2026년에는
+  훨씬 나은 출발 … 인수를 조정해도 아주 안정된 백로그 흐름입니다」 ·
+  「지난해에는 클라우드 매출이 백로그 성장보다 낮은 큰 격차가 있었는데 이제
+  뒤집혔습니다」. ⚠ <b>인공지능 수익화 시점은 답하지 않았음</b>.</div></div>
+
+<div class="qa"><div class="q">Q3. (벤 카스티요베르나우스 · BNP 파리바) 상반기가 안내보다 앞서는데 <b>하반기에 큰 감속</b> 이 함축되어 있는데, 얼마가 신중함이고 얼마가 실제 예상인지, 2분기에 거시 영향이 있었는지.</div>
+<div class="a">(크리스티안 클라인) 「백로그를 보십시오. 아주 강합니다. 거시 때문에 큰 밀림은
+  보이지 않습니다. 물론 중동에서 몇몇 거래가 여기저기 미뤄졌습니다만 넓은 규모로는 분명
+  아니며」 ·
+  「저희가 한 세 건의 인수 모두 성장을 사려는 것이 아니었습니다 … 최근 두 건은
+  사실 클라우드 매출에 영향이 없습니다. 저희에게 이것은 자료와 온톨로지 층을 튼튼히 하는
+  것이 전부였습니다」.
+  ⚠ <b>하반기 감속의 구성비는 답하지 않았음</b>.</div></div>
+
+<div class="qa"><div class="q">Q4. (커크 머턴 · 에버코어 ISI) <b>프라이어랩스</b> 인수의 생각과, 그 지식재산을 어떻게 수익화하는지.</div>
+<div class="a">(크리스티안 클라인) <b>세 인수의 역할을 층으로 설명했음</b> —
+  드레미오는 「복사하지 않고 그 자료에 접근 … 실시간 접근」,
+  렐티오는 「非SAP 자료를 위한 기준 정보 통치가 없었습니다. 하나의 의미 자료 층을
+  만들고 싶기 때문」,
+  프라이어랩스는 「자료를 다듬지 않고도, 자료 파이프라인을 관리하지 않고도 예측을
+  돌릴 수 있습니다. 전에는 자료 과학자를 여럿 두어야 했던 일을 최대 99% 정확도까지」 ·
+  「저희는 모형 자체를 수익화하려는 것이 아닙니다. 저희 대리자의 가치를 통해
+  수익화하려는 것입니다」.
+  <b>규모 예시</b> — 「고객 이탈 모형은 ERP 전반에서 100개가 넘는 자료 객체를 담고,
+  여기에 非SAP 세계에서 400개가 넘는 자료 객체가 더해지는 경우가 많습니다」.
+  (도미니크 아잠) 「SAP 는 아마 표 형태 데이터베이스 자료의 가장 큰 저수지를 갖고
+  있습니다. 그것은 공개 자료가 아닙니다. 독점 자료입니다. 공개 자료를 많이 긁어모으는
+  대형 언어 모형과는 아주 다른 판」.</div></div>
+
+<div class="qa"><div class="q">Q5. (마이클 브리스트 · UBS) <b>연구개발 인원 +3%인데 비용 +14%</b> 인 이유와, 토큰 비용이 어디로 가는지.</div>
+<div class="a">(크리스티안 클라인) 「인원보다 비용이 더 오른 것도 보이실 텐데 그것이 바로 토큰
+  효과입니다. 저희는 토큰을 쓰는 기능 부서에 그 비용을 청구합니다」 ·
+  「토큰 소비가 가장 큰 곳이 연구개발이며, 평균 30%의 생산성 향상을 봅니다.
+  이제 사람을 더 뽑을 필요가 없습니다」 ·
+  「아주 소수의 최고 수준 인재를 뽑았고, 그들은 저희 평균보다 인당 인건비가 높습니다」 ·
+  「다음 12개월에는 인원이 더 늘지 않을 것으로 보시면 됩니다」.
+  <b>덧붙임</b> — 「고객과 함께 개발 백로그를 서비스형 소프트웨어 기능에서 인공지능
+  개발로 옮기고 있습니다 … 그냥 더 얹고 싶지 않습니다 … 전환기이며 잊어서는 안
+  됩니다」.</div></div>
+
+<div class="qa"><div class="q">Q6. (찰스 브레넌 · 제프리스) <b>유지보수에 대한 유럽의 결정</b> 이 현장 행동을 바꾸는지, 드레미오·프라이어랩스의 매출·백로그 기여는.</div>
+<div class="a">(도미니크 아잠) <b>기여는 「미미합니다」</b>(렐티오는 백로그 1%포인트 미만 증분).
+  「이것은 유럽연합과 SAP 사이의 합의입니다 … 고객 대다수가 유지보수를 대단히
+  높이 삽니다. 사이버 패치와 준법 패치, 법률 패치 …」 ·
+  ⚠ 「낮은 지출을 앞세우는 일부 고객에게는 영향이 있을 수 있습니다만 관리할 수
+  있다고 봅니다」 ·
+  「2030년이면 ECC 유지보수는 어차피 사실상 없습니다」 ·
+  「제3자 유지보수에서 돌아오는 고객이 꽤 늘고 있습니다 … 시간이 가면서 사고가
+  나는 것에 더 초조해지고 그다음 돌아오는 편입니다」.</div></div>
+
+<div class="qa"><div class="q">Q7. (프레데리크 불랑 · 뱅크오브아메리카) <b>클라우드 마진 하락</b> 과 연구개발 증가가 구조적인지, 초기 투자인지.</div>
+<div class="a">(크리스티안 클라인) 「절대적으로 후자입니다. 시간을 조금 주십시오」 ·
+  「백로그에서 에이전트형 인공지능 개발의 비중이 크게 늘어난 것이 이미 보입니다 …
+  구조적인 이동은 없습니다」 ·
+  클라우드 마진에 대해 — 「새 플랫폼과 줄 워크의 시험 환경에 일회성 투자 …
+  주권 환경 때문에 비용이 늘었습니다. … 초대형 클라우드 사업자가 하는 큰 몫에서는
+  비용 증가가 보이지 않습니다」.
+  (도미니크 아잠) 「총비용이 매출 성장의 90% 안에 들어오게 한다는 공식 … 특정
+  항목 안에서는 어느 정도 움직일 여유를 갖고 싶다고 늘 말씀드렸습니다」.
+  (크리스티안 클라인) 「쉰 해 동안 기록 시스템을 팔았습니다 … 인공지능으로는
+  가격 수준을 완전히 다시 놓을 수 있습니다 … 기록 시스템 가격에서 오면 견줄 것이
+  아무것도 없습니다」.</div></div>
+
+<div class="qa"><div class="q">Q8. (토비 오그 · JP모건) 안내 중간값이 하반기 <b>영업이익 재가속</b> 을 뜻하는데 무엇이 그것을 이끄는지.</div>
+<div class="a">(도미니크 아잠) 「2분기가 조금 이례적인 상황이었다고 말씀드렸습니다」 ·
+  「아주 촘촘한 관리로 토큰을 쓰는 방식을 크게 최적화하고 있습니다. 이제 아주
+  세밀한 단위로 누가 어떤 도구를 쓰고 무엇이 성과로 이어지는지 볼 수 있으며, 값어치가 더
+  나오도록 토큰을 흘려보낼 것입니다」 ·
+  「자원을 정말 중요한 곳에 집중하도록 비용 억제 조치도 있습니다」.</div></div>
+
+<div class="qa"><div class="q">Q9. (마이클 터린 · 웰스파고) <b>백로그는 좋아졌는데 마진은 내렸는데</b> 왜 영업이익으로 흘러가지 않는지.</div>
+<div class="a">(도미니크 아잠) <b>다섯 가지로 나눠 답했음</b> —
+  ① 「주가가 60유로쯤 떨어져 주식보상 비용이 낮아진 아주 큰 긍정 효과가 있었고
+  2분기에는 없었습니다」,
+  ② <b>무거운 연구개발 투자</b>,
+  ③ 「지난해 1분기에서 2분기로 클라우드 매출 성장률이 2%포인트 올랐고 … 2분기의
+  비교 기준이 훨씬 어려웠습니다. 참고로 그것은 다음 분기에 다시 뒤집힙니다」,
+  ④ <b>자율 기업 발표 마케팅</b>, ⑤ <b>렐티오 첫 편입</b>.
+  「두 분기를 합쳐 10%대 중반의 영업이익 증가가 보이며, 하반기에도 비슷한 것을
+  기대」 ·
+  「지출은 온전히 저희 통제 아래 있습니다 … 백로그가 더 중요한 지표인데 그것은
+  고객이 계약에 서명해야 하기 때문」.
+  (크리스티안 클라인) 「올해 연초에 뽑으려던 인원 근처에도 못 미치게 뽑을 것」.</div></div>
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>한국 실명 거명</b> <span class="to">· 우호</span> — 「 브라질과 프랑스, 독일, 이탈리아, 인도, 한국, 스페인이 뛰어난 실적을 냈고 」. SAP 의 클라우드 매출은 구축형 ERP → 클라우드 ERP 전환에서 나오므로, 이는 국내 대기업의 ERP 현대화가 세계 상위권 속도라는 뜻임. 국내 시스템 통합사(전환 구축)와 클라우드 운영사에 직접 수요임. ⚠</li>
+<li><b>모델 중립의 확산</b> <span class="to">· 갈림</span> — 「 어떤 범용 대형 언어 프런티어 모형에도 묶이지 않고 … 성능과 비용 양쪽으로 유연하게 이득을 보겠다 」 · 「 고객의 SAP 환경 안에서 모형 사이를 안전하고 동적으로 바꿀 수 있습니다 」. 응용 층이 모형을 갈아 끼우는 능력을 무기로 삼으면 모형 값이 눌림 — 국내 인공지능 모형 사업에는 가격 압력, 국내 응용·</li>
+<li><b>주권 인공지능</b> <span class="to">· 우호</span> — 「 고객은 실제로 독일에 본사를 둔 공급사가 내놓는 회복력을 높이 삽니다. 주권 요건이 갈수록 더 많은 고객에게 중심 무대에 오르고 있습니다 」. 세계 1위 기업용 소프트웨어가 본사 소재지를 판매 논거로 내세웠다는 것이 중요함 — 국산 소프트웨어·클라우드의 논리와 같은 구조임. 크라우드스트라이크(08-26)의 「고객은 기술 관점에서 자료 주권을 원한다」</li>
+<li><b>가격 리셋</b> <span class="to">· 참고</span> — 「 인공지능으로는 가격 수준을 완전히 다시 놓을 수 있습니다 … 기록 시스템 가격에서 오면 견줄 것이 아무것도 없습니다 」 · 영업 조직에 「 지금까지 준 가격 수준으로 가지 말라 」 고 지시했음. 세일즈포스의 성과 기반 가격, 크라우드스트라이크의 토큰 팩과 같은 방향임. 국내 소프트웨어의 가격 인상 명분으로 참고</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub"><b>한국이 실명으로 거명됐음</b> —
+「브라질과 프랑스, 독일, 이탈리아, 인도, 한국, 스페인이 뛰어난 실적을
+냈고」.
+세계 기업용 소프트웨어 1위가 클라우드 매출 실적 상위 일곱 나라에 한국을 넣었음</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th>방향</th><th class="rel">근거와 🔎 해석</th></tr></thead>
+<tbody>
+<tr class="hl"><td>한국 실명 거명</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">「브라질과 프랑스, 독일, 이탈리아, 인도, 한국, 스페인이
+    뛰어난 실적을 냈고」.
+    SAP 의 클라우드 매출은 구축형 ERP → 클라우드 ERP 전환에서 나오므로,
+    이는 국내 대기업의 ERP 현대화가 세계 상위권 속도라는 뜻임.
+    국내 시스템 통합사(전환 구축)와 클라우드 운영사에 직접 수요임.
+    ⚠ <b>다만 금액이나 순위는 밝히지 않았음</b></td></tr>
+<tr class="hl"><td>모델 중립의 확산</td><td><span class="badge b-amber">갈림</span></td>
+  <td class="rel">「어떤 범용 대형 언어 프런티어 모형에도 묶이지 않고 … 성능과
+    비용 양쪽으로 유연하게 이득을 보겠다」 ·
+    「고객의 SAP 환경 안에서 모형 사이를 안전하고 동적으로 바꿀 수 있습니다」.
+    응용 층이 모형을 갈아 끼우는 능력을 무기로 삼으면 모형 값이 눌림 —
+    국내 인공지능 모형 사업에는 가격 압력, 국내 응용·플랫폼에는 기회임.
+    「많은 대리자, 특히 줄 워크에서는 늘 비싼 프런티어 모형을 쓸 필요가 없다」 —
+    <b>작고 싼 모형의 자리가 커진다는 뜻임</b></td></tr>
+<tr class="hl"><td>주권 인공지능</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">「고객은 실제로 독일에 본사를 둔 공급사가 내놓는 회복력을 높이
+    삽니다. 주권 요건이 갈수록 더 많은 고객에게 중심 무대에 오르고 있습니다」.
+    세계 1위 기업용 소프트웨어가 본사 소재지를 판매 논거로 내세웠다는 것이 중요함 —
+    <b>국산 소프트웨어·클라우드의 논리와 같은 구조임</b>.
+    크라우드스트라이크(08-26)의 「고객은 기술 관점에서 자료 주권을 원한다」와 맞물림</td></tr>
+<tr class="hl"><td>가격 리셋</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「인공지능으로는 가격 수준을 완전히 다시 놓을 수 있습니다 …
+    기록 시스템 가격에서 오면 견줄 것이 아무것도 없습니다」 ·
+    영업 조직에 「지금까지 준 가격 수준으로 가지 말라」 고 지시했음.
+    세일즈포스의 성과 기반 가격, 크라우드스트라이크의 토큰 팩과 같은 방향임.
+    국내 소프트웨어의 가격 인상 명분으로 참고할 수 있음</td></tr>
+<tr><td>구축 공수의 감소</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">「ERP 이전 비용을 최대 30% 낮추고 있습니다」 ·
+    덱스코 낡은 맞춤 개발 97% 제거, 회계 마감 75% 빨라짐 ·
+    <b>「대리자 완성 인도를 세 주 안으로 목표」</b>.
+    ⚠ <b>국내 시스템 통합의 인력 기준 매출에 압력임</b> —
+    세일즈포스 콜의 「한 달 안에 혼자 세웠다」와 같은 방향임.
+    다만 전환 건수 자체가 늘면 총량은 커질 수 있음</td></tr>
+<tr><td>토큰 비용의 사내 배분</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「인원보다 비용이 더 오른 것 … 그것이 바로 토큰 효과입니다.
+    토큰을 쓰는 기능 부서에 그 비용을 청구합니다」 ·
+    <b>연구개발 인원 +3%에 비용 +14%</b>.
+    인공지능 도입이 인건비를 줄이고 토큰비를 늘리는 형태로 손익에 나타난다는 실측임.
+    국내 기업의 인공지능 도입 효과를 인원 대비 비용으로 검증하는 잣대가 됨</td></tr>
+<tr><td>⚠ 인공지능 매출 미공시</td><td><span class="badge b-gray">확인 불가</span></td>
+  <td class="rel">⚠ 인공지능 자체 매출이나 기여를 수치로 공시하지 않았음 —
+    「50대 거래의 90% 초과에 핵심 축」이라는 정성 표현만 제시했음.
+    ⚠ <b>수익화 시점 질문에도 답하지 않았음</b>.
+    국내 소프트웨어의 인공지능 매출을 볼 때도 같은 잣대를 써야 함</td></tr>
+<tr><td>⚠ 거시 위험</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">⚠ 「중동에서 이어지는 분쟁이 고객 심리와 의사결정에 계속 부담」 ·
+    「몇몇 거래가 여기저기 미뤄졌습니다만 넓은 규모로는 분명 아니며」.
+    기업용 소프트웨어 수요가 지정학에 직접 걸린다는 확인임</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 국내에 가장 값진 것은 한국이 실명으로 뛰어난 실적 국가에
+  들어갔다는 사실임.
+  이는 국내 대기업의 클라우드 ERP 전환이 지금 세계 상위권 속도로 진행 중이라는 뜻이며,
+  국내 시스템 통합·클라우드 운영에 지금 이 순간의 수요임.</div>
+<p class="note"><b>세 갈래로 읽어야 함</b> —
+  ① <b>수요</b>: 한국이 SAP 클라우드 실적 상위국이며 전환이 지금 벌어지고 있음,
+  ② <b>구조</b>: 응용 층이 모형을 갈아 끼우는 방향이므로 국내 인공지능 모형에는 가격 압력,
+  국내 응용·플랫폼에는 기회,
+  ③ <b>명분</b>: 세계 1위가 본사 소재지와 주권을 판매 논거로 내세웠으므로 국산 논리의 근거가 됨.
+  ⚠ 반대편은 ERP 이전 비용 최대 30% 절감과 대리자 인도 3주이며,
+  국내 시스템 통합의 인력 기준 매출에 압력임.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub"><b>매출 관련 전 항목과 잉여현금흐름은 유지</b> · ⚠ <b>영업이익만 €1억 하향</b></p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="198" y2="198" stroke="#252d3a" stroke-width="1"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">9,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">12,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">€M</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="122.19999999999999" y="81.47800000000001" width="42" height="174.522" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="76.47800000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,027</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="280.6" y="80.53066666666666" width="42" height="175.46933333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="75.53066666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,076</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="439" y="68.77599999999998" width="42" height="187.22400000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="63.77599999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,684</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="597.4000000000001" y="71.27000000000001" width="42" height="184.73" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="66.27000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,555</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="755.8000000000001" y="65.04466666666667" width="42" height="190.95533333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="60.04466666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,877</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="182.66666666666669" font-size="11" fill="#fbbf24">10%</text><text x="864" y="105.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="143.2,35.60000000000002 301.6,37.14666666666665 460,30.186666666666667 618.4000000000001,24 776.8000000000001,42.56" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="35.60000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="37.14666666666665" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="30.186666666666667" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="24" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="42.56" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 분기 매출, 선은 영업이익률(우축)</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>2026년 연간</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출 관련 전 항목</td><td><b>유지</b></td>
+  <td class="rel">「한 해의 일곱 달이 지났으니 예측 가능성이 점점 좋아지고 있습니다 …
+    맞출 것에 아주 자신이 있습니다」</td></tr>
+<tr class="hl"><td>⚠ 비국제회계 영업이익</td><td><b>€112~118억</b>(€1억 하향)</td>
+  <td class="rel">⚠ <b>드레미오·프라이어랩스 희석 반영</b> ·
+    「인수 비용이 들어 있지 않았던 처음 전망에는 온전히 궤도에 있습니다」</td></tr>
+<tr class="hl"><td>현재 클라우드 백로그</td><td><b>연중 소폭 감속 전망 유지</b></td>
+  <td class="rel">⚠ 「중동 상황이 유동적이므로 이 지표의 결과 범위는 저희가 바라는
+    것보다 계속 넓습니다」 ·
+    <b>「하반기가 보통 연간 수주의 큰 몫」</b></td></tr>
+<tr><td>잉여현금흐름</td><td><b>유지</b></td>
+  <td class="rel">2분기 €30억</td></tr>
+<tr class="hl"><td>비용 대 매출 비율</td><td><b>80~90% 목표 유지</b></td>
+  <td class="rel">「최근 인수 투자의 J 곡선이 앞으로 몇 해에 걸쳐 있음에도」 ·
+    <b>상반기 고정환율 영업이익 성장 16%</b> · 하반기도 <b>10%대 중반 기대</b></td></tr>
+<tr><td>⚠ 인수 부담</td><td><b>하반기 아주 낮은 세 자릿수 백만 유로</b></td>
+  <td class="rel">드레미오 + 프라이어랩스 · <b>렐티오는 2분기 국제회계 세후 −€1,000만</b>
+    (비국제회계로는 한 자릿수 후반 백만 유로)</td></tr>
+<tr><td>제품 일정</td><td class="rel">—</td>
+  <td class="rel"><b>3분기 말까지 어시스턴트 거의 50개</b> ·
+    <b>연말까지 자율 스위트 대리자 400개 초과</b> · <b>줄 워크 3분기 출시</b></td></tr>
+<tr><td>인력</td><td class="rel">—</td>
+  <td class="rel">「올해 연초에 뽑으려던 인원 근처에도 못 미치게 뽑을 것」 ·
+    <b>「다음 12개월에는 인원이 더 늘지 않을 것」</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="judge">💡 <b>핵심 판단</b> — 이번 안내 조정의 성격은 사업 악화가 아니라 인수 희석을 흡수하지
+  않기로 한 선택임.
+  회사가 「유기적 전망을 올려 흡수할지, 공격적인 성장을 밀 더 큰 여유를 남길지
+  논의했고 후자를 골랐다」 고 직접 밝혔음.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>백로그</b> — 「소폭 감속」이 실제로 나타나는지, 그리고 중동 영향이 커지는지.</li>
+<li><b>가격 리셋</b> — <b>성과 기반 가격이 실제 계약으로 나오는지</b>.</li>
+<li><b>인공지능 매출</b> — <b>별도 지표가 공시되는지</b>(현재 정성 표현만).</li>
+<li><b>줄 워크·새 플랫폼</b> — <b>3분기 출시가 일정대로인지, 초기 채택률은</b>.</li>
+<li><b>영업이익률</b> — <b>하반기 10%대 중반 성장이 실제로 회복되는지</b>.</li>
+<li><b>토큰 비용</b> — <b>모델 라우팅 최적화가 연구개발 비용을 낮추는지</b>.</li>
+<li><b>한국</b> — <b>「뛰어난 실적」 국가에 계속 남는지</b>.</li>
+<li><b>인력</b> — <b>인원 정체가 실제 수치로 확인되는지</b>.</li>
+<li>⚠ <b>유지보수 합의</b> — <b>EU 합의가 해지·이탈로 이어지는지</b>.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-07-23 「SAP 2026년 2분기 및 상반기 실적 컨퍼런스콜」 전문.
+  <b>크리스티안 클라인 최고경영자</b>, <b>도미니크 아잠 최고재무책임자</b>,
+  <b>알렉산드라 슈타이거 투자자관계 총괄</b>. 애널리스트 7명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음.
+  <b>12월 결산</b> · 통화 <b>EUR</b> · 회사 발표는 <b>비국제회계·고정환율</b> 기준</li>
+<li><b>제약</b>: ① ⚠ 표는 집계 기준이며 회사 발표(국제회계 €26억, 비국제회계 €27억)와 다를 수 있음.
+  ② ⚠ 인공지능 자체 매출이나 기여를 수치로 공시하지 않았음 —
+  「50대 거래의 90% 초과에 핵심 축」이라는 정성 표현만 제시했음.
+  ③ ⚠ <b>인공지능 수익화 시점 질문에 답하지 않았음</b>.
+  ④ ⚠ 하반기 클라우드 매출 감속의 구성비를 밝히지 않았음.
+  ⑤ ⚠ 영업이익 전망 하향이 인수 희석이며 유기적 전망은 유지라고 밝혔으나
+  유기적 수치를 따로 제시하지 않았음.
+  ⑥ ⚠ 드레미오·프라이어랩스의 인수 금액을 밝히지 않았음 —
+  하반기 부담이 「아주 낮은 세 자릿수 백만 유로」라는 것만 제시했음.
+  ⑦ ⚠ 한국을 「뛰어난 실적」으로 들었으나 금액·순위·성장률은 밝히지 않았음.
+  ⑧ ⚠ EU 유지보수 합의의 구체 조건을 밝히지 않았음.
+  ⑨ ⚠ 중동 분쟁으로 미뤄진 거래의 규모를 밝히지 않았음.
+  ⑩ ⚠ 순이익·주당순이익이 지분 평가손익 등으로 해마다 크게 흔들림 —
+  영업이익과 잉여현금흐름으로 봐야 함.
+  ⑪ <b>컨센서스 수치를 확보하지 못했음</b></li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ SAP 2026년 2분기 및 상반기 컨퍼런스콜 — 2026년 7월 23일</p>
+<p>사회자: 기다려 주셔서 고맙습니다. SAP 2026년 2분기 및 상반기 재무 실적 컨퍼런스콜에 오신 것을 환영합니다. 오늘 녹음되는 발표 내내 모든 참가자는 듣기 전용입니다. 발표 뒤에 질의응답을 진행합니다. 질문하실 분은 전화기에서 별표와 1을 눌러 주십시오. 이제 투자자관계 총괄 알렉산드라 슈타이거 님께 넘기겠습니다.</p>
+<p>알렉산드라 슈타이거: 안녕하십니까. 함께해 주셔서 고맙습니다. 오늘은 최고경영자 크리스티안 클라인과 최고재무책임자 도미니크 아잠이 함께합니다. 이 통화에서 SAP 의 2026년 2분기 실적을 다루겠습니다. 이 통화를 보완하는 자료와 분기 보고는 투자자관계 웹사이트에서 보실 수 있습니다.</p>
+<p>이 통화에서 저희는 앞으로의 사건에 대한 예측과 전망을 담은 미래 예측 진술을 하게 됩니다. 이 진술은 현재 기대와 가정에 바탕을 두며, 실제 결과가 크게 달라지게 할 수 있는 위험과 불확실성에 노출되어 있습니다. 이런 위험과 불확실성에 대한 추가 정보는 2025년 20-F 서식 연차보고서의 위험 요인 항목을 비롯한 증권거래위원회 제출 서류에 있습니다.</p>
+<p>따로 밝히지 않는 한 이 통화의 모든 숫자는 비국제회계기준이며, 성장률과 백분율 변화는 고정환율 기준 전년 대비 비국제회계기준입니다. 저희가 드리는 비국제회계기준 지표는 국제회계기준에 따라 만든 재무 성과 지표를 대신하거나 그보다 낫다고 보아서는 안 됩니다.</p>
+<p>그럼 크리스티안에게 넘기겠습니다.</p>
+<p>크리스티안 클라인: 알렉산드라, 고맙습니다. 이 통화에 함께해 주신 모든 분을 환영합니다.</p>
+<p>2분기는 뛰어난 분기였고, 저희 대표 고객 행사인 사파이어가 돋보였습니다. 행사는 큰 성공이었습니다. 사상 최고 참석을 보았고, 뜻있는 추가 파이프라인을 만들었으며, 자율 기업 발표에 아주 긍정적인 반응을 받았습니다.</p>
+<p>동시에 저희 인공지능 전환이 고객과 직원 양쪽에서 잘 나아가고 있으며, 커지는 인공지능 소비와 손에 잡히는 성과로 나타나고 있습니다. 이 흐름이 2분기의 강한 매출 실적에 이바지했습니다.</p>
+<p>자세히 보겠습니다. 현재 클라우드 백로그가 26% 자랐고 1분기 대비 빨라졌습니다. 두 분기 동안 이 백로그가 클라우드 매출 성장에 뒤처져 있었는데, 이 중요한 선행 지표에서 반가운 추세 반전이었습니다. 특히 변동성이 큰 환경을 감안하면 훌륭한 결과입니다.</p>
+<p>인공지능과 SAP 비즈니스 데이터 클라우드가 저희 50대 거래의 90% 넘는 곳에 핵심 축으로 들어갔고, 하반기에 대한 강한 자신을 줍니다.</p>
+<p>클라우드 매출은 24% 자라 63억 유로였으며, 설치 기반에서 구축형 ERP 를 클라우드로 옮기는 작업의 탄탄한 실행이 받쳤습니다. 총매출은 11% 올라 99억 유로였습니다. 컨설턴트를 대리자 구축과 인공지능 채택 촉진 쪽으로 재배치하면서 서비스 매출이 소폭 줄었는데도 그렇습니다.</p>
+<p>매출 실적은 영업이익 27억 유로로 이어져 9% 늘었습니다.</p>
+<p>저희 간접 채널은 계속 강한 성장 기둥입니다. 2분기 성장이 다시 직접 채널 클라우드 매출을 크게 앞질렀으며, 지난 두 해 동안의 성공적인 시장 진출 전환을 보여 줍니다.</p>
+<p>말씀드린 대로 2분기의 핵심은 SAP 사파이어와 자율 기업 발표였습니다. 그것이 강하게 통한 이유는 기업 인공지능이 왜 그토록 어려운지, 그것이 고객에게 무엇을 뜻하는지의 뿌리에 닿기 때문입니다.</p>
+<p>오늘 많은 기업의 현실은 대형 언어 모형이 사업 자료와 절차, 통제를 이해하지 못한다는 것입니다. 인공지능 토큰 지출이 성과를 그대로 비추지 않습니다. 단일 프런티어 공급사에 묶이는 것이 커지는 걱정거리이며, 인공지능 주권이 더 중요해지고 있습니다.</p>
+<p>사파이어에서 저희는 자율 스위트와 비즈니스 AI 플랫폼의 결합이 이 과제를 어떻게 푸는지 설명했습니다. 새 비즈니스 AI 플랫폼은 이번 분기에 나옵니다.</p>
+<p>플랫폼은 세 기둥으로 되어 있습니다.</p>
+<p>첫째, 만들기 기둥입니다. 전문 개발자와 일반 사용자 개발자 모두에게 대리자를 만들고 넓히는 최고의 경험을 제공합니다. 줄 스튜디오에서 앤스로픽, 코히어, 구글, 미스트랄 AI, 오픈AI를 비롯한 선도 대형 언어 모형과 다른 공개 가중치 모형 가운데 고를 수 있습니다.</p>
+<p>줄 스튜디오는 두 번째 기둥인 맥락과 추론 기둥과 이어져 있습니다. 이 기둥은 대리자가 사업 절차를 자율적으로 돌리는 데 필요한 맥락과 지식을 줍니다.</p>
+<p>자료 바탕에서 시작합니다. SAP 비즈니스 데이터 클라우드가 대리자에게 넓은 자료 접근을 줍니다. 최근 인수한 드레미오와 그 아파치 아이스버그 기반 기술로 필수 SAP 자료와 非SAP 자료를 한데 모아 진짜 기업 레이크하우스가 되게 하고 있습니다. 곧 SAP 자료와 非SAP 자료를 먼저 옮기거나 복사하지 않고 실시간으로 함께 분석할 수 있다는 뜻입니다.</p>
+<p>자료 바탕 위에 저희는 SAP 와 非SAP 자료를 위한 하나의 의미 자료 층을 세울 수 있습니다. 자료 제품을 이어 붙여 고객, 공급사, 자재를 비롯한 회사의 기준 정보 객체를 중심으로 의미 자료 모형을 만들고 있습니다. 인수한 렐티오가 이 기준 정보 모형을 처음부터 끝까지 다스려 높은 자료 품질을 지킵니다.</p>
+<p>이 의미 모형은 저희 온톨로지 층과 지식 그래프에 이어지며, 이는 모든 사업 부문과 산업 영역에 제공합니다. 그것이 새 플랫폼에서 줄 스튜디오로 만든 대리자에 불어넣는 두뇌입니다. 무엇보다 이 세 층 모두를 협력사와 고객이 자기 사업 필요에 맞게 넓힐 수 있습니다.</p>
+<p>인수한 프라이어랩스는 대리자가 별도 준비 없이 정확한 표 형태 예측을 내놓게 해 줍니다.</p>
+<p>대리자에게 맥락을 준 다음에는 믿을 수 있게, 크게 확장할 수 있게 사업을 돌려야 합니다. 그래서 세 번째 기둥인 실행과 통치로 이어집니다. 이 기둥은 인공지능 채택의 또 하나의 핵심 과제를 다룹니다. 여기서 저희는 자율 스위트와 그 너머에 들어간 대리자를 관리하고 다스려 고객의 어깨에서 복잡함을 덜어 냅니다.</p>
+<p>SAP 는 SAP 와 협력사, 고객이 만든 대리자를 포함해 온 생애 주기에 걸쳐 대리자를 관리합니다. 특히 통치 층에서는 130개국이 넘는 준법 틀과 개인정보 요건을 대리자가 지키도록 하고, 모든 신원과 권한 규칙을 확인해 응답이 정확할 뿐 아니라 준법에도 맞도록 합니다.</p>
+<p>여기에 더해 고객의 SAP 환경 안에서 서로 다른 모형 사이를 안전하고 동적으로 바꿀 수 있습니다. 곧 저희는 어떤 곳에도 묶이지 않고 대리자를 돌리며, 현지 주권 요건을 지키고, 최고의 가격 대비 성과 비율을 지킨다는 뜻입니다.</p>
+<p>새 플랫폼이 돌리는 저희 자율 스위트는 SAP 와 협력사, 고객의 대리자로 이루어지며 모두 SAP 가 관리합니다. SAP AI 에이전트 허브는 SAP 와 非SAP 대리자, 모델 컨텍스트 프로토콜 서버 등을 찾고 관리하고 다스리는 지휘소입니다. 이 허브는 모든 사업 부문과 모든 산업의 대리자 세계에 걸친 투명함을 고객에게 줍니다.</p>
+<p>끝으로 이번 분기에 새 처음부터 끝까지의 사용자 경험인 줄 워크도 내놓습니다. 사용자가 저희 인공지능 대리자와 함께 일할 수 있는 모든 과업에서 전 제품에 걸친 하나의 진입점이자 인터페이스입니다. 비즈니스 AI 플랫폼에 이어진 줄 워크는 저희 최종 사용자 3억 5,000만 명의 성과를 크게 앞당깁니다. 예를 들어 영업 담당은 자료가 풍부한 완결된 고객 제안을 몇 분 만에 만들 수 있습니다. 재무 담당은 회사의 정형·비정형 자료를 모두 담은 재무 분석을 한데 모을 수 있습니다.</p>
+<p>SAP 사파이어 뒤에 새 플랫폼 스위트와 줄 워크의 베타 프로그램이 곧바로 정원을 넘겼고, 초기 고객 반응이 훌륭했습니다. 3분기의 성공적인 출시에 아주 자신이 있습니다.</p>
+<p>여기에 더해 3분기 말까지 어시스턴트를 거의 50개 내놓고, 연말까지 400개가 넘는 자율 스위트 대리자가 그것을 받칩니다. 고객의 자율 기업 여정을 앞당기려고 이번 분기 안에 ERP 이전 어시스턴트 세 개와 그 아래 대리자 열 개도 내놓습니다.</p>
+<p>고객에게서 나온 손에 잡히는 성과를 몇 가지 나누겠습니다.</p>
+<p>자율 스위트 쪽에서는 SAP 와 세계 여행 플랫폼 아마데우스가 비정형 결제 자료를 자율적으로 대사하는 인공지능 대리자를 만들었고, 이미 잘못된 거래 4만 건쯤을 정리했습니다.</p>
+<p>비즈니스 AI 플랫폼의 한 예로, 노스코트는 비즈니스 AI 를 준비하려고 낡은 데이터웨어하우스에서 SAP 비즈니스 데이터 클라우드로 처음부터 끝까지의 자료 플랫폼으로 옮겼습니다. 이로써 큰 민첩함을 얻어 비즈니스 인텔리전스 해법 구축 시간을 75%쯤 줄이고 보고서 작성 시간을 50% 앞당겼습니다.</p>
+<p>산업 AI 로 넘어가면, NTT 데이터와 함께 덴마크 최대 철강·기술 장비 도매사 렘비히뮐러가 구매 주문을 검증하는 맞춤 인공지능 대리자를 넣었습니다. 이 해법은 무접촉 처리 90% 초과와 대조 정확도 98%를 냈습니다.</p>
+<p>이 모든 회사가 필요로 하는 정확한 성과를 인공지능 대리자가 규모 있게 내려면 조화된 자료 바탕과 단순해진 절차 층이 꼭 필요합니다. 그래서 낡은 시스템 환경의 현대화가 여전히 아주 중요합니다.</p>
+<p>고객의 이 전환을 받치려고 저희는 새 라이즈 위드 SAP 와 그로우 위드 SAP 를 내놓았고 2분기에 이미 아주 좋은 반응을 받았습니다. 이 새 제안의 한 부분으로 저희 인공지능 ERP 이전 도구 사슬이 크게 쓰이고 있습니다. 고객이 가치까지의 시간을 앞당기고 ERP 이전 비용을 최대 30% 낮추고 있습니다.</p>
+<p>실제 사례로 덱스코가 라이즈 위드 SAP 이전으로 낡은 맞춤 개발의 97%를 없앴고 회계 마감을 75% 빠르게 했습니다.</p>
+<p>동시에 새 제안에는 고객이 여정의 첫해 안에 인공지능 어시스턴트와 대리자를 켜고 받아들이도록 하겠다는 굳은 약속도 들어 있습니다.</p>
+<p>2분기에 라이즈 거래도 많았습니다. 쉘, 모건스탠리, 샘소나이트 그룹, 보노비아, 일라이 릴리, 유통사 쇼프라이트 그룹, 일렉트로룩스가 있습니다. 그로우 위드 SAP 에서도 알로하, 구루 크레디투, 모듈러 데이터 센터스, 테쿰세 에너지 서비스 같은 회사와 좋은 흐름을 보고 있습니다.</p>
+<p>인공지능 거래로 넘어가면, 세계 최대 전문 서비스 회사 가운데 하나인 PwC 가 핵심 수주였습니다. 복잡한 청구 절차를 바꾸려고 저희 인공지능을 골랐고, 35분 걸리던 작업을 5분으로 줄이면서 정확도와 최종 사용자 만족도까지 높였습니다.</p>
+<p>여행 플랫폼 부킹닷컴과 골, 그리고 오키전기공업이 비즈니스 데이터 클라우드에 더해 저희 사업 부문·산업 인공지능 제안을 여럿 골랐습니다. 소프트웨어와 클라우드 제안도 아부스 같은 회사의 핵심 수주로 큰 흐름을 얻었습니다. 폰테라, 될러, 나투라 코스메티코스에서 성공적인 가동 개시가 있었습니다.</p>
+<p>저희 인공지능 그림을 이루려고 저희 자신의 전환도 이어 갑니다. SAP 를 자율 기업으로 바꾸는 데 온 속도로 움직이고 있습니다.</p>
+<p>엔지니어링과 기술에서 저희는 운영 모형을 소프트웨어 개발에서 규모 있는 인공지능 구축으로 바꾸고 있습니다. 최고의 영역 전문가가 모든 산업과 사업 부문의 지식 그래프를 만들면서 온톨로지 개발을 두 배로 밀고 있습니다. 혁신을 앞당겨 대리자 완성 인도를 세 주 안으로 목표하고 있습니다. 로코드 같은 도구를 써서 전체 개발자 생산성도 최대 30% 높이고 있습니다.</p>
+<p>시장 진출에서도 운영 모형을 바꾸고 있습니다. 컨설팅 AI 팩토리가 좋은 예입니다. SAP 컨설턴트 3,000명 넘게가 고객 2,000곳 넘는 곳과 직접 인공지능 채택을 밀고 있습니다. 앞으로 몇 주 동안 줄 워크 데스크톱을 사내에 펼쳐 모든 기능에서 추가 생산성을 내겠습니다.</p>
+<p>인공지능으로 큰 효율을 내면서도 인력에는 투자하고 있습니다. 세계 최고 수준의 인공지능 인재에 투자하고 재교육과 기술 향상도 온 속도로 하고 있습니다. 주요 거점에서 코드 캠프와 대면 교육을 여러 형태로 펼치고 있으며, 앞으로 몇 달 안에 직원의 90% 넘는 인원에게 닿는 것이 목표입니다. 사람의 기술을 높이는 데 더해, 업계 최고의 자료 과학자와 인공지능 전문가를 데려오는 데 채용을 집중하고 있습니다. 그들의 앞선 기술이 저희 깊은 사업 절차와 영역 지식을 보완할 것입니다.</p>
+<p>정리하겠습니다. 2분기에 저희는 사업에 강한 흐름을 담은 강한 분기를 냈습니다. 에이전트형 인공지능의 시대에 SAP 가 길을 이끌고 있습니다. 자율 기업은 처음부터 끝까지의 사업 절차를 정확하고 준법에 맞고 비용 효율적으로, 그리고 늘 사람이 고리 안에 있는 채로 돌릴 수 있는 인공지능 대리자에 닻을 내리고 있습니다. SAP 는 클라우드로의 전환을 성공적으로 마쳤고, 인공지능 시대에도 다시 한번 성공적으로 바뀌어 더 빠른 성장과 수익성을 낼 것입니다.</p>
+<p>그럼 도미니크에게 넘기겠습니다.</p>
+<p>도미니크 아잠: 크리스티안, 대단히 고맙습니다. 오늘 저녁 함께해 주신 모든 분께 고맙습니다.</p>
+<p>크리스티안이 나눈 것에 더하면, 2분기는 SAP 에 강한 분기였고 이어지는 현재 클라우드 백로그 성장과 더 좋아진 잉여현금흐름 창출이 받쳤습니다.</p>
+<p>이 결과는 복잡하고 불확실한 운영 환경을 배경으로 나온 것이며, 중동에서 이어지는 분쟁이 고객 심리와 의사결정에 계속 부담을 주고 있습니다. 이런 역풍에도 저희는 전략 실행에 집중하고 있으며 전략 우선순위 전반에서 진전을 계속 보고 있습니다.</p>
+<p>5월 사파이어에서 저희는 자율 기업 그림과 제품 전반에서 넓어진 인공지능의 역할을 밝혔습니다. 이 혁신은 아직 이른 단계입니다만, 시간이 가면서 새 상업 기회를 만들고 현재의 클라우드 전환 너머로 오래가는 성장을 받칠 수 있다고 봅니다. 중요한 것은 밝혀 온 운영 지렛대 틀에 대한 다짐을 지키면서 이 영역에 계속 투자한다는 점입니다.</p>
+<p>재무 주요 내용을 더 말씀드리겠습니다.</p>
+<p>현재 클라우드 백로그는 거의 230억 유로에 이르러 26% 올랐고, 렐티오의 첫 편입이 도움이 되었으나 고정환율 성장률에 1%포인트도 안 되게 기여했습니다. 백로그 성장이 직전 분기 대비 빨라졌습니다만, 저희는 연말로 갈수록 소폭 감속을 계속 봅니다.</p>
+<p>아시다시피 중동 상황은 유동적이며, 오래갈수록 특히 직접 영향받는 산업과 공급망에서 고객 의사결정에 더 부담을 줍니다. 그렇게 말씀드리면서도, 저희 파이프라인의 폭과 해법의 필수적 성격, 그리고 하반기가 보통 연간 수주의 큰 몫을 차지한다는 점이 앞에 놓인 기회를 잡을 능력에 자신을 줍니다.</p>
+<p>예상대로 전년 대비 클라우드 매출 성장률은 직전 분기 대비 24%로 내려갔으며, 앞선 1분기의 2026년 전년 대비 비교에 특히 유리했던 몇 가지 분기 특유의 효과를 보여 줍니다. 지난 분기 실적 통화에서 그에 대해 드린 말씀을 기억하실 것입니다. 또 2025년 2분기에 저희 클라우드 매출 성장률이 1분기보다 약 2%포인트 높았다는 점도 기억해 주십시오. 강한 기저 효과가 있습니다.</p>
+<p>서비스형 소프트웨어와 서비스형 플랫폼을 합치면 계속 강한 실적이며 전체 시장을 크게 웃도는 성장입니다. 클라우드 ERP 스위트 매출은 2분기에 27% 늘었고 이제 총 클라우드 매출의 88%를 차지합니다. 소프트웨어 라이선스 매출은 32% 줄었습니다. 끝으로 2분기 총매출은 99억 유로로 11% 올랐습니다.</p>
+<p>지역 실적을 짧게 보면, 2분기에 SAP 의 클라우드 매출 실적은 아시아·태평양·일본과 유럽·중동·아프리카에서 특히 강했고 미주에서 탄탄했습니다. 브라질과 프랑스, 독일, 이탈리아, 인도, 한국, 스페인이 뛰어난 실적을 냈고, 호주와 싱가포르, 미국이 특히 강했습니다.</p>
+<p>손익계산서를 내려가겠습니다. 2분기 국제회계기준 클라우드 매출총이익률은 74.3%였고 비국제회계기준은 74.6%로 고정환율 기준 전년 대비 0.7%포인트 내렸습니다. 국제회계기준 영업이익은 8% 늘어 26억 유로였습니다. 비국제회계기준 영업이익은 9% 올라 27억 유로였습니다.</p>
+<p>국제회계기준과 비국제회계기준 영업이익 성장이 직전 분기 대비 느려진 것은 주로 2026년 1분기 대비 2분기의 낮은 클라우드·총매출 성장, 2026년 1분기의 이례적으로 낮았던 주식보상 비용, 앞당긴 연구개발 투자, 자율 기업 발표 분기의 높은 마케팅 비용, 그리고 5월 7일에 막 마무리된 렐티오 인수의 소폭 희석 효과 때문입니다.</p>
+<p>저희는 저희 자신의 인공지능 전환을 앞당기려고 투자하고 있습니다. 여기에는 저희 인공지능 해법의 빠른 사내 채택과 가장 핵심적인 자리에 대한 표적 채용이 들어갑니다. 이 투자가 제품을 더 좋게 하고 효율을 밀게 해 줍니다. 동시에 절제 있는 통치로 비용 기반을 관리하고 지출 예측 가능성을 높이고 있습니다.</p>
+<p>국제회계기준 실효세율은 26.5%였고 비국제회계기준 실효세율은 30.8%였습니다. 국제회계기준 실효세율이 더 낮은 것은 비과세 소득의 세제 혜택 때문입니다.</p>
+<p>2분기 잉여현금흐름은 튼튼한 30억 유로였습니다.</p>
+<p>끝으로 국제회계기준 주당순이익은 30% 늘어 1.89유로였고, 비국제회계기준 주당순이익은 6% 늘어 1.59유로였습니다.</p>
+<p>전망으로 넘어가겠습니다. 오늘 낸 분기 보고에서 보셨듯 저희는 모든 매출 관련 항목과 잉여현금흐름의 재무 전망을 그대로 둡니다. 영업이익 전망은 1억 유로 조정해 112억에서 118억 유로로 보며, 최근 드레미오와 프라이어랩스 인수의 희석 효과를 반영한 것입니다.</p>
+<p>지난 분기에 알린 대로 렐티오 인수의 소폭 희석 효과는 비국제회계기준 영업이익에서 온전히 상쇄할 계획입니다. 상반기 보고에서 보시듯 렐티오는 5월 7일 마감 이후 2분기에 국제회계기준 세후 손실 1,000만 유로를 냈습니다. 세금과 인수 관련 무형자산 상각 같은 항목을 빼서 비국제회계기준 영업이익으로 조정하면 한 자릿수 후반 백만 유로가 됩니다.</p>
+<p>드레미오와 프라이어랩스를 합치면 2026년 하반기에 아주 낮은 세 자릿수 백만 유로 규모로 부담이 됩니다.</p>
+<p>저희는 현재 환경과 저희 자신의 인공지능 전환에 필요한 투자를 감안하면, 연초에 드린 기저 유기적 비국제회계기준 영업이익 전망을 사실상 눈에 띄게 올리는 것이 뒷받침되지 않는다고 봅니다. 짧게 말씀드리면, 인수 비용이 들어 있지 않았던 처음 비국제회계기준 영업이익 전망에는 올해 지금까지의 모든 거시 역풍에도 온전히 궤도에 있습니다.</p>
+<p>저희는 최근 인수 투자의 J 곡선이 앞으로 몇 해에 걸쳐 있음에도 비용 대 매출 비율 80에서 90%를 계속 목표로 합니다. 인공지능이 이끄는 생산성 조치가 앞으로 몇 해에 걸쳐 결실을 맺을 것이라는 데 큰 자신이 있습니다.</p>
+<p>현재 클라우드 백로그에 대해서는 연중 소폭 감속을 본다는 기대가 그대로입니다. 하반기가 보통 연간 수주의 큰 몫을 차지하며, 저희는 쌓아 온 파이프라인을 바꿔 내는 데 집중하고 있습니다. 중동 상황이 유동적이므로 이 지표의 결과 범위는 저희가 바라는 것보다 계속 넓습니다.</p>
+<p>마무리하면, 지난 몇 분기 동안 거시 환경에 변동이 넘쳤고 이른바 서비스형 소프트웨어 종말론을 두고 말이 아주 많았습니다만, 저희 사업의 밑바탕 궤적은 온전히 그대로이며 탄탄하고 이어지는 현재 클라우드 백로그 성장이 그것을 보여 줍니다. 성공적인 클라우드 전환의 열매를 거두기 시작하면서 저희는 자본시장에 대한 약속을 지킬 좋은 자리에 있고, 동시에 앞으로 여러 해 동안 강한 성장 궤적을 이어 가려고 자율 기업으로 가는 저희 자신의 전환에 크게 투자하고 있습니다.</p>
+<p>기업 대부분에서 토큰 비용이 폭발한다는 최근 논쟁은, 한편으로 결정적이고 크게 확장할 수 있고 값싼 필수 기업 응용과, 다른 한편으로 확률적인 에이전트형 인공지능 해법이라는 남다른 결합을 살리는 저희 전략을 뒷받침합니다. 아주 높은 확실함이 필요한 결정적 해법이 아직 닿지 않고 사람이 많이 손대는 것이 기본인 곳에서, 인공지능은 노동과 아주 효과적으로 겨룰 수 있습니다.</p>
+<p>기능의 폭과 신뢰성, 의미의 풍부함, 산업별 절차 지식, 비용 경쟁력, 그리고 마지막으로 기업 수준의 통치에서 견줄 데 없는 이 양손잡이 능력이, 인공지능을 목적지가 아니라 더 나은 효율에 이르는 수단으로 보는 기업에게 저희를 선택의 협력자로 만듭니다. 그것도 기업 수준의 보증 요건을 위험에 빠뜨리지 않고서 말입니다.</p>
+<p>저희는 어떤 범용 대형 언어 프런티어 모형에도 묶이지 않고 그들 사이의 활발한 경쟁에서 성능과 비용 양쪽으로 유연하게 이득을 보겠다는 전략이 옳다고 그 어느 때보다 확신합니다. 지정학적 불확실성이 큰 시기에, 고객은 실제로 독일에 본사를 둔 공급사가 내놓는 이 모형의 회복력을 높이 삽니다. 주권 요건이 갈수록 더 많은 고객에게 중심 무대에 오르고 있습니다. 저희는 고객이 준 믿음을 다시 얻으려고 날마다 아주 열심히 일하겠습니다.</p>
+<p>하반기 우선순위는 분명합니다. 클라우드 사업의 흐름을 이어 가고, 약속한 운영 지렛대를 내고, 한 해를 힘 있게 마치는 것입니다.</p>
+<p>고맙습니다. 이제 질문을 받겠습니다.</p>
+<p>알렉산드라 슈타이거: 이제 질문을 받겠습니다. 지명되시면 질문 하나만 해 주시기를 부탁드립니다. 사회자님, 첫 질문을 열어 주십시오.</p>
+<p>사회자: 이제 질의응답을 시작합니다. 질문하실 분은 전화기에서 별표와 1을 눌러 주십시오. 첫 질문은 모건스탠리의 애덤 우드 님입니다.</p>
+<p>애덤 우드: 질문 받아 주셔서 고맙습니다. 도미니크께 드리는 질문일 것 같습니다. 투자자는 SAP 가 영업이익에서 기대를 넘고 전망을 올리는 흐름에 익숙해져 있어서, 2분기가 약한 것에 조금 놀란 면이 있다고 봅니다. 좋은 이유가 있다는 것은 압니다만, 연간 전망을 내린 것도 사람들이 생각한 것보다 여유가 적었다는 뜻으로 보입니다.</p>
+<p>비용 대 매출 성장 80에서 90% 안내를 주셨고 2027년에도 그것을 계속 안내하시는 것은 압니다. 앞으로 12개월에서 24개월 동안 마진에 여지가 얼마나 있다고 보시는지 조금 더 깊이 말씀해 주시겠습니까. 매출 성장을 밀기 위해 투자해야 할 것과 마진을 높이는 것 사이에 초점이 옮겨 갔습니까. 특히 사내에서 하고 계신 인공지능 투자의 규모와 회수 시점에 대해 더 자세히 말씀해 주실 수 있습니까. 고맙습니다.</p>
+<p>도미니크 아잠: 질문이 많습니다만 모두 2분기 영업이익을 둘러싼 것 같습니다.</p>
+<p>먼저 다시 말씀드리면, 제 관점에서 한 분기만 보는 것은 그리 도움이 되지 않고 여러 분기에 걸쳐 봐야 합니다. 예를 들어 상반기를 보시면 저희 운영 지렛대 테두리가 잘 지켜졌고, 2026년 연간으로도 그 운영 지렛대 공식 안에 잘 들어갈 것으로 봅니다. 저희가 한 모든 인수를 포함해서도 그렇습니다. 물론 그것이 그 지점을 범위의 아래쪽으로 조금 더 밀기는 합니다.</p>
+<p>다만 저희는 지금 환경에서 인공지능 전환을 힘 있게 미는 것과 매출을 지키는 것이 절대적으로 가장 높은 우선순위라고 보며, 그러면서도 성장에 대한 절제를 지킵니다.</p>
+<p>개발 같은 여러 영역에서 저희는 지금 능력을 키우는 단계에 있습니다. 아주 선별적이지만 아주 성과가 높은 인력을 뽑았다고 말씀드렸습니다. 널리 퍼진 토큰에서도 이제 효율을 높이고 값어치를 높이고 있으며, 모델 라우팅 기술 같은 것을 넣어 값어치를 최적화하고 있습니다.</p>
+<p>그래서 제 도입 말씀에서도 말했듯, 제 관점에서는 이미 말씀드린 모든 요인이 한꺼번에 몰린 한 분기만 놓고 늘려 잡는 것은 뜻이 없습니다. 조금 특별한 분기였으니 너무 깊게 읽지 마십시오.</p>
+<p>다만 저희가 한 인수가 실제로 1억 유로를 넘는 영향을 줄 것은 사실입니다. 물론 저희도 기저 유기적 전망을 올리고 그 위에서 이것을 흡수한다고 할지, 아니면 공격적인 성장을 밀 더 큰 여유를 남길지 논의했습니다. 저희는 후자를 골랐습니다. 그것이 배경입니다.</p>
+<p>크리스티안 클라인: 애덤, 도미니크가 말한 것에 덧붙이면, 저희가 지금 다음 12개월 계획도 세우고 있는데 저는 늘 클라우드 전환과 조금 견주어 봅니다.</p>
+<p>이번에 좋은 점은 원가 마진을 생각할 때, 이상적인 가격 대비 성과를 위해 늘 최선의 모형을 고를 수 있는 능력을 막을 것이 아무것도 없다는 점입니다. 저희가 지금 개발하는 많은 대리자, 특히 줄 워크에서는 늘 비싼 프런티어 모형을 쓸 필요가 없다는 것을 이미 보고 있습니다. 그것이 원가 마진을 아주 건강한 수준으로 관리하도록 늘 도울 것입니다.</p>
+<p>둘째, 회사 전체 생산성을 생각하면, 개발을 볼 때 지금 저희는 백로그를 서비스형 소프트웨어 기능과 사용자 인터페이스 개선에서 인공지능 개발로 옮기느라 아주 바쁩니다. 필요한 것은 이미 안에 갖고 있는 것입니다. 영역 지식이 많습니다. 자료와 사업 절차의 영역 지식이 이제 많습니다. 온톨로지 층을 세울 훌륭한 자료 과학자 몇 명을 뽑으면 됩니다. 그것이 필요한 전부입니다. 클라우드 전환 때처럼 거대한 운영 조직을 세워야 하는 것 같은 일은 없습니다.</p>
+<p>시장 진출 쪽에서 좋은 점은 이제 컨설턴트가 대규모 대리자 확장과 채택을 밀어야 한다는 것입니다. 저희는 컨설팅의 일부를 다시 배치해 고객의 혼합 환경에서 손을 맞잡고 일하도록 하고 있습니다. 능력의 상당 부분을 이미 안에 갖고 있습니다.</p>
+<p>이제 하반기에는 인력을 재교육하고 인공지능과 함께 일할 수 있게 하는 것이 전부입니다. 개발에서 방금 말씀드린 생산성 수준을 보면 영역에 따라 평균 30% 생산성 증가를 봅니다. 특히 대리자를 더 얹고 자료 층을 응용에 더 얹을 때, 저는 이것이 끝도 아니라고 확신합니다. 더 높은 생산성 수준에 쉽게 이를 수 있습니다만 하반기에 조금 시간을 주셔야 합니다. 다시 말씀드리면 다음 12개월 전망에서 클라우드 전환 때처럼 운영을 크게 세우느라 크게 투자해야 하는 것은 보이지 않습니다.</p>
+<p>사회자: 다음 질문은 골드만삭스의 모하메드 모아왈라 님입니다.</p>
+<p>모하메드 모아왈라: 고맙습니다. 안녕하십니까. 제 질문은 매출 쪽에 더 가깝습니다. 지금까지 백로그에서 감속이 실제로 보이지 않았는데, 올해 남은 기간의 클라우드 매출 가시성을 말씀해 주시겠습니까.</p>
+<p>그리고 한 걸음 더 나아가서, 크리스티안, 사파이어 이후 로드맵과 대리자 발표를 거치며 파이프라인이 어떻게 바뀌었는지 말씀해 주시겠습니까. 인공지능 해법의 채택과 수익화를 언제쯤 밀 것으로 보십니까. 연말쯤에 그 효과를 볼 수 있습니까, 아니면 여전히 내년 이후입니까. 고맙습니다.</p>
+<p>크리스티안 클라인: 제가 시작하고 도미니크가 덧붙여 주십시오.</p>
+<p>한 해의 일곱 달이 지났으니 클라우드 매출의 예측 가능성이 점점 좋아지고 있습니다. 특히 1분기에 있었고 여전히 보이는 변동성에도 연간 안내를 맞출 것에 아주 자신이 있습니다.</p>
+<p>사파이어 이후 하반기 파이프라인은 예상보다 낫고 지난해보다 더 두껍게 덮여 있습니다. 특히 고객이 새 플랫폼을 보고 나서, 지금 수백 곳이 베타 시험에 들어가 있습니다. 반응이 대단히 좋습니다.</p>
+<p>좋은 점은 솔직히 말해 많은 고객이 맞춤 대리자를 만든다는 것입니다. 그들이 모두 어떤 식으로든 돌아와 「좋은 가격 대비 성과 비율이 정말 아쉽다. 기대했던 효율과 가치를 못 얻고 있다」라고 했습니다. 또 정보기술 팀은 수백 개 나라에서 대리자를 관리하느라 완전히 벅찬 경우가 많습니다. 통치도 쉽지 않습니다.</p>
+<p>거기서 고객이 새 플랫폼과 저희 발표를 보고 SAP 가 선도 인공지능 플랫폼을 내놓으리라는 믿음을 다시 굳혔습니다. 결과적으로 거시 변동성에도 하반기 파이프라인이 아주 긍정적입니다.</p>
+<p>또 고객이 자기 혼합 환경에서 대리자를 만들면서, 환경을 현대화할 필요를 계속 보고 있습니다. 그것도 2분기의 아주 중요한 기둥이었습니다. 저희가 마무리한 큰 라이즈 거래를 보셨는데, 그 고객 모두가 「지금의 자료 품질, 지금의 ERP 환경 복잡함으로는 인공지능이 아무 데도 못 간다」라고 했습니다. 인공지능을 넣고 채택을 밀면서 동시에 환경을 현대화해야 합니다. 둘 다 SAP 와 함께 얻습니다. 많은 고객이 둘 다 해야 한다는 것을 깨닫고 있다는 점이 2분기에 정말 든든했습니다.</p>
+<p>도미니크 아잠: 양적으로만 말씀드리면, 2026년의 흐름을 2025년에 벌어진 일과 견주어 보겠습니다.</p>
+<p>2025년에는 백로그 성장에서 예상보다 꽤 큰 감속이 있었습니다. 저희는 소폭이라고 안내했는데 소폭보다 컸습니다. 2026년에는 훨씬 나은 출발을 했습니다. 소폭이라고 안내했는데 그리 줄지 않았습니다. 인수를 조정해도 아주 안정된 백로그 흐름입니다.</p>
+<p>여전히 소폭이라고 말씀드리는 이유는 하반기의 거시 불확실성 때문이며, 어떤 형태의 확전이 있느냐에 따라 결과가 더 갈릴 수 있습니다. 운영 차원에서 뿌리 깊은 백로그 성장 흐름은 올해 훨씬 안정적이며, 클라우드 매출 성장과의 관계에서도 지난해에는 클라우드 매출이 백로그 성장보다 낮은 큰 격차가 있었는데 이제 뒤집혔습니다. 제 관점에서 정말 긍정적입니다.</p>
+<p>사회자: 다음 질문은 BNP 파리바의 벤 카스티요베르나우스 님입니다.</p>
+<p>벤 카스티요베르나우스: 안녕하십니까. 질문 받아 주셔서 고맙습니다. 클라우드 매출 전망에 대한 것입니다. 상반기가 안내보다 조금 앞서 있습니다. 안내 중간값에 이르려면 하반기 클라우드 매출 성장이 꽤 크게 감속해야 하는 것으로 보입니다. 인수를 더 했는데도, 2분기에 백로그 성장이 다시 빨라졌고 클라우드 매출보다 빠르게 자랐는데도 그렇습니다. 보통 그것은 뒤따르는 클라우드 매출 성장에 긍정적인 방향입니다.</p>
+<p>이 가운데 얼마가 세상 사정을 감안한 신중함이고 얼마가 실제로 예상하시는 것입니까. 하반기에 함축된 그 감속을 어떻게 편안하게 받아들일 수 있습니까. 짧게 덧붙이면, 2분기에 영업 주기나 파이프라인 전환에 거시의 영향을 실제로 보셨습니까. 그것이 없었다면 백로그 성장이 더 좋을 수 있었습니까. 고맙습니다.</p>
+<p>크리스티안 클라인: 2분기의 거시 때문이라면, 백로그를 보십시오. 아주 강합니다. 거시 때문에 큰 밀림은 보이지 않습니다. 물론 중동에서 몇몇 거래가 여기저기 미뤄졌습니다만 넓은 규모로는 분명 아니며, 하반기에도 그대로이기를 바랍니다.</p>
+<p>하반기 매출과 관련해 제가 꼭 말씀드리고 싶은 것은, 저희가 한 세 건의 인수 모두 성장을 사려는 것이 아니었다는 점입니다. 우선 세 인수 모두 백로그와 매출에 아주 작은 영향만 줍니다. 최근 두 건은 사실 클라우드 매출에 영향이 없습니다. 저희에게 이것은 도입에서 말씀드린 자료와 온톨로지 층을 튼튼히 하는 것이 전부였습니다.</p>
+<p>끝으로, 일곱 달이 지난 지금 말씀드린 대로 예측 가능성이 점점 좋아지고 있습니다. 시장에 보이는 모든 변동성에도 연초에 밝힌 안내를 맞출 수 있다는 자신이 점점 커지고 있습니다.</p>
+<p>사회자: 다음 질문은 에버코어 ISI 의 커크 머턴 님입니다.</p>
+<p>커크 머턴: 대단히 고맙습니다. 크리스티안, 최근 두 건의 인수에 대해 이어서 여쭙겠습니다. 특히 프라이어랩스와 표 형태 모형을 다루는 기술자를 데려오는 생각의 흐름을 다시 짚어 주시면 좋겠습니다. 그 지식재산을 가져와 고객 기반 전반에서 수익화하는 전략은 무엇입니까. 그 인수의 회수를 어떻게 생각해야 하는지 감을 주시겠습니까. 물론 드레미오도 조금 관련이 있다는 것은 압니다. 고맙습니다.</p>
+<p>크리스티안 클라인: 지난번에도 말씀드렸습니다만, 저희는 지난 두 해 동안 정확하고 믿을 수 있는 인공지능을 만드는 데서 분명히 배움의 곡선을 지나왔습니다. 지금 새 플랫폼으로 하고 있는 정확도 시험이 아주 유망합니다.</p>
+<p>먼저 대리자는 ERP 안의 필수 자료, 곧 회사에서 가장 필수적인 자료에 접근합니다. 그것이 훌륭합니다. 보충 발주를 하거나 재무를 예측하거나 인력을 계획할 때 SAP 자료만이 아니라 非SAP 자료도 필요한 경우가 많습니다. 그래서 드레미오를 인수해 복사하지 않고 그 자료에 접근할 수 있게 했습니다. 실시간 접근이 있습니다. 그것이 아주 중요합니다.</p>
+<p>렐티오로는, 두 번째 층은 자료가 많다는 것입니다. 스노플레이크를 비롯한 데이터베이스로도 그럴 수 있습니다. 필요한 것은 품질 높은 자료입니다. 저희에게는 아주 강한 기준 정보 통치 해법이 있었는데 非SAP 자료를 위한 기준 정보 통치 해법이 없었습니다. 하나의 의미 자료 층을 만들고 싶기 때문입니다.</p>
+<p>개발에서 저희는 새 플랫폼에 자료 제품을 드러내는 것만이 아니라 자료 제품을 잇는 쪽으로 개발자를 점점 더 옮기고 있습니다. 예를 들어 고객 이탈 모형은 ERP 전반에서 100개가 넘는 자료 객체를 담고, 여기에 非SAP 세계에서 400개가 넘는 자료 객체가 더해지는 경우가 많습니다. 예를 들어 세일즈포스 시스템에, 때로는 소셜미디어와 웹에까지 있습니다. 저희는 이 자료 제품을 이어 이 의미 모듈을 만듭니다.</p>
+<p>프라이어랩스가 여기 들어옵니다. 저희는 이것을 공개 소스로 두고 싶고 대리자를 통해 수익화하고 싶습니다. 저희는 대리자에 가치 기준으로 값을 매기며, 프라이어랩스는 저희 대리자에게 업계 어떤 대리자보다 정확하게 예측할 능력을 줄 것입니다. SAP 와 非SAP 자료를 끌어올 수 있는 표 형태 인공지능 모듈을 쓸 것이기 때문입니다. 자료를 다듬지 않고도, 자료 파이프라인을 관리하지 않고도 예측을 돌릴 수 있습니다. 전에는 자료 과학자를 여럿 두어야 했던 일을 최대 99% 정확도까지 밀어냅니다. 저희는 그 예측을 별도 준비 없이 내놓을 수 있습니다.</p>
+<p>예측을 보면 재무에서도 필요하고 영업에서도 필요하고 여러 산업 인공지능 대리자에서도 필요합니다. 그래서 프라이어랩스의 표 형태 인공지능 모듈을 저희 에이전트형 인공지능 층에 넣고 대리자를 통해 수익화하려는 것입니다. 저희는 모형 자체를 수익화하려는 것이 아닙니다. 저희 대리자의 가치를 통해 수익화하려는 것입니다.</p>
+<p>도미니크 아잠: 뻔한 이야기일 위험을 무릅쓰고 덧붙이면, 프라이어랩스가 흥미로운 또 하나의 이유는 표 형태 데이터베이스로 학습되었다는 점입니다. 비밀이 아닙니다만 SAP 는 아마 표 형태 데이터베이스 자료의 가장 큰 저수지를 갖고 있습니다. 그것은 공개 자료가 아닙니다. 독점 자료입니다. 공개 자료를 많이 긁어모으는 대형 언어 모형과는 아주 다른 판이라고 봅니다. 그 기술과 저희가 그 형태로 갖고 있는 남다른 자료 보물의 결합이, 여기서 이 프런티어 모형을 돌리기에 저희를 대단히 좋은 자리에 놓는다고 봅니다.</p>
+<p>사회자: 다음 질문은 UBS 의 마이클 브리스트 님입니다.</p>
+<p>마이클 브리스트: 고맙습니다. 연구개발 쪽 질문입니다. 인원이 전년 대비 3% 늘어난 것으로 보이는데 비용은 14% 늘었습니다. 1분기에는 2%와 2%였습니다. 지나 사파가 보상 구조 변경 같은 것을 이야기한 것을 압니다. 연구개발 인력의 급여율에 표적이 있었거나 뜻있는 인상이 있었는지 짚어 주시겠습니까. 또 토큰 비용은 어디로 갑니까. 매출원가로 갑니까. 제품 개발과 관련된 것이면 연구개발로 갑니까. 그것이 이 증가의 한 부분입니까. 고맙습니다.</p>
+<p>크리스티안 클라인: 좋은 질문입니다, 마이클. 먼저 지난 12개월 동안 저희는 실제로 연구개발의 새 직무, 곧 자료 과학자와 자료 엔지니어에 투자했습니다. 산업 인공지능을 위한 풀스택 개발자에도 투자했습니다. 이제 다른 직무의 채용은 계속 크게 늦출 것입니다.</p>
+<p>인공지능 생산성이 나타나기 시작했고, 실제로 토큰 소비가 가장 큰 곳이 연구개발이며, 평균 30%의 생산성 향상을 봅니다. 이제 사람을 더 뽑을 필요가 없습니다. 인원보다 비용이 더 오른 것도 보이실 텐데 그것이 바로 토큰 효과입니다. 저희는 토큰을 쓰는 기능 부서에 그 비용을 청구합니다.</p>
+<p>둘째, 아주 소수의 최고 수준 인재를 뽑았고, 그들은 저희 평균보다 인당 인건비가 높습니다. 지나가 짚은 것도 그것입니다.</p>
+<p>이제 다음 12개월에는 인원이 더 늘지 않을 것으로 보시면 됩니다. 전문가를 몇 명 들이고, 그다음 토큰 소비에 발맞춰 연구개발 생산성을 끌어올리는 것이 전부입니다.</p>
+<p>사회자: 다음 질문은 찰스 브레넌 님입니다.</p>
+<p>크리스티안 클라인: 하나만 더—</p>
+<p>사회자: 죄송합니다, 말씀하십시오.</p>
+<p>크리스티안 클라인: 하나만 덧붙이면, 마이클, 아주 중요한 것이 있고 그것이 고객과도 관련됩니다. 저희는 지금 고객과 함께 개발 백로그를 서비스형 소프트웨어 기능에서 인공지능 개발로 옮기고 있습니다. 이 백로그 변화에서 저희는 개발 백로그에 그냥 더 얹고 싶지 않습니다. 기능 개발에서 에이전트형 인공지능 개발로 백로그를 바꾸고 싶습니다.</p>
+<p>물론 그것은 전환기이며 잊어서는 안 됩니다. 하루아침에 서비스형 소프트웨어 기능 개발을 멈춘다고 할 수는 없습니다. 이것은 전환일 것이고, 참고로 이미 진행 중입니다. 고객도 물론 자기 기능 요구를 대리자 요구로 옮기는 데 큰 관심이 있습니다. 그 과정도 진행 중이며, 끝내 다음 12개월에 넓은 연구개발 생산성으로 나타날 것입니다.</p>
+<p>사회자: 다음 질문은 제프리스의 찰스 브레넌 님입니다.</p>
+<p>찰스 브레넌: 질문 받아 주셔서 고맙습니다. 최근 유지보수에 대한 유럽의 결정에 대해 말씀해 주시겠습니까. 고객에게 유지보수 선택지를 더 주면 그들이 ECC 에 더 오래 머무를 문이 열릴 수 있다는 이야기가 있는 것 같습니다. 이 결정이 실제 현장의 행동을 바꾼다고 보십니까. 그리고 작은 모형화 질문으로, 도미니크, 드레미오와 프라이어랩스의 손실 규모는 주셨는데 그들의 매출과 백로그 기여에 대해 말씀해 주실 수 있습니까. 고맙습니다.</p>
+<p>도미니크 아잠: 마지막 질문부터 하겠습니다. 미미합니다. 백로그에서 1%포인트 미만의 증분이 있었고 클라우드 매출 성장에서도 크게 다르지 않았던 렐티오와 달리, 이 두 인수는 사실상 미미합니다. 그래서 그것에 대해 많이 언급하지 않았습니다.</p>
+<p>유럽 결정이라고 하셨는데, 이것은 유지보수의 유연함과 관련해 일정한 완화 조치를 다짐하는 유럽연합과 SAP 사이의 합의입니다.</p>
+<p>먼저 강조하고 싶은 것은 저희 고객 대다수가 유지보수를 대단히 높이 산다는 점입니다. 사이버 패치와 준법 패치, 법률 패치, 그리고 저희가 내놓는 일부 기능 개선을 최신으로 유지하는 가치를 분명히 봅니다.</p>
+<p>저희는 사실 과거에도 이런 고객이 소프트웨어 지출을 필요에 맞게 조정할 유연함과 기회를 준 적이 있습니다. 그것이 이제 어느 정도 이 합의에 형식으로 담긴 것입니다. 어떤 면에서는 제한된 상황에서 고객에게 조금 더 유연함이 주어졌습니다. 제가 말씀드린 유지보수와 지원의 이점보다 낮은 지출을 앞세우는 일부 고객에게는 영향이 있을 수 있습니다만, 관리할 수 있다고 봅니다.</p>
+<p>또 잊지 마실 것은 저희가 고객을 클라우드와 라이즈로 옮기면서 그것이 점점 사라지고 있다는 점입니다. 사실 ECC 대 S/4 전환과는 상관이 없습니다. 어느 시점이 되면 그 유지보수는 어차피 끝나기 때문입니다. 2030년이면 ECC 유지보수는 어차피 사실상 없습니다.</p>
+<p>마지막으로 짚고 싶은 것은 제3자 유지보수에서 돌아오는 고객이 꽤 늘고 있다는 점입니다. 그것도 자신을 줍니다. 한동안 그것을 써 보면 시간이 가면서 사고가 나는 것에 더 초조해지고 그다음 돌아오는 편입니다. 사실 그 맥락의 논의 가운데 일부는 「돌아오고 싶다」며 문을 두드리는 고객을 어떻게 대할지, 밀린 유지보수를 얼마나 내야 하는지 같은 것입니다.</p>
+<p>사회자: 다음 질문은 뱅크오브아메리카의 프레데리크 불랑 님입니다.</p>
+<p>프레데리크 불랑: 안녕하십니까. 뱅크오브아메리카의 프레드입니다. 비용 쪽으로 돌아가서, 이번 분기 클라우드 마진 하락에 대해 말씀해 주시겠습니까. 그리고 더 넓게 연구개발 쪽에서도 늘었습니다. 영업·마케팅에서 연구개발로 옮기는 구조적인 것입니까. 아니면 말씀하신 대로 초기 투자이고 시간이 가면서 정상으로 돌아오는 것입니까. 고맙습니다.</p>
+<p>크리스티안 클라인: 절대적으로 후자입니다. 시간을 조금 주십시오.</p>
+<p>이것은 저희가 지금 지나는 두 번째 전환입니다. 앞서 말씀드린 대로 먼저 백로그를 다시 섞어야 합니다. 저희 백로그는 고객의 기능 요구로 가득 차 있었고, 그것을 인공지능으로 다시 섞을 시간이 필요합니다. 좋은 길을 가고 있습니다. 백로그에서 에이전트형 인공지능 개발의 비중이 크게 늘어난 것이 이미 보입니다.</p>
+<p>둘째, 이제 알맞은 전문가를 SAP 에 들이는 데 투자했습니다. 인공지능 토큰에도 투자했습니다만 동시에 생산성 향상도 이미 보고 있습니다. 그것을 마친 다음 12개월에는 아주 건강한 연구개발 비율을 보시게 될 것입니다. 구조적인 이동은 없습니다.</p>
+<p>원가 마진도 마찬가지입니다. 2분기에는 새 플랫폼과 줄 워크의 시험 환경에 일회성 투자가 있었습니다. 해야 했던 것입니다. 그리고 주권 환경 때문에 비용이 늘었습니다. 저희가 처음부터 끝까지 내놓고 있습니다만, 여전히 클라우드 운영의 큰 몫을 초대형 클라우드 사업자가 하고 있고 거기서는 비용 증가가 보이지 않습니다. 2분기에 작은 일회성 영향도 있었습니다만, 하반기나 12개월 뒤까지 이어질 것으로 보는 것은 없습니다.</p>
+<p>도미니크 아잠: 기억하실 텐데 저희는 늘 총비용이 매출 성장의 90% 안에 들어오게 한다는 공식을 드렸습니다. 특정 항목 안에서는 어느 정도 움직일 여유를 갖고 싶다고 늘 말씀드렸습니다. 그것이 저희에게 잘 맞았다고 봅니다. 그 테두리를 지키면서 사업을 최적화할 유연함을 줍니다. 그것을 바꿀 이유가 전혀 없습니다. 시간이 갈수록 매출 성장을 아래로 지렛대 삼는 방식에서 아주 탄탄한 통로로 드러난다고 봅니다.</p>
+<p>크리스티안 클라인: 마지막으로 한 가지만 더 말씀드리면, 저희 인공지능 사업이 이제 정말 규모를 키우기 시작하고 있습니다. 시장에서 이룰 수 있는 가격 수준을 생각해 보십시오.</p>
+<p>쉰 해 동안 이 회사는 기록 시스템, 곧 ERP 를 팔았습니다. 처음에는 구축형으로, 그다음 클라우드로요. 고객은 어느 정도의 할인 수준에 익숙해져 있었습니다. 저희는 지난 몇 해 동안 늘 아주 건강한 가격 수준을 성공적으로 지켰습니다. SAP 의 원가 마진 흐름에서 그것을 보셨습니다. 다섯 해 전에 이런 원가 마진을 이룰 것이라고 누가 생각했겠습니까.</p>
+<p>인공지능으로는 가격 수준을 완전히 다시 놓을 수 있습니다. 고객에게 가서 「재무 마감을 하는 것이 당신의 최종 사용자도, 재무회계 팀도 아닙니다. 대리자가 자율적으로 합니다. 여기 성과 기반 가격이 있습니다」라고 말합니다. 기록 시스템 가격에서 오면 견줄 것이 아무것도 없습니다.</p>
+<p>제 눈에는 이것이 SAP 가 다시 놓고 정말 성과와 가치 기준으로 값을 매길 남다른 기회입니다. 저희 영업 인력에게도 분명한 과제입니다. 서비스형 소프트웨어 세계로 가지도 말고, 지금까지 준 가격 수준으로 가지도 말라는 것입니다. 새로운 파는 방식이고 저희 해법에 값을 매기는 새로운 방식입니다. 제게는 남다른 기회이며, 무엇보다 다음 12개월에 인공지능 클라우드 매출의 가속으로, 그다음 아주 건강한 원가 마진으로 이어지기를 바랍니다.</p>
+<p>사회자: 다음 질문은 JP모건의 토비 오그 님입니다.</p>
+<p>토비 오그: 안녕하십니까. 질문 고맙습니다. 새 영업이익 안내에 대해 도미니크께 여쭙겠습니다. 말씀하신 이유로 2분기 영업이익이 9%로 느려졌습니다만 1분기가 강했습니다. 전체적으로 상반기 고정환율 영업이익 성장은 16%였습니다. 안내 중간값은 하반기에 10%대 중반쯤의 영업이익 성장을 뜻하며, 2분기 성장률 대비 다시 빨라지는 것입니다. 그 재가속을 무엇이 이끌 것인지, 하반기를 생각할 때 무엇이 자신을 주는지 짚어 주시겠습니까. 고맙습니다.</p>
+<p>도미니크 아잠: 도입 말씀에서 2분기가 조금 이례적인 상황이었다고 말씀드렸습니다. 클라우드 매출 성장 가속에서도 강한 기여가 있었기 때문입니다.</p>
+<p>솔직히 저희는 아주 촘촘한 관리로 토큰을 쓰는 방식을 크게 최적화하고 있습니다. 이제 아주 세밀한 단위로 누가 어떤 도구를 쓰고 무엇이 성과로 이어지는지 볼 수 있으며, 값어치가 더 나오도록 토큰을 흘려보낼 것입니다. 자원을 정말 중요한 곳에 집중하도록 비용 억제 조치도 있습니다. 상반기와 하반기에 대한 저희 생각을 잘 정리해 주셨습니다. 그것이 바로 저희가 할 일입니다.</p>
+<p>사회자: 다음 질문은 웰스파고의 마이클 터린 님입니다.</p>
+<p>마이클 터린: 고맙습니다. 수주와 마진에 대한 질문을 조금 다른 각도로 여쭙겠습니다. 이번 분기 백로그 성장이 좋아졌습니다. 이 배경을 감안하면 많은 이에게 놀라운 일이라고 봅니다. 그런데 마진은 조금 내렸습니다. 2분기 성장 개선을 무엇이 이끌었는지, 그리고 그것이 왜 영업이익으로 흘러가지 않았는지 짚어 주시겠습니까. 인수 말고 그 관계에 영향을 준 것이 있습니까. 유기적으로는 전반적으로 좋아지고 있고 전부 희석 효과 때문이라는 말씀입니까.</p>
+<p>도미니크 아잠: 하나씩 가겠습니다.</p>
+<p>비국제회계기준 영업이익 성장이 아주 높았던 1분기 24%에서 2분기로 느려진 것을 보면, 먼저 1분기에는 주가가 60유로쯤 떨어져 주식보상 비용이 낮아진 아주 큰 긍정 효과가 있었고 그것이 2분기에는 없었습니다. 그것이 직전 분기 대비 내려갑니다.</p>
+<p>이 통화에서 이미 길게 다룬 무거운 연구개발 투자를 말씀드렸습니다. 클라우드 매출 성장이 느려졌고, 이는 주로 제가 설명한 대로 전년 비교 때문입니다. 지난해 1분기에서 2분기로 클라우드 매출 성장률이 2%포인트 올랐고, 그것은 산술적으로 2분기의 클라우드 매출 성장 비교 대상이 덜 유리하다는 뜻입니다. 2분기의 비교 기준이 훨씬 어려웠습니다. 참고로 그것은 다음 분기에 다시 뒤집힙니다.</p>
+<p>자율 기업 발표를 둘러싼 표적 마케팅 투자도 있었습니다. 그리고 5월 초 렐티오의 첫 편입에서 작지만 여전히 마이너스인 효과도 있었습니다.</p>
+<p>그것이 왜 1분기가 2분기보다 비국제회계기준 영업이익 성장률이 높았는지의 다리입니다.</p>
+<p>다시 모아 보면 두 분기를 합쳐 10%대 중반의 영업이익 증가가 보이며, 하반기에 취할 모든 조치와 함께 비슷한 것을 기대하고 있습니다. 사실 이것은 매출 관련 주제보다 이루기가 조금 더 편합니다. 온전히 저희 통제 아래 있기 때문입니다. 저희가 할 수 있는 일입니다. 저희 관점에서 백로그가 더 중요한 지표인데, 그것은 고객이 계약에 서명해야 하는 반면 지출은 온전히 저희 통제 아래 있기 때문입니다.</p>
+<p>크리스티안 클라인: 아래쪽 숫자를 마무리하면, 바로 지난주에도 다음 12개월과 2027년 채용 계획을 다시 살펴봤습니다. 인공지능 토큰이 늘고 생산성이 오르는 것을 보면서, 이제 개발만이 아니라 줄 워크로 회사 전체에서 그것을 보게 될 것입니다. 지금 SAP 안에서 4,000명이 줄 워크를 쓰고 있고 반응이 대단히 좋습니다. 그것도 3분기에 시장에 나옵니다.</p>
+<p>저희는 채용 계획도 고쳤습니다. 올해 연초에 뽑으려던 인원 근처에도 못 미치게 뽑을 것입니다. 내년에도 인공지능 토큰 소비와 자체 인원을 알맞게 균형 잡아, 약속드린 비용 대 매출 비율 80에서 90%에 이르는 생산성 증가를 보게 될 것입니다.</p>
+<p>사회자: 이것으로 회의를 마칩니다. 이제 전화를 끊으셔도 됩니다. 함께해 주셔서 고맙고 좋은 하루 되십시오.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Ladies and gentlemen, thank you for standing by. Welcome and thank you for joining the SAP Q2 and half year 2026 financial results conference call. Throughout today&#x27;s recorded presentation, all participants will be in a listen-only mode. The presentation will be followed by a question and answer session. If you would like to ask a question, you may press star followed by one on your touchtone telephone. I would now like to turn the conference over to Alexandra Steiger, Global Head of Investor Relations. Please go ahead.
+
+Alexandra Steiger: Good evening, everyone, and welcome. Thank you for joining us. With me today are Chief Executive Officer Christian Klein and Chief Financial Officer Dominik Asam. On this call, we will discuss SAP&#x27;s second quarter 2026 results. You can find the deck supplementing this call, as well as our quarterly statement on our investor relations website. During this call, we will make forward-looking statements, which are predictions, projections, or other statements about future events. These statements are based on current expectations and assumptions that are subject to risks and uncertainties that could cause actual results and outcomes to differ materially. Additional information regarding these risks and uncertainties may be found in our filings with the SEC, including, but not limited to, the risk factors section of our annual report on Form 20-F for 2025. Unless otherwise stated, all numbers on this call are non-IFRS, and growth rates and percentage point changes are non-IFRS year-on-year at constant currencies. The non-IFRS financial measures we provide should not be considered as a substitute for or superior to the measures of financial performance prepared in accordance with IFRS. And with that, over to you, Christian.
+
+Christian Klein: Yeah. Thank you, Alexandra, and a warm welcome to everyone joining this call. Q2 was an outstanding quarter, highlighted by our flagship customer conference, Sapphire. The event was a huge success. We saw record attendance, generated significant additional pipeline, and received very positive feedback on our autonomous enterprise launch. In parallel, our AI transformation is progressing well, both among our customers and our employees, reflected in growing AI consumption and tangible outcomes. This momentum contributed to our strong top-line performance in Q2. Let&#x27;s look at this in detail. Current Cloud Backlog grew 26%, an acceleration compared to Q1. And after two quarters where our CCB was lagging behind cloud revenue growth, it was a welcome trend reversal in this important forward-looking indicator. A great result, especially given the volatile environment. AI and SAP Business Data Cloud were embedded as key pillars in more than 90% of our 50 largest deals, giving us strong confidence for the second half of the year. Cloud revenue grew 24% to EUR 6.3 billion, backed by a solid execution of on-premise to cloud ERP migrations in our installed base. Total revenue was up 11% to EUR 9.9 billion. This comes despite a slight decline in services revenue as we reallocate consultants to build agents and foster AI adoption. Our top-line performance translated into an operating profit of EUR 2.7 billion, an increase of 9%. Our indirect channel continues to be a strong growth pillar. Q2 growth again significantly outpaced direct channel cloud revenue, reflecting our successful go-to-market transformation over the last two years. As mentioned, a key highlight in Q2 was, of course, SAP Sapphire and the launch of the Autonomous Enterprise. It resonated strongly because it gets to the root of why enterprise AI is so hard and what that means for our customers. The reality for many enterprises today is that LLMs don&#x27;t understand business data, processes, and governance. AI token spend doesn&#x27;t mirror outcomes. Log in to single-frontier vendors is a growing concern, and AI sovereignty is becoming more important. At Sapphire, we explained how the combination of the Autonomous Suite and Business AI Platform will solve those challenges. The new Business AI Platform is being delivered this quarter. The platform covers three key pillars. First, the build pillar, where we offer the best experience for pro-code and citizen developers to create and extend agents. With Joule Studio, you can choose from a range of leading LLMs, including Anthropic, Cohere, Google, Mistral AI, OpenAI, and other open-weight models. Joule Studio is integrated with the second pillar, the context and reason pillar. This pillar provides the agents with the context and the knowledge they need to run business processes autonomously. It starts with our data foundation. SAP Business Data Cloud provides broad data access to the agents. With our latest acquisition of Dremio and its Apache Iceberg native technology, we are bringing mission-critical SAP and non-SAP data together to become a true enterprise lakehouse, meaning SAP and non-SAP data can be analyzed together in real-time without moving or copying it first. On top of the data foundation, we are able to build one semantic data layer for SAP and non-SAP data. By joining data products, we are creating semantic data models centered around the customer, supplier, material, and other master data objects of a company. Our acquisition, Reltio, will govern these master data models end to end to ensure high data quality. These semantic models are connected with our ontology layer and knowledge graphs, which we offer for every LOB and industry domain. They are the brain infused into the agents developed with Joule Studio on the new platform. Most importantly, all three layers will be extensible by partners and customers to cater for their specific business needs. Our acquisition of Prior Labs will enable agents to generate accurate tabular predictions out of the box. After providing the agents with the context, they also need to run the business with trust and high scalability. Which brings me to the third pillar, run and govern. This pillar addresses another key challenge of AI adoption. Here we take the complexity off our customers&#x27; shoulders by managing and governing the agents embedded in the autonomous suite and beyond. SAP manages the agents across the complete agent life cycle, including SAP, partner, and customer-built agents. Specifically in the governance layer, we will ensure the agents meet your compliance frameworks and data privacy requirements from over 130 countries, checking all the identity and authorization rules to ensure the response is not only accurate, but also compliant. Furthermore, we are able to switch between different models safely and dynamically inside customers&#x27; SAP landscapes. This means we will run the agents without any login, adhere to local sovereignty requirements, and ensure the best price-to-outcome ratio. Powered by the new platform, our autonomous suite will consist of SAP partner and customer agents, all managed by SAP. The SAP AI Agent Hub is our command center to discover, manage, and govern SAP and non-SAP agents, MCP servers, and more. The SAP AI Agent Hub gives customers transparency across a universe of agents for every LOB and every industry. Finally, this quarter, we will also launch our new end-to-end user experience, Joule Work. It&#x27;s a single entry point and interface across all our portfolio solutions for all tasks where users can collaborate with our AI agents. Connected to our Business AI platform, Joule Work dramatically accelerates outcomes for our 350 million end users. For example, a salesperson can create a complete data-rich customer pitch in just a few minutes. A finance business partner can pull together a financial analysis, including all structured and non-structured data from his or her company. After SAP Sapphire, the beta programs for our new platform suite and Joule Work were immediately oversubscribed, and initial customer feedback has been excellent. This makes us very confident about a successful launch in Q3. In addition, we will release close to 50 assistants by the end of Q3, underpinned by more than 400 autonomous suite agents by the end of the year. To accelerate our customers&#x27; journey to the autonomous enterprise, we are also releasing three additional ERP migration assistants with 10 underlying agents later this quarter. Let me now share some tangible outcomes from our customers. On the autonomous suite side, SAP and Amadeus, a platform for global travel, developed an AI agent that autonomously reconciles unstructured payment data, already clearing around 40,000 incorrect transactions. One example from our Business AI platform. To prepare for Business AI, Northcote transitioned from a legacy BW to an end-to-end data platform with SAP Business Data Cloud. This delivered significant agility, cutting BI solution build time by around 75% and accelerating report creation time by 50%. Moving on to Industry AI. With NTT Data, Denmark&#x27;s largest wholesaler for steel and technical equipment, Lemvigh-Müller deployed custom AI agents to verify purchasing orders. The solution achieved over 90% touchless processing and 98% matching accuracy. For AI agents to deliver the accurate outcomes at scale that all of these companies need, a harmonized data foundation and simplified process layer is essential. That&#x27;s why the modernization of legacy system landscapes is still very important. To support our customers in this transformation, we launched our new RISE with SAP and GROW with SAP offering, which has already been very well received in Q2. As part of this new offering, we are seeing a strong uptake of our AI ERP migration toolchain. Customers are achieving faster time to value and up to 30% lower ERP migration costs. A great example of this in action is Dexco, who used their RISE with SAP migration to eliminate 97% of legacy customizations, driving a 75% faster accounting close. In parallel, our new offering also includes a firm commitment to our customers to activate and adopt AI assistants and agents within the first year of their journey. We also saw many RISE deal highlights in Q2. They include Shell, Morgan Stanley, Samsonite Group, Vonovia, Eli Lilly, retailer Shoprite Group, and Electrolux. We also see great momentum around GROW with SAP with companies such as Aloha, Gooroo Crédito, Modular Data Centers, and Tecumseh Energy Services. Turning to the AI deals, key wins included PwC, one of the world&#x27;s largest professional services firms. They selected our AI to transform a complex billing process, cutting a 35-minute task to just 5 minutes while improving accuracy and end-user satisfaction. Travel platforms Booking.com and GOL, as well as Oki Electric Industry, selected many of our LOB and industry AI offerings in addition to BDC. Our software and cloud offerings also gained significant momentum with key wins, including companies like ABUS. Successful go-lives included Fonterra, Döhler, and Natura Cosméticos. To deliver our AI vision, we also continue our own transformation. We are moving with full speed to turn SAP into an autonomous enterprise. In engineering and technology, we are transforming our operating model from software development to building AI at scale. We are doubling down on our ontology development with our best domain experts working on knowledge graphs for every industry and LOB. We are accelerating innovation, targeting complete agent delivery in under three weeks. By applying tools like low-code, we are also increasing overall developer productivity by up to 30%. In go-to-market, we are also evolving our operating model. The Consulting AI Factory is a prime example. Over 3,000 SAP consultants are driving AI adoption directly with more than 2,000 customers. Over the next few weeks, we will roll out Joule Work Desktop internally to drive additional productivity across all functions. While we are driving significant efficiency gains with AI, we are making investments in our workforce, both by investing in world-class AI talent as well as up and reskilling at full speed. We are rolling out a range of code camps and in-person training offerings across our key locations, with the target of reaching more than 90% of our employees over the next few months. In addition to upskilling our people, we are focusing our hiring efforts to bring in the industry&#x27;s best data scientists and AI experts. Their leading skills will complement our deep business process and domain know-how. Let me summarize. In Q2, we delivered a strong quarter with strong momentum in our business. In the age of agentic AI, SAP is leading the way. The autonomous enterprise is anchored in AI agents that can run end-to-end business processes accurately, compliantly, and cost effectively, and always with the human in the loop. SAP successfully completed our transformation to the cloud, and we will once again successfully transform in the AI era to deliver accelerated growth and profitability. With that, I&#x27;ll hand over to Dominik.
+
+Dominik Asam: Thank you very much, Christian, and thank you all for joining us this evening. To build on what Christian shared in his opening remarks, Q2 was a strong quarter for SAP, supported by sustained current cloud backlog growth and further improving free cash flow generation. These results were delivered against the backdrop of a complex and uncertain operating environment, with the ongoing conflict in the Middle East continuing to weigh on customer sentiment and decision-making. Despite these headwinds, we remain focused on executing our strategy and continue to see progress across our strategic priorities. At Sapphire in May, we outlined our vision for the autonomous enterprise and the expanded role of AI across our portfolio. While these innovations are still at an early stage, we believe they can create new commercial opportunities over time and support durable growth beyond the current cloud transition. Importantly, we continue to invest in these areas while maintaining our commitment to the operating leverage framework we&#x27;ve laid out. These results reflect the resilience of our business model and give us confidence in the path ahead. Let me provide more details on our financial highlights. Current cloud backlog reached almost EUR 23 billion, up 26%, benefiting from the first-time inclusion of Reltio, which only contributed less than one percentage point to the constant currency growth rate. While CCB growth sequentially accelerated, we continue to expect a slight deceleration exiting the year. As you are all aware, the situation in the Middle East remains fluid, and the longer it persists, the more it weighs on customer decision-making, particularly in directly affected industries and supply chains. With that said, the breadth of our pipeline, the mission-critical nature of our solutions, and the fact that the second half of the year typically accounts for the lion&#x27;s share of our bookings, give us confidence in our ability to execute against these opportunities in front of us. As expected, the year-over-year cloud revenue growth rate declined sequentially to 24%, reflecting several quarter-specific effects that particularly benefited the 2026 year-on-year comparison in the preceding first quarter. You might recall the comments we made in that regard in our last quarterly earnings call. Also recall that in Q2 2025, we had roughly two percentage points higher cloud revenue growth than in Q1. There is a strong basis effect here. SaaS and PaaS combined continue to perform strongly, with growth again far above the overall market. Cloud ERP suite revenue increased by 27% in Q2, now accounting for 88% of total cloud revenue. Software licenses revenue decreased by 32%. Finally, total revenue in the second quarter was €9.9 billion, up 11%. A brief look at our regional performance. In the second quarter, SAP&#x27;s cloud revenue performance was particularly strong in APJ and EMEA, and solid in the Americas region. Brazil, France, Germany, Italy, India, South Korea, and Spain had outstanding performance, while Australia, Singapore, and the U.S. were particularly strong. Moving down the income statement. Our IFRS cloud gross margin in Q2 was 74.3%, and non-IFRS was 74.6%, down 0.7 percentage points year-over-year at constant currencies. IFRS operating profit increased by 8% to EUR 2.6 billion. Non-IFRS operating profit was up by 9% to EUR 2.7 billion. The quarter-over-quarter deceleration in IFRS and non-IFRS operating profit growth is mainly caused by lower cloud and total revenue growth in Q2 as compared to Q1 2026, an unusually low stock-based compensation expense in the first quarter of 2026, accelerated investments into research and development, higher marketing expenses in the quarter of the launch of the autonomous enterprise, and finally, the slightly dilutive impact of the Reltio acquisition, which just closed on May 7th. We are investing to accelerate our own AI transformation. This includes rapid internal adoption of our AI solutions, as well as targeted hiring in the most critical roles. These investments enable us to further enhance our products and drive efficiencies. At the same time, we are applying disciplined governance to manage our cost base and improve spend predictability. The IFRS effective tax rate was 26.5%, and the non-IFRS effective tax rate was 30.8%. The IFRS effective tax rate is lower than the non-IFRS effective tax rate due to tax benefits from tax-exempt income. Free cash flow in Q2 was robust at EUR 3 billion. Finally, IFRS earnings per share increased by 30% to EUR 1.89, and non-IFRS earnings per share increased by 6% to EUR 1.59. On to the outlook. As you will have seen in the quarterly statement issued earlier today, we are maintaining our financial outlook for all top-line parameters and free cash flow. We are adjusting our operating profit outlook by EUR 0.1 billion and expect EUR 11.8 billion-EUR 11.2 billion to reflect the dilutive impact of the recent Dremio and Prior Labs acquisitions. As announced last quarter, we are planning to fully offset the slightly dilutive effect of the Reltio acquisition on our non-IFRS operating income. As you see in the half year report, Reltio has generated an IFRS loss after tax since closing on May 7th to the tune of EUR 10 million in Q2. Adjusting to non-IFRS operating profit by taking taxes and items such as amortization of acquisition-related intangibles out, we are down to a high single-digit million euro amount. Dremio and Prior Labs in combination will weigh on H2 2026 with a very low triple-digit million euro amount. We feel that the current environment and the investment needs in our own AI transformation do not support what would effectively be a noticeable upgrade of the underlying organic non-IFRS operating profit outlook we gave at the beginning of the year. To cut it short, we are fully on track on our initial non-IFRS operating profit outlook, which obviously did not include any M&amp;A expense, despite all macro headwinds so far this year. We continue to target an 80%-90% expense to revenue ratio despite the J curves of the recent M&amp;A investments coming years. We have great confidence in the impact of AI-driven productivity measures as they are going to pay off over the coming years. With respect to current cloud backlog, our expectation of a slight deceleration over the course of the year remains unchanged. The second half typically accounts for the lion&#x27;s shares of our annual bookings, and we remain focused on converting the pipeline we have built. As the situation in the Middle East remains in flux, the range of possible outcomes for the metric continues to be wider than we would like. To close, while there has been no shortage of volatility in the macro environment and massive noise around the alleged SaaS apocalypse over the last quarters, the underlying trajectory of our business remains fully intact, as evidenced by solid and sustained current cloud backlog growth. By virtue of starting to harvest the fruit of our successful cloud transformation, we are well-positioned to honor our commitments to capital markets, while at the same time heavily investing in our own transformation towards an autonomous enterprise to ensure the sustainability of our strong growth trajectories for years to come. The recent debate about exploding token costs at most enterprises supports our strategy of leveraging a unique combination of both deterministic, highly scalable, and low-cost mission-critical enterprise applications on the one hand, and probabilistic agentic AI-powered solutions on the other. We&#x27;re highly assured deterministic solutions are not yet attainable and heavy human intervention is the baseline, AI can very effectively compete with labor. This ambidexterity at unrivaled levels of functional breadth, reliability, semantical richness, industry-specific process know-how, cost competitiveness, and, last but not least, enterprise-grade governance makes us the partner of choice for those enterprises who do not see AI as a destination, but a means to reach better efficiency. All this without enterprise-grade assurance requirements at risk. We are more convinced than ever that our strategy not to be locked into any generic large language frontier model, but to flexibly benefit from the vibrant competition amongst them in terms of both performance but also cost, is the right one. In times of high geopolitical uncertainties, customers do value the resilience of this model delivered by a provider actually headquartered in Germany. Sovereign requirements are taking center stage for more and more customers. We will continue to work very hard every day to re-earn the trust they put into us. Our priorities for the second half of the year are clear: sustain the momentum in our cloud business, delivering on operating leverage we have committed to, and close the year with strength. Thank you. We&#x27;re happy to take your questions now.
+
+Alexandra Steiger: All right. We will now take your question. I would like to kindly remind you to only ask one question when prompted. Operator, please open the line for the first question.
+
+Operator: Ladies and gentlemen, at this time, we will begin the question and answer session. Anyone who wishes to ask a question may press star followed by one on their touch tone telephone. If you are using speaker equipment today, please lift the handset before making your selections. Again, anyone who has a question may press star followed by one at this time. We&#x27;ll take our first question from Adam Wood with Morgan Stanley.
+
+Adam Wood: Hi. Thanks for taking my question. It&#x27;s probably one for you, Dominik. I think investors have got used to the kind of beat and raise cycle from SAP on the operating income line, and there&#x27;s maybe a little bit of surprise to see the weaker second quarter. Appreciate there are good reasons behind that, but maybe also the cut to the full year suggests there was a little bit less room for maneuver than people thought. I know you&#x27;ve given that 80%-90% expense to revenue growth guide, continue to guide for that for 2027. Could you just talk a little bit about going into a bit more depth there around how you think about how much room there is for margin expense for the business over the next 12 to 24 months? Has there been a shift in focus in terms of what you need to invest in the business and what you need to invest to drive top line growth versus driving the margins higher? Maybe specifically on the AI investments you&#x27;re making internally in the business, any more detail you can give us on the scale and timeframe of payoffs of those? Thank you.
+
+Dominik Asam: Yeah. That&#x27;s a lot of questions, but all centering around, I think, the operating profit for Q2. First of all, let me reiterate that it&#x27;s, from my perspective, not really conducive to look at one single quarter but it&#x27;s really over several quarters. For instance, if you look at the first half, you&#x27;ll see that our operating leverage envelope has been well respected, and we also see that for the full year 2026, we&#x27;ll be well in that kind of operating leverage formula. That even including all the acquisitions we have made. Of course, it pushes the kind of point a little bit more to the downside of the range. But we think the real absolute highest priority is to drive the AI transformation forcefully and to protect the top line in the current environment, while still preserving discipline on the growth. In many areas like development, of course, we are in a stage where we are ramping capacities. We mentioned the hirings we did for very selective, but very high performing resources. Also the widespreading token, where basically we are also now improving the efficiency and improving the bang for the buck, introducing model rooting technologies and so forth to optimize the bang for the buck. This is why I mentioned in my introductory remarks, from my perspective, there&#x27;s no point in extrapolating just one single quarter where we had a concentration of all the factors I&#x27;ve already mentioned, which I can also reiterate if you&#x27;re interested in. It was a little bit of a special quarter, so don&#x27;t read too much into that. It is true, though, that the M&amp;A acquisitions we did, they will have actually an impact which is in excess of EUR 100 million. We of course had a debate now, should we basically upgrade the underlying organic guidance, and say we absorb that on top, or should we keep the bigger room to drive aggressive growth? We decided to go for the latter. That&#x27;s the backdrop, I think, on that.
+
+Christian Klein: Maybe, Adam, just to build on what Dominik said, as we are also now building the plan for the next 12 months, and I always draw a little bit of comparison to our cloud transformation. The good piece this time is, when you think about our cost margin, there is nothing which now stops us with the ability to switch models to always choose the best model for an ideal price outcome. We see already that for many agents we are now developing, especially for Joule Work, we don&#x27;t always need to use the expensive frontier models. That will always help us to manage the cost margin at a very healthy level. Second, when you think about the productivity overall of the company, when I look at development, right now we are very busy to shift the backlog from SaaS features, UI enhancements to AI development. What you need is what we already have in-house. We have a lot of domain know-how. We have a lot of domain know-how in data and business processes now. We need to hire a few great data scientists to build the ontology layer. That&#x27;s what we need. There&#x27;s nothing like now in DevOps where we need to build up a massive operations like in the cloud transformation. The good piece is on the go-to-market side, we need our consultants now to drive massive agent extensions and also adoption. There we are now reshuffling parts of our consulting to really work with the customers hands-on in their hybrid landscapes to really drive that. We have a lot of the capabilities already in-house. In the second half now, it&#x27;s all about also reskilling, enabling our workforce to work with AI. When I also look at the productivity levels, what I just mentioned in development, depending on the area, we see on an average a 30% productivity increase. I&#x27;m convinced, especially when it comes to now adding more agents, adding more data layers to our applications, I actually see that this is not even the end. We can easily reach a higher productivity level, but we need to give ourselves a little bit of time in the second half. Again, the outlook for the next 12 months, I don&#x27;t see anything now similar to the cloud transformation where we had to invest massively into the buildup of our operations.
+
+Operator: We&#x27;ll move to our next question from Mohammed Moawalla with Goldman Sachs.
+
+Mohammed Moawalla: Great, thank you. Good evening, Christian. Good evening, Dominik. My question was more focused on the top line. Given you haven&#x27;t really seen any decelerations to date in the CCB, can you talk about now the visibility you have for the rest of the year on the cloud revenue? Then just to extend that one step forward, Christian, can you talk a bit about how the pipeline has evolved coming out of SAP Sapphire with obviously the launch of the roadmap, and some of the agents. When do you expect to drive some of both the adoption but monetization of some of your AI solutions? Could you see that effect potentially towards the end of the year, or is it still more into next year and beyond? Thank you.
+
+Christian Klein: I can get started, Dominik, please add. Being seven months now in the year, of course, the predictability on cloud revenue is becoming better and better. We are very confident to hit our guidance for the year, despite the volatility we still see and we had especially in Q1. The pipeline after SAP Sapphire is for half year two better than expected, and it&#x27;s a better coverage than the last year. Especially now when customers saw the new platform, and we have a lot of customers, hundreds of customers now in the beta testing. The feedback is extraordinarily good. The good piece is also that a lot of our customers, obviously, truth to be told, build custom agents. They all somehow came back and said, &quot;Hey, we are really missing a good price outcome ratio. We are missing the efficiency gains, the value we expected.&quot; Also the IT teams are oftentimes really completely overwhelmed by managing the agents in hundreds of countries. Also the governance is not easy. There the customers really saw now SAP with the new platform, with the announcement we did. That definitely also reconfirmed the belief that SAP will deliver the leading AI platform. Net, despite the macro volatility, we see a very positive pipeline for the half year two. Obviously now, when the customers also see now by building the agents in their hybrid landscapes, they also see continuously the need to modernize the landscapes. That&#x27;s also a very important pillar now in Q2. You saw the big RISE deals we closed, all of these customers said, &quot;Hey, with the current data quality, with the current complexity in my ERP landscapes, AI is going nowhere.&quot; We need to modernize while we need to implement and drive adoption of AI. Both they are getting with SAP. That actually also now was really reassuring in Q2 that a lot of customers are realizing, hey, we need to do both. We can&#x27;t stop on ERP migrations, while of course we want to lever the power of AI.
+
+Dominik Asam: Just quantitatively, I think just comparing the evolution of 2026 to what happened in 2025. In 2025, we had a quite higher than expected deceleration in CCB growth. We guided slightly, then it turned out to be more than slightly. We had a much better start actually in 2026. We guided slightly, but you&#x27;ve seen not much attrition. Even if you adjust for M&amp;A, that&#x27;s actually a very stable CCB development. The reason why we still stick with slightly is very much the macro uncertainty for the second half of the year, where the outcomes can be more nuanced, different, just depending on what type of escalation you might see. I think operationally, deep-rooted CCB growth development is much more stable this year, and also in relation to the cloud revenue growth, we now see that while last year there was a big gap that cloud revenues were below CCB growth, that now has flipped. That&#x27;s really positive from my perspective.
+
+Operator: We&#x27;ll move to our next question from Ben Castillo-Bernaus with BNP Paribas.
+
+Ben Castillo-Bernaus: Hi, good evening. Thanks for taking my question. Just really on that cloud revenue outlook, please. H1 is running slightly ahead of your guidance. We&#x27;re looking at quite a material deceleration in cloud revenue growth in the second half to get to your guidance midpoint. Again, this despite adding more M&amp;A, despite CCB growth re-accelerating Q2, and also growing ahead of cloud revenues, which is usually positive directionally for trailing cloud revenue growth. I guess, how much of this is just prudence given what&#x27;s going on in the world, but how much is actually what you really expect, and how can we get comfortable with that deceleration that&#x27;s now implied in the second half? Just a quick follow-up would be just on the macro side. Did you actually see any sort of impact on sales cycles and pipeline conversion in Q2? Could the backlog growth have been better in Q2 without that? Thanks.
+
+Christian Klein: Yeah. Because of the macro now in Q2, definitely, look at the CCB, super strong. We don&#x27;t see any major backlog because of macro. Obviously in the Middle East, a few deals here and there got delayed, but definitely not at the broader scale, and let&#x27;s hope that it continues like that in the second half. Obviously with regard to the revenue in the second half, very important for me to mention is, all three acquisitions now we did was not to acquire growth. First of all three acquisitions have only a very, very minor impact on CCB and revenue. The latest two actually have no impact on cloud revenue. For us, this was very important to just strengthen our data and ontology layer, what I just outlined in my intro. Last but not least, obviously now with being seven months in the year, as I just said, of course, the predictability becomes better and better. We are more and more confident that we can also hit the guidance what we outlined at the beginning of the year despite all of the volatility we see out there in the market.
+
+Operator: We&#x27;ll take our next question from Kirk Materne with Evercore ISI.
+
+Kirk Materne: Yeah, thanks very much. Christian, can you just follow up on that last point on the most two recent acquisitions you&#x27;ve done? I&#x27;d be curious, sir, if you could just go over again the thought process behind specifically Prior Labs and the idea of bringing on technologists, obviously around tabular models. Sir, what is the strategy for taking that IP and then monetizing it across the customer base? Can you just give us an idea of how we should think about the return on that acquisition in particular? Obviously, I realize Dremio plays into it a little bit as well. Thanks.
+
+Christian Klein: Yeah. First, I said it last time. We went definitely over the last two years through a learning curve in development when it comes to building accurate and reliable AI. What we are now doing with the new platform, the accuracy tests we are doing are very promising. First, the agents, they have access to a lot of mission-critical data in the ERP, the most mission-critical data of a company, which is great. When you are doing replenishment, when you&#x27;re doing financial forecasting, when you&#x27;re doing workforce planning, obviously oftentimes you not only need SAP data, you need also non-SAP data. That&#x27;s why we acquired Dremio, that gives us access to this data without copying it. We have real-time access. That is very important. With Reltio, obviously, the second layer is you have a lot of data. You can have that also with databases with Snowflake and others. You need high-quality data. We have a very strong master data governance solution, we were missing a master data governance solution for non-SAP data because we want to build one semantical data layer. In development, we are shifting now our developers more and more to really not only expose data products on our new platform, but also joining data products. A customer model for customer churn, for example, includes over 100 data objects across the ERP, plus oftentimes over 400 data objects in the non-SAP world. For example, in a Salesforce system, also sometimes even on social media, on the web. We are joining these data products to build these semantical modules. Prior Labs comes in, we want to keep this open source, we want to monetize it via our agents. We are pricing our agent based on value, Prior Labs will give our agents the ability to predict more accurately than any other agent in the industry because we will use the tabular AI modules where we can source SAP and non-SAP data, they can run predictions without curating data, without managing a data pipeline. They drive predictions up to a level of 99% accuracy, where you needed before a bunch of data scientists to get this done. We can deliver these predictions out of the box. When you look at predictions, you need it in finance, you need it in sales, you need it in a lot of industry AI agents. That&#x27;s why we want to use the Prior Labs tabular AI module to include that into our agentic AI layer, monetize it via the agents. Yeah. We don&#x27;t want to monetize the model on its own. We want to monetize it via the value of our agents.
+
+Dominik Asam: Maybe at the risk of stating the obvious, what is also so interesting about Prior Labs is that it is trained on tabular databases. No secret, SAP has probably the biggest reservoir of data of tabular databases, that is not public data. It is proprietary data. That is, I think, a very different ballgame from the large language models where a lot of public data is scraped. The combination of that technology with the unique treasure of data that we have in that format, I think positions us extremely well to run this frontier model here.
+
+Operator: We will take our next question from Michael Briest with UBS.
+
+Michael Briest: Great. Thank you. Good evening. Question on the R&amp;D side of things. Headcount looks to be up 3% year-on-year and the costs 14%. In Q1, the numbers were 2% and 2%. I know Gina Safa was talking about some sort of compensation structure change. Can you elaborate on whether there has been some either targeted or sort of significant increase in rates for the R&amp;D staff? Also where your token costs would go. Would those go into costs of sale? If they are related to developing products, would they go into R&amp;D? Is that part of this increase? Thank you.
+
+Christian Klein: Yeah. Good question, Michael. First of all, in the last 12 months, indeed, we still invested into new job profiles in R&amp;D, data scientists, data engineers. We invested into full stack developers for industry AI, we will now continuously, heavily slow down the hiring for the other profiles. Now that the AI productivity is kicking in, and indeed the highest token consumption is in R&amp;D, we see productivity gains of an average of 30%, there is no need anymore now to hire additional people. You also see that the costs are more up than the headcount. That is actually the token effect. Yeah. We charge the tokens, of course, to the functions who are using it. Second, obviously, we also, for very few top caliber people, we hired a few top caliber people, which came in with a higher personal expense per FTE than the average what we are having. That&#x27;s also what Gina was alluding to. You can expect now in the next 12 months not a further increase of headcount. It&#x27;s just about getting a few experts in and then, of course, driving the productivity of R&amp;D up in line with the token consumption.
+
+Operator: We&#x27;ll take our next question from Charles Brennan
+
+Christian Klein: Maybe one-
+
+Operator: Sorry, go ahead.
+
+Christian Klein: M aybe one addition. I guess what is also very important, Michael, what we are doing, and that also relates to our customers. We are now also managing with our customers the development backlog from SaaS features to AI development. Obviously, with this change in the backlog, we don&#x27;t want to incrementally just add to the development backlog. We want to now change the backlog from feature development into agentic AI development. Obviously, that is also a transition period, not to forget. We cannot just say from one day to another, we stop feature development of our SaaS solution. This will be a transition, which is, by the way, already on its way. The customers, of course, are heavily now interested in shifting their feature requirements into agent requirements. That process is also ongoing to really, at the end, also see the wide R&amp;D productivity in the next 12 months. Yeah.
+
+Operator: We&#x27;ll take our next question from Charles Brennan with Jefferies.
+
+Charles Brennan: Great. Thanks for taking my question. Can you just say something on the recent European ruling on maintenance? There&#x27;s some suggestion, I think, that giving customers more maintenance options potentially opens the door to them staying on ECC for longer. Do you think this ruling actually changes any behavior on the ground? Then maybe as a small modeling follow-up, Dominik, you&#x27;ve given us the loss run rate for Dremio and Prior Labs, but can you say anything about the revenue and the CCB contribution from them? Thank you.
+
+Dominik Asam: Let&#x27;s start with the last question. It&#x27;s negligible. Contrary to Reltio, which had, as I said, a less than one percentage point increment in CCB revenue, not much different on cloud revenue growth. It&#x27;s basically negligible on these two acquisitions. This is why we didn&#x27;t comment on it much. Now, you said EU ruling. This is an agreement between the EU and SAP to commit to certain mitigants in terms of flexibility on maintenance. First of all, I want to stress that the maintenance is extremely highly valued by the lion&#x27;s share of our customers. They clearly see the value of being current on cyber patches, on compliance patches, legal patches, on some functional improvements we bring to the table. We have actually also in the past, granted flexibility and opportunities for these customers to adjust their software spend to the needs. That has been, to some degree now, formalized in this agreement. In some degrees, some more flexibility has been granted in limited scenarios for the customer. For some customers that are actually prioritizing lower spend over the advantages of some maintenance and support I described, there might be an impact, but we think we can manage it. Don&#x27;t forget, that one is also phasing out more and more as we convert the customers onto cloud and RISE. That has nothing to do actually with ECC versus S/4 transition, because at some point in time, that maintenance will anyhow expire. In 2030, ECC maintenance is basically zero anyhow. Last point I want to mention, we do actually see quite a nice pickup in returns from third-party maintenance. That gives us also confidence. When people try that for a while, they tend to be more nervous over time about incidents happening and then come back. Actually, some of the discussions in that context are about how do we deal with the customers who are knocking on our door and say, &quot;We want to come back,&quot; and how much back maintenance do they need to pay and that sort of stuff.
+
+Operator: Our next question comes from Frederic Boulan with Bank of America.
+
+Frederic Boulan: Hi, good evening, Christian, Dominik. Fred at Bank of America. If I can come back on the cost side, if you can comment on the decline we&#x27;ve seen in cloud margins this quarter, and more broadly on the R&amp;D side, a bump as well in terms of potential sales. Is it something structural in terms of rebalancing from sales and marketing into R&amp;D? Or as you were saying, it&#x27;s more about an initial investment that should then normalize over time? Thank you.
+
+Christian Klein: Absolutely the latter one. Give us some time, please. Look, this is the second transformation we are now in. As I mentioned before, first, you need to reshuffle the backlog. Our backlog was full of feature requests from our customers, and we need to have the time to reshuffle this now to AI. We are on a good path there. We already see that the share of agentic AI development in the backlog has substantially increased. The second part of it, now we invested into getting the right experts into SAP. We invested into the AI tokens, but at the same time, we are already seeing the productivity gains. Now in the next 12 months after have done that, you will see very healthy R&amp;D ratios going forward. There is no structural shift. The same is true for the cost margin. Now, in Q2, we had some one-time investments into the test environments for our new platform, into Joule Work. We had to do that, and we have a cost increase for the sovereignty environments. We are delivering end to end, but still for the bulk of our cloud operations delivered by the hyperscalers, we see no cost increase. Also there were some minor one-time impacts now in Q2, but nothing where we believe will continue now in the second half of the year or on the 12 months out.
+
+Dominik Asam: Recall, we always gave that kind of formula to say that total expenses We brought in 90% of the revenue growth. We always said we want to have some wiggling room within any specific line item. I think that served us well. That gives us flexibility to optimize the business while sticking to that envelope. We have no reason whatsoever to change that. I think the longer we wait, the more it turns out to be a very solid corridor with regards to how we can leverage the revenue growth down to the bottom line.
+
+Christian Klein: Maybe one last point, Our AI business now is really starting to scale. Think about the price levels, what we can also then achieve in the market. For 50 years, this company has sold system of records, ERP, first on-prem, then cloud. The customers were used to a certain discount level. We always, in the last years, very successfully maintained very healthy price levels. You have seen this in the cost margin development of SAP. Who have thought that we&#x27;re going to achieve such a cost margin, by the way, five years ago? With AI, we can completely reset the price level. You&#x27;re going to a customer and said, &quot;Hey, it&#x27;s not your end user, it&#x27;s not your financial accounting team who does the financial close, it&#x27;s the agents doing this autonomously.&quot; Here is outcome-based pricing. There is nothing what you can relate to when you come from the system of record pricing. That is, in my eyes, a unique chance also for SAP to do a reset and really price outcome value-based. That is our clear task also to our salespeople to make sure that, hey, don&#x27;t even go to the SaaS world, don&#x27;t even go to the price levels you have given. That is a new way of selling, and it&#x27;s a new way of actually pricing our solutions. For me, this is a unique chance, which first of all, will hopefully end up in the next 12 months in an acceleration of our AI cloud revenue, but second, then also in very healthy cost margins going forward.
+
+Operator: We&#x27;ll take our next question from Toby Ogg with JP Morgan.
+
+Toby Ogg: Hi, good evening, and thanks for the question. Perhaps just on the new EBIT guidance, Dominik. EBIT slowed to nine percent in Q2 for the reasons that you laid out, but you had a strong Q1. Overall, H1 EBIT growth constant currency was 16%. The guidance midpoint implies mid-teens or so EBIT growth in the second half, which would imply a re-acceleration relative to the Q2 EBIT growth. Can you help us understand what would drive that re-acceleration from the Q2 EBIT growth rate, and what gives you the confidence in that as we think about the second half? Thank you.
+
+Dominik Asam: Yeah. I did mention in my introductory comments that Q2 was a little bit of an abnormal situation because also from the cloud revenue growth acceleration, we had a strong contribution. We are frankly optimizing massively now on how we spend tokens by virtue of a very tight controlling. We can now, on a very granular basis, see who&#x27;s using what tool and what is output driven here, and we will funnel the tokens in a way that gives us a better bang for the buck. There are also measures on cost containment to really make sure that we focus our resources where it really matters. You nicely summarized the thinking we have in terms of H1, H2. This is exactly what we&#x27;re going to do.
+
+Operator: We&#x27;ll take our next question from Michael Turrin with Wells Fargo.
+
+Michael Turrin: Hey, great. Thanks. Appreciate you taking the question. I just want to ask a little bit of a different flavor on the questions around bookings and margins. CCB growth improved this quarter. I think that&#x27;s a surprise to many, given the backdrop. The margins coming in a touch, Dominik. Maybe walk us through both what drove the Q2 growth improvement, and then given that, why that doesn&#x27;t flow through to operating income. Is there anything outside of M&amp;A impacting that relationship? Are you saying on the organic side, things are generally improving, and it&#x27;s all tied to just some of the dilution impacts?
+
+Dominik Asam: Okay. Let me do it step by step. If you look at the deceleration, so to speak, in the growth of the non-IFRS operating profit, Q1, which was extremely high, 24% versus Q2. First of all, we have to understand there was a very big, strong positive from lower stock-based compensation because a EUR 60 roundabout share price drop in Q1 that didn&#x27;t reoccur in Q2. That is sequentially going down. We mentioned a heavy R&amp;D investment that was discussed at length on this call already. We had a slower growth in cloud revenue growth, and this was predominantly driven by the comparison in the prior year, as I tried to explain. We had basically, in the prior year, an increase of 2 percentage points in the cloud revenue growth from Q1 - Q2, that just mathematically means that the comparables on cloud revenue growth are less favorable. We had much harder comps in Q2. By the way, that will of course flip around also in the next quarter. We did have some pointed marketing investment around the launch of the autonomous enterprise. Then there was also a minor effect, but still negative on first-time inclusion from Reltio in early May. That is giving you basically the bridge why Q1 had a higher growth rate on non-IFRS operating profit than Q2. Again, if you pull it together, you see a mid-teens increase in operating profit for the two quarters taken together, we are expecting something similar with all the measures I have been highlighting we&#x27;re going to take in the second half of the year. Of course, this is actually, so to speak, a little bit more comfortable to achieve than top-line topics because it&#x27;s entirely under our control. We can do these things. The CCB is the more important measure from our perspective in terms of bringing that home, because that is also requiring customer to sign a contract, whereas our spend is something we have entirely under our control.
+
+Christian Klein: Maybe just to close it out on the bottom line. Just last week also, we reviewed our hiring plans for the next 12 months and for 2027. Seeing the increase of the AI token, seeing the increase of the productivity, now not only development with Joule Work, we&#x27;re going to see it cross company. We have now 4,000 users inside SAP using Joule Work with tremendously good feedback. That will now hit the market in Q3 as well. We also adjusted our hiring plans. For this year, we will nowhere near hire the number of people we planned to hire at the beginning of the year. Also for next year, we see that we are balancing AI token consumption and own headcount in the right way so that we see the productivity increase to hit the 80%-90% cost revenue ratio we committed to you.
+
+Operator: Ladies and gentlemen, the conference is now concluded, and you may disconnect your telephone. Thank you for joining, and have a pleasant day.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — SAP 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021','FY2022','FY2023','FY2024','FY2025'];
+const QS=['25.2Q','25.3Q','25.4Q','26.1Q','26.2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'€M',
+  series:[
+    {name:'매출',color:PAL[0],data:[26953,29520,31207,34176,36800]},
+    {name:'매출총이익',color:PAL[2],data:[19734,21482,22533,25012,27145]},
+    {name:'영업이익',color:PAL[1],data:[6388,6051,6013,8153,10418]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[73.2,72.8,72.2,73.2,73.8]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[73.2,72.8,72.2,73.2,73.8]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[23.7,20.5,19.3,23.9,28.3]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'€M',
+  series:[
+    {name:'매출',color:PAL[0],data:[9027,9076,9684,9555,9877]},
+    {name:'매출총이익',color:PAL[2],data:[6644,6695,7175,7015,7248]},
+    {name:'영업이익',color:PAL[1],data:[2569,2566,2829,2869,2728]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[73.6,73.8,74.1,73.4,73.4]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[73.6,73.8,74.1,73.4,73.4]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[28.5,28.3,29.2,30.0,27.6]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:QS,legendId:'lg-guide',h:300,unit:'€M',
+  series:[
+    {name:'매출',color:PAL[0],data:[9027,9076,9684,9555,9877]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[28.5,28.3,29.2,30.0,27.6]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='SAP_FY26Q2_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

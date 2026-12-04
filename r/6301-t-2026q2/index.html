@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  고마쓰 (6301.T) FY2026 1분기 실적 리뷰 — 2026-07-29 발표
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · ⚠ 3월 결산 — 회사 표기 FY2026 1분기 = 2026년 4~6월
+  · ⚠ 집계 사이트는 같은 분기를 Q1 2027 로 적는다. 본문은 월 표기로 통일
+════════════════════ -->
+<title>고마쓰 (6301.T) FY2026 1분기 실적 리뷰 — 2026-07-29</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">고마쓰 Komatsu</span>
+  <span class="tb-code">6301 · 도쿄증권거래소</span>
+  <span class="tb-price">분기 매출 ¥1조 431억</span>
+  <span class="tb-chg">전년 대비 +14.7% · 영업이익률 14.5%</span>
+  <span class="tb-badge">연간 가이던스 상향</span>
+  <span class="tb-date">발표일 <b>2026-07-29</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>고마쓰 (6301.T) FY2026 1분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+건설·광산기계 세계 2위 — 북미 데이터센터·렌탈 수요와 인도네시아 석탄 부진이 국내 건설기계 3사에 그대로 대응함 |
+실적 이벤트 리포트 | 발표일 <b>2026-07-29</b> · 분기종료 <b>2026-06-30</b> |
+회계 <b>US GAAP</b> · 통화 <b>JPY</b> · <b>3월 결산</b> |
+데이터: 회사 IR 결산 설명자료 · 2026-07-29 실적 설명회 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 중립~긍정</span>
+    <span class="badge b-green">1분기 매출 사상 최대</span>
+    <span class="badge b-blue">연간 가이던스 상향</span>
+    <span class="badge b-red">관세 −¥117억</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출 ¥1조 431억</b> (<span class="up">+14.7%</span>) — <b>1분기 기준 사상 최대</b>.
+            다만 <b>환율 효과를 빼면 +3.7%</b> 임</li>
+        <li><b>영업이익 ¥1,516억</b> (<span class="up">+8.0%</span>) ·
+            <b>영업이익률 14.5%</b> (<span class="dn">−0.9%p</span>) — 이익이 매출을 못 따라감</li>
+        <li><b>순이익 ¥962억</b> (<span class="up">+5.4%</span>)</li>
+        <li><b>관세 영향 −¥117억</b>(환급 포함, 제조원가에 반영). 관세 비용 자체는 약 ¥210억,
+            환급이 <b>¥90억 남짓</b> 들어와 상쇄</li>
+        <li><b>부품 매출 ¥2,865억</b> (<span class="up">+18.4%</span>) ·
+            애프터마켓이 전체 매출의 <b>54%</b></li>
+        <li><b>연간 가이던스 상향</b>: 매출 ¥4조 3,020억(4월 대비 +¥1,840억),
+            영업이익 ¥5,550억(+¥470억), 순이익 ¥3,490억(+¥310억)</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>매출은 최대인데 이익률은 떨어짐</b> — 성장의 대부분이 <b>엔 약세</b> 임.
+            환율을 빼면 건설기계 매출 증가는 +3.7%뿐이고,
+            관세 ¥210억과 철강 원가 상승이 마진을 눌렀음</li>
+        <li><b>광산장비 수요는 −12%</b> — 인도네시아 석탄이 급감했음.
+            연간 광산 수요 전망도 <b>−5~−10%</b> 로 낮췄음.
+            구리(칠레)와 금(아프리카)이 그 자리를 메우는 구도임</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">매출</div><div class="kpi-val">¥1조 431억</div><div class="kpi-sub"><span class="up">+14.7%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">영업이익률</div><div class="kpi-val">14.5%</div><div class="kpi-sub"><span class="dn">−0.9%p</span></div></div>
+    <div class="kpi"><div class="kpi-lab">환율 제외 성장</div><div class="kpi-val">+3.7%</div><div class="kpi-sub">건설기계 부문</div></div>
+    <div class="kpi"><div class="kpi-lab">북미 수요</div><div class="kpi-val">+11%</div><div class="kpi-sub"><span class="up">데이터센터·렌탈</span></div></div>
+    <div class="kpi"><div class="kpi-lab">광산장비 수요</div><div class="kpi-val">−12%</div><div class="kpi-sub"><span class="dn">인도네시아 석탄</span></div></div>
+    <div class="kpi"><div class="kpi-lab">애프터마켓 비중</div><div class="kpi-val">54%</div><div class="kpi-sub">부품 +18.4%</div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — <b>지역이 갈린 분기</b>임. 북미가 데이터센터와 렌탈로 수요 +11%,
+    중남미가 구리, 아프리카가 금으로 끌어올린 반면 <b>인도네시아 석탄과 일본 공공공사</b>가 빠졌음.
+    국내 건설기계 3사에는 북미 노출이 큰 쪽과 인도네시아 노출이 큰 쪽의 방향이 반대라는 뜻임.</div>
+  <p class="note">⚠ <b>연도 라벨이 두 갈래</b>임 — 회사가 말하는 「FY2026 1분기」는 <b>2026년 4~6월</b>이고
+    집계 사이트는 같은 분기를 「Q1 2027」로 적음. 이 리포트는 혼동을 막으려 <b>월 표기</b>로 통일했음.
+    컨센서스 수치는 확보하지 못해 「확인 불가」로 두었음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (2022.3기~2026.3기)</h2>
+<p class="sub">US GAAP 기준. <b>각 회계연도는 3월에 끝남</b> — 「2026.3기」는 2025년 4월~2026년 3월임
+  (고마쓰 표기로는 FY2025).</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">2,000,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">4,000,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">6,000,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022.3기</text><rect x="88.17599999999999" y="168.96135733333335" width="34.016" height="127.03864266666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="163.96135733333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,802,323</text><rect x="126.19199999999998" y="281.30452" width="34.016" height="14.695479999999975" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="276.30452" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">324,165</text><rect x="164.20799999999997" y="285.81437066666666" width="34.016" height="10.185629333333338" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="280.81437066666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">224,683</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023.3기</text><rect x="246.57600000000002" y="135.36246666666668" width="34.016" height="160.63753333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="130.36246666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,543,475</text><rect x="284.59200000000004" y="273.33732266666664" width="34.016" height="22.662677333333363" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="268.33732266666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">499,912</text><rect x="322.608" y="281.21621066666665" width="34.016" height="14.783789333333345" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="276.21621066666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">326,113</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024.3기</text><rect x="404.976" y="120.781136" width="34.016" height="175.218864" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="115.781136" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,865,122</text><rect x="442.992" y="268.17648533333335" width="34.016" height="27.823514666666654" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="263.17648533333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">613,754</text><rect x="481.008" y="278.1806" width="34.016" height="17.819399999999973" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="273.1806" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">393,075</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025.3기</text><rect x="563.3760000000001" y="109.93409333333332" width="34.016" height="186.06590666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="104.93409333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,104,395</text><rect x="601.392" y="265.9394213333333" width="34.016" height="30.060578666666686" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="260.9394213333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">663,101</text><rect x="639.4080000000001" y="276.08706133333334" width="34.016" height="19.912938666666662" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="271.08706133333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">439,256</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2026.3기</text><rect x="721.7760000000001" y="108.64862133333332" width="34.016" height="187.35137866666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="103.64862133333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,132,751</text><rect x="759.792" y="270.13547466666665" width="34.016" height="25.864525333333347" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="265.13547466666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">570,541</text><rect x="797.8080000000001" y="278.946008" width="34.016" height="17.053991999999994" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="273.946008" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">376,191</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,106.95999999999998 301.6,96.75999999999999 460,83.16 618.4000000000001,77.03999999999999 776.8000000000001,88.60000000000002" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="106.95999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="96.75999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="83.16" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="77.03999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="88.60000000000002" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익(¥백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022.3기</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023.3기</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024.3기</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025.3기</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2026.3기</text><polyline points="66,94.75999999999999 262,86.06 458,74.46000000000001 654,69.23999999999998 850,79.10000000000002" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="94.75999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="86.06" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="74.46000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="69.23999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="79.10000000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,188.72 262,174.22 458,163.78 654,162.04000000000002 850,175.95999999999998" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="188.72" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="174.22" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="163.78" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="162.04000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="175.95999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>2022.3기</th><th>2023.3기</th><th>2024.3기</th><th>2025.3기</th><th>2026.3기</th></tr></thead>
+<tbody>
+<tr><td>매출 (¥백만)</td><td>2,802,323</td><td>3,543,475</td><td>3,865,122</td><td>4,104,395</td><td>4,132,751</td></tr>
+<tr><td>매출총이익 (¥백만)</td><td>779,576</td><td>1,039,026</td><td>1,210,208</td><td>1,322,383</td><td>1,259,854</td></tr>
+<tr><td>영업이익 (¥백만)</td><td>324,165</td><td>499,912</td><td>613,754</td><td>663,101</td><td>570,541</td></tr>
+<tr><td>순이익 (¥백만)</td><td>224,683</td><td>326,113</td><td>393,075</td><td>439,256</td><td>376,191</td></tr>
+<tr><td>매출총이익률 (%)</td><td>27.8</td><td>29.3</td><td>31.3</td><td>32.2</td><td>30.5</td></tr>
+<tr><td>영업이익률 (%)</td><td>11.6</td><td>14.1</td><td>15.9</td><td>16.2</td><td>13.8</td></tr>
+<tr><td>EPS (¥)</td><td>237.92</td><td>345.18</td><td>415.93</td><td>473.42</td><td>413.90</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>2025.3기가 정점</b> 이었음 — 영업이익 ¥6,631억, 영업이익률 16.2%.
+  2026.3기에 매출은 거의 그대로인데 <b>영업이익이 14% 줄었고</b> 마진이 2.4%p 빠졌음.
+  이번 FY2026 가이던스도 <b>영업이익 감소</b> 를 담고 있어 <b>2년 연속 이익 감소</b> 구간임.</div>
+<p class="note"><b>출처</b>: 회사 IR 재무제표 및 stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 부문·지역별 실적</h2>
+<p class="sub">고마쓰의 분기는 <b>3월 마감 분기(4분기)에 매출이 몰림</b>. 전분기가 아니라 전년 동기와 비교해야 함.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">1,000,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">2,000,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.6월</text><rect x="88.17599999999999" y="172.304736" width="34.016" height="123.69526400000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="167.304736" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">909,524</text><rect x="126.19199999999998" y="276.90682400000003" width="34.016" height="19.09317599999997" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="271.90682400000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">140,391</text><rect x="164.20799999999997" y="283.597616" width="34.016" height="12.402383999999984" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="278.597616" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">91,194</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.9월</text><rect x="246.57600000000002" y="162.439432" width="34.016" height="133.560568" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="157.439432" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">982,063</text><rect x="284.59200000000004" y="277.41288" width="34.016" height="18.587120000000027" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="272.41288" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">136,670</text><rect x="322.608" y="284.523096" width="34.016" height="11.47690399999999" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="279.523096" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">84,389</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.12월</text><rect x="404.976" y="156.75000799999998" width="34.016" height="139.24999200000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="151.75000799999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,023,897</text><rect x="442.992" y="276.694256" width="34.016" height="19.305744000000004" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="271.694256" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">141,954</text><rect x="481.008" y="283.185264" width="34.016" height="12.814735999999982" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="278.185264" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">94,226</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.3월</text><rect x="563.3760000000001" y="130.451688" width="34.016" height="165.548312" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="125.45168799999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,217,267</text><rect x="601.392" y="275.392464" width="34.016" height="20.607535999999982" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="270.392464" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">151,526</text><rect x="639.4080000000001" y="281.532048" width="34.016" height="14.467952000000025" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="276.532048" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">106,382</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.6월</text><rect x="721.7760000000001" y="154.132552" width="34.016" height="141.867448" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="149.132552" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,043,143</text><rect x="759.792" y="275.388792" width="34.016" height="20.611207999999976" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="270.388792" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">151,553</text><rect x="797.8080000000001" y="282.923192" width="34.016" height="13.076808000000028" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="277.923192" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">96,153</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,73.63999999999996 301.6,83.84 460,87.91999999999999 618.4000000000001,104.24000000000001 776.8000000000001,78.39999999999998" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="73.63999999999996" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="83.84" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="87.91999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="104.24000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="78.39999999999998" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익(¥백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.6월</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.9월</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.12월</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.3월</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.6월</text><polyline points="66,66.33999999999997 262,75.03999999999999 458,78.52000000000001 654,92.44 850,70.39999999999998" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="66.33999999999997" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="75.03999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="78.52000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="92.44" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="70.39999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,166.68 262,175.38 458,175.38 654,184.07999999999998 850,171.9" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="166.68" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="175.38" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="175.38" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="184.07999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="171.9" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.6월기</th><th>25.9월기</th><th>25.12월기</th><th>26.3월기</th><th>26.6월기</th></tr></thead>
+<tbody>
+<tr><td>매출 (¥백만)</td><td>909,524</td><td>982,063</td><td>1,023,897</td><td>1,217,267</td><td class="hl"><b>1,043,143</b></td></tr>
+<tr><td>매출총이익 (¥백만)</td><td>297,510</td><td>306,212</td><td>313,008</td><td>343,124</td><td class="hl"><b>334,129</b></td></tr>
+<tr><td>영업이익 (¥백만)</td><td>140,391</td><td>136,670</td><td>141,954</td><td>151,526</td><td class="hl"><b>151,553</b></td></tr>
+<tr><td>순이익 (¥백만)</td><td>91,194</td><td>84,389</td><td>94,226</td><td>106,382</td><td class="hl"><b>96,153</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>32.7</td><td>31.2</td><td>30.6</td><td>28.2</td><td class="hl"><b>32.0</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>15.4</td><td>13.9</td><td>13.9</td><td>12.4</td><td class="hl"><b>14.5</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 직전 26.3월기의 매출총이익률 28.2%가 5개 분기 최저였고
+  이번에 <b>32.0%로 되돌렸음</b>. 다만 전년 동기 32.7%에는 못 미침.
+  영업이익은 <b>전분기와 사실상 같은 ¥1,515억</b> 인데 매출이 ¥1,741억 적은 분기에 같은 이익을 냈으므로
+  <b>계절성을 감안하면 질이 나쁘지 않음</b>.</div>
+
+<h3>부문별 실적 (26.6월기)</h3>
+<div class="chart" id="ch-seg" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="198" y2="198" stroke="#252d3a" stroke-width="1"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">9,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">12,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥억</text><text x="196" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">건설·광산·유틸리티</text><rect x="152" y="69.066" width="42" height="186.934" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="173" y="64.066" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,669</text><rect x="198" y="230.84733333333332" width="42" height="25.152666666666676" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="219" y="225.84733333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,301</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">리테일 파이낸스</text><rect x="416" y="249.678" width="42" height="6.322000000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="244.678" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">327</text><rect x="462" y="254.144" width="42" height="1.8559999999999945" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="249.144" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">96</text><text x="724" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">산업기계 및 기타</text><rect x="680" y="245.77266666666668" width="42" height="10.22733333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="701" y="240.77266666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">529</text><rect x="726" y="254.26" width="42" height="1.740000000000009" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="747" y="249.26" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">90</text></svg></div><div class="legend" id="lg-seg" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>분기 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>부문이익</label></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>매출 (¥억)</th><th>부문이익 (¥억)</th><th>이익률</th><th>전년 대비</th></tr></thead>
+<tbody>
+<tr class="hl"><td>건설·광산·유틸리티 장비</td><td>9,669</td><td>1,301</td><td>13.5% (<span class="dn">−1.0%p</span>)</td>
+  <td class="up">매출 +14.4% · 이익 +6.4%</td></tr>
+<tr><td>리테일 파이낸스</td><td>327</td><td>96</td><td>—</td><td class="up">매출 +7.4% · 이익 +2.8%</td></tr>
+<tr class="hl"><td>산업기계 및 기타</td><td>529</td><td>90</td><td>17.0% (<span class="up">+0.4%p</span>)</td>
+  <td class="up">매출 +21.7% · 이익 +25.1%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>산업기계가 이익률에서 본업을 앞질렀음</b>(17.0% 대 13.5%).
+  자동차용 대형 프레스와 <b>반도체용 엑시머 레이저 정비</b> 매출이 늘어난 결과임.
+  본업인 건설기계는 매출이 14% 늘고도 이익률이 1%p 빠졌는데
+  <b>관세와 철강 원가, 제품 믹스</b> 가 원인임.</div>
+
+<h3>건설기계 지역·기종별 (26.6월기)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>구분</th><th>매출 (¥억)</th><th>전년 대비</th><th class="rel">지역별 내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>광산장비</td><td>4,624</td><td class="up">+13.8% (환율 제외 <b>+2.0%</b>)</td>
+  <td class="rel">아시아에서 <b>인도네시아 석탄 부진</b>으로 크게 감소.
+    중남미는 <b>구리</b> 수요로 급증했고 북미 <b>오일샌드</b> 도 증가해 전체로는 플러스</td></tr>
+<tr class="hl"><td>건설장비</td><td>5,026</td><td class="up">+15.3% (환율 제외 <b>+5.3%</b>)</td>
+  <td class="rel">일본은 <b>공공공사 감소</b>, 중동은 역내 정세로 감소.
+    북미의 <b>데이터센터 등 비주거와 렌탈</b>이 견조했고 중남미는 <b>공공투자</b>가 이끌어 전체 증가</td></tr>
+<tr><td>부품</td><td>2,865</td><td class="up">+18.4%</td>
+  <td class="rel">서비스를 포함한 애프터마켓이 전체 매출의 <b>54%</b>.
+    환율 제외 애프터마켓 성장은 <b>+5%</b> 임</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ <b>환율 제외 수치를 함께 봐야 함</b> — 엔 약세(1분기 평균 158.5엔/달러, 전년 대비 대폭 약세)가
+  보고 매출을 크게 부풀렸음. 건설기계 부문 전체 매출은 +14.6%이나 <b>환율 제외로는 +3.7%</b> 임.</p>
+
+<h3>주요 시장 수요 (26.6월기, 회사 잠정 추정)</h3>
+<div class="chart" id="ch-demand" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#252d3a" stroke-width="1"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-20</text><line x1="64" x2="856" y1="198" y2="198" stroke="#252d3a" stroke-width="1"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">-10</text><line x1="64" x2="856" y1="140" y2="140" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="130" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">7대 시장</text><rect x="109" y="70.39999999999998" width="42" height="69.60000000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="65.39999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">북미</text><rect x="241" y="76.19999999999999" width="42" height="63.80000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="71.19999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11</text><text x="394" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">유럽</text><rect x="373" y="116.80000000000001" width="42" height="23.19999999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="111.80000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4.0</text><text x="526" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">아시아</text><rect x="505" y="116.80000000000001" width="42" height="23.19999999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="111.80000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4.0</text><text x="658" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">일본</text><rect x="637" y="140" width="42" height="63.80000000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="216.8" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-11</text><text x="790" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">광산장비</text><rect x="769" y="140" width="42" height="69.6" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="222.6" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-12</text></svg></div><div class="legend" id="lg-demand" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>26.6월기 수요 증감률</label></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>시장</th><th>1분기 수요</th><th>연간 전망</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>7대 시장 합계</td><td class="up">+12%</td><td>0~+5% <span class="badge b-blue">상향</span></td>
+  <td class="rel">아프리카(금)와 중남미(구리·공공투자)가 이끌었음.
+    <b>중동과 인접국 수요가 4월 전망을 웃돌고</b> 있어 연간 전망을 올렸음</td></tr>
+<tr class="hl"><td>북미</td><td class="up">+11%</td><td>0~+5% <span class="badge b-blue">상향</span></td>
+  <td class="rel"><b>데이터센터 등 비주거와 렌탈</b>이 견조. 앞으로도 이 둘이 수요를 이끌 것으로 봄</td></tr>
+<tr><td>유럽</td><td class="up">+4%</td><td>변경 없음</td>
+  <td class="rel">6월 <b>유럽중앙은행 금리 인상</b>의 건설기계 수요 영향을 지켜보는 중</td></tr>
+<tr><td>아시아</td><td class="up">+4%</td><td>0~−5% <span class="badge b-red">하향</span></td>
+  <td class="rel">인도네시아 석탄은 계속 부진하나 <b>식량단지 등 농업</b> 수요가 성장.
+    인도는 공공공사와 경제성장으로 견조</td></tr>
+<tr><td>일본</td><td class="dn">−11%</td><td>변경 없음</td>
+  <td class="rel"><b>공공공사 건수가 계속 전년을 밑돎</b></td></tr>
+<tr class="hl"><td>광산장비 (대수)</td><td class="dn">−12%</td><td>−5~−10% <span class="badge b-blue">상향</span></td>
+  <td class="rel">인도네시아 석탄 관련 기계가 급감. 다만 칠레 구리와 아프리카 금이 견조해
+    <b>전체 수요는 당초 전망을 웃돌 것</b>으로 봄</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 발표 설명회</h2>
+<p class="sub">2026-07-29 · 4.1 준비발언 핵심 · 4.2 질의응답 전 문항. 원문은 부록 참조.</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">1분기 매출 사상 최대 · 다만 성장의 대부분이 환율</div>
+  매출 <b>¥1조 431억</b>(+14.7%)으로 1분기 사상 최대이며 영업이익 <b>¥1,516억</b>(+8.0%),
+  순이익 <b>¥962억</b>(+5.4%)임. 다만 영업이익률은 <b>14.5%로 0.9%p 떨어졌음</b>.
+  건설기계 부문 매출은 +14.6%이나 <b>환율을 빼면 +3.7%</b> 에 그침.
+  1분기 평균 환율은 달러 <b>158.5엔</b>, 유로 184.6엔, 호주달러 112.6엔임.
+</div>
+<div class="comment">
+  <div class="h">관세 — 비용 ¥210억, 환급 ¥90억, 순 −¥117억</div>
+  1분기 관세 영향은 환급을 포함해 <b>−¥117억</b> 이며 제조원가에 들어 있음.
+  관세 비용 자체는 약 <b>¥210억</b> 이고 <b>¥90억 남짓의 환급</b> 이 이미 손익에 반영됐음.
+  연간 환급 계획 <b>¥300억</b> 은 그대로이며 <b>예상보다 빠르게</b> 진행되고 있음.
+</div>
+<div class="comment">
+  <div class="h">연간 가이던스 상향 — 중동 영향이 예상보다 작았음</div>
+  4월 28일 전망을 올렸음. 중동 정세 가정과 미국 관세율을 고쳤고 최신 시장 전망을 반영했음.
+  <b>호르무즈 해협 봉쇄</b> 의 영향은 대체 항로로 대응해 일부 현지 사업의 지연이 있으나 인도는 계속되며
+  매출 영향이 당초보다 작을 것으로 봄. 중동 관련 매출 감소를 ¥463억, 비용 증가를 +¥232억으로 고쳤음.
+  다만 <b>일본발 해상운임 상승과 항로 변경 부대비용</b> 은 당초 전망에 없던 것이라 비용 증가가 예상을 넘음.
+</div>
+<div class="comment">
+  <div class="h">관세율 — 철강·알루미늄 25%→15%, 대신 301조 추가</div>
+  철강·알루미늄 관세율을 <b>25%에서 15%로</b> 고쳤고 7월 발효된 <b>301조 추가 관세</b> 를 반영했음.
+  그 결과 미국 관세에 따른 비용 증가를 <b>+¥258억</b>으로 고쳤음.
+  4월에는 232조가 만료된 뒤를 알 수 없어 10%를 가정했는데 <b>301조로 대체되며 15%</b>가 됐음.
+</div>
+<div class="comment">
+  <div class="h">재무구조와 배당</div>
+  총자산 <b>¥6조 7,826억</b>(+¥3,586억), 재고 <b>¥1조 7,152억</b>(+¥1,133억, 엔 약세 영향 포함).
+  자기자본비율 <b>51.8%</b>(−2.9%p), 순부채비율 0.3배임.
+  1분기 잉여현금흐름은 <b>−¥16억</b>이고 연간으로는 <b>+¥2,600억</b> 유입을 전망함.
+  주당배당 <b>¥190</b>(4월 전망 유지), 배당성향 48.6%, 자기자본이익률 10.1%를 전망함.
+</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">애널리스트·기자 5명 · 13문항. 문항을 고르지 않고 전부 실음. 원문은 부록 참조.</p>
+
+<h3>Kentaro Maekawa — Nomura Securities</h3>
+<div class="qa"><div class="q">Q1. 수요 전망과 연간 물량 기대를 올렸음. 최근 3개월에 무엇이 달라졌는지.
+  중동 위험이 현실화되지 않은 것인지, 아니면 다른 지역의 기저 수요가 좋아진 것인지.</div>
+<div class="a">(Hishinuma) 중동 영향이 말씀대로 <b>그리 크지 않았고</b> 그것을 반영했음.
+  지역으로는 <b>북미</b> 가 데이터센터 수요로 견조했고 렌탈 수요도 활발했음.
+  1분기만 놓고 북미 수요는 <b>10%를 넘게</b> 늘었음. 일본처럼 크게 빠진 곳도 있었으나
+  대체로 <b>플러스로 움직인 지역이 많았음</b>. 아시아는 중동 영향을 예상했는데
+  필리핀과 말레이시아 등 <b>연료·유가에 영향받은 지역</b>이 있었으나 상쇄 요인이 있었음.
+  광산 사업은 수요만으로 설명하기 어려움 — <b>인도 시점</b>에 따라 매출이 달라지기 때문임.
+  구리는 계속 강하고, 매출에서 실제로 긍정적이었던 것은 <b>아프리카의 금</b> 이었음.</div></div>
+<div class="qa"><div class="q">Q2. 1분기 북미가 강했는데 연간 성장률은 더 작음. 아시아는 <b>수요는 올리고 매출은 내렸는데</b>
+  수요와 매출을 보는 시각에 차이가 있는지.</div>
+<div class="a">(Hishinuma) 북미는 2022년 1분기를 기준(100)으로 놓고 보면 2026년이 <b>103</b> 수준임.
+  2024·2025년이 꽤 낮았기 때문에 <b>비율로는 높게 보이는</b> 면이 있음.
+  다만 사업이 활발한 것은 사실이라 긍정적으로 전망함.
+  아시아는 <b>인도네시아가 매출의 큰 부분</b>을 차지하는데 석탄 수요가 계속 부진해
+  <b>더 악화</b>될 것으로 보고 전망에 반영했음.</div></div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>「수요는 올리고 매출은 내렸다」</b>는 아시아의 어긋남이 핵심임.
+  대수 기준 수요는 농업·인도가 받쳐 주지만 <b>매출은 인도네시아 광산에 쏠려</b> 있어
+  둘이 반대로 움직임. 국내 업체도 인도네시아 노출이 큰 곳은 같은 어긋남을 겪음.</div>
+<div class="qa"><div class="q">Q3. 관세 환급 <b>¥300억</b> 이 1분기에 다 반영된 것인지.
+  철강·알루미늄이 25%에서 15%로 낮아진 것은 <b>내년</b> 에 플러스로 작용하는지.</div>
+<div class="a">(Hosotani) 4월 시점에 환급 <b>¥300억</b> 을 보고 있었고 순조롭게 진행 중임.
+  실제로 미국에서 받은 환급 전액이 손익에 잡히지는 않으며, 1분기에 <b>¥100억에 가까운</b> 금액이
+  이미 환급돼 손익에 직접 반영됐음.
+  철강·알루미늄 관세는 특히 일본에 대해 <b>25%에서 15%로</b> 낮아졌고 그 이익을 가이던스에 넣었음.
+  반대로 4월 시점의 232조 10% 가정이 <b>301조 15%로 대체</b>돼 관세 비용이 늘었음. 영향은 크지 않음.
+  내년으로 얼마가 넘어가는지는 지금 명확히 안내할 수 없음.</div></div>
+
+<h3>Tsubasa Sasaki — UBS Securities</h3>
+<div class="qa"><div class="q">Q4. 판매가격 기여가 4월 계획 <b>¥689억</b> 에서 <b>¥646억</b> 으로 줄었음. 이유는.</div>
+<div class="a">(Hosotani) 4월 대비 약 <b>¥40억</b> 차이임. 일부 지역에서 판매가격을 소폭 조정했음.
+  지역에 따라 <b>환율 변동이 있어 그에 맞춰</b> 가격을 조정했고 그 결과 소폭 내려갔음.</div></div>
+<div class="qa"><div class="q">Q5. 제조원가 쪽에서 관세와 중동 운임 외에 <b>추가로 늘어난 비용</b>이 있는 것으로 보임. 무엇인지.</div>
+<div class="a">(Hosotani) 관세 영향은 전부 포함돼 있음. 그 밖에 4월 대비로는
+  <b>철강 단가가 4월 전망보다 올랐음</b>. 철강 가격 상승으로 <b>수십억 엔 규모</b> 의 증가가 있음.
+  (사사키: 어느 지역인지) <b>한 나라가 아니라 여러 지역</b> 이라 특정해 답하기 어려움.
+  상황을 보며 필요에 따라 가격을 조정하고 있음.</div></div>
+<div class="interp"><span class="tag">🔎 의견</span> <b>철강 단가가 4월 전망을 웃돌았다</b>는 것은
+  건설기계 원가의 역풍인 동시에 <b>철강사에는 순풍</b> 이라는 뜻임.
+  같은 사실이 밸류체인의 위아래에 반대로 작용함.</div>
+<div class="qa"><div class="q">Q6. 광산 매출 전망에서 아시아가 4월 −¥150억에서 <b>−¥360억</b> 으로 나빠졌음.
+  반면 호주와 중남미는 상향인데 배경은.</div>
+<div class="a">(Hishinuma) 인도네시아는 수요 부진이 이어지고 <b>비용이 여전히 높음</b>.
+  바이오디젤 의무혼합이 <b>9월부터 50%</b> 로 시작되는 것도 영향으로 봄.
+  <b>가동 중단율</b> 을 늘 보는데 3월에 18% 안팎이었던 것이 4·5월 <b>20%</b>, 6월 <b>19%</b> 로 나쁨.
+  이 정도면 신규 기계 도입으로 이어지지 않아 <b>보수적으로</b> 잡았음.
+  다른 지역은 구리와 금이 4월보다 나아지고 있음. 광물 가격이 견조하고
+  자원기업의 설비투자가 <b>2025·2026·2027년 모두 줄지 않고</b> 있음.
+  이번 회계연도 안에 <b>인도할 수 있는 기계가 4월 전망보다 늘었고</b>
+  금·구리, 지역으로는 호주와 중남미를 상향했음.
+  (사사키: 호주는 석탄인지) 그렇다고 답했고 <b>제철용 석탄</b> 이며 발전용이 아니라고 정정했음.</div></div>
+
+<h3>Shinji Tanioka — SMBC Nikko Securities</h3>
+<div class="qa"><div class="q">Q7. 광산장비 상향에 얼마나 강도를 반영했는지. 1분기만 보면 중남미가 환율 제외 +24%인데
+  연간은 +6%뿐이고 북미도 1분기 +10%인데 연간은 보합임. <b>지나치게 보수적</b>이지 않은지.</div>
+<div class="a">(Hishinuma) 원래 <b>1분기에는 수정하지 않는 것이 관례</b> 인데 1분기가 워낙 강해 이번에 반영했음.
+  현재 광산의 <b>수주 이행률이 70~80%</b> 수준이며 그것이 지금 전망의 근거임.
+  덧붙이면 <b>이번 회계연도 안에 인도 가능한 물량</b>을 반영했을 뿐이고
+  제시한 수준을 넘어설 수 있는 시점은 아직 아님.</div></div>
+<div class="qa"><div class="q">Q8. 관세를 가격에 전가하는지. 환급을 받으면 고객이 <b>가격 인하를 요구</b>하지 않는지.
+  환급을 어떻게 쓸지 방침이 정해졌는지.</div>
+<div class="a">(Hosotani) 관세 비용을 판매가격에 전가하는 관행은 쓰지 않음.
+  가격 개선은 <b>통상의 가격 인상</b> 을 통해 함. 지금까지도 관세는 가격 인상과 무관했고
+  이 방침은 그대로임. 환급은 1분기에 빠르게 진행됐고 연간 <b>¥300억</b> 을 예상함.
+  이는 <b>고객 가격 전략과 무관</b>하며 <b>원가와 재고로 되돌려</b> 배분함.</div></div>
+
+<h3>Otake — Nikkei</h3>
+<div class="qa"><div class="q">Q9. 일부 지역에서 가격을 조정했다고 했음. 경쟁사의 가격 인상에 대한 인식과
+  앞으로 가격을 올리는 것에 대한 생각에 변화가 있는지.</div>
+<div class="a">(Hosotani) 가격은 여러 요인으로 정해짐 — 시장별 상황, 원자재 원가, 물가와 수요를 봄.
+  <b>경쟁도 물론 참고</b> 하지만 전체를 종합해 정함. 이 방침은 그대로임.
+  관세는 앞서 말한 대로 <b>판매가격에 전가하지 않음</b>.</div></div>
+<div class="qa"><div class="q">Q10. 지금 가격을 올리기가 <b>쉬워졌는지 어려워졌는지</b>.</div>
+<div class="a">(Hosotani) 환경을 말하기보다, 저희 생각은 <b>가격은 고객에게 드리는 가치를 반영해야 한다</b>는 것임.
+  제품과 서비스의 가치가 오르면 그에 맞춰 가격을 올림. 환경이 쉬워졌는지가 아니라
+  <b>저희 제품과 서비스의 가치가 오르고 있는지</b> 가 가격 인상의 방아쇠임.</div></div>
+
+<h3>Takeru Adachi — Goldman Sachs</h3>
+<div class="qa"><div class="q">Q11. 1분기 <b>물량·제품 믹스</b>의 내역과 제조원가 안에서 관세·환급·중동의 구분을 알려 달라.</div>
+<div class="a">(Hosotani) 물량·제품 믹스는 전년 대비 <b>−¥49억</b> 인데 그 안에서
+  <b>물량은 +¥50억</b> 의 플러스임. 반대로 <b>−¥100억</b> 항목이 있는데
+  <b>중동 해상운임 원가 증가</b> 가 4월 가정보다 커진 것이 먼저임.
+  나머지는 <b>지역 믹스</b> 로 아시아 사업이 줄어 마이너스가 커졌음.
+  제조원가 <b>¥188억</b> 증가의 내역은, 관세 비용 자체가 약 <b>¥210억</b> 이고
+  환급이 1분기에 <b>¥90억 남짓</b> 반영돼 순 <b>¥100억 남짓</b> 임.
+  중동 정세에 따른 유가 상승 영향은 1분기 3개월로는 크지 않아 <b>수십억 엔</b> 수준이었음.</div></div>
+<div class="qa"><div class="q">Q12. 수주÷출하 비율에 관해 고마쓰 본체와 <b>고마쓰 독일</b> 의 상황은.</div>
+<div class="a">(Hishinuma) 수주÷출하는 분자·분모 모두 <b>6개월 평균</b> 이라 출하가 나가면 내려가 추적이 어려움.
+  본체는 <b>인도네시아가 수요와 수주 모두 부진</b> 한데 출하는 진행되고 있어 이런 결과가 나옴.
+  이바라키에서 만드는 <b>중형 덤프트럭</b> 이 늘면 숫자가 좋아짐.
+  독일은 반대로 금액은 높은데 대수 기준으로 보면 수주가 아주 잘 쌓이고 있고
+  수주잔고가 이례적인 수준 임. 다만 출하가 나가면 숫자가 이렇게 보임.
+  <b>관리하고 설명하기 어려운 지표</b> 임.</div></div>
+<div class="qa"><div class="q">Q13. 중형 덤프트럭이 늘어나는 것은 미국인지 호주인지.</div>
+<div class="a">(Hishinuma) 사실은 <b>아프리카</b> 에서 증가가 보이고 있음.
+  그런 목적지로 늘어나면 수주÷출하 숫자가 이런 모습이 됨.</div></div>
+
+<p class="note">발언 수치는 회사 결산 설명자료로 교차검증했음. 확보하지 못한 항목(컨센서스 등)은 지어내지 않고 「확인 불가」로 표기함.
+  ④ 는 압축해 다시 쓴 글이라 음/함 문체를 쓰고, 경영진의 말 그대로는 <b>부록 전문</b>에 존댓말로 실음.
+  ⚠ 부록 원문은 <b>일본어 설명회의 영어 동시통역본</b> 이라 일부 문장이 끊기거나 숫자 단위가 흔들림.
+  숫자는 회사 자료 기준으로 바로잡아 옮겼음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">고마쓰 자료에 국내 기업 이름은 나오지 않음. 다만 국내 건설기계 3사와
+  <b>같은 시장·같은 기종</b>을 두고 겨루므로 지역별 수요 언급이 그대로 대응됨.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>북미 — 우호적</b>: 수요 <b>+11%</b>, 동인은 <b>데이터센터 등 비주거와 렌탈</b> 임.
+  연간 전망도 0~+5%로 올렸음. 북미 매출 비중이 큰 국내 업체에 같은 방향임.</li>
+<li><b>인도네시아 — 부정적</b>: 석탄 수요 부진이 이어지고 가동 중단율이 3월 18%에서
+  4·5월 20%, 6월 19% 로 나빠졌음. 고마쓰는 「이 정도면 신규 기계 도입으로 이어지지 않는다」고
+  못 박았음. 인도네시아 노출이 큰 국내 업체에는 그대로 역풍임.</li>
+<li><b>광산장비 — 석탄에서 구리·금으로 이동</b>: 대수 기준 수요 <b>−12%</b> 이나
+  칠레 구리와 아프리카 금이 견조함. 자원기업 설비투자가 <b>2025~2027년 내내 줄지 않는다</b>고 밝혔음.
+  <b>어떤 광종에 붙어 있느냐</b> 가 실적을 가름.</li>
+<li><b>철강 원가 — 역방향</b>: 고마쓰가 「철강 단가가 4월 전망보다 올라 수십억 엔이 늘었다」고 밝혔음.
+  건설기계에는 원가 역풍이나 <b>철강사에는 수요·가격 확인</b> 임.</li>
+<li><b>반도체 장비 가동률</b>: 산업기계 부문에서 <b>반도체용 엑시머 레이저 정비 매출이 증가</b>했고
+  회사는 <b>「고객의 생산 증가」</b> 를 이유로 들었음. 반도체 팹 가동률이 오르고 있다는 간접 증거임.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>두산밥캣</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel">북미 <b>소형 장비·렌탈</b> 비중이 가장 큰 국내 업체.
+    고마쓰가 짚은 <b>비주거(데이터센터)와 렌탈 견조</b>가 같은 시장·같은 채널임</td>
+  <td>경쟁사 실적 대응 · 이번 발표에 업체명 언급 없음</td></tr>
+<tr class="hl"><td>HD현대건설기계</td><td><span class="badge b-gray">양면</span></td>
+  <td class="rel">신흥시장 비중이 커 <b>인도네시아 석탄 부진</b>은 역풍.
+    반면 <b>인도</b> 는 고마쓰도 「공공공사와 경제성장으로 견조」라 밝혀 우호적임</td>
+  <td>경쟁사 실적 대응 · 지역 믹스에 따라 갈림</td></tr>
+<tr><td>HD현대인프라코어</td><td><span class="badge b-gray">중립~수혜</span></td>
+  <td class="rel">중대형 굴착기·엔진. 북미 비주거는 우호적이나
+    <b>광산장비 수요 −12%</b> 와 <b>일본 공공공사 −11%</b> 는 업황의 부담 신호임</td>
+  <td>경쟁사 실적 대응</td></tr>
+<tr><td>진성티이씨 · 대창단조</td><td><span class="badge b-gray">중립~수혜</span></td>
+  <td class="rel">언더캐리지·트랙링크 등 건설기계 부품.
+    글로벌 완성차급 발주에 연동되나 <b>고마쓰향 납품 여부는 확인하지 못했음</b></td>
+  <td>밸류체인 추정 · 직접 관계 미확인</td></tr>
+<tr><td>현대제철 · 포스코</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel">고마쓰가 <b>철강 단가 상승</b>을 원가 역풍으로 명시했음.
+    수요처가 값을 더 치르고 있다는 확인임</td>
+  <td>발언에 근거 · 국내 업체명 언급 없음</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ 고마쓰 자료에 직접 명시된 국내 기업은 없음. 전부 <b>같은 시장에서 겨루는 경쟁사</b>라는
+  구조에 근거한 대응 해석이며, 각 기업의 실제 지역별 매출 비중은 개별 사업보고서로 따로 확인해야 함.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>북미 소형·중형 건설장비</td><td>A. 전방 설비투자</td><td>●●●</td>
+  <td class="rel">북미 수요 +11%, 데이터센터 비주거와 렌탈이 동인.
+    연간 전망도 상향. 국내 북미 노출 업체에 직접 대응</td></tr>
+<tr><td>신흥시장 광산장비</td><td>D. 전방 가동률 하락</td><td>●●</td>
+  <td class="rel">⚠ <b>역방향</b>. 인도네시아 가동 중단율 19~20%,
+    <b>신규 도입으로 이어지지 않는 수준</b>이라고 회사가 명시</td></tr>
+<tr><td>건설기계용 철강</td><td>B. 원자재 가격 전가</td><td>●●</td>
+  <td class="rel">철강 단가가 4월 전망을 웃돌아 수십억 엔의 원가 증가.
+    수요처가 값을 치르고 있다는 확인</td></tr>
+<tr><td>반도체 팹 소모·정비</td><td>C. 가동률 회복</td><td>●</td>
+  <td class="rel">엑시머 레이저 정비 매출 증가, 이유는 <b>고객의 생산 증가</b>.
+    다만 고마쓰의 부수 사업이라 신호 강도는 약함</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">건설기계: A. 전방 설비투자·생산율 / B. 원자재 가격 전가 / C. 가동률 회복 /
+  D. 전방 가동률 하락(역방향). 시차: 건설장비 발주는 착공에 1~2분기 후행하고,
+  광산장비는 자원기업 설비투자 결정에 2~4분기 후행함.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">4월 28일 전망을 <b>전 항목 상향</b>했음. 다만 상향 뒤에도 <b>영업이익과 순이익은 전년 대비 감소</b> 임.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥억</text><text x="196" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">매출</text><rect x="152" y="96.77066666666667" width="42" height="159.22933333333333" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="173" y="91.77066666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">41,180</text><rect x="198" y="89.656" width="42" height="166.344" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="219" y="84.656" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,020</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">영업이익</text><rect x="416" y="236.35733333333334" width="42" height="19.642666666666656" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="231.35733333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,080</text><rect x="462" y="234.54" width="42" height="21.460000000000008" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="229.54" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,550</text><text x="724" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">순이익</text><rect x="680" y="243.704" width="42" height="12.295999999999992" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="701" y="238.704" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,180</text><rect x="726" y="242.50533333333334" width="42" height="13.49466666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="747" y="237.50533333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,490</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>4월 전망</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(138, 180, 255);"></span>7월 수정</label></div>
+<p class="cap">막대 = FY2026(2027.3기) 연간 가이던스의 4월 전망과 7월 수정 전망(¥억).</p>
+
+<h3>FY2026(2027.3기) 연간 가이던스</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>항목</th><th>7월 수정</th><th>4월 전망</th><th>수정폭</th><th>전년 대비</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td><b>¥4조 3,020억</b></td><td>¥4조 1,180억</td><td class="up">+¥1,840억</td><td class="up">+4.1%</td></tr>
+<tr class="hl"><td>영업이익</td><td><b>¥5,550억</b></td><td>¥5,080억</td><td class="up">+¥470억</td><td class="dn">−2.2%</td></tr>
+<tr class="hl"><td>순이익</td><td><b>¥3,490억</b></td><td>¥3,180억</td><td class="up">+¥310억</td><td class="dn">−7.3%</td></tr>
+<tr><td>주당배당</td><td>¥190</td><td>¥190</td><td>변경 없음</td><td>배당성향 48.6%</td></tr>
+<tr><td>자기자본이익률</td><td>10.1%</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>잉여현금흐름</td><td>+¥2,600억</td><td>—</td><td>—</td><td>1분기 −¥16억</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">환율 전제: 2분기부터 달러 <b>150엔</b>, 유로 174엔, 호주달러 106엔으로 4월 전망과 같음.
+  연간 평균은 달러 152.1엔, 유로 176.6엔, 호주달러 107.6엔임.
+  ⚠ 회사는 영업이익 전년 대비 <b>−2.2%</b> 로 표기했으나 집계 기준 전년 영업이익(¥5,705억)으로 계산하면
+  <b>−2.7%</b> 임. 회사 자체 기준의 전년 수치가 조금 다른 것으로 보이며 <b>양쪽을 그대로 적어 둠</b>.</p>
+
+<h3>중동·관세 영향의 수정</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>수정 후</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr><td>중동 관련 매출 감소</td><td>−¥463억</td>
+  <td class="rel">호르무즈 해협 봉쇄에 <b>대체 항로</b>로 대응. 일부 현지 사업 지연은 있으나
+    인도는 계속돼 매출 영향이 당초보다 <b>작을 것</b>으로 봄</td></tr>
+<tr><td>중동 관련 비용 증가</td><td>+¥232억</td>
+  <td class="rel">석유계 자재 조달원가는 당초 가정과 큰 변화 없음. 다만
+    <b>일본발 해상운임 상승과 항로 변경 부대비용</b>은 당초 전망에 없어 비용 증가가 예상을 넘음</td></tr>
+<tr class="hl"><td>미국 관세 비용 증가</td><td>+¥258억</td>
+  <td class="rel">철강·알루미늄 <b>25%→15%</b> 인하 반영. 다만 7월 발효된 <b>301조 추가 관세</b>가
+    4월에 가정한 232조 10%를 <b>15%로 대체</b>해 비용이 늘었음</td></tr>
+<tr><td>관세 환급</td><td>¥300억 (연간)</td>
+  <td class="rel">1분기에 <b>¥90억 남짓</b>이 이미 손익에 반영됐고 <b>예상보다 빠르게</b> 진행 중.
+    가격 전략과 무관하게 <b>원가와 재고로 되돌림</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>부문별 연간 전망</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>매출</th><th>부문이익</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr><td>건설·광산·유틸리티 장비</td><td>¥3조 9,700억 (<span class="up">+4.3%</span>)</td>
+  <td>¥4,810억 (<span class="dn">−2.1%</span>)</td>
+  <td class="rel">이익률 <b>12.1%</b>(−0.8%p). 엔 약세·물량·가격의 플러스를
+    <b>관세와 조달원가 상승</b>이 넘어섬</td></tr>
+<tr><td>리테일 파이낸스</td><td>¥1,285억 (<span class="up">+1.9%</span>)</td>
+  <td>¥365억 (−0.2%)</td>
+  <td class="rel">신규 계약 +¥633억. 자산은 늘지만 <b>비용 증가</b>로 이익은 전년 수준</td></tr>
+<tr class="hl"><td>산업기계 및 기타</td><td>¥2,520억 (<span class="up">+5.5%</span>)</td>
+  <td>¥415억 (<span class="up">+9.4%</span>)</td>
+  <td class="rel">이익률 <b>16.5%</b>(+0.6%p). 자동차용 대형 프레스는 줄지만
+    <b>반도체 쪽이 고객 생산 증가로 늘어남</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — <b>올렸어도 여전히 감익</b> 임. 매출은 사상 최대를 향하는데
+  영업이익은 −2.2%, 순이익은 −7.3%로 <b>2년 연속 감소</b> 구간임.
+  성장의 상당 부분이 <b>엔 약세</b>이고 그 아래에서 <b>관세 ¥258억과 철강 원가</b>가 마진을 갉고 있음.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>인도네시아 가동 중단율</b> — 3월 18%에서 6월 19%로 나빠졌음.
+  <b>9월부터 바이오디젤 의무혼합 50%</b>가 시작되는 것도 부담임.
+  이 수치가 내려오기 전에는 신규 기계 발주가 살아나지 않음.</li>
+<li><b>광산 수주 이행률 70~80%</b> — 회사가 <b>「제시한 수준을 넘어설 시점은 아직 아니다」</b>라고 밝혔음.
+  이 비율이 오르면 추가 상향의 근거가 됨.</li>
+<li><b>관세 환급의 잔여 ¥200억</b> — 1분기에 ¥90억 남짓이 반영됐음. 2·3분기에 나머지가 실림.
+  다만 내년으로 얼마가 넘어가는지는 회사도 안내하지 못했음.</li>
+<li><b>철강 단가</b> — 4월 전망을 이미 웃돌았음. 추가 상승은 마진의 직접 역풍임.</li>
+<li><b>유럽중앙은행 6월 금리 인상</b> — 유럽 건설기계 수요에 미치는 영향을 회사가 지켜보는 중임.</li>
+<li><b>고마쓰 독일 수주잔고</b> — <b>「이례적인 수준」</b> 이라고 밝혔음. 유럽 대형 장비의 선행 신호임.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차</b>: 고마쓰 2026년도 1분기 결산 설명자료 —
+  <a href="https://www.komatsu.jp/ja/ir" target="_blank" rel="noopener">komatsu.jp/ja/ir</a></li>
+<li><b>실적 설명회</b>: 2026-07-29 1분기 결산 설명회 전문 —
+  <a href="https://stockanalysis.com/quote/tyo/6301/transcripts/" target="_blank" rel="noopener">stockanalysis.com/quote/tyo/6301/transcripts</a>
+  (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① <b>연도 라벨이 두 갈래</b> 임 — 회사의 「FY2026 1분기」와 집계 사이트의 「Q1 2027」이
+  같은 2026년 4~6월임. 이 리포트는 <b>월 표기</b>로 통일했음.
+  ② <b>부록 원문은 일본어 설명회의 영어 동시통역본</b> 이라 일부 문장이 끊기고 숫자 단위가 흔들림
+  (예: 판매가격 기여를 ¥689억과 ¥68.9억으로 오가며 옮김). 숫자는 <b>회사 자료 기준</b>으로 바로잡았고
+  바로잡지 못한 곳은 그대로 두었음.
+  ③ <b>컨센서스 수치를 확보하지 못했음</b> — 시장 예상 대비 상회·하회를 판단하지 않았음.
+  ④ 회사 표기 영업이익 증감률(−2.2%)과 집계 전년치로 계산한 값(−2.7%)이 다름. <b>양쪽을 그대로 적었음</b>.
+  ⑤ <b>고마쓰 자료에 국내 기업 이름은 나오지 않음</b> — ⑤는 경쟁사 구조에 근거한 대응 해석임</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 설명회 트랜스크립트 전문</h2>
+<p class="sub">2026-07-29 1분기 결산 설명회. 한국어 전문과 영문 원문을 나란히 실음.
+  영문 원문은 <b>일본어 설명회의 동시통역본</b> 이라 일부 문장이 끊김.</p>
+<details class="src" open>
+<summary>A. 실적 설명회 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p><b>CFO — 호소타니 히로시 · 준비발언</b><br>
+CFO 호소타니입니다. 먼저 얼마 전 구마모토현에서 발생한 지진에 대해 말씀드리며 피해를 입으신 분들께 위로를 전합니다. 저희 임직원의 안전은 확인했습니다. 시설 가동 등은 현재 확인 작업을 진행하고 있습니다. 하루빨리 회복되기를 기원합니다.</p>
+<p>그럼 2026년 6월 30일로 끝난 3개월, 1분기 실적을 설명드리겠습니다. 4쪽은 2026년도 1분기 요약입니다. 환율은 달러당 <b>158.5엔</b>, 유로당 184.6엔, 호주달러당 112.6엔이었습니다. 전년 동기 대비 엔화가 달러·유로·호주달러 모두에 대해 약세였습니다.</p>
+<p>매출은 전년 대비 <b>14.7% 늘어 ¥1조 431억</b> 이 됐습니다. 영업이익은 <b>8.0% 늘어 ¥1,516억</b> 입니다. 영업이익률은 <b>14.5%</b> 로 전년 대비 <b>0.9%포인트 떨어졌습니다.</b> 순이익은 전년 대비 5.4% 늘어 <b>¥962억</b> 입니다. 매출은 <b>1분기 기준 사상 최대</b> 를 기록했습니다.</p>
+<p>5쪽은 부문별 매출과 이익입니다. <b>건설·광산·유틸리티 장비</b> 매출은 전년 대비 14.4% 늘어 <b>¥9,669억</b> 입니다. 부문이익은 6.4% 늘어 <b>¥1,301억</b> 이고 부문이익률은 1.0%포인트 떨어진 <b>13.5%</b> 입니다. <b>리테일 파이낸스</b> 매출은 7.4% 늘어 ¥327억, 부문이익은 2.8% 늘어 ¥96억입니다. <b>산업기계 및 기타</b> 매출은 21.7% 늘어 ¥529억, 부문이익은 25.1% 늘어 ¥90억입니다. 부문별 변동 요인은 뒤에서 설명드리겠습니다.</p>
+<p>6쪽은 건설·광산·유틸리티 장비 부문의 지역별 매출입니다. 이 부문 매출은 전년 대비 14.6% 늘어 <b>¥9,650억</b> 입니다. <b>환율 영향을 빼면 전년 대비 3.7% 증가</b> 입니다. 지역별 변동은 다음 쪽부터 광산장비와 건설장비로 나눠 설명드리겠습니다.</p>
+<p>7쪽은 광산장비의 지역별 매출입니다. 광산장비 매출은 전년 대비 13.8% 늘어 <b>¥4,624억</b> 이며 <b>환율을 빼면 2.0% 증가</b> 입니다. 아시아에서는 <b>인도네시아의 석탄 수요 부진</b>으로 매출이 크게 줄었습니다. 중남미에서는 <b>구리 광산 수요가 견조</b>해 매출이 크게 늘었고 북미의 <b>오일샌드</b> 향 매출도 늘어 전체로는 증가했습니다.</p>
+<p>8쪽은 건설장비의 지역별 매출입니다. 건설장비 매출은 전년 대비 15.3% 늘어 <b>¥5,026억</b> 이며 <b>환율을 빼면 5.3% 증가</b> 입니다. 일본은 <b>공공공사 감소</b>로, 중동은 역내 정세의 영향으로 매출이 줄었습니다만, 북미에서 <b>데이터센터 등 비주거 수요와 렌탈 수요가 견조</b>했고 중남미에서 <b>공공투자</b>가 이끄는 수요 확대가 있어 전체 매출은 늘었습니다.</p>
+<p>9쪽은 건설·광산·유틸리티 장비 부문의 매출과 부문이익 변동 요인입니다. 매출은 엔 약세의 플러스 효과, 판매 물량 증가, 판매가격 개선에 힘입어 전년 대비 ¥1,220억 늘었습니다. 부문이익은 엔 약세와 물량, 판매가격 개선의 플러스가 <b>제품 믹스 변화와 원가 상승</b> 같은 마이너스를 웃돌아 전년 대비 ¥79억 늘었습니다. 부문이익률은 전년 대비 1.0%포인트 떨어진 13.5%입니다. 2026년도 1분기의 관세 영향은 환급을 포함해 −¥117억 이며 제조원가에 포함돼 있습니다.</p>
+<p>10쪽은 리테일 파이낸스입니다. 자산은 신규 계약 증가와 엔 약세의 영향으로 전기 말보다 늘었습니다. 신규 계약은 북미·유럽·오세아니아·아프리카의 금융 이용률 상승으로 전년 대비 늘었습니다. 매출과 부문이익은 주로 엔 약세와 자산 확대로 각각 ¥23억, ¥3억 늘었습니다.</p>
+<p>11쪽은 산업기계 및 기타입니다. 매출은 전년 대비 21.7% 늘어 ¥529억, 부문이익은 25.1% 늘어 ¥90억입니다. 부문이익률은 전년 대비 0.4%포인트 오른 <b>17.0%</b> 입니다. <b>자동차 산업용 대형 프레스</b> 매출과 <b>반도체 산업용 엑시머 레이저의 정비</b> 매출이 늘어 매출과 이익이 모두 늘었습니다.</p>
+<p>12쪽은 연결 대차대조표와 잉여현금흐름입니다. 총자산은 <b>¥6조 7,826억</b> 으로 전기 말보다 ¥3,586억 늘었는데 주로 현금·예금과 재고 증가 때문입니다. 재고는 <b>¥1조 7,152억</b> 으로 전기 말보다 ¥1,133억 늘었고 엔 약세의 영향도 일부 있습니다. 자기자본비율은 전기 말보다 2.9%포인트 떨어진 <b>51.8%</b> 입니다. 순부채비율은 0.3배입니다. 1분기 잉여현금흐름은 <b>¥16억 유출</b> 이며 2026년도 연간으로는 <b>¥2,600억 유입</b> 을 전망합니다. 이상입니다.</p>
+<p>사업기획부장 — 히시누마 기요시 · 2026년도 전망<br>
+히시누마입니다. 2026년도 실적 전망과 주요 시장 상황을 설명드리겠습니다.</p>
+<p>14쪽은 2026년도 전망의 개요입니다. <b>4월 28일에 낸 매출·이익 전망을 상향</b>했습니다. 중동 정세와 미국 관세에 대한 가정을 고쳤고 최신 시장 전망을 반영했습니다. 일부 지역의 수요 감소가 당초 예상보다 작을 것으로 보이고, 미국 관세율도 일부 수정돼 영향이 줄었습니다.</p>
+<p>매출은 전년 대비 4.1% 늘어 <b>¥4조 3,020억</b> 으로 4월 전망보다 <b>¥1,840억</b> 올렸습니다. 영업이익은 전년 대비 2.2% 줄어 <b>¥5,550억</b> 으로 4월 전망보다 <b>¥470억</b> 올렸습니다. 순이익은 전년 대비 7.3% 줄어 <b>¥3,490억</b> 으로 4월 전망보다 <b>¥310억</b> 올렸습니다. 수요 전망도 일부 고쳤는데 뒤에서 설명드리겠습니다.</p>
+<p>2분기부터의 환율은 달러당 150엔, 유로당 174엔, 호주달러당 106엔으로 4월 전망과 같습니다. 연간 평균은 달러당 152.1엔, 유로당 176.6엔, 호주달러당 107.6엔입니다. 2026년도 자기자본이익률은 <b>10.1%</b> 를 전망합니다. 주당 배당은 <b>¥190</b> 으로 4월 전망과 같고 연결 배당성향은 48.6%를 전망합니다.</p>
+<p>15쪽은 2026년도 전망에 넣은 <b>중동 정세와 미국 관세</b> 의 영향과 그 전제입니다. 중동 정세의 영향은, 현재 <b>호르무즈 해협 봉쇄</b> 와 관련해 대체 항로를 쓰고 있으며 일부 현지 사업에서 지연이 관찰되지만 인도는 계속될 것으로 보아 매출 영향은 당초 예상보다 작을 것으로 전망합니다. 또한 유가 급등에 따른 일부 아프리카 국가와 동남아시아의 수요 감소 영향도 현재로서는 제한적입니다.</p>
+<p>비용 쪽에서는 석유계 자재의 조달원가 상승에 관해 당초 가정과 큰 변화가 없습니다. 다만 이전 전망에 넣지 않았던 요인, 즉 일본발 해상운임 상승과 항로 변경에 따른 부대비용 때문에 비용 증가 영향은 당초 전망을 넘을 것으로 봅니다. 중동 관련 매출 감소 전망을 <b>¥463억</b>, 비용 증가를 <b>+¥232억</b> 으로 고쳤습니다.</p>
+<p>미국 관세의 영향에 관해서는 <b>철강·알루미늄 관세율을 25%에서 15%로</b> 고쳤습니다. 7월에 발효된 <b>301조 추가 관세</b> 의 영향도 반영했습니다. 그 결과 미국 관세에 따른 비용 증가 영향을 <b>+¥258억</b> 으로 고쳤습니다. 이 전망은 현재 상황에 근거한 추정이며 향후 전개에 따라 영향 금액이 크게 흔들릴 수 있으므로 계속 면밀히 지켜보겠습니다.</p>
+<p>16쪽은 부문별 매출·이익 전망입니다. 건설·광산·유틸리티 장비는 전년 대비 4.3% 늘어 <b>¥3조 9,700억</b>, 부문이익은 2.1% 줄어 <b>¥4,810억</b> 을 전망합니다. 리테일 파이낸스 매출은 1.9% 늘어 ¥1,285억, 부문이익은 0.2% 줄어 ¥365억입니다. 산업기계 및 기타 매출은 5.5% 늘어 ¥2,520억, 부문이익은 9.4% 늘어 ¥415억입니다.</p>
+<p>17쪽은 건설·광산·유틸리티 장비의 지역별 매출 전망입니다. 매출은 전년 대비 4.0% 늘어 <b>¥3조 9,494억</b> 을 전망하며 <b>환율을 빼면 2.1% 증가</b> 입니다.</p>
+<p>18쪽은 광산의 지역별 매출 전망입니다. 광산장비 매출은 전년 대비 2.1% 늘어 <b>¥1조 9,447억</b> 을 전망합니다. <b>아시아의 석탄 수요 부진</b>과 중동의 역내 정세에 따른 매출 감소를, <b>구리 광산 수요가 강한 중남미</b>와 <b>금 광산 수요가 강한 아프리카</b>의 증가가 상쇄합니다. 환율을 빼면 <b>−0.3%로 사실상 보합</b> 입니다.</p>
+<p>19쪽은 건설장비의 지역별 매출 전망입니다. 매출은 전년 대비 6.0% 늘어 <b>¥2조 470억</b> 을 전망하며 환율을 빼면 4.5% 증가입니다. 중동과 아시아의 매출 감소가 예상되지만 <b>북미의 견조한 비주거·렌탈 수요</b>, <b>중남미의 공공투자</b>, <b>아프리카의 금 광산용 중형 건설장비 수요</b>가 뒷받침해 매출은 늘 것으로 봅니다.</p>
+<p>20쪽은 건설·광산·유틸리티 장비의 매출·부문이익 변동 요인입니다. 매출은 엔 약세와 물량 증가, 판매가격 개선에 힘입어 전년 대비 ¥1,640억 늘 것으로 봅니다. 부문이익은 같은 플러스 요인에도 <b>관세 상승과 조달원가 상승</b> 같은 마이너스 때문에 전년 대비 ¥101억 줄 것으로 봅니다. 부문이익률은 전년 대비 0.8%포인트 떨어진 <b>12.1%</b> 를 전망합니다.</p>
+<p>21쪽은 리테일 파이낸스 전망입니다. 자산은 신규 계약 증가로 전기 말보다 ¥464억 늘 것으로 봅니다. 신규 계약은 북미·유럽·오세아니아·아프리카의 높은 금융 이용률에 힘입어 전년 대비 ¥633억 늘 것입니다. 매출은 자산 확대로 전년 대비 ¥24억 늘고, 부문이익은 <b>비용 증가</b> 때문에 전년 수준에 머물 것으로 봅니다. 총자산이익률은 전년 대비 0.1%포인트 떨어진 2.3%를 전망합니다.</p>
+<p>22쪽은 산업기계 및 기타의 전망입니다. 매출은 전년 대비 5.5% 늘어 ¥2,520억, 부문이익은 9.4% 늘어 ¥415억을 전망합니다. 자동차 산업 쪽 매출은 대형 프레스 감소로 줄겠지만 <b>반도체 산업 쪽은 고객의 생산 증가로 늘 것</b>으로 봅니다. 그 결과 전체 매출과 이익이 모두 늘 것으로 전망합니다. 부문이익률은 전년 대비 0.6%포인트 오른 16.5%를 전망합니다.</p>
+<p>23쪽부터는 <b>7대 주요 시장</b> 의 수요 동향과 전망입니다. 대수 기준 수요에는 광산이 포함됩니다. 2026년도 1분기 수치는 회사의 잠정 추정입니다. 1분기 대수 기준 수요는 전년 대비 <b>12% 늘어난</b> 것으로 보입니다. 전기 4분기의 흐름을 이어 수요가 견조했고, 기타 지역에서는 <b>금 광산 수요가 강한 아프리카</b>와 <b>구리 광산 수요·공공투자가 견조한 중남미</b>가 성장을 이끌었습니다. 또한 4월 시점의 수요 전망에는 중동과 인접국의 수요 감소를 넣었는데 <b>이 지역의 수요가 현재 당초 예상을 웃돌고</b> 있습니다. 이를 감안해 2026년도 연간 수요 전망을 전년 대비 <b>0~+5%</b> 범위로 고쳤습니다.</p>
+<p>24쪽은 북미 시장입니다. 1분기 수요는 전년 대비 <b>11% 늘어난</b> 것으로 보입니다. <b>데이터센터 등 비주거 부문과 렌탈 시장</b>의 수요가 견조했습니다. 2026년도 연간 수요 전망을 4월 전망에서 전년 대비 <b>0~+5%</b> 범위로 고쳤습니다. 데이터센터를 중심으로 한 비주거와 렌탈이 계속 수요를 이끌 것으로 봅니다.</p>
+<p>25쪽은 유럽 시장입니다. 1분기 수요는 전년 대비 <b>+4%</b> 로 보입니다. 연간 수요 전망은 현재 고치지 않았습니다만 <b>6월 유럽중앙은행의 금리 인상</b>이 건설기계 수요에 미치는 영향을 포함해 앞으로의 전개를 면밀히 지켜보겠습니다.</p>
+<p>26쪽은 아시아 시장입니다. 1분기 수요는 전년 대비 <b>4% 증가</b> 로 보입니다. 인도네시아에서는 앞날의 불확실성 때문에 석탄 광산 부문 수요가 계속 부진하지만 <b>식량단지 사업 등 농업 부문</b>의 수요가 늘었습니다. 또한 다른 아시아 국가에 대해서는 중동 정세로 인한 에너지 가격 상승이 경기 둔화를 부르고 건설기계 수요 감소로 이어질 것으로 봤는데 <b>실제 감소는 예상만큼 크지 않았습니다.</b> 인도에서는 공공공사와 경제성장에 힘입어 건설기계 수요가 견조합니다. 이를 감안해 2026년도 연간 수요 전망을 4월 전망에서 전년 대비 <b>0~−5%</b> 범위로 고쳤습니다.</p>
+<p>27쪽은 일본 시장입니다. 1분기 수요는 전년 동기 대비 <b>11% 감소</b> 로 보입니다. 연간 수요 전망은 고치지 않았습니다만 <b>공공공사 건수가 계속 전년을 밑돌고</b> 있어 앞으로의 전개를 면밀히 지켜보겠습니다.</p>
+<p>28쪽은 광산장비 수요와 관련된 주요 광물 가격의 추이와 전망입니다. <b>구리 가격은 견조한 수요에 힘입어 높은 수준</b> 을 유지하고 있고, <b>금은 현재 일시적인 조정</b> 중이나 앞으로도 높은 수준을 유지할 것으로 봅니다. 발전용 석탄 가격은 저품위·고품위 모두 현재 오름세인데 중동 정세로 인한 에너지 가격 급등도 일부 영향입니다.</p>
+<p>29쪽은 광산장비 수요 추이입니다. 2026년도 1분기 대수 기준 수요는 전년 대비 <b>12% 감소</b> 로 보입니다. <b>인도네시아의 석탄 관련 기계 수요가 급감</b>해 전체 수요가 크게 떨어졌습니다. 반면 <b>칠레의 구리 광산과 아프리카의 금 광산</b> 수요는 견조해 광산장비 전체 수요는 당초 전망을 웃돌 것으로 봅니다. 이를 감안해 2026년도 연간 수요 전망을 4월 전망에서 전년 대비 <b>5~10% 감소</b> 로 고쳤습니다.</p>
+<p>30쪽은 부품과 서비스를 포함한 건설·광산·유틸리티 장비의 매출 전망입니다. 2026년도 1분기 부품 매출은 전년 대비 18.4% 늘어 ¥2,865억 입니다. 서비스를 포함한 <b>애프터마켓이 전체 매출의 54%</b> 를 차지했고 환율을 뺀 애프터마켓 매출은 전년 대비 <b>5% 증가</b> 입니다. 2026년도 연간 부품 매출은 전년 대비 4.2% 늘어 ¥1조 999억을 전망합니다. 부품·서비스 등을 포함한 애프터마켓은 전체 매출의 <b>52%</b> 를 차지하고 환율을 뺀 애프터마켓 매출은 전년 대비 2.9% 증가를 전망합니다.</p>
+<p>주요 화제를 말씀드리겠습니다. 43쪽입니다. 고마쓰는 오랜 기간 계약과 스마트 컨스트럭션 등의 솔루션을 통해 <b>장비 가동 데이터, 시공 데이터, 현장 노하우</b> 를 쌓아 왔습니다. 이 자산을 바탕으로 지역과 사업에 걸쳐 인공지능 활용을 단계적으로 넓혀 왔고, 이제 전 세계 도입을 가속하기 위해 조직을 강화해 연구개발과 제조부터 영업·서비스까지 밸류체인 전체에 본격 전개를 시작했습니다.</p>
+<p>44쪽입니다. 고마쓰는 싱가포르의 국가 기간 사업인 <b>창이공항 제5터미널</b> 건설 사업에 스마트 컨스트럭션 디지털 현장 관리 솔루션을 도입하기 시작했습니다. 시공량의 실시간 추적, 기계 간 원활한 데이터 공유, 시공 데이터를 활용한 사업 관리로 현장 효율과 신속한 의사결정에 기여합니다.</p>
+<p>45쪽입니다. 고마쓰와 애틀래시안 윌리엄스 F1 팀은 차세대 엔지니어를 기르기 위해 2024년 <b>고마쓰·윌리엄스 엔지니어링 아카데미</b> 를 시작했습니다. 이번에 3기를 시작했고 대학생 공학 경진대회인 포뮬러 스튜던트와의 협력을 강화합니다.</p>
+<p>46쪽입니다. 고마쓰는 국내 시장에서 공모 방식으로 <b>녹색채권</b> 을 발행했습니다. 조달 자금은 현재 진행 중인 새 본사 건물 재건축 관련 지출에 쓸 계획입니다. 환경 성능 면에서 이 건물은 이산화탄소 배출을 줄이는 설계를 채택해 2026년 4월 <b>제로에너지빌딩 레디</b> 인증을 받았습니다. 새 본사 이전은 2027년 1월로 예정돼 있습니다. 이상입니다. 질의응답으로 넘어가겠습니다.</p>
+<p><b>Q. 마에카와 겐타로 (노무라증권)</b><br>
+노무라증권 마에카와입니다. 발표 감사합니다. 두 가지 여쭙겠습니다. 수요 전망과 연간 물량 기대를 올리셨는데, 최근 3개월에 어떤 변화가 관찰됐습니까. 원래 중동 관련 위험을 반영해 매출과 수요 기대를 조금 보수적으로 잡으신 것으로 아는데 위험이 그만큼 현실화되지 않은 것입니까. 아니면 광산을 포함해 북미와 중남미의 1분기 진행이 꽤 좋았던 것으로 보이는데, 다른 지역에서 기저 수요 개선이 보인 것입니까.</p>
+<p><b>A. 히시누마</b><br>
+히시누마입니다. 중동의 영향은 말씀하신 대로 <b>그리 크지 않았고</b> 그것을 반영했습니다. 지역별로는 발표에서 말씀드렸듯 <b>북미가 데이터센터 수요로 견조</b>했고 렌탈 수요도 활발했습니다. 북미는 1분기만 놓고 보면 수요가 <b>10%를 넘게</b> 늘었습니다. 다른 지역도 플러스로 성장한 곳이 많았습니다. 일본처럼 크게 내려간 곳도 있었습니다만 전체적으로는 <b>플러스로 움직인 지역이 많았습니다.</b></p>
+<p>아시아는 중동 정세의 영향을 어느 정도 예상하고 있었습니다. 영향이 없었다고는 하지 않겠습니다만, 필리핀과 말레이시아처럼 <b>연료나 유가에 영향을 받은 지역</b>이 있었습니다. 다만 상쇄되는 부분이 있어 이번 전망과 실적으로 이어졌습니다.</p>
+<p>광산 사업은 수요만으로 예측하기 어렵습니다. 전체 그림을 말할 때는 <b>원자재 가격 추이</b> 와 <b>광산업체별 설비투자 계획</b> 을 봅니다. 그렇게 설명드리는 경우가 많습니다. 매출 영향으로 오면 <b>인도가 언제 이뤄지느냐</b> 의 문제이고 시점 변화가 있습니다. 광산 사업을 수요만으로 설명하기는 정말 어렵습니다. 다만 <b>구리는 전부터 말씀드린 대로 계속 강합니다.</b> 매출에서 실제로 긍정적이었던 것은 <b>아프리카의 금</b> 이었습니다. 그것이 광산 사업과 금 광산에서 쓰이는 일부 중형 건설장비에 긍정적으로 작용했습니다.</p>
+<p><b>Q. 마에카와 (후속)</b><br>
+감사합니다. 후속으로 두 가지 여쭙겠습니다. 북미는 1분기 수요가 꽤 강했고 매출도 늘었던 것으로 보입니다. 연간으로는 성장률이 조금 작아 보이는데 북미와 아시아는 1분기가 우연히 좋았던 것입니까. 제가 다른 자료를 보고 있는지도 모르겠습니다만, 수요는 계속 올리시면서 <b>매출 기대는 오히려 내리신</b> 것으로 보입니다. 아시아에서 수요와 매출을 보는 시각에 차이가 있습니까. 일부 지역이 좋았다고 하셨는데 북미와 아시아에 대해 조금 더 설명해 주시겠습니까.</p>
+<p><b>A. 히시누마</b><br>
+북미는 전년 대비로 비교하실 때, 화면에서 보시듯 <b>2022년 1분기를 기준</b>으로 놓고 2026년을 견주면 <b>103</b> 수준입니다. 직전 해와 그 전 해, 즉 2024년과 2025년이 꽤 낮았습니다. 그래서 비율로는 다소 높게 나옵니다. 다만 사업이 계속 활발한 것은 사실이므로 긍정적인 전망을 하고 있습니다.</p>
+<p>아시아는 <b>인도네시아가 매출에서 큰 부분</b>을 차지합니다. 인도네시아에서 석탄 수요가 계속 부진합니다. 그래서 <b>더 나빠질 것</b>으로 보고 있고 그것이 이번 전망으로 이어졌습니다.</p>
+<p><b>Q. 마에카와 (후속 2)</b><br>
+알겠습니다. 감사합니다. 두 번째 후속 질문은 관세가 이익에 미치는 영향입니다. 올해 1분기에 상호관세 환급이 일부 들어온 것으로 보이는데 <b>¥300억</b> 이 전부 1분기에 실현된 것입니까. 환급은 앞으로 없어지면서 반동 감소로 이어질 것으로 봅니다. 철강·알루미늄은 당초 기대보다 낮아졌고 6월 8일부터 적용됐습니다. 재고 영향 때문에 연간으로 다 반영되지는 않는 것으로 봅니다. 다음 회계연도에는 철강·알루미늄의 영향이 더 작아져야 합니다. ¥300억의 반동 감소가 다음 회계연도에 완화됩니까. 내년 이야기로 앞서 나가는 것일 수 있습니다만 1분기 환급과 철강·알루미늄의 내년 영향을 말씀해 주시겠습니까.</p>
+<p><b>A. 호소타니</b><br>
+CFO 호소타니입니다. 관세는 4월 시점에 환급 <b>¥300억</b> 을 보고 있었습니다. 지금 착실히 진행되고 있고, 실제로 미국에서 실현된 환급은 받은 금액 전부가 손익에 잡히지는 않습니다. 수요는 계속 견조하고, 이번 1분기에는 <b>¥100억에 가까운 금액이 이미 환급</b>됐습니다. 그것이 손익에 직접 영향을 줬습니다.</p>
+<p>한편 관세율에 변화가 있었습니다. 철강·알루미늄 관세는 25%였는데 특히 일본에 대해 <b>15%로 낮아졌습니다.</b> 이 이익은 가이던스에 반영했습니다. 반대로 4월 시점의 증가분인 <b>232조 10%</b> 는 7월 후반에 만료됐습니다. 4월에 가이던스를 만들 때는 232조 이후에 무엇이 올지 알 수 없어 10% 관세율을 가정했습니다. 미국의 발표에 따라 <b>301조로 대체</b>됐고 10%가 <b>15%</b> 가 됐습니다. 그래서 관세 비용이 늘었습니다. 영향은 크지 않다고 보고 있습니다. 이번 수정 전망에는 관세에서 예상되는 영향을 <b>전부 반영</b>했습니다.</p>
+<p><b>Q. 마에카와 (확인)</b><br>
+그렇다면 환급은 ¥300억을 계획하고 계시고 그것은 변함이 없다는 말씀이군요. 1분기에 ¥100억이었으니 2·3분기에 남은 ¥200억 이상이 실적에 반영돼야 합니다. 철강·알루미늄의 25%에서 15%로의 인하는 다음 회계연도에 플러스로 작용합니까. 올해 25%인 부분이 남아 있는 것입니까. 확인해 주시겠습니까.</p>
+<p><b>A. 호소타니</b><br>
+호소타니입니다. 첫 질문인 환급은, 당초 가정하던 속도와 견주면 실제로는 <b>예상보다 빠르게</b> 진행되고 있습니다. 연간으로는 ¥300억을 예상합니다. 한편 철강·알루미늄은 4월에 25%를 가정했다가 15%로 내려갔습니다. 25%를 가정하던 그 재고가 다음 회계연도까지 남아 있으리라고는 보지 않았습니다. 25% 영향의 절반은 올해, 나머지 절반은 다음 회계연도입니다. 25%가 15%로 내려간 것은, 죄송합니다, 정정하겠습니다. 다음 회계연도로 얼마가 넘어가는지에 대해서는 유감스럽게도 지금 명확한 안내를 드릴 수 없습니다.</p>
+<p><b>Q. 사사키 쓰바사 (UBS증권)</b><br>
+UBS증권 사사키입니다. 두 가지 여쭙겠습니다. 둘 다 새 계획과 관련됩니다. 첫째는 20쪽입니다. 증감 요인을 자세히 적어 주셨습니다. 물량을 늘리신 것은 이해합니다. 다만 <b>판매가격과 비용</b> 입니다. 판매가격은 당초 <b>¥689억</b> 이었는데 이번에 <b>¥646억</b> 입니다. 이 차이의 이유가 무엇입니까. 또 제조원가의 차이입니다. 중동 때문에 물류가 바뀌는 것은 이해합니다. 그래도 ¥30억 증가입니다. 앞쪽 15쪽에서 관세 비용이 ¥120억이고 중동 운임 증가가 ¥44억이라고 하셨습니다. 더하고 빼면 <b>추가로 ¥30억에서 ¥40억</b> 이 더 있는 것으로 보입니다. 설명해 주시기 바랍니다.</p>
+<p><b>A. 호소타니</b><br>
+호소타니입니다. 2026년도 이익 전망에 관한 질문이시군요. 몇 달 전 기본 계획에서 판매가격이 <b>¥689억</b> 이었는데 이번에 <b>¥646억</b> 으로 보입니다. 약 <b>¥40억</b> 이 줄었습니다. 그 이유가 무엇이냐, 그리고 제조원가는 전체적으로 ¥30억 감소로 보이는데 15쪽에서는 관세 비용이 ¥120억 줄고 중동 비용이 ¥40억 늘어난다고 하셨으니 플러스마이너스로 보면 15쪽에 나오지 않은 다른 비용 증가 요인이 있는 것 같다는 질문으로 이해했습니다.</p>
+<p>가격에 대해 말씀드리면 4월 대비 변화는 약 <b>¥40억</b> 입니다. 일부 지역에서 판매가격을 소폭 조정했습니다. <b>지역에 따라 환율 변동이 있고 그에 맞춰</b> 판매가격을 조정했습니다. 그 결과 이번에 판매가격이 소폭 내려갔습니다.</p>
+<p>비용에 대해서는, 관세의 영향은 말씀드린 대로 전부 포함돼 있습니다. 그 밖에 무엇이 비용을 늘리느냐 하면, 4월 대비로 철강 원가의 단가가 4월에 전망한 것보다 올랐습니다. 철강 가격 상승 때문에 <b>수십억 엔 규모</b> 의 증가가 있습니다.</p>
+<p>(사사키: 어느 지역을 말씀하시는 것입니까.) <b>일부 지역입니다.</b> 한 나라가 아니라서 특정해 답하기 어렵습니다. (사사키: 여러 나라에서 일어나고 있다는 말씀이군요.) 그렇습니다. 가격 조정은 상황을 보며 필요에 따라 하고 있습니다.</p>
+<p><b>Q. 사사키 (두 번째)</b><br>
+알겠습니다. 두 번째는 광산 매출 전망입니다. 지난번 당초 계획과 견줘 환율을 빼고 매출 흐름을 보면 아시아가 당초 <b>−¥150억</b> 정도였는데 지금은 <b>¥360억</b> 입니다. 아시아가 왜 나쁩니까. 중남미는 구리가 좋고 아프리카는 금이 좋다고 하셨는데 설명해 주시겠습니까. 오세아니아도 당초 계획 대비 매출을 상향하셨습니다. 무엇 때문에 상향하셨습니까.</p>
+<p><b>A. 히시누마</b><br>
+히시누마입니다. 광산, 특히 아시아의 인도네시아입니다. 수요 부진이 계속 보이고, 가격이 60이라는 것은 이해합니다만 <b>비용이 여전히 높습니다.</b> 바이오디젤 의무혼합이 B50 으로 시작됐는데, 즉 50%를 넘는 것인데 <b>9월부터 시작</b>되는 것으로 보입니다. 이것이 영향을 준다고 봅니다.</p>
+<p>늘 <b>가동 중단율</b> 을 말씀드리는데, 3월에 18% 안팎이라고 말씀드린 것으로 기억합니다만 현재 상황은 꽤 나쁩니다. 4월과 5월이 <b>20%</b>, 6월도 <b>19%</b> 안팎입니다. 이렇게 높은 수준이면 <b>신규 기계 도입으로 이어지지 않을 것</b>으로 보아 전망을 보수적으로 잡고 있습니다.</p>
+<p>다른 지역, 구리와 금은 4월과 견줘 좋아지고 있습니다. 앞서 말씀드린 대로 먼저 <b>광물 가격</b> 을 봐야 하는데 견조합니다. 자원기업의 설비투자도 견조해 2025년, 2026년, 2027년 모두 줄지 않고 있습니다. 위험이 될 수 있다는 것은 알고 있습니다.</p>
+<p>매출 전망은 다시 <b>인도 시점</b> 을 생각해야 하고 지역별로 오르내림이 있습니다. 이번 회계연도는 4월에 설명드린 것과 견주면 <b>회계연도 안에 인도할 수 있는 기계가 더 많다</b>고 봅니다. 금과 구리, 지역으로는 <b>호주와 중남미</b> 의 매출을 이런 배경으로 상향했습니다.</p>
+<p>(사사키: 호주는 무엇 때문에 상향하셨습니까. 석탄입니까.) 석탄이라고 봅니다. 아니, <b>제철용 석탄</b> 입니다. 발전용이 아닙니다.</p>
+<p><b>Q. 다니오카 신지 (SMBC닛코증권)</b><br>
+SMBC닛코증권 다니오카입니다. 질문 받아 주셔서 감사합니다. 두 가지입니다. 첫째는 이번 광산장비 상향에 관한 것입니다. 강도를 얼마나 반영하셨습니까. 얼마나 보수적이고 얼마나 달성 가능한 계획입니까. 중남미는 환율을 빼면 1분기에 24% 성장한 것으로 봅니다. 환율을 빼면 연간 성장은 당초 2%에서 6% 정도에 그칠 것으로 보입니다. 북미도 1분기에 10% 성장했는데 연간은 −1%에서 보합으로 바꾸셨을 뿐입니다. 1분기 성장만 보면 연간으로 예상하시는 한 자릿수 성장은 조금 <b>지나치게 보수적</b> 으로 보입니다. 이번 상향에서 3·4분기에도 여건이 강할 것을 반영하신 것입니까, 아니면 1분기에 본 강세만 반영하신 것입니까.</p>
+<p><b>A. 히시누마</b><br>
+히시누마입니다. 기본적으로 저희는 <b>1분기에는 수정을 하지 않는 것</b> 이 보통인데 이번에는 1분기가 꽤 강해서 그것을 전망에 반영했습니다. 물론 계속 점검하고 있습니다. 연간 기대치도 만들고 있고 어느 정도 영향을 반영했습니다. 현시점에서 광산의 <b>수주 이행률</b> 을 보면 현재 <b>70~80% 안팎</b> 이고 그것이 지금의 전망으로 이어졌습니다.</p>
+<p>조금 더 말씀드리면 <b>이번 회계연도 안에 인도할 수 있는 물량</b> 을 이번 수정에 반영한 것이고, 저희가 제시한 수준을 넘어설 수 있는 시점은 아직 아닙니다.</p>
+<p><b>Q. 다니오카 (두 번째)</b><br>
+감사합니다. 두 번째는 관세와 가격 전가에 관한 것입니다. 관세 인상분에 대해 판매가격을 올리지는 않으신다고 알고 있습니다. 관세만을 위한 것이 아니라 관세를 포함해 가격 인상을 하시는 것으로 봅니다. 캐터필러도 그만큼 공격적이지는 않은 것으로 짐작합니다. 가격 인상이 하기 쉬워졌습니까. 환급을 받고 계시니 고객으로부터 <b>가격을 내려 달라는 요구</b> 를 받고 계십니까. 받으신 환급을 어떻게 할지 방침을 정하셨습니까.</p>
+<p><b>A. 호소타니</b><br>
+호소타니입니다. 관세에 대해 말씀드리면 관세 비용을 판매가격에 전가하는 관행을 저희는 쓰지 않습니다. 가격 개선을 할 때는 <b>통상적인 가격 인상</b> 을 통해 합니다. 지금까지도 관세는 저희 가격 인상과 무관했고 이 방침은 그대로입니다.</p>
+<p>관세 환급은 1분기에 꽤 빠르게 진행됐고 이번 회계연도에는 계획대로 <b>¥300억</b> 의 환급을 예상합니다. 이것은 고객에 대한 가격 전략과 무관하므로 <b>원가와 재고로 되돌려</b> 배분하겠습니다.</p>
+<p><b>Q. 오타케 (닛케이)</b><br>
+닛케이 오타케입니다. 들리십니까. 감사합니다. 가격 전략에 대해 여쭙고 싶습니다. 환율에 관한 설명은 들었습니다. 일부 지역에서 가격을 조정하셨다고 하셨는데, 경쟁사의 가격과 가격 인상에 대한 인식은 어떠하며 앞으로 가격을 올리는 것에 대한 생각에 변화가 있으십니까.</p>
+<p><b>A. 호소타니</b><br>
+호소타니가 답하겠습니다. 가격 인상과 가격 정책에 관해서는 가격을 정하는 요인이 여럿 있습니다. 예를 들어 <b>시장별 상황</b> 을 보고, 제품을 만들 때 쓰는 여러 <b>원자재의 원가</b> 를 보고, 시장의 <b>물가와 수요</b> 를 봅니다. <b>경쟁도 물론 참고</b> 합니다만 전체적으로 여러 요인을 종합해 가격을 정합니다. 이 방침은 계속 그대로이고 바꾼 것이 없습니다. 관세에 대해서는 말씀드린 대로 관세에 따른 비용 증가를 <b>판매가격에 전가하지 않았습니다.</b> 저희 전략이 아니었습니다. 시장에 따라 다르지만 여러 요인을 보고 언제 얼마나 가격을 올릴지 정합니다.</p>
+<p><b>Q. 오타케 (후속)</b><br>
+설명 감사합니다. 그 말씀을 듣고 여쭙는데, 여러 요인을 넣으신다고 하셨고 시장 환경이 바뀌고 있는데, 지금 가격을 올리기가 <b>쉬워졌습니까 어려워졌습니까.</b> 가격 인상 환경은 어떻습니까.</p>
+<p><b>A. 호소타니</b><br>
+환경을 말씀드리기보다, 저희 생각은 <b>가격이란 고객에게 드리는 가치를 반영해야 한다</b>는 것입니다. 저희가 전하는 제품과 서비스의 가치가 올라가면 그에 맞춰 가격을 올립니다. 그것이 저희 생각입니다. 환경이 가격을 올리기 쉽게 만드는지 아닌지를 물으신다면, 그보다 중요한 것은 <b>저희 제품과 서비스의 가치가 올라가고 있는가</b> 입니다. 그것이 가격 인상 여부를 정하는 방아쇠이기 때문입니다.</p>
+<p><b>Q. 아다치 다케루 (골드만삭스)</b><br>
+골드만삭스 아다치입니다. 질문 받아 주셔서 감사합니다. 첫 질문은 숫자에 관한 것이고 두 번째는 수주에 관한 것입니다. 몇 가지 숫자를 확인하고 싶습니다. 실적과 계획에서 <b>물량·제품 믹스</b> 의 세부 내역을 알려 주시겠습니까. 그리고 제조원가 가운데 <b>관세 영향과 관세 환급, 중동 영향</b> 의 내역도 알려 주시겠습니까.</p>
+<p><b>A. 호소타니</b><br>
+호소타니입니다. 1분기 실적 숫자가 필요하시군요. 물량·제품 믹스는 전년 대비 <b>−¥49억</b> 인데 세부를 말씀드리면, 먼저 물량은 매출이 늘었으므로 대략 <b>+¥50억</b> 의 플러스 효과입니다. 총 −¥49억 가운데 +¥50억입니다. 한편 <b>−¥100억</b> 짜리 항목도 있는데 첫째는 <b>중동 해상운임의 원가 증가</b> 입니다. 4월 가정과 견주니 더 높아졌습니다. 그 부분에서 원가가 늘었습니다. 나머지는 전년 대비 <b>지역 믹스</b> 의 차이입니다. <b>아시아 사업이 줄었고</b> 그 때문에 마이너스가 더 커졌습니다. 전년 대비 비교로 그렇습니다.</p>
+<p>관세도 말씀드리면, 제조원가 <b>¥188억</b> 증가의 내역입니다. 관세는 비용 자체가 약 <b>¥210억</b> 입니다. 한편 환급은 거듭 말씀드린 대로 1분기에 <b>¥90억을 조금 넘는</b> 금액이 반영됐습니다. 그 순액으로 <b>¥100억을 조금 넘는</b> 비용입니다. 그것이 전년 대비 증가에서의 영향입니다. 덧붙여 중동 정세에서 오는 물가 영향은, 유가가 올랐습니다만 1분기 3개월 동안의 영향은 그리 크지 않아 <b>수십억 엔</b> 정도였습니다.</p>
+<p><b>Q. 아다치 (두 번째)</b><br>
+짧게 <b>수주÷출하 비율</b> 에 대해 여쭙고 싶습니다. 고마쓰 본체와 고마쓰 독일의 상황을 여쭤도 될까요. 본체는 아시아가 조금 어렵습니다만 수주÷출하는 좋아 보입니다. 어디에서 증가가 나오고 있는지, 목적지와 제품은 무엇인지 궁금합니다. 고마쓰 독일은 PC 계열이 전년 대비 50% 나빠 보이는데 그 이유도 설명해 주시겠습니까.</p>
+<p><b>A. 히시누마</b><br>
+히시누마입니다. 수주÷출하는 분자와 분모 모두 <b>6개월 평균</b> 을 씁니다. 출하가 나가면 내려가므로 추적하기가 조금 어렵습니다.</p>
+<p>고마쓰 본체는 <b>인도네시아가 수요 면에서도 수주 면에서도 부진</b>한데 출하는 진행되고 있습니다. 그것이 이런 결과로 이어집니다. 예를 들어 <b>이바라키에서 만드는 중형 덤프트럭</b> 이 늘어난다면 숫자가 좋아집니다. 인도네시아만의 문제가 아니고 그것이 수주÷출하에도 영향을 줍니다.</p>
+<p>반대로 독일은 금액은 높습니다만 대수, 즉 물량 기준으로 보면 실제로 <b>수주가 아주 잘 쌓이고 있습니다.</b> <b>수주잔고가 이례적인 수준</b> 입니다. 다만 출하가 나가면 숫자가 이렇게 보입니다. 관리하고 설명하기가 <b>어려운 지표</b> 입니다.</p>
+<p><b>Q. 아다치 (확인)</b><br>
+덧붙여, 고마쓰 본체의 중형 덤프트럭이 늘어나는 것은 미국 때문입니까 호주 때문입니까. 어디로 출하됩니까.</p>
+<p><b>A. 히시누마</b><br>
+사실은 <b>아프리카</b> 입니다. 그쪽에서 증가가 보이고 있습니다. 그런 목적지로 늘어나면 수주÷출하 숫자가 이런 모습이 됩니다. 감사합니다.</p>
+<p><b>진행자</b><br>
+죄송합니다. 예정된 시간을 넘겼습니다. 유감스럽게도 시간이 다 되어 질의응답을 마치겠습니다. 이것으로 고마쓰 2026년도 1분기 결산 설명회를 마칩니다.</p>
+<p><b>히시누마</b><br>
+오늘 함께해 주셔서 대단히 감사합니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 동시통역본) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Hiroshi Hosotani: I&#x27;m Hosotani, the CFO. First of all, I&#x27;d like to address what happened the other day, which was the earthquake that originated in Kumamoto Prefecture, and I&#x27;d like to extend my condolences to the people who were affected. We have been able to confirm the safety of our people. Regarding the operations of our facilities and so forth, we are currently in the midst of the confirmation process. We would like to extend our prayers for early recovery. Now, I&#x27;d like to explain the first quarter business results for the first three months ended June 30th, 2026. Page four shows the highlights for the first quarter of fiscal 2026. FX rates were JPY 158.5 to the US dollar, JPY 184.6 to the euro, and JPY 112.6 to the Australian dollar. Compared to the same period of the previous year, the Y en depreciated against the US dollar, the euro, and the Australian dollar. Net sales increased by 14.7% year-on-year to JPY 1,043.1 billion. Operating income increased by 8% to JPY 151.6 billion. The operating income ratio was 14.5%, down 0.9 percentage points year-on-year. Net income increased by 5.4% year-on-year to JPY 96.2 billion. Net sales reached a record high for a first quarter. Page five shows segment sales and profits for the first quarter of fiscal 2026. Net sales of Construction, Mining, and Utility Equipment increased by 14.4% year-on-year to JPY 966.9 billion. Segment profits increased by 6.4% to JPY 130.1 billion, and the segment profit ratio decreased by one percentage point to 13.5%. Sales of Retail Finance increased by 7.4% year-on-year to JPY 32.7 billion, and segment profits increased by 2.8% to JPY 9.6 billion. Sales of Industrial Machinery and Others increased by 21.7% year-on-year to JPY 52.9 billion, and segment profit increased by 25.1% to JPY 9 billion. I will explain the factors behind changes for each segment later. Page six shows sales by region for the Construction, Mining, and Utility Equipment segment in the first quarter of fiscal 2026. Sales of Construction, Mining, and Utility Equipment increased by 14.6% year-on-year to JPY 965 billion. Excluding FX impact, sales increased by 3.7% year-on-year. Details of changes by region will be explained on the following pages, divided into mining and construction equipment. Page seven shows sales by region for mining equipment within the Construction, Mining, and Utility Equipment segment for fiscal 2026 Q1. Sales of mining equipment increased by 13.8% year-on-year to JPY 462.4 billion. Excluding FX impact, sales increased by 2% year-on-year. In Asia, sales decreased significantly in Indonesia due to sluggish demand for coal. In Latin America, sales increased sharply due to solid demand for copper mines, and sales for oil sands in North America also increased, resulting in an overall increase in sales. Page eight shows sales by region for construction equipment within the Construction, Mining, and Utility Equipment segment for the first quarter of fiscal 2026. Sales of construction equipment increased by 15.3% year-on-year to JPY 502.6 billion. Excluding foreign exchange effects, sales increased by 5.3% year-on-year. While sales decreased in Japan due to a decline in public works, and in the Middle East affected by the situation in the region, overall sales increased as non-residential demands such as data centers and rental demand remained solid in North America, and demand expanded in Latin America, driven by public investment. Page nine shows the factor behind changes in sales and segment profit for the construction, mining, and utility equipment segment in the first quarter of fiscal 2026. Sales increased by JPY 122 billion year-on-year, driven by positive FX impacts from the weaker Yen, higher sales volume, and improved selling prices. Segment profit increased by JPY 7.9 billion year-on-year, as positive impacts from the weaker Yen, higher volume, and improved selling prices outweighed negative factors such as product mix changes and cost increases. The segment profit ratio decreased by one percentage point year-on-year to 13.5%. The tariff impact for Q1 of fiscal 2026, including refunds, was a negative impact of JPY 11.7 billion, included in production costs. Page 10 shows the situation for retail finance in the first quarter of fiscal 2026. Assets increased from the previous fiscal year-end due to an increase in new contracts and the impact of the weaker Yen. New contracts increased year-on-year, mainly due to higher finance penetration in North America, Europe, Oceania, and Africa. Sales and segment profit increased by JPY 2.3 billion and JPY 300 million year-on-year, respectively, primarily due to the weaker Yen and an expansion in assets. Page 11 shows sales and segment profit for the industrial machinery and other segment in the first quarter of fiscal 2026. Sales increased by 21.7% year-on-year to JPY 52.9 billion. Segment profit increased by 25.1% to JPY 9 billion. The segment profit ratio increased by 0.4 percentage points year-on-year to 17%. Both sales and segment profit increased overall, mainly due to higher sales of large presses for the automotive industry and increased maintenance sales of excimer lasers for the semiconductor industry. Page 12 shows the consolidated balance sheet and free cash flow. Total assets stood at JPY 6,782.6 billion, an increase of JPY 358.6 billion from the previous fiscal year-end, mainly due to increases in cash and deposits and inventories. Inventories were JPY 1,715.2 billion, up JPY 113.3 billion from the end of the previous fiscal year, partly affected by the weaker Yen. The shareholders&#x27; equity ratio fell by 2.9 percentage points from the end of the previous fiscal year to 51.8%. The net D/E ratio was 0.3. Free cash flow for the first quarter of fiscal 2026 was an outflow of JPY 1.6 billion. For the full year of fiscal 2026, free cash flow is projected to be an inflow of JPY 260 billion. This concludes my presentation.
+
+Operator: Next, Hishinuma, General Manager of Business Coordination Department, will explain the FY 2026 business results projection.
+
+Kiyoshi Hishinuma: This is Hishinuma. I will explain the projection for fiscal 2026 business results and the status of major markets. Page 14 outlines the projection for FY 2026. We have made upward revisions to the April 28th sales and profit projection, reflecting revised assumptions of the Middle East situation and U.S. tariffs, and the latest market outlook. The drop in demand in some regions resulting from the Middle East situation is expected to be less than anticipated, and also U.S. tariff rates were partially revised, thereby reducing the impact. Sales will increase by 4.1% year-on-year to JPY 4,302 billion, revised upward by JPY 184 billion from the April projection. Operating income will decrease by 2.2% to JPY 555 billion year-on-year, revised upward by JPY 47 billion from the April projection. Net income will decrease by 7.3% year-on-year to JPY 349 billion, revised upward by JPY 31 billion from the April projection. Demand projection has been partially revised. This will be explained later. Exchange rate from the second quarter will be JPY 150 to the US dollar, JPY 174 to the EUR, and JPY 106 to the AUD, unchanged from the April projection. Full year average rates are JPY 152.1 to the US dollar, JPY 176.6 to the EUR, and JPY 107.6 to the AUD. FY 2026 ROE is expected to be 10.1%. Cash dividend per share JPY 190, unchanged from the April projection. Consolidated payout ratio is projected to be 48.6%. Page 15 summarizes the Middle East situation and U.S. tariffs impact incorporated into the fiscal 2026 projection, along with the underlying assumptions. The impact of the situation in the Middle East. At this time, regarding the impact of the Strait of Hormuz blockade, we are using alternative shipping routes, although some delays are observed in local projects. Delivery is expected to continue, and the impact on sales is projected to be less than initially anticipated. Additionally, the impact of declining demand in certain African countries and Southeast Asia due to soaring crude oil prices remains limited at this time. On the cost front, there have been no significant changes from initial assumptions regarding the rising procurement costs of petroleum-based materials. However, due to factors not factored in the previous forecast, such as increased shipping costs from Japan and additional expenses associated with changes in shipping routes, the impact on cost increase is expected to exceed initial projections. We revised our Middle East-related sales decline projection to JPY 46.3 billion and a cost increase of +JPY 23.2 billion. Regarding the impact of U.S. tariffs, we have revised the tariff rate on steel and aluminum from 25% to 15%. We have also factored in the impact of the additional Section 301 tariffs that took effect in July. As a result, we have revised the impact of cost increase due to U.S. tariffs to +JPY 25.8 billion. Please note that these projections are estimates based on the current situation. As the impact amounts may fluctuate significantly depending on future developments, we will continue to closely monitor the situation. Page 16 represents the segment sales and profit projection. Construction, mining, and utility equipment is projected to increase by 4.3% year-on-year to JPY 3.97 trillion. Segment profit is expected to decrease by 2.1% to JPY 481 billion. Retail finance sales is projected to increase by 1.9% year-on-year to JPY 128.5 billion. Segment profit will decrease by 0.2% to JPY 36.5 billion. Industrial machinery and others sales will increase by 5.5% year-on-year to JPY 252 billion. Segment profit is expected to increase by 9.4% to JPY 41.5 billion. I will explain the factors contributing to the changes in each segment later. Page 17 shows projection for sales by region for the construction, mining, and utility equipment for FY 2026. Sales are projected to increase by 4.0% year-on-year to JPY 3,949.4 billion. Excluding the impact of foreign exchange rates, sales are expected to increase by 2.1% year-on-year. Details of gains and losses by region will be explained on the following pages, broken down by mining and construction equipment. Page 18 shows the mining projection for sales by region for FY 2026. Sales of mining equipment are projected to increase by 2.1% year-on-year to JPY 1,944.7 billion. A decline in sales in Asia due to sluggish coal demand and the Middle East due to regional situation will be offset by increases in sales in Latin America, where copper mining demand is strong, and in Africa, where gold mining demand is strong. Excluding the foreign exchange impact, sales are projected to be virtually unchanged at -0.3%. Page 19 shows the construction equipment projections for sale by region for fiscal 2026. Sales is projected to increase by 6.0% year-on-year to JPY 2.047 trillion. Excluding foreign exchange effects, sales are expected to rise by 4.5% year-on-year. Despite expected sales decline in the Middle East and Asia, due to the situation in the region, sales is projected to increase, supported by solid non-residential and rental demand in North America, public investment in Latin America and solid demand for medium-sized construction equipment for gold mining in Africa. Page 20 outlines the factors behind changes in sales and segment profit for construction, mining, and utility equipment. Sales are expected to increase by JPY 164.0 billion year-on-year, driven by the positive effects of the weaker Yen, higher sales volume, and improved selling prices. Segment profit is expected to decrease by JPY 10.1 billion year-on-year despite the positive effects of the weaker Yen, higher sales volume, and improved selling prices due to the negative impact of factors such as impact of higher tariffs and rising procurement costs. The segment profit ratio is projected to decline by 0.8 percentage points year-on-year to 12.1%. Page 21 presents the outlook for retail finance. Assets are projected to increase by JPY 46.4 billion compared to the end of the previous fiscal year, driven by growth in new contracts. New contracts will increase by JPY 63.3 billion year-on-year, driven by high utilization of financing in North America, Europe, Oceania, and Africa. Sales will increase by JPY 2.4 billion year-on-year, primarily due to the expansion of assets. Segment profit is expected to remain at the previous year&#x27;s level, primarily due to higher costs. ROA is projected to decline by 0.1 percentage points year-on-year to 2.3%. Page 22 shows segment sales and profit projection for industrial machinery and others. Sales will increase by 5.5% year-on-year to JPY 252 billion, while segment profit is projected to rise by 9.4% year-on-year to JPY 41.5 billion. While automotive industry sales are expected to decline, primarily due to lower large press sales to the semiconductor industry are expected to increase due to customers&#x27; increased production. As a result, overall sales and profit are projected to rise. The segment profit ratio is projected to rise by 0.6 percentage points year-on-year to 16.5%. Starting on page 23, we will explain the demand trends and outlook for the seven major projects. The unit demand figures for the seven major projects include mining. The figures for FY 2026 first quarter are preliminary estimates from the company. Unit demand for FY 2026 Q1 appears to have increased by 12% year-on-year. Following the trend from the fourth quarter of the previous fiscal year, demand remained robust, and in the other regions category, demand growth was driven by Africa, supported by strong demand for gold mines, and Latin America, where demand for copper mines and public investment remained solid. Furthermore, while our demand forecast as of April had factored in a decline in demand in the Middle East and neighboring countries due to the situation in the region, demand in these areas is currently exceeding initial expectations. Taking these circumstances into account, we have revised our full year demand forecast for FY 2026 to a year-on-year range of 0% to +5%. Page 24 shows demand trends and forecasts for North America market. Demand volume for FY 2026 Q1 appears to have increased by 11% year-on-year. The demand from non-residential sectors such as data centers and the rental market remained robust. We have revised our full year demand forecast for FY 2026 from the April forecast to a range of 0% to +5% year-on-year. We expect non-residential and rental sectors centered on data centers to continue driving demand. Page 25 shows demand trends and forecasts for the European market. Demand for FY 2026 Q1 appears to have increased by +4% year-on-year. We have not revised the full year demand forecast at this time, but we will closely monitor future developments, including the impact of the ECB&#x27;s interest rate hike in June on construction equipment demand. Page 26 shows demand trends and forecasts for the Asian market. Demand for the first quarter of fiscal year 2026 appears to have increased by 4% year-on-year. In Indonesia, while demand from the coal mining sector remains sluggish due to future uncertainty, demand from the agricultural sector, including food estate projects, have grown. Furthermore, regarding other Asian countries, we have anticipated that rising energy prices caused by the situation in the Middle East would trigger economic slowdowns and lead to a decline in construction equipment demand. The actual decline in demand has not been as significant as expected. In India, demand for construction equipment remains robust, supported by public works projects and economic growth. Taking these circumstances into account, we have revised our full year demand forecast for FY 2026 from the April projection to a range of 0% to -5% year-on-year. Page 27 shows demand trends and forecasts for the Japanese market. Demand volume for the first quarter of fiscal year 2026 appears to have decreased by 11% compared to the same period last year. Although we have not revised the full year demand forecast, the number of public works projects continues to fall below the last year&#x27;s level. We will closely monitor future developments. Page 28 shows trends and forecasts for the prices of major minerals related to mining equipment demand. Copper prices remain high, supported by robust demand, while gold is currently undergoing a temporary correction and is expected to remain at high levels going forward. Fuel coal prices for both low-grade and high-grade coal are currently trending upward, partly due to soaring energy prices caused by the Middle East situation. We will continue to closely monitor developments. Page 29 shows the trends in demand for mining equipment. Unit demand for the first quarter of fiscal year 2026 appears to have decreased by 12% year-on-year. Overall demand fell significantly due to a sharp decline in demand for coal-related machinery in Indonesia. On the other hand, demand for copper mines in Chile and gold mines in Africa has remained robust, and overall demand for mining equipment is expected to exceed initial projections. Taking these circumstances into account, we have revised our full year FY 2026 demand forecast from April projection to a year-on-year decline of 5%-10%. Page 30 shows the sales forecast for the construction, mining, and utility equipment, including equipment parts and services. In the first quarter of FY 2026, parts sales increased by 18.4% year-on-year to JPY 286.5 billion. The aftermarket, including services, accounted for 54% of total sales, and total aftermarket sales, excluding the impact of foreign exchange rates, increased by 5% year-on-year. For fiscal year 2026, parts sales are projected to increase by 4.2% year-on-year to JPY 1,099.9 billion. The aftermarket segment, including parts, services, and other items, is expected to account for 52% of total sales, and aftermarket sales excluding foreign exchange effects are projected to increase by 2.9% year-on-year. I will explain the main topics. I am on page 43. Over many years, Komatsu has accumulated equipment operating data, construction data, and job site expertise through contracts, Smart Construction, and other solutions. Based on these assets, we have gradually advanced AI usage across regions and businesses, and we have now strengthened our organization to accelerate global AI adoption, launching full-scale deployment across the entire value chain from R&amp;D and manufacturing to sales and service. Going forward, we will further accelerate these initiatives to drive operational transformation and customer value creation across our global value chain. Turning to page 44. Komatsu has begun deploying its Smart Construction digital job site management solution for Changi Airport Terminal 5 construction project, a major national infrastructure development in Singapore. By introducing advanced solutions, we enable real-time tracking of construction volume, smooth data sharing between machines, and project management utilizing construction data, contributing to improved job site efficiency and prompt decision-making. On page 45. Komatsu and the Atlassian Williams F1 team launched the Komatsu-Williams Engineering Academy in 2024 to nurture next-generation engineers. We have now launched the third term and will strengthen collaboration with Formula Student, a premier engineering competition for university students. I&#x27;m on page 46 now. Komatsu has issued green bonds through a public offering in the domestic market. Proceeds raised from this issuance are planned to be allocated towards expenditures related to the rebuilding of Komatsu&#x27;s new headquarters building currently underway. From an environmental performance standpoint, the building adopts a design that reduces CO2 emissions, obtaining ZEB ready certification in April 2026. Relocation to the new headquarters building is scheduled for January 2027. That concludes my presentation. We would like to move on to the Q&amp;A session.
+
+Operator: We would like to take the first question. Maekawa-san from Nomura, please.
+
+Kentaro Maekawa: This is Maekawa from Nomura Securities. Thank you very much for the presentation. I have two questions. Regarding your demand outlook as well as your full year volume expectations, you have revised it up regarding this. In the last three months, what kind of changes were observed? Originally, the risk related to the Middle East was accounted for, and I think you were a little bit conservative in your sales and demand expectations. I guess the risks didn&#x27;t materialize as much. Is that the case? Or for North America and Latin America, inclusive of mining, apparently first quarter progress was quite good. Is it the other areas where you were able to see base demand improvement? Can you share that with us first?
+
+Kiyoshi Hishinuma: This is Hishinuma speaking. Regarding the impact from the Middle East, as you rightly said, the impact wasn&#x27;t as substantial. That has been accounted for. By geography, we talked about it in the presentation, but North America was solid due to demand from data centers, and rental demand was brisk as well. By geography, we talked about this in the presentation, but for North America, Q1 alone, demand increased, exceeding 10%. Other regions, there were a lot of regions that grew positively. There were some regions, like Japan, that went down substantially, but all in all, there were many regions that trended positively. For Asia, we were expecting some impact from the Middle Eastern circumstances. I wouldn&#x27;t say it was zero, but for the Philippines as well as Malaysia, there were some regions that were affected by fuel or oil prices. However, there were some offsets that led to the updated guidance or results. For the mining business, it is hard to predict by demand. When we talk about the overall picture, we talk about trends in commodity prices, and also we look at CapEx plans by mining measures. We often explain in that regard. For when it comes to sales impact, it&#x27;s about when the deliveries are going to materialize, and there are some timing changes. It&#x27;s really hard to explain the mining business just based off demand. However, copper continues to be strong as we have been communicating from before. What was positive on sales actually came from gold in Africa. That positively affected our mining business as well as some middle-sized construction equipment that are utilized at gold mines.
+
+Kentaro Maekawa: Thank you very much. I have two follow-up questions. For North America in Q1, apparently demand was quite strong, and I think sales grew as well. For the full year, the growth rates apparently is a little bit smaller, but was it by chance that Q1 was good for North America and for Asia? I might be looking at the wrong slide, but when you look at demand, you have been revising it up. For sales expectations, I think you have been revising it down instead. For Asia, are there some differences in how you view demand and sales? You were saying some regions performed well. Can you give us more flavor on North America as well as Asia?
+
+Kiyoshi Hishinuma: For North America, year-over-year, when you do the comparisons, as you could see on the screen, comparing against 2022 Q1 and benchmarking against that year, you could see how 2026 was, and we were at 103. In the previous year as well as the year before last, which was in 2024 and 2025, it was quite low. Percentage-wise, it trended high somewhat. However, it is true that the business continues to be brisk, so we are expecting a positive projection. For Asia, Indonesia accounts for a large part of sales. In Indonesia, coal demand continues to be sluggish. Therefore, we are expecting further deterioration, and that has led to these projections.
+
+Kentaro Maekawa: I see. Thank you very much. My second follow-up question is about the impact on profits from a tariffs point of view. In Q1 this year, you were able to see some refunds coming from mutual tariffs. Did the JPY 30 billion all materialize in the first quarter? For refunds, I think it is going to be an absence, leading to a reactionary fall. For steel and aluminum, compared to your original expectations, it went down to JPY 88.3 billion instead. It is effective from June the 8th. Due to inventory impact, I guess the impact is not accounted for the full year. There should be some lower impact from steel and aluminum going forward for next fiscal year. The reactionary fall from JPY 30 billion, is it going to be mitigated for next fiscal year? I might be jumping to conclusion talking about next year, but can you talk about Q1 refunds as well as steel and aluminum impact for next fiscal year? Thank you.
+
+Hiroshi Hosotani: This is Hosotani, CFO. For tariffs, as of April, we were seeing JPY 30 billion for refunds. It is steadily underway right now, and in reality, for the refunds that have materialized in the U.S., the full amount received doesn&#x27;t hit the P&amp;L. Demand continues to be solid, and this time around, for Q1, approximately close to JPY 10 billion has already been refunded. That directly has affected the P&amp;L. On the other hand, there has been some changes in tariff rates. For steel and aluminum tariffs, 25%, especially for Japan, has been reduced to 15%. This gain has been accounted for in the guidance. On the other hand, for the increases as of April, Section 232 at 10%. In the latter half of July, it was something that expired. When we were making the guidance in April, we weren&#x27;t sure what was going to happen after Section 232. We assumed 10% tariff rates. Due to the announcements by the U.S., it was replaced by Section 301, and the 10% became 15% instead. That led to higher tariff costs. The impact is not material. That is what we are viewing. In our updated outlook, we have accounted for all of the impact we are expecting from tariffs. Thank you.
+
+Kentaro Maekawa: If that is the case, for refunds, you are planning for JPY 30 billion, and that hasn&#x27;t changed. In the Q1, it was JPY 10 billion, and for the second and third quarters, the remaining JPY 20 billion or more should accordingly hit your performance. For steel and aluminum, for that part, the 25% to 15%. For next fiscal year, is that going to be a positive impact? There are some parts that are at 25% for this fiscal year, right? Or is that not the case? Can you please confirm?
+
+Hiroshi Hosotani: This is Hosotani again. The first question was about refunds, but compared to the initial pace that we were assuming, actually the refunds are being carried out faster than expected. We are expecting JPY 30 billion for the full year. Also, on the other hand, for steel and aluminum, we were assuming 25% in April, which went down to 15%, and That inventory where we were assuming at 25%, we weren&#x27;t really assuming that this inventory was going to be outstanding next fiscal year. No. Half of the impact for 25% is this year, and the other half is from next fiscal year. The fact that 25% went down to 15%, excuse me, let me correct myself.
+
+Kentaro Maekawa: You mean the gain portion, when that&#x27;s going to hit?
+
+Hiroshi Hosotani: Regarding how much is going to be carried over to next fiscal year, unfortunately, I&#x27;m not able to give you clear guidance at this moment. Thank you. I see.
+
+Operator: Thank you very much. Next question, please. UBS Securities, Sasaki-san, please. Can you hear me?
+
+Tsubasa Sasaki: My name is Sasaki from UBS Securities. We can hear you, yes. Again, I have two questions, if I may. First, they&#x27;re both related to new plans. First is slide number 20 on page 20. You talk about the gains and losses in detail. Yes, you increased the volume, I understand that. But about the selling price and the expenditure. The selling price, it was JPY 689 billion initially, but it&#x27;s JPY 646 billion . What&#x27;s the reason for this difference? And also, the production cost difference. For the Middle East, the logistics will change, I do understand that. Still, it&#x27;s an increase of JPY 3 billion. The cost has gone down by JPY 3 billion. In the earlier slide, you said the tariff cost is JPY 12 billion and the shipping cost increase in the Middle East is JPY 4.4 billion. Plus or minus, it seems that there is an additional JPY 3 billion to JPY 4 billion. I want you to explain about this. That&#x27;s my first question, please.
+
+Hiroshi Hosotani: Hosotani here. About your question. You&#x27;re asking about FY 2026 profit and the projection. A few months ago, in your basic plan on page 22, the selling price was JPY 68.9 billion, whereas this time it appears to be JPY 64.6 billion. It&#x27;s down by JPY 4 billion. What&#x27;s the reason for that? Also, the production cost, I think overall, it appears to be the reduction of JPY 3 billion. In the earlier page, on page 15, you talk about the tariff cost going down by JPY 12 billion and the Middle East cost will increase up JPY 4 billion. I think there should be more costs, plus or minus, on page 15, it seems that there are other reasons for the increase in cost. That&#x27;s the intention of my question here. About the price. The change from April is about JPY 4 billion. In some of the regions, there has been a slight adjustment in the selling price. Depending on the region, there is a foreign exchange fluctuation, and in line with that, we have made adjustments in the selling price. As a result, this time, there is a slight drop in the selling price. That&#x27;s the pricing. About the cost. Yes. We talked about the impact of tariffs, and this is all included. Other than that, what increases the cost? Against April, amongst the cost, the steel cost, the unit price has gone up vis-à-vis what we projected in April. There&#x27;s a several billion JPY increase because of the increase in steel price.
+
+Tsubasa Sasaki: What regions are you talking about? Can you explain?
+
+Hiroshi Hosotani: In some of the regions. It&#x27;s not one single country, so I really cannot respond.
+
+Tsubasa Sasaki: In multiple countries, that is happening, right?
+
+Hiroshi Hosotani: Yes. Price adjustment. We are making price adjustments as needed, observing the situation.
+
+Tsubasa Sasaki: Okay. The second question, about mining sales projection. That is my second question. The last time, compared to your initial plan, excluding FX, if you look at the sales trend, Asia seems initially to be about minus JPY 15 billion, but now it is JPY 36 billion. Why is Asia bad? In Latin America, you say copper is good, Africa, gold is good, but can you explain? Oceania too, compared to the initial plan, you have upward revisions in sales. What has driven you to make such upward revisions in sales, please? That was my second question.
+
+Kiyoshi Hishinuma: Hishinuma, about mining, especially in Asia, Indonesia. We continue to see a sluggish demand, and I do understand that the price is JPY 60, but the cost remains high. DSI has started at B50, so it is more than 50%, but it seems to be starting from September, so bio 50%. I think that this has an impact. We always talk about the idle rate. In March it was around 18%, I believe I said, but currently, the situation is quite bad. April, May, 20%, and also as July, again, it is around 19% for June. I think that given this high rate, it will not lead to introducing new machines, and we are being conservative in terms of the projection. For other regions, copper and gold, yes, compared to April, things are improving. As I said earlier, first, we have to look at the mineral prices, and it is steady. The resource companies, their Capital Expenditure again is solid, 2025, 2026, 2027, it is not going down. We do understand that it will be a risk. About our sales projection, again, we have to think about the delivery timing, and there will be some ups and downs in terms of the different regions. For this fiscal year, compared to our April projection, when we explained in April, compared to that, within this fiscal year, we believe that there are more machines that will be delivered within the fiscal year. Gold and copper, and in terms of region, Australia, Latin America, the sales have been upward revised because of this background. Thank you.
+
+Tsubasa Sasaki: Australia. What led you to the upward revision? Australia. Coal?
+
+Kiyoshi Hishinuma: I think it is coal. Yes. No. Is it met coal? Yes, it is met coal, not thermal coal.
+
+Tsubasa Sasaki: Thank you very much.
+
+Operator: Thank you for the question. Let&#x27;s move on to the next one. Tanioka-san from SMBC Nikko, please.
+
+Shinji Tanioka: This is Tanioka from SMBC Nikko Securities. Thank you for taking my question. I have two questions. The first one being about this time for mining equipment and the upward revision. How much strength have you accounted for, or how conservative, or how achievable are the plans? In Latin America, excluding FX impact, I think it grew by 24% for Q1. If you exclude FX, the growth is likely to be only 6% from the original 2% for the year. For North America, it grew by 10% for Q1, but it was -1% for the year, but you only changed it to flat year-over-year. When you look at the growth in Q1 alone, the single-digit percentage growth you are expecting for the full year looks a little too conservative. For this upward revision that you did, have you accounted for the third and fourth quarters that conditions are going to stay strong, or have you only accounted for the strength you&#x27;ve seen in the first quarter? Can you share with us your views?
+
+Kiyoshi Hishinuma: This is Hishinuma speaking. Basically, typically, we do not do revisions in the first quarter, but we did it this time around because Q1 was quite strong, so we reflected that in our expectations. Of course, we have been reviewing. We do create full year expectations as well, and we have accounted for some impact. At this point in time, we look at the order fulfillment rates for mining, and we are currently at around 70%, 80%, and that has led to our current projections. To say a little more, for the deliveries that can be made during this fiscal year have been accounted for in our updates, and we are not yet at a time where we can exceed what we have set forth.
+
+Shinji Tanioka: Thank you. I see. My second question is regarding tariffs and passing on prices. increasing selling prices. You are not doing that for tariff increases. You do price increases inclusive of tariffs and not just for tariffs alone. I presume that Caterpillar is not as aggressive either. For price increases, is it easier to do? Because you&#x27;re getting the refunds, have you been receiving requests from customers to cut your prices? Have you decided on a policy as to what you&#x27;re going to do with the refunds you get?
+
+Hiroshi Hosotani: This is Hosotani speaking. Regarding tariffs, tariff costs and passing that on to selling prices is a practice we don&#x27;t resort in. What we are doing when it comes to price improvement are through our regular price increases. Up until now, tariffs were irrelevant to our price increases, and this policy remains unchanged. Regarding the refunds of tariffs, in Q1, it proceeded quite rapidly, and for this fiscal year, as planned, we are expecting JPY 30 billion of refunds. This is irrelevant to our pricing strategy for customers, so this will be reallocated back to our costs and inventories.
+
+Shinji Tanioka: I see. Thank you. That&#x27;s all from me.
+
+Operator: Thank you. The next questioner, please. Nikkei, Otake-san, please.
+
+Speaker 7: This is Otake from Nikkei. Can you hear me? Yes. Thank you very much. I would like to ask you about pricing strategy. Yes, I heard about your explanation about the foreign exchange rate. Well, you&#x27;ve made some adjustments in the pricing in some regions, but your understanding of the competition about their pricing and price increase and going forward, do you have any change in your thinking as to raising your prices?
+
+Hiroshi Hosotani: Hosotani will respond. Price increase and our pricing policy. There are different factors that determine the pricing. For example, we look at each of the markets, and when we produce our products, there are different raw materials that we use. We look at the raw material cost and the inflation of the market and demand. The competition, of course, is something that we do make reference to, but we overall take into consideration different factors in determining our prices. This policy continues to be the case. We have not made any changes. In regards to tariffs, as I said, the cost increase due to tariff, this has not been passed on to our selling price. That has not been the strategy for us. We look at different aspects. It depends on the market, but we look into different factors in deciding when and how much to increase the price.
+
+Speaker 7: Thank you for that explanation. Having heard that, you say that you incorporate different factors and the market environment is changing, but from your perspective, is it now easier to raise prices, or is it more difficult? What is the environment vis-à-vis price increase?
+
+Hiroshi Hosotani: The environment. Rather than talking about the environment, our way of thinking is that prices are we offer the value to our customers, and the price has to reflect that value that we offer, the products and service that we deliver. If the value of those products and services go up based on that, aligned with that, we would raise the price. That is our way of thinking. You&#x27;re asking whether the environment is making it easier or less easy to raise prices. Rather than that, what&#x27;s important is to look at whether or not our products and service value is increasing or not, because this is the trigger which determines whether or not we raise prices.
+
+Speaker 7: Thank you.
+
+Operator: Thank you for the question. Unfortunately, we only have limited amount of time left, next person will be the last person. Adachi-san from Goldman Sachs, please.
+
+Takeru Adachi: Hello, this is Adachi from Goldman Sachs. Thank you for taking my question. Can you hear me?
+
+Kiyoshi Hishinuma: Yes.
+
+Takeru Adachi: The first question is about numbers and the second question about orders. Just wanted to confirm some numbers. When you look at our results and plan and the volume product mix, can you give me the details and the breakdown? And out of production costs, can you give me the breakdown between tariff impact and tariff refunds and the Middle Eastern impact as well? Thank you.
+
+Hiroshi Hosotani: This is Hosotani speaking. For Q1 results, do you need those numbers? For volume product mix results and expectations, and for cost, just the results from the first quarter is what I need. For volume and product mix, year-over-year, minus JPY 4.9 billion, the details were, first, for volume, sales has grown. Volume impact, there was a positive impact of, roughly speaking, JPY 5 billion. Plus JPY 5 billion out of the total minus JPY 4.9 billion. There was minus JPY 10 billion also as an item, first related to cost increases in the Middle East shipping. Compared to assumptions from April, it turned out to be higher. There were some cost increases there. The rest, there has been a mix difference year-over-year, area mix wise. Asia business was down. That led to more negative impact. That&#x27;s a comparison year-over-year. Also, regarding tariffs too, right?
+
+Takeru Adachi: Yes.
+
+Hiroshi Hosotani: The breakdown of costs, production costs. The breakdown of JPY 18.8 billion. Regarding tariffs, cost itself was about JPY 21 billion. On the other hand, for refunds, like I&#x27;ve repeatedly been saying, in Q1, it was a little bit over JPY 9 billion that was accounted for. In that net, costs were a little bit over JPY 10 billion. That&#x27;s the impact in increase year-over-year. By the way, how about the inflation impact coming from the Middle Eastern circumstances or Middle East situation impact? Oil cost increased. However, in Q1, over the course of the three months of Q1, the impact was not that big, and it was only JPY several billions.
+
+Takeru Adachi: Quickly, I&#x27;d like to ask you about the B/B ratio. Can I ask you the situation of K Limited and Komatsu Germany? For K Limited, Asia is a little challenging, but the B/B ratio looks good. I was wondering where you&#x27;re getting the increase from and what are the destinations as well as the products. For Komatsu Germany, the PC series year-over-year, where it looks 50% worse, can you also walk me through the reasons why?
+
+Kiyoshi Hishinuma: This is Hishinuma speaking. For the B/B ratio, it&#x27;s a six-month average that is being utilized for the numerator and the denominator. When we make shipments, it goes down, it&#x27;s a little bit hard to track. For Komatsu Limited, Indonesia is performing poorly, from a demand point of view or orders point of view, shipments are proceeding whilst we&#x27;re not receiving orders. That&#x27;s leading to these results. For example, for mid-size dump trucks that we make in Ibaraki, if we&#x27;re able to see an increase, we&#x27;ll see better numbers. It&#x27;s not just Indonesia. That impacts the B/B ratio, too. For Germany, on the other hand, the value is high, but on a unit basis or volume basis. Actually, orders have been building up quite nicely. The order backlog are at extraordinary levels. However, when we go through shipments, the numbers turn out to be looking like this. It&#x27;s a difficult KPI to manage and communicate about.
+
+Takeru Adachi: By the way, for Komatsu Limited and mid-size dump trucks, are they increasing because of the U.S. or Australia? Is that where they&#x27;re shipped to?
+
+Kiyoshi Hishinuma: Actually, Africa, we&#x27;ve been seeing an increase there. When we see an increase towards those destinations, we see the numbers turn out to be this way for B/B. Thank you.
+
+Operator: Sorry, I exceeded the given time. Unfortunately, we have run out of time, we would like to end the Q&amp;A session. This concludes Komatsu&#x27;s fiscal 2026 Q1 results briefing.
+
+Kiyoshi Hishinuma: Thank you very much for joining today.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 6301 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['2022.3기','2023.3기','2024.3기','2025.3기','2026.3기'];
+const QS=['25.6월','25.9월','25.12월','26.3월','26.6월'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'¥M',
+  series:[
+    {name:'매출',color:PAL[0],data:[2802323,3543475,3865122,4104395,4132751]},
+    {name:'영업이익',color:PAL[1],data:[324165,499912,613754,663101,570541]},
+    {name:'순이익',color:PAL[4],data:[224683,326113,393075,439256,376191]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[27.8,29.3,31.3,32.2,30.5]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[27.8,29.3,31.3,32.2,30.5]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[11.6,14.1,15.9,16.2,13.8]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'¥M',
+  series:[
+    {name:'매출',color:PAL[0],data:[909524,982063,1023897,1217267,1043143]},
+    {name:'영업이익',color:PAL[1],data:[140391,136670,141954,151526,151553]},
+    {name:'순이익',color:PAL[4],data:[91194,84389,94226,106382,96153]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[32.7,31.2,30.6,28.2,32.0]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[32.7,31.2,30.6,28.2,32.0]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[15.4,13.9,13.9,12.4,14.5]}
+  ]});
+
+createToggleBarChart($('ch-seg'),{labels:['건설·광산·유틸리티','리테일 파이낸스','산업기계 및 기타'],
+  legendId:'lg-seg',h:300,unit:'¥억',
+  series:[
+    {name:'분기 매출',color:PAL[0],unit:'¥억',data:[9669,327,529]},
+    {name:'부문이익',color:PAL[1],unit:'¥억',data:[1301,96,90]}
+  ]});
+
+createToggleBarChart($('ch-demand'),{labels:['7대 시장','북미','유럽','아시아','일본','광산장비'],
+  legendId:'lg-demand',h:300,unit:'%',
+  series:[
+    {name:'26.6월기 수요 증감률',color:PAL[0],unit:'%',data:[12,11,4,4,-11,-12]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['매출','영업이익','순이익'],
+  legendId:'lg-guide',h:300,unit:'¥억',
+  series:[
+    {name:'4월 전망',color:PAL[2],unit:'¥억',data:[41180,5080,3180]},
+    {name:'7월 수정',color:PAL[0],unit:'¥억',data:[43020,5550,3490]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='KOM_FY26Q1_20260729_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

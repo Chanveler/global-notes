@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  히타치 (6501.T) FY2026 1분기 실적 리뷰 — 2026-07-29 설명회
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 전력기기 판가가 원가가 아니라 수급 때문에 오른다고 CFO 가 못 박음
+  · 엔비디아와 800V 데이터센터 아키텍처 · 2028년 채택
+  · ⚠ 3월 결산 — FY2026 1분기 = 2026년 4~6월 = 집계 Q1 2027
+  · ⚠ 회사 강조 지표는 조정 EBITA
+════════════════════ -->
+<title>히타치 (6501.T) FY2026 1분기 실적 리뷰 — 2026-07-29</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">히타치</span>
+  <span class="tb-code">6501 · 도쿄증권거래소</span>
+  <span class="tb-price">분기 매출 ¥2조 7,096억</span>
+  <span class="tb-chg">+20% · 에너지 부문 +37%</span>
+  <span class="tb-badge">수주잔고 ¥10조 돌파</span>
+  <span class="tb-date">발표일 <b>2026-07-29</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>히타치 (6501.T) FY2026 1분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+전력기기·중공업 — 「판가가 원가 때문이 아니라 수급 때문에 오른다」는 진술이 국내 전력기기와 직결됨 |
+실적 이벤트 리포트 | 설명회 <b>2026-07-29</b> · 분기종료 <b>2026-06-30</b> |
+회계 <b>IFRS</b>(회사 강조 지표는 조정 EBITA) · 통화 <b>JPY</b> · <b>3월 결산</b> |
+데이터: 회사 IR 설명회 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 매우 긍정</span>
+    <span class="badge b-green">1분기 매출·조정EBITA 사상 최고</span>
+    <span class="badge b-green">전력망 수주잔고 ¥10조 돌파</span>
+    <span class="badge b-blue">엔비디아와 800V 개발</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출 +20%</b> · 매출과 조정 EBITA 모두 1분기 기준 사상 최고 ·
+            <b>네 부문 전부 두 자릿수 성장</b></li>
+        <li>⚠ <b>특수 요인(환율·사업 재편)을 빼면 +10%</b> 임</li>
+        <li><b>에너지 부문 매출 +37%</b>(환율 제외 <b>+24%</b>) —
+            <b>전력망만 보면 달러 기준 +35%</b>, <b>히타치에너지 +22%</b> 임</li>
+        <li><b>에너지 수주잔고가 ¥10조를 넘었음</b> — 유럽의 대형 HVDC 사업이 이끌었음</li>
+        <li>연간 전망을 매출·조정EBITA·순이익·핵심잉여현금흐름·ROIC 모두 상향했음.
+            에너지만 매출 +¥3,600억, 조정EBITA +¥760억 임</li>
+        <li><b>설비투자를 전년 대비 ¥1,700억 넘게 늘림</b> — <b>전력망과 에너지에 집중</b></li>
+        <li>1분기에 <b>자사주 ¥1,500억</b> 을 매입했고 <b>미집행분 약 ¥4,000억</b> 이 남아 있음</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>표면 성장률의 절반이 환율임</b> — 매출이 <b>+20%</b> 인데
+            <b>특수 요인을 빼면 +10%</b> 임. 연간으로도 <b>+11%</b> 대 <b>+9%</b> 임.
+            2분기 이후 환율 가정을 <b>달러 160엔, 유로 185엔</b> 으로 올려 잡았으므로
+            <b>엔이 되돌아오면 전망도 되돌아감</b></li>
+        <li><b>중동이 아직 변수임</b> — 1분기 영향은 <b>당초 예상보다 작았으나</b>
+            대형 사업 하나가 영향을 받았고 <b>원자재 부족과 원가 상승</b> 도 있었음.
+            회사는 「어떻게 전개되느냐에 따라 큰 변동성의 원천으로 남아 있다」고 밝혔고
+            2분기 이후 위험을 전망에 넣었음</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">매출 증가</div><div class="kpi-val">+20%</div><div class="kpi-sub"><span class="dn">특수 제외 +10%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">에너지 매출</div><div class="kpi-val">+37%</div><div class="kpi-sub"><span class="up">환율 제외 +24%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">에너지 수주잔고</div><div class="kpi-val">¥10조 초과</div><div class="kpi-sub"><span class="up">유럽 HVDC</span></div></div>
+    <div class="kpi"><div class="kpi-lab">조정 EBITA 마진</div><div class="kpi-val">11.9%</div><div class="kpi-sub"><span class="up">+1.1%p</span></div></div>
+    <div class="kpi"><div class="kpi-lab">루마다 비중</div><div class="kpi-val">43%</div><div class="kpi-sub">연간 목표 44%</div></div>
+    <div class="kpi"><div class="kpi-lab">설비투자 증액</div><div class="kpi-val">+¥1,700억</div><div class="kpi-sub">전력망·에너지 집중</div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — 전력기기 값이 「수급 때문에」 오른다고 CFO 가 못 박은 분기임.
+    「원가 때문에 가격을 올린다는 이야기가 아니라, 높은 수요와 공급 상황 때문」 이라고 밝혔음.
+    변압기 같은 <b>기본 수주</b> 가 잘됐다는 언급도 함께 나왔음.</div>
+  <p class="note">⚠ <b>연도 라벨이 두 갈래</b> 임 — 회사의 「FY2026 1분기」와 집계의 「Q1 2027」이
+    같은 2026년 4~6월임. 이 리포트는 <b>월 라벨</b> 로 통일했음.
+    ⚠ 회사가 강조하는 <b>조정 EBITA</b> 와 ②③ 시계열의 <b>영업이익</b> 은 다른 지표임.
+    컨센서스 수치는 확보하지 못해 「확인 불가」로 두었음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (2022.3기~2026.3기)</h2>
+<p class="sub">IFRS 기준. <b>각 회계연도는 3월에 끝남</b> — 「2026.3기」는 2025년 4월~2026년 3월임
+  (회사 표기로는 FY2025). <b>매출은 제자리인데 이익률이 계속 올랐음</b>.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022.3기</text><rect x="88.17599999999999" y="156.4014128" width="34.016" height="139.5985872" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="151.4014128" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,264,602</text><rect x="126.19199999999998" y="285.9599904" width="34.016" height="10.040009600000019" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="280.9599904" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">738,236</text><rect x="164.20799999999997" y="288.06480799999997" width="34.016" height="7.935192000000029" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="283.06480799999997" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">583,470</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023.3기</text><rect x="246.57600000000002" y="148.01636000000002" width="34.016" height="147.98363999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="143.01636000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,881,150</text><rect x="284.59200000000004" y="283.1853184" width="34.016" height="12.814681599999972" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="278.1853184" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">942,256</text><rect x="322.608" y="287.1719136" width="34.016" height="8.828086400000018" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="282.1719136" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">649,124</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024.3기</text><rect x="404.976" y="163.6894624" width="34.016" height="132.3105376" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="158.6894624" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,728,716</text><rect x="442.992" y="285.020176" width="34.016" height="10.979824000000008" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="280.020176" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">807,340</text><rect x="481.008" y="287.9774144" width="34.016" height="8.022585600000014" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="282.9774144" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">589,896</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025.3기</text><rect x="563.3760000000001" y="162.946168" width="34.016" height="133.053832" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="157.946168" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,783,370</text><rect x="601.392" y="282.913876" width="34.016" height="13.086123999999984" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="277.913876" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">962,215</text><rect x="639.4080000000001" y="287.6261536" width="34.016" height="8.37384639999999" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="282.6261536" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">615,724</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2026.3기</text><rect x="721.7760000000001" y="152.01977839999998" width="34.016" height="143.98022160000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="147.01977839999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,586,781</text><rect x="759.792" y="278.2230184" width="34.016" height="17.7769816" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="273.2230184" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,307,131</text><rect x="797.8080000000001" y="285.0877952" width="34.016" height="10.912204799999984" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="280.0877952" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">802,368</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">10%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="143.2,70.24000000000001 301.6,72.05333333333331 460,55.73333333333335 618.4000000000001,34.879999999999995 776.8000000000001,24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="70.24000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="72.05333333333331" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="55.73333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="34.879999999999995" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="24" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익(¥백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022.3기</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023.3기</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024.3기</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025.3기</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2026.3기</text><polyline points="66,63.44 262,64.98666666666665 458,51.06666666666666 654,33.27999999999997 850,24" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="63.44" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="64.98666666666665" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="51.06666666666666" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="33.27999999999997" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="24" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,200.32 262,188.72 458,191.81333333333333 654,180.2133333333333 850,160.88" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="200.32" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="188.72" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="191.81333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="180.2133333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="160.88" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>2022.3기</th><th>2023.3기</th><th>2024.3기</th><th>2025.3기</th><th>2026.3기</th></tr></thead>
+<tbody>
+<tr><td>매출 (¥백만)</td><td>10,264,602</td><td>10,881,150</td><td>9,728,716</td><td>9,783,370</td><td class="hl"><b>10,586,781</b></td></tr>
+<tr><td>매출총이익 (¥백만)</td><td>2,558,621</td><td>2,689,087</td><td>2,582,087</td><td>2,820,843</td><td class="hl"><b>3,179,529</b></td></tr>
+<tr><td>영업이익 (¥백만)</td><td>738,236</td><td>942,256</td><td>807,340</td><td>962,215</td><td class="hl"><b>1,307,131</b></td></tr>
+<tr><td>순이익 (¥백만)</td><td>583,470</td><td>649,124</td><td>589,896</td><td>615,724</td><td class="hl"><b>802,368</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>24.9</td><td>24.7</td><td>26.5</td><td>28.8</td><td class="hl"><b>30.0</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>7.2</td><td>8.7</td><td>8.3</td><td>9.8</td><td class="hl"><b>12.3</b></td></tr>
+<tr><td>EPS (¥)</td><td>120.59</td><td>136.78</td><td>126.75</td><td>133.72</td><td class="hl"><b>176.63</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출은 4년 동안 ¥10조 언저리에서 거의 그대로 인데
+  <b>영업이익률이 7.2%에서 12.3%</b> 로, 매출총이익률이 <b>24.9%에서 30.0%</b> 로 올랐음.
+  포트폴리오를 팔고 정리해 남은 것의 질을 높인 결과 이며,
+  이번 분기의 에너지 부문 강세가 그 위에 얹히고 있음.</div>
+<p class="note"><b>출처</b>: 회사 IR 및 stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.
+  ⚠ 여기의 <b>영업이익</b> 은 회사가 강조하는 <b>조정 EBITA</b> 와 다른 지표임.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 부문별 실적</h2>
+<p class="sub">집계 기준 분기 시계열. 3월 결산이라 <b>26.3월기(4분기)가 계절적으로 가장 큼</b>.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">1,000,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">2,000,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">3,000,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">4,000,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.6월</text><rect x="88.17599999999999" y="142.4339" width="34.016" height="153.5661" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="137.4339" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,258,325</text><rect x="126.19199999999998" y="281.650912" width="34.016" height="14.349087999999995" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="276.650912" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">211,016</text><rect x="164.20799999999997" y="282.930128" width="34.016" height="13.069871999999975" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="277.930128" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">192,204</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.9월</text><rect x="246.57600000000002" y="124.022492" width="34.016" height="171.977508" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="119.022492" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,529,081</text><rect x="284.59200000000004" y="270.504352" width="34.016" height="25.495648000000017" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="265.504352" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">374,936</text><rect x="322.608" y="276.915256" width="34.016" height="19.084744" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="271.915256" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">280,658</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.12월</text><rect x="404.976" y="111.421412" width="34.016" height="184.578588" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="106.421412" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,714,391</text><rect x="442.992" y="274.398304" width="34.016" height="21.601696000000004" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="269.398304" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">317,672</text><rect x="481.008" y="284.732536" width="34.016" height="11.267464000000018" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="279.732536" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">165,698</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.3월</text><rect x="563.3760000000001" y="86.22108800000001" width="34.016" height="209.778912" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="81.22108800000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,084,984</text><rect x="601.392" y="263.263712" width="34.016" height="32.736288" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="258.263712" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">481,416</text><rect x="639.4080000000001" y="284.861056" width="34.016" height="11.13894399999998" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="279.861056" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">163,808</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.6월</text><rect x="721.7760000000001" y="111.748152" width="34.016" height="184.251848" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="106.748152" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,709,586</text><rect x="759.792" y="275.98848399999997" width="34.016" height="20.01151600000003" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="270.98848399999997" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">294,287</text><rect x="797.8080000000001" y="283.1174" width="34.016" height="12.882600000000025" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="278.1174" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">189,450</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,96.75999999999999 301.6,90.63999999999999 460,93.36000000000001 618.4000000000001,87.91999999999999 776.8000000000001,92.68" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="96.75999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="90.63999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="93.36000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="87.91999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="92.68" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익(¥백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.6월</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.9월</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.12월</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.3월</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.6월</text><polyline points="66,86.06 262,80.84 458,83.16 654,78.52000000000001 850,82.58000000000001" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="86.06" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="80.84" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="83.16" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="78.52000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="82.58000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,202.06 262,170.16 458,188.14 654,165.51999999999998 850,192.78" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="202.06" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="170.16" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="188.14" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="165.51999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="192.78" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.6월기</th><th>25.9월기</th><th>25.12월기</th><th>26.3월기</th><th>26.6월기</th></tr></thead>
+<tbody>
+<tr><td>매출 (¥백만)</td><td>2,258,325</td><td>2,529,081</td><td>2,714,391</td><td>3,084,984</td><td class="hl"><b>2,709,586</b></td></tr>
+<tr><td>매출총이익 (¥백만)</td><td>661,459</td><td>764,385</td><td>809,046</td><td>944,639</td><td class="hl"><b>809,673</b></td></tr>
+<tr><td>영업이익 (¥백만)</td><td>211,016</td><td>374,936</td><td>317,672</td><td>481,416</td><td class="hl"><b>294,287</b></td></tr>
+<tr><td>순이익 (¥백만)</td><td>192,204</td><td>280,658</td><td>165,698</td><td>163,808</td><td class="hl"><b>189,450</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>29.3</td><td>30.2</td><td>29.8</td><td>30.6</td><td class="hl"><b>29.9</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>9.3</td><td>14.8</td><td>11.7</td><td>15.6</td><td class="hl"><b>10.9</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출이 전년 같은 분기 대비 20% 늘었음</b>(¥2조 2,583억 → 2조 7,096억).
+  1분기는 이 회사에서 계절적으로 가장 작은 분기라 <b>전년 같은 분기와 견주는 것이 맞음</b>.
+  회사 기준으로 <b>조정 EBITA 마진 11.9%</b>(<span class="up">+1.1%p</span>)임.</div>
+
+<h3>부문별 실적 (26.6월기)</h3>
+<div class="chart" id="ch-seg" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="198" y2="198" stroke="#252d3a" stroke-width="1"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">에너지</text><rect x="119" y="41.39999999999998" width="42" height="214.60000000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="36.39999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">37</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">DSS</text><rect x="317" y="192.2" width="42" height="63.80000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="187.2" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11</text><rect x="363" y="215.4" width="42" height="40.599999999999994" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="210.4" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7.0</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">모빌리티</text><rect x="561" y="111" width="42" height="145" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="106" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">커넥티브</text><rect x="713" y="180.6" width="42" height="75.4" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="175.6" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13</text><rect x="759" y="111" width="42" height="145" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="106" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25</text></svg></div><div class="legend" id="lg-seg" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>26.6월기 매출 증감</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>26.6월기 수주 증감</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>부문</th><th>수주</th><th>매출</th><th>연간 매출 전망 상향</th><th class="rel">회사 설명</th></tr></thead>
+<tbody>
+<tr class="hl"><td><b>에너지 (전력망)</b></td><td class="up"><b>크게 증가</b></td>
+  <td class="up"><b>+37%</b></td><td class="up"><b>+¥3,600억</b></td>
+  <td class="rel"><b>송전 기기의 이어지는 강한 수요</b>. 유럽의 <b>여러 대형 HVDC 사업</b>.
+    <b>수주잔고 ¥10조 초과</b>. 조정EBITA 전망 <b>+¥760억</b>, 마진 <b>14.2%</b>(+1.3%p)</td></tr>
+<tr><td>DSS (디지털 시스템·서비스)</td><td class="up">+7%</td><td class="up">+11%</td>
+  <td class="up">+¥300억</td>
+  <td class="rel">일본의 <b>AI 전환 사업</b> 과 <b>현대화 사업</b> 이 이끌었음.
+    <b>글로벌 스토리지</b> 도 수주에 기여. 조정EBITA 전망 +¥80억</td></tr>
+<tr class="hl"><td>모빌리티</td><td class="up"><b>+25%</b></td><td class="up">증가</td>
+  <td class="up">+¥1,000억</td>
+  <td class="rel"><b>대형 신호·제어 사업</b> 이 이끌었음. <b>철도 신호</b> 같은 루마다 사업 호조.
+    조정EBITA 전망 +¥90억, 마진 <b>+1.2%p</b></td></tr>
+<tr class="hl"><td>커넥티브 인더스트리즈</td><td class="up"><b>+25%</b></td><td class="up">+13%</td>
+  <td class="up">+¥1,000억</td>
+  <td class="rel"><b>계측·분석 장비</b> 가 수주를 이끌었음.
+    매출은 빌딩 시스템 서비스 확대와 <b>반도체 제조 장비</b>,
+    <b>반도체 계측·검사 장비</b> 성장이 이끌었음. 조정EBITA 전망 +¥140억</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>특수 요인을 뺀 연간 성장률 (회사 제시)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>1분기</th><th>연간 전망</th><th class="rel">동인</th></tr></thead>
+<tbody>
+<tr class="hl"><td>연결</td><td>+10%</td><td><b>+9%</b></td>
+  <td class="rel">조정EBITA 마진 <b>+1.0%p</b></td></tr>
+<tr class="hl"><td>에너지</td><td>—</td><td><b>+21%</b></td>
+  <td class="rel">⚠ 2분기 이후 성장률은 완만해 보이나 절대 증가액은 1분기를 웃돎.
+    <b>전력망 설비투자</b>, <b>인력 증원과 생산성 개선을 통한 생산능력 확대</b> 가 이끔</td></tr>
+<tr><td>DSS</td><td>—</td><td>+6%</td><td class="rel">AI 전환과 현대화가 주 동인</td></tr>
+<tr><td>모빌리티</td><td>—</td><td>1분기 성장률 유지</td>
+  <td class="rel">철도 신호와 차량 사업의 <b>구성 개선</b> 과 원가 절감</td></tr>
+<tr><td>커넥티브 인더스트리즈</td><td>—</td><td>+6%</td>
+  <td class="rel"><b>반도체 제조 장비</b>, 임상 분석기, 계측·분석 장비, 빌딩 서비스</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>지역별 해외 매출 성장 (26.6월기)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>해외 성장</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>에너지</td><td class="up"><b>+35%</b></td>
+  <td class="rel"><b>유럽과 북미를 포함해 전 지역</b> 에서 성장</td></tr>
+<tr><td>커넥티브 인더스트리즈</td><td class="up">+21%</td>
+  <td class="rel"><b>주로 중국</b>. 빌딩 시스템 서비스 확대와
+    <b>반도체 제조·검사·계측 장비</b></td></tr>
+<tr><td>모빌리티</td><td class="up">+18%</td>
+  <td class="rel"><b>철도 제어 사업</b> 이 이끌었고 <b>특히 유럽</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>가격에 대한 회사 발언 (원문 인용)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>대목</th><th class="rel">발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>전력기기 판가</td>
+  <td class="rel">「많은 제품에서 원가가 오르고 있습니다. 조달 원가가 오르고 판가도 오르고 있습니다.
+    원가 때문에 가격을 올린다는 이야기가 아니라, 높은 수요와 공급 상황 때문입니다」</td></tr>
+<tr><td>원가 연동 조항</td>
+  <td class="rel">「HVDC 사업은 5~6년이 걸립니다. 인플레이션 위험을 줄이는 것이 하나입니다 …
+    여러 지수를 써서 원가가 오르면 고객 판가에 반영할 수 있게 해 두었습니다.
+    이것은 이익을 늘리는 것이 아니라 사업을 안정시키는 것입니다」</td></tr>
+<tr class="hl"><td>메모리 가격</td>
+  <td class="rel">「D램 가격이 오르고 있다고 지적하셨는데, 이에 대해서는
+    기본적으로 원가를 판가로 전가하고 있습니다. 물량이 전반적으로 늘고 있어
+    매출과 이익이 함께 늘고 있습니다」</td></tr>
+<tr><td>기본 수주</b></td>
+  <td class="rel">「대형 수주 말고도 이른바 기본 수주가 있습니다.
+    예를 들어 변압기 같은 기기가 아주 잘됐고 그것이 1분기 실적에 크게 기여했습니다」</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>「원가가 아니라 수급 때문에 판가가 오른다」</b>는 구분이 핵심임.
+  원가 연동은 <b>이익이 아니라 안정</b> 을 주고 <b>진짜 이익은 수급이 만든 가격</b> 에서 나옴.</div>
+
+<h3>현금흐름과 주주환원</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>핵심 잉여현금흐름</td>
+  <td class="rel">전년 수준을 웃돌았음. 대형 선수금을 뺀 기준으로는 전년 대비 ¥2,000억 이상 증가 —
+    조정EBITA 증가와 <b>매출채권 회수 개선</b> 이 이끌었음</td></tr>
+<tr><td>총자산</td><td class="rel">약 <b>¥15조</b> 로 FY2025 말과 거의 같음.
+  <b>현금전환주기가 짧아졌음</b> — 매출채권 감소와 선수금 증가 때문임</td></tr>
+<tr class="hl"><td>설비투자</td>
+  <td class="rel"><b>전년 대비 ¥1,700억 넘게 늘림</b>. <b>전력망과 에너지에 집중</b>.
+    <b>AI 도입을 앞당기기 위한 전사 전략 투자</b> 도 늘림</td></tr>
+<tr class="hl"><td>자사주 매입</td>
+  <td class="rel">1분기에 <b>¥1,500억</b> 매입 — 연간 계획의 <b>27%</b>.
+    2분기 이후 <b>미집행분 약 ¥4,000억</b> 이 남아 있음</td></tr>
+<tr><td>인수</td>
+  <td class="rel">모빌리티가 북미 대중교통 IT 회사 <b>클레버 디바이시스</b> 인수를 마쳤음.
+    철도를 넘어 <b>복합 운송 영역</b> 으로 넓힐 계획임</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>루마다와 HMAX</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>수치</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>루마다 비중</td><td><b>43%</b></td>
+  <td class="rel">FY2026에 <b>약 ¥5조</b>(<span class="up">+22%</span>)로 매출의 <b>44%</b> 를 목표.
+    조정EBITA 는 <b>+17%</b></td></tr>
+<tr class="hl"><td>HMAX 1분기 매출</td><td><b>약 ¥1,100억</b></td>
+  <td class="rel">연간 전망 <b>¥5,050억</b> 대비 <b>22% 진척</b>.
+    ⚠ 이 가운데 <b>절반이 커넥티브 인더스트리즈</b>(빌딩·하이테크)이고
+    철도, 그다음 DSS 와 에너지 순임. 마진은 <b>대체로 20% 이상</b> 으로 고름</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 설명회</h2>
+<p class="sub">2026-07-29 · 4.1 발표 핵심 · 4.2 질의응답 전 문항.
+  <b>가토 도모미 CFO</b>, <b>하타케야마 마사시 부CFO</b>, <b>다마이 신이치로 IR 총괄</b>.
+  질문자 6명(기관투자자·애널리스트·언론).</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">1분기 사상 최고</div>
+  매출이 전년 대비 <b>20%</b> 늘었고 사업 확대와 우호적인 환율이 함께 작용했음.
+  매출과 조정 EBITA 모두 1분기 기준 사상 최고 임.
+  <b>에너지 전력망 사업의 이어지는 호조</b> 를 앞세워
+  DSS·에너지·모빌리티·커넥티브 인더스트리즈 네 부문 전부 두 자릿수 매출 성장 을 냈음.
+  1분기 중동 상황의 영향은 당초 예상보다 작았음.
+</div>
+<div class="comment">
+  <div class="h">이익과 현금흐름</div>
+  분기 이익은 작년 공조 사업 재편에 딸린 <b>약 ¥500억의 특별배당</b> 영향에도
+  전년과 대체로 같았음. <b>같은 기준으로 보면 증익</b> 으로 봄.
+  <b>핵심 잉여현금흐름</b> 도 대형 선수금이 없었는데도 전년 수준을 웃돌았고
+  <b>매출채권 회수 개선</b> 이 뒷받침했음.
+  조정 EBITA 마진은 사업 확대 등으로 <b>110bp</b> 좋아졌고,
+  전사 전략 투자 확대와 중동 영향, 일회성, 환율을 반영해 <b>11.9%</b> 가 됐음.
+</div>
+<div class="comment">
+  <div class="h">연간 전망 상향</div>
+  1분기 실적이 계획을 웃돌았고 수주 흐름과 환율 가정 변경을 반영해
+  매출·조정EBITA·순이익·핵심잉여현금흐름·ROIC 를 모두 올렸음.
+  2분기 이후 환율 가정을 <b>달러 160엔, 유로 185엔</b> 으로 고쳤음.
+  연간 매출은 사업 확대로 <b>+9%</b>, 가전과 ATM 사업 재편과 환율까지 넣으면 <b>+11%</b> 임.
+  조정 EBITA 마진은 <b>13%</b> 에 이를 것으로 봄.
+  유기적 성장을 위해 생산능력 투자를 포함한 설비투자를 늘리고
+  AI 도입을 앞당기기 위한 전사 전략 투자도 확대할 계획임.
+</div>
+<div class="comment">
+  <div class="h">에너지 — 수주잔고 ¥10조 돌파</div>
+  1분기 에너지 수주가 <b>전년 대비 크게 늘었음</b>.
+  <b>송전 기기의 이어지는 강한 수요</b> 에 힘입어 환율 효과를 포함해 매출이 <b>37%</b> 늘었음.
+  전력망 사업은 <b>유럽의 여러 대형 HVDC 사업</b> 에서 전력망 기기 수요가 견조했던 덕을 봤음.
+  <b>수주잔고가 ¥10조를 넘었음</b>.
+  연간 매출 전망을 <b>¥3,600억</b>, 조정EBITA 전망을 <b>¥760억</b> 올렸고
+  조정EBITA 마진은 <b>130bp 올라 14.2%</b> 가 될 것으로 봄.
+</div>
+<div class="comment">
+  <div class="h">중동</div>
+  1분기에 <b>중동의 대형 사업 하나가 영향</b> 을 받았고
+  <b>일부 원자재 부족과 원가 상승</b> 도 있었음.
+  다만 <b>영향은 당초 예상보다 제한적</b> 이었음.
+  2분기 이후의 위험을 현재 전망에 넣었으나 <b>불확실성이 크고 바뀔 수 있음</b>.
+</div>
+<div class="comment">
+  <div class="h">중기계획 진척</div>
+  「인스파이어 2027」의 두 번째 해에 좋은 출발 을 했다고 봄.
+  특히 오늘 설명한 일회성 요인을 뺀 성장 동인이 대단히 지속 가능하다고 봄.
+  다만 <b>중동 정세와 대외 사업 환경의 불확실성</b> 이 남아 있어
+  성장 전략을 밀면서 <b>위험 관리도 계속 강화</b>하겠음.
+</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">질문자 6명 · 12문항. 문항을 고르지 않고 전부 실음. 전문은 부록 참조.</p>
+
+<h3>다키자와 노리유키 (피델리티)</h3>
+<div class="qa"><div class="q">Q1. 1분기 <b>에너지 부문의 마진</b> 이 가정보다 좋았는지.
+  연간 전망보다 높아 보이는데 이유는. 2분기 이후에도 같은 이유로 높아지는지.</div>
+<div class="a">(가토 CFO) 계획이 있었는데 <b>그보다 좋은 숫자</b> 였음.
+  엔화로 보면 환율의 영향이 있으나 <b>달러 기준으로도 늘고</b> 있음.
+  주로 <b>수주 상황이 가정보다 매우 강했음</b>.
+  1분기에 대형 수주를 받았다고 말씀드렸음. 그 밖에 <b>이른바 기본 수주</b>, 대형은 아니지만
+  예를 들어 변압기 같은 기기가 아주 잘됐고 그것이 1분기 실적에 크게 기여했음.
+  <b>채용 증가를 포함해 설비투자</b> 를 하고 있어 <b>생산능력을 늘리고 있고 생산성도 높아졌음</b>.
+  작년에도, 1분기에도 가정보다 좋았음.
+  만드는 제품이 많고 진행 중인 사업도 아주 많음. 가능한 한 좋은 균형을 잡으려 하고 있고
+  <b>IT 에 투자한 것이 정말로 기여</b>하고 있음.
+  2분기 이후 비율로 보면 1분기보다 완만해 보이나 1분기의 절대 증가액을 보면 3배 이상 임.
+  2분기와 4분기의 전년 대비 성장률은 1분기와 비슷할 수 있고 마진도 그러함.
+  <b>100bp 이상</b> 이 저희 가정임. 즉 이 수준이 유지된다는 뜻임.
+  다만 지금 예측할 수 없는 것은 <b>현장의 생산 효율 개선</b> 임 —
+  현장의 기여와 노력에 달려 있어 <b>오르내릴 수 있음</b>.</div></div>
+<div class="qa"><div class="q">Q2. <b>HMAX</b> 의 조정EBITA 비율이 22%라고 했음.
+  네 부문 가운데 어디가 HMAX 에 기여하고 이익률 개선에 기여하는지.</div>
+<div class="a">(가토 CFO) HMAX 는 작년에 연간 숫자만 있어 <b>전년 대비 1분기 성장률은 공개할 수 없음</b>.
+  다만 <b>두 자릿수 성장</b> 이 있다고 보며 특히
+  커넥티브 인더스트리즈의 빌딩과 하이테크, 그리고 모빌리티의 철도 가 기여함.
+  빌딩은 알려 드린 대로 <b>원격 감시용 HMAX</b> 이고
+  하이테크는 특히 <b>설비 예지 분석</b> 임.
+  마진은 <b>20% 이상으로 고르게</b> 나옴.
+  다른 부문의 이익률과 견주면 여기의 성장이 <b>정말로 두드러져</b> 보이며 그것이 매력임.</div></div>
+
+<h3>히라카와 미키오 (뱅크오브아메리카 증권)</h3>
+<div class="qa"><div class="q">Q3. <b>국내 IT</b> 에 대해. AI 전환과 현대화가 이끄는 것은 이해함.
+  투자자의 날에 <b>7% 성장</b> 을 말했는데 그것으로는 <b>¥5조</b> 에 이르기 어려움.
+  <b>두 자릿수 성장</b> 이 보이는지. 보인다면 언제인지. AI 를 지렛대로 삼을 <b>역량</b> 은 충분한지.</div>
+<div class="a">(가토 CFO) 올해 국내 IT 서비스는 <b>한 자릿수 후반의 수주</b> 가 보임.
+  말씀대로 <b>이것만으로는 ¥5조에 못 미침</b>. 동인은 둘임.
+  하나는 <b>AI 를 지렛대로 삼는 것</b> 임. 생산성을 얼마나 개선하느냐가 열쇠임.
+  <b>2025년 말 기준으로 10%의 생산성 개선</b> 을 이뤘음.
+  이 숫자를 더 밀어 올리려 하고 있고 <b>FY2027에는 10%에서 30%로</b> 올리는 것이 내부 목표임.
+  <b>야심 찬 목표</b> 이고 어디까지 이룰지는 아직 잘 보이지 않으나
+  생산성 개선에 크게 기여할 요소임.
+  다른 하나는 <b>비유기적 성장 투자</b> 임. 국내 IT 서비스에서는 그리 많이 하지 않으나
+  특정 영역에 기회가 있다면 <b>그 순간을 잡고</b> 싶음.
+  이 두 동인이 작동하면 <b>¥5조가 사정권에 들어온다</b>고 내다보기 시작할 수 있음.</div></div>
+<div class="qa"><div class="q">Q4. 생산성 개선이 <b>어떻게 작동</b>하는지.</div>
+<div class="a">(가토) 국내 시장에서 <b>IT 인력이 한정</b>돼 있어
+  <b>모든 수요를 온전히 받아 내지 못해</b> 왔음.
+  AI 를 지렛대로 생산성을 올리면 더 많은 고객 수요를 받아 낼 수 있음.</div></div>
+<div class="qa"><div class="q">Q5. <b>HMAX</b> 는 철도가 출발점인데 발표에서는 커넥티브 인더스트리즈와 빌딩, IT 를 들었음.
+  HMAX 의 구성이 어떻게 바뀌고 에너지는 어떤 역할을 하는지.</div>
+<div class="a">(가토 CFO) 1분기 말 실적이 <b>¥1,100억</b> 이고
+  <b>그 절반이 커넥티브 인더스트리즈</b> 임. 구체적으로 <b>빌딩과 하이테크</b> 이고
+  그다음이 <b>철도</b> 임. <b>DSS 와 에너지가 뒤를 따름</b>.
+  지금은 커넥티브 인더스트리즈의 비중이 커서 그런 결과임.
+  비율을 말씀드릴 수는 없으나 <b>모든 부문과 사업단위가 성장을 기대</b>하고 있고
+  중기적으로 <b>모두가 기여 동력</b> 이 될 것임.</div></div>
+
+<h3>야스이 겐지 (UBS)</h3>
+<div class="qa"><div class="q">Q6. <b>에너지의 효율 개선</b> 을 구체적으로 설명해 달라.
+  새 공장과 새 설비가 효율에 기여하는 것인지. 이 흐름이 이어질 수 있는지.
+  자재 원가가 오르는데 어떻게 최종 고객에게 전가하는지.</div>
+<div class="a">(가토 CFO) FY2025도 흐름은 같음. 매출이 늘었는데
+  <b>생산능력 증가만으로 설명할 수는 없음</b>. 명확한 숫자는 없으나
+  어느 정도는 생산능력 증가가 기여했고 그것은 사실임.
+  이 흐름을 어디까지 이어 갈 수 있느냐는 물음에 대해서는,
+  효율 이전에 <b>수주잔고를 보면 저희는 늘 잔고당 마진</b> 을 확인함.
+  지금까지 평균 잔고의 <b>매출총이익률이 좋아지고</b> 있음.
+  그런 뜻에서 잔고를 관리해 매출총이익률과 생산 효율을 함께 높일 수 있음.
+  FY2024에 전사자원관리(ERP) 시스템 도입을 마쳤고 익숙해지는 중이며
+  <b>FY2025부터 좋은 결과</b> 가 나오고 있음.
+  <b>AI 도 업무 효율을 높이는 데 쓰고</b> 있고 그 사업도 있음.
+  또 하나는 <b>사업 관리</b> 임. HVDC 같은 대형 사업이 아주 많고 기간이 매우 길어
+  위험이 따를 수 있음. 그래서 설계·조달·시공(EPC)에서 위험을 덜어 내
+  설계와 조달(E&amp;P)에 집중하고 있음 — <b>토목·건설(C)은 수주에 넣지 않음</b>.
+  과거와 견주면 <b>초과 원가가 나는 사례가 정말로 줄고</b> 있고 그것이 수익성에 기여함.
+  <br>가격에 대해 덧붙이면, <b>많은 제품에서 원가가 오르고 있음</b>.
+  <b>조달 원가가 오르고 판가도 오르고</b> 있음.
+  원가 때문에 가격을 올린다는 이야기가 아니라 높은 수요와 공급 상황 때문 임.</div></div>
+<div class="qa"><div class="q">Q7. 그러면 <b>가격 인상만으로 증익</b> 을 기대해도 되는지.</div>
+<div class="a">(가토 CFO) 지적하신 대로 <b>HVDC 사업은 5~6년</b> 이 걸림.
+  <b>인플레이션 위험을 줄이는 것</b> 이 하나임.
+  여러 지수를 써서 원가가 오르면 고객 판가에 반영할 수 있게 해 두었음.
+  원가 인하는 그리 많지 않으나 <b>원가 인상은 전가로 이어질 수</b> 있음.
+  이것은 수익성을 높이는 것이 아니라 사업을 안정시키는 것 임.
+  물론 마진을 올릴 수도 있으나 <b>안정</b> 이 저희 인식임.</div></div>
+<div class="interp"><span class="tag">🔎 의견</span> 「원가 연동은 안정, 진짜 이익은 수급이 만든 가격」 이라는 구분이 중요함.
+  전력기기 업체의 마진이 좋아지는 이유가 <b>원가 전가가 아니라 공급 부족</b> 이라는
+  회사 측의 명확한 진술이며, 국내 전력기기 3사에도 그대로 적용됨.</div>
+<div class="qa"><div class="q">Q8. 해외 <b>글로벌로직과 저장장치 사업</b> 에 대해.
+  <b>D램과 낸드 가격이 매우 높아지고</b> 있는데 저장장치 사업의 이익은 늘었는지.
+  글로벌로직은 미국 시장 상황이 나빠 보이는데 설명해 달라.</div>
+<div class="a">(가토 CFO) 저장장치, 특히 블록 스토리지에 대해 말하면
+  고급 제품의 신제품을 발표했고 시장에서 잘 받아들여져 아주 잘 팔리고 있음.
+  그 덕분에 저장장치 사업의 매출이 정말로 커지고 있음.
+  D램 가격이 오르고 있다는 지적에 대해서는 기본적으로 원가를 판가로 전가하고 있음.
+  <b>물량이 전반적으로 늘고</b> 있어 매출과 이익이 함께 늘고 있음.
+  <br>글로벌로직은 별도 회사이나 <b>올해 4월부터 히타치디지털서비스와 운영을 통합</b>했음.
+  <b>교차 판매 효과</b> 가 있고 히타치디지털서비스는 물류와 제조 고객을 갖고 있었는데
+  <b>산업과 자동차 고객</b> 도 더해 매출과 이익이 모두 늘고 있음.
+  ⚠ 글로벌로직 자체는 <b>시장 상황이 매우 어려움</b>.
+  수익성을 높이는 데 집중하고 있고 수익성이 낮은 사업은 수주 여부를 전략적으로 판단함.
+  작년에 인수한 <b>CMAT</b> 도 기여하고 있음.
+  다만 1분기만 보면 매출이 소폭 줄었고 이익도 소폭 줄었음.
+  연간으로는 늘어나는 부분이 있어 그것을 키워 증수·증익을 이루려 함.
+  통합이 진행 중이고 협업이 많아 나누어 보기가 매우 어려우니 전체 그림으로 봐 달라.</div></div>
+
+<h3>하라다 료 (골드만삭스)</h3>
+<div class="qa"><div class="q">Q9. <b>에너지의 강한 수주</b> 에 대해. 대형 사업을 받은 것으로 앎.
+  정상화된 기준으로 <b>중기 목표를 웃돌고</b> 있는지.
+  또 <b>800V 데이터센터 아키텍처</b> 에서 엔비디아와 개발 협력을 하고 있는데 흐름을 알려 달라.</div>
+<div class="a">(하타케야마 부CFO) 전력망에 대해, 에너지 부문으로 1분기 매출이 <b>37%</b> 늘었음.
+  다만 환율의 일회성 효과를 감안하면 <b>24% 증가</b> 임.
+  그 24% 안에서 <b>전력망이 달러 기준 35% 증가</b> 이고
+  <b>히타치에너지가 22%</b>, 전년 대비 <b>¥10억</b> 증가임.
+  연간으로도 비슷한 성장을 기대함. 중기 관점에서 올해는 <b>10%대 후반</b> 을 예상했는데
+  연간으로 <b>달러 기준 20% 증가</b> 를 봄. <b>성장률로 보면 웃돌고</b> 있음.
+  올해 한 해로 판단할 수는 없으나 내년에도 같은 흐름이 이어지면
+  중장기 관점에서도 웃돌 수 있을 것임. 지금 말하기는 이르고 계속 지켜보겠음.
+  <b>수주 증가만이 아니라 생산 개선</b> 도 더 나은 결과에 기여할 것임.
+  <br>(다마이 IR 총괄) <b>800V 같은 아키텍처</b> 는 기술 개발을 저희가 뒷받침해 왔고
+  아키텍처 자체도 그러함.
+  2028년이 그 아키텍처가 적용되고 채택되는 해 임.
+  저희로서는 <b>기존 기술을 활용한 이른 채택과 인도</b> 가 일찍 기여할 수 있는 영역이며
+  그 협력의 속도를 앞당기려 하고 있음.
+  <b>계통에서 LAC 로의 전력 변환</b> 사업은 <b>2027년 초에 내놓을</b> 계획임.
+  그것을 인도할 수 있으면 <b>시스템을 단순하게 만들고 설치 공간을 줄일</b> 수 있음.
+  <b>고체전력변압기(SST)</b> 는 제어 기술과 전력전자 등이 통합된 것인데
+  <b>모두 히타치에너지가 이미 갖춘 강점</b> 임. 연구개발과 함께 앞으로의 전개를 이어 가겠음.
+  ⚠ 다만 <b>SST 로 옮겨 가는 데는 오랜 시간</b> 이 걸림.
+  데이터센터의 이른 가동에 <b>SST 로 곧바로 기여할 수 있는 영역은 아님</b>.
+  말씀드린 대로 <b>시스템 제어</b> 가 히타치에너지가 초기에 기여할 수 있는 영역임.</div></div>
+<div class="interp"><span class="tag">🔎 의견</span> 「2028년이 800V 아키텍처가 채택되는 해」,
+  <b>「계통-LAC 전력 변환은 2027년 초」</b> 라는 일정이 이 콜의 가장 값어치 있는 정보임.</div>
+<p class="note">같은 코퍼스의 <b>파월인더스트리즈</b> 도 <b>「800V 설계는 실현될 것」</b> 이라고 했고
+  <b>코어위브</b> 는 2030년까지 <b>8GW</b> 를 짓는다고 했음 — 셋이 같은 그림을 그리고 있음.</p>
+<div class="qa"><div class="q">Q10. <b>글로벌로직과 히타치디지털서비스의 시너지</b> 가 에너지·모빌리티 마진에
+  어떤 영향을 주는지. 그리고 <b>아난드</b> 의 새 직책에 무엇을 기대하는지.</div>
+<div class="a">(하타케야마 부CFO) <b>간접 시너지</b> 는 글로벌로직을 활용한
+  철도·모빌리티와 에너지 시너지를 뜻함.
+  이는 <b>루마다 사업</b> 에 들어가며 루마다 매출 가운데 글로벌로직이 디지털 영역에서
+  에너지와 모빌리티 고객에게 기여하는 몫임.
+  수익성으로 보면 FY2026 <b>루마다 디지털 서비스가 20%</b>, <b>디지털화 자산이 14%</b> 임.
+  <b>HMAX 사업에도 글로벌로직이 관여</b>하고 있음.
+  이 사업들이 커지면 <b>간접 시너지도 따라서 커짐</b>.
+  <br>두 번째 질문에 대해서는, DSS 안에 <b>DE&amp;AI 사업단위</b> 가 있음.
+  히타치디지털과 글로벌로직, HGS, 히타치반타라가 모이는 곳으로
+  한마디로 <b>히타치 디지털 사업의 중심</b> 임.
+  이 사업단위의 수장을 <b>아난드 비제이</b> 가 맡음.
+  히타치에 <b>큰 순풍</b> 이 있고 HMAX 만이 아니라
+  <b>고객의 생산성 개선</b> 을 이루면서 <b>내부 운영 개선</b> 도 함께 추구하려 함.
+  DE&amp;AI 사업단위가 넓은 영역을 맡아야 해 <b>전담 인력이 이끌도록</b> 정했음.
+  아난드는 <b>세계 무대에서 AI 를 활용한 이력이 두터움</b>.</div></div>
+
+<h3>류겐 히데아키 (닛케이신문)</h3>
+<div class="qa"><div class="q">Q11. <b>에너지 수주가 계속 좋은데</b> 그것을 매출로 바꾸기 위해
+  생산 증대 등 어떤 전략이 있는지.</div>
+<div class="a">(가토 CFO) 생산능력을 늘리기 위한 투자와 설비투자임.
+  오늘 설명드린 대로 <b>설비투자를 늘릴 계획</b> 이고
+  FY2024, FY2025, FY2026, 그리고 내년까지 아마 같은 수준의 설비투자 를 집행할 것임.
+  지금 <b>채용도 하고</b> 있고 계획대로 잘 진행되고 있으며
+  <b>효율을 높이기 위해 AI 를 쓰는 것</b> 이 저희 목표임.
+  <b>IT 시스템을 넓히고</b> 있고 작년부터 효율이 좋아졌음.
+  기여가 있고 <b>AI 를 활용해 앞으로 운영 주기를 더 짧게</b> 만들 수 있음.
+  목표가 더 분명해지면 그것에 대해 말씀드리겠음.</div></div>
+
+<h3>나카니시 (닛케이 BP)</h3>
+<div class="qa"><div class="q">Q12. <b>에너지 시장의 중장기 전망</b> 을 어떻게 보는지.
+  수주와 대외 환경, 고객 흐름과 반도체 흐름 가운데 무엇을 반영했는지.</div>
+<div class="a">(가토 CFO) 단기로는 <b>수주와 실제 진행을 바탕으로 가시성이 높음</b>.
+  중장기로는 대형 사업의 경우 <b>기본 계약의 전제와 조건</b> 이 정해져야 하고
+  <b>생산능력을 예약</b> 해 두어야 함. 이것이 고객과의 합의의 일부임.
+  그것을 바탕으로 <b>설비투자를 결정</b>함.
+  전력 수요는 다른 에너지원 수요와 산업 흐름을 포함해 여러 방법으로 <b>늘 지켜보고</b> 있음.
+  최근에는 <b>10년 앞</b> 을 내다보려 하고 있음.
+  ⚠ 예를 들어 작년에는 <b>2030년까지 성장</b> 을 예상한다고 밝혔는데,
+  큰 시스템의 인도 계획이 2030년을 넘어가고 있어
+  <b>이제 2035년까지 성장</b> 을 예상함.</div></div>
+<div class="qa"><div class="q">Q13. 생산능력을 고객 수요에 맞춰 정한다면 <b>고객이 설비투자를 위해 선수금</b> 을 내는지.
+  그리고 <b>피지컬 AI</b> 에서 세계 기준 대비 역량과 과제는.</div>
+<div class="a">(가토 CFO) 기본 계약의 경우 지급을 포함한 여러 조건이 저희와 고객 사이에 정해짐.
+  여러 건도 <b>기본 계약으로 묶으려</b> 함.
+  지급 시점은 보통 <b>계약 서명 시점</b> 에 오고 그때 <b>선수금을 받음</b>.
+  <br>피지컬 AI 에 대해서는 세계 기준과 견주기는 정말 어려움.
+  저희의 절대적인 강점은 보유한 제품 안의 운영기술(OT) 임.
+  에너지나 커넥티브 인더스트리즈 같은 <b>실물 사업의 고객</b> 을 갖고 있음.
+  여러 피지컬 AI 를 DSS 와 함께 배치하려 하고 그것이 <b>남들보다 나은 경쟁 우위</b> 임.
+  <b>모델 자체는 내부에서 개발하지 않음</b>.
+  <b>최전선 AI 를 지렛대로 다른 곳과 동맹</b> 을 맺어 최신 기술을 쓸 수 있게 함.
+  저희에게 정말 중요한 것은 <b>속도</b> 임 — 경쟁에서 얼마나 빨리 움직이느냐가 열쇠임.</div></div>
+
+<p class="note">발언 수치는 회사 발표자료로 교차검증했음. 확보하지 못한 항목(컨센서스,
+  HMAX 전년 대비 성장률, 부문별 절대 금액 등)은 지어내지 않고 「확인 불가」로 표기함.
+  ④ 는 압축해 다시 쓴 글이라 음/함 문체를 쓰고, <b>축어 전문은 부록</b> 에 실음.
+  ⚠ 설명회 첫머리에 CFO 가 <b>구마모토 지진</b> 피해자에게 애도를 표했고
+  <b>히타치 그룹에 중대한 영향은 확인되지 않았다</b>고 밝혔음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">히타치에너지는 세계 전력망 기기의 손꼽히는 사업자임.
+  <b>가격이 오르는 이유</b> 와 <b>800V 데이터센터 일정</b> 을 회사가 직접 밝혔음.</p>
+
+<h3>5.1 회사가 직접 밝힌 사실</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>주제</th><th class="rel">발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>판가가 오르는 이유</td>
+  <td class="rel">「조달 원가가 오르고 판가도 오르고 있습니다.
+    원가 때문에 가격을 올린다는 이야기가 아니라, 높은 수요와 공급 상황 때문입니다」</td></tr>
+<tr class="hl"><td>800V 데이터센터</td>
+  <td class="rel">「800V 같은 아키텍처의 기술 개발을 저희가 뒷받침해 왔습니다.
+    2028년이 그 아키텍처가 적용되고 채택되는 해입니다 …
+    계통에서 LAC 로의 전력 변환 사업은 2027년 초에 내놓을 계획입니다」</td></tr>
+<tr class="hl"><td>수주잔고</td>
+  <td class="rel"><b>에너지 수주잔고가 ¥10조를 넘었음</b>. 유럽의 여러 <b>대형 HVDC</b> 사업이 이끌었음</td></tr>
+<tr class="hl"><td>변압기 기본 수주</td>
+  <td class="rel">「대형 수주 말고도 기본 수주가 있습니다.
+    예를 들어 변압기 같은 기기가 아주 잘됐고 1분기 실적에 크게 기여했습니다」</td></tr>
+<tr class="hl"><td>메모리 원가 전가</td>
+  <td class="rel">「D램 가격이 오르고 있는데 기본적으로 원가를 판가로 전가하고 있습니다」</td></tr>
+<tr><td>성장 기간을 늘렸음</td>
+  <td class="rel">⚠ 「작년에는 2030년까지 성장을 예상한다고 했는데
+    이제 2035년까지 성장을 예상합니다」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>HD현대일렉트릭 · 효성중공업 · LS일렉트릭</td><td><span class="badge b-green">동종 · 업황 확인</span></td>
+  <td class="rel">같은 전력망 기기 시장의 손꼽히는 사업자임.
+    ① <b>수주잔고 ¥10조 돌파</b>, ② <b>변압기 등 기본 수주가 아주 잘됨</b>,
+    ③ <b>「판가가 원가가 아니라 수급 때문에 오른다」</b>,
+    ④ 성장 기간 전망을 2030년에서 2035년으로 늘림,
+    ⑤ 설비투자를 전력망에 집중해 전년 대비 ¥1,700억 이상 증액.
+    다섯 가지 모두 국내 3사에 그대로 적용되는 조건임</td>
+  <td>동종 업계 실적 대응 · 이번 발표에 업체명 없음</td></tr>
+<tr class="hl"><td>데이터센터 전력변환·전력반도체</td><td><span class="badge b-blue">일정 확인</span></td>
+  <td class="rel"><b>800V 아키텍처가 2028년에 채택</b>되고
+    <b>계통-LAC 전력 변환이 2027년 초</b> 에 나온다고 밝혔음.
+    ⚠ 고체전력변압기(SST)로 옮겨 가는 데는 오랜 시간 이 걸리고
+    <b>초기 기여는 시스템 제어</b> 라고 못 박았음 —
+    SST 를 지금 당장의 수요로 읽으면 안 됨</td>
+  <td>회사가 일정을 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>현대로템</td><td><span class="badge b-green">업황 확인</span></td>
+  <td class="rel">모빌리티 <b>수주 +25%</b> 이며 <b>대형 신호·제어 사업</b> 이 이끌었음.
+    해외는 <b>철도 제어가 이끌었고 특히 유럽</b> 임.
+    연간 매출 전망을 <b>¥1,000억</b> 올렸음</td>
+  <td>동종 업계 실적 대응 · 업체명 없음</td></tr>
+<tr><td>SK하이닉스 · 삼성전자</td><td><span class="badge b-green">수요·가격 확인</span></td>
+  <td class="rel">저장장치 사업에서 「D램 가격이 오르고 있고 원가를 판가로 전가한다」고 밝혔음.
+    메모리 가격 상승이 하류에서 실제로 전가되고 있다는 확인임 —
+    <b>수요 파괴 없이 값이 오르고</b> 있다는 뜻</td>
+  <td>회사가 전가 사실을 명시 · 공급사는 미공개</td></tr>
+<tr><td>반도체 장비</td><td><span class="badge b-green">업황 확인</span></td>
+  <td class="rel">커넥티브 인더스트리즈에서 <b>반도체 제조 장비</b> 와
+    <b>반도체 계측·검사 장비</b> 가 매출과 수주를 함께 이끌었고
+    해외 성장은 <b>주로 중국</b> 이었음</td>
+  <td>회사가 품목을 명시 · 국내 연결은 추정</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ 히타치 설명회에 <b>국내 기업 이름은 나오지 않음</b>.
+  ⑤는 동종 관계와 회사가 밝힌 가격·일정 정보에 근거한 해석임.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>전력망 기기 (변압기·개폐기)</td><td>C. 가격·수급 확인</td><td>●●●</td>
+  <td class="rel"><b>「원가가 아니라 수급 때문에 판가가 오른다」</b> ·
+    수주잔고 <b>¥10조 돌파</b> · <b>변압기 기본 수주 호조</b></td></tr>
+<tr><td>HVDC·송전</td><td>A. 전방 설비투자</td><td>●●●</td>
+  <td class="rel">유럽의 여러 <b>대형 HVDC</b>. 성장 전망 기간을 <b>2035년</b> 까지 늘림</td></tr>
+<tr><td>데이터센터 전력변환</td><td>B. 기술 전환</td><td>●●</td>
+  <td class="rel"><b>800V 채택 2028년</b> · <b>계통-LAC 변환 2027년 초</b>.
+    ⚠ SST 로 옮겨 가는 데는 <b>오래 걸림</b></td></tr>
+<tr><td>철도 신호·제어</td><td>A. 전방 수주</td><td>●●</td>
+  <td class="rel">모빌리티 수주 <b>+25%</b>, 해외 <b>+18%</b>(유럽 중심)</td></tr>
+<tr><td>메모리</td><td>C. 가격 전가 확인</td><td>●●</td>
+  <td class="rel"><b>「D램 원가를 판가로 전가한다」</b> — 수요 파괴 없이 값이 오름</td></tr>
+<tr><td>반도체 장비</td><td>C. 업황 확인</td><td>●●</td>
+  <td class="rel">제조 장비와 계측·검사 장비가 수주·매출을 함께 이끎. 해외는 주로 중국</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">전력·중공업: A. 전방 설비투자 / B. 기술 전환 / C. 가격·수급 확인.
+  시차: 전력망 수주는 매출에 <b>2~5년</b> 선행하고(HVDC 는 <b>5~6년</b>),
+  기본 계약의 <b>생산능력 예약</b> 은 설비투자 결정에 선행함.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">연간 전망을 매출·조정EBITA·순이익·핵심잉여현금흐름·ROIC 모두 상향했음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="198" y2="198" stroke="#252d3a" stroke-width="1"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">¥억</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">에너지</text><rect x="119" y="47.19999999999999" width="42" height="208.8" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="42.19999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,600</text><rect x="165" y="211.92000000000002" width="42" height="44.079999999999984" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="206.92000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">760</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">모빌리티</text><rect x="317" y="198" width="42" height="58" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="193" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,000</text><rect x="363" y="250.78" width="42" height="5.219999999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="245.78" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">90</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">커넥티브</text><rect x="515" y="198" width="42" height="58" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="193" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,000</text><rect x="561" y="247.88" width="42" height="8.120000000000005" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="242.88" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">140</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">DSS</text><rect x="713" y="238.6" width="42" height="17.400000000000006" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="233.6" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">300</text><rect x="759" y="251.36" width="42" height="4.639999999999986" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="246.36" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">80</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>연간 매출 전망 상향</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>연간 조정EBITA 상향</label></div>
+<p class="cap">막대 = 부문별 연간 매출 전망 상향폭(¥억).</p>
+
+<h3>FY2026 연간 전망</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>전망</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출 (특수 요인 포함)</td><td class="up"><b>+11%</b></td>
+  <td class="rel">가전·ATM 사업 재편과 환율을 넣은 수치임</td></tr>
+<tr class="hl"><td>매출 (특수 요인 제외)</td><td class="up"><b>+9%</b></td>
+  <td class="rel">⚠ <b>사업 확대만의 성장</b> 임</td></tr>
+<tr class="hl"><td>조정 EBITA 마진</td><td><b>13%</b></td>
+  <td class="rel">사업 확대로 <b>+1.0%p</b>. 전사 전략 투자와 중동, 환율을 반영한 뒤 수치임</td></tr>
+<tr><td>환율 가정 (2분기 이후)</td><td><b>달러 160엔 · 유로 185엔</b></td>
+  <td class="rel">⚠ 종전 가정에서 올려 잡았음</td></tr>
+<tr class="hl"><td>설비투자</td><td class="up"><b>전년 대비 +¥1,700억 초과</b></td>
+  <td class="rel"><b>전력망과 에너지에 집중</b></td></tr>
+<tr><td>자사주 매입</td><td>2분기 이후 <b>미집행 약 ¥4,000억</b></td>
+  <td class="rel">1분기에 <b>¥1,500억</b>(계획의 27%) 매입 완료</td></tr>
+<tr class="hl"><td>루마다</td><td><b>약 ¥5조</b>(<span class="up">+22%</span>)</td>
+  <td class="rel">매출의 <b>44%</b>, 조정EBITA <b>+17%</b></td></tr>
+<tr><td>HMAX</td><td><b>¥5,050억</b></td>
+  <td class="rel">1분기 <b>¥1,100억</b> 으로 <b>22% 진척</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>부문별 연간 전망 상향</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>부문</th><th>매출 상향</th><th>조정EBITA 상향</th><th>특수 제외 성장률</th><th class="rel">마진</th></tr></thead>
+<tbody>
+<tr class="hl"><td><b>에너지</b></td><td class="up"><b>+¥3,600억</b></td><td class="up"><b>+¥760억</b></td>
+  <td class="up"><b>+21%</b></td><td class="rel">조정EBITA 마진 <b>14.2%</b>(<span class="up">+1.3%p</span>)</td></tr>
+<tr><td>모빌리티</td><td class="up">+¥1,000억</td><td class="up">+¥90억</td>
+  <td>1분기 성장률 유지</td><td class="rel">마진 <b>+1.2%p</b></td></tr>
+<tr><td>커넥티브 인더스트리즈</td><td class="up">+¥1,000억</td><td class="up">+¥140억</td>
+  <td class="up">+6%</td><td class="rel">루마다 확대로 마진 개선</td></tr>
+<tr><td>DSS</td><td class="up">+¥300억</td><td class="up">+¥80억</td>
+  <td class="up">+6%</td><td class="rel">AI 전환과 현대화</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — <b>상향의 대부분이 에너지 한 부문에서 나왔음</b>.
+  매출 상향 ¥5,900억 가운데 <b>에너지가 ¥3,600억(61%)</b>,
+  조정EBITA 상향 ¥1,070억 가운데 <b>에너지가 ¥760억(71%)</b> 임.</div>
+<p class="note">회사는 에너지의 2분기 이후에 대해
+  「비율로 보면 완만해 보이나 절대 증가액은 1분기의 3배 이상」 이라고 밝혔고
+  마진 개선폭은 <b>「100bp 이상이 가정」</b> 이라고 했음.
+  ⚠ 다만 「현장의 생산 효율 개선은 예측할 수 없고 오르내릴 수 있다」고도 밝혔음.</p>
+
+<h3>중기 전망</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>에너지 성장 기간</td>
+  <td class="rel">⚠ <b>작년에는 「2030년까지 성장」</b> 이라고 했으나
+    큰 시스템의 인도 계획이 2030년을 넘어가면서
+    <b>이제 「2035년까지 성장」</b> 을 예상함</td></tr>
+<tr><td>에너지 중기 목표 대비</td>
+  <td class="rel">중기 관점에서 올해 <b>10%대 후반</b> 을 예상했는데
+    연간 <b>달러 기준 20% 증가</b> 를 봄 — <b>성장률로 웃돌고</b> 있음.
+    ⚠ <b>「올해 한 해로 판단할 수는 없다」</b>고 단서를 달았음</td></tr>
+<tr class="hl"><td>국내 IT ¥5조</td>
+  <td class="rel">지금은 <b>한 자릿수 후반 수주</b> 로 <b>부족함</b>.
+    두 동인은 <b>AI 생산성 개선</b>(2025년 말 <b>10%</b> → FY2027 목표 <b>30%</b>)과
+    <b>비유기적 성장 투자</b> 임</td></tr>
+<tr><td>800V 데이터센터</td>
+  <td class="rel"><b>2028년 채택</b>. <b>계통-LAC 전력 변환은 2027년 초</b>.
+    ⚠ SST 로 옮겨 가는 데는 오래 걸리고 초기 기여는 시스템 제어 임</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>에너지 절대 증가액</b> — 「2분기 이후 절대 증가액이 1분기의 3배 이상」 이라고 했음.
+  비율이 아니라 <b>금액</b> 으로 확인해야 함.</li>
+<li><b>중동</b> — 1분기 영향은 예상보다 작았으나
+  <b>「큰 변동성의 원천으로 남아 있다」</b>고 밝혔음.</li>
+<li><b>환율</b> — 2분기 이후 <b>달러 160엔, 유로 185엔</b> 가정임.
+  표면 성장률의 절반이 환율이므로 <b>되돌아오면 전망도 되돌아감</b>.</li>
+<li><b>계통-LAC 전력 변환</b> — <b>2027년 초</b> 출시 예정임.</li>
+<li><b>AI 생산성</b> — <b>10% → 30%</b> 가 FY2027 내부 목표임.
+  회사도 <b>「야심 찬 목표」</b> 라고 인정했음.</li>
+<li><b>글로벌로직</b> — <b>1분기 매출과 이익이 모두 소폭 감소</b>했음.
+  <b>시장 상황이 매우 어렵다</b>고 밝혔음.</li>
+<li><b>자사주 매입</b> — 미집행 <b>약 ¥4,000억</b> 이 남아 있음.</li>
+<li><b>HMAX 구성</b> — 지금은 <b>절반이 커넥티브 인더스트리즈</b> 임.
+  에너지와 DSS 의 비중이 올라오는지 봐야 함.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 설명회</b>: 2026-07-29 「FY2026 1분기 실적 설명회」 전문.
+  <b>가토 도모미 상무집행임원 겸 CFO</b>, <b>하타케야마 마사시 부CFO</b>,
+  <b>다마이 신이치로 IR 총괄</b>. 질문자 6명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① ⚠ <b>연도 라벨이 두 갈래</b> 임 —
+  회사의 「FY2026 1분기」와 집계의 「Q1 2027」이 같은 2026년 4~6월임.
+  이 리포트는 <b>월 라벨</b> 로 통일했음.
+  ② 회사가 강조하는 조정 EBITA 와 집계의 영업이익은 다른 지표 임.
+  ②③ 시계열은 집계 기준이고 ①④⑥은 회사 기준임.
+  ③ ⚠ 부문별 매출·이익의 절대 금액을 공개하지 않았음 —
+  회사가 <b>증감률과 상향폭</b> 만 밝혔으므로 이 리포트도 그대로만 실었음.
+  ④ <b>컨센서스 수치를 확보하지 못했음</b>.
+  ⑤ HMAX 의 전년 대비 성장률을 공개하지 않았음 —
+  「작년에 연간 숫자만 있어 밝힐 수 없다」고 회사가 답했음.
+  ⑥ <b>히타치에너지의 절대 매출액을 밝히지 않았음</b> — 성장률(달러 기준 22%)만 나왔음.
+  ⑦ 800V 아키텍처의 파트너를 이 자리에서 「엔비디아」로 부른 것은 질문자 이며,
+  회사 답변은 <b>「저희가 기술 개발을 뒷받침해 왔다」</b> 는 표현이었음.
+  ⑧ <b>구마모토 지진</b> 에 대해 회사는 「히타치 그룹에 중대한 영향은 확인되지 않았다」고 밝혔음.
+  ⑨ <b>히타치 설명회에 국내 기업 이름은 나오지 않음</b> — ⑤는 동종 관계와
+  회사가 밝힌 가격·일정 정보에 근거한 해석임</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 설명회 전문</h2>
+<p class="sub">2026-07-29. 한국어 전문과 영문 원문을 나란히 실음.</p>
+<details class="src" open>
+<summary>A. 설명회 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 히타치 FY2026 1분기 실적 설명회 — 2026년 7월 29일</p>
+<p>사회자: 오늘 히타치 실적 설명회에 시간을 내어 참석해 주셔서 대단히 감사합니다. 지금부터 2027년 3월 31일로 끝나는 회계연도의 1분기 히타치 주식회사 실적 설명회를 시작하겠습니다. 먼저 오늘 발표자를 소개하겠습니다. 히타치 주식회사 상무집행임원 겸 최고재무책임자 가토 도모미, 부사장 겸 집행임원 부최고재무책임자 하타케야마 마사시, 투자자관계부문 총괄 다마이 신이치로, 오늘 세 분입니다. 가토 님, 시작해 주십시오.</p>
+<p>■ 발표</p>
+<p>가토 도모미: 가토입니다. 안녕하십니까. 발표를 시작하기에 앞서, 어제 있었던 2026년 구마모토 지진으로 목숨을 잃으신 분들께 깊은 애도를 표하며 피해를 입으신 모든 분께 진심 어린 위로를 전합니다. 현재 히타치 그룹에 중대한 영향은 확인되지 않았습니다. 다만 상황을 계속 면밀히 지켜보며 필요한 조치를 적절히 취하겠습니다. 아울러 피해 지역의 상황과 필요에 따라 히타치가 복구에 어떤 도움을 드릴 수 있을지 검토하고 있습니다.</p>
+<p>이제 2026 회계연도 1분기 연결 실적과 연간 전망을 말씀드리겠습니다.</p>
+<p>먼저 오늘 실적 발표의 핵심입니다. 2026 회계연도 1분기에 매출이 전년 대비 20% 늘었고, 사업 확대와 우호적인 환율 효과가 함께 작용했습니다. 매출과 조정 EBITA 모두 1분기 기준 사상 최고에 이르렀습니다. 에너지 전력망 사업의 이어지는 호조를 앞세워 DSS 와 에너지, 모빌리티, 커넥티브 인더스트리즈 네 부문 모두 두 자릿수 매출 성장을 냈습니다. 1분기 중동 상황의 영향은 당초 예상보다 작았습니다.</p>
+<p>분기 이익은 작년 공조 사업 재편에 딸린 약 500억 엔의 특별배당 영향에도 전년과 대체로 같았습니다. 같은 기준으로 보면 증익으로 봅니다. 핵심 잉여현금흐름도 대형 선수금이 없었는데도 전년 수준을 웃돌았고, 매출채권 회수 개선이 뒷받침했습니다.</p>
+<p>2026 회계연도 전망입니다. 계획보다 강했던 1분기 실적과 수주 흐름, 고친 환율 가정을 반영해 매출과 조정 EBITA, 순이익, 핵심 잉여현금흐름, 투하자본이익률 전망을 모두 올렸습니다. 유기적 성장을 뒷받침하기 위해 생산능력 투자를 포함한 설비투자를 늘릴 계획이고, AI 도입을 앞당기기 위한 전사 전략 투자도 확대할 계획입니다. 중동 정세는 어떻게 전개되느냐에 따라 큰 변동성의 원천으로 남아 있습니다. 계속 면밀히 지켜보겠습니다.</p>
+<p>이번 실적에는 전년과 견줄 때의 환율 효과를 포함해 몇 가지 특수 요인이 들어 있습니다. 매출과 조정 EBITA 의 전년 대비 변화를 설명드리겠습니다. 매출은 주로 사업 확대에 힘입어 전년 대비 10% 늘었습니다. 중동 상황의 부정적 영향과 대형 사업의 일회성 효과, 그리고 긍정적인 환율 효과를 감안하면 매출이 전년 대비 늘었습니다. 조정 EBITA 도 비슷한 흐름을 따랐습니다. 조정 EBITA 마진은 사업 확대 등으로 110베이시스포인트 좋아졌습니다. 늘어난 전사 전략 투자와 중동 상황의 영향, 일회성 요인, 환율 효과를 반영해 조정 EBITA 마진은 11.9%가 되었습니다.</p>
+<p>2026 회계연도 전망도 같은 흐름을 따릅니다. 매출은 주로 사업 확대에 힘입어 전년 대비 9% 늘어날 것으로 봅니다. 여기에 가전 사업과 ATM 사업 재편의 영향과 환율 효과를 감안하면 연간 매출이 전년 대비 11% 늘어날 것으로 봅니다. 이 전망을 위해 2분기 이후 환율 가정을 달러당 160엔, 유로당 185엔으로 고쳤습니다. 조정 EBITA 도 매출과 같은 흐름을 따를 것으로 봅니다. 사업 확대 등으로 마진이 100베이시스포인트 좋아질 것으로 봅니다. 전사 전략 투자와 중동 상황의 영향, 환율 등을 반영해 조정 EBITA 마진이 13%에 이를 것으로 봅니다.</p>
+<p>다음은 부문별 1분기 실적과 연간 전망입니다. 특수 요인을 포함한 기준으로 말씀드리면, DSS 는 1분기 수주가 전년 대비 7% 늘었습니다. 매출은 11% 늘었고 이익도 늘었습니다. 일본에서는 고객의 AI 도입을 돕는 AI 전환 사업과 기반 시스템을 고치는 현대화 사업이 특히 성장을 이끌었습니다. 이익은 매출 증가만이 아니라 더 나아진 사업 관리와 루마다 사업 확대, AI 를 통한 생산성 개선 덕분에 늘었습니다. 연간으로는 매출 전망을 300억 엔, 조정 EBITA 전망을 80억 엔 올렸습니다.</p>
+<p>에너지 전력망에서는 1분기 수주가 전년 대비 크게 늘었습니다. 송전 기기의 이어지는 강한 수요에 힘입어 환율 효과를 포함해 매출이 37% 늘었습니다. 매출 증가와 생산성 개선이 함께 작용해 이익도 늘었습니다. 연간으로는 매출 전망을 3,600억 엔, 조정 EBITA 전망을 760억 엔 올렸습니다. 조정 EBITA 마진은 130베이시스포인트 좋아진 14.2%가 될 것으로 봅니다.</p>
+<p>모빌리티는 1분기 수주가 전년 대비 25% 늘었고, 대형 신호·제어 사업과 환율 효과가 이끌었습니다. 매출과 이익도 늘었고, 철도 신호 시스템 같은 루마다 사업의 호조와 우호적인 환율이 뒷받침했습니다. 연간으로는 매출 전망을 1,000억 엔, 조정 EBITA 를 90억 엔 올렸습니다. 조정 EBITA 마진은 철도 신호 같은 루마다 사업의 성장을 반영해 전년 대비 120베이시스포인트 좋아질 것으로 봅니다.</p>
+<p>커넥티브 인더스트리즈는 1분기 수주가 전년 대비 25% 늘었고 계측·분석 장비가 이끌었습니다. 매출은 환율을 포함해 전년 대비 13% 늘었고, 빌딩 시스템의 서비스 사업 확대와 반도체 제조 장비, 반도체 계측·검사 장비의 성장이 이끌었습니다. 연간으로는 매출 전망을 1,000억 엔, 조정 EBITA 를 140억 엔 올렸습니다.</p>
+<p>연결 기준으로 1분기 매출은 전년 대비 20% 늘었습니다. 다만 앞서 말씀드린 대로 환율 효과를 포함한 특수 요인의 규모 차이 때문에 연간 성장률은 11%가 될 것으로 봅니다.</p>
+<p>다음 장에서는 이런 특수 요인을 뺀 실적을 설명드리겠습니다. 환율이나 사업 재편 같은 특수 요인을 빼면 히타치의 연결 매출은 1분기에 10% 성장했습니다. 이 성장 흐름이 이어져 연간으로 9% 성장할 것으로 봅니다. 조정 EBITA 마진도 전년 대비 100베이시스포인트 좋아질 것으로 봅니다.</p>
+<p>DSS 에서는 1분기 성장률을 한 해 동안 유지해 2026 회계연도에 연간 6% 성장할 것으로 봅니다. 1분기와 마찬가지로 AI 전환과 현대화가 주된 성장 동인으로 남을 것으로 봅니다. 이익률도 좋아질 것으로 봅니다.</p>
+<p>에너지에서는 2분기 이후 매출 성장률이 완만해 보일 수 있습니다. 다만 절대 금액으로 보면 매출 증가액이 1분기에 기록한 전년 대비 증가액을 웃돌 것으로 봅니다. 주로 전력망 사업의 계획된 설비투자와 인력 증원 및 생산성 개선을 통한 생산능력 확대에 힘입어, 특수 요인을 뺀 기준으로 연간 매출이 전년 대비 21% 늘어나고 그에 따라 이익률도 좋아질 것으로 봅니다.</p>
+<p>모빌리티에서는 1분기 매출 성장률을 한 해 동안 유지할 것으로 봅니다. 철도 신호와 차량 사업의 더 나은 사업 구성과 원가 절감을 통해 이익률도 좋아질 것으로 봅니다.</p>
+<p>커넥티브 인더스트리즈에서는 1분기 매출 성장률을 남은 기간에도 이어 가 연간 전년 대비 6% 성장할 것으로 봅니다. 주요 성장 동인은 반도체 제조 장비와 임상 분석기, 계측·분석 시스템 장비의 수요 확대, 그리고 이어지는 빌딩 서비스 사업 성장입니다. 루마다 사업을 포함한 확대도 이익률을 좋게 할 것으로 봅니다.</p>
+<p>여기서부터는 DSS 성장 전략의 진척을 말씀드리겠습니다. 먼저 국내 IT 서비스 사업입니다. 1분기에 매출이 전년 대비 8% 늘었고 이익도 늘었습니다. 성장은 산업별 AI 전환과 현대화를 중심으로 이루어졌습니다. 보험이 이끈 금융 부문과 중앙·지방정부, 교통을 포함한 사회 부문이 각각 두 자릿수 이상 성장하며 국내 IT 서비스 사업 전체를 이끌었습니다. 올해 수주를 전년 대비 7% 늘리는 것을 목표로 합니다. 이 AI 전환 사업의 성장을 앞당기기 위해 지난주에 에이전틱 AI 통합 플랫폼을 새로 개발해 발표했습니다. 히타치의 도메인 지식과 파트너의 최전선 AI 를 결합한 이 플랫폼으로 높은 품질과 빠른 개발 속도를 함께 이룰 수 있습니다. 9월부터 대형 시스템 통합 사업에 적용할 것입니다.</p>
+<p>다음은 해외 IT 서비스 사업, 구체적으로 글로벌로직과 히타치디지털서비스입니다. 이 둘은 올해부터 하나의 조직으로 운영되고 있습니다. 시너지 매출과 단독 매출을 합쳐 1분기에 전년 대비 28% 늘었습니다. 시너지 매출은 주로 에너지와 모빌리티에서 작년 대비 크게 늘었습니다. 디지털 엔지니어링 사업을 둘러싼 시장 환경이 어려운 가운데서도 단독 매출이 전년 수준을 웃돌았습니다. 시너지를 더 키우기 위해 1분기에 인도에 체험 센터를 열었고, 고객이 빌딩 시스템용 HMAX 해법의 이점을 경험할 수 있게 했습니다. 또 다른 회사와의 제휴를 통해 피지컬 AI 역량을 강화하고 있습니다. 아울러 디지털 엔지니어링부터 운영까지 아우르는 교차 판매 사업이 하이테크와 제조 부문에서 늘어 1분기 매출 증가에 기여했습니다. 오늘 알려 드린 대로 아난드 비제이를 맞이해 해외 IT 서비스 사업을 이끌며 사업 전환을 앞당기게 하겠습니다.</p>
+<p>다음은 중동의 영향입니다. 1분기에 중동의 대형 사업 하나가 영향을 받았고 일부 원자재 부족과 원가 상승도 있었습니다. 다만 그 영향은 당초 예상보다 오히려 제한적이었습니다. 2분기 이후의 영향 위험을 현재 전망에 넣었습니다만 불확실성이 매우 크고 바뀔 수 있습니다. 계속 면밀히 지켜보겠습니다.</p>
+<p>여기서부터는 2026 회계연도 1분기의 핵심을 말씀드리겠습니다. 네 부문 모두에서 매출과 이익이 늘었고 핵심 잉여현금흐름도 그러했습니다. 유기적 성장에 더 많이 썼고 주로 설비 투자를 위한 자본지출이며 에너지에 집중했습니다. 비유기적 성장으로는 모빌리티가 북미 대중교통 IT 회사 클레버 디바이시스 인수를 마쳤습니다. 앞으로 철도를 넘어 복합 운송 영역으로 사업을 넓히겠습니다. 주주환원과 관련해서는 1분기에 자사주 1,500억 엔을 매입해 올해 계획의 27%에 이르렀습니다.</p>
+<p>여기서는 분기 이익과 현금흐름을 전년 대비로 말씀드리겠습니다. 분기 이익은 그 전해 공조 사업 재편에 딸린 특별배당의 영향에도 전년과 대체로 같았습니다. 핵심 잉여현금흐름은 대형 선수금의 영향을 빼면 전년 대비 2,000억 엔 넘게 늘었고, 조정 EBITA 증가와 매출채권 회전 개선에 힘입은 순운전자본 개선 덕분입니다.</p>
+<p>이제 재무 상태를 말씀드리겠습니다. 2026 회계연도 1분기 말 총자산은 약 15조 엔으로 2025 회계연도 말과 거의 같았습니다. 현금전환주기는 2025 회계연도 말보다 짧아졌는데, 주로 매출채권이 줄고 선수금이 늘어 자본 효율을 더 높인 덕분입니다.</p>
+<p>다음은 지역별 매출입니다. 유럽을 앞세워 해외를 넓혔습니다. 환율 영향을 포함해 에너지는 유럽과 북미를 포함한 전 지역에서 성장해 총 35%에 이르렀습니다. 모빌리티는 철도 제어 사업, 특히 유럽이 이끌어 해외 전체로 18% 성장했습니다. 커넥티브 인더스트리즈는 주로 중국에서 빌딩 시스템 서비스 확대와 반도체 제조, 검사·계측 장비 시스템에 힘입어 해외 전체로 21% 성장했습니다.</p>
+<p>이 장은 부문별 수주 실적입니다. DSS 는 국내 AI 전환 사업과 현대화 사업, 글로벌 스토리지 사업의 성장에 힘입어 7% 늘었습니다. 에너지는 전년의 대형 사업에 따른 원자력의 기저 부담에도 크게 늘었습니다. 전력망 사업은 유럽의 여러 대형 HVDC 사업에서 전력망 기기 수요가 견조했던 덕을 봤습니다. 수주잔고가 10조 엔을 넘었습니다. 모빌리티는 철도 제어 사업의 대형 수주로 전체적으로 늘었습니다. 수주잔고는 환율 영향을 포함해 2025 회계연도 말보다 늘었습니다. 커넥티브 인더스트리즈는 반도체 제조와 검사·계측 장비, 그리고 임상화학·면역 분석기의 증가에 힘입어 전체적으로 넓어졌습니다.</p>
+<p>2026 회계연도 전망의 핵심입니다. 유기적 성장 투자로 설비투자를 전년 대비 1,700억 엔 넘게 늘릴 계획이며 전력망과 에너지에 집중합니다. 주주환원과 관련해서는 2분기 이후 미집행 자사주 매입이 약 4,000억 엔 있고 계속 매입해 나갈 것입니다. 2분기 이후 환율 가정도 다시 보고 있습니다.</p>
+<p>여기서는 순이익과 현금흐름을 전년 대비로 말씀드리겠습니다. 순이익은 2025 회계연도에 집행한 사업 재편과 포트폴리오 개편에서 나온 영업외손익의 변동에도 영업이익 증가 덕분에 전년 대비 늘어날 것으로 봅니다. 핵심 잉여현금흐름은 대형 선수금의 영향을 빼면 전년 대비 늘어날 것으로 봅니다. 생산 확대를 위한 설비투자 증가와 작년 사업 재편에 딸린 특별배당의 기저 부담에도, 늘어난 조정 EBITA 와 나아진 순운전자본이 기여할 것입니다.</p>
+<p>끝으로 성장의 핵심 축인 루마다 사업을 27페이지에서 말씀드리겠습니다. 루마다와, 루마다 디지털 서비스 사업의 해법인 HMAX 의 실적입니다. 루마다는 히타치 연결 매출의 43%를 차지했습니다. 2026 회계연도에는 약 5조 엔에 이르러 전년 대비 22% 늘고 매출의 44%를 차지하며 조정 EBITA 를 17% 개선할 계획입니다. 1분기 매출 성장은 주로 국내 IT 서비스와 글로벌 스토리지, DSS 의 빌딩 시스템 서비스, 커넥티브 인더스트리즈, 그리고 반도체 제조 장비와 계측·분석 시스템의 의료 분석기 같은 루마다 사업이 이끌었습니다. HMAX 는 1분기 매출이 약 1,100억 엔에 이르렀습니다. 2026 회계연도 연간 전망 5,050억 엔 대비 22% 진척입니다. 주요 동인은 철도와 커넥티브 인더스트리즈, DSS 의 HMAX 입니다.</p>
+<p>이것으로 1분기 실적과 2026 회계연도 연간 전망 설명을 마칩니다. 1분기가 「인스파이어 2027」의 두 번째 해에 좋은 출발이었다고 봅니다. 특히 오늘 설명드린 일회성 요인을 뺀 성장 동인이 대단히 지속 가능하다고 봅니다. 다른 한편으로 중동 정세와 대외 사업 환경의 불확실성이 남아 있어, 성장 전략을 밀고 나가면서 위험 관리도 계속 강화하겠습니다.</p>
+<p>■ 질의응답</p>
+<p>사회자: 가토 님, 감사합니다. 이제 질의응답으로 넘어가겠습니다. 질문이 있으신 분은 줌 화면의 손들기 버튼을 눌러 주십시오. 손을 드신 분 가운데 성함을 부르겠으니 음소거를 해제하시고 회사명과 성함을 말씀하신 뒤 질문해 주십시오. 질문이 더 필요 없으시면 손들기 버튼을 꺼 주십시오. 오늘 질문자의 영상은 표시되지 않습니다. 일본어 채널부터 순서대로 질문을 받겠습니다. 같은 질의응답 시간에 언론과 기관투자자, 애널리스트의 질문을 함께 받겠습니다. 다키자와 님, 음소거를 해제하시고 일본어로 질문해 주시겠습니까.</p>
+<p>다키자와 노리유키: 피델리티의 다키자와 노리유키입니다. 기회 주셔서 대단히 감사합니다. 첫 질문은 1분기 에너지 사업입니다. 가정과 견주어 마진 개선이 더 좋았습니까. 연간 수치와 견주면 숫자가 더 높아 보입니다. 그 이유가 무엇입니까. 2분기 이후에도 같은 이유로 높아진다고 보십니까. 설명해 주시겠습니까.</p>
+<p>가토 도모미: 질문 대단히 감사합니다. 이번 1분기 에너지 사업 실적은, 먼저 계획이 있었습니다만 그와 견주어 숫자가 더 좋았습니다. 그 배경에 몇 가지 요인이 있습니다. 엔화로 보면 환율의 영향이 있습니다. 다만 달러로 보아도 늘고 있습니다. 주로 수주 상황이 저희 가정과 견주어 매우 강했습니다. 1분기 수주 상황을 설명드렸듯이 대형 수주도 받았습니다. 그 밖에 이른바 기본 수주가 있습니다. 대형 수주는 아닙니다만 예를 들어 변압기 같은 기기가 아주 잘됐고 그것이 1분기 실적에 크게 기여했습니다.</p>
+<p>저희는 채용 증가를 포함해 설비투자를 하고 있었습니다. 생산능력을 늘리고 있고 생산성도 높아졌습니다. 작년에도 그랬고 1분기에도 저희 가정과 견주어 더 좋았습니다. 만드는 제품이 많고 진행 중인 사업도 아주 많습니다. 가능한 한 아주 좋은 균형을 잡으려 하고 있습니다. IT 에 투자를 하고 있었고 그것이 정말로 기여하고 있습니다.</p>
+<p>설명 중에 환율에 대해 말씀드렸고, 일시적 요인과 특수 요인 밖의 부분에 대해서는 슬라이드 7페이지에 설명을 덧붙였습니다. 보시다시피 매출에 대해 2분기 이후 비율은 1분기와 견주어 완만해 보입니다. 다만 1분기의 값을 보면 3배 이상 증가가 있습니다. 2분기와 4분기의 전년 대비 성장률은 1분기와 같을 수 있고 마진도 그렇습니다. 100베이시스포인트 이상이 저희 가정입니다. 기본적으로 이 수준이 유지된다는 뜻입니다. 다만 지금 예측할 수 없는 것은 현장의 생산 효율 향상입니다. 이것은 정말로 현장의 기여이자 그들의 노력이며, 오르내릴 수 있습니다. 대단히 감사합니다.</p>
+<p>다키자와 노리유키: 감사합니다. 두 번째 질문은 앞선 설명과 관련이 있을 수 있습니다. HMAX 의 조정 EBITA 비율이 22%라고 하셨습니다. 네 부문이 있는데 HMAX 노출은 예컨대 루마다 사업의 구성과 다를 것입니다. HMAX 에 기여하거나 이익률 개선에 기여하는 구체적인 부문이나 하위 부문이 무엇입니까.</p>
+<p>가토 도모미: 네. HMAX 는 지난 회계연도에 연간 수치만 있었습니다. 전년 대비 1분기 성장률은 공개할 수 없습니다. 죄송합니다만 지금 그 숫자를 갖고 있지 않습니다. 다만 두 자릿수 성장이 있다고 보며, 특히 커넥티브 인더스트리즈의 빌딩과 하이테크 사업, 그리고 모빌리티의 철도 사업에서 기여가 옵니다. 빌딩은 알려 드린 대로 원격 감시용 HMAX 이고, 하이테크는 특히 설비의 예지 분석입니다. 각각이 정말로 기여했습니다. 마진은 대략 20% 이상으로 고르게 나옵니다. 다른 부문의 이익률과 견주면 여기의 성장이 정말로 두드러져 보입니다. 이것이 정말 매력입니다. 대단히 감사합니다.</p>
+<p>다키자와 노리유키: 감사합니다.</p>
+<p>사회자: 다음 질문자로 넘어가겠습니다. 히라카와 님, 음소거를 해제하시고 일본어로 질문해 주십시오.</p>
+<p>히라카와 미키오: 뱅크오브아메리카 증권의 히라카와 미키오입니다. 질문 받아 주셔서 감사합니다. 첫 질문은 국내 IT 에 대한 것입니다. 설명하신 대로 AI 전환과 현대화가 실적을 이끌고 있습니다. 그것은 이해했습니다. 다른 한편으로 투자자의 날에 7% 성장을 말씀하셨습니다. 그것을 계속하면 언젠가 3조 엔 매출에 이르게 됩니다. 다만 5조 엔이라는 큰 숫자가 이미 제시되었고 AI 전환 수요도 상당합니다. 지금 매출 성장률이 7%인데 두 자릿수 성장을 실제로 내다볼 수 있습니까. 그런 가시성이 있다면 언제 실현될 것으로 보십니까. 예를 들어 AI 를 지렛대로 삼아 감당할 역량이 충분합니까. 이것이 첫 질문입니다.</p>
+<p>가토 도모미: 올해 국내 IT 서비스는 여쭈신 영역입니다. 지금 한 자릿수 후반의 수주가 보입니다. 말씀하신 대로 이것만으로는 5조 엔에 이르기에 충분하지 않습니다. 동인은 둘입니다. 하나는 AI 를 지렛대로 삼는 것입니다. 생산성을 얼마나 개선할 수 있느냐가 하나의 열쇠입니다. 2025년 말 기준으로 10%의 생산성 개선을 이루었습니다. 이 숫자를 더 밀어 올리려 하고 있습니다. 다음 해인 FY2027에는 이 숫자를 10%에서 30%로 올리는 것이 내부 목표입니다. 야심 찬 목표이고 어디까지 이룰 수 있을지는 아직 잘 보이지 않습니다만, 생산성 개선에 크게 기여할 요소입니다.</p>
+<p>다른 하나는 비유기적 성장 투자입니다. 국내 IT 서비스에서는 그리 많이 하지 않습니다. 다만 특정한 영역에 기회가 있다면 그 순간을 잡고 싶습니다. 이 두 요인, 이 두 동인이 작동한다면 5조 엔이 사정권에 들어온다고 내다보기 시작할 수 있습니다. 생산성 개선 효과는 수익성 향상에도 기여할 것입니다.</p>
+<p>히라카와 미키오: 생산성 개선 자체가 어떻게 작동합니까. 지금 가시성이 좋아지셨는데 그것을 어떻게 설명하시겠습니까.</p>
+<p>가토 도모미: 네. 국내 시장에서 저희가 가진 IT 인력이 한정되어 있어 모든 수요를 온전히 받아 내지 못해 왔습니다. AI 를 지렛대로 생산성을 개선할 수 있다면 더 많은 고객의 필요와 수요를 받아 낼 수 있습니다.</p>
+<p>히라카와 미키오: 감사합니다. 두 번째 질문은 HMAX 에 대한 것입니다. HMAX 발표에서 커넥티브 인더스트리즈와 빌딩, IT 를 기여 동인으로 드셨습니다. 제게는 철도가 HMAX 의 출발점이어서 철도 사업이 HMAX 의 상당 부분을 차지하리라 봅니다. 2027년 3월로 끝나는 FY2026이나 그다음 해에 대해 말씀하시기 어렵겠습니다만, 이 HMAX 노출이 어떻게 바뀌고 HMAX 가 어떻게 성장하며, 이 맥락에서 에너지가 어떤 역할을 하게 됩니까.</p>
+<p>가토 도모미: 1,100억 엔이 1분기 말 기준 실적이고, 이 1,100억 엔의 절반이 커넥티브 인더스트리즈입니다. 구체적으로 빌딩과 하이테크이며 그다음이 철도 사업입니다. DSS 와 에너지가 뒤를 따릅니다. 지금은 커넥티브 인더스트리즈의 비중이 커서 그런 결과입니다. 비율을 말씀드릴 수는 없습니다만 모든 부문, 모든 사업단위가 성장을 기대하고 있습니다. 중기적으로 모두가 기여 동인이 될 것입니다.</p>
+<p>히라카와 미키오: 감사합니다. 이상입니다.</p>
+<p>사회자: 대단히 감사합니다. 다음으로 야스이 님, 음소거를 해제해 주시겠습니까.</p>
+<p>야스이 겐지: 감사합니다. UBS 의 야스이 겐지입니다. 에너지에 대한 것이 첫 질문입니다. 먼저 효율 개선을 말씀하셨습니다. 이것을 구체적으로 설명해 주시겠습니까. 새 공장에서 생산이 늘고 생산 리드타임이 짧아지고 있습니다. 새 공장이고 새 기계가 있습니다. 그것이 효율에 대한 기여입니까. 앞으로의 지속성 측면에서 매출 대비 높은 마진을 이룰 수 있다면 그것이 사실입니까. 자재 원가가 오르고 있는데 그 원가를 최종 사용자와 고객에게 어떻게 전가하고 계십니까. 이 지속성의 의미는 무엇입니까. 이것이 첫 질문입니다.</p>
+<p>가토 도모미: 네. FY2025도 흐름은 같습니다. FY2025에 매출이 늘었습니다. 생산능력 증가만으로 되는 이야기는 아닙니다. 그것만으로 설명할 수는 없습니다. 명확한 숫자는 갖고 있지 않습니다. 다만 어느 정도는 생산능력 증가가 기여했습니다. 그것은 정말로 사실입니다. 상당한 기여가 있습니다.</p>
+<p>이 흐름을 어디까지 이어 갈 수 있느냐. 효율 이전에 수주잔고 상황을 보면, 저희는 늘 잔고당 마진을 확인합니다. 지금까지 평균 잔고에 대해 매출총이익률을 보고 있습니다. 그것이 좋아지고 있습니다. 계속 좋아져 왔습니다. 그런 뜻에서 잔고를 관리함으로써 매출총이익률과 생산 효율을 높일 수 있습니다.</p>
+<p>FY2026에 큰 개선을 보았습니다. 그 전해인 FY2024에 전사자원관리 시스템 도입을 마쳤고 저희가 그것에 익숙해지고 있습니다. FY2025에 그로부터 좋은 결과를 보고 있습니다. AI 에 대해서도 업무 효율을 높이기 위해 AI 를 쓰고 있습니다. 그런 사업도 있습니다. AI 활용이 생산성을 어떻게 개선할 수 있느냐가 다음 논점입니다.</p>
+<p>또 하나의 요인은 사업 관리입니다. HVDC 같은 대형 사업과 수주가 아주 많았습니다. 그런 사업은 기간이 매우 길어 위험이 따를 수 있습니다. 다만 저희는 설계·조달·시공에서 위험을 덜어 내고 있습니다. 설계와 조달이 저희 초점입니다. 토목, 즉 시공에 대해서는 수주를 받을 때 시공 부분을 넣지 않습니다. 사업 관리 측면에서 저희는 늘 노력합니다. 초과 원가를 효율적으로 만드는 것입니다. 과거와 견주면 그런 사례가 정말로 줄고 있습니다. 사업 관리 측면에서 상황이 정말로 좋아지고 있습니다. 그것이 수익성에 크게 기여합니다.</p>
+<p>여기에 더해 가격 상황에 대해 말씀드리면, 많은 제품에서 원가가 오르고 있습니다. 조달 원가가 오르고 판가도 오르고 있습니다. 원가 때문에 가격을 올린다는 이야기가 아니라, 높은 수요와 공급 상황 때문입니다.</p>
+<p>야스이 겐지: 가격 인상 때문에 이익 증가를 기대할 수는 없습니까.</p>
+<p>가토 도모미: 네, 지적하신 대로 HVDC 사업은 5년에서 6년이 걸릴 수 있습니다. 인플레이션 위험을 어떻게 줄이느냐가 하나입니다. 사업 관리에는 제가 말씀드린 것이 들어 있습니다. 제가 분명히 설명드리지 못해 죄송합니다. 기본적으로 저희는 여러 지수를 쓰고 있어서 원가가 오르면 고객 판가에 반영할 수 있습니다. 그것이 저희 체계입니다. 원가 인하는 그리 많지 않은 지수입니다만 원가 인상은 전가로 이어질 수 있습니다. 이것은 수익성이 아닙니다. 이익을 정말로 늘리는 것은 아닙니다. 물론 마진을 올릴 수도 있습니다만 사업을 안정시킬 수 있습니다. 그것이 저희 인식입니다.</p>
+<p>야스이 겐지: 네, 대단히 감사합니다. 두 번째 질문은 해외 글로벌로직과 저장장치 사업에 대한 것입니다. 블록 스토리지 사업이 아주 좋았다고 하셨습니다. 동시에 D램과 낸드 가격이 매우 높아지고 있습니다. 저장장치 사업에서 이익이 늘었습니까. 판가가 오르고 있어서 매출이 늘어난 것으로 보입니다. 글로벌로직은 특히 미국에서 서비스형 소프트웨어의 침체 때문에 부정적인 상황입니다. 시장 상황을 보면 상황이 나빠지고 있는 것으로 보입니다. 이 부분을 설명해 주시겠습니까.</p>
+<p>가토 도모미: 네. 저장장치 사업, 블록 스토리지에 대해 말씀드리면 고급 제품에서 신제품을 발표했고 시장에서 잘 받아들여지고 있습니다. 아주 잘 팔리고 있습니다. 그 덕분에 저장장치 사업의 매출이 정말로 크고 있습니다. 지적하신 대로 D램 가격이 오르고 있습니다. 이에 대해서는 기본적으로 저희가 원가를 판가로 전가하고 있습니다. 물량이 전반적으로 늘고 있어서 매출과 이익이 늘고 있고 다음 회계연도에도 그럴 것입니다. 1분기는 아주 좋지는 않았습니다. 그것도 요인의 일부입니다. 방향은 안정적으로 개선되고 있습니다.</p>
+<p>글로벌로직은 회사로는 분리되어 있습니다. 다만 올해 4월부터 글로벌로직과 히타치디지털서비스가 운영 면에서 통합되었습니다. 교차 판매 효과가 있고, 히타치디지털서비스 자체는 물류와 제조 고객을 갖고 있었습니다. 히타치디지털서비스가 그것을 갖고 있었고 여기에 산업과 자동차 고객도 더해졌습니다. 이익과 매출이 둘 다 늘고 있습니다.</p>
+<p>글로벌로직은 시장 상황이 매우 어렵습니다. 글로벌로직도 수익성을 높이려 하고 있습니다. 그것이 그들 쪽 초점입니다. 전략적으로 수익성이 낮은 사업에 대해서는 수주를 받을지 말지 판단하고 있습니다. 글로벌로직에도 성장이 있습니다. 작년에 인수한 CMAT 도 기여하고 있습니다. 이것을 보면 안타깝게도 1분기만으로는 매출이 소폭 줄었고 이익도 소폭 줄었습니다. 연간으로는 늘어나는 부분이 있습니다. 늘어나는 부분을 키워 증익과 증수를 함께 이루고자 합니다. 통합이 진행 중이고 협업이 많아 나누어 보기가 매우 어렵습니다. 전체 그림으로 봐 주시기 바랍니다.</p>
+<p>야스이 겐지: 대단히 감사합니다.</p>
+<p>사회자: 하라다 님, 음소거를 해제하시고 질문해 주십시오.</p>
+<p>하라다 료: 골드만삭스의 하라다 료입니다. 질문 받아 주셔서 감사합니다. 두 가지 질문이 있습니다. 첫 질문은 에너지에 대한 것입니다. 1분기에 강한 수주를 말씀하셨습니다. 대형 사업을 받으신 것으로 압니다. 지금 정상화된 기준으로 보고, 매출의 중기 목표에 대해 웃돌고 계십니까, 아니면 대체로 맞춰 가고 계십니까. 감을 주실 수 있겠습니까. 또 알고 싶은 것은 800볼트 데이터센터 아키텍처입니다. 엔비디아와 개발 협력을 하고 계십니다. 얼마 전 하비에르 노바가 이에 대한 고체전력변압기에 대해 언급했습니다. 귀사 쪽에 어떤 흐름이 있다면 더 자세히 알고 싶습니다. 그것이 첫 질문입니다. 감사합니다. 두 번째 질문도 이어서 드려도 되겠습니까.</p>
+<p>하타케야마 마사시: 네. 첫 질문에 답하겠습니다. 전력망에 대해, 에너지 부문으로서 1분기 매출이 37%였습니다. 다만 환율의 일회성 효과를 감안하면 24% 증가가 됩니다. 그 24% 가운데, 제가 37% 성장이라고 말씀드렸고 그 내역이 여기 있습니다. 전력망이 달러 기준으로 35% 증가입니다. 히타치에너지는 22%로 전년 대비 10억 엔 증가입니다.</p>
+<p>연간으로는 비슷한 성장을 기대하고 있습니다. 그런 뜻에서 중기 관점으로 올해는 10%대 후반을 예상했습니다만, 연간으로는 달러 기준 20% 증가를 봅니다. 성장률로 보면 저희가 웃돌고 있습니다. 올해 한 해만으로 판단할 수는 없습니다만, 내년에도 같은 흐름이 이어진다면 중장기 관점에서도 웃돌 수 있을 것입니다. 지금 그에 대해 말씀드리기는 이릅니다. 계속 지켜보겠습니다. 말씀드린 대로 수주 증가만이 아니라 생산 개선도 더 나은 결과에 기여할 것입니다.</p>
+<p>800볼트에 대해서는 다마이 님, 덧붙일 말씀이 있으십니까.</p>
+<p>다마이 신이치로: 지적하신 대로 800볼트 같은 아키텍처의 기술 개발을 저희가 뒷받침해 왔고 아키텍처 자체도 그렇습니다. 2028년이 그 아키텍처가 적용되고 채택되는 해입니다. 저희로서는 기존 기술을 활용한 이른 채택과 인도가 일찍 기여할 수 있는 영역입니다. 그 협력의 속도를 앞당기려 하고 있습니다.</p>
+<p>전력, 그 변환, 특히 계통에서 LAC 로 가는 부분입니다. 이 사업은 2027년 초에 내놓을 계획입니다. 그것을 인도할 수 있게 되면 시스템을 더 단순하게 만들고 시스템 설치에 필요한 공간을 줄일 수 있습니다. 데이터센터에 빠르게 기여할 수 있는 이른 속도입니다.</p>
+<p>고체전력변압기에 대해서는 제어 기술과 전력전자를 비롯한 여러 기술이 통합된 것입니다. 그 가운데 어느 것도 히타치에너지가 이미 갖추고 있는 역량 안의 강점입니다. 연구개발과 함께 앞으로의 전개를 위해 계속 일하겠습니다. 고체전력변압기로 옮겨 가는 데는 오랜 시간이 걸릴 것입니다. 데이터센터의 전체 해법, 데이터센터의 이른 가동은 저희가 고체전력변압기로 곧바로 기여할 수 있는 영역이 아닙니다. 말씀드린 대로 시스템을 제어하는 것이 히타치에너지가 초기 단계에 기여할 수 있는 영역입니다.</p>
+<p>하라다 료: 감사합니다. 두 번째 질문은 10페이지의 DSS 에 대한 것입니다. 글로벌로직과 시너지, 히타치디지털서비스가 강하게 성장하고 있습니다. 마진에 대해, 히타치 전체로 어떤 영향을 기대할 수 있습니까. 특히 에너지와 모빌리티에 대해서 말입니다. 사내 시스템 개발이 더 높은 마진에 기여할 것으로 봅니다. 수치를 나누어 주실 수 있다면 대단히 도움이 되겠습니다. 또 같은 페이지에서 아난드가 이 영역에서 새 직책을 맡게 되는데, 이 새 조직과 조직 변화로 무엇을 기대하십니까. 첫 질문에 대해서는 하타케야마 님이 답해 주시겠습니까.</p>
+<p>하타케야마 마사시: 저희 정의로 간접 시너지에 대해서는, 글로벌로직을 활용한 철도 또는 모빌리티와 에너지 시너지를 뜻하며 제가 답하겠습니다. 27페이지를 참고해 주십시오. 이 숫자는 모두 에너지와 철도입니다. 이것은 루마다 사업에 들어가며, 루마다 매출 가운데 글로벌로직이 에너지와 모빌리티 고객을 위한 디지털 영역에서 기여하는 매출입니다.</p>
+<p>마진이나 수익성으로 보면, 예를 들어 FY2026 루마다의 디지털 서비스가 전체로 20%이고 디지털화된 자산이 14%입니다. HMAX 사업에도 글로벌로직이 관여하고 있습니다. 이 사업이 성장하기 시작하면 간접 시너지도 그에 따라 커질 것입니다.</p>
+<p>두 번째 질문에 대해서는, 알려 드린 대로 DSS 안에 DE&AI 사업단위가 있습니다. 이곳은 히타치디지털과 글로벌로직, HGS, 그리고 히타치반타라가 모이는 곳입니다. 한마디로 히타치의 디지털 사업을 이끄는 중심으로서의 사업단위입니다. 이 사업단위의 수장은 전에 아베 님이었습니다. 그가 겸직하고 있었는데, 이제 아난드 비제이가 투자자의 날에 말씀드린 대로 이 사업단위의 수장을 맡습니다.</p>
+<p>히타치에 큰 순풍이 있습니다. HMAX 사업만이 아니라 저희 고객을 위한 생산성 개선을 이루려 하고 있고 내부 운영 개선도 함께 추구하고 있습니다. DE&AI 사업단위가 넓은 영역을 아울러야 해서 전담 인력이 팀을 이끌도록 정했습니다. 아난드는 세계 무대에서 AI 를 활용한 이력이 두텁습니다. 그 경험을 살려 DE&AI 사업단위를 이 훌륭한 리더가 이끌어야 한다고 봅니다. 이 조직 변화 덕분에 AI 를 지렛대로 한 사업 확대가 이루어질 것입니다. 저 자신도 이 조직 변화에 큰 기대를 걸고 있습니다.</p>
+<p>하라다 료: 저는 이상입니다. 감사합니다.</p>
+<p>사회자: 손을 드신 분이 아주 많습니다. 영어 채널로 바꾸어 질문을 받겠습니다. 영어 채널에 계신 분은 버튼을 눌러 손을 들어 주시겠습니까. 손을 드신 분이 없어 일본어 채널로 돌아가겠습니다. 아직 시간이 남았으니 일본어 채널에 계신 분 가운데 질문이 있으시면 버튼을 눌러 손을 들어 주십시오. 류겐 님, 음소거를 해제해 주시겠습니까.</p>
+<p>류겐 히데아키: 대단히 감사합니다. 닛케이신문의 류겐 히데아키입니다. 에너지 사업에 대해 하나 여쭙겠습니다. 계속해서 수주 상황이 좋고 우호적입니다. 이른 단계에서 그것을 매출로 만드는 전략, 이를테면 생산 증대 같은 것이 있으실 텐데 그 대목을 설명해 주시겠습니까.</p>
+<p>가토 도모미: 네, 질문 감사합니다. 생산능력을 늘리기 위한 투자와 설비투자입니다. 오늘 설명드린 대로 저희는 설비투자를 늘릴 계획입니다. 특히 FY2024와 FY2025, FY2026, 그리고 내년에도 아마 같은 수준의 설비투자가 집행될 것입니다. 지금 채용도 하고 있고 계획대로 진척이 좋습니다. 여기에 더해 효율을 높이기 위해 AI 를 쓰고 있습니다. 그것이 저희 목표입니다. 시스템을 만드는 것에 대해서는 IT 시스템을 넓히고 있고 작년부터 효율이 좋아졌습니다. 기여가 있고, AI 를 활용해 앞으로 저희 운영 주기를 더 짧게 만들 수 있습니다. 이 과제에도 힘쓰겠습니다. 목표가 더 분명해지면 그에 대해 말씀드리고 싶습니다.</p>
+<p>류겐 히데아키: 대단히 감사합니다.</p>
+<p>사회자: 감사합니다. 다음 질문으로 넘어가겠습니다. 나카니시 님, 음소거를 해제하시고 질문해 주십시오.</p>
+<p>나카니시: 감사합니다. 잘 들리십니까.</p>
+<p>사회자: 네.</p>
+<p>나카니시: 감사합니다. 닛케이 BP 의 나카니시입니다. 두 가지 질문이 있습니다. 첫 질문은 에너지 시장 전망에 대한 중장기 관점입니다. 두 관점 모두에서 전망을 알고 싶습니다. 수주와 대외 환경, 고객의 흐름과 반도체 흐름을 포함해 어떤 항목을 반영하셨습니까.</p>
+<p>가토 도모미: 중장기 관점을 물으셨습니다. 단기와 장기 관점으로 나누면, 단기 관점에서는 업계 전망에 대해 저희가 더 높은 가시성을 갖고 있습니다. 수주와 실제 수주 전개를 바탕으로 단기 관점에서 더 나은 가시성이 있습니다.</p>
+<p>중장기 관점에서는 대형 사업의 경우 여러 사업에 대해 기본 계약의 일부로 전제 조건과 조건이 정해져야 하고, 생산능력 예약의 일부로 저희 생산능력도 예약되어야 합니다. 이것이 고객과의 합의의 일부입니다. 그것을 바탕으로 설비투자를 결정합니다. 그것이 대형 사업에 대한 감을 줍니다.</p>
+<p>기본적으로 전력 수요는 다른 에너지원 수요와 산업 흐름을 포함해 여러 방법으로 늘 지켜보고 있습니다. 최근에는 10년 앞을 내다보려 하고 있습니다. 예를 들어 작년에 말씀드린 대로 저희는 2030년까지 더 성장할 것으로 예상했습니다. 작년까지는 그렇게 말씀드릴 수 있었습니다. 그 큰 시스템의 인도 계획이 2030년을 넘어갑니다. 2030년까지가 아니라 이제 2035년까지 성장을 예상합니다.</p>
+<p>나카니시: 감사합니다. 이어서 여쭙겠습니다. 생산능력은 고객의 수요와 필요를 바탕으로 정해집니다. 예를 들어 고객이 설비투자를 위해 선수금을 냅니까. 예를 들어 기본 계약의 경우, 지급을 포함한 여러 계약 조건이 있다면 그 모두가 저희와 고객 사이에 정의되고 결정되는 것입니까.</p>
+<p>가토 도모미: 여러 건에 대해서도 저희는 기본 계약으로 묶으려 합니다. 지급 시점은 보통 계약에 서명하는 시점에 옵니다. 그때 저희가 선수금을 받습니다.</p>
+<p>나카니시: 또 하나는 피지컬 AI 에 대한 질문입니다. 도메인 지식을 살려 인프라 영역에 배치하려 하고 계십니다. 피지컬 AI 에 대해 세계 기준과 견주어 귀사의 역량과 강점을 어떻게 가늠하시고, 해결해야 할 과제는 무엇입니까. 감사합니다.</p>
+<p>가토 도모미: 세계 기준에 대해서는 정말로 말씀드리기 어렵습니다. 피지컬 AI 의 경우 저희의 절대적인 강점은 저희가 보유한 제품 안의 운영기술입니다. 저희는 고객의 에너지나 커넥티브 인더스트리즈 같은 실물 사업을 갖고 있습니다. 여러 피지컬 AI 를 DSS 와 함께 활용해 배치하려 하고 있고, 이것이 남들보다 나은 경쟁 우위입니다.</p>
+<p>모델 자체는 내부에서 개발하지 않습니다. 다만 최전선 AI 를 지렛대로 다른 상대와 동맹을 맺어 최신 기술을 쓸 수 있게 합니다. 이런 환경을 유지하려 하고 있고 그것 자체가 저희의 토대입니다. 저희에게 정말로 중요한 것은 속도입니다. 경쟁이 붙으면 얼마나 빨리 스스로를 움직일 수 있느냐가 열쇠이기 때문입니다. 속도에 집중하면 저희 역량과 강점을 크게 살릴 수 있습니다.</p>
+<p>나카니시: 감사합니다.</p>
+<p>사회자: 대단히 감사합니다. 아직 손을 드신 분이 계십니다만 죄송하게도 마칠 시간입니다. 이것으로 실적 발표를 마치겠습니다. 오랜 시간 참석해 주셔서 대단히 감사합니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Thank you very much for taking your time to join us today for Hitachi&#x27;s financial results briefing. We will now begin Hitachi Ltd.&#x27;s financial results briefing for the first quarter of the fiscal year ending March 31st, 2027. Let me first introduce today&#x27;s speakers. Tomomi Kato, Senior Vice President and Executive Officer, CFO, Hitachi, Ltd. Masashi Hatakeyama, Vice President and Executive Officer, Deputy CFO. Shinichiro Tamai, General Manager, Investor Relations Division. Those are today&#x27;s three presenters. Mr. Kato, the floor is yours.
+
+Tomomi Kato: I&#x27;m Kato, good afternoon. Before I begin today&#x27;s presentation, I would like to express my deepest condolences to those who lost their lives in yesterday&#x27;s Kumamoto earthquake of 2026 and extend my heartfelt sympathies to everyone affected by this disaster. At this time, we have confirmed no material impact on the Hitachi Group. However, we will continue to closely monitor the situation and take any necessary actions as appropriate. In addition, based on conditions and needs in the affected areas, we are considering what support Hitachi can provide to assist with the recovery efforts. Now, I would like to walk you through our consolidated financial results for the first quarter of fiscal 2026, as well as our outlook for the full-year. Let me begin with the key highlights of today&#x27;s earnings announcement. In the first quarter of fiscal year 2026, the revenue increased 20% year-on-year, reflecting business expansion as well as favorable foreign exchange effects. Both revenue and adjusted EBITA reached record highs for our first quarter. Led by the continued strong performance of Energy Power Grids business, all four sectors, DSS, Energy, Mobility, and Connective Industries, achieved double-digit revenue growth. The impact on the situation in the Middle East during the first quarter was smaller than we had initially anticipated. Quarterly profit was broadly in line with the previous year, despite the impact of the approximately JPY 50 billion special dividend associated with last year&#x27;s air conditioning business reorganization. On a comparable basis, we regard this as an increase in profit. Core free cash flow also exceeded the previous year&#x27;s level, despite the absence of large advance payments, supported by improved collection of trade receivables. Our outlook for fiscal year 2026. Reflecting our stronger-than-planned first quarter performance, order trends, and revised foreign exchange assumptions, we have raised our forecast for revenue, adjusted EBITA, net income, core free cash flow, and ROIC. To support organic growth, we plan to increase capital expenditures, including investments in production capacity, and also expand corporate strategic investment aimed at accelerating AI adoption. Developments in the Middle East remain a potential source of significant volatility depending on how the situation evolves. We&#x27;ll continue to monitor them closely. The results include several special factors, including foreign exchange effect when comparing with the previous year. Let me explain the year-on-year changes in revenue and adjusted EBITA. Revenue increased by 10% year-on-year, given primarily by business expansion. After taking into account the negative impact of the Middle East situation, one-time effects from large projects, and positive foreign exchange effects, revenue increased year-on-year. Adjusted EBITA followed a similar trend. The adjusted EBITA margin improved by 110 basis points through business expansion and other factors. After reflecting higher corporate strategic investment, the impact of the Middle East situation, one-time factors, and foreign exchange effects, adjusted EBITA margin came to 11.9%. The outlook for FY 2026 follows the same trend. Revenue is expected to increase by 9% year-on-year, primarily driven by business expansion. In addition, after taking into account the impact of the restructuring of home appliances business and ATM business and the foreign exchange effects, full-year revenue is expected to increase by 11% year-on-year. For this forecast, we have revised our foreign exchange assumptions for the second quarter onwards to JPY 160 per U.S. dollar and JPY 185 per euro . Adjusted EBITA is expected to follow the same trend as revenue. Business expansion and other factors are expected to improve the margin by 100 basis point. After reflecting corporate strategic investment and the impact of the Middle East situation, foreign exchange, and other factors, we expected the adjusted EBITA margin to reach 13%. Next, our first quarter results and the full-year outlook by segment, as shown in here. Including special factors, DSS, our first quarter orders increased 7% year-on-year. Our revenue rose 11%, and profit also increased. In Japan, growth was driven in particular by our AI transformation business, which supports customers&#x27; AI adoption together with our modernization business, which upgrades the underlying systems. Profit increased thanks not only to higher revenue, but also to stronger project management, expansion of the Lumada business, and productivity improvements through AI. For the full-year, we have raised our forecast by JPY 30 billion for revenue and by JPY 8 billion for adjusted EBITA. In energy power grids, orders increased significantly year-on-year in the first quarter. Supported by continued strong demand for transmission equipment and including foreign exchange effect, revenue increased 37%. Higher revenue together with productivity improvements also led to higher profit. For the full-year, we have increased our revenue forecast by JPY 360 billion and adjusted EBITA forecast by JPY 76 billion. Adjusted EBITA margin is expected to improve by 130 basis points to 14.2%. Mobility. First quarter orders increased 25% year-on-year, driven by large signaling and control projects together with foreign exchange effects. Revenue and profit also increased, supported by strong performance in Lumada businesses such as railway signaling systems together with favorable foreign exchange. For the full-year, we have raised our revenue forecast by JPY 100 billion and adjusted EBITA by JPY 9 billion. The adjusted EBITA margin is expected to improve by 120 basis points year-on-year, reflecting growth in Lumada business such as railway signaling. In connective industries, first quarter orders increased 25% year-on-year, led by the measurement and analysis equipment. Revenue increased 13% year-on-year, including foreign exchange, driven by the expansion of service business in building systems and growth in semiconductor manufacturing equipment, as well as semiconductor measurement and inspection equipment. For the full-year, we have raised our revenue forecast by JPY 100 billion and adjusted EBITA by JPY 14 billion. Consolidated basis. First quarter revenue increased 20% year-on-year. However, as I mentioned before, differences in the scale of special factors, including foreign exchange effects, mean that full-year growth is expected to be 11%. Next slide, I will explain the results excluding these special factors. I&#x27;ll explain the first quarter results and the full-year outlook by segment, excluding special factors. Excluding special factors such as foreign exchange and business reorganization, Hitachi&#x27;s consolidated revenue grew 10% in the first quarter. We expect this growth momentum to continue, resulting in 9% growth for the full-year. Adjusted EBITA margin is also expected to improve by 100 basis points year-on-year. In DSS, we expect to maintain the first quarter growth rate through the year, resulting in full-year growth of 6% in FY 2026. As in the first quarter, AI transformation and modernization are expected to remain the primary growth drivers. We also expect the profit margin to improve. In energy, the revenue growth rate may appear to moderate from the second quarter onwards. However, in absolute terms, revenue growth is expected to exceed year-on-year increase recorded in the first quarter. Supported mainly by planned capital investment in the power grids business, expanded production capacity through workforce growth and productivity improvement, we expect revenue to increase 21% year-on-year for full-year, excluding special factors, with the corresponding improvements in the profit margin. In mobility, we expect to maintain the first quarter revenue growth rate throughout the year. We also expect the profit margin to improve through a better business mix in railway signaling and rolling stock business with cost reductions. In Connective Industries, we expect to sustain the first quarter revenue growth rate through the remainder of the year, resulting in full-year growth of 6% year-on-year. The key growth drivers include expanding demand for semiconductor manufacturing equipment and clinical analyzers, measurement analysis systems equipment, and as continued building service business growth. Also, expansion, including Lumada business, is expected to improve profit margin. From here, I will explain the progress of the DSS growth strategy. First, I would like to talk about the domestic IT services business. In first quarter, revenues increased by 8% year-on-year, so has profit. Growth was centered around the AI transformation and modernization by industry, the financial sector, led by insurance and the social sector, including government agencies in local governments and transportation. Each grew by double-digit or more, driving us the overall domestic IT services business. For this fiscal year, we are aiming to increase orders by 7% year-on-year. To accelerate the growth of this AI transformation business, we newly developed and announced last week the agentic AI integration platform. This platform, combining Hitachi&#x27;s domain and knowledge with our partners&#x27; Frontier AI, enable us to achieve both high quality and a rapid development speed. We will apply it to large project for system integration starting in September. Next is overseas IT services business, specifically GlobalLogic and Hitachi Digital Services. These two have been operated as one entity from this fiscal year. The total of the synergy and standalone revenues increased by 28% year-over-year in Q1. Synergy revenues expanded significantly compared to last year, primarily in energy and mobility. Despite a challenging market environment surrounding the digital engineering business, standalone revenues exceeded the previous year&#x27;s levels. For further growth in synergy, we opened an experience center in India in Q1, where customers experience benefits of HMAX solution for building systems. We are also strengthening our physical AI capabilities with other companies through alliance. Moreover, cross-selling a project that offer end-to-end services from digital engineering as the operation expanded in high tech and manufacturing sectors, contributing to the revenue increase in Q1. As announced today, we welcome Anand Vijay, who will lead overseas IT service business to accelerate business transformation. Next is the impact of the Middle East. In Q1, a large project in the Middle East was affected, along with some raw material shortages and a cost increase. However, the impact was rather limited than initially anticipated. We have factored in the risk of impact from Q2 onward in the current forecast, but there will be so much uncertainty and subject to change. We will continue to monitor it closely. From here, I will explain the highlights of the Q1 FY 2026. Revenues and profit increased across all four sectors as of core free cash flow. We spend more on organic growth, primarily CapEx for facility investment, with focus on energy. For inorganic growth, mobility completed the acquisition of Clever Devices, IT service company for public transportation in North America. Moving forward, we will expand our business into the multimodal domain beyond the railway sector. With regards to shareholders&#x27; return, we bought back JPY 150 billion of our shares in Q1, reaching 27% of the plan for this fiscal year. Here, I will explain the quarterly profit and cash flow on a year-on-year basis. Quarterly profit remain at roughly the same as the previous year, despite the impact of special dividends associated with the air conditioning business reorganization in the year before. As for core free cash flow, excluding the impact of large advance received, it increased by over JPY 200 billion year-on-year, attributed to higher adjusted EBITA and improvement in net working capital, driven by better turnaround of receivables. Now I will explain the financial position. Total asset at the end of Q1 FY 2026 stood at about JPY 15 trillion, staying at nearly the same as the end of FY 2025. Cash conversion cycle dropped from the end of FY 2025, mainly due to less receivables and more advanced payments to improve the capital efficiency even more. Next is revenue by region. We expanded overseas, led by Europe. Including Forex impact, energy grew across all regions, including Europe and North America, hitting 35% in total. Mobility grew by 18% total overseas, led by the rail control business, particularly in Europe. CI grew by 21% total overseas, mainly in China, driven by an expansion in building system services, as well as semiconductor manufacturing, and inspection and measurement equipment system. This page is order result by segment. DSS increased by 7%, driven by growth in the domestic AI transformation business, modernization business, and global storage business. Energy saw a significant increase despite nuclear energy&#x27;s rebound from large-scale project in the previous year. The power grid business benefited from solid demand for power grid equipment in several large-scale HVDC project in Europe. Order backlog exceeded JPY 10 trillion. Mobility increased overall due to large orders in a rail control project. Order backlog increased compared to the end of FY 2025, including Forex impact. CI expanded as a whole, driven by increases in its semiconductor manufacturing and inspection measurement equipment, as well as clinical chemistry and immunity analyzers. Through the highlights of the FY 2026 forecast. As for organic growth investment, we plan to increase CapEx by over JPY 170 billion year-on-year, with focus on power grids and energy. With regards to shareholders&#x27; return, there is an unexecuted buyback of about JPY 400 billion for Q2 onward, and it will continue with share buyback. We are also revisiting forex rate set for Q2 onward. Here, I will explain the net income and cash flow on a year-on-year basis. Net income is expected to increase year-over-year due to higher operating income, despite a fluctuation in non-operating gains and losses from business reorganization and portfolio reforms executed in FY 2025. Core free cash flow is expected to increase year-on-year, excluding the impact of large advance received. Despite increase of CapEx, such as capital expenditure for production expansion and a rebound from special dividends tied to last year&#x27;s business reorganization, higher adjusted EBITA and a better net working capital will contribute. Finally, I will explain the Lumada business, a key pillar for our growth, on page 27. Here is the performance of Lumada and HMAX, which is a solution for Lumada digital service business. Lumada accounted for 43% in Hitachi&#x27;s consolidated revenue. For FY 2026, we plan to reach approximately JPY 5 trillion, 22% increase year-on-year, which accounts for 44% of revenue, while improving adjusted EBITA by 17%. The Q1 revenue growth was mainly driven by Lumada business such as domestic IT services and global storage and DSS building system services, NCI, and semiconductor manufacturing equipment, and medical analyzers in measurement and analysis systems. As for HMAX, Q1 revenue reached approximately JPY 110 billion. We achieved a 22% progress towards the full-year forecast of JPY 505 billion for FY 2026. Key drivers are HMAX in railway, CI, and DSS. This concludes the briefing on the Q1 performance and the full-year forecast for FY 2026. We recognize that Q1 represents a good start for the second year of the Inspire 2027. In particular, we believe that the growth drivers, excluding the one-off factors explained today, are highly sustainable. On the other hand, the Middle East affairs and external business environment remaining uncertain will push forward a growth strategy as well continues to enhance risk management.
+
+Operator: Thank you, Mr. Kato. We will now move on to the Q&amp;A session. Those who have a question, please press the Raise Hand button shown on your Zoom screen. We will call names from among those who have raised their hands, so please unmute your audio, state your company name and your name, and then ask your question when your name is called out. Please turn off Raise Hand button when you no longer need to ask questions. Please note that questioners&#x27; video won&#x27;t be displayed today. We&#x27;ll take questions in order of the Japanese channel first. We&#x27;ll take questions from press and institutional investors and analysts during the same Q&amp;A session. So if you have questions, please use the Raise Hand button. Mr. Takizawa, could you please unmute yourself, and please ask questions in Japanese?
+
+Noriyuki Takizawa: My name is Noriyuki Takizawa from Fidelity. Thank you very much for this opportunity. My first question about Q1 Energy business, the improvement of the margin compared to your assumption, was it better? Compared to the full-year, I think the number is higher. What is the reason for that? After Q2 and onwards, do you think for the same reason it is going to be higher? Could you please explain that?
+
+Tomomi Kato: Thank you very much for your question. This time, Q1 performance of Energy business, at first, we had a plan. However, compared to that, the number was better. There are some factors behind that. In terms of Japanese yen, there is an impact from the foreign exchange. However, in U.S. dollars, it is increasing. Mainly the order situation, compared to our assumption, it was very strong. Q1 order situation, I explained, large-scale orders we have received as well. Other than that, what we call base orders, they are not large orders. However, for example, transformers and those equipment, those are very successful, and that really contributed to the performance of Q1. We were doing CapEx spending, including the increase of hiring. We are increasing the capacity, also productivity has been enhanced. Last year it was as well, in Q1 as well, compared to our assumption, it was better. We have a lot of products we are making, we have so many different projects going on. As much as possible, we would like to strike a very good balance, we were spending our investment on IT, that is really contributing. During the explanation, I was talking about the foreign exchange, also other than temporary factors and other than special factors, we have added some explanation at page seven of the slide. As you can see here, as for the revenue, the percentage I talked about after Q2, it looks modest compared to Q1. However, looking at the value in Q1, there is an increase more than 3x as much. In Q2 and Q4, you can see it in terms of the growth rate. The growth rate year-on-year might be the same as Q1, and the margin as well. 100 basis points and over is our assumption. That means basically that this should remain. However, having said that, what we cannot project right now is the enhancement of the efficiency of production in the field. This is really the contribution of the field and the effort of them, but it&#x27;s possible that it might change up and down. Thank you very much.
+
+Noriyuki Takizawa: Thank you. My second question, it might be related to your explanation. You were talking about HMAX EBITA ratio was 22%. You have four segments. HMAX exposure, for example, it should be different from the breakdown of Lumada business. What is the specific sub-segment or segment that has a contribution of HMAX or the improvement of the profit margin?
+
+Tomomi Kato: Yes. HMAX, last fiscal year, we only had the fiscal year&#x27;s number. Year- on- year Q1 growth cannot be disclosed. I&#x27;m sorry, we don&#x27;t have the number here. However, we believe that there is a two-digit growth, especially the contribution comes from CI building and high-tech business and mobility, railway business. They have contributions. As for building, as we have announced, HMAX for building for remote monitoring. As for high tech, especially the predictive analysis for the equipment, and also each of them really contributed. As for the margin, about 20% and over evenly. Compared to the other sectors&#x27; profit margin, the growth here really looks significant. This really is attraction. Thank you very much.
+
+Noriyuki Takizawa: Thank you.
+
+Operator: On to the next questionnaire. Mr. Hirakawa, please unmute yourself and ask your question in Japanese, please.
+
+Mikio Hirakawa: BofA Securities, my name is Mikio Hirakawa. Thank you for taking my question. The first question is about the domestic IT. As explained, AX and the modernizations really driving the performance. I understood that. On the other hand, during the Investors Day, you said 7% growth. If you continue to do that, then that will reach to the JPY 3 trillion of revenue at some point. However, the JPY 5 trillion, which is the significant figure, has been already represented, and there&#x27;s a significant demand for the AX. Right now, your number is the 7% of the revenue growth. Can you actually foresee the double-digit growth? If you have that visibility, when that&#x27;s going to be realized, and do you have enough capacities, leveraged by AI, for example? That&#x27;s my first question.
+
+Tomomi Kato: For this year, domestic IT service is the domain that you asked. The late single-digit order is visible now. As asked, this is not enough to hit the JPY 5 trillion. There are two drivers. One is the leverage of AI. How much of the productivity improvement we could achieve is one key. As of the end of 2025, 10% of the productivity improvement was achieved. We are trying to push this number up. For the next year, FY 2027, this number should go up to 30% from 10%. That&#x27;s the internal target. This is ambitious target, how far we could achieve it is still not really visible, but this is a great contributor to the improvement of the productivity. Another one is inorganic growth investment. For the domestic and IT service, we don&#x27;t that much around it. However, some specific targeted domain, if there is any opportunities out there, we would like to seize the moment. These two factors, if these two driver will work, then we could actually start to on for see as the JPY 5 trillion was in the range of achievement. As for the productivity improvement effect, that would contribute to the higher profitability.
+
+Mikio Hirakawa: Productivity improvement itself, how does it work? Because now you have a better visibility, that&#x27;s actually how it explained?
+
+Tomomi Kato: Yes. In a domestic market, we have a limited number of the IT resources, we haven&#x27;t been able to fully accommodate all the demand. If we can improve the productivity leverage by AI, we could accommodate more the customer&#x27;s needs and demand.
+
+Mikio Hirakawa: Thank you. The second question is about the HMAX. During your presentation on the HMAX, you brought up the CI specifically and the buildings and IT as contribution drivers. To me, the railway is the starting point of HMAX, so that the railway business accounts for the significant part of the HMAX. I&#x27;m sure that it&#x27;s difficult to express that for FY 2026 ended in March 2027 or the following year. How this HMAX exposure will change, how the HMAX is going to grow, and how the energy is going to be playing its role in this context?
+
+Tomomi Kato: JPY 110 billion is the actual result as of the end of the Q1, and half of this JPY 110 billion is CI. Specifically building and high tech, followed by railway business. The DSS and energy follow. As of now, in order to number the CI, since it has a significant exposure. That&#x27;s the result. The ratio, I cannot really refer to it, but every sector, every BU expect it to grow. All of them will be as the contribution drivers in a mid-term perspective.
+
+Mikio Hirakawa: Thank you. That&#x27;s all.
+
+Operator: Thank you very much. Next, Mr. Yasui, could you please unmute yourself?
+
+Kenji Yasui: Thank you. Kenji Yasui from UBS. About energy, that&#x27;s my first question. At first, you were talking about efficiency improvement. Could you please elaborate on this in concrete? At new factories, how you have increase, and the lead time for production is getting shorter. This is a new factory. You have new machines. Is that the contribution for the efficiency? In terms of the continuity going forward, if you can achieve high margin per revenue, is that true? The cost for materials is increasing, so how are you passing the cost to the end users and customers? What&#x27;s the significance of this continuity? That&#x27;s my first question.
+
+Tomomi Kato: Yes, for FY 2025, the trend is the same. FY 2025, the revenue increased. It&#x27;s not only about the increase of the capacity of production. We cannot explain it only with that. I don&#x27;t have clear numbers. However, to some extent, yes, production capacity increase was the contribution. That is really true. There is a significant contribution. To what extent we can continue this trend? Before efficiency, looking at the backlog situation, always the margin per backlog is what we are checking. So far, the average backlog, we are looking at the gross margin. It&#x27;s improving. It has been improving. In that sense, by managing the backlog, we can increase the gross margin ratio and the production efficiency. FY 2026, we saw a great improvement. FY 2024, the previous year, our ERP system introduction was completed, we are getting used to using it. FY 2025, we are seeing good results from that. About AI, we are using AI as well to enhance our business efficiency. We do have that project as well. How AI utilization can improve productivity is the next point. Another factor is project management. We have had so many large projects and orders such as HVDC. The period is very long for those projects, so we might have some risks associated. However, we are doing de-risking out of EPC, E &amp; P. Engineering and procurement are our focus. As for civil, the construction, we don&#x27;t include the C part in the construction to receive orders. In terms of project management, we always make an effort. The cost, excessive cost to make it efficient. Well, compared to the past, that kind of cases are really declining. In terms of project management, we are really improving the situation. That really contributes to the profitability. Additionally, about price situation, so many products are increasing cost. Your procurement cost increases and selling prices are increasing. I&#x27;m not talking about increasing prices because of the cost, but because of the high demand and supply situation.
+
+Kenji Yasui: Can&#x27;t we just expect the profit increase because of the price increase?
+
+Tomomi Kato: Yes, as you point out, HVDC projects might have five to six years in the project. How to reduce inflation risk is one. Project management includes what I have described. I&#x27;m sorry I didn&#x27;t explain that clearly. Basically, we&#x27;re using a lot of indices, when costs increase, we can reflect them on the selling prices to customers. That is our system. These are indices where there are not so many cost reductions, but cost increases could lead to a path through. This is not profitability, this is not really increase of the profit, but we can of course increase the margin, but we can stabilize the business. That is our recognition.
+
+Kenji Yasui: Yes, thank you very much. My second question about the overseas GlobalLogic and storage business. Block storage business had been very good, you said. At the same time, DRAM and NAND, they are getting very high in terms of the prices. For storage business, did you enjoy increased profit? The selling prices are increasing, it looks like you have increased revenue and the GlobalLogic, especially in the U.S., because of the death of SaaS, you have a negative situation. When you look at the market situation, it looks like the situation is deteriorating. Could you please elaborate on this part?
+
+Tomomi Kato: Yes, about storage business, block storage. For high-end products, we have made announcement about new products, they are well accepted by the market. They are selling very well. Because of that, the storage business has really growing the revenue. DRAM, as you have pointed out, the prices are increasing. As for this one, basically, we are passing through the cost to the selling prices. The volume is increasing overall, that is why we have increasing revenue and profit next fiscal year. Q1 was not very good. That is part of the factors. The direction is an improvement stably. GlobalLogic, as a company, it&#x27;s separated. However, from April this year, GlobalLogic and HDS are integrated in operation. There is a cross-sell effect, and HDS itself was logistics and also manufacturing accounts. They had them, and they have additional industrial and automobile industries accounts as well. They are increasing profit and revenue, both of them. GlobalLogic, the market situation is very difficult. Also, they want to increase profitability. That is their focus. Strategically, for lower profitable businesses, they make decisions about orders receiving or not. They have a growth. CMAT, last year&#x27;s acquisition, that is contributing as well. When you look at this one, unfortunately, the revenue in Q1 only, unfortunately, the revenue slightly declined, and profit unfortunately declined slightly. For the fiscal year, some of them are increasing. We&#x27;d like to increase the increasing part so that we can achieve increasing profit and sales, both of them. Since the integration is going on and they have a lot of collaboration, it&#x27;s very difficult to split. Please look at the entire picture.
+
+Kenji Yasui: Thank you very much.
+
+Operator: Mr. Harada, please unmute yourself and ask your question, please.
+
+Ryo Harada: This is Ryo Harada speaking from Goldman Sachs, thank you for taking my question. I have two questions. The first question is about energy. You&#x27;ve been stating a strong order intake for Q1. I believe you received a large-scale project. In a normalizing basis on where we are right now, and as for the midterm target for revenue, are you outperforming or rather in line? Can you give us more sense? Also, what I would like to know is 800 V data center architecture. You&#x27;ve been partnering with NVIDIA for development. The other day, Javier Nova made comments on the solid state transformers for this. If you have any trend on your end, I would like to know more in detail. That&#x27;s the first question. Thank you. Can I go on the second question as well?
+
+Masashi Hatakeyama: Yes. I&#x27;ll answer to the first question. As for the power grid, as an energy sector, first quarter in the 37% in revenue. However, considering as the one-off effect in the Forex, it will be 24% increase. Out of 24%, I said 37% in growth and a breakdown is here. The power grid is 35% increase in a breakdown, in a dollar basis. Hitachi Energy is 22%, JPY 1 billion year-on-year increase. As for the on a full-year, for the full-year, we&#x27;re expecting the similar growth. In that sense, in the midterm perspective, for this year, particularly as a late teen is what we anticipated, but for the full-year in a U.S. dollar basis, 20% of the increase is expected. The growth ratio-wise, we are outperforming. We cannot really make decision based on this year as a single year, but if the next year continues to drive the same momentum, we will be able to outperform from the mid- and long-term perspective. It is too early for us to make any comments on that. We&#x27;ll continue to keep an eye on it, and as I said, not just increase in order intaking, but our production improvement will contribute to the better results. As for the 800 V, Mr. Tamai, do you have any follow-up comments on that?
+
+Shinichiro Tamai: As you pointed out, 800 V-like architectures, the technical development has been supported by ourselves and the architecture itself. The 2028 is the year when the subject architecture is going to be applied and adopted. For us, the early adoption and delivery, taking advantage of the existing technology, that&#x27;s the area where we can make an early contribution. That&#x27;s the area where we&#x27;re trying to expedite the pace of a partnership. The power, the conversion, especially from the grid to the LAC, this project is plans to be rolled out in early 2027. Once we can deliver it, we can make it simpler and reduce the space for the deployment of the system. On the early pace that we can make a quick contribution to the data center. As for the SST, the control technology is power electronics and other technologies are integrated. Any of them are all the strengths in a capability that Hitachi Energy already has. Together with an R&amp;D, we&#x27;ll continue to work on for the future deployment. A convergence to the SST will take a long time. The data center&#x27;s entire solutions, the early ramp-up of the data center is not the area where we can immediately contribute with an SST. As I said, to control the system is the area where Hitachi Energy can make a contribution in the early stage.
+
+Ryo Harada: Thank you. The second question is about on page 10, DSS. GlobalLogic and synergy, Hitachi Digital Services has been growing strongly. As for the margin, as Hitachi as a whole, what kind of impact can we expect, especially of the Energy Mobility? In-house system development could contribute to the higher margin, I assume so. If you could share some numerical numbers or any quantified numbers, that would be very helpful. Also on the same page, Anand will be assuming the new position in this domain and with this new organization and change in the organization, what kind of expectation you have. On to the first question, Mr. Hatakeyama, can you answer to that?
+
+Masashi Hatakeyama: As for the indirect synergy in our definition, taking advantage of GlobalLogic, Rail or Mobility, as well as the Energy synergy, it should be answered by myself. Please refer to page 27. All these numbers are the Energy and Rail. These fall under the Lumada business, and out of the Lumada revenue GlobalLogic in a digital domain for Energy and Mobility for the customers contributes to the revenue. When you look at the margin or profitability, for example, FY 2026 Lumada&#x27;s digital services is 20% in total, and digitalized asset is 14%. As for the HMAX business, GlobalLogic is involved in the HMAX business as well. All these businesses, once it starts to grow, the indirect synergy will grow accordingly. On to your second question. As announced, within the DSS, DE&amp;AI BU is there. This is the place where Hitachi Digital, as well as GlobalLogic, HGS, and also Hitachi Vantara. In a nutshell, Hitachi&#x27;s digital business driving center as a Business Unit. The head of this Business Unit used to be Mr. Abe. He is concurrently this position, now Anand Vijay will assume this position as the head of this BU, as is stated during the investor days. There is a huge tailwind for Hitachi and not just the HMAX business, we are trying to deliver on productivity improvement for our customers while pursuing the internal operation improvement. DE&amp;AI BU needs to cover the vast area, we decided to have exclusive personnel leading the team. Anand , taking advantage of the AI in a global arena, he has an extensive track record around that. Leveraging his experience, the DE&amp;AI BU should be led by this great leader. Because of this organizational change, AI-leveraged business expansion should be achieved. I myself have a high expectation on this change in organization.
+
+Ryo Harada: That is all from my end. Thank you.
+
+Operator: There are so many people who are raising their hands. We would like to switch to the English channel to receive questions. For those on the English channel, could you please use the button to raise your hand? There is no one to raise their hands, we would like to switch back to the Japanese channel. We still have some time, those on the Japanese channel, if you have any questions, please raise your hand using the button. Mr. Ryugen, could you please unmute yourself?
+
+Hideaki Ryugen: T hank you very much, Hideaki Ryugen from Nikkei Newspaper. I have one question about energy business. Continuously, your order situation is good, favorable. In the early stage, you might have a strategy to make it a revenue, maybe production increase and others. Could you please elaborate on that part?
+
+Tomomi Kato: Yes, thank you for your question. Yes, investment to increase capacity and CapEx spending. As I explained today, we have a plan to increase the CapEx spending, especially FY 2024, FY 2025, FY 2026, and next year as well. Probably the same level of CapEx spending will be implemented. Right now we are hiring as well, and as planned, the progress has been good, and additionally, we are using AI for higher efficiency. That is our aim. As for making systems, we are expanding on IT systems, and since last year, the efficiency has improved. There is a contribution, and by utilizing AI, the cycle of our operation can be shorter going forward. We are going to tackle this initiative as well. When our aims are clearer, we would like to talk about that.
+
+Hideaki Ryugen: Thank you very much.
+
+Operator: Thank you. Moving on to the next question. Mr. Nakanishi, unmute yourself and ask your question, please.
+
+Speaker 10: Thank you. Can you hear me fine?
+
+Operator: Yes.
+
+Speaker 10: Thank you. My name is Nakanishi from Nikkei BP, I have two questions. First question is about the energy market outlook, mid and long-term perspective. I would like to know your outlook for both perspective. Based on the order intakes as well as the external environment, including the customers&#x27; trend and also the semiconductor trend, what kind of the items are factored in?
+
+Tomomi Kato: You ask about the mid and long-term perspective. As for the short and long-term perspective, for the short-term perspective, the industry outlook, we have a higher visibility. Based on the order intakes and the actual development of the orders, we have a better visibility on the short-term perspective. As for the mid and long-term perspective, for the large project, multiple on a project, precondition terms and conditions need to be decided as a part of the framework agreement, and also our production capacity needs to be reserved as a part of the capacity reservation. This is a part of the agreement with our customers. Based on that, we make a decision on the CapEx investment. That actually only give us a sense for the large-scale projects. Basically, the power demand is constantly monitored, including the demand for the other energy resources and also the industrial trend using multiple different methodologies. Recently, we tried to foresee 10 years&#x27; time. For example, in last year, as we stated, we are expecting our further growth until 2030. That&#x27;s what we could say until last year. For that large system, or a delivery plan goes beyond 2030. Until 2030, we are expecting a further growth until 2035.
+
+Speaker 10: Thank you. Just a follow-up question, capacity is decided based on the customer&#x27;s demand and needs. For example, does a customer make an advance payment for the sake of the CapEx investment? For example, in a case of a framework agreement, let&#x27;s say if we have multiple different contract terms and conditions, including the payment, all these are defined and decided between us and customers. Even for the multiple ones, we try to get as a framework. The timing of the payment, actually the timing usually comes at the time of the signing of the contract. At the time, usually we receive the advance payment. Another question is about the physical AI. Taking advantage of the domain knowledge, you try to deploy it in the infrastructure area. As for the physical AI compares to the global benchmark, how do you measure your capability and the strengths in terms of the physical AI, and what are the challenges that you need to address? Thank you.
+
+Tomomi Kato: As for the global benchmark, it&#x27;s really hard to say. In the case of physical AI, our absolute strength is OT in a product that we have. We have business as a customer&#x27;s energy or the CIs or real businesses. Using the multiple different physical AI together with the DSS, we try to deploy it, and this is the competitive advantage over the others. The model itself is not internally developed. However, the Frontier AI leveraged alliances formed with other counterparts, that would allow us to use the state-of-the-art technologies. We try to maintain this kind of environment, and that itself is the foundation of ourself. What really matters to us is the speed because when it comes to the competition, how fast we can bring ourself, move ourself is key. Focusing on the speed, then we can even greatly leverage our capabilities and strength.
+
+Speaker 10: Thank you.
+
+Operator: [Non-English content] Thank you very much. There&#x27;s still some people who are raising their hands, but I&#x27;m sorry, it&#x27;s time to close. With this, we would like to close March 2026 our earnings result presentation. Thank you very much for your participation for such a long time. Thank you.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 6501 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['2022.3기','2023.3기','2024.3기','2025.3기','2026.3기'];
+const QS=['25.6월','25.9월','25.12월','26.3월','26.6월'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'¥M',
+  series:[
+    {name:'매출',color:PAL[0],data:[10264602,10881150,9728716,9783370,10586781]},
+    {name:'영업이익',color:PAL[1],data:[738236,942256,807340,962215,1307131]},
+    {name:'순이익',color:PAL[4],data:[583470,649124,589896,615724,802368]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[24.9,24.7,26.5,28.8,30.0]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[24.9,24.7,26.5,28.8,30.0]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[7.2,8.7,8.3,9.8,12.3]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'¥M',
+  series:[
+    {name:'매출',color:PAL[0],data:[2258325,2529081,2714391,3084984,2709586]},
+    {name:'영업이익',color:PAL[1],data:[211016,374936,317672,481416,294287]},
+    {name:'순이익',color:PAL[4],data:[192204,280658,165698,163808,189450]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[29.3,30.2,29.8,30.6,29.9]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[29.3,30.2,29.8,30.6,29.9]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[9.3,14.8,11.7,15.6,10.9]}
+  ]});
+
+createToggleBarChart($('ch-seg'),{labels:['에너지','DSS','모빌리티','커넥티브'],
+  legendId:'lg-seg',h:300,unit:'%',
+  series:[
+    {name:'26.6월기 매출 증감',color:PAL[0],unit:'%',data:[37,11,null,13]},
+    {name:'26.6월기 수주 증감',color:PAL[2],unit:'%',data:[null,7,25,25]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['에너지','모빌리티','커넥티브','DSS'],
+  legendId:'lg-guide',h:300,unit:'¥억',
+  series:[
+    {name:'연간 매출 전망 상향',color:PAL[0],unit:'¥억',data:[3600,1000,1000,300]},
+    {name:'연간 조정EBITA 상향',color:PAL[1],unit:'¥억',data:[760,90,140,80]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='HITACHI_FY26Q1_20260729_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

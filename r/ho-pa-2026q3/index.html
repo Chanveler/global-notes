@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  탈레스 (HO) FY26Q3 수주·매출 trading update — 9개월 누적(2026-09-30 기준) · 콜 2026-10-22 (현지)
+  · 9개월 수주 €191억(유기적 +15%) · 매출 유기적 +8.1% · 대형 수주 29건
+  · 연간 유기적 매출 성장률 +6~7% 상단 이상 · 조정 EBIT 마진 12.6~12.8%
+  · ⚠ 반기 공시사: 3분기 손익 미공시
+════════════════════ -->
+<title>탈레스 (HO) FY26Q3 실적 리뷰</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+table.glance td:not(:first-child), table.glance th:not(:first-child){text-align:right; white-space:nowrap}
+table.glance td:first-child{font-weight:600}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">탈레스</span>
+  <span class="tb-code">HO · 유로넥스트 파리</span>
+  <span class="tb-price">9개월 수주 €191억</span>
+  <span class="tb-chg">매출 유기적 +8.1%</span>
+  <span class="tb-badge">수주 호조·연간 전망 상향</span>
+  <span class="tb-date">콜 <b>2026-10-22</b> · 기준 2026-09-30 (9개월 누적)</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>탈레스 (HO) FY26Q3 실적 리뷰 (수주·매출 trading update · 손익 미공시)</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+항공우주·방산·사이버(레이더·미사일·위성·보안) | 실적 이벤트 리포트 | 콜 <b>2026-10-22</b> ·
+기준일 <b>2026-09-30</b> (12월 결산 회계연도의 3분기, 9개월 누적) | 통화 <b>EUR</b> |
+<b>반기 보고사</b>라 3분기에는 수주와 매출만 공시하고 손익은 공시하지 않음 |
+데이터: 컨퍼런스콜 전문 · stockanalysis 재무 집계
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 수주 호조, 연간 매출 전망은 상단 이상</span>
+    <span class="badge b-green">대형 수주 29건</span>
+    <span class="badge b-blue">IRIS² 탑재체 합의</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <p class="note" style="margin:0 0 8px">FY26Q3 · 9개월 누적(2026-01-01~09-30) · 유기적(organic) 증가율 · EUR · 3분기 손익은 미공시</p>
+      <div class="tbl-wrap">
+      <table class="glance">
+      <thead><tr><th>지표</th><th>이번 분기</th><th>전분기 대비</th><th>전년 대비</th><th>컨센서스 대비</th></tr></thead>
+      <tbody>
+      <tr><td>수주 (9개월)</td><td>€191억</td><td>미공시</td><td>+15% (유기적)</td><td>확인 불가</td></tr>
+      <tr><td>매출 (9개월)</td><td>금액 미제시 (부문 합 약 €163억, 직접 계산)</td><td>미공시</td><td>+8.1% (유기적)</td><td>확인 불가</td></tr>
+      <tr><td>book-to-bill (9개월)</td><td>약 1.17배 (직접 계산)</td><td>미공시</td><td>미공시</td><td>확인 불가</td></tr>
+      <tr><td>Defence 수주 · 매출</td><td>€113억 · €94억</td><td>미공시</td><td>+14% · +13%</td><td>확인 불가</td></tr>
+      <tr><td>Aerospace 수주 · 매출</td><td>€50억 · €42억</td><td>미공시</td><td>+29% · +4%</td><td>확인 불가</td></tr>
+      <tr><td>Cyber and Digital 매출</td><td>€27억</td><td>미공시</td><td>소폭 증가</td><td>확인 불가</td></tr>
+      <tr><td>영업이익 · EPS</td><td>미공시</td><td>미공시</td><td>미공시</td><td>확인 불가</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>가이던스</b>: 2026년 유기적 매출 성장률 +6~7% 범위의 상단 이상, book-to-bill 1.1배 초과, 조정 EBIT 마진 12.6~12.8%</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>9개월 수주 €191억, 유기적 +15%</b>: 대형 수주 29건 중 11건이 3분기</li>
+        <li><b>연간 매출 성장률이 +6~7% 상단 이상</b>: 9개월 +8.1%</li>
+        <li><b>Defence 3분기 두 자릿수 성장</b>: 9개월 수주 +14%, 매출 +13%</li>
+        <li><b>Cyber 3분기 +4.3%</b>: Digital은 연간 보합 전망</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">9개월 수주</div><div class="kpi-val">€191억</div><div class="kpi-sub"><span class="up">전년 +15% (유기적)</span></div></div>
+    <div class="kpi"><div class="kpi-lab">9개월 매출 성장</div><div class="kpi-val">+8.1%</div><div class="kpi-sub">유기적</div></div>
+    <div class="kpi"><div class="kpi-lab">대형 수주</div><div class="kpi-val">29건</div><div class="kpi-sub">3분기 11건</div></div>
+    <div class="kpi"><div class="kpi-lab">조정 EBIT 마진 전망</div><div class="kpi-val">12.6~12.8%</div><div class="kpi-sub">연간</div></div>
+  </div>
+  <p class="note">탈레스는 반기 보고사임. 3분기 발표는 수주·매출 trading update(슬러그 -tu)이며 분기 영업이익·EPS는 공시되지 않아 「미공시」로 둠. 9개월 매출 금액은 통화에서 제시하지 않았고, 세그먼트 매출(€42억·€94억·€27억)을 더한 값이라 기타 부문과 반올림 오차가 있음. 전분기 대비는 누적 공시라 계산하지 않음. 컨센서스는 확인 불가.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~FY2025)</h2>
+<p class="sub">12월 결산 · 단위 €백만 · 전 구간 stockanalysis 집계 · 마진은 직접 계산 · 최근 12개월 매출은 €22,821M, EPS €7.26</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">€M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="88.17599999999999" y="149.19253333333336" width="34.016" height="146.80746666666664" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="144.19253333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">16,192</text><rect x="126.19199999999998" y="259.4341333333333" width="34.016" height="36.56586666666669" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="254.4341333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,033</text><rect x="164.20799999999997" y="285.00213333333335" width="34.016" height="10.997866666666653" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="280.00213333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,213</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="246.57600000000002" y="136.70773333333332" width="34.016" height="159.29226666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="131.70773333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17,569</text><rect x="284.59200000000004" y="255.608" width="34.016" height="40.391999999999996" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="250.608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,455</text><rect x="322.608" y="282.9621333333333" width="34.016" height="13.037866666666673" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="277.9621333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,438</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="404.976" y="128.91946666666666" width="34.016" height="167.08053333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="123.91946666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">18,428</text><rect x="442.992" y="252.7882666666667" width="34.016" height="43.211733333333314" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="247.7882666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,766</text><rect x="481.008" y="281.71093333333334" width="34.016" height="14.289066666666656" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="276.71093333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,576</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="563.3760000000001" y="109.43520000000001" width="34.016" height="186.5648" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="104.43520000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">20,577</text><rect x="601.392" y="247.27573333333333" width="34.016" height="48.724266666666665" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="242.27573333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,374</text><rect x="639.4080000000001" y="279.9882666666667" width="34.016" height="16.011733333333325" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="274.9882666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,766</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="721.7760000000001" y="95.30026666666666" width="34.016" height="200.69973333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="90.30026666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">22,136</text><rect x="759.792" y="242.9328" width="34.016" height="53.067200000000014" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="237.9328" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,853</text><rect x="797.8080000000001" y="276.28" width="34.016" height="19.720000000000027" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="271.28" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,175</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">3%</text><text x="864" y="164" font-size="11" fill="#fbbf24">6%</text><text x="864" y="96" font-size="11" fill="#fbbf24">9%</text><text x="864" y="28" font-size="11" fill="#fbbf24">12%</text><polyline points="143.2,126 301.6,110.13333333333335 460,101.06666666666666 618.4000000000001,101.06666666666666 776.8000000000001,73.86666666666665" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="126" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="110.13333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="101.06666666666666" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="101.06666666666666" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="73.86666666666665" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 영업이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><polyline points="66,63.44 262,59.57333333333335 458,55.70666666666668 654,54.16 850,51.84" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="63.44" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="59.57333333333335" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="55.70666666666668" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="54.16" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="51.84" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,198 262,192.58666666666667 458,189.49333333333334 654,189.49333333333334 850,180.2133333333333" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="198" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="192.58666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="189.49333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="189.49333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="180.2133333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,204.18666666666667 262,206.50666666666666 458,212.69333333333333 654,202.64 850,197.2266666666667" fill="none" stroke="#c4a5fd" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="204.18666666666667" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="206.50666666666666" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="212.69333333333333" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="202.64" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="197.2266666666667" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(196, 165, 253);"></span>순이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr></thead>
+<tbody>
+<tr><td>매출 (€백만)</td><td>16,192</td><td class="up">17,569</td><td class="up">18,428</td><td class="up">20,577</td><td class="hl up"><b>22,136</b></td></tr>
+<tr><td>매출총이익 (€백만)</td><td>4,033</td><td class="up">4,455</td><td class="up">4,766</td><td class="up">5,374</td><td class="hl up"><b>5,853</b></td></tr>
+<tr><td>영업이익 (€백만)</td><td>1,213</td><td class="up">1,438</td><td class="up">1,576</td><td class="up">1,766</td><td class="hl up"><b>2,175</b></td></tr>
+<tr><td>순이익 (€백만)</td><td>1,089</td><td class="up">1,121</td><td class="dn">1,023</td><td class="up">1,420</td><td class="hl up"><b>1,675</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>24.9</td><td class="up">25.4</td><td class="up">25.9</td><td class="up">26.1</td><td class="hl up"><b>26.4</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>7.5</td><td class="up">8.2</td><td class="up">8.6</td><td class="dn">8.6</td><td class="hl up"><b>9.8</b></td></tr>
+<tr><td>순이익률 (%)</td><td>6.7</td><td class="dn">6.4</td><td class="dn">5.6</td><td class="up">6.9</td><td class="hl up"><b>7.6</b></td></tr>
+<tr><td>EPS (€)</td><td>5.11</td><td class="up">5.27</td><td class="dn">4.90</td><td class="up">6.89</td><td class="hl up"><b>8.13</b></td></tr>
+<tr><td>잉여현금흐름 (€백만)</td><td>2,452</td><td class="up">2,525</td><td class="dn">1,056</td><td class="up">2,098</td><td class="hl up"><b>2,635</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출은 5년간 37% 늘었고 영업이익률은 7.5%에서 9.8%로 올랐음(직접 계산). FY2025 순이익률은 7.6%임.</div>
+<p class="note"><b>출처</b>: stockanalysis 연간 재무(2차 자료). 회사가 쓰는 조정 EBIT 마진(올해 전망 12.6~12.8%)은 정의가 달라 이 표의 영업이익률과 직접 비교할 수 없음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (분기 손익 미공시 · 반기 6개로 대체)</h2>
+<p class="sub"><b>탈레스는 반기 보고사</b>라 분기 손익을 내지 않고 3분기는 수주·매출만 공시함. 그래서 2023년 하반기~2026년 상반기 <b>반기 6개</b>로 채웠음 · 단위 €백만 · stockanalysis 집계</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">€M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23.H2</text><rect x="84.48" y="163.9032" width="27.679999999999996" height="132.0968" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="158.9032" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,713</text><rect x="116.16" y="262.1632" width="27.679999999999996" height="33.83679999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="257.1632" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,488</text><rect x="147.84" y="284.54608" width="27.679999999999996" height="11.453919999999982" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="279.54608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">842</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H1</text><rect x="216.48000000000002" y="166.8952" width="27.679999999999996" height="129.1048" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="161.8952" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,493</text><rect x="248.16000000000003" y="261.8912" width="27.679999999999996" height="34.108799999999974" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="256.8912" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,508</text><rect x="279.84000000000003" y="285.55792" width="27.679999999999996" height="10.442079999999976" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="280.55792" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">768</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H2</text><rect x="348.48" y="145.2576" width="27.679999999999996" height="150.7424" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="140.2576" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,084</text><rect x="380.16" y="257.0224" width="27.679999999999996" height="38.977599999999995" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="252.0224" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,866</text><rect x="411.84000000000003" y="282.42856" width="27.679999999999996" height="13.571439999999996" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="277.42856" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">998</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H1</text><rect x="480.48" y="156.39600000000002" width="27.679999999999996" height="139.60399999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="151.39600000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,265</text><rect x="512.1600000000001" y="259.1576" width="27.679999999999996" height="36.8424" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="254.1576" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,709</text><rect x="543.84" y="283.34112" width="27.679999999999996" height="12.65888000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="278.34112" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">931</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H2</text><rect x="612.48" y="134.5408" width="27.679999999999996" height="161.4592" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="129.5408" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,872</text><rect x="644.16" y="253.2416" width="27.679999999999996" height="42.758399999999995" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="248.2416" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,144</text><rect x="675.84" y="279.0816" width="27.679999999999996" height="16.91840000000002" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="274.0816" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,244</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.H1</text><rect x="744.48" y="147.0936" width="27.679999999999996" height="148.9064" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="142.0936" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,949</text><rect x="776.16" y="255.404" width="27.679999999999996" height="40.596000000000004" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="250.404" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,985</text><rect x="807.84" y="280.6592" width="27.679999999999996" height="15.340800000000002" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="275.6592" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,128</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="164" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="130,177.68 262,185.84 394,173.6 526,172.24 658,153.2 790,155.92" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="177.68" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="185.84" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="173.6" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="172.24" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="153.2" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="155.92" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 반기 매출·매출총이익·영업이익, 선은 영업이익률(우축) · 한 칸 = 반년</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23.H2</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H1</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H2</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H1</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H2</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.H1</text><polyline points="66,58.02666666666664 222.8,51.84 379.6,55.70666666666668 536.4000000000001,51.84 693.2,51.06666666666666 850,44.879999999999995" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="58.02666666666664" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="51.84" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="55.70666666666668" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="51.84" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="51.06666666666666" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="44.879999999999995" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,188.72 222.8,193.36 379.6,186.4 536.4000000000001,185.62666666666667 693.2,174.8 850,176.34666666666664" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="188.72" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="193.36" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="186.4" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="185.62666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="174.8" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="176.34666666666664" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,225.84 222.8,173.25333333333333 379.6,228.16 536.4000000000001,205.73333333333335 693.2,190.26666666666665 850,221.97333333333333" fill="none" stroke="#c4a5fd" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="225.84" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="173.25333333333333" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="228.16" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="205.73333333333335" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="190.26666666666665" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="221.97333333333333" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(196, 165, 253);"></span>순이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>23.H2</th><th>24.H1</th><th>24.H2</th><th>25.H1</th><th>25.H2</th><th>26.H1</th></tr></thead>
+<tbody>
+<tr><td>매출 (€백만)</td><td>9,713</td><td class="dn">9,493</td><td class="up">11,084</td><td class="dn">10,265</td><td class="up">11,872</td><td class="hl dn"><b>10,949</b></td></tr>
+<tr><td>매출총이익 (€백만)</td><td>2,488</td><td class="up">2,508</td><td class="up">2,866</td><td class="dn">2,709</td><td class="up">3,144</td><td class="hl dn"><b>2,985</b></td></tr>
+<tr><td>영업이익 (€백만)</td><td>842</td><td class="dn">768</td><td class="up">998</td><td class="dn">931</td><td class="up">1,244</td><td class="hl dn"><b>1,128</b></td></tr>
+<tr><td>순이익 (€백만)</td><td>374</td><td class="up">1,017</td><td class="dn">402</td><td class="up">664</td><td class="up">1,011</td><td class="hl dn"><b>485</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>25.6</td><td class="up">26.4</td><td class="dn">25.9</td><td class="up">26.4</td><td class="up">26.5</td><td class="hl up"><b>27.3</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>8.7</td><td class="dn">8.1</td><td class="up">9.0</td><td class="up">9.1</td><td class="up">10.5</td><td class="hl dn"><b>10.3</b></td></tr>
+<tr><td>순이익률 (%)</td><td>3.9</td><td class="up">10.7</td><td class="dn">3.6</td><td class="up">6.5</td><td class="up">8.5</td><td class="hl dn"><b>4.4</b></td></tr>
+<tr><td>EPS (€)</td><td>1.80</td><td class="up">4.93</td><td class="dn">1.95</td><td class="up">3.22</td><td class="up">4.91</td><td class="hl dn"><b>2.35</b></td></tr>
+<tr><td>잉여현금흐름 (€백만)</td><td>995</td><td class="dn">-90</td><td class="up">2,188</td><td class="dn">497</td><td class="up">2,138</td><td class="hl dn"><b>1,865</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 하반기 매출이 상반기보다 큰 계절성이 있음. 26.H1 매출 €109.5억은 전년 동기 대비 6.7% 늘었고 영업이익률은 10.3%임(직접 계산).</div>
+<p class="note"><b>출처</b>: stockanalysis 반기 재무(2차 자료). 3분기 단독 손익은 공시되지 않아 계산하지 않음. 순이익이 반기마다 크게 흔들리는 이유는 확인 불가.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 (주요 코멘트 + 주요 Q&amp;A)</h2>
+<p class="sub">2026-10-22 (현지) · Jérémie Papin CFO · Louis Igonet 투자자 관계 책임자 ·
+애널리스트 10명 · 질의응답 <b>25문항 전부</b>를 4.2에 실었고 발언 순서대로 줄인 요약은 부록에 있음</p>
+
+<h3>4.1 ▶️ 주요 코멘트</h3>
+
+<div class="comment">
+  <div class="h">수주</div>
+  <ul class="blt">
+    <li>9개월 수주는 €191억으로 유기적 +15%이며, €1억 미만 수주가 60% 넘게 차지함</li>
+    <li>대형 수주는 29건이고 3분기에만 11건임. 11건 중 방산이 9건, 우주가 2건임</li>
+    <li>수주의 80%는 프랑스 밖에서 나옴. 프랑스는 20%로 +47%이고 Rafale F5 규격 개발 계약 3건이 들어 있음</li>
+    <li><b>「우리 수주는 늘고 있고, 잘게 나뉘어 있고, 지역도 고르게 퍼져 있습니다」</b>(Papin)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">매출과 지역</div>
+  <ul class="blt">
+    <li>9개월 유기적 매출 성장률은 +8.1%이고 선진 시장 +8%, 신흥 시장 +15.8%임</li>
+    <li>중동·근동 수주는 €19억으로 전년의 약 3배이고, 매출은 €13억에 가까워 +49%임</li>
+    <li>환율은 누계로 마이너스였으나 3분기에는 플러스로 기여함</li>
+    <li><b>「중동·근동 수주는 지난해 같은 기간의 약 3배입니다」</b>(Papin)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">Aerospace</div>
+  <ul class="blt">
+    <li>수주 €50억 +29%, 매출 €42억 +4%이고 3분기 매출은 +7.8%임</li>
+    <li>상반기 우주 일회성 항목을 빼면 우주 기저 성장이 강했고 3분기가 특히 좋았음</li>
+    <li>항공전자는 높은 비교 기준 위에서 증가했음</li>
+    <li><b>「항공 운항 감소의 애프터마켓 영향은 3분기에 제한적이었습니다」</b>(Papin)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">Defence와 증설</div>
+  <ul class="blt">
+    <li>수주 €113억 +14%, 매출 €94억 +13%이고 3분기 매출은 두 자릿수 성장임</li>
+    <li>해군, effectors, 방공 감시 수요가 강하고 대형 수주는 22건임</li>
+    <li>프랑스 레이더 +4배, 독일 레이더 +5배, 70mm 로켓 +5배(2024~2026년), 소나 +2~3배, 약 4년간 전체 +7배 수준임</li>
+    <li><b>「프랑스 레이더 생산능력은 2021년 이후 약 4배로 늘렸습니다」</b>(Papin)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">Cyber and Digital</div>
+  <ul class="blt">
+    <li>매출 €27억으로 소폭 증가했고 Cyber는 9개월 +2.5%, 3분기 +4.3%임</li>
+    <li>Digital identity는 물량 감소로 소폭 감소했고 결제·secured connectivity 디지털 솔루션이 일부를 메움</li>
+    <li>Luna 8과 데이터 보안 상품이 성장을 받친다고 밝혔고, 효과는 2027년 안으로 봄</li>
+    <li><b>「3분기가 2분기의 성장을 확인했습니다」</b>(Papin)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">신제품과 IRIS²</div>
+  <ul class="blt">
+    <li>9월에 AI 기반 다영역 지휘통제 체계 HexaForce를 공개했고, 800명 규모의 cortAIx 조직이 뒷받침함</li>
+    <li>Thales Alenia Space가 Eutelsat과 IRIS² 위성 330기용 정부 탑재체 공급 합의서를 맺음</li>
+    <li>IRIS² 약 €30억 중 약 €10억이 반영됐고 약 €20억이 몇 분기에 걸쳐 남음</li>
+    <li><b>「총 30억 유로가 Thales Alenia Space에 배정되었습니다」</b>(Papin)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">연간 전망과 예산 환경</div>
+  <ul class="blt">
+    <li>유기적 매출 성장률은 +6~7% 범위 상단 또는 조금 위로 올렸고 book-to-bill은 1.1배 초과임</li>
+    <li>방산 연간 마진은 13% 이상, 약 13.5%도 가능하며 상반기는 13.8%였음</li>
+    <li>중기 계획은 2026년 연간 실적 발표(3월 초)에서 다시 점검함</li>
+    <li><b>「올해 재무 목표를 달성할 충분한 자신감이 있습니다」</b>(Papin)</li>
+  </ul>
+</div>
+
+<h3>4.2 ▶️ Q&amp;A 전 문항 · 애널리스트 10명 · 25문항</h3>
+<p class="note">오간 문항을 모두 실었음(같은 애널리스트의 이어진 질문은 따로 셈). 발언 순서대로 줄인 요약은 부록에 있음.</p>
+<div class="qa"><div class="q">Q1. (Chloé Lemarié · Jefferies) 성장 전망이 7%를 넘을 수 있는 부문별 요인과 방산 연간 마진 13.5%가 맞는지 묻는 질문.</div>
+<div class="a">A1. (Papin) <b>연간 성장률은 6~7% 범위의 상단 또는 그 위임.</b> 9개월 +8.1%이고 4분기를 걱정할 이유가 없다고 함. 방산 마진은 상반기 13.8%였고 연간은 13% 이상, 약 13.5% 가능성도 있다고 함. 기존 전망과 변동 없음.</div></div>
+<div class="qa"><div class="q">Q2. (Chloé Lemarié · Jefferies) 프랑스와 UAE의 Rafale F5 합의가 추가 개발 일감인지 이후 주문인지 묻는 질문.</div>
+<div class="a">A2. (Papin) <b>논평하지 않음.</b> 그 의미는 Dassault Aviation이 설명할 몫이라고 답함.</div></div>
+<div class="qa"><div class="q">Q3. (Alessandro Pozzi · Mediobanca) 일회성을 뺀 Cyber and Digital의 기저 추세를 묻는 질문.</div>
+<div class="a">A3. (Papin) <b>연간 low single digit 성장 예상.</b> Cyber는 회복이 3분기에 확인됐고 Digital은 보합에 가깝다고 함. 상반기보다 하반기에 가속된다고 봄.</div></div>
+<div class="qa"><div class="q">Q4. (Alessandro Pozzi · Mediobanca) 강한 수주를 감안하면 방산이 계속 두 자릿수 성장을 못 할 이유가 있는지 묻는 질문.</div>
+<div class="a">A4. (Papin) <b>방산은 low double-digit 성장을 재확인함.</b> 이것이 그룹 성장률 상단을 뒷받침한다고 답함.</div></div>
+<div class="qa"><div class="q">Q5. (Alessandro Pozzi · Mediobanca) 앞으로 몇 분기도 비슷한 성장률로 가정해도 되는지 묻는 질문.</div>
+<div class="a">A5. (Papin) <b>4분기 이후는 말하지 않음.</b> 자체 생산 확대와 공급망의 시점·품질 확보를 계속하고 있고, 내년까지 늘어날 생산 여력이 남아 있다고 설명함.</div></div>
+<div class="qa"><div class="q">Q6. (Alessandro Pozzi · Mediobanca) Digital 부문이 성장세로 돌아서는 시점을 묻는 질문.</div>
+<div class="a">A6. (Papin) <b>연간 보합에 가깝다는 기존 설명을 유지함.</b> 2025년 일회성을 빼면 연초 누계는 플러스이며 4분기에는 그 영향이 없다고 함.</div></div>
+<div class="qa"><div class="q">Q7. (Christophe Ménard · Deutsche Bank) 중기 가이던스를 언제 다시 점검하는지 묻는 질문.</div>
+<div class="a">A7. (Papin) <b>2026년 연간 실적을 내는 3월 초임.</b> 그때 2027년을 이야기하고, 2028년까지의 기준도 있어 중기 계획의 절반 시점에서 다시 만난다고 함.</div></div>
+<div class="qa"><div class="q">Q8. (Christophe Ménard · Deutsche Bank) 중동·근동 방산 수주 흐름과 앞으로 전망을 묻는 질문.</div>
+<div class="a">A8. (Papin) <b>9개월 수주 €19억으로 전년의 약 3배, 전체의 10%.</b> 매출은 €13억에 가까워 +49%이나 전체의 8%에 그침. 매출은 계속 평균을 웃돌 것으로 보고, 수주에는 방산과 우주가 함께 기여한다고 함.</div></div>
+<div class="qa"><div class="q">Q9. (Hervé Drouet · CIC CIB) Digital에서 물량 압박이 큰 분야와 앞으로 추이를 묻는 질문.</div>
+<div class="a">A9. (Papin) <b>일회성을 빼면 연초 누계 1% 가까이 증가했으나 물량은 마이너스임.</b> e-SIM, e-wallet, 디지털 카드와 프리미엄 카드 점유율 확대가 일부를 메움. 올해 분기 흐름으로는 현재 상황이라고 설명함.</div></div>
+<div class="qa"><div class="q">Q10. (Hervé Drouet · CIC CIB) 운항 감소에도 항공전자가 버티는데 애프터마켓 둔화가 시작됐는지 묻는 질문.</div>
+<div class="a">A10. (Papin) <b>단기 영향은 아직 못 봤다고 답함.</b> 장기 항공 수요는 확신하나 유가와 월별 운항량(전년 대비 0.1~2% 변동)은 단기 전망에 반영해야 한다고 함. 일시적 둔화는 있을 수 있으나 지금은 예상보다 탄탄하다고 밝힘.</div></div>
+<div class="qa"><div class="q">Q11. (Ian Douglas-Pennant · UBS) 4분기에도 방산 수요 지표가 강한지 묻는 질문.</div>
+<div class="a">A11. (Papin) <b>기세는 발표한 수준만큼 강함.</b> 방산 계약은 오래 걸려 한 분기 실적만 보면 안 된다고 당부함. 협의가 여러 사업에서 이어지고 있어 이제 수행과 생산 확대가 관건이라고 함.</div></div>
+<div class="qa"><div class="q">Q12. (Ian Douglas-Pennant · UBS) 2028년까지 Cyber and Digital 연 6~7% 중기 목표가 현실적인지 묻는 질문.</div>
+<div class="a">A12. (Papin) <b>Cyber는 성장세로 돌아와 회복이 확인되고 있음.</b> Digital은 올해 성장이 정상화된 수준이며 중기에는 가속을 뒷받침할 흐름이 있다고 함. 구체적 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q13. (David Perry · JPMorgan) Cyber 성장이 3분기에도 2분기와 같은데 Luna 8 효과는 어떤지 묻는 질문.</div>
+<div class="a">A13. (Papin) <b>하반기가 상반기보다 가속된다는 예상대로임.</b> Luna 8은 은행 고객과 시험 중이고 효과는 출시 분기가 아니라 한두 분기 뒤로 계획함. 계획과 다른 점은 없고 HSM은 2027년 안의 이야기라고 함.</div></div>
+<div class="qa"><div class="q">Q14. (David Perry · JPMorgan) 프랑스 정치·경제 상황이 내년 국방비에 위험이 되는지 묻는 질문.</div>
+<div class="a">A14. (Papin) <b>개인 의견이라고 전제하고 위험이 크지 않다고 답함.</b> 증액에 정치적 합의가 있고 지난 10년간 약속한 국방비를 지켜 왔으며, 선거 뒤 새 예산보다 기존 예산 수정이 쉽다고 봄. 2026년 지출은 예상 수준일 것이라고 함.</div></div>
+<div class="qa"><div class="q">Q15. (Olivier Brochet · Rothschild & Co) IRIS² 약 €30억 가운데 앞으로 들어올 몫을 묻는 질문.</div>
+<div class="a">A15. (Papin) <b>약 €10억이 2025년과 올해에 반영됐고 약 €20억이 남음.</b> 앞으로 몇 분기에 걸쳐 들어오며 정확한 시점은 말하지 않았음.</div></div>
+<div class="qa"><div class="q">Q16. (Olivier Brochet · Rothschild & Co) 12월 유럽우주국 각료회의에서 주목할 점을 묻는 질문.</div>
+<div class="a">A16. (Papin) <b>유럽우주국 발표는 논평하지 않음.</b> 기관 수요와 주권형 솔루션 수요가 강하며 발표도 그 우선순위를 반영할 것으로 봄.</div></div>
+<div class="qa"><div class="q">Q17. (Olivier Brochet · Rothschild & Co) 특별히 기대하는 프로그램이 있는지 묻는 질문.</div>
+<div class="a">A17. (Papin) <b>계약 전 추측은 하지 않음.</b> 다년 예산이 확인되는 것이 가장 중요하다고 답함.</div></div>
+<div class="qa"><div class="q">Q18. (Benjamin Heelan · Bank of America) 방산 증설 현황과 부문 세부별로 가장 강한 성장이 어디인지 묻는 질문.</div>
+<div class="a">A18. (Papin) <b>사업 전반에서 생산을 크게 늘렸다고 답함.</b> 프랑스 레이더 2021년 대비 약 4배, 독일 레이더 5배(2026년 말까지), 70mm 로켓 2024~2026년 5배와 2026~2028년 3배 추가, 탄약 올해 말까지 4배, 영국 LMM 미사일 4배, 소나 2~3배, 군 통신·재밍 4배. 약 4년간 전체 7배 수준이며 공급망도 함께 보강 중임.</div></div>
+<div class="qa"><div class="q">Q19. (Benjamin Heelan · Bank of America) 우주 Project Bromo의 진행 상황을 묻는 질문.</div>
+<div class="a">A19. (Papin) <b>예상대로 진행 중이며 종결은 2027년 중 또는 말로 봄.</b> 유럽 경쟁 당국(DG COMP)과 협의가 이어지고 있고 그 이상은 말하지 않음.</div></div>
+<div class="qa"><div class="q">Q20. (Benjamin Heelan · Bank of America) 미국 Cyber 동종사는 수요 반전이 보이는데 Thales는 쉬운 비교 기준 효과뿐 아닌지, 영업 통합 문제가 남았는지 묻는 질문.</div>
+<div class="a">A20. (Papin) <b>하반기가 상반기보다 강하고 3분기가 2분기를 확인함.</b> 수익성은 좋고 영업 조직 통합은 끝났으며 경영진 일부가 바뀌고 새 소프트웨어 상품을 내놓는다고 함.</div></div>
+<div class="qa"><div class="q">Q21. (Aymeric Poulain · Kepler Cheuvreux) Cyber의 상품·서비스 비중과 서비스 축소의 영향을 묻는 질문.</div>
+<div class="a">A21. (Papin) <b>자세히 들어가지 않음.</b> 성장이 재개됐고 계속된다는 기존 설명만 유지함. 수치 미제시.</div></div>
+<div class="qa"><div class="q">Q22. (Aymeric Poulain · Kepler Cheuvreux) Luna 8과 양자내성 암호를 제공하는 곳이 Thales뿐인지, 규제 자극과 기회 규모를 묻는 질문.</div>
+<div class="a">A22. (Papin) <b>Luna 8이 시장을 선도하고 까다로운 기관의 인증을 받았다고 답함.</b> 기술 기반 기능 우위를 판매로 키우겠다고 함. 시장 규모와 규제 방향은 말하지 않음.</div></div>
+<div class="qa"><div class="q">Q23. (Aymeric Poulain · Kepler Cheuvreux) Gemini와 맺은 AI 에이전트 계약의 의미와 규모를 묻는 질문.</div>
+<div class="a">A23. (Papin) <b>cortAIx의 AI 전문성과 협업 능력을 보여 주는 계약이라고 답함.</b> 잠재 금액은 지금 밝히지 않음. 수치 미제시.</div></div>
+<div class="qa"><div class="q">Q24. (Gabriele Gambarova · Intesa Sanpaolo) Naval Group이 스웨덴에서 따낸 FDI 호위함 계약이 4분기에 반영될지 묻는 질문.</div>
+<div class="a">A24. (Papin) <b>계약은 논평하지 않음.</b> 공표 시점은 Naval Group과 고객이 정할 일이라고 답함.</div></div>
+<div class="qa"><div class="q">Q25. (Gabriele Gambarova · Intesa Sanpaolo) SAMP/T 전망을 묻는 질문.</div>
+<div class="a">A25. (Papin) <b>관심 고객과 협의가 많고, 프랑스가 3분기에 반영한 주문을 어젯밤 확정함.</b> 수출 협의 기세가 이어지며 고객이 동의하면 공표함. 결정에는 시간이 걸리고 지금까지 협의 속도는 예상에 맞는다고 함.</div></div>
+
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>방산 전자전·피아식별(LIG넥스원)</b> — 「프랑스 레이더 생산능력은 2021년 이후 약 4배로 늘렸습니다」라는 증설 발언 아래, 한국에서는 IFF 협력 관계만 확인됨.</li>
+<li><b>군사 위성(한화시스템·KAI)</b> — 「총 30억 유로가 Thales Alenia Space에 배정되었습니다」라는 우주 수주 확대 흐름이고, 한국 업체와는 군 정찰위성 협력 관계가 있음.</li>
+<li><b>항공 기내 엔터테인먼트(대한항공)</b> — 「항공 운항 감소의 애프터마켓 영향은 3분기에 제한적이었습니다」라는 발언으로 Thales 항공전자 수요가 버티는 상황임.</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">⚠ 이 통화에 한국 기업 실명은 나오지 않았음. 아래 연결은 Thales 공식 한국 소개와 언론 보도를 근거로 한 추정이며, 관계·출처를 못 대는 종목은 거론하지 않음</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>방공·레이더·IFF 협력</b>: 중립. 「프랑스 레이더 생산능력은 2021년 이후 약 4배로 늘렸습니다」라는 증설은 유럽 현지 생산이며, 한국 업체의 직접 수혜는 이번 통화에서 확인되지 않음.</li>
+<li><b>군사 위성</b>: 중립~우호. 「총 30억 유로가 Thales Alenia Space에 배정되었습니다」라는 발언은 유럽 IRIS² 사업이고, 한국 협력은 별도 정찰위성 사업임.</li>
+<li><b>항공 기내 장비</b>: 중립. 「항공 운항 감소의 애프터마켓 영향은 3분기에 제한적이었습니다」라고 밝혀 Thales 항공전자 고객 수요는 버티고 있음.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목/카테고리</th><th>구분</th><th class="rel">연결 관계 (납품·고객·경쟁·기술)</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td><b>LIG넥스원</b></td><td><span class="badge b-gray">중립</span></td><td class="rel">Thales와 함께 국내 방공 체계용 IFF 장비 사업에 선정된 기술 협력사. 이번 분기 수주와의 직접 연결은 확인 불가. <span class="badge b-amber">자료 직접 명시 아님 · 밸류체인 추정</span></td><td><a href="https://www.fkcci.com/actualites/n/news/thales-partners-with-lig-nex1-to-upgrade-identification-friend-or-foe-equipment.html">FKCCI(Thales-LIG Nex1 IFF)</a></td></tr>
+<tr><td><b>한화시스템</b></td><td><span class="badge b-gray">중립</span></td><td class="rel">2000년 삼성탈레스 합작으로 출발했고 2016년 Thales가 지분 50%를 매각함. 현재는 KAI와 함께 Thales와 군사 레이더 위성 4기 사업에서 협력함. 이번 통화에 언급은 없음. <span class="badge b-amber">자료 직접 명시 아님 · 밸류체인 추정</span></td><td><a href="https://www.koreatimes.co.kr/foreignaffairs/20230910/thales-eyes-new-chapter-in-cooperation-with-korea-in-cybersecurity-space-senior-exec">Korea Times(2023)</a></td></tr>
+<tr><td><b>한국항공우주(KAI)</b></td><td><span class="badge b-gray">중립</span></td><td class="rel">위 군사 레이더 위성 사업의 협력사이고, Thales 한국 소개에도 우주 분야 협력사로 나옴. 매출 규모는 확인 불가. <span class="badge b-amber">자료 직접 명시 아님 · 밸류체인 추정</span></td><td><a href="https://www.thalesgroup.com/en/worldwide/republic-korea">Thales 한국 소개</a></td></tr>
+<tr><td><b>대한항공</b></td><td><span class="badge b-gray">중립</span></td><td class="rel">2009년부터 Thales 기내 엔터테인먼트(IFE)를 공급받는 고객이며 보유 기단의 40% 넘게 장착함. Thales의 판매처라서 이번 실적의 수혜로 보지 않음. <span class="badge b-amber">자료 직접 명시 아님 · 밸류체인 추정</span></td><td><a href="https://www.thalesgroup.com/en/worldwide/republic-korea">Thales 한국 소개</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 거론 제외</span> 한화에어로스페이스 등 다른 국내 방산 업체는 Thales와의 직접 공급 관계를 확인하지 못해 뺐음.</div>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>카테고리</th><th>전이 엔진</th><th>강도</th><th class="rel">밸류체인 위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>IFF·방공 전자</td><td>C. 기술 제휴</td><td>●</td><td class="rel">Thales와 국내 업체의 IFF 협력. 증설 수혜가 한국으로 넘어온다는 근거는 확인 불가.</td></tr>
+<tr><td>군사 위성</td><td>C. 기술 제휴</td><td>●</td><td class="rel">레이더 위성 4기 협력 관계. 이번 분기 실적과의 연결은 약함.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note"><b>다음 분기 체크포인트</b>: ①2026년 연간 실적(3월 초)에서 2027년 전망과 중기 계획 점검 ②IRIS² 잔여 약 €20억의 반영 시점 ③SAMP/T 수출 계약과 Rafale F5 후속 주문</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">출처는 모두 컨콜(CFO 발언) · 직전 전망은 통화에서 일부만 언급 · 컨센서스 대비는 확인 불가</p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 320" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="276" y2="276" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="280" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="150" y2="150" stroke="#252d3a" stroke-width="1"></line><text x="56" y="154" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">€M</text><text x="163" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H2</text><rect x="119" y="136.3416" width="42" height="139.6584" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="131.3416" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,084</text><rect x="165" y="153.6162" width="42" height="122.38380000000001" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="148.6162" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,713</text><text x="361" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H1</text><rect x="317" y="146.661" width="42" height="129.339" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="141.661" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,265</text><rect x="363" y="156.38819999999998" width="42" height="119.61180000000002" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="151.38819999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,493</text><text x="559" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H2</text><rect x="515" y="126.4128" width="42" height="149.5872" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="121.4128" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,872</text><rect x="561" y="136.3416" width="42" height="139.6584" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="131.3416" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,084</text><text x="757" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.H1</text><rect x="713" y="138.0426" width="42" height="137.9574" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="133.0426" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,949</text><rect x="759" y="146.661" width="42" height="129.339" fill="#c4a5fd" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="141.661" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,265</text><text x="864" y="280" font-size="11" fill="#fbbf24">0%</text><text x="864" y="154" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="163,98.34 361,173.94 559,186.54000000000002 757,191.57999999999998" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="163" cy="98.34" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="173.94" r="3.5" fill="#fbbf24"></circle><circle cx="559" cy="186.54000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="757" cy="191.57999999999998" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>반기 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(196, 165, 253);"></span>전년 같은 반기</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>전년 대비</label></div>
+<p class="cap">막대는 반기 매출, 선은 전년 같은 반기 대비 증감률(우축) · 3분기 손익은 미공시</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목 (2026년)</th><th>이번 전망</th><th>직전 전망</th><th>방향</th></tr></thead>
+<tbody>
+<tr class="hl"><td>유기적 매출 성장률</td><td><b>+6~7% 범위 상단, 그 이상 가능</b></td><td>+6~7%</td><td><span class="up">▲ 상향</span> (컨콜)</td></tr>
+<tr><td>book-to-bill</td><td>1.1배 초과</td><td>확인 불가</td><td>유지로 보이나 직전 값 확인 불가 (컨콜)</td></tr>
+<tr><td>조정 EBIT 마진</td><td>12.6~12.8%</td><td>확인 불가</td><td>직전 범위 확인 불가 (컨콜)</td></tr>
+<tr><td>Defence 매출 · 마진</td><td>low double-digit 성장 · 13% 이상(약 13.5%)</td><td>13% 이상</td><td>유지 (컨콜)</td></tr>
+<tr><td>Cyber and Digital 매출</td><td>low single-digit 성장, Digital은 보합에 가까움</td><td>확인 불가</td><td>하반기 가속 (컨콜)</td></tr>
+<tr><td>2027년 이후</td><td>2026년 연간 실적(3월 초)에서 논의</td><td>–</td><td>중기 계획의 절반 시점 (컨콜)</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="blt">
+<li><b>주주환원</b>: 이번 통화에서 언급 없음(확인 불가)</li>
+</ul>
+<div class="judge"><b>💡 핵심 판단</b><ul>
+<li>가이던스 방향은 상향. 유기적 매출 성장률이 +6~7% 범위의 상단 이상으로 올라옴</li>
+<li>영업이익과 EPS는 공시되지 않아 이익 쪽 판단은 3월 연간 실적으로 미룸</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-10-22 수주·매출 trading update 전문(원문/HO.txt). Jérémie Papin CFO, Louis Igonet. 애널리스트 10명, 질의응답 25문항 전부 수록. 보도자료 본문은 확인하지 못했고 세그먼트 수치는 모두 CFO 발언 기준</li>
+<li><b>연간·반기 재무</b>: stockanalysis 집계(2차 자료), 12월 결산 · EUR. 탈레스는 반기 보고사라 분기 단독 손익이 없고 반기 6개로 대체함. 마진·증감률은 직접 계산. 집계의 영업이익은 회사가 쓰는 조정 EBIT와 정의가 달라 둘을 비교하지 않음</li>
+<li><b>컨센서스</b>: 확인 불가</li>
+<li><b>한국 밸류체인</b>: <a href="https://www.thalesgroup.com/en/worldwide/republic-korea">Thales 한국 소개</a>, <a href="https://www.koreatimes.co.kr/foreignaffairs/20230910/thales-eyes-new-chapter-in-cooperation-with-korea-in-cybersecurity-space-senior-exec">Korea Times 2023</a>, <a href="https://www.fkcci.com/actualites/n/news/thales-partners-with-lig-nex1-to-upgrade-identification-friend-or-foe-equipment.html">FKCCI</a>. 이번 통화에 한국 기업 언급은 없음</li>
+<li><b>제약</b>: 9개월 매출 금액과 3분기 단독 매출은 통화에서 제시하지 않음. 부문 합 €163억과 book-to-bill 1.17배는 직접 계산한 값이며 기타 부문·반올림 오차가 있음. 대형 수주 비교 기준은 통화 중 두 번 다르게 언급됨(발표 중 28건, 마무리 발언 14건). 마무리 발언의 지난해 9개월 14건(올해 29건은 약 2배)을 따랐음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">발표와 질의응답을 발언 순서대로 <b>빠짐없이 요약</b>함. 말 그대로의 표현은 접어 둔 영문 원문에 있음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 요약 (한국어 · 발언 순서대로 빠짐없이)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 탈레스 2026년 3분기(9개월 누적 수주·매출 trading update) 컨퍼런스콜 요약 — 2026년 10월 22일(현지)</p>
+<p>사회자: 통화가 녹음된다는 점과 질문 방법을 안내하고, 투자자 관계 책임자에게 넘김.</p>
+<p>Louis Igonet(투자자 관계 책임자, VP): 9개월 누적 수주·매출 발표 자리라고 소개함. CFO Jérémie Papin이 함께하며, 자료와 보도자료는 홈페이지에 있고 다시 듣기도 제공된다고 알림.</p>
+<p>Jérémie Papin(CFO), 3분기 주요 사건: 방산과 우주가 이끌어 수주가 탄탄하고, 유럽을 중심으로 국방비 증가 수요가 이어진다고 밝힘. 3분기 매출은 프로젝트 수행, 방산 생산능력 확대, Cyber 성장 확인에 힘입어 견조했다고 설명함. 9월에 NATO와 동맹국용 AI 기반 다영역 지휘통제 체계 HexaForce를 공개했고, 차세대 하드웨어 보안 모듈 Luna 8도 출시함. Thales Alenia Space가 Eutelsat과 IRIS² 저궤도 위성 330기의 정부용 탑재체 공급 합의서를 맺었고, 이 프로그램에서 Thales Alenia Space에 배정된 총액은 30억 유로임.</p>
+<p>Jérémie Papin, 수주: 9개월 누적 수주는 191억 유로로 유기적 기준 15% 증가함. 1억 유로 미만 수주가 60% 넘게 차지해 잘게 나뉘어 있음. 대형 수주는 9개월에 29건이고 3분기에만 11건이며, 11건 중 방산이 9건, 우주가 2건임. 방산 9건은 방공 감시, effectors, 해군 솔루션, 프랑스 Rafale 개발 신규 계약 등임. 수주의 80%가 프랑스 밖에서 나왔고, 프랑스는 20%로 47% 증가했으며 Rafale F5 규격 개발 계약 3건이 포함됨. 중동·근동 수주는 200% 넘게 늘었음.</p>
+<p>Jérémie Papin, 매출: 9개월 유기적 매출 성장률은 8.1%임. 방산이 3분기에 두 자릿수 성장했고 우주도 견조했으며, Cyber and Digital은 소폭 증가함. 선진 시장은 8%, 신흥 시장은 15.8% 성장했고, 중동·근동 매출은 49% 늘었음. 환율은 연초 누계로 마이너스였으나 3분기에는 플러스로 기여함. 범위 효과는 크지 않음. 유로 기준 총매출 금액은 통화에서 제시하지 않음(수치 미제시).</p>
+<p>Jérémie Papin, Aerospace: 수주 50억 유로로 유기적 29% 증가했고 우주가 이끌었음. 대형 수주 7건에 IRIS² 약 5억 유로, 카타르·스페인·유럽우주국 계약이 포함됨. 매출은 42억 유로로 4% 증가했고 3분기는 7.8%임. 상반기에는 우주 일회성 항목이 있었음. 항공전자는 높은 비교 기준 위에서 증가했고, 항공 운항 감소의 애프터마켓 영향은 3분기에 제한적이었다고 밝힘.</p>
+<p>Jérémie Papin, Defence: 수주 113억 유로로 14% 증가했고 대형 수주는 22건(3분기 9건)임. 해군, effectors, 방공 감시 쪽 수요가 강하다고 함. 매출은 94억 유로로 유기적 13% 증가했고 3분기에 두 자릿수 성장함. 생산능력 확대와 프로젝트 수행이 주된 요인이라고 설명함.</p>
+<p>Jérémie Papin, Cyber and Digital: 매출 27억 유로로 소폭 증가함. Cyber는 9개월 2.5%, 3분기 4.3% 성장해 2분기의 성장 흐름을 확인함. Luna 8 출시와 데이터 보안 상품 강화가 성장을 받친다고 밝힘. Digital identity는 소폭 감소했고, 지난해 secured connectivity 일회성이 비교 기준에 있음. 결제와 secured connectivity의 디지털 솔루션은 강했으나 실물 상품 물량 감소를 다 메우지는 못함.</p>
+<p>Jérémie Papin, 연간 목표: book-to-bill 1.1배 초과, 유기적 매출 성장률은 +6~+7% 범위의 상단이고 그 이상도 가능하다고 밝힘. 조정 EBIT 마진은 12.6~12.8%를 제시함.</p>
+<p>사회자: 질의응답 시작을 알림.</p>
+<p>[질의응답]</p>
+<p>Q(Chloé Lemarié · Jefferies): 매출 성장 7% 초과 가능성의 세부 요인과 부문별 성장은 어떻게 되는지, 방산 연간 마진 13.5%가 여전히 맞는지 물음.
+A(Papin): 올해 누계 8.1%, 전망은 6~7%였고 이제 상단 또는 조금 위라고 답함. 4분기를 걱정할 이유가 없다고 함. 방산 마진은 상반기 13.8%였고 연간은 13% 이상, 약 13.5% 가능성도 있다고 함. 변동 없음.</p>
+<p>Q(Chloé Lemarié · Jefferies): 프랑스와 UAE가 맺은 Rafale F5 합의가 추가 개발 일감인지, 이후 주문 문제인지 물음.
+A(Papin): 그 의미는 Dassault Aviation이 설명할 몫이라며 답하지 않음.</p>
+<p>Q(Alessandro Pozzi · Mediobanca): 일회성을 뺀 Cyber and Digital의 기저 추세가 어떤지 물음.
+A(Papin): 연간으로 low single digit 성장이 예상된다고 답함. Cyber는 회복이 3분기에 확인됐고, Digital은 전년 대비 보합에 가깝다고 함. 하반기에 상반기보다 가속될 것으로 봄.</p>
+<p>Q(Alessandro Pozzi · Mediobanca): 강한 수주를 고려하면 방산이 앞으로도 두 자릿수 성장을 할 이유가 없는지 물음.
+A(Papin): 방산은 low double-digit 성장을 재확인하고, 이것이 그룹 상단 전망을 뒷받침한다고 답함.</p>
+<p>Q(Alessandro Pozzi · Mediobanca): 앞으로 몇 분기도 비슷한 성장률로 봐도 되는지 물음.
+A(Papin): 4분기 이후는 말하지 않겠다고 답함. 자체 생산능력과 공급망 증설을 계속하고 있고, 내년까지 늘어날 생산능력이 남아 있다고 함.</p>
+<p>Q(Alessandro Pozzi · Mediobanca): Digital 부문의 성장은 언제쯤인지 물음.
+A(Papin): 기존 설명을 유지하며 Digital은 연간 보합에 가깝다고 답함. 2025년 일회성을 빼면 연초 누계는 플러스이고, 4분기에는 그 영향이 없다고 함.</p>
+<p>Q(Christophe Ménard · Deutsche Bank): 중기 가이던스를 언제 다시 보는 것이 적절한지 물음.
+A(Papin): 2026년 연간 실적을 내는 3월 초에 2027년을 이야기하게 된다고 답함. 2028년까지의 기준도 있으며 중기 계획의 절반 시점에서 다시 만난다고 함.</p>
+<p>Q(Christophe Ménard · Deutsche Bank): 중동·근동 방산 매출이 크게 늘었는데 수주 기세와 앞으로의 전망은 어떤지 물음.
+A(Papin): 9개월 수주는 19억 유로로 지난해 같은 기간의 약 3배이고 전체 수주의 10%라고 답함. 매출은 13억 유로에 가까워 49% 증가했으나 전체의 8%에 그침. 매출은 계속 평균을 웃돌 것으로 보고, 수주에는 방산과 우주가 함께 기여한다고 함.</p>
+<p>Q(Hervé Drouet · CIC CIB): Digital에서 물량 압박이 큰 분야가 어디이고 앞으로 어떻게 보는지 물음.
+A(Papin): 일회성을 빼면 연초 누계 1% 가까이 증가했으나 물량은 마이너스라고 답함. e-SIM, e-wallet, 디지털 카드와 프리미엄 카드 점유율 확대 노력이 일부 메운다고 함. 올해에 한해 현재 상황으로 본다고 설명함.</p>
+<p>Q(Hervé Drouet · CIC CIB): 항공 운항이 줄어도 항공전자가 버티는데, 애프터마켓 둔화가 시작됐는지 물음.
+A(Papin): 장기 항공 수요 전망에는 확신이 있고 단기 영향은 아직 못 봤다고 답함. 유가와 월별 항공사 운항량이 0.1~2% 오르내리는 점은 단기 전망에 반영해야 한다고 함. 일시적 둔화가 있을 수 있으나 지금까지는 예상보다 탄탄하다고 함.</p>
+<p>Q(Ian Douglas-Pennant · UBS): 4분기에도 방산 수요 지표가 강한지 물음.
+A(Papin): 기세는 발표한 수준만큼 강하다고 답함. 방산 계약은 오래 걸려 한 분기 실적만 보면 안 된다고 당부함. 여러 사업에서 협의가 이어지고 있어 수주 기세는 탄탄하며, 이제 수행과 생산능력 확대가 관건이라고 함.</p>
+<p>Q(Ian Douglas-Pennant · UBS): 2028년까지 Cyber and Digital 연 6~7%라는 중기 가이던스가 올해 추세로 현실적인지 물음.
+A(Papin): Cyber는 성장세로 돌아와 회복이 확인되고 있다고 답함. Digital은 올해 성장이 정상화된 수준이며 중기에는 성장 가속을 뒷받침할 흐름이 있다고 함. 구체적 수치는 제시하지 않음.</p>
+<p>Q(David Perry · JPMorgan): Cyber 성장이 3분기에도 2분기와 같은데 Luna 8 효과는 어떤지 물음.
+A(Papin): 하반기가 상반기보다 가속된다는 예상대로라고 답함. Luna 8은 은행 고객과 시험 중이고 효과는 출시 분기가 아니라 한두 분기 뒤에 나오는 것으로 계획했다고 함. 계획과 다른 점은 없으며 HSM은 2027년 안의 이야기라고 함.</p>
+<p>Q(David Perry · JPMorgan): 프랑스의 정치·경제 상황이 내년 국방비에 위험이 되는지 물음.
+A(Papin): 개인 의견이라고 전제하고 답함. 국방비 증액에 정치적 합의가 있고, 지난 10년간 약속한 국방비를 지켜 왔으며, 선거 후 예산을 새로 짜는 것보다 기존 예산을 고치는 쪽이 쉽다고 함. 2026년 지출은 예상 수준일 것이라고 봄.</p>
+<p>Q(Olivier Brochet · Rothschild & Co): IRIS² 30억 유로 가운데 앞으로 들어올 몫이 얼마인지 물음.
+A(Papin): 계약 총액은 약 30억 유로이고 약 10억 유로가 2025년과 올해에 반영됐다고 답함. 나머지 약 20억 유로가 앞으로 몇 분기에 걸쳐 들어올 것이나 시점은 말하지 않음.</p>
+<p>Q(Olivier Brochet · Rothschild & Co): 12월 유럽우주국 각료회의에서 주목할 사항과, 특별히 기대하는 프로그램이 있는지 물음.
+A(Papin): 유럽우주국 발표는 논평하지 않겠다고 답함. 기관 수요와 주권형 솔루션 수요가 강하고, 발표도 그 우선순위를 반영할 것으로 봄. 특정 프로그램은 계약 전에 추측하지 않으며, 다년 예산이 확인되는 것이 가장 중요하다고 함.</p>
+<p>Q(Benjamin Heelan · Bank of America): 방산 증설 현황과 부문 세부(센서, 임무 시스템, effectors)별 가장 강한 성장이 어디인지 물음.
+A(Papin): 프랑스 레이더 생산능력은 2021년 대비 약 4배, 독일은 5배로 늘려 2026년 말까지 마친다고 답함. 70mm 유도 로켓은 2024~2026년 5배 증가했고 2026~2028년 3배 더 늘림. 탄약은 올해 말까지 4배, 영국 LMM 미사일은 2025년 말까지 4배, 소나는 2024년 이후 2~3배, 군 통신·재밍 장비는 4배임. 약 4년 사이 전체 생산능력은 7배가 된다고 함. 공급망도 함께 보강 중임.</p>
+<p>Q(Benjamin Heelan · Bank of America): 우주 쪽 Project Bromo의 진행 상황을 물음.
+A(Papin): 예상대로 진행 중이라고 답함. 종결은 2027년 중 또는 말로 예상하며, 유럽 경쟁 당국(DG COMP)과 계속 협의 중이라고 함. 그 이상은 말하지 않음.</p>
+<p>Q(Benjamin Heelan · Bank of America): 미국 Cyber 동종사는 수요 반전이 보이는데 Thales는 쉬운 비교 기준 효과뿐이 아닌지, 영업 통합 문제는 남았는지 물음.
+A(Papin): 하반기가 상반기보다 강하고 3분기가 2분기를 확인했다고 답함. 수익성은 좋고 영업 조직 통합은 끝났으며 경영진 일부가 바뀌고 새 소프트웨어 상품을 내놓는다고 함. 성장 여력을 계속 키우는 중이라고 밝힘.</p>
+<p>Q(Aymeric Poulain · Kepler Cheuvreux): Cyber의 상품과 서비스 비중, 서비스 축소가 얼마나 발목을 잡는지 물음.
+A(Papin): 더 자세히 들어가지 않겠다고 답함. 성장이 재개됐고 계속될 것이라는 기존 설명만 유지함. 수치 미제시.</p>
+<p>Q(Aymeric Poulain · Kepler Cheuvreux): Luna 8이나 양자내성 암호 기술을 제공하는 곳이 Thales뿐인지, 규제 자극이 올지, 기회가 얼마나 큰지 물음.
+A(Papin): Luna 8은 시장에서 선도적이고 까다로운 규제·인증 기관의 인증을 받았다고 답함. 기술 기반의 기능 우위가 있어 이를 판매로 키우겠다고 함. 시장 규모나 규제 방향은 말하지 않음.</p>
+<p>Q(Aymeric Poulain · Kepler Cheuvreux): Gemini와 맺은 AI 에이전트 계약의 의미와 규모를 물음.
+A(Papin): cortAIx의 AI 전문성을 강화하고 최고 수준 기업과 협업할 수 있다는 점을 보여 주는 계약이라고 답함. 잠재 금액은 지금 밝히지 않음. 수치 미제시.</p>
+<p>Q(Gabriele Gambarova · Intesa Sanpaolo): Naval Group이 스웨덴에서 따낸 FDI 호위함 계약이 Thales 4분기에 반영될지, 의미 있는 규모인지 물음.
+A(Papin): 계약은 논평하지 않겠다고 답함. 공표 시점은 Naval Group과 고객이 정할 일이라고 함.</p>
+<p>Q(Gabriele Gambarova · Intesa Sanpaolo): SAMP/T의 전망을 설명해 달라고 물음.
+A(Papin): 여러 관심 고객과 협의가 많다고 답함. 프랑스가 어젯밤 3분기에 반영한 주문을 확정했다고 밝힘. 수출 협의 기세가 이어지고 있으며, 고객이 동의하면 공표한다고 함. 어느 나라든 결정이 오래 걸리고, 지금까지 기대한 협의 속도에 맞는다고 함.</p>
+<p>Jérémie Papin(CFO), 마무리: 대형 수주에 대해 보충함. 2025년 연간 28건이었고 9개월 시점 14건, 4분기 14건이었다고 밝힘. 2026년 9개월에는 29건으로 지난해 같은 기간의 2배 수준이라고 설명함. 참석에 감사 인사를 함.</p>
+<p>사회자: 질문이 더 없다고 알리고, 못 한 질문은 IR 메일로 보내 달라고 안내한 뒤 통화를 마침.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Morning, ladies and gentlemen, and thank you for standing by. Welcome to Thales Q3 2026 order intake and sales conference call. The presentation will be held by Mr. Jérémie Papin, Thales CFO. It will be followed by a question- and- answer session. If you wish to ask a question, you will need to press star one one on your telephone and wait for your name to be announced. I must advise you that this conference is being recorded. I would now like to hand the conference over to Mr. Louis Igonet, VP, Head of Investor Relations. Please go ahead, sir.
+
+Louis Igonet: Thank you. Good morning. Welcome and thank you everyone for joining us for the presentation of Thales nine month 2026 order intake and sales. I&#x27;m Louis Igonet, Head of IR at Thales. With me today is Jérémie Papin, CFO of Thales. As usual, this presentation is audio broadcasted live on our website, thalesgroup.com, where the slides and the press release are also available for download. A replay will be available soon after the end of the event. With that, I&#x27;d like to turn over the call to Jérémie Papin.
+
+Jérémie Papin: Thank you, Louis, and good morning to everyone. Let me start with the Q3 2026 highlights on slide two. First, Thales recorded continued strong commercial momentum over the third quarter, which translated into a solid level of order intake over the first nine months of the year, driven by space and defence. Demand for our solutions remains high in a context of increased defence spending from many countries in Europe, but not only. Sales also recorded a robust growth in the third quarter, driven notably by strong project execution across businesses, continued efforts in capacity ramp-up in defence, and confirmed growth trajectory in our cyber business. From a strategic standpoint, Thales keeps driving innovation in its markets with the launch of several premium high-tech solutions this quarter. In September, we unveiled HexaForce, our next-generation AI-powered multi-domain command and control system designed for NATO and allied nations. It builds on the capabilities of cortAIx, our AI accelerator, where 800 engineers and data scientists collaborate. Our ambition on the next gen C2 market are strong and HexaForce, which is available from now, will be a key asset. In cybersecurity products, we launched Luna 8, our next-generation hardware security module designed to protect critical data and applications against ever-increasing cyber threats and prepare our customers for the post-quantum era. In space, during Q3, the IRIS² program took another important step forward. Thales Alenia Space signed in September a letter of agreement with Eutelsat to provide the governmental payloads for the 330 IRIS² telecommunication satellites in low Earth orbit. This major contract confirms our role as a key industrial partner of this flagship European sovereign program, with a total of EUR 3 billion awarded to Thales Alenia Space, including some orders already booked over the last 12 months. Moving on to the order intake year- to- date on page three. I would like you to remember three key highlights. Our order intake is growing, granular, and well spread geographically. First, in terms of growth, our strong commercial momentum has allowed us to book EUR 19.1 billion of new orders over the first nine months of the year. This is a 15% organic growth over the same period last year. Second, granularity. As you can see on the chart, our order intake remains highly granular, with orders below EUR 100 million representing over 60% of total intake. On top of those orders, the momentum in large orders has been a key driver of the order intake growth in 2026. 29 large orders have been booked over the first nine months of the year, 11 of which in Q3 alone. This compares to a total of 28 larger orders booked over the same period in FY 2025. Out of those 11 orders booked in Q3, defence accounted for nine large orders with several contracts for air surveillance and defence, effectors, naval solutions, and a new contract related to the development of the Rafale for France. Space contributed two large orders, including the contract related to IRIS² mentioned earlier, underscoring our strength in the strategic and sovereign domain. One data point to note, 80% of our order intake since the beginning of the year came from outside France, a further proof of the strength of our multi-local platform. French, which accounts for 20% of the order intake, grew by a strong 47% year-on-year, which includes, in particular, three contracts related to the development of the F5 standard for the Rafale. Looking now at the 80% of order intake coming from outside of France over the first nine months of 2026, the momentum remains driven by Europe, but also by the Near and Middle East, where new orders grew more than 200% year-on-year. Moving on to slide four. Fueled by continued momentum in Q3, sales organic growth reached 8.1% over the first nine months of 2026. This performance was in particular driven by Defence, which delivered double-digit growth in Q3, supported by the continued ramp-up across the whole portfolio. Aerospace showed good momentum as well with solid growth in space. Finally, Cyber and Digital was slightly up over the first nine months. As expected, Cyber showed a confirmation of the growth trajectory in Q3. Geographically, we maintained a balanced performance reflecting Thales&#x27; strong positions worldwide. Importantly, our mature market showed 8% organic growth over nine months, fueled notably by Europe. Emerging markets, which account for 40% of the organic growth over the first nine months, sales increased by 15.8%, including contribution from Near and Middle East, where sales are now growing by 49% year-on-year. A quick comment on currency and scope. While scope impact is not material over nine months, Forex remained negative year-to-date despite a positive contribution in Q3. Now moving on to performance by segment, starting with Aerospace on slide five. Order intake in Aerospace reached EUR 5 billion, up 29% organically over the first nine months of 2026. This performance was driven by space, where strong institutional demand is fueling the business momentum. Seven large orders were booked since the beginning of the year, including nearly EUR 500 million order for IRIS² and several contracts, notably in Qatar, Spain, or with the European Space Agency. Sales in the segment amounted to EUR 4.2 billion, up 4% organically. This includes a 7.8% organic sales increase in Q3, following an H1 that was impacted by one-off items in space. Excluding these H1 items, space has been delivering strong underlying organic sales growth over the first nine months and a particularly strong Q3. Avionics were up over the nine-month period, showing ongoing growth on high comps. Importantly, the impact from lower air traffic, notably in the Middle East region, remained limited on our aftermarket business in Q3. Overall, Aerospace continues to demonstrate strong momentum with both order intake and sales showing good growth. Now moving to Defence on slide six. Order intake in Defence reached EUR 11.3 billion, up 14% in total and organic terms over the first nine months of 2026. This performance reflects sustained commercial momentum supported by increasing budgets for military equipment for our customers, both in mature and emerging markets. 22 large orders were booked over the period, of which nine in Q3 alone. Demand remains strong, in particular in the naval domain, in effectors, and in air surveillance and defence. Thanks to a premium multi-domain, multi-layer offering and best-in-class products in air defence, Thales is ideally positioned to address customers&#x27; most critical needs. Defence recorded double-digit sales growth in the third quarter, leading sales over the first nine months to reach EUR 9.4 billion, up 13% organically. The main drivers behind this performance were the continued ramp-up in production capacity, helping Thales to meet increasing customer demand and strong project execution. Overall, defence delivery momentum with both order intake and sales efficiency significantly up year-on-year. Moving on to cyber and digital on slide seven. Sales in the Cyber and Digital segment reached EUR 2.7 billion over the first nine months of 2026, slightly up organically. First, Cyber, where sales were up 2.5% over the first nine months. In Q3, sales were up 4.3% organically, confirming the growth that we published in Q2. In a growing market where the relevance of Thales products and solution is stronger quarter- after- quarter, the group is firmly committed to pursuing this growth path going forward. Those growth perspectives are supported by our innovation capacity with the launch of new products such as the new HSM Luna 8 and the strengthening of our data security posture management offer to address ever-growing risks linked to widespread adoption of AI. In digital identity, where sales were slightly down in organic terms. Remember the comparison basis given last year one-off in secured connectivity. Digital solutions in both payment and secured connectivity recorded strong momentum over the first nine months of 2026. However, not fully offsetting the current impact of lower volumes for physical products. I will conclude with our financial objectives on the current year on slide eight. The momentum in Q3 for both order intake and sales and strong perspectives make us fully confident to achieve the financial target set for the year. A book-to-bill ratio above 1.1x and sales that are now firmly expected at the upper end of the +6% to +7% guided range for organic growth and potentially beyond. The adjusted EBIT margin is expected between 12.6% and 12.8%. Many thanks for your attention. I will now be pleased to answer your questions.
+
+Operator: Thank you. Ladies and gentlemen, we will now start the question- and- answer session. As a reminder, if you wish to ask a question, please press star one one on your telephone and wait for your name to be announced. First question comes from the line of Chloé Lemarié from Jefferies. Please go ahead.
+
+Chloé Lemarié: Yes. Good morning. Thank you for taking my question. I&#x27;d have two, if I may. The first one is on the tweak in the guide and the comment that you could go above 7% organic growth. Could you maybe explain some of the moving parts and where you see each division for organic growth? Within that, if the 13.5% margin that you&#x27;ve indicated for defence for the year is still the right level given the strong performance in nine months. My second question is, we&#x27;ve just heard that there&#x27;s an agreement that&#x27;s been signed between France and the U.A.E. on Rafale F5. I wanted to know if you had any thought to share on what this could mean for you in terms of potential development work, or if this would actually be more a question of further order down the line. Thank you.
+
+Jérémie Papin: Thank you. Good morning, Chloé. On the growth outlook, I&#x27;m just reacting to the momentum we&#x27;ve had in Q3, and pointing to the fact with sales up 8.1% year- to- date. The guidance is at between 6% and 7%. Obviously, now we&#x27;re saying we will be at the top end of that range, maybe a little bit above. I just want to indicate that we enjoyed a strong momentum, and we have no reason to be worried about Q4. On margins, I will confirm what I&#x27;ve said in the past, which is that defence margins were at 13.8% in H1. We think the full year will remain above 13%, possibly around 13.5%. That remains unchanged. On the U.A.E. comment about an agreement with France, I will let Dassault Aviation comment on what that indicates or what that means.
+
+Chloé Lemarié: Understood. Thank you so much.
+
+Operator: Thank you. We will now take the next question from the line of Alessandro Pozzi from Mediobanca. Please go ahead.
+
+Alessandro Pozzi: Good morning. Thank you for taking my questions. I have two on the guidance. As we are trying to, of course, quantify the beyond the 7%. And I guess it depends on very much also on the Cyber and Digital, which probably is the weakest performance in terms of divisional performance. Of course, Cyber has been recovering, but digital not as much. But also we have the one-off of last year. So can you give us a bit more color on what is the underlying trends in Cyber and Digital ex one-off, compared to Q3 of last year? The second question on Defence, of course, this is very strong, has been very strong for the last few quarters, double-digit growth. As we look forward the next few quarters, is there any reason for not assuming, again, a double-digit growth in revenues given the strong order intake that you&#x27;re experiencing? Thank you.
+
+Jérémie Papin: Good morning, Alessandro. On the growth, again, we&#x27;re confirming the top end of the guidance. For Cyber and Digital, I will stick to the fact that it will be a low single digit growth that we should see in the full year with this ongoing recovery in cyber confirmed in Q3 after Q2. A digital that could be more flattish year-on-year and obviously, some aspect of acceleration between H1 and H2 or an acceleration in H2 for this segment compared to what it was in H1. On Defence, we confirm a low double-digit growth. We think that it will help support the top end of the range for group growth that I mentioned.
+
+Alessandro Pozzi: Thank you. For Defence, of course, without giving guidance for next year, but it is probably fair to assume a similar rate of growth for the next few quarters?
+
+Jérémie Papin: Well, I do not want to speak now beyond Q4. We are continuously investing in ramping up our capacity, our own, but also securing quality, timing of the ramp-up of the supply base. So this is, I would say, ongoing effort, and there is still growth and capacity expected to be delivered into next year.
+
+Alessandro Pozzi: Okay. Thank you. Going back on digital, when do you think we could see a growth in the digital part of the business as well?
+
+Jérémie Papin: Well, I will stick to the comment. Again, altogether, we will be seeing low single digit at the segment, cyber and digital level. The ongoing recovery in cyber and then in digital, I say flattish for the full year. Excluding the one-off that I mentioned that we had in 2025, we are actually year- to- date positive. As that impact does not exist in Q4, we will see.
+
+Alessandro Pozzi: Okay. Thank you very much.
+
+Operator: We will now take the next question from the line of Christophe Ménard from Deutsche Bank. Please go ahead.
+
+Christophe Ménard: Yes. Good morning. Thank you for taking my question. I had two, bouncing on the guidance question. The question was more on the midterm guidance. When would you think it is appropriate to take a second look at this midterm guidance? I am aware you have just joined, but when you think it would be a good time? The second question is, you mentioned in your presentation the very strong growth in the Near and Middle East defence sales. Can you describe the order intake momentum in that region, and more broadly, how do you see this continuing in the coming quarters, actually? Thank you.
+
+Jérémie Papin: Thank you, Christophe. So, on the first question, which is about—
+
+Louis Igonet: When you will revisit the guidance—
+
+Jérémie Papin: —the guidance. I think, obviously, when we publish our FY 2026 results in early March, we will definitely be talking about 2027. We also obviously have yardsticks into 2028. So that is when we need to talk again. We will be, as I said, halfway through the midterm plan. So that&#x27;s when we meet next. Regarding Middle East growth potential, I would point towards page seven of the press release, which has the usual order intake and sales by destination. Here you will see that for order intake, the order intake is now standing over nine months at EUR 1.9 billion, which is times three, roughly, what we did record last year over the first nine months of the year. It&#x27;s also 10% of the year- to- date order intake, while in sales, we are coming close to EUR 1.3 billion, up 49% organically. It is still only 8% of the revenue. I would say it should continue to pull and to outperform in sales. In the order intake, we obviously have defence and the space that our orders that are contributing from that region today.
+
+Christophe Ménard: Thank you. Thank you very much, Jérémie Papin.
+
+Operator: Thank you. We will now take the next question from the line of Hervé Drouet from CIC CIB. Please go ahead.
+
+Hervé Drouet: Yes. Good morning, all. Thank you for taking my questions, too, as well on my side. The first one, if we can come back to digital and volume in digital. You have pointed that the mix is okay, but the volume side of digital is still under pressure. I was wondering, is there a particular segment within digital which are more under pressure in term of volume? And how do you see that trend evolving in the near term over time? The second question is on avionics. It looks like there is some resilience despite lower passenger air traffic. I was wondering, are you starting to experience a slowdown in after-sales services on your side? I try to get a bit of if the current situation is holding up, should we expect a bit of a slowdown of avionics looking forward? Thank you.
+
+Jérémie Papin: Thank you for the questions, Hervé. On digital, I would point again to the fact that excluding the one-offs, we are up nearly 1% year- to- date. However, indeed, the volume has been negative year- to- date. It is partly offset by the growth in our digital solutions for each of the market. Dematerialization, obviously, moving to e-SIMs and e-wallets, digital cards, as well as an effort on products in pay, for example, to really gain share in premium cards. But yes, there is some pressure on the volume side. I would qualify it for this year, looking at quarters as being kind of a very current situation. On after sales in aeronautics, I would point to the fact that we absolutely believe and remain very confident about the long-term prospect of air traffic growth, both the fleet and the number of passengers. Regarding the very near-term outlook, I would say that we have not really seen an impact yet. But we see the level of the fuel price as everyone does. We also see that the underlying traffic from airlines is bouncing around 0.1% or 2% every month over last year. We think we just need to take that into account when setting an outlook for the near term. There may be some cutoff effects or a very momentarily slowdown in the business, but so far it&#x27;s been proven to be resilient compared to what we could have imagined.
+
+Hervé Drouet: Thank you very much.
+
+Operator: Thank you. We will now take the next question from the line of Ian Douglas-Pennant from UBS. Please go ahead.
+
+Ian Douglas-Pennant: Thanks very much for taking my question. Sorry to go back on the short-term situation in defence. Are you still getting strong indicators of demand into Q4 as well at this moment? Maybe you can just talk about, in the very short term, whether that demand continues. Secondly, again, going back to the medium-term guidance specifically for cyber and digital, your guidance is for 6%-7% to 2028. Given what you&#x27;ve seen this year and the run rate where you&#x27;re tracking at the moment, is that realistic that we would achieve that run rate, or you would achieve that run rate by 2028? Thank you very much.
+
+Jérémie Papin: So, on the short-term momentum in defence, it remains as strong as we just published. I would urge you always to be careful, especially in defence of looking at one single quarter performance, because these contracts often take a long time to be discussed. But there are ongoing discussions, obviously, with numerous partners throughout the business lines of the group. So the momentum in terms of order intake is very solid. Then we need to obviously be strong at execution and continue to ramp up in the production capacity. On digital, you are right to point out to the long-term guidance that we had provided. So obviously we are seeing cyber, I would say, turn back to growth and recover and in confirming this trend. The digital side, again, less growth year- to- date, I would say normalized. But clearly digital trends in those segments that should support further growth acceleration into the midterm.
+
+Operator: Thank you. We will now take the next question from the line of David Perry from JPMorgan. Please go ahead.
+
+David Perry: Yeah. Hi, Jérémie, Louis. Hope you are both well. Just two questions. Just on cyber, I was expecting an acceleration in growth. Q3 was the same as Q2, but you launched a new HSM module. Can you just talk about Were other bits of the business going back, or was HSM not making a big contribution? Then secondly, a difficult question for you to ask, but just high level, given the political and economic situation in France, do you think there is any risk at all to the defence spending in France in the next year? Thank you.
+
+Jérémie Papin: Thank you, David. Good morning. On cyber, there is an acceleration in H2 compared to H1, and that is what we have pointed to. We are delivering on our expectation and, specifically on the HSM product and the launch of the Luna 8, I think we had mentioned that we are launching now and there&#x27;s a ramp-up and we&#x27;re getting it tested through, I would say, our closest customers in the banking industry. We are just on that ramp-up curve and it was always expected to have an impact after one or two quarters, not the quarter of the launch. Nothing to report or nothing that would be a disappointment or a difference to the plan in here so far. Again, the HSM product is more of a story of within 2027 than immediate. On the French defence budget, thank you for the question, because really it&#x27;s going to be down to anyone&#x27;s opinion. What I can just point to maybe two points, and again, those reflect my personal opinion, that again, there&#x27;s a political consensus that was reiterated before the summer towards increasing the spend in [inaudible] that historically over the past 10 years, roughly, there&#x27;s always been a situation where the country met its commitments in terms of defence spending. Ultimately, with the elections, it should be easier to amend a budget that exists rather than having to build a budget after the election. All of this points, again, this is my personal opinion, towards a situation where we should have a budget and we should see, and clearly for 2026, the spend being at the level that was expected. Thank you.
+
+David Perry: Okay. Appreciate the color. Thank you.
+
+Operator: Thank you. We will now take the next question from the line of Olivier Brochet from Rothschild &amp; Co. Please go ahead.
+
+Olivier Brochet: Yes. Thank you very much, and good morning, Jérémie and Louis. I would have two on space, please. One very simple one. You mentioned at the beginning of the call that IRIS² is about EUR 3 billion of potential orders for Thales. How much of that EUR 3 billion is still to come for you in aggregate? The second question is, also on space. The European Space Agency has an interim ministerial council in December. Is there anything in there that you can already point to for us to pay attention to, please?
+
+Jérémie Papin: On the IRIS² question, good morning, Olivier. The total contract has a value of roughly EUR 3 billion. For now, we&#x27;ve booked about EUR 1 billion, some of it in 2025 and some of it year- to- date. There are still EUR 2 billion that should come, I would say spread over the next few quarters. The exact timeline of this, especially because there&#x27;s a year end is, I wouldn&#x27;t go to tell you when, but obviously, we will have further news on this coming through. Regarding the European Space Agency, obviously, I don&#x27;t want to comment on announcements that they will make, but there is a clear strength in institutional demand and for sovereign solutions and technology. We think any announcement by the European Space Agency will be reflective of those priorities.
+
+Olivier Brochet: There is no particular program in there that you are very much counting on at this stage?
+
+Jérémie Papin: I don&#x27;t think we should speculate on contracts before anything. Again, the most important is confirmation of the future growth in their multi-year budgets.
+
+Olivier Brochet: Okay. Thank you.
+
+Operator: Thank you. We will now take the next question from the line of Benjamin Heelan from Bank of America. Please go ahead.
+
+Benjamin Heelan: Yeah. Morning guys. Thank you for the question. The first was on defence. Could you give us a little bit of color in terms of where you are, more broadly in your capacity plans and you&#x27;ve typically kind of broken the business down into different parts such as sensors and mission systems and effectors. Can you give a bit of color in terms of where you&#x27;re seeing the strongest growth, at a kind of subdivision level within defence? Secondly, on space, is there any update that you can provide on Project Bromo and where you are in that process? That would be great. Then finally, just to come back on David&#x27;s question on cyber, I similarly was expecting a bit of an acceleration. When you look at peers in the U.S., in the cyber space, they are clearly seeing an inflection in demand and it just feels that you&#x27;re seeing an improvement in growth, but on easy comps and not necessarily the same sort of inflection. So just question, is there any particular reason that you may not be, and are you still having issues around things like sales and integration and how should we see that trending into 2027? Thank you.
+
+Jérémie Papin: Good morning, Benjamin. Your second question is about what topic?
+
+Benjamin Heelan: Space, Project Bromo. It was just—
+
+Jérémie Papin: Okay.
+
+Benjamin Heelan: —is there an update on the process there?
+
+Jérémie Papin: Thank you. Sorry. I just wanted to confirm. Regarding the first question on production capacity, look, what I can share is we&#x27;ve multiplied our capacity for radar production in France by roughly four since 2021. We are in the process of multiplying the radar production in Germany by five, and we will have reached that times five level by the end of 2026. In effectors, there had been growth by five times between 2024 and 2026. And we are investing to further grow by three times between 2026 and 2028. That is for a 70 mm laser-guided rocket. In our ammunition production capacity, we have timed four by the end of this year. And this is material I would say in terms of obviously, production capacity by the end of the year. In LMM missiles production in the U.K., we&#x27;ve multiplied by four at the end of 2025. Overall, within four years from, I would say end of 2022 or 2023, into four years later, we should enjoy a multiplied production capacity of seven. There is a lot. There is growth again, over two times, nearly three times growth in sonars, since 2024. In some of our military communication and jamming equipment, we have multiplied by four. The description is just that across many, many business lines, obviously we have made investments for our production capacity and we have been pooling our supply base to support that with on-time delivery and quality and obviously the cost that come with production increases. As regards Bromo, I would just say that the project is ongoing, and I would say fully as expected. Again, the closing is expected to come during the course of 2027 or the end of 2027. We are having the discussion with the DG COMP as an ongoing basis. I will not comment beyond that. Regarding acceleration that you mentioned for cyber, again, in cyber, we are confirming what we had said and H2 will be stronger than H1. Q3 confirms Q2. Again, the profitability in our business is good. From an organization point of view, we are now done in terms of sales force integration. There have been a few other management changes, and we are launching the new products or software solutions. Again, we are building up our capacity to continue the growth.
+
+Benjamin Heelan: Very clear. Thank you very much.
+
+Operator: Thank you. We will now take the next question from the line of Aymeric Poulain from Kepler Cheuvreux. Please go ahead.
+
+Aymeric Poulain: Yeah. Thank you for taking my question. I&#x27;d like to continue on cyber. Maybe you could give us a split between the product and the services. I understand service you are discontinuing or you&#x27;re reducing some of the activity there. Just understanding the drag that comes from that segment. In terms of the launches, HSM, quantum computing proof encryption technology, I wondered, are you the only players offering this and do you expect an additional stimulus from the regulator? Because I suppose this is something that is moving quite fast and some banks will be forced at some point to have these technologies. I was wondering how big the opportunity was for this. Similarly, on the AI agentic deal that you signed with Gemini, just wondered how significant this deal might be, and what would be the size of the opportunity for you in this segment. Thank you.
+
+Jérémie Papin: Hi. Good morning, Aymeric. I will not dive into further details on cyber. Again, I will stick to what I said and what you heard in terms of the growth that obviously was resumed and clearly will continue. On the HSM, what I would say is that what we launched in terms of technology with Luna 8 and functionalities, capabilities is leading in the market, is being fully certified by the most stringent regulators and certification companies in the segment. Therefore, this should give Thales a technology-led functional advantage. We&#x27;re going to build on that to build up the sales. I don&#x27;t want to speak to the TAM and any other thing, nor what the regulator may do or not. Obviously it&#x27;s good to have a capability that answers the growing needs that everyone has to face today in terms of cyber threat. The solutions that Thales provides are strong. On the AI deal with Gemini, what I will say is it just reinforces the capability of the company alongside the cortAIx expertise in AI that we have built and the hundreds of very highly competent and agile team members that we have. It illustrates the capability for Thales to collaborate with best-in-class players in the segment and to show that we&#x27;re capable of continuously innovating as required. That&#x27;s the main message with this agreement. No need to, again, go into what potential figures could be for the moment.
+
+Aymeric Poulain: Sure.
+
+Operator: Thank you. We will now take the next question from the line of Gabriele Gambarova from Intesa Sanpaolo. Please go ahead.
+
+Gabriele Gambarova: Yes, good morning. Thanks for taking my question, Jérémie and Louis. The first one was on the contract that Naval Group got with Sweden for FDI frigates. I did not see any mention in your documents. So I was wondering if this could be something we could expect for Q4, and if it is something meaningful in some way, something to monitor. The second question regards the SAMP/T. If you could elaborate a little bit on this topic, on the perspectives on what you see on these systems. Thank you.
+
+Jérémie Papin: Good morning, Gabriele. On the frigates for Sweden, I do not want to comment on contracts. So obviously, it will be down to Naval Group and the customer to decide when to communicate, if they want to communicate. On the SAMP/T, we are having, obviously, a lot of discussions with many interested customers. France last night confirmed orders that we had booked in Q3. So there is ongoing momentum, export momentum discussions. Again, we will be reporting those if customers agree or want to communicate. We all need to be conscious about the fact decisions on these systems are a long process in any country. Therefore, I would say we are fully in line with the discussion momentum that we expected so far.
+
+Gabriele Gambarova: Okay. Thank you so much.
+
+Operator: Thank you. There are no further questions at this time. I would like to hand back over to Jérémie Papin for closing remarks.
+
+Jérémie Papin: Yes, maybe one just point of clarification, in terms of large orders. We had achieved 28 in FY 2025 and 14 at the end of 2025, nine months and 14 in Q4. So far in 2026, after nine months, we have recorded 29 large orders at group level. Obviously, this is a very strong momentum and at least on a nine-month basis, we are times two last year level in that category of orders. Beyond that, I obviously thank you for participating in the call, your questions and your interest in Thales, and I wish you a good day.
+
+Operator: Thank you, ladies and gentlemen. If you didn&#x27;t have a chance to ask your question on today&#x27;s call, please do not hesitate to send your question to Thales Group investor relations at ir@thalesgroup.com and we will get back to you as soon as possible. Thank you all for your participation. You may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — HO 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025'];
+const Q20=['23.H2', '24.H1', '24.H2', '25.H1', '25.H2', '26.H1'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'€M',
+  series:[
+    {name:'매출',color:PAL[0],data:[16192, 17569, 18428, 20577, 22136]},
+    {name:'매출총이익',color:PAL[2],data:[4033, 4455, 4766, 5374, 5853]},
+    {name:'영업이익',color:PAL[1],data:[1213, 1438, 1576, 1766, 2175]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[7.5, 8.2, 8.6, 8.6, 9.8]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[2],unit:'%',data:[24.9, 25.4, 25.9, 26.1, 26.4]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[7.5, 8.2, 8.6, 8.6, 9.8]},
+    {name:'순이익률',color:PAL[3],unit:'%',data:[6.7, 6.4, 5.6, 6.9, 7.6]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:Q20,legendId:'lg-quarter',h:340,unit:'€M',
+  series:[
+    {name:'매출',color:PAL[0],data:[9713, 9493, 11084, 10265, 11872, 10949]},
+    {name:'매출총이익',color:PAL[2],data:[2488, 2508, 2866, 2709, 3144, 2985]},
+    {name:'영업이익',color:PAL[1],data:[842.2, 767.8, 997.9, 930.8, 1244, 1128]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[8.7, 8.1, 9.0, 9.1, 10.5, 10.3]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:Q20,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[2],unit:'%',data:[25.6, 26.4, 25.9, 26.4, 26.5, 27.3]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[8.7, 8.1, 9.0, 9.1, 10.5, 10.3]},
+    {name:'순이익률',color:PAL[3],unit:'%',data:[3.9, 10.7, 3.6, 6.5, 8.5, 4.4]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['24.H2', '25.H1', '25.H2', '26.H1'],
+  legendId:'lg-guide',h:320,unit:'€M',
+  series:[
+    {name:'반기 매출',color:PAL[0],data:[11084, 10265, 11872, 10949]},
+    {name:'전년 같은 반기',color:PAL[3],data:[9713, 9493, 11084, 10265]}
+  ],
+  overlayLines:[{name:'전년 대비',color:C.warn,unit:'%',data:[14.1, 8.1, 7.1, 6.7]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='HO_FY26Q3_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

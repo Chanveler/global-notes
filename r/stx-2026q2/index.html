@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>씨게이트 (STX) FY26Q4 실적 리뷰 — 2026-07-29</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+.ph{color:var(--warn); background:#241d10; border:1px dashed #4a3a1a; border-radius:4px; padding:0 4px}
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+
+details.more{margin-top:8px;border-top:1px dashed var(--line2);padding-top:7px}
+details.more summary{cursor:pointer;font-weight:800;color:var(--primary);font-size:12px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:before{content:"▸ ";font-size:9px}
+details.more[open] summary:before{content:"▾ "}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<div id="topbar">
+  <span class="tb-name">씨게이트 Seagate</span>
+  <span class="tb-code">STX · NASDAQ</span>
+  <span class="tb-price">FY26Q4 매출 $3,629M</span>
+  <span class="tb-chg">Non-GAAP GPM 52.7% · EPS $5.71</span>
+  <span class="tb-badge">매출·EPS 가이던스 상단 초과</span>
+  <span class="tb-date">발표일 <b>2026-07-29</b> · 분기종료 2026-07-03</span>
+</div>
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>씨게이트 (STX) FY26Q4 · FY2026 연간 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+HDD 대용량 스토리지 — HAMR/Mozaic 플랫폼 · 데이터센터 니어라인 | 실적 이벤트 리포트 | 발표일 <b>2026-07-29</b>(컨콜 2026-07-28) · 분기종료 <b>2026-07-03</b> | 회계 <b>Non-GAAP 헤드라인 · GAAP 병기</b> · 통화 <b>USD</b> |<br>데이터: SEC 8-K Item 2.02 / EX-99.1 · 어닝콜 트랜스크립트(Quartr) · stockanalysis.com · SK하이닉스 공동 백서
+</p>
+
+
+
+
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">매출·EPS 가이던스 상단 초과</span>
+    <span class="badge b-green">GPM 13개 분기 연속 개선</span>
+    <span class="badge b-green">FCF 사상 최대 · LTA CY2028까지</span>
+    <span class="badge b-amber">주가 -4.71% (차익실현)</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <p class="note" style="margin:0 0 8px">형식: 지표 값 (±X% 전분기 대비, ±X% 전년 대비) — 가이던스 대비 초과/부합/미달. 마진은 %p. 기준 <b>Non-GAAP</b>, GAAP 병기. 분기 종료일 <b>2026-07-03</b>.</p>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출액</b> <b>$3,629M</b> (<span class="up">전분기 대비 +17%</span>, <span class="up">전년 대비 +48%</span>) — 가이던스 상단 <span class="up">초과</span></li>
+        <li><b>GPM</b> <b>52.7%</b> Non-GAAP / <b>52.3%</b> GAAP (<span class="up">전분기 대비 +5.7%p</span>, <span class="up">전년 대비 +14.8%p</span>) — <b>13개 분기 연속 개선</b></li>
+        <li><b>영업이익률</b> <b>44.6%</b> Non-GAAP / <b>43.0%</b> GAAP (<span class="up">전분기 대비 +7.1%p</span>, <span class="up">전년 대비 +18.4%p</span>) — OpEx가 매출의 8%</li>
+        <li><b>EPS</b> <b>$5.71</b> Non-GAAP / <b>$5.58</b> GAAP (<span class="up">전분기 대비 +39%</span>, <span class="up">전년 대비 +121%</span>) — 가이던스 상단을 <span class="up">큰 폭으로 초과</span></li>
+        <li><b>FCF</b> <b>$1,118M</b>(마진 <b>31%</b>) — <b>10년 만의 최강 분기</b>. 연간 <b>$3,105M 사상 최대</b></li>
+        <li><b>가이던스</b>: FY27Q1 매출 <b>$4.1B ±$100M</b>(전년 대비 +56%) · EPS <b>$7.30 ±$0.20</b>(전분기 대비 +28%) · 영업이익률 <b>약 50%</b> — <b>전 항목 대폭 상향</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>가격이 실적의 큰 축이다</b>: 회사 안내는 엑사바이트당 가격 mid-to-high single digit % 상승이었는데 실제로는 <b>전년 대비 +10%</b>, 9월 가이던스는 <b>+20% 이상</b>을 시사함. CFO는 "전략 변경이 아니라 <b>수급 격차가 커진 것</b>"이라 답했다 — 즉 <b>사이클 요인</b>이다</li>
+        <li><b>드라이브 대수를 늘리지 않는 전략의 이면</b>: 유닛은 flat인데 <b>디스크·헤드는 15~20% 증가</b>했고 제품 전환(3TB→4TB→5TB)이 <b>공장 복잡도와 투자</b>를 밀어올림. 공급 확대에 구조적 상한이 있다</li>
+        <li><b>실적이 압도적인데 주가는 -4.71%</b>(8/7 $812.74). 발표 자체보다 <b>YTD 급등 이후의 차익실현·밸류에이션 부담</b>으로 읽어야 한다</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">분기 매출</div><div class="kpi-val">$3,629M</div><div class="kpi-sub"><span class="up">전년 대비 +48%</span> · 가이던스 초과</div></div>
+    <div class="kpi"><div class="kpi-lab">GPM (Non-GAAP)</div><div class="kpi-val">52.7%</div><div class="kpi-sub"><span class="up">13개 분기 연속 개선</span></div></div>
+    <div class="kpi"><div class="kpi-lab">영업이익률</div><div class="kpi-val">44.6%</div><div class="kpi-sub"><span class="up">전분기 대비 +7.1%p</span></div></div>
+    <div class="kpi"><div class="kpi-lab">EPS (Non-GAAP)</div><div class="kpi-val">$5.71</div><div class="kpi-sub"><span class="up">전년 대비 +121%</span> · 가이던스 초과</div></div>
+    <div class="kpi"><div class="kpi-lab">데이터센터 출하</div><div class="kpi-val">195EB</div><div class="kpi-sub">전체의 89% · <span class="up">전년 대비 +43%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">잉여현금흐름</div><div class="kpi-val">$1,118M</div><div class="kpi-sub">마진 31% · 10년 만의 최강</div></div>
+  </div>
+  <p class="note">회계기준: 헤드라인 Non-GAAP + GAAP 병기. 분기 격차는 작으나(<b>$0.13</b>) <b>연간 격차는 $1.68</b>로 크다 — FY26에 <b>법적 합의금 $105M</b>과 <b>채무 거래 순손실 $151M</b>이 있었기 때문이며 둘 다 영업과 무관한 일회성임. <b>컨센서스</b>: 씨게이트의 공개 컨센서스 집계를 확보하지 못해 <b>회사 가이던스 대비</b>로 판정했으며 <b>EPS·매출 컨센서스는 미확보</b>로 표기한다(억지 생성 금지). 다만 CEO·CFO 모두 "가이던스 상단을 초과했다"고 명시했음. <b>주가</b>: 2026-08-07 종가 <b>$812.74</b>(<span class="down">-4.71%</span>), 시간외 $814.00.</p>
+</div>
+</section>
+
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (최근 5개 회계연도)</h2>
+<p class="sub">금액 3종(매출·영업이익·순이익) + 마진 3종(GPM·영업이익률·순이익률) + <b>수주형 지표(BTO·LTA 가시성)</b>. <b>전 기간 GAAP</b>로 통일했음. 회계연도는 <b>6월 말~7월 초 종료</b>(FY2026 = 2025년 6월 28일~2026년 7월 3일).</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-10,000</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY22</text><rect x="88.17599999999999" y="99.60693333333333" width="34.016" height="105.72640000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="94.60693333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,661</text><rect x="126.19199999999998" y="187.608" width="34.016" height="17.72533333333334" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="182.608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,955</text><rect x="164.20799999999997" y="190.38240000000002" width="34.016" height="14.950933333333325" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="185.38240000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,649</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY23</text><rect x="246.57600000000002" y="138.38506666666666" width="34.016" height="66.94826666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="133.38506666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,384</text><rect x="284.59200000000004" y="205.33333333333334" width="34.016" height="3.1007999999999925" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="221.43413333333334" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-342</text><rect x="322.608" y="205.33333333333334" width="34.016" height="4.796266666666668" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="223.1296" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-529</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24</text><rect x="404.976" y="145.9376" width="34.016" height="59.39573333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="140.9376" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,551</text><rect x="442.992" y="201.23520000000002" width="34.016" height="4.0981333333333225" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="196.23520000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">452</text><rect x="481.008" y="202.296" width="34.016" height="3.0373333333333505" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="197.296" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">335</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25</text><rect x="563.3760000000001" y="122.85386666666668" width="34.016" height="82.47946666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="117.85386666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,097</text><rect x="601.392" y="188.19733333333335" width="34.016" height="17.135999999999996" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="183.19733333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,890</text><rect x="639.4080000000001" y="192.01440000000002" width="34.016" height="13.31893333333332" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="187.01440000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,469</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26</text><rect x="721.7760000000001" y="94.76533333333333" width="34.016" height="110.56800000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="89.76533333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,195</text><rect x="759.792" y="168.2144" width="34.016" height="37.11893333333333" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="163.2144" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,094</text><rect x="797.8080000000001" y="176.46506666666667" width="34.016" height="28.86826666666667" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="171.46506666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,184</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="143.2,161.13333333333333 301.6,213.04000000000002 460,189.69333333333333 618.4000000000001,136.5173333333333 776.8000000000001,89.3706666666667" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="161.13333333333333" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="213.04000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="189.69333333333333" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="136.5173333333333" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="89.3706666666667" r="3.5" fill="#fbbf24"></circle></svg></div>
+<div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>GPM</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($M) / 우축 점선 = GPM(%). <b>FY22 매출 $116.6억이 직전 피크</b>였고 FY23~24에 매출이 $65.5억까지 <b>44% 붕괴</b>하며 영업손실(-$342M)을 냈음. FY25부터 회복해 FY26에 매출 $122억으로 <b>FY22 피크를 넘었고</b>, 결정적으로 GPM은 29.75% → 45.58%로 15.8%p 높은 수준에서 그 매출을 달성했음. 같은 매출을 훨씬 좋은 수익성으로 만드는 회사가 된 것임.</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-20</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY22</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY23</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26</text><polyline points="66,111.72500000000002 262,144.93 458,129.99499999999998 654,95.97800000000001 850,65.81800000000001" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="111.72500000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="144.93" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="129.99499999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="95.97800000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="65.81800000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,149.36700000000002 262,211.427 458,177.99 654,137.738 850,100.64699999999999" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="149.36700000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="211.427" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="177.99" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="137.738" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="100.64699999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,156.994 262,218.764 458,183.18099999999998 654,151.16500000000002 850,122.281" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="156.994" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="218.764" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="183.18099999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="151.16500000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="122.281" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div>
+<div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>GPM</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<p class="cap">세 마진이 FY23 바닥(GPM 18.30%, 영업이익률 -4.63%)에서 FY26(45.58%, 33.57%)까지 일관되게 상승했음. GPM과 영업이익률의 격차가 <b>FY23 22.9%p → FY26 12.0%p</b>로 좁혀진 것은 OpEx가 고정비이기 때문이며, 이것이 HDD 산업의 레버리지 구조임.</p>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표 (GAAP, $M)</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>11,661</td><td>7,384</td><td>6,551</td><td>9,097</td><td>12,195</td><td class="rel">FY26이 FY22 피크를 <b>+4.6% 초과</b>. 사이클 신고점</td></tr>
+<tr><td>영업이익</td><td>1,955</td><td class="neg">-342</td><td>452</td><td>1,890</td><td>4,094</td><td class="rel">FY26이 FY22의 <b>2.1배</b> — 매출은 비슷한데 이익은 2배</td></tr>
+<tr><td>순이익</td><td>1,649</td><td class="neg">-529</td><td>335</td><td>1,469</td><td>3,184</td><td class="rel">FY26 순이익률 <b>26.1%</b></td></tr>
+<tr><td>GPM (%)</td><td>29.75</td><td>18.30</td><td>23.45</td><td>35.18</td><td>45.58</td><td class="rel"><b>4년 연속 개선.</b> FY22 대비 <b>+15.8%p</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>16.77</td><td class="neg">-4.63</td><td>6.90</td><td>20.78</td><td>33.57</td><td class="rel">FY22 대비 <b>2배</b></td></tr>
+<tr><td>순이익률 (%)</td><td>14.14</td><td class="neg">-7.16</td><td>5.11</td><td>16.15</td><td>26.11</td><td class="rel">—</td></tr>
+<tr><td>영업현금흐름</td><td>1,657</td><td>942</td><td>918</td><td>1,083</td><td>3,674</td><td class="rel">FY26이 FY25의 <b>3.4배</b></td></tr>
+<tr class="hl"><td>잉여현금흐름 (FCF)</td><td>1,276</td><td>626</td><td>664</td><td>818</td><td>3,105</td><td class="rel"><b>사상 최대.</b> 설비투자가 매출의 4.7%로 낮은 구조 덕</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>수주형 지표 · BTO·LTA 가시성</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>지표</th><th>FY2026 말</th><th class="rel">산식·해설</th></tr></thead>
+<tbody>
+<tr class="hl"><td>수주 방식</td><td><b>BTO (Build-to-Order)</b></td><td class="rel"><b>드라이브 생산 착수 전에 주문 확보</b>가 원칙. 재고 리스크를 구조적으로 제거</td></tr>
+<tr class="hl"><td>계약 확정 범위</td><td><b>CY2027 전체</b><br>(제품 구성 + 가격)</td><td class="rel">"contracts that define both product configuration and pricing terms covering the entirety of calendar 2027"</td></tr>
+<tr class="hl"><td>LTA 배정 범위</td><td><b>CY2028까지</b><br>(니어라인 엑사바이트의 대부분)</td><td class="rel">"the vast majority of our nearline exabytes are now allocated into calendar 2028"</td></tr>
+<tr><td>고객 요구 지평</td><td><b>2029년 이후</b></td><td class="rel">고객들이 <b>먼저</b> 계획 지평 연장을 요청 중. "not seeing customers pull back on planning horizons"</td></tr>
+<tr><td>백로그 커버리지 (환산)</td><td><b>약 2~2.5년치</b></td><td class="rel">CY2027 전체 가격 확정 + CY2028 물량 배정 → 발표 시점(2026년 7월) 기준 환산</td></tr>
+<tr><td>데이터센터 비중</td><td>엑사바이트의 <b>약 90%</b></td><td class="rel">분기 218EB 중 195EB(89%). LTA 대상의 실체</td></tr>
+<tr><td>가격 실현</td><td>계약가 <b>초과 실현</b></td><td class="rel">CEO: 여분 엑사바이트는 "대개 그 계약 가격보다 더 지불한다"</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>수주 지표를 병기한 이유</b>: 씨게이트는 <b>BTO 모델</b>로 생산 전에 주문을 확보하고 <b>LTA로 CY2028까지 물량을 배정</b>하는 사실상의 수주형 사업임. 지시서 §수주형 병기 규칙에 따라 <b>계약 확정 범위·LTA 배정 범위·커버리지</b>를 정리했음. 다만 회사가 <b>수주잔고를 금액으로 공시하지 않으므로</b> RPO·book-to-bill 같은 정량 지표는 산출 불가이며, <b>커버리지는 본 리포트의 환산값</b>임을 명시함.<br><b>출처</b>: <a href="https://stockanalysis.com/stocks/stx/financials/">stockanalysis.com 연간 재무제표(GAAP)</a> · <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001137789&type=8-K">SEC EX-99.1 (FY26Q4)</a> · 컨콜 CEO 준비발언</p>
+</div>
+</section>
+
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (최근 20분기 · 사이클)</h2>
+<p class="sub">②와 동일 6지표를 분기 단위로. 표는 최근 9분기, 그래프는 20분기 전체. <b>GAAP 기준 통일.</b></p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="316" y2="316" stroke="#252d3a" stroke-width="1"></line><text x="56" y="320" text-anchor="end" font-size="11" fill="#b9c2d0">-2,000</text><line x1="64" x2="856" y1="218.66666666666669" y2="218.66666666666669" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="222.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="121.33333333333334" y2="121.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="125.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="83.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21/10</text><rect x="71.544" y="67.07" width="5.504" height="151.5966666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="74.29599999999999" y="62.06999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,115</text><rect x="81.048" y="190.148" width="5.504" height="28.51866666666669" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="83.8" y="185.148" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">586</text><rect x="90.55199999999999" y="193.06799999999998" width="5.504" height="25.598666666666702" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="93.30399999999999" y="188.06799999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">526</text><text x="123.39999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21/12</text><rect x="111.14399999999999" y="67.02133333333333" width="5.504" height="151.64533333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="113.89599999999999" y="62.02133333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,116</text><rect x="120.648" y="190.44" width="5.504" height="28.226666666666688" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="123.39999999999999" y="185.44" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">580</text><rect x="130.152" y="194.28466666666668" width="5.504" height="24.382000000000005" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="132.904" y="189.28466666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">501</text><text x="163" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22/04</text><rect x="150.744" y="82.30266666666665" width="5.504" height="136.36400000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="153.496" y="77.30266666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,802</text><rect x="160.248" y="197.78866666666667" width="5.504" height="20.878000000000014" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="192.78866666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">429</text><rect x="169.752" y="201.828" width="5.504" height="16.838666666666683" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="172.50400000000002" y="196.828" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">346</text><text x="202.60000000000002" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22/07</text><rect x="190.34400000000002" y="90.77066666666667" width="5.504" height="127.89600000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="193.09600000000003" y="85.77066666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,628</text><rect x="199.848" y="201.14666666666668" width="5.504" height="17.52000000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="202.60000000000002" y="196.14666666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">360</text><rect x="209.35200000000003" y="205.23466666666667" width="5.504" height="13.432000000000016" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="212.10400000000004" y="200.23466666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">276</text><text x="242.20000000000002" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22/09</text><rect x="229.94400000000002" y="119.63" width="5.504" height="99.03666666666669" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="232.69600000000003" y="114.63" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,035</text><rect x="239.448" y="213.45933333333335" width="5.504" height="5.207333333333338" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="242.20000000000002" y="208.45933333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">107</text><rect x="248.95200000000003" y="217.25533333333334" width="5.504" height="1.4113333333333458" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="251.70400000000004" y="212.25533333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29</text><text x="281.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22/12</text><rect x="269.544" y="126.83266666666665" width="5.504" height="91.83400000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="272.296" y="121.83266666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,887</text><rect x="279.048" y="218.66666666666669" width="5.504" height="7.786666666666662" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="281.8" y="239.45333333333335" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-160</text><rect x="288.55199999999996" y="218.66666666666669" width="5.504" height="1.6059999999999945" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="291.304" y="233.27266666666668" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-33</text><text x="321.40000000000003" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/03</text><rect x="309.144" y="128.14666666666668" width="5.504" height="90.52000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="311.896" y="123.14666666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,860</text><rect x="318.648" y="218.66666666666669" width="5.504" height="15.329999999999984" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="321.40000000000003" y="246.99666666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-315</text><rect x="328.152" y="218.66666666666669" width="5.504" height="21.072666666666635" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="330.904" y="252.73933333333332" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-433</text><text x="361" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/06</text><rect x="348.744" y="140.70266666666666" width="5.504" height="77.96400000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="351.49600000000004" y="135.70266666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,602</text><rect x="358.24800000000005" y="217.40133333333333" width="5.504" height="1.2653333333333592" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361.00000000000006" y="212.40133333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">26</text><rect x="367.752" y="218.66666666666669" width="5.504" height="4.47733333333332" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="370.504" y="236.144" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-92</text><text x="400.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/09</text><rect x="388.34400000000005" y="147.90533333333335" width="5.504" height="70.76133333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="391.09600000000006" y="142.90533333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,454</text><rect x="397.84800000000007" y="218.66666666666669" width="5.504" height="6.277999999999963" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="400.6000000000001" y="237.94466666666665" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-129</text><rect x="407.35200000000003" y="218.66666666666669" width="5.504" height="8.95466666666664" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="410.10400000000004" y="240.62133333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-184</text><text x="440.20000000000005" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/12</text><rect x="427.9440000000001" y="142.98999999999998" width="5.504" height="75.6766666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="430.6960000000001" y="137.98999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,555</text><rect x="437.4480000000001" y="212.632" width="5.504" height="6.034666666666681" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="440.2000000000001" y="207.632" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">124</text><rect x="446.95200000000006" y="218.66666666666669" width="5.504" height="0.924666666666667" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="449.70400000000006" y="232.59133333333335" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-19</text><text x="479.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/03</text><rect x="467.544" y="138.12333333333333" width="5.504" height="80.54333333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="470.296" y="133.12333333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,655</text><rect x="477.048" y="211.70733333333334" width="5.504" height="6.959333333333348" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="479.8" y="206.70733333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">143</text><rect x="486.55199999999996" y="217.45" width="5.504" height="1.216666666666697" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="489.304" y="212.45" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25</text><text x="519.4" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/06</text><rect x="507.144" y="126.83266666666665" width="5.504" height="91.83400000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="509.896" y="121.83266666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,887</text><rect x="516.648" y="203.38533333333334" width="5.504" height="15.28133333333335" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="519.4" y="198.38533333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">314</text><rect x="526.152" y="193.70066666666668" width="5.504" height="24.966000000000008" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="528.904" y="188.70066666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">513</text><text x="559" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/09</text><rect x="546.744" y="113.15733333333333" width="5.504" height="105.50933333333336" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="549.496" y="108.15733333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,168</text><rect x="556.248" y="199.05399999999997" width="5.504" height="19.612666666666712" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="194.05399999999997" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">403</text><rect x="565.7520000000001" y="203.82333333333332" width="5.504" height="14.843333333333362" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="568.504" y="198.82333333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">305</text><text x="598.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/12</text><rect x="586.344" y="105.51666666666668" width="5.504" height="113.15" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="589.096" y="100.51666666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,325</text><rect x="595.8480000000001" y="194.91733333333332" width="5.504" height="23.749333333333368" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="598.6" y="189.91733333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">488</text><rect x="605.3520000000001" y="202.31466666666665" width="5.504" height="16.352000000000032" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="608.104" y="197.31466666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">336</text><text x="638.1999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/03</text><rect x="625.944" y="113.54666666666665" width="5.504" height="105.12000000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="628.6959999999999" y="108.54666666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,160</text><rect x="635.448" y="197.69133333333332" width="5.504" height="20.975333333333367" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="638.1999999999999" y="192.69133333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">431</text><rect x="644.952" y="202.12" width="5.504" height="16.54666666666668" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="647.704" y="197.12" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">340</text><text x="677.8" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/06</text><rect x="665.544" y="99.72533333333334" width="5.504" height="118.94133333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="668.2959999999999" y="94.72533333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,444</text><rect x="675.048" y="191.024" width="5.504" height="27.642666666666685" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="677.8" y="186.024" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">568</text><rect x="684.552" y="194.91733333333332" width="5.504" height="23.749333333333368" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="687.304" y="189.91733333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">488</text><text x="717.4" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/10</text><rect x="705.144" y="90.72200000000001" width="5.504" height="127.94466666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="707.896" y="85.72200000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,629</text><rect x="714.648" y="184.892" width="5.504" height="33.77466666666669" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="717.4" y="179.892" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">694</text><rect x="724.152" y="191.94866666666667" width="5.504" height="26.718000000000018" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="726.904" y="186.94866666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">549</text><text x="757" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/01</text><rect x="744.744" y="81.18333333333334" width="5.504" height="137.48333333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="747.496" y="76.18333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,825</text><rect x="754.248" y="177.64066666666668" width="5.504" height="41.02600000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="172.64066666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">843</text><rect x="763.7520000000001" y="189.80733333333336" width="5.504" height="28.859333333333325" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="766.504" y="184.80733333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">593</text><text x="796.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/04</text><rect x="784.344" y="67.21600000000001" width="5.504" height="151.45066666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="787.096" y="62.21600000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,112</text><rect x="793.8480000000001" y="170.09733333333335" width="5.504" height="48.56933333333333" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="796.6" y="165.09733333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">998</text><rect x="803.3520000000001" y="182.26399999999998" width="5.504" height="36.402666666666704" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="806.104" y="177.26399999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">748</text><text x="836.1999999999999" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/07</text><rect x="823.944" y="42.055333333333294" width="5.504" height="176.6113333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="826.6959999999999" y="37.055333333333294" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,629</text><rect x="833.448" y="142.79533333333336" width="5.504" height="75.87133333333333" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="836.1999999999999" y="137.79533333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,559</text><rect x="842.952" y="155.69199999999998" width="5.504" height="62.97466666666671" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="845.704" y="150.69199999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,294</text><text x="864" y="320" font-size="11" fill="#fbbf24">0%</text><text x="864" y="222.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="125.33333333333334" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="83.8,166.64199999999997 123.39999999999999,167.956 163,175.98600000000002 202.60000000000002,175.45066666666668 242.20000000000002,200.70866666666666 281.8,252.53866666666667 321.40000000000003,232.53666666666666 361,223.63066666666666 400.6,266.1166666666667 440.20000000000005,202.704 479.8,191.024 519.4,161.23999999999998 559,155.74066666666667 598.6,146.05599999999998 638.1999999999999,144.74200000000002 677.8,133.98666666666668 717.4,124.05866666666668 757,113.40066666666664 796.6,89.69999999999999 836.1999999999999,61.47333333333336" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="83.8" cy="166.64199999999997" r="3.5" fill="#fbbf24"></circle><circle cx="123.39999999999999" cy="167.956" r="3.5" fill="#fbbf24"></circle><circle cx="163" cy="175.98600000000002" r="3.5" fill="#fbbf24"></circle><circle cx="202.60000000000002" cy="175.45066666666668" r="3.5" fill="#fbbf24"></circle><circle cx="242.20000000000002" cy="200.70866666666666" r="3.5" fill="#fbbf24"></circle><circle cx="281.8" cy="252.53866666666667" r="3.5" fill="#fbbf24"></circle><circle cx="321.40000000000003" cy="232.53666666666666" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="223.63066666666666" r="3.5" fill="#fbbf24"></circle><circle cx="400.6" cy="266.1166666666667" r="3.5" fill="#fbbf24"></circle><circle cx="440.20000000000005" cy="202.704" r="3.5" fill="#fbbf24"></circle><circle cx="479.8" cy="191.024" r="3.5" fill="#fbbf24"></circle><circle cx="519.4" cy="161.23999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="559" cy="155.74066666666667" r="3.5" fill="#fbbf24"></circle><circle cx="598.6" cy="146.05599999999998" r="3.5" fill="#fbbf24"></circle><circle cx="638.1999999999999" cy="144.74200000000002" r="3.5" fill="#fbbf24"></circle><circle cx="677.8" cy="133.98666666666668" r="3.5" fill="#fbbf24"></circle><circle cx="717.4" cy="124.05866666666668" r="3.5" fill="#fbbf24"></circle><circle cx="757" cy="113.40066666666664" r="3.5" fill="#fbbf24"></circle><circle cx="796.6" cy="89.69999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="836.1999999999999" cy="61.47333333333336" r="3.5" fill="#fbbf24"></circle></svg></div>
+<div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>GPM</label></div>
+<p class="cap">분기 매출·영업이익·순이익($M) / 우축 점선 = GPM(%). 2023년 3월 분기(-$315M 영업손실, GPM 17.15%)가 절대 바닥이었고, 이후 <b>13개 분기 연속 GPM 개선</b>으로 52.30%에 도달했음. 매출은 $1,860M → $3,629M로 <b>2배</b>, 영업이익은 <b>-$315M → +$1,559M</b>로 부호가 뒤집혔음.</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 320" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="276" y2="276" stroke="#252d3a"></line><text x="58" y="280" text-anchor="end" font-size="11" fill="#b9c2d0">-40</text><line x1="66" x2="850" y1="225.6" y2="225.6" stroke="#252d3a"></line><text x="58" y="229.6" text-anchor="end" font-size="11" fill="#b9c2d0">-20</text><line x1="66" x2="850" y1="175.2" y2="175.2" stroke="#252d3a"></line><text x="58" y="179.2" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="124.80000000000001" y2="124.80000000000001" stroke="#252d3a"></line><text x="58" y="128.8" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="74.39999999999998" y2="74.39999999999998" stroke="#252d3a"></line><text x="58" y="78.39999999999998" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21/10</text><text x="107.26315789473685" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21/12</text><text x="148.5263157894737" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22/04</text><text x="189.78947368421052" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22/07</text><text x="231.05263157894737" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22/09</text><text x="272.3157894736842" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22/12</text><text x="313.57894736842104" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/03</text><text x="354.8421052631579" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/06</text><text x="396.10526315789474" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/09</text><text x="437.36842105263156" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/12</text><text x="478.63157894736844" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/03</text><text x="519.8947368421052" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/06</text><text x="561.1578947368421" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/09</text><text x="602.421052631579" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/12</text><text x="643.6842105263158" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/03</text><text x="684.9473684210526" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/06</text><text x="726.2105263157895" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/10</text><text x="767.4736842105264" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/01</text><text x="808.7368421052631" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/04</text><text x="850" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/07</text><polyline points="66,97.8612 107.26315789473685,98.54159999999999 148.5263157894737,102.6996 189.78947368421052,102.42240000000001 231.05263157894737,115.50119999999998 272.3157894736842,142.3392 313.57894736842104,131.982 354.8421052631579,127.37039999999999 396.10526315789474,149.37 437.36842105263156,116.5344 478.63157894736844,110.48639999999997 519.8947368421052,95.06400000000002 561.1578947368421,92.2164 602.421052631579,87.20160000000001 643.6842105263158,86.5212 684.9473684210526,80.952 726.2105263157895,75.81120000000001 767.4736842105264,70.29240000000001 808.7368421052631,58.02000000000001 850,43.404000000000025" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="97.8612" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="98.54159999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="102.6996" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="102.42240000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="115.50119999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="142.3392" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="131.982" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="127.37039999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="149.37" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="116.5344" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="110.48639999999997" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="95.06400000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="92.2164" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="87.20160000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="86.5212" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="80.952" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="75.81120000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="70.29240000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="58.02000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="43.404000000000025" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,127.79879999999997 107.26315789473685,128.30280000000002 148.5263157894737,136.6188 189.78947368421052,140.676 231.05263157894737,161.9448 272.3157894736842,196.5696 313.57894736842104,217.8888 354.8421052631579,171.1176 396.10526315789474,197.55239999999998 437.36842105263156,155.1156 478.63157894736844,153.4272 519.8947368421052,133.2672 561.1578947368421,128.3532 602.421052631579,122.30520000000001 643.6842105263158,124.92599999999999 684.9473684210526,116.6352 726.2105263157895,108.672 767.4736842105264,100.00319999999999 808.7368421052631,94.38360000000003 850,66.94079999999997" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="127.79879999999997" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="128.30280000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="136.6188" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="140.676" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="161.9448" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="196.5696" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="217.8888" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="171.1176" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="197.55239999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="155.1156" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="153.4272" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="133.2672" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="128.3532" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="122.30520000000001" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="124.92599999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="116.6352" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="108.672" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="100.00319999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="94.38360000000003" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="66.94079999999997" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,132.6372 107.26315789473685,134.6784 148.5263157894737,144.078 189.78947368421052,148.74 231.05263157894737,171.59640000000002 272.3157894736842,179.61 313.57894736842104,233.8656 354.8421052631579,189.6648 396.10526315789474,207.07799999999997 437.36842105263156,178.27439999999999 478.63157894736844,171.3948 519.8947368421052,106.68120000000002 561.1578947368421,139.74360000000001 602.421052631579,138.786 643.6842105263158,135.5352 684.9473684210526,124.87559999999999 726.2105263157895,122.5824 767.4736842105264,122.30520000000001 808.7368421052631,114.6192 850,85.33680000000001" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="132.6372" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="107.26315789473685" cy="134.6784" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="148.5263157894737" cy="144.078" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="189.78947368421052" cy="148.74" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="231.05263157894737" cy="171.59640000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="272.3157894736842" cy="179.61" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="313.57894736842104" cy="233.8656" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="354.8421052631579" cy="189.6648" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="396.10526315789474" cy="207.07799999999997" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="437.36842105263156" cy="178.27439999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="478.63157894736844" cy="171.3948" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="519.8947368421052" cy="106.68120000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="561.1578947368421" cy="139.74360000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="602.421052631579" cy="138.786" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="643.6842105263158" cy="135.5352" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="684.9473684210526" cy="124.87559999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="726.2105263157895" cy="122.5824" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="767.4736842105264" cy="122.30520000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="808.7368421052631" cy="114.6192" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="85.33680000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div>
+<div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>GPM</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<p class="cap">GPM(파랑)의 <b>13개 분기 연속 상승</b>이 이 차트의 전부다 — 2023년 9월 분기 10.25%(사실상 원가 이하) → 52.30%. 영업이익률(초록)은 -8.87% → +42.96%. HDD처럼 <b>고정비가 크고 감가상각이 무거운 산업</b>에서 가동률과 믹스가 개선되면 이런 곡선이 나옴.</p>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표 (GAAP, $M)</th><th>24/06</th><th>24/09</th><th>24/12</th><th>25/03</th><th>25/06</th><th>25/10</th><th>26/01</th><th>26/04</th><th>26/07</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>1,887</td><td>2,168</td><td>2,325</td><td>2,160</td><td>2,444</td><td>2,629</td><td>2,825</td><td>3,112</td><td><b>3,629</b></td></tr>
+<tr><td>매출총이익</td><td>600</td><td>714</td><td>812</td><td>760</td><td>914</td><td>1,037</td><td>1,176</td><td>1,447</td><td><b>1,898</b></td></tr>
+<tr><td>영업이익</td><td>314</td><td>403</td><td>488</td><td>431</td><td>568</td><td>694</td><td>843</td><td>998</td><td><b>1,559</b></td></tr>
+<tr><td>순이익</td><td>513</td><td>305</td><td>336</td><td>340</td><td>488</td><td>549</td><td>593</td><td>748</td><td><b>1,294</b></td></tr>
+<tr><td>GPM (%)</td><td>31.80</td><td>32.93</td><td>34.92</td><td>35.19</td><td>37.40</td><td>39.44</td><td>41.63</td><td>46.50</td><td><b>52.30</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>16.64</td><td>18.59</td><td>20.99</td><td>19.95</td><td>23.24</td><td>26.40</td><td>29.84</td><td>32.07</td><td><b>42.96</b></td></tr>
+<tr><td>순이익률 (%)</td><td>27.19</td><td>14.07</td><td>14.45</td><td>15.74</td><td>19.97</td><td>20.88</td><td>20.99</td><td>24.04</td><td><b>35.66</b></td></tr>
+<tr><td>EPS (GAAP)</td><td>$2.39</td><td>$1.41</td><td>$1.55</td><td>$1.57</td><td>$2.24</td><td>$2.43</td><td>$2.60</td><td>$3.27</td><td><b>$5.58</b></td></tr>
+<tr><td>영업현금흐름</td><td>434</td><td>95</td><td>221</td><td>259</td><td>508</td><td>532</td><td>723</td><td>1,114</td><td><b>1,305</b></td></tr>
+<tr class="hl"><td>잉여현금흐름</td><td>380</td><td>27</td><td>150</td><td>216</td><td>425</td><td>427</td><td>607</td><td>953</td><td><b>1,118</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>분기 운영·수주 지표</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>지표</th><th>FY26Q4 (26/07)</th><th>FY26Q3 (26/04)</th><th>FY25Q4 (25/06)</th><th class="rel">해설</th></tr></thead>
+<tbody>
+<tr class="hl"><td>총 출하 엑사바이트</td><td><b>218EB</b></td><td>—</td><td>163EB</td><td class="rel"><b>전년 대비 +34%</b></td></tr>
+<tr class="hl"><td>데이터센터 출하</td><td><b>195EB</b> (89%)</td><td>176EB</td><td>136EB</td><td class="rel"><b>전분기 대비 +11%, 전년 대비 +43%</b></td></tr>
+<tr><td>데이터센터 매출</td><td><b>$2.9B</b></td><td>$2.5B</td><td>$1.85B</td><td class="rel"><b>전분기 대비 +17%, 전년 대비 +57%</b></td></tr>
+<tr><td>엣지·IoT 매출</td><td>$697M (19%)</td><td>$611M</td><td>$581M</td><td class="rel"><b>전분기 대비 +14%, 전년 대비 +20%.</b> 공급 타이트 + <b>NAND 가격 상승</b>이 일부 기여</td></tr>
+<tr><td>HAMR 비중 (니어라인 EB)</td><td><b>약 40%</b></td><td>—</td><td>—</td><td class="rel"><b>첫 마일스톤 정확히 달성.</b> 다음 목표는 CY2026 말 Mozaic 4+ 50%</td></tr>
+<tr><td>드라이브 유닛</td><td>사실상 <b>flat</b></td><td>—</td><td>—</td><td class="rel">전략적 선택. 대신 <b>디스크·헤드 수가 15~20% 증가</b></td></tr>
+<tr><td>설비투자</td><td>$187M (5.2%)</td><td>—</td><td>—</td><td class="rel">FY26 연간 <b>4.7%</b>. 목표 4~6% 하단</td></tr>
+<tr><td>총차입금</td><td><b>$3.6B</b></td><td>$3.9B</td><td>$5.0B</td><td class="rel">분기 중 $302M 상환. <b>FY27Q1엔 $2.4B 예상</b></td></tr>
+<tr><td>순레버리지 비율</td><td><b>0.4배</b></td><td>—</td><td>—</td><td class="rel">조정 EBITDA $1.7B(전분기 대비 +37%, 전년 대비 +142%) 기준</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>엣지·IoT 부문의 NAND 가격 언급에 주목</b>: CFO는 엣지·IoT 매출 증가 요인으로 <b>"지속되는 공급 타이트와 NAND 가격 상승"</b>을 명시했음. 씨게이트는 HDD 회사지만 이 부문에 SSD·플래시 제품이 포함돼 있어, <b>NAND 가격 상승이 매출에 플러스로 작용</b>했음. 같은 기간 퀄컴·앰코·AMD가 메모리 가격을 부담 요인으로 지목한 것과 <b>정반대 방향</b>이라는 점이 흥미롭음.<br><b>출처</b>: <a href="https://stockanalysis.com/stocks/stx/financials/?p=quarterly">stockanalysis.com 분기 재무제표(GAAP)</a> · 컨콜 CFO 발언</p>
+</div>
+</section>
+
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 (2026-07-28) · 주요 코멘트 + 주요 Q&amp;A</h2>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언 핵심)</h3>
+<p class="sub">주제별 <b>헤드라인 + 심화 설명</b>. 정량 수치 포함, "왜 그런가"까지.</p>
+
+<div class="comment">
+  <div class="h">13개 분기 연속 GPM 개선 · FCF 마진 31%로 10년 만의 최강 분기:</div>
+  <div>Mosley CEO는 "씨게이트가 <b>뛰어난 FY2026을 매우 강하게 마무리</b>했다"고 열었음. 6월 분기 실적이 매출과 Non-GAAP EPS 양쪽에서 기대를 상회했고, Non-GAAP 매출총이익률을 13개 분기 연속 확대했음. 그 결과 <b>FCF 마진 31%</b>로 <b>$11억을 초과</b>했으며 이는 <b>10년 넘는 기간 중 최강 분기</b>임. 이 성과의 밑받침은 지난 분기에 제시한 <b>세 가지 구조적 성장 기둥</b>이다 — ①지속가능한 시장 수요 ②차별화된 기술 로드맵 ③절제된 운영 실행.</div>
+</div>
+
+<div class="comment">
+  <div class="h">"FY2027 매출 성장률이 FY2026(+34%)을 상회할 것":</div>
+  <div>첫 번째 기둥인 <b>지속가능한 시장 수요</b>에 대해 CEO는 "대용량 스토리지 수요가 강하고 성장 중"이라며 <b>연간 매출 +34%</b>를 달성했고 이는 <b>클라우드 고객의 데이터 스토리지 수요</b>가 주도했으며 <b>AI 강화 애플리케이션 채택이 이를 증폭</b>했다고 설명했음. 그리고 결정적으로 "우리의 탄력과 개선된 수요 가시성을 감안할 때 FY2027 매출 성장률이 FY2026 성과를 상회할 것으로 예상한다"고 밝혔음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이번 콜에서 가장 강한 가이던스임. FY26 <b>+34%</b>를 FY27이 웃돈다면 <b>매출 $164억 이상</b>임. FY27Q1 가이던스 $4.1B를 연환산하면 정확히 $164억이고, "매 분기 순차 성장" 안내를 더하면 <b>실제로는 그보다 높음</b>. HDD 역사상 유례없는 궤도임.</div>
+
+<div class="comment">
+  <div class="h">HAMR이 니어라인 엑사바이트의 40% — 첫 마일스톤 정확히 달성:</div>
+  <div>두 번째 기둥은 <b>HAMR 기반 Mozaic 플랫폼</b>임. HAMR은 면적 밀도를 높여 디스크당 더 많은 데이터를 저장하게 하며, 그 결과 고도로 자본효율적인 방식으로 엑사바이트 출하를 확대하고 <b>드라이브당 더 많은 가치를 포착</b>할 수 있음. 회계연도 종료 시점에 HAMR 기반 제품이 니어라인 엑사바이트 출하 런레이트의 약 40%를 차지했으며, 회사는 <b>mid-20% 엑사바이트 성장 목표</b>를 뒷받침하기 위해 HAMR 역량에 계속 투자함.</div>
+</div>
+
+<div class="comment">
+  <div class="h">LTA로 CY2028까지 배정 — 고객은 오히려 2029년을 원한다:</div>
+  <div>세 번째 기둥은 수요 강세와 기술 진보를 수익성 있는 성장으로 전환하는 것임. FY2026에 <b>Non-GAAP GPM을 10%p 확대</b>했고, <b>Non-GAAP EPS를 90% 이상 성장</b>시켰으며, <b>기록적 FCF $31억</b>을 창출했음. FY2027에는 <b>연중 순차적으로 마진과 현금창출이 성장</b>할 것으로 예상함. 이 확신의 근거는 <b>데이터센터 고객 약정의 규모·품질·기간</b>임. 데이터센터 수요가 이제 엑사바이트 출하의 약 90%를 차지함. 현재 체결된 장기공급계약 기준 니어라인 엑사바이트의 대부분이 CY2028까지 배정됐음. 중요한 것은 고객이 계획 지평을 축소하는 것을 보지 못하고 있다는 점임. 전략적 관계가 깊어지면서 많은 고객이 계획 지평을 2029년 이후로 적극적으로 연장하려 하고 있으며, 이는 자신들의 장기 인프라 수요에 대한 확신이 커지고 있음을 반영한다고 봄. 우리는 드라이브 생산 착수 전에 이 고객들로부터 주문을 확보하는 규율을 유지하며, 계약은 제품 구성과 가격 조건을 CY2027 전체에 걸쳐 정의함.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> "고객이 계획 지평을 축소하는 것을 보지 못하고 있다"는 표현은 AI 설비투자 버블 논쟁을 정면으로 겨냥한 것임. 씨게이트는 <b>하이퍼스케일러 설비투자의 실물 수혜자</b>이므로 이 발언은 상당한 정보 가치가 있음.<details class="more"><summary>근거 펼치기</summary>다만 <b>LTA는 물량 약정이지 가격 고정이 아니다</b>(CY2027까지만 가격 확정) — 2028년 물량은 배정됐지만 가격은 열려 있다는 점을 구분해야 함.</details></div>
+
+<div class="comment">
+  <div class="h">KV 캐시 — SK하이닉스와의 공동 백서로 HDD 수요 경로를 제시 :</div>
+  <div>CEO는 클라우드 사업자들이 오랫동안 <b>계층형 스토리지 아키텍처</b>(고성능 메모리·SSD + 대용량 HDD)로 성능과 경제성을 최적화해왔다고 설명한 뒤, <b>"SK하이닉스와의 최근 백서"</b>가 에이전틱 AI 워크로드의 추론에서 계층형 스토리지의 중요성을 보여주며 이것이 <b>하드드라이브 스토리지에 직접적 이익</b>이 된다고 밝혔음. 이 워크로드들은 <b>사용자 상호작용 전반에 걸친 지속적 컨텍스트</b>에 의존하며 <b>KV(Key-Value) 캐시</b>가 그 컨텍스트를 효율적으로 보존·재사용하는 데 쓰임. KV 캐시는 사용자 수가 늘고 상호작용이 길고 정교해질수록 크게 확장됨. 공동 연구 결과, KV 캐시 데이터를 메모리·SSD·하드드라이브 계층에 걸쳐 확장하면 조직이 더 많은 컨텍스트를 보존하고 이미 생성한 데이터의 재연산을 피할 수 있음. 이것이 하드드라이브 스토리지 수요를 늘리고 가장 연산 집약적인 단계에서 GPU 사용량을 줄임. 그 결과 <b>GPU 자원이 추가 수익 창출 워크로드에 활용</b>될 수 있음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이 문단이 이 리포트에서 한국과 가장 직접 연결되는 대목임. 씨게이트가 <b>SK하이닉스와 공동으로 백서를 발간</b>했다는 사실이 CEO 준비발언에 명시됐음.<details class="more"><summary>근거 펼치기</summary>내용상으로도 의미가 크다 — 메모리(SK하이닉스) + SSD + HDD(씨게이트)를 하나의 계층 구조로 묶어 파는 논리이며, 두 회사가 <b>경쟁이 아니라 보완재</b>임을 공동 주장하는 것임. 같은 주 샌디스크가 SK하이닉스와 HBF 표준을 만든 것과 함께, SK하이닉스가 스토리지 계층 전반에서 표준·논리를 주도하는 위치에 서 있음을 보여줌.</details></div>
+
+<div class="comment">
+  <div class="h">피지컬 AI는 "로봇이 아니라 데이터 플레이":</div>
+  <div>CEO는 <b>로보틱스·자율주행 같은 피지컬 AI</b>가 엣지에서의 데이터 생성·보존에 다음 계단식 확장을 가져올 것으로 본다고 밝혔음. 이 응용들은 물리 세계를 이해하고 신뢰성 있게 상호작용하기 위해 수백만 시간의 과거·합성 비디오 콘텐츠로 학습된 월드 모델에 의존함. 종합하면 이런 추세들이 <b>스토리지 수요의 구조적 변화</b>를 강화한다 — 애플리케이션이 클라우드·엔터프라이즈 환경 전반에서 그 어느 때보다 많은 데이터를 생성·보존·재사용하고 있으며, 이것이 현대적 계층 아키텍처 전반에서 대용량 스토리지의 역할을 확장함.</div>
+</div>
+
+<div class="comment">
+  <div class="h">"면적 밀도가 우리의 북극성" — 드라이브 대수는 늘리지 않는다:</div>
+  <div>CEO는 <b>면적 밀도 향상이 North Star</b>라며, 생산하는 모든 디스크에 저장하는 데이터량을 늘리는 것이 장기 엑사바이트 성장을 지원하는 가장 빠르고 자본효율적인 경로이며 동시에 하드드라이브 유닛 출력을 상대적으로 안정적으로 유지한다고 설명했음. 재료과학·정밀제조·첨단 광학·나노스케일 웨이퍼 생산 전반의 전문성이 HAMR과 Mozaic 플랫폼을 개척하게 했음. <b>수직 통합된 레이저 제조 역량</b>으로 지난 분기에 <b>수천만 개의 edge-emitting 레이저</b>를 생산했으며, 이는 Mozaic 플랫폼의 <b>규모·성숙도·공급망 회복탄력성</b>을 보여줌.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> "드라이브 대수를 늘리지 않는다"는 것은 <b>공급 규율</b>이자 동시에 <b>구조적 상한</b>임. 2023년 다운사이클에서 얻은 교훈으로 물량 경쟁을 하지 않겠다는 것이지만, 뒤집으면 <b>수요가 폭증해도 공급을 빠르게 늘릴 수 없다</b>는 뜻임.<details class="more"><summary>근거 펼치기</summary>이것이 가격이 계단식으로 오르는 이유이자, <b>이 사이클이 오래 갈 수 있는 이유</b>이기도 함.</details></div>
+
+<div class="comment">
+  <div class="h">Mozaic 4+ 44TB 램프 중, Mozaic 5+ 는 CY2027 말 인증 출하:</div>
+  <div>FY2026을 <b>HAMR 기반 제품 램프 일정대로</b> 마쳤음. Mozaic 3+ 제품은 모든 주요 클라우드 고객의 생산 환경에서 인증·가동 중임. <b>2세대 Mozaic 4+ 플랫폼</b>은 <b>드라이브당 최대 44TB</b>를 지원하며 <b>2대 글로벌 CSP</b>와 램프를 지속하고 추가 고객 인증이 진행 중임. 다음 램프 마일스톤은 CY2026 종료 시점에 HAMR 엑사바이트의 50%를 Mozaic 4+로 전환하는 것임. 더 앞을 보면 <b>디스크당 5TB+ 플랫폼인 Mozaic 5+</b>가 <b>CY2027 말 인증 출하</b> 일정대로 진행 중임.</div>
+</div>
+
+<div class="comment">
+  <div class="h">CFO — 매출 $3.6B(전년 대비 +48%), 데이터센터 195EB, FCF $11억:</div>
+  <div>Romano CFO는 6월 분기 매출 $36억(전분기 대비 +17%, 전년 대비 +48%)으로 <b>가이던스 상단을 초과</b>했고 매출총이익률·영업이익률·EPS 전 항목에서 기록적 수익성을 달성했다고 밝혔음. Non-GAAP GPM <b>52.7%(전분기 대비 +570bp)</b>, Non-GAAP 영업이익률 <b>44.6%(전분기 대비 +710bp)</b>, Non-GAAP EPS $5.71(전분기 대비 +39%, 전년 대비 +121%)로 <b>가이던스 상단을 큰 폭으로 초과</b>했음. 출하는 총 <b>218EB(전년 대비 +34%)</b>이며 <b>데이터센터가 89%</b>를 차지했음. 데이터센터에 195EB(전분기 대비 +11%, 전년 대비 +43%)를 출하해 매출 $29억(전분기 대비 +17%, 전년 대비 +57%)을 기록했음. <b>엔터프라이즈 OEM 데이터센터 시장</b>에서도 매출·엑사바이트 양쪽에서 <b>강한 두 자릿수 전년 대비 성장</b>을 달성했음. <b>엣지·IoT</b>는 매출의 19%인 $697M(전분기 대비 +14%, 전년 대비 +20%)이며 <b>지속되는 공급 타이트와 NAND 가격 상승</b>이 일부 기여했음.</div>
+</div>
+
+<div class="comment">
+  <div class="h">CFO — 채무 $5.0B → $3.6B → $2.4B, 자사주 매입 확대:</div>
+  <div>6월 분기에 설비투자 <b>$187M</b>을 집행했고 FY2026 전체 설비투자는 <b>매출의 4.7%</b>였음. FY2027 설비투자도 <b>목표 범위 4~6% 내에 충분히 유지</b>될 것으로 예상함. FCF는 <b>$11억(전분기 대비 +17%)</b>으로 확대됐음. 분기 중 <b>약 $283M을 배당·자사주로 환원</b>했음. <b>대차대조표 강화가 FY2026의 핵심 목표</b>였고 계획대로 달성했다 — 현금·현금성 <b>$17억</b>, 미인출 리볼빙 포함 <b>유동성 $30억</b>. <b>총차입금 $36억</b>으로 <b>전년 대비 $14억 감소</b>(6월 분기에만 $300M 상환). <b>순레버리지 비율 0.4배</b>(조정 EBITDA $17억, 전분기 대비 +37%, 전년 대비 +142% 기준). <b>9월 분기에 $12억을 추가 상환</b> 중이며 <b>7월에 이미 $10억 고금리 선순위채를 소각</b>했고 <b>9월에 전환사채 잔액을 상환</b>할 계획임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>순레버리지 0.4배</b>는 이 회사 역사상 가장 건전한 수준임. 2023년 다운사이클에서 차입금 $50억에 EBITDA가 급감해 레버리지 우려가 컸던 것을 감안하면 극적인 반전임.<details class="more"><summary>근거 펼치기</summary>CFO가 Q&amp;A에서 <b>"FY27Q1 말 $24억"</b>을 예고했고 <b>자사주 매입을 전분기보다 늘리고 있다</b>고 밝힌 것은, 디레버리징 국면이 끝나고 주주환원 국면으로 전환하고 있음을 의미함.</details></div>
+
+<div class="comment">
+  <div class="h">CFO — FY27Q1 가이던스: 매출 $4.1B, EPS $7.30, 영업이익률 약 50%:</div>
+  <div><b>BTO 모델의 가시성</b>이 AI 채택 가속에 따른 <b>고용량 니어라인 드라이브 수요 지속</b>에 대한 확신을 강화함. <b>Mozaic 램프와 가격 전략</b>에 힘입어 9월 분기에도 <b>매출과 수익성이 계속 확대</b>될 것으로 봄. <b>9월 분기 매출 $41억 ±$1억</b>을 예상하며 이는 중값 기준 <b>전년 대비 +56% 개선</b>임. Non-GAAP OpEx는 약 <b>$300M</b>, 매출 가이던스 중값 기준 <b>Non-GAAP 영업이익률 약 50%</b>를 예상함. <b>Non-GAAP EPS $7.30 ±$0.20</b>(세율 약 16%, 희석주식수 2.31억 주, 2028년 전환사채 희석 약 200만 주 포함). 마무리로 CFO는 "FY2027 내내 순차적 매출 성장과 마진 확대를 실현할 것"이라고 확언했음.</div>
+</div>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (확보된 전부 · 애널리스트별)</h3>
+<p class="sub">애널리스트 이름 + 소속으로 묶고 Q1/A1 번호. Q는 요지 한 문장, A는 결론 먼저 + 근거·뉘앙스로 재작성(직역 아님). <b>운영자가 1인 1질문을 요청</b>해 대부분 단일 질문임.</p>
+
+<h3 style="margin-top:18px">Aaron Rakers — Wells Fargo</h3>
+<div class="qa">
+  <div class="q">Q1: 가이던스가 <b>매출총이익률 mid-57%</b>를 시사하는 것으로 보이는데 맞나? 그리고 Mozaic 3+ → 4+ 전환에서 <b>테라바이트당 mid-teens % 원가 절감</b>이 지속 가능한가?</div>
+  <div class="a">A1 (Dave Mosley CEO): 제품 전환을 생각하는 방식은 이렇다 — 전환을 하려면 <b>공장을 어느 정도 멈춰야</b> 함. 3TB에서 4TB, 5TB로 제품을 옮길 때 말임. 그 과정에 <b>수율 이슈</b>가 있고, 우리가 계획을 초과 달성하면 <b>생각했던 것보다 나은 원가</b>를 낼 기회가 생김. 그것이 두 번째 질문에 대한 답임.<br>
+  (Gianluca Romano CFO): FY Q4 매출총이익률과 면적 밀도에서 매우 좋은 결과였고 <b>순차적으로 강하게 개선</b>됐으며 <b>또 상향 가이던스</b>를 냈음. 우리 <b>가격 전략은 계속</b>되고 있으며 <b>12~13분기 전에 채택</b>한 전략을 이어가는 것임. 매 분기가 조금씩 다르지만 전략은 같음. <b>믹스가 도움</b>이 되고 있다 — 점점 더 <b>고용량 니어라인 제품</b>으로 이동 중이며 이번 분기에도 <b>니어라인 엑사바이트가 강하게 증가</b>했음. 그리고 Dave가 말한 원가 측면에서 <b>디스크당 3TB에서 4TB로의 믹스 이동</b>이 수익성에 또 한 번의 부스트를 줌.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 애널리스트가 역산한 <b>"mid-57% GPM"</b>을 회사가 <b>부인하지 않았음</b>. 이는 9월 분기 GPM이 52.7% → <b>57%대</b>로 또 4%p 이상 뛴다는 뜻이며, 영업이익률 50% 가이던스와도 들어맞음. 반도체·하드웨어 업계에서 GPM 57%는 극히 이례적임.</div>
+
+<h3>Ben Reitzes — Melius Research</h3>
+<div class="qa">
+  <div class="q">Q1: 하이퍼스케일러의 <b>KV 캐시 HDD 계층 활용</b>이 지금 얼마나 도움이 되나? 그리고 <b>피지컬 AI</b>는 언제부터 엑사바이트에 기여하나?</div>
+  <div class="a">A1 (Mosley CEO): <b>둘 다 매우 초기 단계</b>임. 우리가 KV 캐시를 언급한 이유는 <b>지금 보고 있는 에이전틱 흐름</b> 때문임. 여기서 핵심 단어는 <b>컨텍스트</b>임. 에이전트를 세팅할 때 <b>컨텍스트를 줘야</b> 하는데 때로는 사업 전반이나 문제 집합에 걸친 매우 광범위한 규칙 집합임. 그렇게 하고 나면 매번 그 컨텍스트를 다시 만들고 싶지 않고, 매번 재연산하고 싶지 않음. 그것이 스토리지를 견인하지만 아직 매우 초기임.<br>
+  <b>피지컬 AI</b>에 대해서는 상당히 기대가 큼. 로보틱스 얘기를 많이 듣고 자율주행도 다들 봤음. 사람들은 <b>최종 제품인 로봇에 매우 집중</b>함. 하지만 나는 이것이 <b>훨씬 더 데이터 플레이</b>라고 생각함. 이 로봇들은 센서를 달고 있고 <b>센서 네트워크</b>임. 그들이 학습하려면 데이터가 로컬 클라우드나 더 큰 클라우드로 올라와야 함. 사람들이 나에게 피지컬 AI라고 말하면 나는 데이터, 데이터 처리, 거기서 얻는 학습, 그리고 장기적으로 그 컨텍스트를 유지하려면 얼마나 저장해야 하는지를 훨씬 더 생각함. 특히 피지컬 AI는 <b>대체로 비디오</b>라 매우 <b>비정형 데이터</b>임. 스프레드시트나 체크리스트 같은 완전한 정형 데이터였던 옛날과 다름. 기계들이 학습하는 것은 이 비정형 데이터이고, <b>반복해서 다시 학습</b>하고 싶어할 수 있지만 그것을 메모리 계층으로 다시 올리고 싶지는 않음. 우리에게 훌륭한 기회라고 봄.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> CEO가 <b>"둘 다 매우 초기 단계"</b>라고 솔직히 인정한 것이 중요함. 즉 현재의 폭발적 실적은 KV 캐시나 피지컬 AI 때문이 아니라 전통적 클라우드 데이터 증가 + 가격 때문임. KV 캐시·피지컬 AI는 <b>2027~2030년의 옵션</b>이며, 그것이 회사가 2029년 이후 계획 지평 논의를 강조하는 이유임.</div>
+
+<h3>Erik Woodring — Morgan Stanley</h3>
+<div class="qa">
+  <div class="q">Q1: 오랫동안 엑사바이트당 가격이 mid-to-high single digit % 전년 대비 상승한다고 했는데, 6월 분기는 <b>전년 대비 +10%</b>였고 9월 가이던스는 <b>+20% 이상</b>을 시사함. 이 추세가 지속·가속되지 않을 이유가 있나?</div>
+  <div class="a">A1 (Romano CFO): 맞음. 앞서 말했듯 <b>전략을 바꾸는 것은 아니지만</b>, 확실히 <b>수급 격차가 몇 분기 전보다 조금 더 커졌음</b>. FY Q4에 물량이 조금 더 많았고 FY Q1엔 <b>가용 산출이 조금 더 있을 수 있다</b>고 봄. 물론 우리는 그 증가된 산출을 <b>지금 매우 좋은 가격에 책정</b>하고 있음. 전략 변경이라기보다 <b>매우 좋은 실행</b>이라고 말하겠음. 지금처럼 수요가 특히 강할 때 <b>가격 이익을 조금 더 취함</b>. 물론 매 분기가 다르며 앞으로 몇 분기에 걸쳐 가격이 어떻게 전개될지 볼 것임. Dave와 나 모두 준비발언에서 매우 분명히 했듯 매 분기 매출이 개선되고 매 분기 매출총이익률과 전반적 수익성이 증가하는 것으로 봄. 물론 <b>가격이 이 순차적 개선의 일부</b>임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> CFO가 <b>"수급 격차가 커졌다"</b>고 인정한 것이 이번 콜의 가장 정직한 대목임. 즉 ASP +20%는 전략의 성과가 아니라 사이클의 산물임. 뒤집으면 <b>수급이 완화되면 이 프리미엄은 사라짐</b>.<details class="more"><summary>근거 펼치기</summary>다만 회사는 드라이브 대수를 늘리지 않으므로 공급 측에서 격차를 스스로 메울 유인이 없다는 점이 이 사이클을 길게 만듬.</details></div>
+
+<h3>Asiya Merchant — Citigroup</h3>
+<div class="qa">
+  <div class="q">Q1: 엑사바이트 연평균 성장률을 <b>mid-20%</b>로 재확인했는데 실제로는 훨씬 초과 달성하고 있음. FY2027에 <b>30% 이상</b>이 지속될 수 있나?</div>
+  <div class="a">A1 (Mosley CEO): 앞서 말했듯 <b>박스(드라이브) 개수를 늘리지 않음</b>. 우리는 박스 안의 <b>헤드와 미디어</b>를 늘리고 기술 역량으로 <b>엑사바이트를 뽑아내는 데</b> 정말 열심히 일하고 있음. 궁극적 연평균 성장률이 무엇이냐는 것은 우리가 그것을 얼마나 빨리, 얼마나 성공적으로 할 수 있느냐의 문제임. 우리는 <b>제품 전환</b>을 거치는 중이고, 그렇게 하면 <b>공장에 약간의 비효율</b>이 생김. 장기적으로는 Mozaic 3+ → 4+ → 5+로 가면서 <b>훨씬 훨씬 더 많은 엑사바이트</b>가 나옴. 지금까지 보신 것은 주로 <b>Mozaic 3+로의 전환</b>이었음. 지금 <b>Mozaic 4+를 램프</b> 중이고 <b>Mozaic 5+가 오고 있음</b>. 이를 어떻게 운용하느냐는 <b>최종 고객 수요와 고객 인증 일정</b>에 달려 있음. <b>웨이퍼 착수 시점 기준 3~4분기 앞</b>을 봐야 하므로 가시성이 필요함. 또 <b>수율이 조금 더 좋아지면</b> 여기저기서 엑사바이트를 조금 더 뽑을 수 있고 팀이 그 방면에서 환상적으로 해내고 있음. 이 모든 역학이 향후 몇 년을 예측해야 하는 방식이며 <b>그래서 우리가 mid-20%라고 말하는 것</b>임. 조금 더 잘 실행할 수 있느냐? <b>가능하지만 아직 많은 발명이 필요</b>함.</div>
+</div>
+
+<h3>C.J. Muse — Cantor Fitzgerald</h3>
+<div class="qa">
+  <div class="q">Q1: 가격에 대해 동일 제품 기준(like-for-like) vs 신제품 효과를 구분해줄 수 있나? 그리고 <b>계약 만료·재협상</b>이 9월 가이던스의 20%+ 가격 상승에 어떻게 작용하나?</div>
+  <div class="a">A1 (Mosley CEO): 준비발언에서 말했듯 우리는 <b>최소 향후 1년은 예측 가능하게</b> 하려 함. 그것이 공장에 대해 가진 가시성이고 <b>정확한 구성을 알고 고객과 가격을 결정</b>하는 기간이기 때문임. 여러 고객이 그 기간을 통과하면서 흥미로운 일들이 생김. 첫째 <b>제품 인증</b>이 있음. <b>동일 제품 기준 비교는 좀 어렵다</b> — 우리가 전환기를 통해 <b>제품을 매우 빠르게 이동</b>시키고 있기 때문임. 그것이 우리에게 이롭고 <b>고객에게도 이롭다</b> — 데이터센터를 짓는다면 그 제품들로 <b>더 나은 TCO</b>를 얻음. 그들이 이것을 흡수하는 속도를 늦추거나 높이는 다른 아키텍처적 이유들도 있음. 상당히 복잡함.<br>
+  시간이 지나며 보이는 것은, <b>그 1년 기간에 락인한 것</b>뿐 아니라 <b>우리가 조금 더 잘 실행하는 능력</b>도 있다는 점임. 보통 <b>두세 분기 앞</b>의 이야기이고 당분기 얘기가 아님. 조금 더 잘 실행해서 <b>줄 수 있는 엑사바이트가 더 생기면</b>, 시장이 그 엑사바이트를 얼마나 원하는지 판단하는데 <b>대개 그들은 그 계약 가격보다 더 지불</b>함. 그래서 <b>이런 계단식 상승</b>이 보이는 것임. 따라서 우리도 고객도 <b>지금 보고 있는 수요에 대해 확신</b>한다고 봄. 그들도 우리가 함께 체결했던 계약 가격보다 더 높은 가격에 서명함으로써 매일 투표하고 있음.<br>
+  (Romano CFO): 새로 협상 중인 주문과 <b>새 LTA</b>에 대해서는 <b>추세가 과거와 같음</b>. 강한 수요를 보고 있고 우리 가격 전략을 계속 밀고 나갈 기회가 있음. 매 분기 조금씩 다르다 — 얼마나 많은 계약을 협상하는지, 고객별 물량, 가용한 상승 여력 물량, 가격이 무엇인지에 따라. <b>직선은 아님</b>. 추세는 분명함. <b>3년 넘게 같은 방식으로 수행</b>해왔고 <b>지금이 수급과 가격 면에서 특히 강함</b>. 계속될 것임. 이미 향후 두세 분기에 대해 같은 방향으로 논의하고 있음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> "고객이 계약 가격보다 더 높은 가격에 서명함으로써 매일 투표한다"는 표현이 이 사이클의 성격을 요약함. LTA로 가격을 확정해뒀는데도 <b>초과 물량에는 프리미엄을 지불</b>한다는 것은 <b>공급 부족이 계약 구조를 넘어설 만큼 심각</b>하다는 뜻임.<details class="more"><summary>근거 펼치기</summary>동시에 이는 <b>LTA의 가격 조항이 상방을 제한하지 않는다</b>는 의미이기도 하다 — 샌디스크 NBM의 ceiling 구조와 대비되는 지점임.</details></div>
+
+<h3>Tom O'Malley — Barclays</h3>
+<div class="qa">
+  <div class="q">Q1: 2027년 6월까지 니어라인 엑사바이트의 70%를 HAMR로 한다고 했는데 진행 상황은? 그리고 "추가 툴·기술에 전략적 투자"라는 표현이 눈에 띄었는데 구체적으로 무엇인가?</div>
+  <div class="a">A1 (Mosley CEO): <b>HAMR을 잘 밀고 있고</b> 몇 년 전 예상했던 방식 그대로 반응하고 있음. 시간이 흐르며 <b>PMR을 생각보다 조금 더 강하게 밀었음</b>. 전환기적으로는 대체로 <b>같은 추세</b>이고 모든 것이 잘 가고 있음. 투자에 관해서는, 우리가 투자하는 툴의 대부분이 그 기술 전환을 이끄는 헤드와 미디어에 직접 기여함. 팀이 그 방면에서 실행한 것에 매우 만족한다 — 3TB에서 4TB, 5TB로. 매우 낙관적임. <b>궁극적으로 HAMR이 포트폴리오를 완전히 장악</b>할 것임. 툴에 대해 계속 더 배우고 있고 그것이 면적 밀도 개발의 일부임. 장기적으로는 몇 년 전 생각했던 것보다 면적 밀도에 더 유리하다고 봄.<br>
+  (Romano CFO): HAMR의 엑사바이트 비중은 첫 마일스톤인 6월까지 니어라인 엑사바이트의 40%를 HAMR로 판매하는 것을 <b>방금 달성</b>했음. <b>향후 목표 달성도 순조롭다</b>고 말하겠음. 신규 투자에 대해서는, <b>컴포넌트와 드라이브 유닛 사이에 큰 차이</b>가 있음. 예를 들어 작년을 보면 박스 안의 디스크 수와 헤드 수는 15~20% 증가했는데 <b>유닛은 완전히 flat</b>이었음. 드라이브가 점점 더 니어라인으로, 점점 더 <b>10 디스크·20 헤드</b>에 가까워지는 믹스 상승이 항상 있음. 물론 <b>전년 대비로 강한 이동</b>이 있음. 이는 <b>지난 10년, 22년간</b> 있어온 일임. 드라이브 유닛이 flat이어도 시간이 지나면 <b>헤드와 미디어를 늘려야</b> 하는 것이 정상적인 사업의 일부임.<br>
+  (Mosley CEO 보강): 한 가지 더 — 많은 사람이 여전히 이것을 이해하지 못함. 공장 복잡도를 실제로 견인하는 것은 드라이브 수나 헤드 수, 미디어 수가 아니라 제품 전환임. 이 신제품들, 예컨대 4TB에서 5TB로 가면 툴에서의 시간이 더 길어지고 툴을 통과하는 시간도 늘어남. 때로는 <b>툴을 여러 번 거쳐야</b> 함. 공장 복잡도가 당신이 언급한 투자의 상당 부분을 견인하고 있음.</div>
+</div>
+
+<h3>Mark Newman — Bernstein</h3>
+<div class="qa">
+  <div class="q">Q1: HAMR 출하 비중이 목표대로 가고 있나? Mozaic 4+ 램프로 <b>원가 절감이 가속</b>될 것으로 봐야 하나?</div>
+  <div class="a">A1 (Mosley CEO): <b>말씀하신 모든 지표에서 목표대로</b>임. Mozaic 4+에 대해 말하자면 <b>지난 분기에도 이미 상당히 유의미</b>했고 <b>꽤 잘 램프</b>하고 있음. 우리는 인증 사이클 등 때문에 Mozaic 4+ 램프를 의도적으로 조절(throttle)했음. 다른 고객들이 인증하는 동안 그들은 <b>이전 세대 제품으로도 가득 차</b> 있어서 공급망이 상당히 복잡함. <b>Mozaic 4+는 시장에서 상당히 성공적</b>이며 다음 회계연도 내내 계속 램프할 것임.<br>
+  (Romano CFO): 명확히 하자면, <b>Mozaic 4+ 출하는 3월에 시작</b>했음. 3월 분기 물량은 꽤 낮았지만 <b>6월 분기는 좋은 램프업</b>이었고 <b>재무 성과에 강한 기여자</b>이며 <b>9월 분기엔 더 좋아질 것</b>임. 물론 우리는 이미 다음 단계에 집중하고 있다 — 내년 캘린더에 디스크당 5TB와 50TB 드라이브임.</div>
+</div>
+
+<h3>Wamsi Mohan — Bank of America</h3>
+<div class="qa">
+  <div class="q">Q1: FY2027·FY2028 엑사바이트 중 <b>BTO로 락인된 비중 vs LTA 미적용</b>은? 그리고 9월 가격 상승분 중 <b>초기 HAMR 고객의 우대가격 만료</b> 효과는 얼마나 되나?</div>
+  <div class="a">A1 (Mosley CEO): 두 번째 요점이 맞음. 롤오버가 진행되면서 <b>고객마다 다른 단계</b>에 있고 <b>재협상이 일어난다</b>는 점을 인식하는 것이 중요함. 우리는 <b>FY2027까지는 꽤 예측 가능</b>하며 좋은 가시성을 갖고 있음. 또한 신제품 램프를 계속하면서 <b>수율과 스크랩을 매우 공격적으로 관리</b>해 <b>제품을 조금 더 뽑아내고</b> 있음. 가능한 한도 내에서, <b>엑사바이트 수요가 워낙 강하므로</b> 기회를 보여주는 시장 참여자들에게 그것을 제공함.<br>
+  (Romano CFO): 그 특정 고객과 관련해서는, <b>6월에 우대가격으로 판매된 물량은 미미</b>했음. <b>9월엔 전혀 없을 것</b>임. 약간의 긍정적 영향은 있지만 <b>9월 가격이 6월보다 나은 주된 이유는 아님</b>. 물론 <b>전반적 수요가 더 많고</b> 지금 <b>물량을 조금 더 쫓고 있는 고객들</b>이 있음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이 답변으로 9월 분기 ASP +20%가 일회성 기저효과가 아님이 확인됐음. CFO가 "우대가격 만료가 주된 이유가 아니다"라고 명시적으로 부인했고, 진짜 원인은 <b>수요 초과</b>라고 답했음. 실적의 질을 평가할 때 중요한 확인임.</div>
+
+<h3>Joseph Cardoso — JPMorgan</h3>
+<div class="qa">
+  <div class="q">Q1: "박스 개수를 늘리지 않는다"는 것이 <b>CY2028 니어라인 배정과 2029년 계획</b>까지 포함하는 것인가? 그 먼 연도의 가격 가시성은?</div>
+  <div class="a">A1 (Mosley CEO): 맞음. 많은 투자자가 이 주식에 처음이니 다시 설명하겠음. 지난 다운사이클을 빠져나오며 세운 전략이 드라이브 수를 flat으로 유지하는 것이었고 우리는 여전히 그 길 위에 있음. 다만 드라이브 안에는 <b>헤드와 미디어라는 핵심 컴포넌트</b>가 있고 그것이 <b>소폭 증가</b>함. 그것이 우리 통제 하에 있는 내부 헤드·미디어 팹에 부담을 줌. 우리는 <b>공격적인 전환</b>을 거치고 있음. 큰 이야기는 그것이다 — 3TB에서 4TB, 5TB로 이동하는 공정 콘텐츠와 제조 복잡도임. 경로가 더 복잡해지고 기술 전환이 <b>내부 컴포넌트에 큰 부담</b>을 줌. 우리가 있는 곡선에서, 이것이 세상에 더 많은 엑사바이트를 내놓는 최선의 방법이라고 믿음.</div>
+</div>
+
+<h3>Karl Ackerman — BNP Paribas</h3>
+<div class="qa">
+  <div class="q">Q1: <b>네오클라우드와 파운데이션 모델 기업</b>에 대한 노출은 어떻게 커지고 있나? 전통 하이퍼스케일 vs 네오클라우드 vs 온프렘을 구분해줄 수 있나?</div>
+  <div class="a">A1 (Mosley CEO): 2년 전이었다면 <b>네오클라우드는 대체로 컴퓨트 기반</b>이라고 말했을 것임. 이제 가장 큰 네오클라우드들조차 많은 데이터가 자기들에게 와야 한다는 것을 보기 시작했음. 과거에 그 데이터를 어디서 얻었나? <b>전통적 하이퍼스케일러</b>에서 얻었을 수 있음. 하지만 이제 네오클라우드가 <b>"내 가까이에 인스턴스가 필요하다"</b>고 말하는 곳들이 있음. 참고로 이것이 반드시 하이퍼스케일러와 경쟁적이라고 보지 않음. 사람들이 엑사바이트 한두 개를 곁에 두어야 할 응용별 이유가 매우 많다 — 특히 다양한 유형의 학습 응용에서. 우리는 정확히 말씀하신 그런 대화를 시작하고 있음. 모두가 <b>하이퍼스케일러 아키텍처와 그 효율성</b>을 알고 있고 <b>같은 효율성을 원함</b>. 어떤 경우엔 <b>시스템 수준 논의</b>를 하고 어떤 경우엔 그냥 드라이브 얘기를 함. 그들은 이 장비를 오래 운영할 것이므로 <b>기술 전환의 최첨단에 있고 싶어</b> 함. 때로는 <b>피처셋 때문에 어렵고</b> 다른 이들만큼 견고하지 않을 수 있어 도움이 필요하며 <b>매우 복잡한 인증 공간</b>임.</div>
+</div>
+
+<h3>Amit Daryanani — Evercore</h3>
+<div class="qa">
+  <div class="q">Q1: 2028·2029년 엑사바이트 수요를 <b>면적 밀도 향상만으로 전부 충족</b>할 수 있나? HAMR 확대에 따른 <b>업스트림 특수 부품 공급망</b>은 안전한가? (CFO에게) 매출총이익률 80%는 언제?</div>
+  <div class="a">A1 (Mosley CEO): 공급망 측면에서는, 몇 년 전 우리처럼 <b>많은 것을 겪어온 공급 파트너들</b>과 함께 일하며 <b>모두가 정렬되고 잘 조율되도록</b> 하고 있음. 그것이 공급망의 중요한 부분임. 개별적으로 투자하고 다른 누군가는 투자하지 않아 조율이 안 되면 원가가 잘못된 방향으로 감. 장기 수요에 대한 확신은? <b>매우 확신함</b>. 다만 많은 사람들이 다가오는 새로운 응용들을 이해하려 애쓰며 <b>"그것이 스토리지 계층에 무엇을 의미하나"</b>를 묻고 있음. 이미 시장에 있는 응용들에도 <b>충분한 견인력</b>이 있다고 본다 — <b>AI 이전</b>의 것이든(그것도 거대했다), 앞서 말한 <b>비디오 응용</b>이든, 이제 <b>AI 지원</b>이 된 것이든 스토리지 계층을 더 높이 밀어올리고 있음. 그 새로운 응용들의 <b>예측은 상대적으로 더 어렵음</b>. 낙관론이 많지만, 클라우드 사업자 내부의 기존 데이터스피어 자체가 어차피 상당한 속도로 성장하고 있음. <b>우리의 면적 밀도 전환이 충분하지는 않을 것</b>이라고 생각하지만, 강력하며 사람들이 사업을 잘 계획할 수 있게 해준다고 봄. 그것이 그 시간대에 좋은 대화를 나누는 이유 중 하나임.<br>
+  (Romano CFO): 매출총이익률에 대해서는 — 우리의 증분 매출총이익률이 지난 여러 분기 매우 강했음. 전체 매출총이익률이 <b>순차적으로 매우 잘 개선</b>되고 있음. <b>구체적 목표는 없음</b>. 사업 상황에 따라 계속 개선할 것임. <b>이번 회계연도 남은 기간 매 분기 순차 개선</b>이 있을 것을 이미 알고 있음. 그 다음엔 어디에 있는지 볼 것임.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> CEO가 <b>"면적 밀도 전환이 충분하지는 않을 것"</b>이라고 인정한 것은 <b>매우 중요한 발언</b>임. 즉 2028~29년 수요를 기술만으로 다 못 채운다는 뜻이며, 이는 ①<b>가격이 계속 강할 것</b>이라는 의미이면서 동시에 ②<b>씨게이트가 수요를 다 못 먹는다</b>는 의미임.<details class="more"><summary>근거 펼치기</summary>후자는 경쟁사(웨스턴디지털)와 <b>대체 스토리지 계층(SSD/NAND)</b>에 기회가 남는다는 뜻이기도 함.</details></div>
+
+<h3>Steven Fox — Fox Advisors</h3>
+<div class="qa">
+  <div class="q">Q1: 10년 최고치를 찍은 FCF가 앞으로 더 높은 마진을 낼 동력은 무엇인가? 그리고 <b>목표 채무 수준과 자사주 매입 재개 시점</b>은?</div>
+  <div class="a">A1 (Mosley CEO): <b>자본 모델 내에 머물 것</b>임. 설비투자는 <b>매출의 4~6%</b>가 범위임. 우리가 사는 툴은 <b>현대적 툴</b>이고 <b>플릿의 일부를 갱신</b>하고 있음. 매출의 5% 설비투자로도 플릿을 갱신하며 꽤 잘 하고 있음. 그 모든 것을 <b>면적 밀도로 전환</b>할 것이고 그것이 우리가 정말 흥분하는 지점임. FCF에 대해서는, OpEx 관점에서 많은 OpEx를 추가할 필요를 보지 않음. 팀이 모든 혁신 벡터에서 정말 잘 하고 있다고 느낀다 — 서보메커니컬이든, 기록 팹의 양자 디바이스 벡터든, 이제 레이저든. 팀이 <b>잘 자금 지원되고 잘 하고 있다</b>고 봄. 설비투자를 크게 올리지 않고도 면적 밀도를 계속할 가시성이 있다고 봄. 이 모든 것이 우리가 말한 대로 <b>성장하는 FCF</b>로 전환됨.<br>
+  (Romano CFO): 채무에 대해서는, <b>FY2026을 $36억 채무로 마쳤고</b> 이는 회계연도 초 약 $50억에서 <b>이미 거대한 감소</b>임. 이번 분기에 <b>더 줄일 것</b>이다 — 실제로 <b>7월에 이미 좋은 단계를 밟았고</b> FY Q1을 <b>약 $24억 채무</b>로 마칠 것으로 봄. <b>꽤 높은 금리의 노트가 하나 더</b> 있는데 가까운 미래에, 아마 다음 분기나 그 다음 분기에 처리하고 싶음. 자사주 매입은 이미 전분기보다 더 많이 하고 있음. 이번 분기에 <b>더 높은 수준의 자사주 매입을 집행</b> 중이며 <b>향후 여러 분기 계속</b>할 것임.</div>
+</div>
+
+<h3>Vijay Rakesh — Mizuho</h3>
+<div class="qa">
+  <div class="q">Q1: 에이전틱 AI·KV 캐시가 확산되면서 랙당 GPU·ASIC 대비 니어라인 부착률(attach rate)이 어떻게 변하고 있나? 그리고 마진은 <b>60% 이상</b>까지 갈 수 있나?</div>
+  <div class="a">A1 (Mosley CEO): 부착률 논의를 맡겠음. 세상에 이것을 모델링하려는 사람들이 있고 <b>훌륭한 노력</b>이라고 봄. 다만 결국 <b>응용 공간에 달렸음</b>. 어떤 응용은 <b>훨씬 많은 컨텍스트</b>가 필요하고 어떤 응용은 그만큼 필요 없음. 에이전틱 AI의 응용 채택에 따라 <b>많을 수도 적을 수도</b> 있음. 아직 반영 중이며, <b>2029년·2030년 이후를 모델링</b>하게 되면 고객과 꾸준히 협력해 그 응용들을 주의 깊게 지켜봐야 할 것임. 꽤 기대하고 있으며 이것은 <b>피지컬 AI 논의는 포함하지도 않은</b> 것임. 이건 그냥 <b>엔터프라이즈형 응용</b>에 관한 것임.<br>
+  (Romano CFO): 마진에 대해서는, 지난 분기 <b>거의 53%</b>였고 <b>9월엔 더 높게</b> 가이던스했음. 우리의 증분 매출총이익률은 말씀하신 60%를 훨씬 상회함. 미래를 가이던스하는 것은 아니지만 추세는 물론 <b>점점 더 강한 매출총이익률</b>이며 향후 몇 분기에 무엇을 달성할지 볼 것임. 아시다시피 <b>9월에 이미 그 숫자에서 그리 멀지 않은 것</b>을 가이던스하고 있음.</div>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> CFO가 <b>"증분 매출총이익률이 60%를 훨씬 상회"</b>하고 <b>"9월에 이미 그 숫자에서 멀지 않다"</b>고 답한 것은 <b>사실상 GPM 57~60% 구간을 시사</b>한 것임. Wells Fargo의 "mid-57%" 역산과 들어맞음.</div>
+
+<h3>Ananda Baruah — Loop Capital</h3>
+<div class="qa">
+  <div class="q">Q1: 현재 수요를 견인하는 <b>가장 두드러진 응용</b>은 무엇인가? 피지컬 AI 이전까지 향후 몇 년간 어떻게 전개되나?</div>
+  <div class="a">A1 (Mosley CEO): 내가 생각하는 방식은 이렇다 — <b>작은 텍스트 블록</b>을 다룬다면, 누군가 채운 양식이든 ERP든, 그건 아마 <b>우리가 말하는 대상이 아니다</b>(농담 삼아 '작은'이라 했지만 그것도 테라바이트급일 수 있다). <b>비디오 데이터처럼 대량의 비정형 데이터</b>나 <b>여러 출처의 비정형 데이터</b>, 때로는 <b>센서 데이터</b>를 다루기 시작하면 — 여전히 텍스트일 수 있지만 <b>온갖 다른 출처에서 들어오는</b> 것 — 그런 응용들이 <b>훨씬 많은 처리 능력을 요구</b>하고 <b>그 처리를 반복하고 싶지 않게</b> 만듬. 이것이 <b>엔터프라이즈에서 일어나고 있음</b>. 하이퍼스케일러에서만 일어나는 것이 아님. <b>극단적 엣지에서도</b> 일어나고 있음. 이 추세들은 피지컬 AI 같은 것에 이르기도 전에 우리에게 매우 유리함.</div>
+</div>
+
+<p class="note">발언 수치는 SEC EX-99.1 보도자료와 교차검증했음. 트랜스크립트에 없는 항목(LTA 고객명·금액, SK하이닉스 백서의 정량 결과, 9월 분기 GPM 정확한 가이던스 수치, FY27 연간 매출·EPS 가이던스, 부착률 정량치)은 <b>본문 언급 없음</b>으로 두고 지어내지 않았음. 회사는 <b>1인 1질문 원칙</b>을 운영해 후속 질문이 제한적이었음. 전체 원문은 부록에 한국어화하여 수록.</p>
+</div>
+</section>
+
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">결론 중심(근거는 ④ "🔎 해석"에). <b>종목 실명 시 관계 한 줄 + 출처 링크 필수</b> — 근거 못 대면 거론하지 않았음.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li>SK하이닉스와의 공동 백서 — 이번 콜의 한국 접점 : CEO가 준비발언에서 <b>"SK하이닉스와의 최근 백서"</b>를 직접 인용해, 에이전틱 AI 추론에서 <b>계층형 스토리지(메모리 → SSD → HDD)</b>의 중요성과 그것이 <b>하드드라이브 스토리지에 직접적 이익</b>이 됨을 제시했음. 이는 두 회사가 <b>경쟁이 아니라 보완재</b>임을 공동으로 주장하는 구조이며, 국내 메모리 진영에 <b>KV 캐시라는 새 수요 논리</b>를 제공함.</li>
+<li>SK하이닉스가 스토리지 계층 표준을 주도하는 위치에 섰다: 같은 주 <b>샌디스크와는 HBF 글로벌 표준</b>(OCP 워크스트림·FMS 2026 첫 규격 공개)을, <b>씨게이트와는 KV 캐시 계층형 스토리지 백서</b>를 각각 진행했음. HBM·NAND·HDD를 아우르는 메모리·스토리지 계층 전체의 아키텍처 논의에서 SK하이닉스가 중심에 있다는 점이 이번 배치 리포트들을 관통하는 발견임.</li>
+<li><b>AI 데이터센터 설비투자의 실물 확인</b>: 씨게이트는 <b>하이퍼스케일러 설비투자의 직접 수혜자</b>이며 데이터센터가 엑사바이트 출하의 <b>약 90%</b>다. 그 회사가 <b>LTA로 CY2028까지 물량을 배정</b>받았고 고객이 오히려 <b>2029년 이후로 지평 연장을 요청</b>한다고 밝힌 것은, AI 인프라 투자 지속성에 대한 <b>강한 실물 증거</b>임. 국내 서버·전력·냉각·부품 밸류체인 전반에 우호적 신호임.</li>
+<li>NAND 가격 상승이 씨게이트에는 플러스로 작용했다: CFO가 엣지·IoT 매출(전년 대비 +20%) 증가 요인으로 <b>"공급 타이트와 NAND 가격 상승"</b>을 명시했음. 같은 기간 퀄컴·앰코·AMD가 메모리 가격을 <b>부담</b>으로 지목한 것과 정반대 방향이며, 이는 밸류체인 위치에 따라 메모리 가격의 부호가 뒤집힌다는 사실을 보여줌.</li>
+<li><b>피지컬 AI = 비정형 비디오 데이터</b>: CEO는 로보틱스·자율주행을 <b>"로봇이 아니라 데이터 플레이"</b>로 규정하며 <b>수백만 시간의 비디오로 학습된 월드 모델</b>을 강조했음. 국내 로보틱스·자율주행 밸류체인에 <b>연산·스토리지 인프라 수요</b>라는 관점을 추가해줌. 다만 CEO 본인이 <b>"매우 초기 단계"</b>라고 명시했음.</li>
+<li><b>경계 신호 — 이 실적에도 가격 비중이 크다</b>: CFO가 <b>"수급 격차가 몇 분기 전보다 커졌다"</b>고 인정했고 ASP가 회사 안내(mid-to-high single digit %)를 크게 넘어 <b>전년 대비 +10%, 9월엔 +20% 이상</b>임. 수급이 완화되면 이 프리미엄은 축소됨. 다만 씨게이트는 <b>드라이브 대수를 늘리지 않는 공급 규율</b>을 유지하므로 스스로 격차를 메울 유인이 없음.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목/카테고리</th><th>구분</th><th>강도</th><th class="rel">연결 관계 (납품·고객·경쟁·기술)</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td><b>SK하이닉스</b></td><td><span class="badge b-green">수혜</span></td><td>●●●</td><td class="rel">씨게이트와 KV 캐시·계층형 스토리지 공동 백서를 발간했으며, 씨게이트 CEO가 <b>실적 컨콜 준비발언에서 이를 직접 인용</b>했음. 내용은 KV 캐시를 메모리·SSD·HDD 계층에 걸쳐 확장하면 컨텍스트 보존과 재연산 회피가 가능해 <b>HDD 수요 증가 + GPU 사용량 감소</b>로 이어진다는 것. 메모리(SK하이닉스)와 HDD(씨게이트)를 보완재로 묶는 공동 논리</td><td class="rel"><a href="https://stockanalysis.com/stocks/stx/transcripts/">씨게이트 FY26Q4 컨콜 준비발언 (Dave Mosley CEO)</a> — "Our recent white paper with SK hynix illustrates the importance of tiered storage for inference in agentic AI workloads"</td></tr>
+<tr><td colspan="5" style="text-align:left; background:#f8fafc; font-weight:700; padding:10px">↓ 아래는 씨게이트 자료에 <b>직접 명시되지 않은</b> 밸류체인 추정 — 강도를 낮춰 표기</td></tr>
+<tr><td><b>삼성전자 · SK하이닉스</b> (NAND·SSD)</td><td><span class="badge b-gray">중립~보완</span></td><td>●●</td><td class="rel">씨게이트는 계층형 스토리지에서 SSD와 HDD가 경쟁이 아니라 보완이라는 논리를 반복 제시한다(고성능 메모리·SSD + 대용량 HDD). 또 CFO가 NAND 가격 상승이 자사 엣지·IoT 매출에 기여했다고 밝혀 NAND 업황 강세를 간접 확인해줌. 개별 거래 관계는 자료에 없음 · 밸류체인 추정</td><td class="rel">컨콜 CEO 준비발언(계층형 스토리지) + CFO 엣지·IoT 부문 설명</td></tr>
+<tr><td><b>AI 데이터센터 인프라</b> (카테고리)</td><td><span class="badge b-green">수혜</span></td><td>●●</td><td class="rel">데이터센터가 엑사바이트 출하의 <b>약 90%</b>이며 <b>LTA로 CY2028까지 배정</b>, 고객은 <b>2029년 이후 연장</b>을 요청 중. 이는 하이퍼스케일러 인프라 투자 지속성의 <b>실물 증거</b>로, 국내 서버·전력·냉각·부품 수요에 우호적. <b>개별 국내 벤더의 씨게이트향 납품은 확인 불가</b>하여 카테고리 단위로만 서술하고 <b>종목 실명은 하지 않는다</b></td><td class="rel">컨콜 CEO 준비발언(LTA·계획 지평) + CFO 부문별 실적</td></tr>
+<tr><td><b>로보틱스·자율주행</b> (카테고리)</td><td><span class="badge b-green">수혜</span></td><td>●</td><td class="rel">CEO가 <b>피지컬 AI를 "데이터 플레이"</b>로 규정하며 <b>수백만 시간의 비디오로 학습된 월드 모델</b>과 엣지 데이터 생성·보존의 계단식 확장을 전망. 국내 관련 밸류체인에 인프라 수요 관점을 제공. 다만 CEO 본인이 <b>"매우 초기 단계"</b>라 명시해 간접(●)</td><td class="rel">컨콜 Q&amp;A (Ben Reitzes, Melius 질의에 대한 CEO 답변)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ 씨게이트 공시·컨콜에 직접 등장하는 한국 기업은 SK하이닉스뿐이며, CEO 준비발언에서 공동 백서 파트너로 실명 언급됐음. 그 밖에 언급된 고객·파트너는 익명의 "글로벌 CSP", "하이퍼스케일러", "네오클라우드"이며 개별 사명은 공개되지 않았음. 관계·출처를 댈 수 없는 종목은 이 표에 넣지 않았음.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>카테고리</th><th>전이 엔진</th><th>강도</th><th>방향</th><th class="rel">밸류체인 위치 · 강도 판정 근거</th></tr></thead>
+<tbody>
+<tr><td>계층형 스토리지 (SK하이닉스)</td><td>B. 기술·아키텍처 표준</td><td>●●●</td><td class="up">▲ 우호</td><td class="rel">씨게이트 CEO가 준비발언에서 <b>SK하이닉스와의 공동 백서를 실명 인용</b>. KV 캐시를 메모리·SSD·HDD 계층으로 확장하는 논리는 <b>메모리 수요의 새 채널</b>. 양사 협력이 자료로 확인돼 최고 강도. 다만 <b>매출 기여 시점은 미확정</b>(CEO: "매우 초기 단계"). 시차 = 아키텍처 논의 2~3년 선행</td></tr>
+<tr><td>AI 데이터센터 인프라</td><td>A. 전방 설비투자</td><td>●●</td><td class="up">▲ 우호</td><td class="rel">데이터센터가 엑사바이트의 90%, LTA로 CY2028 배정, 고객이 2029년 연장 요청. 하이퍼스케일러 설비투자 지속성의 실물 증거. 개별 국내 벤더 납품 미확인이라 카테고리 ●●. 시차 = 데이터센터 구축 동행</td></tr>
+<tr><td>NAND·SSD (국내 2사)</td><td>C. 보완재 수요</td><td>●●</td><td class="up">▲ 우호</td><td class="rel">계층형 스토리지에서 SSD와 HDD는 보완 관계. CFO가 NAND 가격 상승이 자사 엣지·IoT 매출에 기여했다고 확인. 개별 거래 관계 없어 ●●. 시차 = 즉시(동행)</td></tr>
+<tr><td>로보틱스·자율주행 인프라</td><td>A. 신규 응용 (선행)</td><td>●</td><td class="up">▲ 우호</td><td class="rel">피지컬 AI가 엣지 데이터 생성·보존을 계단식 확장. 비정형 비디오 데이터 중심. CEO가 "매우 초기 단계"라 명시해 간접(●). 시차 = 2028년 이후</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">엔진: A. 전방 설비투자·물량(넓고 얕게) / B. 기술·아키텍처 표준(좁고 깊게) / C. 보완재·가격 사이클. 시차: 표준·아키텍처=수년 선행 / 데이터센터 인프라=구축 동행.</p>
+<div class="note"><b>다음 분기 체크포인트</b>: ① <b>9월 분기 GPM이 57%대에 실제로 도달</b>하는지(애널리스트 역산과 CFO 시사가 일치했다) ② <b>ASP 전년 대비 +20%가 유지</b>되는지 — 이것이 사이클 강도의 온도계다 ③ CY2026 말 Mozaic 4+ 50% 마일스톤 달성 여부 ④ SK하이닉스와의 KV 캐시 협력이 구체적 제품·수요로 이어지는지 — 현재는 백서 단계다</div>
+</div>
+</section>
+
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">차기 분기 + 연간 전부. 직전·가이던스 대비 방향(상향/유지/하향). 보도자료 출처와 컨콜 출처를 구분 표기.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="94.46153846153845" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/09</text><rect x="74.52923076923076" y="230.08533333333332" width="17.932307692307692" height="65.91466666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="83.49538461538461" y="225.08533333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,454</text><text x="155.3846153846154" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23/12</text><rect x="135.4523076923077" y="225.50666666666666" width="17.932307692307692" height="70.49333333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="144.41846153846154" y="220.50666666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,555</text><text x="216.3076923076923" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/03</text><rect x="196.3753846153846" y="220.97333333333336" width="17.932307692307692" height="75.02666666666664" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="205.34153846153845" y="215.97333333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,655</text><text x="277.2307692307692" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/06</text><rect x="257.29846153846154" y="210.45600000000002" width="17.932307692307692" height="85.54399999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="266.2646153846154" y="205.45600000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,887</text><text x="338.15384615384613" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/09</text><rect x="318.22153846153844" y="197.71733333333333" width="17.932307692307692" height="98.28266666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="327.1876923076923" y="192.71733333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,168</text><text x="399.07692307692304" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24/12</text><rect x="379.14461538461535" y="190.6" width="17.932307692307692" height="105.4" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="388.1107692307692" y="185.6" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,325</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/03</text><rect x="440.0676923076923" y="198.07999999999998" width="17.932307692307692" height="97.92000000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="449.0338461538462" y="193.07999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,160</text><text x="520.9230769230769" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/06</text><rect x="500.9907692307692" y="185.20533333333333" width="17.932307692307692" height="110.79466666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="509.9569230769231" y="180.20533333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,444</text><text x="581.8461538461538" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25/10</text><rect x="561.9138461538461" y="176.81866666666667" width="17.932307692307692" height="119.18133333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="570.8799999999999" y="171.81866666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,629</text><text x="642.7692307692307" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/01</text><rect x="622.836923076923" y="167.93333333333334" width="17.932307692307692" height="128.06666666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="631.8030769230768" y="162.93333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,825</text><text x="703.6923076923076" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/04</text><rect x="683.7599999999999" y="154.92266666666666" width="17.932307692307692" height="141.07733333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="692.7261538461537" y="149.92266666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,112</text><text x="764.6153846153845" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/07</text><rect x="744.6830769230768" y="131.48533333333333" width="17.932307692307692" height="164.51466666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="753.6492307692306" y="126.48533333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,629</text><text x="825.5384615384615" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26/10(E)</text><rect x="827.5384615384615" y="110.13333333333333" width="17.932307692307692" height="185.86666666666667" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="836.5046153846154" y="105.13333333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,100</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="94.46153846153845,249.53333333333333 155.3846153846154,190.464 216.3076923076923,179.584 277.2307692307692,151.84 338.15384615384613,146.71733333333336 399.07692307692304,137.69599999999997 460,136.47200000000004 520.9230769230769,126.45333333333335 581.8461538461538,117.20533333333333 642.7692307692307,107.2773333333333 703.6923076923076,85.19999999999999 764.6153846153845,58.906666666666695" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="94.46153846153845" cy="249.53333333333333" r="3.5" fill="#fbbf24"></circle><circle cx="155.3846153846154" cy="190.464" r="3.5" fill="#fbbf24"></circle><circle cx="216.3076923076923" cy="179.584" r="3.5" fill="#fbbf24"></circle><circle cx="277.2307692307692" cy="151.84" r="3.5" fill="#fbbf24"></circle><circle cx="338.15384615384613" cy="146.71733333333336" r="3.5" fill="#fbbf24"></circle><circle cx="399.07692307692304" cy="137.69599999999997" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="136.47200000000004" r="3.5" fill="#fbbf24"></circle><circle cx="520.9230769230769" cy="126.45333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="581.8461538461538" cy="117.20533333333333" r="3.5" fill="#fbbf24"></circle><circle cx="642.7692307692307" cy="107.2773333333333" r="3.5" fill="#fbbf24"></circle><circle cx="703.6923076923076" cy="85.19999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="764.6153846153845" cy="58.906666666666695" r="3.5" fill="#fbbf24"></circle></svg></div>
+<div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>실적 매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>가이던스 중값</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>GPM</label></div>
+<p class="cap">최근 12분기 실적 매출(파랑) + FY27Q1 가이던스 중값 $4,100M(초록). 가이던스 중값이 전년 동기($2,629M) 대비 +56%이며 이번 분기 대비로도 <b>+13%</b>다. 우축 GPM 곡선이 <b>13개 분기 연속 우상향</b>한 뒤 가이던스 구간에서도 계속 올라가는 것이 이 회사의 현 국면을 요약함.</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>이번 발표 (FY27Q1)</th><th>비교 기준</th><th>방향</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>차기 분기 매출</td><td>$4.1B ± $100M</td><td>이번 분기 $3,629M</td><td><span class="up">▲ 전분기 대비 +13.0%</span></td><td class="rel">전년 동기 $2,629M 대비 <b>전년 대비 +56%</b>. 사상 최대 분기 매출 구간</td></tr>
+<tr class="hl"><td>차기 분기 Non-GAAP EPS</td><td>$7.30 ± $0.20</td><td>이번 분기 $5.71</td><td><span class="up">▲ 전분기 대비 +27.8%</span></td><td class="rel">세율 약 16%, 희석주식수 2.31억 주(2028년 전환사채 희석 약 200만 주 포함)</td></tr>
+<tr class="hl"><td>차기 분기 Non-GAAP 영업이익률</td><td>약 50%</td><td>이번 분기 44.6%</td><td><span class="up">▲ +5.4%p</span></td><td class="rel">매출 가이던스 중값 기준. 영업이익률 50%는 하드웨어 기업으로 극히 이례적</td></tr>
+<tr><td>차기 분기 Non-GAAP OpEx</td><td>약 $300M</td><td>이번 분기 $293M</td><td>≈ 유지</td><td class="rel">매출 대비로는 <b>8.0% → 7.3%</b>로 하락 — 영업 레버리지 지속</td></tr>
+<tr><td>차기 분기 기타손익</td><td>약 -$45M</td><td>이번 분기 -$58M</td><td><span class="up">▲ 개선</span></td><td class="rel">채무 축소에 따른 이자비용 감소</td></tr>
+<tr><td>[참고] 차기 분기 GPM</td><td>애널리스트 역산 <b>mid-57%</b><br>(회사 부인 없음)</td><td>이번 분기 52.7%</td><td><span class="up">▲ 약 +4.8%p</span></td><td class="rel">회사가 GPM을 직접 가이던스하지 않았으나, Wells Fargo의 역산에 CFO가 부인하지 않고 "증분 GPM은 60%를 훨씬 상회, 9월에 이미 그 숫자에서 멀지 않다"고 답</td></tr>
+<tr><td colspan="5" style="text-align:left; background:#f8fafc; font-weight:700; padding:10px">↓ 아래는 <b>컨콜 구두 제시</b>(보도자료 미포함) — 정식 가이던스 아님</td></tr>
+<tr class="hl"><td>FY2027 매출 성장률</td><td><b>FY2026(+34%)을 상회</b></td><td>FY26 +34%</td><td><span class="up">▲ 상향</span></td><td class="rel">CEO 직접 발언. 단순 연환산 시 <b>$164억 이상</b>을 시사</td></tr>
+<tr><td>FY2027 순차 개선</td><td><b>매 분기</b> 매출·마진·현금창출 증가</td><td>—</td><td><span class="up">▲</span></td><td class="rel">CEO·CFO 모두 준비발언에서 확언</td></tr>
+<tr><td>니어라인 엑사바이트 성장</td><td><b>mid-20%대</b> (향후 수년)</td><td>기존 목표 유지</td><td>유지</td><td class="rel">실제 실행은 이를 초과 중(FY26 +34%). CEO: "조금 더 잘할 수 있지만 아직 많은 발명이 필요"</td></tr>
+<tr><td>HAMR 비중 마일스톤</td><td>CY2026 말 HAMR 엑사바이트의 50%를 Mozaic 4+로</td><td>첫 목표(FY26 말 40%) 달성</td><td>유지</td><td class="rel">CFO: "향후 목표 달성도 순조롭다"</td></tr>
+<tr><td>Mozaic 5+ 일정</td><td><b>CY2027 말 인증 출하</b> (50TB 드라이브)</td><td>기존 일정 유지</td><td>유지</td><td class="rel">디스크당 5TB+ 플랫폼</td></tr>
+<tr><td>FY2027 설비투자</td><td>매출 대비 <b>4~6% 범위 내</b></td><td>FY26 실적 4.7%</td><td>유지</td><td class="rel">CEO: "설비투자를 크게 올리지 않고도 면적 밀도를 계속할 가시성이 있다"</td></tr>
+<tr class="hl"><td>차입금</td><td>FY27Q1 말 <b>약 $2.4B</b></td><td>FY26 말 $3.6B</td><td><span class="up">▼ $1.2B 감소</span></td><td class="rel">7월에 $1B 고금리 선순위채 소각 완료, 9월에 전환사채 잔액 상환 예정. 고금리 노트 1건 추가 처리 검토</td></tr>
+<tr class="hl"><td>자사주 매입</td><td><b>전분기보다 확대 집행 중</b></td><td>FY26 배당+자사주 $810M</td><td><span class="up">▲ 상향</span></td><td class="rel">CFO: "이번 분기 더 높은 수준을 집행 중이며 향후 여러 분기 계속". 분기 배당 <b>주당 $0.74</b> 선언(10/7 지급)</td></tr>
+<tr><td>LTA 배정 범위</td><td>니어라인 엑사바이트 대부분이 <b>CY2028까지</b></td><td>—</td><td><span class="up">▲</span></td><td class="rel">고객은 <b>2029년 이후 연장</b>을 요청 중. 가격은 <b>CY2027까지만 확정</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>가이던스 방향 판정 · 전면 상향 근거</h3>
+<ul class="blt" style="font-size:13.5px">
+<li>씨게이트는 연간 가이던스를 제시하지 않는 분기 가이던스 기업임. 따라서 <b>직전 분기 실적 대비</b>와 <b>컨콜 구두 안내</b>로 판정했음.</li>
+<li><b>실적은 매출·EPS 양쪽 가이던스 초과</b>: CEO가 "매출과 Non-GAAP EPS 양쪽에서 기대를 상회"했다고 명시했고, CFO는 EPS가 "가이던스 상단을 큰 폭으로(by a wide margin) 초과"했다고 표현했음.</li>
+<li><b>차기 분기는 전 항목 상향</b>: 매출 <b>전분기 대비 +13% / 전년 대비 +56%</b>, EPS <b>전분기 대비 +27.8%</b>, 영업이익률 <b>44.6% → 약 50%</b>. 하나도 후퇴하는 항목이 없음.</li>
+<li><b>연간 구두 가이던스도 명시적 상향</b>: CEO가 "FY2027 매출 성장률이 FY2026(+34%) 성과를 상회할 것"이라고 직접 밝혔음. 지시서 규칙상 <b>"숫자를 올렸다"</b>에 해당하는 명확한 상향임.</li>
+<li><b>주주환원도 상향</b>: 자사주 매입을 <b>전분기보다 늘려 집행 중</b>이며 향후 여러 분기 지속. 배당은 주당 <b>$0.74</b> 유지. 동시에 차입금을 <b>$3.6B → $2.4B</b>로 추가 축소함.</li>
+<li><b>일회성 요인 분리 </b>: 이번 분기 실적에 관세 환급 등 <b>영업 관련 일회성 이익은 확인되지 않았음</b>. 다만 <b>연간</b> GAAP-Non-GAAP 격차 $1.68의 원인은 <b>법적 합의금 $105M</b>과 <b>채무 거래 순손실 $151M</b>이며 둘 다 <b>일회성 비용</b>(이익이 아님)임. 또한 <b>초기 HAMR 고객의 우대가격 만료</b>가 9월 가격 상승에 기여하나, CFO가 <b>"주된 이유가 아니다"</b>라고 명시적으로 부인했고 6월 분기 우대가격 물량도 <b>"미미(minimal)"</b>했다고 밝혔음.</li>
+<li><b>단, 성장의 성격을 구분할 것</b>: CFO가 <b>"수급 격차가 몇 분기 전보다 커졌다"</b>고 인정했고 ASP가 회사 안내(mid-to-high single digit %)를 넘어 <b>전년 대비 +10%, 9월엔 +20% 이상</b>임. 즉 물량(엑사바이트 +34%)과 가격(+10~20%)이 함께 실적을 만들었으며, 가격 부분은 <b>사이클 요인</b>임.</li>
+<li><b>최종 판정</b>: <b>전면 상향</b>(분기 매출·EPS·마진 + 연간 성장률 + 주주환원). 그럼에도 주가는 <b>-4.71%</b> 하락했음.</li>
+</ul>
+
+<h3>주가 반응 · 압도적 실적에도 -4.71%</h3>
+<ul class="blt" style="font-size:13.5px">
+<li>2026-08-07 종가 <b>$812.74</b>(<span class="down">-4.71%</span>), 시간외 $814.00(+0.16%). 실적 발표(7/29) 이후 <b>약 1주일 뒤</b>의 주가임.</li>
+<li><b>실적 자체에는 부정적 요소가 없다</b> — 매출·EPS 가이던스 초과, 13개 분기 연속 GPM 개선, FCF 10년 최고, 가이던스 전면 상향, LTA CY2028까지 확보. 컨콜에서 애널리스트 <b>11명 전원이 "축하한다(congrats)"</b>로 질문을 시작했음.</li>
+<li>따라서 이 하락은 <b>실적 이벤트가 아니라 밸류에이션·차익실현 국면</b>으로 읽어야 함. 주가가 <b>$800대</b>까지 급등한 상태였고, 8월 초는 반도체·AI 관련주 전반이 조정을 겪은 시기다(같은 날 AMD -7~8%, 샌디스크 -3.66%).</li>
+<li><b>확인 불가</b>: 씨게이트 주가 하락의 구체적 원인을 다룬 애널리스트 코멘트나 언론 기사를 확보하지 못했다(웹 검색 백엔드 불능). 위 해석은 <b>실적 내용과 시장 상황에 근거한 추론</b>이며 확정된 사실이 아님을 명시함.</li>
+</ul>
+
+<ul class="blt">
+<li><b>주주환원</b>(보도자료·컨콜): 분기 배당 <b>주당 $0.74</b> 선언(2026-10-07 지급, 09-24 기준일). FY26에 배당·자사주로 <b>$810M</b> 환원. 자사주 매입을 <b>전분기보다 확대 집행 중</b>이며 향후 여러 분기 지속 예정.</li>
+<li><b>재무구조</b>(보도자료·컨콜): 현금·현금성 <b>$1,704M</b>(전년 $891M), 미인출 리볼빙 포함 <b>유동성 $30억</b>. 총차입금 <b>$3.6B</b>(전년 $5.0B). <b>순레버리지 0.4배</b>. 총자산 $9,972M, 자기자본이 -$453M 결손에서 +$2,167M으로 전환됐음.</li>
+<li><b>기술 마일스톤</b>(컨콜): HAMR 니어라인 엑사바이트 <b>40% 달성</b>(첫 목표) · Mozaic 3+ 전 주요 클라우드 고객 양산 · Mozaic 4+ <b>44TB</b> 2대 CSP 램프 중 · Mozaic 5+ <b>CY2027 말 인증 출하</b> 예정 · 수직 통합 레이저 <b>수천만 개</b> 생산.</li>
+</ul>
+
+<div class="judge">
+<b>💡 핵심 판단</b>
+<ul>
+<li><b>가이던스 순효과 = 전면 상향</b>. 분기 매출 전년 대비 +56%, EPS 전분기 대비 +28%, <b>영업이익률 약 50%</b>에 <b>FY27 성장률이 FY26(+34%)을 넘는다</b>는 CEO 발언까지 더해졌음.</li>
+<li>실적의 질도 좋다 — <b>물량(엑사바이트 +34%)과 가격이 함께</b> 기여했고, <b>LTA로 CY2028까지 물량이 배정</b>돼 있으며 <b>BTO로 생산 전 주문을 확보</b>함. <b>재고 리스크가 구조적으로 낮은</b> 모델임.</li>
+<li>다만 <b>ASP +20%는 사이클의 산물</b>임을 CFO가 인정했고, CEO는 "면적 밀도 전환만으로 2028~29 수요를 다 채우지 못할 것"이라고 밝혔음. 공급 제약이 가격을 지지하는 동시에 <b>성장의 상한</b>이기도 함.</li>
+</ul>
+</div>
+</div>
+
+<h3>다음 분기 점검 항목</h3><div class="card">
+<h2>✅ 투자 관점 체크포인트</h2>
+<p class="sub">각 항목 = <b>논점 라벨: 판단 + 근거 수치</b>. 마지막 항목은 한국 밸류체인 함의로 닫음.</p>
+<ul class="blt" style="font-size:14px">
+<li><b>13개 분기 연속 GPM 개선이라는 사실 자체</b>: Non-GAAP GPM이 <b>52.7%</b>(전분기 대비 +570bp, 전년 대비 +14.8%p)로 <b>13개 분기 연속</b> 올라갔음. 2023년 9월 분기 <b>10.25%</b>에서 시작한 회복이며, 같은 기간 영업이익률은 <b>-8.87% → +42.96%</b>로 부호가 뒤집혔음. HDD의 고정비 레버리지가 만든 곡선임.</li>
+<li>물량과 가격이 함께 기여했다 — 그러나 가격 부분은 사이클: 엑사바이트 출하 <b>전년 대비 +34%</b>(데이터센터 <b>+43%</b>)로 물량이 실제로 늘었음. 동시에 ASP가 회사 안내(mid-to-high single digit %)를 넘어 <b>전년 대비 +10%</b>였고 9월엔 <b>+20% 이상</b>을 시사함. CFO는 이를 <b>"전략 변경이 아니라 수급 격차가 커진 것"</b>이라고 인정했음.</li>
+<li><b>가시성이 이례적으로 길다</b>: <b>BTO로 생산 착수 전 주문 확보</b>, <b>CY2027 전체의 제품 구성·가격 계약 확정</b>, LTA로 니어라인 엑사바이트 대부분이 CY2028까지 배정. 게다가 고객들이 먼저 <b>2029년 이후로 지평 연장</b>을 요청하고 있음. 재고 리스크가 구조적으로 낮은 모델임.</li>
+<li>드라이브 대수를 늘리지 않는 전략 — 규율이자 상한: 지난해 유닛은 flat인데 디스크·헤드는 15~20% 증가했음. 이는 2023년 다운사이클의 교훈이지만, 뒤집으면 수요가 폭증해도 <b>공급을 빠르게 늘릴 수 없음</b>. CEO는 "면적 밀도 전환이 2028~29 수요를 충족하기에 충분하지는 않을 것"이라고 직접 인정했음.</li>
+<li><b>재무구조가 완전히 달라졌다</b>: 차입금 <b>$5.0B → $3.6B</b>(FY27Q1엔 <b>$2.4B</b> 예정), <b>순레버리지 0.4배</b>, 자기자본이 <b>-$453M 결손 → +$2,167M</b>으로 전환. FCF는 분기 <b>$1,118M</b>(마진 31%, 10년 최고), 연간 <b>$3,105M</b> 사상 최대. <b>디레버리징에서 주주환원 국면으로 전환</b>이 시작됐음.</li>
+<li><b>실적이 압도적인데 주가는 -4.71%</b>: 애널리스트 11명 전원이 "축하한다"로 시작한 콜이었고 실적·가이던스에 부정적 요소가 없음. 따라서 <b>밸류에이션·차익실현 국면</b>으로 읽는 것이 합리적이다(같은 시기 AMD -7~8%, 샌디스크 -3.66%). 단 <b>구체적 원인을 다룬 자료는 확보하지 못했음</b>.</li>
+<li>한국 밸류체인 — SK하이닉스와의 공동 백서가 핵심: CEO가 준비발언에서 <b>"SK하이닉스와의 최근 백서"</b>를 직접 인용해, KV 캐시를 메모리·SSD·HDD 계층에 걸쳐 확장하면 컨텍스트 보존과 재연산 회피가 가능해 <b>HDD 수요가 늘고 GPU 사용량이 준다</b>는 논리를 제시했음. 이는 메모리와 HDD를 <b>보완재로 묶는 공동 주장</b>임. 같은 주 샌디스크와의 HBF 표준화까지 더하면, SK하이닉스가 HBM·NAND·HDD를 아우르는 스토리지 계층 아키텍처 논의의 중심에 서 있음이 확인됨. 또 CFO가 NAND 가격 상승이 자사 엣지·IoT 매출에 기여했다고 밝힌 것은, 퀄컴·앰코·AMD가 같은 요인을 <b>부담</b>으로 지목한 것과 정반대로 밸류체인 위치에 따라 메모리 가격의 부호가 뒤집힌다는 점을 보여줌.</li>
+</ul>
+</div>
+</section>
+
+
+
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li>1차 — SEC 8-K Item 2.02 / EX-99.1 (2026-07-29): <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001137789&type=8-K&dateb=&owner=include&count=40">SEC EDGAR — Seagate Technology Holdings plc (CIK 0001137789)</a> · 실적 보도자료 전문 <code>stxq42026pressreleasefinan.htm</code> (분기·연간 매출·마진·EPS·현금흐름·재무상태표·FY27Q1 가이던스·배당 선언 전부)</li>
+<li><b>컨콜 트랜스크립트</b>: <a href="https://stockanalysis.com/stocks/stx/transcripts/">Q4 2026 Earnings Call (2026-07-28) — Quartr 제공, stockanalysis.com 게재</a>. 준비발언·Q&amp;A 전문 확보(애널리스트 11인)</li>
+<li><b>5년 재무 히스토리</b>: <a href="https://stockanalysis.com/stocks/stx/financials/">연간(GAAP)</a> · <a href="https://stockanalysis.com/stocks/stx/financials/?p=quarterly">분기(GAAP)</a> — 2차 자료</li>
+<li><b>주가</b>: <a href="https://stockanalysis.com/stocks/stx/">stockanalysis.com</a> 2026-08-07 종가 $812.74 (-4.71%), 시간외 $814.00</li>
+<li><b>한국 밸류체인 — 1차 출처</b>: 씨게이트 FY26Q4 컨콜 <b>CEO 준비발언</b> — <i>"Our recent white paper with SK hynix illustrates the importance of tiered storage for inference in agentic AI workloads, which show a direct benefit to hard drive storage."</i> (SK하이닉스 실명 언급)</li>
+<li><b>제약 — 확인 불가 항목</b>:
+  <ul>
+  <li><b>EPS·매출 컨센서스</b>: 공개 컨센서스 집계를 <b>확보하지 못했음</b>. 억지 생성하지 않고 <b>회사 가이던스 대비</b>로 판정했다(CEO·CFO 모두 "가이던스 상단 초과"를 명시).</li>
+  <li><b>9월 분기 GPM 정식 가이던스</b>: 회사가 GPM을 직접 가이던스하지 않았음. 본문의 "mid-57%"는 <b>Wells Fargo 애널리스트의 역산</b>이며 회사가 부인하지 않았을 뿐 확정치가 아님.</li>
+  <li><b>LTA 고객명·금액·수주잔고</b>: 미공개. 회사는 <b>수주잔고를 금액으로 공시하지 않으므로</b> RPO·book-to-bill 산출이 불가함. "글로벌 CSP", "하이퍼스케일러"로만 표현.</li>
+  <li><b>SK하이닉스 공동 백서의 정량 결과</b>: 컨콜에서 정성적으로만 설명됐음. <b>백서 원문·발간일·정량 수치를 확보하지 못했다</b>(웹 검색 백엔드 불능).</li>
+  <li><b>FY2027 연간 매출·EPS 가이던스</b>: 미제시(구두 성장률 방향만).</li>
+  <li><b>주가 -4.71%의 구체적 원인</b>: 이를 다룬 <b>애널리스트 코멘트·언론 기사를 확보하지 못했음</b>. 본문의 "밸류에이션·차익실현" 해석은 <b>추론</b>이며 확정 사실이 아님.</li>
+  <li><b>KV 캐시·피지컬 AI의 정량 기여</b>: CEO가 <b>"둘 다 매우 초기 단계"</b>라고 명시했고 부착률 정량화 질문에도 답하지 않았음.</li>
+  <li><b>실적 관련 영상(CEO 인터뷰 등)</b>: 웹 검색 백엔드(Firecrawl)가 결제 오류(402 insufficient_funds)로 전량 불능이어서 <b>영상 소스 확보 실패</b>. SEC EDGAR·stockanalysis 직접 페치로 대체했음.</li>
+  </ul>
+</li>
+</ul>
+<p class="note">모든 실적 수치는 SEC 원문(EX-99.1)에서 직접 추출했고 증감률·마진은 자체 계산·검산했음.</p>
+</details>
+</div>
+</section>
+
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 컨콜 트랜스크립트 전문 (한국어화 + 🔎 의견)</h2>
+<p class="sub">영어 원문을 한국어 증권가 어투로 다시 쓴 것이며 직역이 아님. 중요한 대목마다 🔎 라벨로 <b>우리 의견</b>을 붙여 사실(경영진 발언)과 시각을 구분했음.</p>
+
+<details class="src" open>
+<summary>A. 준비발언 전문 — Dave Mosley (Chair &amp; CEO)</summary>
+<div style="margin-top:12px; font-size:13.5px">
+<p><b>[개요]</b> 씨게이트는 <b>뛰어난 FY2026을 매우 강하게 마무리</b>했다. 6월 분기 실적은 매출과 Non-GAAP EPS 양쪽에서 우리 기대를 상회했다. Non-GAAP 매출총이익률을 13개 분기 연속 확대했다. 그 성과가 <b>FCF 마진 31%</b>로 이어져 총 <b>$11억을 초과</b>했으며 이는 <b>10년 넘는 기간 중 가장 강한 분기</b>다. 인상적인 FY2026 재무 성과는 지난 분기에 제시한 <b>세 가지 구조적 성장 기둥</b>이 뒷받침했다 — 지속가능한 시장 수요, 차별화된 기술 로드맵, 절제된 운영 실행.</p>
+
+<p><b>[기둥 1 — 지속가능한 시장 수요]</b> 실적이 보여주듯 <b>대용량 스토리지 수요는 강하고 성장 중</b>이다. 우리는 <b>연간 매출 성장 34%</b>를 달성했으며 이는 <b>클라우드 고객의 데이터 스토리지 솔루션 수요</b>가 주도했고 <b>AI 강화 애플리케이션 채택이 이를 증폭</b>했다. 우리의 탄력과 <b>개선된 수요 가시성</b>을 감안할 때 FY2027 매출 성장률이 FY2026 성과를 상회할 것으로 예상한다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>이 문장이 이번 콜의 최강 가이던스</b>임. FY26이 +34%였으니 FY27이 그보다 높다면 <b>매출 $164억 이상</b>임. FY27Q1 가이던스 $4.1B를 4분기로 단순 연환산하면 정확히 $164억이고, 회사가 "매 분기 순차 성장"을 약속했으므로 <b>실제로는 그 위</b>임.<details class="more"><summary>근거 펼치기</summary>HDD 산업 역사상 유례없는 성장 궤도이며, 이 회사가 더 이상 사이클 종속 기업이 아닐 수 있다는 주장의 근거임.</details></div>
+
+<p><b>[기둥 2 — 차별화된 기술 로드맵]</b> 우리는 <b>HAMR 기반 Mozaic 플랫폼</b>에 닻을 내린 차별화된 기술 로드맵을 실행하고 있다. HAMR은 면적 밀도를 높여 각 디스크에 더 많은 데이터를 저장하게 한다. 그 결과 우리는 고도로 자본효율적인 방식으로 엑사바이트 출하를 확대해 증가하는 수요를 충족하고 <b>드라이브당 더 많은 가치를 포착</b>할 수 있다. 회계연도를 마치며 HAMR 기반 제품이 니어라인 엑사바이트 출하 런레이트의 약 40%를 차지했고, 우리는 <b>mid-20% 엑사바이트 성장 목표</b>를 뒷받침하면서 수익성과 자본효율을 더욱 높이기 위해 HAMR 역량에 계속 투자한다.</p>
+
+<p>[기둥 3 — 수익성 있는 성장 · LTA 가시성] 세 번째 기둥은 수요 강세와 기술 진보를 수익성 있는 성장으로 전환하는 데 중심을 둔다. FY2026에 우리는 <b>Non-GAAP 매출총이익률을 10%p 확대</b>했고, <b>Non-GAAP EPS를 90% 이상 성장</b>시켰으며, <b>기록적인 FCF $31억</b>을 창출했다. FY2027을 내다보면 <b>연중 순차적으로 마진과 현금창출 성장</b>을 실현할 것으로 예상한다. 우리의 확신은 강화되는 수요 환경 속에서 데이터센터 고객 약정의 규모·품질·기간에 뒷받침된다. 데이터센터 수요가 이제 우리 엑사바이트 출하의 약 90%를 차지한다. 오늘 체결된 장기공급계약에 기반해 니어라인 엑사바이트의 대부분이 이제 CY2028까지 배정됐다. 중요한 것은 고객이 계획 지평을 축소하는 것을 우리가 보지 못하고 있다는 점이다. 전략적 관계가 깊어지면서 많은 고객이 계획 지평을 2029년 이후로 적극적으로 연장하려 하고 있으며, 우리는 이것이 그들 자신의 장기 인프라 수요에 대한 커지는 확신을 반영한다고 믿는다. 이런 engagement는 <b>수요 지속성에 대한 우리 관점을 강화</b>하는 동시에 고객에게 <b>더 큰 공급 보장</b>과 핵심 기술 전환 지원을 제공한다. 우리는 드라이브 생산 착수 전에 이 고객들로부터 주문을 확보하는 규율을 유지하며, 계약은 제품 구성과 가격 조건을 CY2027 전체에 걸쳐 정의한다. 우리는 <b>가치 기반 가격 전략</b>을 계속 실행하며 더 강한 수요 환경과 장기적·지속가능한 수익 성장 목표 사이에서 균형을 잡고 있다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> "고객이 계획 지평을 축소하는 것을 보지 못하고 있다"는 AI 설비투자 버블 논쟁을 정면으로 겨냥한 발언임. 씨게이트는 하이퍼스케일러 설비투자의 <b>실물 수혜자</b>이므로 정보 가치가 큼. 다만 정밀하게 구분해야 한다 — <b>CY2028까지는 물량 배정</b>이고 <b>가격 확정은 CY2027까지</b>임.<details class="more"><summary>근거 펼치기</summary>2028년 물량은 잡혀 있지만 그때 가격이 어떨지는 열려 있으며, 그것이 이 스토리의 진짜 리스크 지점임.</details></div>
+
+<p><b>[클라우드 수요의 지속성]</b> 클라우드 고객이 여전히 니어라인 수요의 최대 동인이며 <b>3년 연속 분기 엑사바이트 순차 성장</b>에 <b>둔화의 증거가 없다</b> — AI 채택이 이제 비디오를 포함한 전통적 데이터 집약 응용의 수요 위에 쌓이고 있기 때문이다. 우리는 계속 클라우드 인프라 배치의 수혜를 보며, 이는 확장 가능하고 비용 효율적이며 신뢰할 수 있는 스토리지 필요를 부채질한다. 동시에 우리는 <b>스토리지 수요가 투자 사이클을 관통해 지속</b>될 것으로 믿는다. 첫째, 새 데이터가 기존 클라우드·엔터프라이즈 인프라 전반에서 끊임없이 생성되고 있다. 둘째, 고객이 시간이 지나며 그 데이터를 더 많이 보존하고 재사용한다 — 데이터의 가치가 최초 사용을 넘어 확장되기 때문이다. <b>AI가 이 추세들을 강화</b>하며 데이터가 단지 늘어나는 것이 아니라 복리로 쌓인다(compounding)는 것을 보여주고 있다. AI 모델 학습에서 추론으로, 그리고 에이전틱 응용으로 전환되면서 더 많은 데이터가 생성되고 역사적 컨텍스트·컴플라이언스·미래 재사용을 위해 보존된다.</p>
+
+<p><b>[계층형 스토리지와 SK하이닉스 백서]</b> 이런 데이터센터 환경이 더 크고 복잡해지면서 고객은 분산 인프라 전반에서 <b>성능·에너지 소비·비용의 균형</b>을 잡아야 한다. 클라우드 사업자들은 오랫동안 이 과제를 <b>계층형 스토리지 아키텍처</b>로 해결해왔다 — 고성능 메모리와 SSD를 대용량 하드드라이브와 결합해 규모에서 성능과 경제성을 최적화하는 것이다. <b>SK하이닉스와의 최근 백서</b>는 에이전틱 AI 워크로드의 추론에서 계층형 스토리지의 중요성을 보여주며 이것이 <b>하드드라이브 스토리지에 직접적 이익</b>이 됨을 제시한다. 이 워크로드들은 <b>사용자 상호작용 전반에 걸친 지속적 컨텍스트</b>에 의존하며, <b>KV(Key-Value) 캐시</b>가 그 컨텍스트를 효율적으로 보존·재사용하는 데 쓰인다. KV 캐시는 사용자 수가 늘고 상호작용이 길고 정교해질수록 크게 확장될 수 있다. 우리 연구는 KV 캐시 데이터를 메모리·SSD·하드드라이브 계층에 걸쳐 확장하면 조직이 더 많은 컨텍스트를 보존하고 이미 생성한 데이터의 재연산을 피할 수 있음을 발견했다. 이것이 하드드라이브 스토리지 필요를 늘리고 가장 연산 집약적인 단계에서 GPU 사용을 줄인다. 그 결과 <b>GPU 자원이 추가 수익 창출 워크로드에 가용</b>해진다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>이 리포트에서 한국과 가장 직접 연결되는 대목</b>임.<details class="more"><summary>근거 펼치기</summary>세 가지가 확인된다 — ①<b>SK하이닉스와 공동 백서를 발간</b>했고 CEO가 실적 콜에서 실명 인용했다 ②논리 구조가 메모리(SK하이닉스) + SSD + HDD(씨게이트)를 하나의 계층으로 묶어 파는 것이다 ③<b>"GPU 사용량을 줄인다"</b>는 주장은 엔비디아 중심 서사에 대한 <b>스토리지 진영의 반격</b>이기도 함. 같은 주 샌디스크-SK하이닉스 HBF 표준화까지 합치면, SK하이닉스가 스토리지 계층 아키텍처 논의의 허브가 됐음이 확인됨. 의심할 지점: 백서는 <b>양사가 함께 이익을 보는 결론</b>을 내놓기 마련이므로 제3자 검증이 필요함.</details></div>
+
+<p><b>[엔터프라이즈·네오클라우드로의 확산]</b> 추가로 우리는 이제 계층형 스토리지의 관련성이 대형 클라우드 데이터센터를 넘어 엔터프라이즈 배치로 확장되는 것을 보고 있다. 기업들이 퍼블릭 클라우드·프라이빗 클라우드·온프렘 환경에 걸쳐 운영하면서 <b>늘어나는 정형·비정형 데이터를 관리</b>해야 하고 하이퍼스케일러가 수년간 다뤄온 것과 <b>유사한 성능·비용·에너지 소비의 트레이드오프</b>에 직면한다. 우리는 사업에서 이 수요 저변 확대를 본다. 엔터프라이즈 니어라인 매출이 6월에 5개 분기 연속 증가했다. 우리는 <b>네오클라우드 운영사와 선도 모델 개발사</b>와 더 자주 교류하고 있다. 그들의 데이터 관리 필요가 확대되면서 이 사업자들은 하드드라이브가 신뢰할 수 있는 대용량 기반을 제공하는 현대적 계층 스토리지 아키텍처를 채택하기 시작했다.</p>
+
+<p><b>[피지컬 AI]</b> 앞을 내다보면 <b>로보틱스와 자율주행 같은 피지컬 AI 응용</b>이 엣지에서의 데이터 생성·보존에 다음 계단식 확장을 가져올 것으로 믿는다. 이 응용들은 물리 세계를 이해하고 신뢰성 있게 상호작용하기 위해 수백만 시간의 역사적·합성 비디오 콘텐츠로 학습된 월드 모델에 의존한다. 종합하면 이런 추세들이 <b>스토리지 수요의 구조적 변화</b>를 강화한다. 애플리케이션이 클라우드·엔터프라이즈 환경 전반에서 그 어느 때보다 많은 데이터를 생성·보존·재사용하고 있으며, 이는 현대적 계층 아키텍처 전반에서 대용량 스토리지의 역할을 확장하고 시간이 지나며 씨게이트에 추가 기회를 창출한다.</p>
+
+<p><b>[면적 밀도 — 북극성]</b> 우리 기술 로드맵은 성장하는 스토리지 수요를 자본화하는 능력에 필수적 역할을 한다. <b>면적 밀도를 높이는 것이 우리의 북극성</b>이다. 우리는 생산하는 모든 디스크에 저장하는 데이터량을 늘리는 것이 장기 엑사바이트 성장을 지원하는 가장 빠르고 자본효율적인 경로이며 동시에 하드드라이브 유닛 출력을 상대적으로 안정적으로 유지한다고 믿는다. 재료과학·정밀제조·첨단 광학·나노스케일 웨이퍼 생산 전반의 전문성이 우리가 <b>HAMR 기술과 Mozaic 플랫폼을 개척</b>하게 했고, 이것이 <b>디스크당·드라이브당 저장 밀도</b>를 높였다. 우리는 혁신의 경계를 계속 밀고 있으며 <b>수직 통합된 레이저 제조 역량</b>이 그 증거다 — 지난 분기에 <b>수천만 개의 edge-emitting 레이저</b>를 생산했다. 팀의 성취는 Mozaic 플랫폼 뒤에 있는 <b>규모·성숙도·공급망 회복탄력성</b>을 뒷받침한다. 이 혁신들은 <b>고객의 총소유비용을 개선</b>하면서 <b>우리 엑사바이트 산출을 확대</b>하고 운영·공급망 전반의 효율을 높인다.</p>
+
+<p><b>[제품 로드맵 진행 상황]</b> 우리는 HAMR 기반 제품 램프 일정대로 FY2026을 마쳤다. Mozaic 3+ 제품은 이제 모든 주요 클라우드 고객의 생산 환경에서 인증·가동 중이다. <b>2세대 Mozaic 4+ 플랫폼</b>은 <b>드라이브당 최대 44TB</b>를 지원하며 <b>2대 글로벌 CSP</b>와 램프를 지속하고 추가 고객 인증이 진행 중이다. 다음 램프 마일스톤은 CY2026 종료 시점에 HAMR 엑사바이트의 50%를 Mozaic 4+ 플랫폼으로 하는 것이다. 더 앞을 보면 <b>디스크당 5TB+ 플랫폼인 Mozaic 5+</b>가 <b>CY2027 말 인증 출하</b> 일정대로 진행 중이다.</p>
+
+<p><b>[마무리]</b> 정리하면 우리는 <b>FY2026 전반에 걸쳐 성과를 냈고</b> 매 분기가 직전 분기의 탄력 위에 쌓였으며 <b>그 탄력이 FY2027 내내 지속</b>될 것으로 예상한다. <b>데이터 생성·보존·활용의 성장</b>이 하드드라이브 스토리지와 현대적 데이터 아키텍처의 중요성을 계속 높이고 있다. 우리의 수요 전망, 차별화된 기술 전략, 절제된 실행이 함께 씨게이트를 <b>앞에 놓인 중대한 기회를 포착</b>하고 이해관계자를 위한 장기 가치를 창출할 위치에 놓는다.</p>
+</div>
+</details>
+
+<details class="src">
+<summary>B. 준비발언 전문 — Gianluca Romano (CFO)</summary>
+<div style="margin-top:12px; font-size:13.5px">
+<p><b>[분기 총평]</b> 우리는 6월 분기에 <b>강한 순차적 두 자릿수 매출·이익 성장</b>으로 FY2026을 마무리했으며, 이는 우리가 서비스하는 모든 전방시장에서 매출과 매출총이익률 양쪽의 절제된 운영 실행이 뒷받침했다. 6월 분기 매출은 $36억으로 전분기 대비 +17%, 전년 대비 +48%이며 <b>가이던스 범위 상단을 초과</b>했다. 우리는 매출총이익률·영업이익률·EPS 전반에서 기록적 수익성 수준을 달성했다. Non-GAAP 매출총이익률은 <b>52.7%로 전분기 대비 +570bp</b>. Non-GAAP 영업이익률은 <b>전분기 대비 +710bp 증가한 44.6%</b>. Non-GAAP EPS는 $5.71로 전분기 대비 +39%, 전년 대비 +121%이며 <b>가이던스 범위 상단을 큰 폭으로 초과</b>했다. Dave가 앞서 언급했듯 우리는 <b>FCF $11억 초과</b>를 창출해 <b>10년 넘는 기간 중 최고 분기 성과</b>를 완성했다.</p>
+
+<p><b>[부문별 실적]</b> 데이터센터 수요가 회사 전체 성장을 계속 앞질렀다. 6월 분기에 총 <b>218EB(전년 대비 +34%)</b>를 출하했으며 <b>데이터센터가 그중 89%</b>를 차지했다. 데이터센터 시장에 195EB(전분기 대비 +11%, 전년 대비 +43%)를 출하했고 데이터센터 매출은 $29억(전분기 대비 +17%, 전년 대비 +57%)이었다. <b>글로벌 클라우드 고객</b>이 데이터센터 매출과 엑사바이트 수요의 대부분을 견인하고 있다. 동시에 <b>엔터프라이즈 OEM 데이터센터 시장</b>의 수요 추세가 강화됐으며 이는 더 넓은 고객군과 워크로드 전반의 스토리지 요구 증가를 반영한다. 6월 분기에 엔터프라이즈 OEM 시장에서 매출과 엑사바이트 출하 양쪽에서 강한 두 자릿수 전년 대비 성장을 달성했다.</p>
+
+<p><b>[HAMR 투자와 유닛 전략]</b> 장기 수요 성장을 뒷받침하기 위해 우리는 제품 포트폴리오 전반에 HAMR 기술 배치를 계속 확대하고 있다. 우리 목표는 생산의 증가하는 부분을 HAMR 기반 제품으로 전환하는 것이다 — 먼저 클라우드 고객을 대상으로, 그리고 시간이 지나며 엔터프라이즈 배치로 채택을 넓히는 것이다. 이 전환을 진행하면서 우리는 HAMR 제품 제조를 지원하기 위해 추가 툴과 기술에 전략적으로 투자하고 있다. 이 투자들은 고객이 더 고용량 드라이브로 믹스를 올리고 제조 사이클 타임이 증가하는 동안에도 드라이브 유닛 출력을 상대적으로 안정적으로 유지하게 해준다. 우리는 이 조치가 향후 수년간 니어라인 엑사바이트를 mid-20% 범위로 성장시킬 수 있게 할 것으로 믿는다.</p>
+
+<p><b>[엣지·IoT — NAND 가격 언급]</b> 데이터센터를 넘어 <b>엣지 IoT 시장</b>은 매출의 <b>19%인 $697M</b>으로 <b>전분기 대비 +14%, 전년 대비 +20%</b>였으며, 이는 지속되는 타이트한 공급 조건과 NAND 가격 상승에 부분적으로 기인한다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> 이번 배치 5개 리포트를 통틀어 유일하게 NAND 가격 상승이 "플러스"로 언급된 대목임. 퀄컴(핸드셋 -20%)·앰코(안드로이드 -20%)·AMD(PC 시장 약세 계획)는 모두 메모리 가격을 <b>부담</b>으로 지목했고, 샌디스크는 그 가격을 <b>가져간 쪽</b>이었음.<details class="more"><summary>근거 펼치기</summary>씨게이트는 엣지·IoT에 플래시 제품이 있어 <b>가격 상승이 매출에 기여</b>했음. 같은 매크로 변수가 밸류체인 위치에 따라 부호가 뒤집힌다는 것을 보여주는 좋은 사례임.</details></div>
+
+<p><b>[손익 상세]</b> Non-GAAP 매출총이익은 $19억으로 전분기 대비 +31%, 전년 대비 두 배 이상 크게 증가했다. Non-GAAP 매출총이익률은 <b>직전 47%에서 52.7%로 확대</b>됐다. 이 개선들은 장기 가격 전략의 지속적 실행과 더 강한 제품 믹스를 반영한다. 우리는 <b>강한 수요에 뒷받침되어 이 추세가 계속 우호적</b>일 것으로 예상한다. Non-GAAP 영업비용은 <b>$293M, 매출의 8%</b>로 원가 관리 규율을 반영한다. Non-GAAP 영업이익은 전분기 대비 +39% 증가한 $16억으로 매출의 44.6%이며, 이는 우리 재무 모델의 확장성, 지속적 면적 밀도 혁신, 공급 규율, 가격 전략 실행을 뒷받침한다.</p>
+
+<p><b>[기타손익·순이익]</b> 6월 분기 기타손익은 <b>$58M</b>이었고, 9월 분기에는 <b>약 $45M으로 더 감소</b>할 것으로 전망한다 — 미결제 채무 잔액을 계속 줄이면서 <b>이자비용이 낮아지는 혜택</b>을 반영한다. Non-GAAP 순이익은 <b>$13억</b>으로 늘었고 대응하는 Non-GAAP EPS는 <b>주당 $5.71</b>이다. 이는 <b>세금비용 $242M</b>과 <b>희석주식수 약 2.31억 주</b>(2028년 전환사채의 순영향 포함) 기준이다.</p>
+
+<p><b>[현금흐름·대차대조표]</b> 6월 분기에 <b>설비투자 $187M</b>을 투자했으며 FY2026 전체 설비투자는 <b>매출의 4.7%</b>였다. 앞을 보면 FY2027 설비투자도 <b>목표 범위 4~6% 내에 충분히 유지</b>될 것으로 예상한다. <b>FCF 창출이 $11억(직전 대비 +17%)</b>으로 확대됐다. 우리는 지속되는 수요, 운영 효율, 설비투자 투자 규율에 힘입어 FY2027 내내 현금 창출이 더 개선될 것으로 예상한다. 6월 분기에 <b>배당·자사주로 약 $283M을 주주에게 환원</b>했다. <b>대차대조표 강화가 FY2026의 핵심 목표</b>였고 우리는 계획대로 이행했다. 연말 <b>현금·현금성자산 $17억</b>, 미인출 리볼빙 신용시설 포함 <b>강한 유동성 $30억</b>으로 마쳤다. FY2026 종료 시 <b>총차입금 약 $36억</b>으로 <b>전년 대비 $14억 감소</b>했으며 여기에는 6월 분기에 상환한 $300M이 포함된다. 그 결과 <b>순레버리지 비율이 0.4배로 개선</b>됐다(6월 분기 조정 EBITDA $17억 기준, 전분기 대비 +37%, 전년 대비 +142%). <b>9월 분기에 추가로 $12억의 채무를 상환</b>하고 있다. <b>7월에 이미 $10억의 고수익 선순위채를 소각</b>했고 <b>9월에 전환사채 잔액을 상환</b>할 계획이다.</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>순레버리지 0.4배</b>는 이 회사 역사상 최건전 수준임. 2023년 다운사이클에 차입금 $50억·EBITDA 급감으로 레버리지 우려가 컸던 것과 극적 대비임. 자기자본도 <b>-$453M 결손 → +$2,167M</b>으로 전환됐음.<details class="more"><summary>근거 펼치기</summary>디레버리징 국면이 사실상 끝나고 주주환원 국면으로 넘어가고 있다는 것이 이 문단의 실질 메시지임.</details></div>
+
+<p><b>[9월 분기 가이던스]</b> <b>BTO 모델의 가시성</b>이 AI 채택이 가속되는 가운데 <b>고용량 니어라인 드라이브의 지속적 수요</b>에 대한 우리 확신을 강화한다. 우리는 <b>Mozaic 램프와 가격 전략</b>에 뒷받침되어 9월 분기에 <b>매출과 수익성이 계속 확대</b>될 것으로 본다. <b>9월 분기 매출은 $41억 ±$1억</b> 범위로 예상하며 이는 중값 기준 <b>전년 대비 +56% 개선</b>을 나타낸다. Non-GAAP 영업비용은 <b>약 $300M</b>으로 예상한다. 매출 가이던스 중값 기준 <b>Non-GAAP 영업이익률은 약 50%</b>로 예상한다. Non-GAAP EPS는 $7.30 ±$0.20으로 예상하며 <b>세율 약 16%</b>와 <b>Non-GAAP 희석주식수 2.31억 주</b>(2028년 전환사채로부터의 추정 희석 약 200만 주 포함) 기준이다. 마무리하면, 씨게이트의 재무 실적과 전망은 수익성 있는 성장을 실현하고, 마진을 확대하며, 상당한 현금 창출을 견인하는 능력을 보여준다. 우리는 FY2027 내내 순차적 매출 성장과 마진 확대를 실현하면서 고객과 주주를 위한 장기 가치를 창출할 것을 확신한다.</p>
+</div>
+</details>
+
+<details class="src">
+<summary>C. Q&amp;A 정성 뉘앙스 보충 (핵심 인용 한국어화)</summary>
+<div style="margin-top:12px; font-size:13.5px">
+<p class="note" style="margin-bottom:14px">§4.2에 Q1/A1 형식으로 전문을 이미 수록했다. 아래는 <b>답변에 담긴 정성적 뉘앙스</b> 중 특히 중요한 대목의 보충이다.</p>
+
+<p>[Romano CFO — ASP 상승의 진짜 이유, Erik Woodring(Morgan Stanley) 질의 中] "맞다. 앞서 말했듯 <b>우리가 전략을 바꾸는 것은 아니지만</b>, 확실히 공급과 수요 사이의 격차가 몇 분기 전보다 지금 조금 더 크다. FY Q4에 우리 물량이 조금 더 많았다. FY Q1엔 <b>가용한 산출이 조금 더 있을 수 있다</b>고 본다. 물론 우리는 그 증가된 산출을 <b>지금 매우 좋은 가격에 책정</b>하고 있다. 전략 변경이라기보다 <b>매우 좋은 실행</b>이라고 말하겠다. 지금 수요가 특히 강하기 때문에 <b>가격 이익을 조금 더 취한다</b>."</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>이번 콜에서 가장 정직한 답변</b>임. 애널리스트가 "회사 안내는 mid-to-high single digit %였는데 실제는 +10%, 9월엔 +20%"라고 정면으로 지적하자 CFO가 <b>"수급 격차가 커졌다"</b>고 인정했음. 즉 ASP 프리미엄은 전략의 성과가 아니라 사이클의 산물임.<details class="more"><summary>근거 펼치기</summary>투자자는 이 부분을 <b>지속 가능한 마진</b>과 <b>사이클 마진</b>으로 분리해서 평가해야 함.</details></div>
+
+<p>[Mosley CEO — 계약가를 넘어서는 가격 실현, C.J. Muse(Cantor) 질의 中] "시간이 지나며 우리가 보는 것은, <b>그 1년 기간 동안 락인한 것</b>뿐만 아니라 <b>우리가 조금 더 잘 실행하는 능력</b>도 있다는 점이다. 그리고 그것은 보통 <b>두세 분기 앞</b>의 일이지 당분기 일이 아니다. 우리가 조금 더 잘 실행해서 <b>줄 수 있는 엑사바이트가 더 생기면</b>, 시장이 그 엑사바이트를 얼마나 갈망하는지 판단하는데 <b>대개 그들은 그 계약 가격보다 더 지불</b>한다. 그것이 이런 <b>계단식 상승(step functions)</b>이 보이는 이유다. 따라서 우리도 우리 고객도 지금 보고 있는 수요에 대해 <b>모두 확신</b>한다고 본다. 또한 그들은 우리가 함께 체결했던 계약상의 가격보다 더 높은 가격에 서명함으로써 매일 투표하고 있다."</p>
+<div class="interp"><span class="tag">🔎 의견</span> "고객이 계약 가격보다 더 높은 가격에 서명함으로써 매일 투표한다" — 이 표현이 현 사이클의 강도를 가장 잘 압축함. LTA로 가격을 확정해뒀는데도 <b>초과 물량에 프리미엄을 지불</b>한다는 것은 부족이 계약 구조를 넘어섰다는 뜻임.<details class="more"><summary>근거 펼치기</summary>샌디스크 NBM이 <b>ceiling으로 상방을 제한</b>한 것과 달리, 씨게이트 LTA는 <b>초과 물량에서 상방을 그대로 가져감</b>. 계약 설계 철학의 차이이며, 사이클 정점에서는 씨게이트 구조가 유리함.</details></div>
+
+<p>[Mosley CEO — 면적 밀도만으로는 부족하다, Amit Daryanani(Evercore) 질의 中] "장기 수요에 대해 얼마나 확신하는가? <b>매우 확신한다.</b> 다만 많은 사람들이 우리에게 다가오는 이 새로운 응용들을 전부 이해하려 애쓰며 <b>'그것이 스토리지 계층에 무엇을 의미하나'</b>를 묻고 있다고 생각한다. 또한 나는 <b>이미 시장에 있는 응용들에도 충분한 견인력</b>이 있다고 생각한다 — 그것이 <b>AI 이전</b>의 것이든(그것도 거대했다), 우리가 전에 얘기한 <b>비디오 응용</b>이든, 아니면 이제 <b>AI 지원</b>이 된 것이든 스토리지 계층을 더 높이 밀어올리고 있다. 그 새로운 응용들의 <b>예측은 상대적으로 더 어렵다</b>. 낙관론이 많다고 생각하지만, 나는 또한 이 클라우드 서비스 제공자들 내부의 기존 데이터스피어 자체가 어차피 상당한 속도로 성장하고 있다고 본다. 아마도 우리의 면적 밀도 전환이 충분하지는 않을 것이라고 생각하지만, 그것이 강력하다고 생각하며 사람들이 사업을 잘 계획할 수 있게 해준다고 본다."</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>"면적 밀도 전환이 충분하지 않을 것"</b>은 CEO가 스스로 인정한 <b>공급 한계</b>임. 이는 양면적이다 — 긍정 측면은 <b>가격이 계속 강할 구조적 근거</b>이고, 부정 측면은 <b>씨게이트가 수요를 다 먹지 못한다</b>는 것임.<details class="more"><summary>근거 펼치기</summary>후자는 경쟁사(웨스턴디지털)와 <b>대체 계층(SSD/NAND)</b>에 기회가 남는다는 뜻이며, 실제로 샌디스크가 같은 시기 <b>NAND 시장 CY2027 $5,000억</b>을 전망한 것과 맞물림. <b>스토리지 수요 전체가 HDD 공급을 초과</b>하는 국면임.</details></div>
+
+<p>[Mosley CEO — 피지컬 AI는 데이터 플레이, Ben Reitzes(Melius) 질의 中] "<b>피지컬 AI</b>에 대해 우리는 꽤 흥분해 있다. 로보틱스에 대해 많이 듣는다. 자율주행 차량도 다들 봤다. 사람들은 <b>최종 제품인 로봇에 매우 집중</b>한다. 나는 실제로 이것이 <b>훨씬 더 데이터 플레이</b>라고 생각한다. 이 로봇들은 센서를 달고 있다. <b>그들은 센서 네트워크</b>다. 그들이 학습하려면 데이터가 실제로 로컬 클라우드나 더 큰 클라우드로 올라와야 한다. 사람들이 나에게 피지컬 AI라고 말하면, 나는 그것이 데이터, 데이터 처리, 거기서 얻는 학습, 그리고 정확히 당신 질문대로 장기적으로 그 컨텍스트를 갖기 위해 얼마나 저장해야 하는지에 훨씬 더 관한 것이라고 생각한다. (…) 특히 피지컬 AI는 <b>대체로 비디오</b>에 관한 것이라 매우 <b>비정형 유형의 데이터</b>가 들어온다. 스프레드시트나 채워야 할 체크리스트가 있던 <b>완전한 정형 데이터의 옛날과 다르다</b>. 이것은 기계들이 학습하는 매우 비정형인 데이터이며, 그들은 <b>반복해서 다시 학습</b>하고 싶어할 수 있지만 그것을 메모리 계층으로 다시 승격시키고 싶지는 않다."</p>
+<div class="interp"><span class="tag">🔎 의견</span> <b>"메모리 계층으로 다시 승격시키고 싶지 않다"</b>가 핵심임. 이것이 HDD가 메모리·SSD와 경쟁하지 않고 보완한다는 논리의 핵심이며, SK하이닉스와의 공동 백서 논리와 정확히 같음. 국내 로보틱스·자율주행 밸류체인 관점에서는 <b>로봇 하드웨어보다 데이터 인프라</b>에 주목하라는 시사점이 있음.<details class="more"><summary>근거 펼치기</summary>다만 CEO가 앞서 <b>"둘 다 매우 초기 단계"</b>라고 명시했으므로 <b>현재 실적과는 무관</b>함.</details></div>
+
+<p>[Romano CFO — 증분 마진 60% 초과, Vijay Rakesh(Mizuho) 질의 中] "마진에 대해서는, 지난 분기 우리는 <b>거의 53%</b>였다. <b>9월에 더 높게</b> 가이던스하고 있다. 우리의 증분 매출총이익률은 당신이 언급한 60%를 훨씬 상회한다. 미래를 가이던스하는 것은 아니지만, 추세는 물론 <b>점점 더 강한 매출총이익률</b>이며 향후 몇 분기에 무엇을 달성할지 볼 것이다. 아시다시피 우리는 <b>9월에 이미 그 숫자에서 그리 멀지 않은 것</b>을 가이던스하고 있다."</p>
+<div class="interp"><span class="tag">🔎 의견</span> CFO가 "9월에 이미 그 숫자(60%)에서 멀지 않다"고 답한 것은 사실상 <b>GPM 57~60% 구간</b>을 시사한 것이며, Wells Fargo의 "mid-57%" 역산과 일치함.<details class="more"><summary>근거 펼치기</summary>하드웨어 제조 기업의 GPM 57%는 극히 이례적이다 — 이 수치가 지속 가능한지가 이 투자 논지의 핵심 질문이며, CFO가 "구체적 목표는 없다, 사업 상황에 따라"라고 답한 것은 <b>회사도 확언하지 않는다</b>는 뜻임.</details></div>
+
+<p>[Mosley CEO — 공급망 조율의 중요성, Amit Daryanani 질의 中] "공급망 측면에서는, 몇 년 전 우리처럼 <b>많은 것을 겪어온 공급 파트너들</b>과 함께 일하며 <b>모두가 정렬되고 잘 조율되도록</b> 하고 있다. 그것이 우리 공급망의 중요한 부분이다. 우리는 사람들이 개별적으로 투자하고 그러다 다른 누군가는 투자하지 않아 잘 조율되지 않는 상황을 만들 수 없다 — 그것은 <b>원가를 잘못된 방향으로</b> 몰고 가기 때문이다."</p>
+<div class="interp"><span class="tag">🔎 의견</span> 이 발언은 <b>HDD 부품 공급망이 매우 집중돼 있고 취약</b>하다는 사실을 드러냄. 씨게이트는 헤드·미디어를 내부 팹에서 만들지만 <b>레이저·서브스트레이트·모터 등은 외부 의존</b>임.<details class="more"><summary>근거 펼치기</summary>2023년 다운사이클에서 협력사들이 큰 타격을 입었기 때문에 <b>지금 증설 투자를 꺼린다</b>는 맥락이 깔려 있으며, 이것이 <b>공급이 빠르게 늘지 못하는 또 하나의 이유</b>임.</details></div>
+</div>
+</details>
+
+<details class="src">
+<summary>D. 부문별 실적·재무상태표 원본 표 (한국어화)</summary>
+<div style="margin-top:12px">
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>부문·지표</th><th>FY26Q4</th><th>FY26Q3</th><th>전분기 대비</th><th>FY25Q4</th><th>전년 대비</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>데이터센터 매출</td><td>$2.9B</td><td>$2.5B</td><td class="up">▲ +17%</td><td>$1.85B</td><td class="up">▲ +57%</td><td class="rel">전사 매출의 약 <b>80%</b></td></tr>
+<tr class="hl"><td>데이터센터 출하 (EB)</td><td>195</td><td>176</td><td class="up">▲ +11%</td><td>136</td><td class="up">▲ +43%</td><td class="rel">총 출하의 <b>89%</b></td></tr>
+<tr><td>엣지·IoT 매출</td><td>$697M</td><td>$611M</td><td class="up">▲ +14%</td><td>$581M</td><td class="up">▲ +20%</td><td class="rel">전사의 19%. <b>NAND 가격 상승</b>이 일부 기여</td></tr>
+<tr><td>총 출하 (EB)</td><td>218</td><td>—</td><td>—</td><td>163</td><td class="up">▲ +34%</td><td class="rel">유닛은 flat, <b>디스크·헤드는 15~20% 증가</b></td></tr>
+<tr><td>HAMR 비중 (니어라인 EB)</td><td>약 40%</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="rel"><b>첫 마일스톤 달성.</b> 다음은 CY2026 말 Mozaic 4+ 50%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> <b>데이터센터 매출 $2.9B / 출하 195EB</b>를 나누면 <b>EB당 약 $14.9M</b>임. 전년 동기($1.85B / 136EB = EB당 $13.6M)와 비교하면 <b>ASP가 약 전년 대비 +9.5%</b>로, CFO가 언급한 "전년 대비 +10%"와 정확히 일치함.<details class="more"><summary>근거 펼치기</summary>물량 +43%와 가격 +9.5%가 곱해져 매출 +57%가 된 구조다 — 즉 이 분기는 <b>물량이 주도</b>했음. 9월 가이던스의 ASP +20%가 실현되면 그때는 가격 기여가 커짐.</details></div>
+
+<div class="tbl-wrap" style="margin-top:18px">
+<table class="wide">
+<thead><tr><th>손익계산서 ($M)</th><th>FY26Q4</th><th>FY25Q4</th><th>FY2026</th><th>FY2025</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td>3,629</td><td>2,444</td><td>12,195</td><td>9,097</td><td class="rel">연간 +34.1%</td></tr>
+<tr><td>매출원가</td><td>1,731</td><td>1,530</td><td>6,637</td><td>5,897</td><td class="rel">매출이 +34%일 때 원가는 <b>+12.5%</b>만 증가</td></tr>
+<tr><td>제품개발비</td><td>188</td><td>179</td><td>755</td><td>724</td><td class="rel">매출 대비 <b>6.2%</b>(전년 8.0%) — R&amp;D 절대액은 유지</td></tr>
+<tr><td>마케팅·관리비</td><td>147</td><td>154</td><td>577</td><td>561</td><td class="rel">거의 불변 — 완전한 고정비 성격</td></tr>
+<tr><td>법적 합의금</td><td>—</td><td>—</td><td class="neg">105</td><td>—</td><td class="rel"><b>FY26 일회성.</b> 연간 GAAP-Non-GAAP 격차의 원인 1</td></tr>
+<tr><td>구조조정 등</td><td>4</td><td>13</td><td>27</td><td>25</td><td class="rel">—</td></tr>
+<tr class="hl"><td>영업이익</td><td>1,559</td><td>568</td><td>4,094</td><td>1,890</td><td class="rel">연간 <b>+116.6%</b></td></tr>
+<tr><td>이자수익</td><td>10</td><td>6</td><td>30</td><td>25</td><td class="rel">현금 증가 반영</td></tr>
+<tr><td>이자비용</td><td class="neg">-64</td><td class="neg">-75</td><td class="neg">-284</td><td class="neg">-321</td><td class="rel"><b>채무 축소로 감소 중.</b> 9월 분기엔 더 줄어든다</td></tr>
+<tr><td>채무거래 순손실</td><td class="neg">-10</td><td class="neg">-3</td><td class="neg">-151</td><td class="neg">-7</td><td class="rel"><b>FY26 일회성.</b> 연간 GAAP-Non-GAAP 격차의 원인 2</td></tr>
+<tr class="hl"><td>기타비용 합계</td><td class="neg">-54</td><td class="neg">-76</td><td class="neg">-404</td><td class="neg">-377</td><td class="rel">9월 분기 <b>약 -$45M</b> 전망</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> 이 표가 HDD 산업의 레버리지를 가장 잘 보여줌. 연간 매출이 <b>+34.1%</b> 늘 때 <b>매출원가는 +12.5%</b>, <b>제품개발비는 +4.3%</b>, <b>마케팅·관리비는 +2.9%</b>만 늘었음. 그 결과 영업이익이 <b>+116.6%</b>가 됐음. 비용의 대부분이 고정비이므로 매출이 늘면 거의 전액이 이익으로 떨어짐.<details class="more"><summary>근거 펼치기</summary><b>반대로 매출이 빠지면 같은 속도로 무너진다</b> — FY23에 매출 -37%일 때 영업이익이 흑자에서 -$342M 적자로 간 것이 그 증거임.</details></div>
+
+<div class="tbl-wrap" style="margin-top:18px">
+<table>
+<thead><tr><th>재무상태표 주요 항목 ($M)</th><th>2026-07-03</th><th>2025-06-27</th><th class="rel">해설</th></tr></thead>
+<tbody>
+<tr><td>현금·현금성자산</td><td>1,704</td><td>891</td><td class="rel">1.9배. 채무 $1.4B를 갚고도 증가</td></tr>
+<tr><td>매출채권</td><td>1,534</td><td>959</td><td class="rel">+60% — 매출 증가에 비례</td></tr>
+<tr><td>재고자산</td><td>1,571</td><td>1,440</td><td class="rel"><b>+9%에 그쳤다</b> — 매출 +34%인데. <b>BTO 모델의 증거</b></td></tr>
+<tr><td>유형자산</td><td>2,034</td><td>1,657</td><td class="rel">+23% — HAMR 툴 투자 반영</td></tr>
+<tr><td>총자산</td><td>9,972</td><td>8,023</td><td class="rel">+24%</td></tr>
+<tr><td>매입채무</td><td>1,748</td><td>1,604</td><td class="rel">+9% — 재고와 같은 패턴</td></tr>
+<tr class="hl"><td>장기차입금(비유동)</td><td>3,380</td><td>4,995</td><td class="rel"><b>-32%.</b> 유동성 대체분 $185M 포함 총 $3.6B</td></tr>
+<tr><td>총부채</td><td>7,805</td><td>8,476</td><td class="rel">매출이 34% 늘 때 부채는 <b>8% 감소</b></td></tr>
+<tr class="hl"><td>자기자본</td><td><b>2,167</b></td><td class="neg">-453</td><td class="rel"><b>결손에서 흑자 전환.</b> 이 회사 재무 정상화의 상징적 지표</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> <b>재고가 +9%에 그친 것</b>이 이 표에서 가장 중요함. 매출이 <b>+34%</b> 늘었는데 재고는 거의 안 늘었다 — BTO(생산 전 주문 확보) 모델이 실제로 작동한다는 증거임. 같은 기간 AMD 재고는 $85억으로 급증했고 샌디스크도 의도적으로 재고를 쌓았음.<details class="more"><summary>근거 펼치기</summary>씨게이트는 수요 급증기에도 재고 리스크를 지지 않는 유일한 구조이며, 이것이 다운사이클 진입 시 하방을 얕게 만드는 요소임. 자기자본이 -$453M 결손에서 +$2,167M으로 전환된 것도 상징적임.</details></div>
+</div>
+</details>
+
+<details class="src">
+<summary>E. 가이던스 방향 판정 근거 (지시서 §가이던스 방향 판정 규칙 적용)</summary>
+<div style="margin-top:12px; font-size:13.5px">
+<ul class="blt">
+<li><b>회사가 쓴 동사</b>: 보도자료에 raise/lower 동사는 없다(매 분기 새 레인지 제시). 그러나 <b>컨콜에서 CEO가 명확한 상향 발언</b>을 했다 — "we expect fiscal 2027 revenue growth to outpace our performance in fiscal 2026"(FY26은 +34%였다). 지시서 규칙상 <b>"숫자를 올렸다"</b>에 해당한다.</li>
+<li><b>실적은 매출·EPS 양쪽 가이던스 초과</b>: CEO "매출과 Non-GAAP EPS 양쪽에서 기대 상회", CFO "매출은 가이던스 상단 초과", "EPS는 가이던스 상단을 <b>큰 폭으로(by a wide margin)</b> 초과".</li>
+<li><b>차기 분기는 전 항목 상향</b>: 매출 <b>$4.1B ±$100M</b>(전분기 대비 +13.0%, 전년 대비 +56%), Non-GAAP EPS <b>$7.30 ±$0.20</b>(전분기 대비 +27.8%), Non-GAAP 영업이익률 <b>약 50%</b>(이번 44.6%에서 +5.4%p). <b>후퇴하는 항목이 하나도 없다</b>.</li>
+<li><b>GPM은 회사가 직접 가이던스하지 않았다</b>: Wells Fargo가 역산한 <b>"mid-57%"</b>를 회사가 부인하지 않았고, CFO가 "증분 GPM은 60%를 훨씬 상회, 9월에 이미 그 숫자에서 멀지 않다"고 답했다. 본 리포트는 이를 <b>참고치</b>로만 표기하고 확정 가이던스로 다루지 않는다.</li>
+<li><b>연간 구두 안내도 전부 상향 또는 유지</b>: FY27 매출 성장률 <b>FY26 초과</b>(상향) · 매 분기 순차 개선(상향) · 니어라인 엑사바이트 <b>mid-20%대</b>(유지) · 설비투자 매출 대비 <b>4~6%</b>(유지) · HAMR 마일스톤(유지).</li>
+<li><b>주주환원도 상향</b>: 자사주 매입을 <b>전분기보다 늘려 집행 중</b>이며 향후 여러 분기 지속. 분기 배당 <b>주당 $0.74</b> 유지. 동시에 차입금을 <b>$3.6B → 약 $2.4B</b>로 추가 축소한다.</li>
+<li><b>일회성 요인 분리 </b>: ①이번 분기에 <b>영업 관련 일회성 이익은 확인되지 않았다</b>. ②<b>연간</b> GAAP-Non-GAAP 격차 $1.68의 원인은 <b>법적 합의금 $105M</b>과 <b>채무거래 순손실 $151M</b>이며 <b>둘 다 비용</b>(이익이 아님)이므로 Non-GAAP이 GAAP보다 높다. ③<b>초기 HAMR 고객의 우대가격 만료</b>가 9월 가격에 기여하나, CFO가 <b>"주된 이유가 아니다"</b>라고 명시 부인했고 6월 분기 우대가격 물량도 <b>"미미(minimal)"</b>였다고 밝혔다 — 즉 <b>9월 ASP 상승은 대부분 실수요</b>다.</li>
+<li><b>성장의 성격 구분 </b>: 이번 분기는 <b>물량이 주도</b>했다(엑사바이트 전년 대비 +34%, 데이터센터 +43%). ASP는 +9.5~전년 대비 10%로 물량 기여가 훨씬 크다. 다만 <b>9월 가이던스는 ASP +20% 이상</b>을 시사하므로 <b>다음 분기부터는 가격 기여가 커진다</b>. CFO가 <b>"수급 격차가 커졌다"</b>고 인정했으므로 이 부분은 <b>사이클 요인</b>으로 분류해야 한다.</li>
+<li><b>최종 판정</b>: <b>전면 상향</b>(분기 매출·EPS·영업이익률 + 연간 성장률 + 주주환원). 실적의 질도 좋다(물량 주도, 재고 +9%에 그침, LTA CY2028 배정). 그럼에도 주가는 <b>-4.71%</b> 하락했으며 이는 <b>실적 외 요인</b>으로 판단되나 <b>구체적 원인 자료는 확보하지 못했다</b>.</li>
+</ul>
+</div>
+</details>
+
+</div>
+</section>
+
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+
+/* ═══════════════ 렌더 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+
+const YRS=['FY22','FY23','FY24','FY25','FY26'];
+const QTRS=['21/10','21/12','22/04','22/07','22/09','22/12','23/03','23/06','23/09','23/12',
+            '24/03','24/06','24/09','24/12','25/03','25/06','25/10','26/01','26/04','26/07'];
+const REVQ=[3115,3116,2802,2628,2035,1887,1860,1602,1454,1555,1655,1887,2168,2325,2160,2444,2629,2825,3112,3629];
+const OPQ =[586,580,429,360,107,-160,-315,26,-129,124,143,314,403,488,431,568,694,843,998,1559];
+const NIQ =[526,501,346,276,29,-33,-433,-92,-184,-19,25,513,305,336,340,488,549,593,748,1294];
+const GPMQ=[30.69,30.42,28.77,28.88,23.69,13.04,17.15,18.98,10.25,23.28,25.68,31.80,32.93,34.92,35.19,37.40,39.44,41.63,46.50,52.30];
+const OPMQ=[18.81,18.61,15.31,13.70,5.26,-8.48,-16.94,1.62,-8.87,7.97,8.64,16.64,18.59,20.99,19.95,23.24,26.40,29.84,32.07,42.96];
+const NMQ =[16.89,16.08,12.35,10.50,1.43,-1.75,-23.28,-5.74,-12.65,-1.22,1.51,27.19,14.07,14.45,15.74,19.97,20.88,20.99,24.04,35.66];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[11661,7384,6551,9097,12195]},
+    {name:'영업이익',color:PAL[1],data:[1955,-342,452,1890,4094]},
+    {name:'순이익',color:PAL[4],data:[1649,-529,335,1469,3184]}
+  ],
+  overlayLines:[{name:'GPM',color:C.warn,unit:'%',data:[29.75,18.30,23.45,35.18,45.58]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'GPM',color:PAL[0],unit:'%',data:[29.75,18.30,23.45,35.18,45.58]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[16.77,-4.63,6.90,20.78,33.57]},
+    {name:'순이익률',color:PAL[2],unit:'%',data:[14.14,-7.16,5.11,16.15,26.11]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QTRS,legendId:'lg-quarter',h:360,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:REVQ},
+    {name:'영업이익',color:PAL[1],data:OPQ},
+    {name:'순이익',color:PAL[4],data:NIQ}
+  ],
+  overlayLines:[{name:'GPM',color:C.warn,unit:'%',data:GPMQ}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QTRS,legendId:'lg-quarter-mgn',h:320,unit:'%',
+  series:[
+    {name:'GPM',color:PAL[0],unit:'%',data:GPMQ},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:OPMQ},
+    {name:'순이익률',color:PAL[2],unit:'%',data:NMQ}
+  ]});
+
+const GQ=QTRS.slice(8);
+createToggleBarChart($('ch-guide'),{labels:[...GQ,'26/10(E)'],legendId:'lg-guide',h:340,unit:'$M',
+  series:[
+    {name:'실적 매출',color:PAL[0],unit:'$M',data:[...REVQ.slice(8),null]},
+    {name:'가이던스 중값',color:PAL[1],unit:'$M',data:[null,null,null,null,null,null,null,null,null,null,null,null,4100]}
+  ],
+  overlayLines:[{name:'GPM',color:C.warn,unit:'%',data:[...GPMQ.slice(8),null]}]});
+
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='STX_FY26Q4_20260808_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

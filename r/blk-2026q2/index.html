@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  블랙록 (BLK) 2026년 2분기 실적 리뷰 — 2026-07-15 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 「사상 최대 데이터센터 인프라 거래」 얼라인드 데이터센터 인수 마감 임박(AIP+GIP+MGX)
+  · 보험사 자산 $8,000억의 5~10%를 사모로 돌리는 전환 — 국채 대비 150~350bp
+  · 토큰화를 「새 유통 채널」로 규정 — 디지털 지갑 50억 개, 서클 준비금 $600억 운용
+  · 운용자산 사상 최고 $15.3조 · 순유입 $1,920억 · 유기적 기본수수료 +8%(8분기 연속 목표 이상)
+  · 조정 영업이익률 45.9%(거의 다섯 해 만의 최고) · 「45~46%가 천장이 아니다」
+  · 아시아·태평양 현지 설정 iShares 가 분기 중 $1,000억 돌파 · 유럽 연초 이후 $800억
+  · ⚠ 회계 기준 지표와 조정 기준 지표의 격차가 큼(영업이익률 35.1% 대 45.9%)
+  · ⚠ 한국 실명은 없음
+════════════════════ -->
+<title>블랙록 (BLK) 2026년 2분기 실적 리뷰</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">블랙록</span>
+  <span class="tb-code">BLK · 뉴욕</span>
+  <span class="tb-price">매출 $71억</span>
+  <span class="tb-chg">전년 +31%</span>
+  <span class="tb-badge">AUM $15.3조</span>
+  <span class="tb-date">2026년 <b>2분기</b> · <b>12월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>블랙록 (BLK) 2026년 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+자산운용 — 「저희는 AIP 와 GIP, MGX를 모아 지금까지 알려진 데이터센터 인프라 거래
+가운데 가장 큰 거래를 만들었습니다」,
+「장기 부채를 가진 보험사는 국채 대비 150에서 350베이시스포인트를 벌 수 있습니다」 |
+실적 이벤트 리포트 | 2026년 <b>2분기</b> · <b>12월 결산</b> · 콜 <b>2026-07-15</b> |
+회계 <b>미국 회계기준</b> · 통화 <b>USD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 사모 인프라의 자금줄이 됐다</span>
+    <span class="badge b-green">AUM $15.3조</span>
+    <span class="badge b-green">영업이익률 45.9%</span>
+    <span class="badge b-blue">순유입 $1,920억</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li>매출 $71억 +31% · 조정 영업이익 $29억 +39% ·
+            조정 주당순이익 $13.91 +15% ·
+            조정 영업이익률 45.9%(전년 +260bp) — 거의 다섯 해 만의 최고</li>
+        <li>순유입 $1,920억 · 유기적 기본수수료 성장 8% ·
+            <b>운용자산 사상 최고 $15.3조</b>(2026년 들어 +$1조 초과) ·
+            최근 12개월 순유입 $8,680억, 유기적 기본수수료 +10% ·
+            <b>8분기 연속 목표 이상 유기적 기본수수료 성장</b></li>
+        <li><b>아이셰어스 순유입 $1,780억</b> — 핵심 주식 $850억 ·
+            지수 채권 $610억(사상 최고 분기) · 액티브 $200억 · 프리시전 $150억.
+            아이셰어스 운용자산 $6조 초과 · 올해 유기적 기본수수료 +12%</li>
+        <li><b>사모 시장 순유입 $150억</b> —
+            사모신용 $60억(투입) · 인프라 $50억 · 사모주식 솔루션 아웃소싱 $30억.
+            ⚠ 기관 인덱스 −$410억(저수수료 지수 주식) · 현금 −$70억</li>
+        <li>시스템 플랫폼 운용자산이 두 해 만에 $2,000억 → $4,000억 ·
+            「시스템 주식 운용자산의 90% 넘게가 세 해와 다섯 해 기간에 동종·벤치마크를
+            앞서고」 · 알파 신호 1,000개 초과 + 인공지능 기반 리서치 엔진</li>
+        <li><b>아페리오 운용자산 $2,000억 근접</b>(5년 만에 4배 초과) ·
+            <b>스파이더록 $130억</b>(2년 만에 3배 근접) ·
+            <b>관리계좌·별도관리계좌·모델 $8,000억 근접</b></li>
+        <li>기술서비스·구독 매출 +13% · 연간 계약가치 +15%(장기 목표 10%대 초중반) ·
+            <b>디지털 자산 연계 운용자산 약 $1,100억</b>(2030년 매출 목표 $5억)</li>
+        <li><b>자사주 매입을 분기당 최소 $5.5억으로 상향</b>(2분기 $4.5억) ·
+            연간 주주환원 $57억 초과 전망(2025년 +16%) ·
+            <b>조정 세율 약 25%</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li>「사상 최대 데이터센터 인프라 거래」를 마감 중이라고 밝혔음 —
+            「몇 주 안에 마무리될 것으로 보는 얼라인드 데이터센터가 그 증거입니다.
+            저희는 AIP 와 GIP, MGX를 모아 지금까지 알려진 데이터센터 인프라 거래 가운데
+            가장 큰 거래를 만들었습니다」.
+            초대형 클라우드 사업자의 자금 구조 변화도 짚었음 —
+            「재무상태표가 가벼운 회사에서 데이터센터를 짓고 기반을 짓는 데 큰
+            재무상태표가 필요한 회사가 되었습니다. 그들은 그 관계 전체를 제공할 수 있는
+            전략 협력자를 찾고 있습니다. 그것을 할 수 있는 회사는 몇 곳뿐입니다」</li>
+        <li>보험사 자산 $8,000억의 사모 전환이 「지금 실제로 벌어지고」 있다고 밝혔음 —
+            「장기 부채를 가진 보험사는 국채 대비 150에서 350베이시스포인트를 벌 수
+            있습니다 … 주마다 두세 곳씩 더 있는데 … 자산 기반의 더 높은 수익률을 얻으려고
+            사모 시장에 더 접근하려 하고 있습니다」 ·
+            「그 자산의 5%나 10%를 전환할 수 있으면 평균 순수수료에 엄청난 상승을
+            더합니다 … 그것이 지금 실제로 벌어지고 있습니다」.
+            2026년 들어 고등급·인프라 부채 위임 약 $100억 마감</li>
+        <li><b>토큰화를 「새 유통 채널」로 규정했음</b> —
+            「세상에 디지털 지갑이 50억 개 있다는 점입니다. 토큰화 자산은 완전히 새로운
+            유통 채널로 들어가는 창끝입니다 … 순수한 유기적 성장 기회입니다」 ·
+            「암호화폐와 디지털 지갑의 2조 달러 넘는 자산, 그리고 3,000억 달러의
+            스테이블코인 … 이것이 모두 아이셰어스의 잠재 신규 투자자입니다」.
+            서클 준비금 $600억 운용(스테이블코인 시장의 약 1/4) ·
+            토큰화 머니마켓펀드 등록신청서 2건 제출</li>
+        <li><b>마진의 천장을 부정했음</b> —
+            「2021년에 블랙록을 47%에 가까운 마진으로 굴렸습니다. 그때는 대규모 사모
+            시장 조직이 없었습니다 … 45%나 46%를 천장으로 보지 않습니다」 ·
+            「GIP 와 HPS 둘 다 블랙록에 합류할 때 수수료 기반 이익 마진이 50%를
+            넘었습니다」.
+            2030년 목표는 「매출의 30% 넘게를 사모 시장과 기술에서」</li>
+        <li>⚠ <b>회계 기준과 조정 기준의 격차가 큼</b> —
+            집계 영업이익률 35.1% 대 회사 발표 조정 45.9%,
+            집계 주당순이익 $12.19 대 조정 $13.91.
+            ⚠ <b>유통 수수료 압력도 질문에 나왔음</b>(메릴린치 수익 배분 인상, 슈왑 플랫폼 수수료) —
+            회사는 「지수 상장지수펀드 통행료에 대한 어떤 활발한 협상에도 있지
+            않습니다」 라고 부인했음</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~FY2025 · 12개월 이동)</h2>
+<p class="sub">12월 결산 · 단위 $백만 · 집계(회계기준) · 마진은 원자료에서 직접 계산했음</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="88.17599999999999" y="120.3424" width="34.016" height="175.6576" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="115.3424" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">19,374</text><rect x="126.19199999999998" y="206.9834666666667" width="34.016" height="89.01653333333331" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="201.9834666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,818</text><rect x="164.20799999999997" y="228.14506666666665" width="34.016" height="67.85493333333335" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="223.14506666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,484</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="246.57600000000002" y="133.95146666666668" width="34.016" height="162.04853333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="128.95146666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17,873</text><rect x="284.59200000000004" y="217.26506666666666" width="34.016" height="78.73493333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="212.26506666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,684</text><rect x="322.608" y="237.25706666666667" width="34.016" height="58.742933333333326" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="232.25706666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,479</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="404.976" y="134.0784" width="34.016" height="161.9216" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="129.0784" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17,859</text><rect x="442.992" y="218.18986666666666" width="34.016" height="77.81013333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="213.18986666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,582</text><rect x="481.008" y="238.5264" width="34.016" height="57.473600000000005" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="233.5264" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,339</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="563.3760000000001" y="110.97653333333332" width="34.016" height="185.02346666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="105.97653333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">20,407</text><rect x="601.392" y="204.55360000000002" width="34.016" height="91.44639999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="199.55360000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,086</text><rect x="639.4080000000001" y="226.38613333333333" width="34.016" height="69.61386666666667" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="221.38613333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,678</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="721.7760000000001" y="76.4416" width="34.016" height="219.5584" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="71.4416" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">24,216</text><rect x="759.792" y="193.45600000000002" width="34.016" height="102.54399999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="188.45600000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,310</text><rect x="797.8080000000001" y="218.38933333333335" width="34.016" height="77.61066666666665" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="213.38933333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,560</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,33.51999999999998 301.6,49.84 460,54.60000000000002 618.4000000000001,40.31999999999999 776.8000000000001,55.96000000000001" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="33.51999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="49.84" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="54.60000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="40.31999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="55.96000000000001" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 영업이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">$</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><polyline points="66,108.21600000000001 262,124.64933333333335 458,114.828 654,93.56133333333335 850,119.46799999999999" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="108.21600000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="124.64933333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="114.828" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="93.56133333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="119.46799999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>EPS(회계)</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>19,374</td><td class="dn">17,873</td><td class="dn">17,859</td><td class="up">20,407</td><td class="hl up"><b>24,216</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>9,818</td><td class="dn">8,684</td><td class="dn">8,582</td><td class="up">10,086</td><td class="hl up"><b>11,310</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>7,484</td><td class="dn">6,479</td><td class="dn">6,339</td><td class="up">7,678</td><td class="hl up"><b>8,560</b></td></tr>
+<tr><td>순이익 ($백만) ⚠</td><td>5,901</td><td class="dn">5,178</td><td class="up">5,502</td><td class="up">6,369</td><td class="hl dn"><b>5,553</b></td></tr>
+<tr><td>영업이익률 (%) ⚠</td><td>38.6</td><td class="dn">36.2</td><td class="dn">35.5</td><td class="up">37.6</td><td class="hl dn"><b>35.3</b></td></tr>
+<tr><td>EPS ($) ⚠</td><td>38.22</td><td class="dn">33.97</td><td class="up">36.51</td><td class="up">42.01</td><td class="hl dn"><b>35.31</b></td></tr>
+<tr><td>12개월 이동 매출/영업이익/EPS</td><td colspan="4" class="rel">—</td><td class="hl up"><b>27,299 / 9,636 / 41.83</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> FY2025 매출이 +18.7%인데 회계 영업이익률은 −2.3%포인트임 —
+  HPS 인수에 따른 비용과 주식 수 증가가 회계 지표를 눌렀기 때문임.
+  회사가 앞세우는 조정 영업이익률은 오히려 45.9%로 다섯 해 만의 최고임.</div>
+<p class="note">⚠ 이 회사는 회계기준과 조정기준의 격차가 이 코퍼스에서 가장 큰 축에 듦 —
+  2분기 집계 영업이익률 35.1% 대 회사 발표 45.9%, 주당순이익 $12.19 대 $13.91.
+  차이의 상당 부분이 인수 관련 무형자산 상각과 분리 항목으로 보이나 콜에서 세부를
+  다루지 않았음 — 「확인 불가」.
+  이 회사를 볼 때는 ① 운용자산 ② 유기적 기본수수료 성장률 ③ 조정 영업이익률 세
+  축으로 봐야 하며, 회사도 그렇게 설명함.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 사업 지표</h2>
+<p class="sub">단위 $백만 · 26.2Q 는 2026년 4~6월 · 집계(회계기준)</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">8,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="88.17599999999999" y="111.618" width="34.016" height="184.382" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="106.618" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,423</text><rect x="126.19199999999998" y="207.736" width="34.016" height="88.26400000000001" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="202.736" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,596</text><rect x="164.20799999999997" y="232.896" width="34.016" height="63.10400000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="227.896" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,856</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="246.57600000000002" y="74.69399999999999" width="34.016" height="221.306" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="69.69399999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,509</text><rect x="284.59200000000004" y="185.43200000000002" width="34.016" height="110.56799999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="180.43200000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,252</text><rect x="322.608" y="215.964" width="34.016" height="80.036" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="210.964" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,354</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="404.976" y="57.72800000000001" width="34.016" height="238.272" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="52.72800000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,008</text><rect x="442.992" y="201.65" width="34.016" height="94.35" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="196.65" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,775</text><rect x="481.008" y="215.89600000000002" width="34.016" height="80.10399999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="210.89600000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,356</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="563.3760000000001" y="68.26799999999997" width="34.016" height="227.73200000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="63.26799999999997" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,698</text><rect x="601.392" y="186.656" width="34.016" height="109.344" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="181.656" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,216</text><rect x="639.4080000000001" y="218.48000000000002" width="34.016" height="77.51999999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="213.48000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,280</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="721.7760000000001" y="55.144000000000005" width="34.016" height="240.856" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="50.144000000000005" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,084</text><rect x="759.792" y="178.088" width="34.016" height="117.912" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="173.088" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,468</text><rect x="797.8080000000001" y="211.51" width="34.016" height="84.49000000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="206.51" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,485</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,63.43999999999997 301.6,49.84 460,67.51999999999998 618.4000000000001,64.80000000000001 776.8000000000001,57.31999999999999" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="63.43999999999997" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="49.84" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="67.51999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="64.80000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="57.31999999999999" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 영업이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="10" y="16" font-size="11" fill="#b9c2d0">$</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><polyline points="66,137.796 262,158.212 458,171.668 654,92.904 850,114.596" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="137.796" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="158.212" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="171.668" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="92.904" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="114.596" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>EPS(회계)</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.2Q</th><th>25.3Q</th><th>25.4Q</th><th>26.1Q</th><th>26.2Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>5,423</td><td class="up">6,509</td><td class="up">7,008</td><td class="dn">6,698</td><td class="hl up"><b>7,084</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>2,596</td><td class="up">3,252</td><td class="dn">2,775</td><td class="up">3,216</td><td class="hl up"><b>3,468</b></td></tr>
+<tr><td>영업이익 ($백만) ⚠</td><td>1,856</td><td class="up">2,354</td><td class="up">2,356</td><td class="dn">2,280</td><td class="hl up"><b>2,485</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>1,593</td><td class="dn">1,323</td><td class="dn">1,127</td><td class="up">2,212</td><td class="hl dn"><b>1,914</b></td></tr>
+<tr><td>영업이익률 (%) ⚠</td><td>34.2</td><td class="up">36.2</td><td class="dn">33.6</td><td class="up">34.0</td><td class="hl up"><b>35.1</b></td></tr>
+<tr><td>EPS ($) ⚠</td><td>10.19</td><td class="dn">8.43</td><td class="dn">7.27</td><td class="up">14.06</td><td class="hl dn"><b>12.19</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>1,275</td><td class="up">1,336</td><td class="up">2,147</td><td class="dn">-1,086</td><td class="hl up"><b>1,118</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 집계 매출이 $54.2억 → $70.8억으로 +31%이며 회사 발표와 일치함 —
+  다만 영업이익률은 집계 35.1%, 회사 발표 조정 45.9%로 10.8%포인트 차이임.
+  매출 성장의 상당 부분이 HPS 인수이며 기본수수료 약 $2.3억, 성과보수 $1.15억임.</div>
+<p class="note">⚠ <b>표는 회계기준, 본문 강조 수치는 조정 기준임</b>.
+  ⚠ <b>분기 순이익과 주당순이익이 크게 흔들림</b> —
+  26.1Q $14.06 → 26.2Q $12.19이며, 비영업 투자손익(이번 분기 +$1.7억)이
+  들어 있기 때문임.
+  세큐리타이즈 상장으로 보유하게 된 보통주 730만 주가 앞으로도 투자 손익으로 평가된다고
+  밝혔으므로 변동성이 이어짐.</p>
+
+<h3>사업 지표 · 회사 발표 기준</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>지표</th><th>값</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>운용자산</td><td class="up"><b>사상 최고 $15.3조</b></td>
+  <td class="rel">2026년 들어 <b>+$1조 초과</b> · 상반기 유입이 <b>2025년 상반기의 두 배 초과</b></td></tr>
+<tr class="hl"><td>순유입</td><td class="up"><b>$1,920억</b></td>
+  <td class="rel">유기적 기본수수료 +8% · 8분기 연속 목표 이상 ·
+    12개월 $8,680억(+10%)</td></tr>
+<tr class="hl"><td>아이셰어스</td><td class="up"><b>$1,780억</b></td>
+  <td class="rel">운용자산 $6조 초과 · <b>5분기 연속 두 자릿수 유기적 기본수수료 성장</b> ·
+    올해 +12% · 유럽 연초 이후 $800억(AUM $1.5조) ·
+    아시아·태평양 현지 설정이 $1,000억 돌파</td></tr>
+<tr><td>액티브 ETF</td><td class="up"><b>$200억</b>(분기)</td>
+  <td class="rel">최근 1년 $700억 초과 · <b>3년 만에 7위 → 3위</b></td></tr>
+<tr class="hl"><td>사모 시장</td><td class="up"><b>$150억</b></td>
+  <td class="rel">사모신용 $60억(투입) · 인프라 $50억 · PE 솔루션 $30억 ·
+    <b>사모신용 모금 마감·통보 약 $220억</b></td></tr>
+<tr><td>⚠ 기관 인덱스</td><td class="dn"><b>−$410억</b></td>
+  <td class="rel">저수수료 지수 주식에 몰림 · ⚠ 현금 −$70억(미 국채 펀드 환매)</td></tr>
+<tr class="hl"><td>시스템 플랫폼</td><td class="up"><b>AUM $4,000억</b>(2년 2배)</td>
+  <td class="rel">순유입 $200억 · 「운용자산의 90% 넘게가 3·5년 기간에 동종·벤치마크를
+    앞섬」 · 알파 신호 1,000개 초과 + 인공지능 리서치 엔진 ·
+    시장중립 펀드가 유동성 대체투자에 사상 최고 $70억</td></tr>
+<tr><td>아페리오</td><td class="up"><b>AUM $2,000억 근접</b></td>
+  <td class="rel">5년 만에 4배 초과 · 2분기 $70억(롱온리·롱숏 반반) ·
+    2026년 약 $200억(2025년 $150억 초과, 5년 연속 사상 최고)</td></tr>
+<tr><td>기술</td><td class="up"><b>ACV +15%</b></td>
+  <td class="rel">매출 +13% · 장기 목표 10%대 초중반 ·
+    <b>알라딘·이프런트·프레퀸</b></td></tr>
+<tr class="hl"><td>디지털 자산</td><td><b>연계 AUM 약 $1,100억</b></td>
+  <td class="rel"><b>2030년 매출 목표 $5억</b> · <b>서클 준비금 $600억 운용</b>
+    (스테이블코인 $3,000억 시장의 약 1/4) · <b>토큰화 MMF 등록신청서 2건</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 회사의 성장은 자산 규모가 아니라 수수료율이 높은 쪽으로의
+  구성 이동에서 나옴.
+  기관 인덱스에서 −$410억이 빠지는데도 유기적 기본수수료가 +8%인 것이 그 증거임.</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026-07-15 · 로런스 핑크 회장 겸 최고경영자 · 마틴 스몰 최고재무책임자 ·
+로버트 캐피토 사장 · 크리스토퍼 미드 법무총괄 · 애널리스트 7명
+(질의응답 전 문항과 축어 전문은 부록)</p>
+
+<h3>데이터센터·인프라 · 「할 수 있는 회사는 몇 곳뿐」</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>사상 최대 거래</td>
+  <td class="rel">「몇 주 안에 마무리될 것으로 보는 얼라인드 데이터센터가 그
+    증거입니다. 저희는 AIP 와 GIP, MGX를 모아 지금까지 알려진 데이터센터 인프라 거래
+    가운데 가장 큰 거래를 만들었습니다」.
+    인프라 상반기에 AES 상장 폐지 인수, 유럽 토지 임대사 TCR, 중견시장 전략의
+    서밋 리지 파트너스 지분 인수도 있었음</td></tr>
+<tr class="hl"><td>고객 구조의 변화</td>
+  <td class="rel">「이 초대형 클라우드 사업자를 생각하면, 재무상태표가 가벼운
+    회사에서 데이터센터를 짓고 기반을 짓는 데 큰 재무상태표가 필요한 회사가 되었습니다.
+    그들은 그 관계 전체를 제공할 수 있는 전략 협력자를 찾고 있습니다.
+    그것을 할 수 있는 회사는 몇 곳뿐입니다」.
+    오라클(FY26Q4)의 「설비투자 순현금지출 $700억, 조달 $400억」과 같은 사건의 공급
+    쪽임</td></tr>
+<tr class="hl"><td>부채가 자기자본보다 큼</td>
+  <td class="rel">「지금 인프라와 관련된 아주 큰 금융을 함께 동시에 진행하고 있으며,
+    당연히 자기자본이 큰 몫을 하지만 부채 쪽 구성은 훨씬 더 큽니다」 ·
+    「인프라 투자의 J 곡선은 정말 이제야 빨라지기 시작했습니다 … 저희는 그 아주
+    초입에 있습니다」</td></tr>
+<tr><td>발굴의 결합</td>
+  <td class="rel">「GIP 와 HPS는 발굴 쪽에서도 함께 오고 있습니다. 공동 기회의
+    파이프라인이 … 특히 디지털 인프라에서 그렇습니다」</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 회사가 인공지능 설비투자의 자금 공급 쪽 병목을 푸는 자리에
+  들어갔음.
+  골드만삭스가 「금융 제공 여력이 수요를 못 따라간다」고 한 그 수요를,
+  블랙록은 보험사 자산과 사모 펀드로 받고 있음.</div>
+
+<h3>보험사 자산의 사모 전환 · 「지금 실제로 벌어지고 있다」</h3>
+<ul class="blt">
+<li>「2026년 들어 지금까지 보험사를 위한 고등급·인프라 부채 위임을 약 100억 달러
+  마감했습니다 … 특히 장기 부채를 가진 보험사는 국채 대비 150에서 350베이시스포인트를
+  벌 수 있습니다」</li>
+<li>「보험사와의 대화에서, 아마 주마다 두세 곳씩 더 있는데, 세계 곳곳의 갈수록 많은
+  보험사가, 세계라는 말을 강조하고 싶습니다만, 자산 기반의 더 높은 수익률을 얻으려고
+  사모 시장에 더 접근하려 하고 있습니다. 저희는 이것이 빨라지는 것을 봅니다」</li>
+<li>「저희가 가진 8,000억 달러의 보험 자산을 이야기했습니다. 그 자산의 5%나 10%를
+  전환할 수 있으면 평균 순수수료에 엄청난 상승을 더합니다 … 그것이 지금 실제로
+  벌어지고 있습니다. 빨라지기만 하고 있습니다」.
+  즉 $400~800억이 저수수료 공모에서 고수수료 사모로 옮겨 간다는 뜻임</li>
+<li><b>사모신용 신용 품질은 「안정」이라고 밝혔음</b> —
+  「지난해 4분기에 일부 사모신용에서 개별 위험이 있었습니다. 신용 측면에서 실제로
+  안정을 봤습니다. 사모 투자에서 지급의 신용 품질에 실제 변화는 보이지 않습니다」.
+  ⚠ 다만 「저희 기관 투자자가 사모신용에 할인이 있느냐라고 묻지 않고 지나가는 주가
+  없다고 하겠습니다」</li>
+<li><b>사모신용 스프레드가 넓어졌다고 밝혔음</b> —
+  「사모신용 스프레드가 넓어졌습니다. 팀이 좋은 기회를 보고 아주 잘 투입하고
+  있습니다. 싱글 B의 공모 시장 비교 대상 대비 상대 가치 기준으로, 기관 투자자가 이
+  환경에서 더 많은 사모신용 돈을 넣는 데 아주 적극적입니다」</li>
+</ul>
+
+<h3>토큰화 · 「새 유통 채널로 들어가는 창끝」</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>단계</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>① 전통과 탈중앙 잇기</td>
+  <td class="rel"><b>IBIT · ETHA · BUIDL</b> — 「모두 디지털 원생 상품에 투자하며 각
+    범주에서 가장 큽니다」</td></tr>
+<tr class="hl"><td>② 스테이블코인 준비금</td>
+  <td class="rel">「이미 서클을 위해 600억 달러의 준비금을 운용하고 있으며,
+    3,000억 달러 스테이블코인 시장의 약 4분의 1에 해당합니다. … 선택받는 준비금 운용사가
+    되고 싶습니다」</td></tr>
+<tr class="hl"><td>③ 장기 상품 토큰화</td>
+  <td class="rel">「토큰화 머니마켓펀드에 대한 등록신청서 두 건을 증권거래위원회에
+    냈습니다. 하나는 기존 펀드의 이더리움 토큰화 주식 클래스이고, 다른 하나는 일간 배당
+    재투자 같은 기능을 더한 더 디지털 원생적인 전략입니다」 ·
+    「여러 체인에서 접근할 수 있고 … 자금 흐름이 디지털 지갑 안에서 온체인으로
+    이루어지는」</td></tr>
+<tr class="hl"><td>시장 규모의 규정</td>
+  <td class="rel">「세상에 디지털 지갑이 50억 개 있다는 점입니다. 토큰화 자산은
+    완전히 새로운 유통 채널로 들어가는 창끝입니다. 완전히 새로운 부류의 투자자에 닿는
+    것이며 순수한 유기적 성장 기회입니다 … 암호화폐와 디지털 지갑의 2조 달러 넘는 자산,
+    3,000억 달러의 스테이블코인 … 이것이 모두 아이셰어스의 잠재 신규 투자자입니다」 ·
+    「저희는 디지털 지갑에서 자체적으로 도는 자산운용사를 만들고 싶습니다」</td></tr>
+<tr><td>목표</td>
+  <td class="rel"><b>디지털 자산 연계 운용자산 약 $1,100억</b> →
+    <b>2030년 매출 $5억 사업</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>마진과 자본 · 「47%를 굴린 적이 있다」</h3>
+<ul class="blt">
+<li>「이번 분기 마진을 천장으로 보지 않습니다. 2021년에 블랙록을 47%에 가까운
+  마진으로 굴렸습니다. 그때는 대규모 사모 시장 조직이 없었습니다 … 45%나 46%를
+  천장으로 보지 않습니다」</li>
+<li><b>두 지렛대를 밝혔음</b> —
+  ① 「수수료 기반 이익 마진이 최고 수준의 사모 시장 회사 수준인 50% 넘게로
+  올라가는 것」(GIP·HPS 는 합류 시 50% 초과),
+  ② 「건설적인 시장과 유입의 더 높은 수수료율, 강한 유기적 성장으로 회사 전체
+  영업이익률도 끌어올릴 수 있다」</li>
+<li><b>2030년 목표를 다시 밝혔음</b> —
+  「매출의 30% 넘게를 사모 시장과 기술에서 낸다는 목표는 그 효과(시장 변동)를
+  누그러뜨리고 더 꾸준한 두 자릿수 주당순이익 성장과 마진 확대를 밀려는 것입니다」 ·
+  총 모금 목표 $4,000억(2025~2030)</li>
+<li><b>자사주 매입 상향</b> —
+  「앞으로 분기마다 최소 5억 5,000만 달러를 되살 것으로 봅니다. 1월에 밝힌 이전
+  안내보다 높습니다」 ·
+  연간 주주환원 $57억 초과(2025년 +16%)</li>
+</ul>
+
+<h3>유통 수수료 압력 · 「통행료는 없다」</h3>
+<ul class="blt">
+<li>⚠ <b>질문의 배경</b> — 메릴린치의 수익 배분 수수료 인상, 슈왑의 상장지수펀드 플랫폼
+  수수료 인상</li>
+<li><b>회사의 답</b> —
+  「저희 지수 상장지수펀드 유통 철학과 관행에는 통행료가 들어 있지 않습니다.
+  저희는 미국 주요 유통사 누구에게서도 접근받지 않았고, 지수 상장지수펀드 통행료에 대한
+  어떤 활발한 협상에도 있지 않습니다」</li>
+<li>「고객 수요가 뮤추얼펀드로 표현되든 액티브 상장지수펀드로 표현되든 경제성이
+  뜻있게 다르지 않습니다. 오히려 액티브 상장지수펀드가 유통사와 발행사 양쪽에 더
+  낫습니다」</li>
+<li><b>협상력의 근거</b> —
+  「고객과 유통 협력사가 저희에게 늘 말하는 것은, 쓰고 싶은 플랫폼에 아이셰어스가
+  들어 있어야 한다는 것입니다」</li>
+</ul>
+
+<h3>질의응답 전 문항</h3>
+
+<div class="qa"><div class="q">Q1. (크레이그 지겐탈러 · 뱅크오브아메리카) <b>아페리오</b> 의 직접 지수화와 세금 고려 롱숏 갱신, 그리고 이 주제에 다리가 있는지.</div>
+<div class="a">(마틴 스몰) 「저희 고객은 교육과 집, 안전, 안녕을 자산군 수준의 수익으로 치르지
+  않습니다. 세후 달러로 치릅니다. 우리 업계가 고객이 세금 뒤에 남기는 것으로 포트폴리오를
+  최적화하는 일을 전반적으로 더 잘할 수 있다고 봅니다. 그것이 구조적 성장 주제입니다」 ·
+  「아페리오는 2분기에 70억 달러의 순유입을 냈고 롱온리와 롱숏에 대략 반반 …
+  2026년 유입은 약 200억 달러 … 「다섯 해 연속 사상 최고」」 ·
+  「롱숏 전략이 세금 고려 투자의 다음 성장 범주라고 봅니다 … 사모 시장에서 생기는
+  이익 일부를 상쇄하는 데 보완이 될 것」.</div></div>
+
+<div class="qa"><div class="q">Q2. (마이클 사이프러스 · 모건스탠리) <b>토큰화</b> 의 앞으로 12개월 단계와 핵심 이정표는.</div>
+<div class="a">(마틴 스몰) <b>세 갈래를 제시했음</b> —
+  ① 전통·탈중앙 잇기(IBIT·ETHA·BUIDL),
+  ② 「이미 서클을 위해 600억 달러의 준비금을 운용 … 3,000억 달러 스테이블코인
+  시장의 약 4분의 1」,
+  ③ 「토큰화 머니마켓펀드에 등록신청서 두 건을 … 냈습니다」.
+  「세상에 디지털 지갑이 50억 개 … 토큰화 자산은 완전히 새로운 유통 채널로
+  들어가는 창끝입니다 … 순수한 유기적 성장 기회」.</div></div>
+
+<div class="qa"><div class="q">Q3. (알렉스 블로스틴 · 골드만삭스) <b>보험 기회</b> 의 진척과 사모 시장 보험 관련 운용자산의 앞날은.</div>
+<div class="a">(로런스 핑크) 「2026년 들어 약 100억 달러를 마감 … 장기 부채를 가진 보험사는
+  국채 대비 150에서 350베이시스포인트를 벌 수 있습니다 … 주마다 두세 곳씩 더」 ·
+  「8,000억 달러의 보험 자산 … 5%나 10%를 전환할 수 있으면 평균 순수수료에
+  엄청난 상승 … 지금 실제로 벌어지고 있습니다」 ·
+  「이 초대형 클라우드 사업자 … 그 관계 전체를 제공할 수 있는 전략 협력자를
+  찾고 있습니다. 그것을 할 수 있는 회사는 몇 곳뿐입니다」 ·
+  <b>사모신용 모금 마감·통보 약 $220억</b>.</div></div>
+
+<div class="qa"><div class="q">Q4. (마이크 브라운 · UBS) <b>마진 45.9%</b> 의 요인과 앞으로 12~18개월의 추가 확대 여지는.</div>
+<div class="a">(마틴 스몰) 「이번 분기 마진을 천장으로 보지 않습니다. 2021년에 … 47%에 가까운
+  마진으로 굴렸습니다 … 45%나 46%를 천장으로 보지 않습니다」 ·
+  「GIP 와 HPS 둘 다 합류할 때 수수료 기반 이익 마진이 50%를 넘었습니다」 ·
+  「매출의 30% 넘게를 사모 시장과 기술에서 낸다는 목표는 그 효과를 누그러뜨리고 …
+  두 자릿수 주당순이익 성장과 마진 확대를 밀려는 것」.</div></div>
+
+<div class="qa"><div class="q">Q5. (패트릭 데이빗 · 오토노머스) <b>유통 수수료 인상</b> 이 더 넓은 흐름이 될 위험과, 블랙록이 피할 수 있는지.</div>
+<div class="a">(마틴 스몰) 「저희 지수 상장지수펀드 유통 철학과 관행에는 통행료가 들어 있지
+  않습니다. 저희는 미국 주요 유통사 누구에게서도 접근받지 않았고 … 어떤 활발한 협상에도
+  있지 않습니다」 ·
+  「고객 수요가 뮤추얼펀드로 표현되든 액티브 상장지수펀드로 표현되든 경제성이
+  뜻있게 다르지 않습니다」 ·
+  「쓰고 싶은 플랫폼에 아이셰어스가 들어 있어야 한다」.</div></div>
+
+<div class="qa"><div class="q">Q6. (벤 부디시 · 바클레이스) <b>사모 시장 유입</b> 의 구성을 더 풀어 달라.</div>
+<div class="a">(마틴 스몰) 「2분기 사모 시장 유입은 150억 달러 … 60억 달러가 사모신용 …
+  사모신용 스프레드가 넓어졌습니다 … 싱글 B의 공모 시장 비교 대상 대비 상대 가치
+  기준으로 … 아주 적극적입니다」 ·
+  「인프라 플랫폼의 올해 상반기는 기록에 남을 만큼 바빴습니다 — AES 상장 폐지
+  인수, TCR, 얼라인드 데이터센터, 서밋 리지 파트너스」 ·
+  「중남미 고객과 함께 사모주식 솔루션에서 30억 달러 자금 집행」 ·
+  총 모금 목표 $4,000억(2025~2030).</div></div>
+
+<div class="qa"><div class="q">Q7. (브라이언 베델 · 도이체방크) <b>유럽 아이셰어스</b> 의 진전과 미국 자산 수요, 토큰화의 몫은.</div>
+<div class="a">(로런스 핑크) 「유럽의 상장지수펀드 성장이 미국이 겪은 것과 같은 형태의 곡선을
+  겪고 있습니다. 당연히 다섯에서 여덟 해쯤 늦게요」 ·
+  「여러 해 만에 처음으로 자기 나라에 투자하는 쪽으로의 더 큰 움직임을 보고
+  있습니다 … 진짜 자국화가 벌어지는 것을 보고 있습니다」 ·
+  「저희 유입이 유럽의 다음 네 상장지수펀드 사업자를 합친 것과 같습니다」 ·
+  ⚠ 「대부분 세계 투자자의 달러 기반 자산 배분이 최대 수준으로 돌아왔습니다 …
+  달러의 변동성은 … 몫을 합니다」.
+  (마틴 스몰) 「비트코인과 이더리움이 30% 떨어지는 것을 봤습니다. 그런데 유럽
+  비트코인 상장지수펀드로 아주 강한 유입 … 6억 5,000만 달러가 넘습니다」.</div></div>
+
+<div class="qa"><div class="q">Q8. (알렉스 본드 · KBW) <b>알라딘과 프레퀸</b> 의 흐름과 시너지, 그리고 인공지능의 영향은.</div>
+<div class="a">(마틴 스몰) 「기술은 투자 실적의 주 엔진입니다. 영업 지렛대의 주 엔진입니다 …
+  고객이 기술 지출을 앞당기고 있고, 더 적은 수의 제공사로 모으고 있습니다」 ·
+  「노동부가 제안한 안전항 규칙은 수탁자 기준이 401(k) 안의 사모 자산에
+  엄격한 자료 성과 벤치마킹을 요구할 것임을 분명히 합니다 … 비상장 사업개발회사와
+  사모신용의 요동 … 그 더 많은 투명성을 가져오는 능력이 프레퀸에 진짜 촉진제입니다」.
+  (로런스 핑크) 「저희는 아직 거기 있지 않습니다. 공모 시장 영역에서 제공되는
+  분석과 자료의 총체에서 아직 아무도 거기 있지 않습니다 … 공모와 사모 시장을 매끄럽게
+  오가는 분석에 대한 수요가 아주아주 중요합니다」.</div></div>
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>인프라 자금의 공급원</b> <span class="to">· 우호</span> — 「 AIP 와 GIP, MGX를 모아 지금까지 알려진 데이터센터 인프라 거래 가운데 가장 큰 거래를 만들었습니다 」 (얼라인드 데이터센터) · 「 인프라 투자의 J 곡선은 정말 이제야 빨라지기 시작했습니다 … 저희는 그 아주 초입에 있습니다 」. 골드만삭스가 「금융 제공 여력이 수요를 못 따라간다」고 한 그 수요를, 블랙록이 보험사 자산과 사모 펀드</li>
+<li><b>보험 자산의 사모 전환</b> <span class="to">· 주의</span> — 「 장기 부채를 가진 보험사는 국채 대비 150에서 350베이시스포인트를 벌 수 있습니다 … 주마다 두세 곳씩 더 … 세계 곳곳의 갈수록 많은 보험사가, 세계라는 말을 강조하고 싶습니다만 」 · 「 8,000억 달러의 보험 자산 … 5%나 10%를 전환 … 지금 실제로 벌어지고 있습니다 」. 「세계」를 강조했으므로</li>
+<li><b>토큰화 = 새 유통 채널</b> <span class="to">· 참고</span> — 「 세상에 디지털 지갑이 50억 개 … 토큰화 자산은 완전히 새로운 유통 채널로 들어가는 창끝입니다 … 순수한 유기적 성장 기회입니다 」 · 서클 준비금 $600억 운용(스테이블코인 시장의 약 1/4) · 토큰화 머니마켓펀드 등록신청서 2건. 세계 최대 자산운용사가 디지털 지갑을 유통망으로 규정했음 — 국내 증권·운용</li>
+<li><b>아시아 아이셰어스</b> <span class="to">· 우호</span> — 「 아시아·태평양에서는 현지에 설정된 아이셰어스가 이번 분기에 자산 1,000억 달러를 넘었습니다 」 · 유럽은 연초 이후 $800억(AUM $1.5조). 「 여러 해 만에 처음으로 자기 나라에 투자하는 쪽으로의 더 큰 움직임 … 진짜 자국화 」 — 국내에서도 국내 자산 상장지수펀드로의 자금 이동이 같은 흐름일 수</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">⚠ <b>이 통화에 한국 실명은 나오지 않았음</b> —
+다만 「아시아·태평양에서는 현지에 설정된 아이셰어스가 이번 분기에 자산 1,000억 달러를
+넘었습니다」 로 아시아 지역이 짚였음.
+더 중요한 것은 이 회사가 인공지능 인프라의 자금 공급자로 자리 잡았다는 점임</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th>방향</th><th class="rel">근거와 🔎 해석</th></tr></thead>
+<tbody>
+<tr class="hl"><td>인프라 자금의 공급원</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">「AIP 와 GIP, MGX를 모아 지금까지 알려진 데이터센터 인프라 거래
+    가운데 가장 큰 거래를 만들었습니다」(얼라인드 데이터센터) ·
+    「인프라 투자의 J 곡선은 정말 이제야 빨라지기 시작했습니다 … 저희는 그 아주
+    초입에 있습니다」.
+    골드만삭스가 「금융 제공 여력이 수요를 못 따라간다」고 한 그 수요를,
+    블랙록이 보험사 자산과 사모 펀드로 받고 있음.
+    국내 데이터센터·전력 사업의 자금 조달 상대가 은행이 아니라 자산운용사로
+    옮겨 갈 수 있다는 뜻임</td></tr>
+<tr class="hl"><td>보험 자산의 사모 전환</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">「장기 부채를 가진 보험사는 국채 대비 150에서 350베이시스포인트를
+    벌 수 있습니다 … 주마다 두세 곳씩 더 … 세계 곳곳의 갈수록 많은 보험사가, 세계라는
+    말을 강조하고 싶습니다만」 ·
+    「8,000억 달러의 보험 자산 … 5%나 10%를 전환 … 지금 실제로 벌어지고
+    있습니다」.
+    <b>「세계」를 강조했으므로 국내 보험사도 대상임</b> —
+    국내 보험사의 해외 사모신용·인프라 부채 배분이 늘어날 흐름이며,
+    국내 채권시장에는 수요 이탈 요인임.
+    ⚠ 같은 콜에서 「기관 투자자가 사모신용에 할인이 있느냐라고 묻지 않고 지나가는
+    주가 없다」 고도 밝혔음</td></tr>
+<tr class="hl"><td>토큰화 = 새 유통 채널</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「세상에 디지털 지갑이 50억 개 … 토큰화 자산은 완전히 새로운
+    유통 채널로 들어가는 창끝입니다 … 순수한 유기적 성장 기회입니다」 ·
+    서클 준비금 $600억 운용(스테이블코인 시장의 약 1/4) ·
+    토큰화 머니마켓펀드 등록신청서 2건.
+    세계 최대 자산운용사가 디지털 지갑을 유통망으로 규정했음 —
+    국내 증권·운용의 토큰증권」 논의를 「상품」이 아니라 채널」로 다시 봐야 한다는 뜻임</td></tr>
+<tr><td>아시아 아이셰어스</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">「아시아·태평양에서는 현지에 설정된 아이셰어스가 이번 분기에
+    자산 1,000억 달러를 넘었습니다」 ·
+    유럽은 연초 이후 $800억(AUM $1.5조).
+    「여러 해 만에 처음으로 자기 나라에 투자하는 쪽으로의 더 큰 움직임 … 진짜
+    자국화」 —
+    국내에서도 국내 자산 상장지수펀드로의 자금 이동이 같은 흐름일 수 있음.
+    ⚠ 다만 「대부분 세계 투자자의 달러 기반 자산 배분이 최대 수준으로 돌아왔습니다」</td></tr>
+<tr><td>세후 최적화·직접 지수화</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「저희 고객은 교육과 집, 안전, 안녕을 자산군 수준의 수익으로 치르지
+    않습니다. 세후 달러로 치릅니다」 ·
+    아페리오 $2,000억 근접(5년 4배 초과), 관리계좌·SMA·모델 $8,000억 근접.
+    국내에서도 세후 최적화와 직접 지수화가 다음 성장 축이 될 수 있음 —
+    다만 세제 구조가 다르므로 그대로 옮기기는 어려움</td></tr>
+<tr><td>사모 자산의 투명성 규제</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">「노동부가 제안한 안전항 규칙은 수탁자 기준이 401(k) 안의 사모
+    자산에 엄격한 자료 성과 벤치마킹을 요구할 것임을 분명히 합니다」 ·
+    「비상장 사업개발회사와 사모신용의 요동 … 내가 소프트웨어에 어디에 노출되어
+    있는가」.
+    퇴직연금에 사모 자산을 넣으려면 자료·벤치마킹 인프라가 먼저라는 뜻이며,
+    국내 퇴직연금 제도 논의에도 같은 순서가 걸림</td></tr>
+<tr><td>⚠ 회계와 조정의 격차</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">⚠ 집계 영업이익률 35.1% 대 회사 발표 조정 45.9%,
+    <b>주당순이익 $12.19 대 $13.91</b>.
+    ⚠ 대형 인수(HPS·GIP·프레퀸)를 한 자산운용사를 볼 때 조정 지표만 보면 과대,
+    회계 지표만 보면 과소임.
+    국내 금융지주·운용사의 인수 후 실적을 볼 때도 같은 잣대가 필요함</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 국내에 가장 값진 것은 보험사 자산의 사모 전환이 세계적으로
+  벌어지고 있다는 확인임.
+  「국채 대비 150~350bp」라는 유인이 명시됐고 회사가 「세계」를 강조했으므로,
+  국내 보험사의 해외 사모신용·인프라 부채 배분이 늘어날 흐름이며 이는 국내 채권 수요에
+  이탈 요인임.</div>
+<p class="note"><b>세 갈래로 읽어야 함</b> —
+  ① <b>자금</b>: 인공지능 인프라의 자금 공급이 은행 → 자산운용사·보험사로 옮겨 가고 있음,
+  ② <b>채널</b>: 세계 최대 운용사가 디지털 지갑 50억 개를 유통망으로 규정했으므로
+  토큰증권을 상품」이 아니라 「채널로 봐야 함,
+  ③ <b>구성</b>: 기관 인덱스에서 −$410억이 빠지는데도 유기적 기본수수료가 +8%임 —
+  수수료율이 높은 쪽으로의 이동이 성장의 실체임.
+  ⚠ 회계와 조정 지표의 격차가 10.8%포인트이므로 한쪽만 보면 오독함.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">이 회사는 매출·이익 가이던스 대신 2030년 목표로 방향을 밝힘</p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="198" y2="198" stroke="#252d3a" stroke-width="1"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">8,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="122.19999999999999" y="98.733" width="42" height="157.267" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="93.733" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,423</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="280.6" y="67.23899999999998" width="42" height="188.76100000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="62.238999999999976" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,509</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="439" y="52.768" width="42" height="203.232" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="47.768" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,008</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="597.4000000000001" y="61.75799999999998" width="42" height="194.24200000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="56.75799999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,698</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="755.8000000000001" y="50.56400000000002" width="42" height="205.43599999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="45.56400000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,084</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="202" font-size="11" fill="#fbbf24">10%</text><text x="864" y="144" font-size="11" fill="#fbbf24">20%</text><text x="864" y="86" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,57.639999999999986 301.6,46.03999999999999 460,61.119999999999976 618.4000000000001,58.80000000000001 776.8000000000001,52.41999999999999" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="57.639999999999986" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="46.03999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="61.119999999999976" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="58.80000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="52.41999999999999" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 분기 매출, 선은 영업이익률(우축)</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>목표·전망</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>조정 영업이익률</td><td><b>45% 이상</b>(연간)</td>
+  <td class="rel">2분기 45.9% · <b>「45%나 46%를 천장으로 보지 않습니다」</b> ·
+    수수료 기반 이익 마진은 <b>50% 넘게</b> 목표</td></tr>
+<tr class="hl"><td>2030년 구성</td><td><b>매출의 30% 초과</b></td>
+  <td class="rel"><b>사모 시장 + 기술에서</b> —
+    「그 효과(시장 변동)를 누그러뜨리고 … 두 자릿수 주당순이익 성장과 마진 확대를
+    밀려는 것」</td></tr>
+<tr class="hl"><td>총 모금</td><td><b>$4,000억</b>(2025~2030)</td>
+  <td class="rel">「계속 좋은 진척」 · 2026년 사모신용 모금 마감·통보 약 $220억</td></tr>
+<tr><td>기술 ACV</td><td><b>10%대 초중반</b>(장기)</td>
+  <td class="rel">2분기 +15% · 「목표를 다시 확인」</td></tr>
+<tr><td>디지털 자산</td><td><b>매출 $5억</b>(2030년)</td>
+  <td class="rel">현재 연계 운용자산 약 $1,100억</td></tr>
+<tr class="hl"><td>자사주 매입</td><td class="up"><b>분기당 최소 $5.5억</b></td>
+  <td class="rel">2분기 $4.5억 · <b>「1월에 밝힌 이전 안내보다 높습니다」</b> ·
+    연간 주주환원 <b>$57억 초과(2025년 +16%)</b></td></tr>
+<tr><td>일반관리비</td><td><b>한 자릿수 중반 증가</b></td>
+  <td class="rel">HPS·프레퀸 영향을 연환산한 기준</td></tr>
+<tr><td>세율</td><td><b>약 25%</b></td>
+  <td class="rel">2026년 남은 기간 진행률</td></tr>
+<tr><td>⚠ 마감 예정</td><td class="rel">—</td>
+  <td class="rel"><b>얼라인드 데이터센터 몇 주 안 마감 예정</b> ·
+    ⚠ <b>이 유입은 아직 반영되지 않았음</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="judge">💡 <b>핵심 판단</b> — 이 회사의 전망은 성장률이 아니라 구성비로 표현됨.
+  「2030년까지 매출의 30% 초과를 사모 시장과 기술에서」라는 목표가 곧
+  시장 변동에 덜 흔들리는 손익을 만들겠다는 뜻이며, 그것이 마진 확대의 근거임.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>얼라인드 데이터센터</b> — <b>마감과 유입 반영 규모</b>.</li>
+<li><b>보험 전환</b> — $8,000억의 5~10% 전환이 분기 유입으로 나타나는지.</li>
+<li><b>토큰화</b> — <b>등록신청서 2건이 승인·출시되는지</b>.</li>
+<li><b>유기적 기본수수료</b> — <b>8분기 연속 목표 이상이 이어지는지</b>.</li>
+<li><b>조정 영업이익률</b> — <b>45.9%가 47%를 향해 가는지</b>.</li>
+<li><b>기관 인덱스</b> — <b>−$410억 유출이 계속되는지</b>.</li>
+<li><b>유통 수수료</b> — <b>「통행료 협상 없음」이 유지되는지</b>.</li>
+<li><b>사모신용</b> — 「스프레드가 넓어졌다」가 신용 사건」으로 번지는지.</li>
+<li>⚠ <b>비영업 손익</b> — 세큐리타이즈 730만 주 평가가 순이익 변동성」을 키우는지.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-07-15 「블랙록 2026년 2분기 실적 컨퍼런스콜」 전문.
+  <b>로런스 핑크 회장 겸 최고경영자</b>, <b>마틴 스몰 최고재무책임자</b>,
+  <b>로버트 캐피토 사장</b>, <b>크리스토퍼 미드 법무총괄</b>. 애널리스트 7명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). <b>12월 결산</b> · 통화 <b>USD</b>.
+  마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① ⚠ <b>표는 회계기준, 본문 강조 수치는 조정 기준임</b> —
+  2분기 집계 영업이익률 35.1% 대 회사 발표 45.9%, 주당순이익 $12.19 대 $13.91.
+  차이의 성격을 콜에서 다루지 않았음 — 「확인 불가」.
+  ② ⚠ 얼라인드 데이터센터 거래의 금액을 밝히지 않았음 — 「지금까지 알려진 가장 큰 거래」라는
+  표현만 제시했음.
+  ③ ⚠ <b>보험 자산 전환의 시점표를 제시하지 않았음</b> — 「지금 실제로 벌어지고 있다」는 정성 표현임.
+  ④ ⚠ 디지털 자산 매출 $5억은 2030년 목표이며 현재 매출을 밝히지 않았음.
+  ⑤ ⚠ 토큰화 머니마켓펀드의 승인 시점을 밝히지 않았음 — 등록신청서 제출 단계임.
+  ⑥ ⚠ 사모신용에서 「지난해 4분기 개별 위험」이 있었음을 인정했고,
+  기관 투자자가 「할인이 있느냐」고 계속 묻는다고 밝혔음.
+  ⑦ ⚠ 기관 인덱스 순유출 −$410억의 고객·지역 구성을 밝히지 않았음.
+  ⑧ ⚠ 비영업 투자손익(이번 분기 +$1.7억)이 순이익 변동성을 키움 —
+  세큐리타이즈 보통주 730만 주가 앞으로도 평가 대상임.
+  ⑨ ⚠ 유통 수수료(통행료)에 대해 「협상에 있지 않다」고 했으나
+  경쟁사·업계 전반의 흐름은 확인할 수 없음.
+  ⑩ ⚠ <b>이 통화에 한국 실명이 나오지 않았음</b> —
+  아시아는 「현지 설정 아이셰어스 $1,000억 돌파」로만 짚였고,
+  ⑤ 는 자금 흐름의 구조 변화를 국내에 옮겨 읽은 것임.
+  ⑪ <b>컨센서스 수치를 확보하지 못했음</b></li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 블랙록 2026년 2분기 컨퍼런스콜 — 2026년 7월 15일</p>
+<p>사회자: 안녕하십니까. 오늘 진행을 맡은 셸리입니다. 블랙록 2026년 2분기 실적 전화회의에 오신 모든 분을 환영합니다. 오늘 통화의 진행은 회장 겸 최고경영자 로런스 D. 핑크, 최고재무책임자 마틴 S. 스몰, 사장 로버트 S. 캐피토, 법무총괄 크리스토퍼 J. 미드가 맡습니다. 배경 소음을 막기 위해 모든 회선이 음소거되어 있습니다. 발표 뒤에 질의응답이 있습니다. 미드 님, 시작해 주십시오.</p>
+<p>크리스토퍼 미드: 안녕하십니까. 블랙록 법무총괄 크리스 미드입니다. 시작하기 전에, 이 통화에서 여러 미래 예측 진술을 할 수 있음을 다시 말씀드립니다. 블랙록의 실제 결과는 당연히 이 진술과 다를 수 있다는 점을 짚어 드립니다. 아시다시피 블랙록은 증권거래위원회에 보고서를 제출했고, 그 안에 블랙록의 결과가 오늘 말씀과 크게 달라지게 할 수 있는 요인이 일부 나열되어 있습니다. 블랙록은 어떤 미래 예측 진술도 갱신할 의무를 지지 않습니다.</p>
+<p>그럼 마틴에게 넘기겠습니다.</p>
+<p>마틴 스몰: 크리스, 고맙습니다. 안녕하십니까. 2026년 2분기 결과를 말씀드리게 되어 기쁩니다. 래리에게 넘기기 전에 재무 실적과 사업 결과를 짚겠습니다.</p>
+<p>실적 발표문에는 회계기준과 조정 기준 재무 결과가 모두 공시되어 있습니다. 둘 사이의 대조는 오늘 보도자료에 붙은 표에 들어 있습니다. 저는 주로 조정 기준 결과에 집중하겠습니다.</p>
+<p>2026년 상반기 블랙록의 사상 최고 순유입과 유기적 기본수수료는 공모 시장과 사모 시장, 기술 전반에서 투자 환경을 만드는 거대한 흐름의 한가운데에 있는 회사임을 또렷이 보여 주는 증거입니다.</p>
+<p>세계 곳곳의 자산관리사와 기관이 시장 주기를 넘어 블랙록과 함께 꾸준히 자라고 있습니다. 상장지수펀드 모델 포트폴리오부터 개인 맞춤 별도관리계좌, 시스템 전략과 소득 중심 전략, 그리고 인프라와 사모신용까지 그렇습니다.</p>
+<p>최근 12개월 동안 순유입 8,680억 달러와 유기적 기본수수료 성장 10%로, 저희 결과는 블랙록이 고객이 단기 불확실성 너머 장기 성장을 보도록 돕는 전체 포트폴리오의 전천후 전략 협력자임을 보여 줍니다.</p>
+<p>저희는 인공지능과 디지털·물리 기반 시설의 넓은 기회를 만들고 고객을 그것에 잇습니다. 벤치마크와 주식 시장 구조의 세대적 변화에서 성공할 자리를 잡도록 돕습니다. 자본시장과 디지털 자산에 대한 투자자 접근을 넓히고 있습니다. 자산관리 플랫폼을 돌리는 초개인화되고 세금 효율적인 포트폴리오를 만드는 데서 시장 선도자이자 점유율을 크게 늘리는 곳입니다. 보장 소득과 사모 시장에 대한 접근으로 은퇴 포트폴리오의 미래를 다시 짜고 있습니다.</p>
+<p>고객은 공모와 사모 시장에 걸친 자산운용과 기술의 통합 플랫폼에 보답하고 있습니다. 고객이 원하는 것이기 때문입니다. 그들은 하나의 포트폴리오를 짓고 있습니다. 더 쪼개진 세상이 고객을 블랙록에 더 가까이 데려와 조각을 이해하고 하나의 일관된 전략으로 묶어 규모 있게 성과를 내게 합니다.</p>
+<p>블랙록은 이 빨라지는 힘의 한가운데에 있는 선도자입니다. 생태계 파괴는 더 많은 돈이 움직이고 겨루어 얻을 가치가 더 커진다는 뜻입니다.</p>
+<p>강한 흐름이 보입니다. 유기적 기본수수료가 한 해 전 이맘때보다 50% 넘게 높습니다. 더 품질 높은 유기적 성장과 재무 틀에 대한 절제, 일관된 자본 환원이 구조적으로 더 높은 마진과 이어지는 두 자릿수 이익 성장으로 가는 분명한 길을 만듭니다. 잉여현금흐름 성장에 큰 확신이 있어 계획한 자사주 매입 수준을 올립니다.</p>
+<p>2분기에 매출과 영업이익, 주당순이익에서 두 자릿수 증가를 냈고 셋 다 새 분기 최고에 이르렀습니다. 영업이익률 45.9%는 한 해 전보다 260베이시스포인트 넓어졌고 거의 다섯 해 만의 최고 수준에 이르렀습니다. 1,920억 달러의 순유입을 냈고 유기적 기본수수료 성장 8%에 해당합니다. 두 해 꼬박 목표를 웃도는 유기적 기본수수료 성장은 이 수준의 실적이 지속 가능함을 뒷받침합니다. 고객 관계의 오래감과 성장의 다변화를 보여 줍니다.</p>
+<p>재무 결과로 넘어가겠습니다. 2분기 매출 71억 달러는 전년 대비 31% 높았습니다. 유기적 성장과 높아진 시장이 평균 운용자산에 준 영향, HPS 인수, 그리고 높아진 기술서비스·구독 매출이 이끌었습니다.</p>
+<p>영업이익 29억 달러는 39% 올랐고 주당순이익 13.91달러는 한 해 전보다 15% 높았습니다. 주당순이익에는 낮아진 비영업 이익과 높아진 실효세율, 그리고 2025년 7월 1일 HPS 거래 종결에 딸린 이번 분기의 늘어난 주식 수도 반영되어 있습니다.</p>
+<p>이번 분기 비영업 결과에는 1억 7,000만 달러의 순투자이익이 들어 있고, 주로 지분법 이익과 저희 투자 자산의 현금 유출입 없는 평가이익이 이끌었습니다. 여기에 더해 7월 초 세큐리타이즈의 상장 이후 저희는 보통주 730만 주를 보유하고 있으며 앞으로도 투자 손익으로 평가될 것입니다.</p>
+<p>2분기 조정 세율은 약 25%였습니다. 2026년 남은 기간에도 25%가 합리적인 예상 진행률이라고 계속 봅니다.</p>
+<p>2분기 기본수수료와 증권 대차 매출 57억 달러는 전년 대비 29% 올랐고, 평균 운용자산에 대한 시장 베타의 긍정 영향과 유기적 기본수수료 성장, 그리고 HPS 에서 나온 약 2억 3,000만 달러의 기본수수료가 이끌었습니다. 같은 일수 기준으로 연환산 실효수수료율은 1분기와 대체로 같았습니다. 사모 시장과 액티브 상장지수펀드, 시스템 전략 같은 구조적 성장 영역에 대한 고객 수요가 순유입의 수수료율을 계속 끌어올리고 있습니다.</p>
+<p>성과보수 3억 500만 달러는 한 해 전보다 늘었고 주로 대체투자에서 나온 높아진 매출을 보여 주며 HPS 에서 나온 1억 1,500만 달러의 성과보수가 들어 있습니다.</p>
+<p>분기 기술서비스·구독 매출은 한 해 전보다 13% 올랐습니다. 연간 계약가치는 전년 대비 15% 늘었습니다. 장기적으로 10%대 초중반의 연간 계약가치 성장에 계속 다짐하고 있습니다.</p>
+<p>총비용은 전년 대비 25% 늘었고 보상과 판매·자산·계정, 일반관리비가 모두 높아졌습니다. 직원 보상·복리후생 비용은 28% 올랐고 높아진 영업이익과 성과보수에 딸린 성과급 증가, 그리고 HPS 직원 합류에 딸린 인원 증가를 보여 줍니다. 판매·자산·계정 비용은 한 해 전보다 26% 늘었고 주로 높아진 유통·서비스 비용과 직접 펀드 비용이 이끌었습니다. 일반관리비는 17% 늘었고 주로 HPS 인수의 영향 때문입니다. HPS 와 프레퀸의 영향을 연환산하면 연간 일반관리비가 한 자릿수 중반 비율로 늘 것으로 계속 봅니다.</p>
+<p>되풀이되는 수수료 기반 이익에서는 더 큰 마진 확대를 계속 내고 있습니다. 모든 성과보수와 관련 보상의 영향을 빼면 2분기 조정 영업이익률은 46.5%였을 것이고 전년 대비 260베이시스포인트 올랐습니다.</p>
+<p>저희 자본 관리 전략은 계속 먼저 투자하고 그다음 배당과 자사주 매입을 합쳐 초과 현금을 주주에게 돌려주는 것입니다. 2분기에 4억 5,000만 달러어치를 되샀습니다. 지금 올해 자본 지출 계획을 바탕으로, 시장과 다른 조건에 따라 달라질 수 있습니다만, 앞으로 분기마다 최소 5억 5,000만 달러를 되살 것으로 봅니다. 1월에 밝힌 이전 안내보다 높습니다.</p>
+<p>유입으로 넘어가겠습니다. 2분기에 블랙록은 총 1,920억 달러의 순유입을 냈습니다. 유입은 고객 채널과 상품 유형, 지역, 그리고 액티브와 인덱스 전략에 걸쳐 다변화되어 있었습니다.</p>
+<p>2분기에 1,780억 달러의 순유입을 봤습니다. 핵심 주식과 지수 채권 상장지수펀드가 각각 850억 달러와 610억 달러의 순유입으로 이끌었습니다. 액티브 상장지수펀드의 흐름이 이어져 200억 달러의 순유입을 냈고, 고객이 유동성 있고 세금 효율적인 포장을 통해 실적을 찾고 있습니다. 프리시전이 150억 달러를 더했고 고객이 아이셰어스 해외·섹터 주식 상장지수펀드로 전술적 시각을 표현했습니다.</p>
+<p>아이셰어스 상장지수펀드는 다섯 분기 연속 두 자릿수 유기적 기본수수료 성장을 냈고, 액티브와 프리시전 같은 더 높은 가치의 상장지수펀드 범주가 힘을 냈습니다.</p>
+<p>리테일 순유입 190억 달러는 액티브 채권 제안으로 들어온 폭넓은 유입과 아페리오·유동성 대체투자 펀드로 이어진 유입이 이끌었습니다.</p>
+<p>기관 액티브 순유입 440억 달러는 사모 시장과 채권, 시스템 전략, 그리고 외부위탁운용과 타깃데이트 제안의 힘이 이끌었습니다. 기관 인덱스 순유출 410억 달러는 저수수료 지수 주식에 몰려 있었습니다. 전체적으로 기관 채널은 이번 분기에 9%의 장기 유기적 기본수수료 성장을 냈고, 액티브와 대체투자에 대한 고객 수요의 덕을 봤습니다.</p>
+<p>사모 시장에서는 블랙록의 회전이 돌고 있습니다. 자본을 모으고, 절제 있게 투입하고, 고객에게 돌려주는 것입니다. 사모신용 투입과 인프라 모금, 사모주식 솔루션의 아웃소싱 위임 부분 편입이 이끌며 합계 150억 달러의 순유입을 봤습니다.</p>
+<p>끝으로 이번 분기 현금의 70억 달러 순유출은 미국 국채 펀드 환매 때문이었고, 맞춤 유동성 해법 설정이 일부 상쇄했습니다. 저희 맞춤화 능력과 규모가 현금 관리의 이어지는 성장을 밀고 있으며 운용자산이 한 해 전보다 10% 늘었습니다.</p>
+<p>저희는 2030년과 그 너머로 가는 길이 역사상 자본시장의 성장과 참여가 가장 크게 넓어지는 시기 가운데 하나라고 봅니다. 인구 구조와 커지는 은퇴 필요, 세대 간 부의 이전, 구조적 재정적자, 빠른 혁신 주기라는 힘이 있습니다. 이 힘이 상품의 폭과 규모, 기술, 세계적 존재를 갖춘 전문 자산운용사가 만든 투자 해법에 대한 수요를 키우고 있습니다. 이 힘이 투자자 기반을 넓히고 자본시장을 흐르는 자산을 늘리며, 블랙록이 가장 잘 제공할 수 있는 세계 전체 포트폴리오 해법에 강력한 장기 성장 기회를 만들고 있습니다.</p>
+<p>오늘 내고 있는 강한 재무 결과는 그 기회의 폭에 맞선 절제 있는 실행을 보여 줍니다. 사상 최고 매출과 영업이익, 주당순이익, 거의 46%의 영업이익률, 그리고 8%의 유기적 기본수수료 성장을 냈습니다. 저희 성장의 오래감과 앞에 놓인 기회에 자신이 있습니다.</p>
+<p>그럼 래리에게 넘기겠습니다.</p>
+<p>로런스 핑크: 마틴, 고맙습니다. 안녕하십니까. 통화에 함께해 주셔서 고맙습니다.</p>
+<p>거의 마흔 해 동안 블랙록은 세계 자본시장의 장기 성장에 대한 확신을 중심으로 세워졌습니다. 세계 자본시장은 세계 경제와 그것을 굴리는 회사와 사람에게 기회의 가장 역동적인 엔진 가운데 하나입니다.</p>
+<p>미국 주식시장이 계속 새 고점으로 오르고 있습니다. 수익이 미국 너머로 넓어지고 있습니다. 세계 시장 전망에 아주 낙관합니다. 새 기술이 촉발한 더 높은 기업 마진과 이익 흐름으로 훌륭한 시장 기초를 봅니다.</p>
+<p>블랙록은 이 성장의 직접 수혜자입니다. 세계 모든 지역에서 고객과 함께하는 규모와 자리 덕에 유기적 성장을 통해 자본시장 확대의 상방을 잡을 수 있습니다.</p>
+<p>고객 관계의 규모와 깊이가 그 어느 때보다 좋습니다. 고객이 통찰과 기회를 얻으려고 블랙록을 찾고 있으며, 이번 분기 결과와 2026년 들어 블랙록 운용자산이 1조 달러 넘게 늘어난 데서 드러납니다.</p>
+<p>한 해 전 이맘때 저희는 HPS 인수를 막 마쳤고 2030년 목표를 내놓았습니다. 네 분기 만에 GIP 와 HPS, 프레퀸의 결합이 이미 계획을 웃돌며 2030년 성장 궤적을 앞당기고 있습니다.</p>
+<p>고객이 지난 12개월 동안 블랙록에 8,680억 달러의 순유입으로 보답했고 유기적 기본수수료 성장 10%를 이끌었습니다. 저희 분기 영업이익이 39% 늘어 약 30억 달러입니다.</p>
+<p>저희는 업계에서 가장 폭넓은 투자 기술이 떠받치는, 공모와 사모 시장을 통합한 플랫폼을 중심으로 전략을 세웠습니다. 이제 그것이 고객을 더 깊이 받치게 하고 성장을 앞당기고 있습니다.</p>
+<p>고객이 2분기에 블랙록에 1,920억 달러의 순유입을 맡겼고, 사상 가장 강한 상반기에 이바지했습니다. 첫 여섯 달의 유입은 2025년 상반기의 두 배가 넘으며 운용자산을 사상 최고인 15조 3,000억 달러로 밀어 올렸습니다. 2분기 유기적 기본수수료 성장 8%도 사상 최고의 상반기 신규 기본수수료에 이바지합니다.</p>
+<p>프리미엄 영업이익률을 전년 대비 260베이시스포인트 넓혀 거의 46%로 만들었습니다. 마틴이 짚은 대로 앞으로의 성장에 대한 확신이 계획한 자사주 매입을 늘리게 했습니다. 계획한 배당과 자사주 매입으로 올해 57억 달러 넘게 주주에게 돌려줄 것으로 보며, 2025년 대비 16% 증가입니다.</p>
+<p>블랙록은 동시에 선도적인 공모 시장 운용사이자 숙련된 사모 시장 플랫폼이며 세계적인 기술 회사입니다. 그것은 이어지는 성장을 내도록 만들어진 모형이고, 여덟 분기 연속 목표 이상의 유기적 기본수수료 성장으로 나타나고 있습니다. 또 넓어지는 마진과 커지는 자본 환원 계획을 뜻하기도 합니다. 흐름이 여기서 더 쌓일 뿐이라고 봅니다.</p>
+<p>공모와 사모 시장 자산운용과 기술을 함께 묶어 온 일이 블랙록을 고객 자본의 선호 목적지로 만듭니다. 고객이 자산운용과 기술에서 대규모 맞춤 해법으로 블랙록을 갈수록 더 고르고 있습니다. 2분기 고객 활동에는 어느 해외 고객의 70억 달러 연금 위임 자금 집행과, 수십억 달러 규모 사모주식 솔루션 아웃소싱 위임의 첫 자금 집행이 들어 있습니다.</p>
+<p>은퇴는 세계 수백만 명에게 블랙록의 사명이 살아나는 곳이며 가장 중요한 성장 우선순위 가운데 하나입니다. 라이프패스 페이체크가 은퇴 소득에 집중하는 새 제도 후원자를 계속 끌어오고 있습니다. 이제 운용자산 300억 달러로 자랐습니다. 미래의 은퇴 포트폴리오는 공모 시장과 사모 시장, 보장 소득을 함께 쓸 것이라고 봅니다. 블랙록은 그런 계좌를 규모 있게 관리하는 데 필요한 라이프패스와 투자 전문성, 기술과 자료를 제공할 중심 자리에 있습니다.</p>
+<p>기술 연간 계약가치가 2분기에 15% 자랐고, 고객이 알라딘을 여러 상품 해법과 통합 운영체제로 활용했습니다. 공모와 사모 시장 양쪽에 걸친 종합 자료·작업 흐름 해법을 고객에게 주려고 새 능력과 인공지능 분석 도구를 계속 만들고 있습니다.</p>
+<p>아이셰어스는 운용자산 6조 달러가 넘는 세계에서 가장 크고 넓은 상장지수펀드 플랫폼입니다. 저희는 범주 혁신과 세계적으로 넓어지는 상장지수펀드 채택을 이끌면서 그 덕을 보고 있습니다. 유럽에서 아이셰어스는 연초 이후 800억 달러를 모아 운용자산을 1조 5,000억 달러로 만들었습니다. 아시아·태평양에서는 현지에 설정된 아이셰어스가 이번 분기에 자산 1,000억 달러를 넘었습니다. 아이셰어스의 세계적 규모와 현지 닿음, 혁신 속도가 모든 고객 채널에서 저희를 남다르게 합니다.</p>
+<p>아이셰어스 2분기 순유입 1,780억 달러가 사상 최고의 상반기에 이바지합니다. 저희는 올해 12%의 유기적 기본수수료 성장으로 업계를 이끌고 있습니다. 지수 채권 상장지수펀드는 610억 달러로 새 분기 최고를 냈습니다.</p>
+<p>저희 액티브 상장지수펀드는 지난 한 해 동안 700억 달러가 넘는 순유입을 모았고 2026년 액티브 유입에서 업계를 이끌고 있습니다. 지난 세 해 만에 저희는 액티브 상장지수펀드 운용사 7위에서 3위가 되었고, 자리를 더 높일 뜻이 있습니다.</p>
+<p>더 넓은 액티브 조직 전반에도 흐름이 있어 자산군 전반에 다변화된 530억 달러의 순유입을 봤습니다. 전략소득기회 펀드와 고수익 채권 펀드가 180억 달러의 액티브 채권 순유입을 이끌었습니다.</p>
+<p>저희 시스템 플랫폼은 블랙록이 규모와 자료, 기술을 고객의 성과로 바꾸는 가장 또렷한 사례 가운데 하나입니다. 시스템 주식 운용자산의 90% 넘게가 세 해와 다섯 해 기간에 동종 그룹이나 중앙값, 벤치마크를 앞서고 있으며 팀이 고객에게 초과 수익을 내고 있습니다. 저희 시스템 주식 투자자는 수십 년치 독점 자료와 1,000개가 넘는 알파 신호, 그리고 인공지능 기반 리서치 엔진을 살려 수익을 냅니다.</p>
+<p>시스템 주식의 알파 흐름은 상장지수펀드와 40년법 펀드, 기관 헤지펀드 같은 여러 포장을 오갑니다. 그 폭이 이번 분기 200억 달러의 시스템 순유입으로 나타나고 있습니다. 운용자산이 지난 두 해 만에 2,000억 달러에서 이제 4,000억 달러로 두 배가 되었습니다. 투자자가 요인과 신호에 걸쳐 동적으로 배분해 초과 수익을 낼 수 있는 전략을 찾으면서 수요가 빨라지고 있습니다.</p>
+<p>블랙록 시스템 상장지수펀드는 이번 분기에 60억 달러의 액티브 상장지수펀드 순유입을 냈습니다. 최상위 4분위의 글로벌 주식 시장중립 펀드가 유동성 대체투자에 사상 최고인 70억 달러의 순유입을 이끌었습니다.</p>
+<p>고성과 시스템 롱숏 전략과 사모 시장 상시개방 펀드의 결합이 자산관리 채널에서 블랙록을 성과 중심 대체투자 제공사로 남다르게 합니다. 고객이 장기 사모 투자와 유동성 있고 동적인 수익·위험 관리 원천의 균형을 잡게 합니다.</p>
+<p>자산관리에서 맞춤 해법에 대한 수요가 커지고 있습니다. 어드바이저가 최종 고객의 구체적인 필요에 맞춰 포트폴리오를 맞추려 합니다. 블랙록은 모델 포트폴리오든 옵션 전략이든 직접 지수화든 그 능력을 규모 있게 낼 좋은 자리에 있습니다.</p>
+<p>아페리오는 어드바이저가 세금을 고려한 직접 지수화와 롱숏 전략을 활용하면서 두 자릿수 유기적 성장을 계속 보고 있습니다. 아페리오의 운용자산은 이제 2,000억 달러에 다가서며, 다섯 해 전 인수를 마친 뒤 네 배 넘게 늘었습니다.</p>
+<p>스파이더록도 비슷한 길을 걷고 있습니다. 올해 두 분기 연속 10억 달러가 넘는 사상 최고 유입을 냈습니다. 두 해 전 인수 이후 운용자산이 거의 세 배인 130억 달러가 되었습니다.</p>
+<p>이것이 블랙록의 성공적인 인수 접근의 최신 사례입니다. 저희는 고객이 필요로 하는 능력을 사서 세계 플랫폼에 통합하고, 그들이 홀로 할 수 있던 것보다 빠르게 키웁니다. GIP 와 HPS, 프레퀸도 앞으로의 성장에서 같은 형태를 따를 것이라고 확신합니다.</p>
+<p>저희는 사모 시장에서 자본을 움직이는 뜻있는 기회를 실행하고 있고 흐름이 이미 기대를 넘고 있습니다.</p>
+<p>인프라에서는 블랙록과 GIP 플랫폼의 닿음이 최상급 투자 기회로의 더 빠른 투입으로 이어졌고, 그 결과 더 빠른 모금으로 이어졌습니다. 몇 주 안에 마무리될 것으로 보는 얼라인드 데이터센터가 그 증거입니다. 저희는 AIP 와 GIP, MGX 를 모아 지금까지 알려진 데이터센터 인프라 거래 가운데 가장 큰 거래를 만들었습니다.</p>
+<p>사모 시장에 대한 기관 수요가 계속 커지고 있으며, 일반계정에서 더 높은 수익률을 잡으려는 보험사도 그렇습니다. 이번 분기에 규모 있는 고등급 투자 부채 위임과 인프라 부채 위임을 여러 건 맺었고, 지난 한 해 동안 저희에게 주어진 공모에서 사모로의 이동 자금을 투입하고 있습니다.</p>
+<p>GIP 와 HPS 는 발굴 쪽에서도 함께 오고 있습니다. 공동 기회의 파이프라인이 결합 플랫폼에 대한 저희 확신을 굳히는 방식으로 쌓이고 있으며 특히 디지털 인프라에서 그렇습니다.</p>
+<p>블랙록은 전통 자산운용사가 아니고 순수 사모 시장 회사도 아닙니다. 저희를 남다르게 하는 것은 하나의 공통 플랫폼 위에서 내놓는 것의 폭입니다. 공모와 사모 시장, 액티브와 인덱스, 자료와 기술, 그리고 전체 포트폴리오 조언입니다.</p>
+<p>기술과 투자의 교차점에 앉아 온 수십 년, 그리고 인공지능이 이제 더 많은 사람을 시장으로 데려와 장기 저축 전략을 세우도록 돕는 능력을 앞당기고 있습니다.</p>
+<p>자본시장 접근을 넓히는 것은 블랙록이 하는 일의 핵심입니다. 저는 저희가 할 수 있는 가장 중요한 일 하나가 더 많은 사람이 자기 나라와 함께 자라도록 돕는 것이라고 말해 왔습니다. 미국에서 블랙록은 재무부의 최근 트럼프 계좌 프로그램 출범을 받치게 되어 자랑스럽습니다. 아이셰어스 상장지수펀드 두 종이 올해 안에 투자 선택지로 제공될 것으로 봅니다.</p>
+<p>더 많은 사람이 자본시장의 장기 성장에서 이득을 보도록 돕는 것이 저희의 가장 큰 기회의 원천입니다. 그렇게 해서 더 높고 더 오래가는 유기적 성장을 냅니다. 저희가 자본시장에 잇는 모든 투자자가 블랙록이 맡아 운용하는 자본의 풀을 넓힙니다. 은퇴를 통해서든 상장지수펀드를 통해서든 트럼프 계좌를 통해서든 사모 시장을 통해서든 그렇습니다.</p>
+<p>고객이 포트폴리오의 더 많은 부분, 지갑의 더 많은 몫을 블랙록에 맡기면서 유기적 성장이 빨라집니다. 유기적 성장을 밀어 주는 것은 자료가 아니라 저희의 폭이며, 그 덕에 어떤 시장 환경에서도 성과를 낼 수 있습니다. 저희 규모는 마진을 넓히면서 자라게 합니다. 이번 분기 결과에서 보입니다. 유기적 기본수수료 성장 8%와 거의 46%의 영업이익률, 15%의 주당순이익 성장, 그리고 갈수록 커지는 주주 환원입니다.</p>
+<p>더 많은 고객이 시장에 참여하도록 도울수록 저희 성장도 더 쌓입니다. 더 높은 유기적 성장, 더 높은 이익 성장, 그리고 주주를 위한 더 큰 가치 창출로요.</p>
+<p>앞서 말씀드린 대로 저희 흐름은 빨라지고 있습니다. 다시 말씀드리지만 블랙록의 앞으로의 성장에 이보다 낙관한 적이 없습니다.</p>
+<p>사회자, 질문을 받겠습니다.</p>
+<p>사회자: 고맙습니다. 질문하실 분은 전화기에서 별표와 1을 눌러 주십시오. 첫 질문은 뱅크오브아메리카의 크레이그 지겐탈러 님입니다.</p>
+<p>로런스 핑크: 안녕하십니까, 크레이그.</p>
+<p>크레이그 지겐탈러: 안녕하십니까, 래리.</p>
+<p>로런스 핑크: 다 좋습니다.</p>
+<p>크레이그 지겐탈러: 아페리오에 대한 질문입니다. 직접 지수화와, 유동성 대체투자에 들어가는 세금 고려 롱숏 쪽 갱신을 주시겠습니까. 이 범주의 기초 수요가 계속 튼튼해지는 것으로 보입니다만, 이 주제에 다리가 있는지도 시각을 듣고 싶습니다.</p>
+<p>로런스 핑크: 마틴이 답하겠습니다.</p>
+<p>마틴 스몰: 크레이그, 질문 고맙습니다. 큰 틀부터 말씀드리면, 블랙록이 아페리오에 끌린 것은 기술 너머, 규모 너머, 투자 우수성 너머, 문화 어울림 너머의 것이었습니다. 아페리오라는 회사의 진짜 사명과 정신, 곧 세후 최적화 포트폴리오를 짓는 것이었습니다.</p>
+<p>저희 고객은 교육과 집, 안전, 안녕을 자산군 수준의 수익으로 치르지 않습니다. 세후 달러로 치릅니다. 우리 업계가 고객이 세금 뒤에 남기는 것으로 포트폴리오를 최적화하는 일을 전반적으로 더 잘할 수 있다고 봅니다. 그것이 구조적 성장 주제입니다.</p>
+<p>세후 최적화 포트폴리오를 짓는 것은 고객에게 좋습니다. 직접 지수화와 롱숏 사업에만 해당되는 것이 아닙니다. 8,000억 달러에 다가서는 저희 관리계좌와 별도관리계좌, 모델 사업 전반의 모든 포트폴리오 구성에 해당합니다.</p>
+<p>아페리오는 저희가 그 필요를 내다보고 실현한 훌륭한 인수 사례라고 봅니다. 튼튼한 기존 기술을 키우고 주주를 위한 새 매출 흐름을 만들었습니다.</p>
+<p>별도관리계좌는 자산관리와 프라이빗뱅킹, 대중부유층, 초고액 자산가 전반에서 업계의 진짜 구조적 성장 영역입니다. 아페리오는 2분기에 70억 달러의 순유입을 냈고 롱온리와 롱숏 전략에 대략 반반으로 나뉘었습니다. 아페리오의 2026년 유입은 약 200억 달러입니다. 이미 2025년의 사상 최고 유입 150억 달러를 넘어섰고 다섯 해 연속 사상 최고입니다. 래리가 말한 대로 인수 이후 운용자산이 네 배가 되어 2,000억 달러에 다가섭니다.</p>
+<p>130 대 30 이든 다른 변형이든, 알파 흐름을 가져와 세금에 맞춰 최적화하는 롱숏 전략이 세금 고려 투자의 다음 성장 범주라고 봅니다. 블랙록에 투자자의 가장 큰 과제를 푸는 정말 강한 도구가 있다고 봅니다. 상장지수펀드와 별도관리계좌, 직접 지수화, 사모 시장에 걸쳐 그렇게 할 수 있고, 롱숏 전략은 사모 시장에서 생기는 이익 일부를 상쇄하는 데 보완이 될 것입니다. 이것은 전체 포트폴리오 현상입니다. 세후 최적화 포트폴리오에 롱숏 전략을 넣을 수 있다는 것이 저희 2030년 계획의 핵심 구조적 성장 엔진 가운데 하나라고 봅니다.</p>
+<p>사회자: 다음 질문은 모건스탠리의 마이클 사이프러스 님입니다.</p>
+<p>로런스 핑크: 안녕하십니까, 마이클.</p>
+<p>마이클 사이프러스: 래리, 안녕하십니까. 토큰화에 대해 여쭙고 싶습니다. 아이셰어스 상장지수펀드를 비롯한 자산을 토큰화하겠다는 그림을 밝히셨고 BUIDL 로 진척을 보여 주셨습니다. 앞으로 12개월 동안 그 그림을 향해 더 나아가려고 밟을 단계와, 지켜보시는 핵심 이정표를 말씀해 주시겠습니까.</p>
+<p>마틴 스몰: 마이클, 고맙습니다. 마틴입니다. 저희는 디지털 자산의 운영 환경이 점점 더 건설적이 되고 있다고 봅니다. 저희 전략은 계속 고객 주도입니다. 규모 있는 규제된 접근에 집중하고 있습니다.</p>
+<p>이미 디지털 자산에 이어진 운용자산이 약 1,100억 달러 있습니다. 2030년 계획의 한 부분으로 이것을 블랙록에서 5억 달러 매출 사업으로 만들려 합니다.</p>
+<p>더 길게 보면 많은 투자자가 이미 디지털 자산을 갖고 있는 곳에서 블랙록 상품이 자체적으로 접근 가능하기를 바랍니다. 말씀하신 대로 아이셰어스 같은 장기 투자 상품을 토큰화할 방법을 살피고 있습니다. 투자자가 디지털 지갑을 떠나지 않고도 암호화폐와 스테이블코인, 그리고 장기 주식·채권 노출에 효율적으로 배분할 수 있게요. 디지털 지갑에서 자라고 번성할 수 있는 품질 높은 장기 투자 상품에 대한 접근을 만들려고 전통과 신규 참여자의 아주 넓은 집단과 함께 일하고 있습니다.</p>
+<p>저희가 하고 있고 각각에 이정표를 좇는 것이 셋 있습니다.</p>
+<p>첫째는 전통 금융 세계와 탈중앙 금융 시장을 잇는 것입니다. 디지털 자산 상품인 IBIT 와 ETHA, BUIDL 로 그것을 하고 있습니다. 모두 디지털 원생 상품에 투자하며 각 범주에서 가장 큽니다. 전통 자본시장에서 뜻있는 성장을 밀고 디지털과 전통 금융을 잇고 있습니다.</p>
+<p>둘째, 저희는 업계에서 선택받는 스테이블코인 준비금 운용사가 되고 싶습니다. 이미 서클을 위해 600억 달러의 준비금을 운용하고 있으며, 3,000억 달러 스테이블코인 시장의 약 4분의 1에 해당합니다. 스테이블코인에 앞으로 성장이 많다고 보며 선택받는 준비금 운용사가 되고 싶습니다.</p>
+<p>셋째이자 저희에게 가장 설레는 것은 국채 펀드와 아이셰어스 상장지수펀드, 그리고 장기적으로는 사모 시장까지 장기 투자 상품을 토큰화하는 것입니다. 그것을 위해 두 가지 조치를 했습니다. 최근 토큰화 머니마켓펀드에 대한 등록신청서 두 건을 증권거래위원회에 냈습니다. 하나는 기존 펀드의 이더리움 토큰화 주식 클래스이고, 다른 하나는 일간 배당 재투자 같은 기능을 더한 더 디지털 원생적인 전략입니다. 여러 체인에서 접근할 수 있고, 제3자가 스테이블코인 기반 설정과 환매를 받쳐 자금 흐름이 디지털 지갑 안에서 온체인으로 이루어지는 생태계에서 돌아갈 것으로 봅니다.</p>
+<p>스테이블코인과 디지털 지갑이 커지면서 고객은 그 디지털 생태계에서 자체적으로 돌아갈 수 있는 품질 높은 준비금·유동성 상품을 필요로 할 것입니다. 최근에 낸 이 신청서는 블랙록의 핵심 현금 관리 능력을 디지털 자산 고객이 이미 움직이고 있는 곳으로 가져가는 것입니다.</p>
+<p>제가 짚고 싶은 것은 세상에 디지털 지갑이 50억 개 있다는 점입니다. 토큰화 자산을 이야기할 때, 토큰화 자산은 완전히 새로운 유통 채널로 들어가는 창끝입니다. 완전히 새로운 부류의 투자자에 닿는 것이며 블랙록에는 순수한 유기적 성장 기회입니다. 시간이 가면서 토큰화할 수 있는 규모 있는 상품 생태계 전체가 있습니다. 암호화폐와 디지털 지갑의 2조 달러 넘는 자산, 그리고 3,000억 달러의 스테이블코인이 모두 자라는 것을 생각하면, 이것이 모두 아이셰어스의 잠재 신규 투자자입니다. 토큰화된 형태의 모델 포트폴리오와 별도관리계좌, 관리계좌의 잠재 신규 사용자이기도 합니다.</p>
+<p>저희는 디지털 지갑에서 자체적으로 도는 자산운용사를 만들고 싶습니다. 성장과 회복력을 만들고 더 많은 투자자를 시장으로 데려와 블랙록의 유기적 성장을 늘리는 방식으로 시장 참여자, 규제 당국과 함께 일하고 있습니다.</p>
+<p>사회자: 다음 질문은 골드만삭스의 알렉스 블로스틴 님입니다.</p>
+<p>로런스 핑크: 안녕하십니까, 알렉스.</p>
+<p>알렉스 블로스틴: 안녕하십니까, 래리, 마틴. GIP 와 HPS 가 계획을 앞선다는 말씀으로 돌아가고 싶습니다만, 보험 기회의 관점에서요. 몇 분기 전에 유동성에서 비유동성 채권 시장으로의 전환에 참여할 수 있는 블랙록 안의 자산 기반을 밝히셨습니다. 그 진척이 어떻게 펼쳐지는지, 앞으로 몇 해 동안 사모 시장 보험 관련 운용자산이 어디에 이를 것으로 보시는지 갱신을 듣고 싶습니다.</p>
+<p>로런스 핑크: 2026년 들어 지금까지 보험사를 위한 고등급·인프라 부채 위임을 약 100억 달러 마감했습니다. 당연히 복잡함이 다르고 부문과 거래 구조가 다릅니다만, 특히 장기 부채를 가진 보험사는 국채 대비 150에서 350베이시스포인트를 벌 수 있습니다.</p>
+<p>보험사와의 대화에서, 아마 주마다 두세 곳씩 더 있는데, 세계 곳곳의 갈수록 많은 보험사가, 세계라는 말을 강조하고 싶습니다만, 자산 기반의 더 높은 수익률을 얻으려고 사모 시장에 더 접근하려 하고 있습니다. 저희는 이것이 빨라지는 것을 봅니다.</p>
+<p>아마 제가 말씀드린 가장 중요한 것은 이 기회에서 HPS 와 GIP 가 얼마나 잘 통합되어 있는지에 정말 만족한다는 점입니다. 지금 인프라와 관련된 아주 큰 금융을 함께 동시에 진행하고 있으며, 당연히 자기자본이 큰 몫을 하지만 부채 쪽 구성은 훨씬 더 큽니다.</p>
+<p>이것이 보험사만이 아니라 세계 전반에서 계속 빨라질 것으로 봅니다. 인프라 투자의 J 곡선은 정말 이제야 빨라지기 시작했습니다. 그래서 이런 대규모 거래를 마치려면 대규모의 부채가 필요합니다. 저희는 그 아주 초입에 있습니다.</p>
+<p>기술 분야의 갈수록 많은 회사가 투자 필요의 전체 사슬에 걸쳐 어떻게 도울 수 있는지 저희에게 묻고 있습니다. 이 초대형 클라우드 사업자를 생각하면, 재무상태표가 가벼운 회사에서 데이터센터를 짓고 기반을 짓는 데 큰 재무상태표가 필요한 회사가 되었습니다. 그들은 그 관계 전체를 제공할 수 있는 전략 협력자를 찾고 있습니다. 그것을 할 수 있는 회사는 몇 곳뿐입니다. 블랙록과 HPS, GIP 의 결합은 발굴 쪽 전반에서 빨라지기만 하고 있습니다.</p>
+<p>더 많이 발굴할수록 보험사 같은 고객에게 가서 훨씬 더 많은 전환을 볼 수 있습니다.</p>
+<p>HPS 와 GIP 거래를 처음 알렸을 때 저희가 가진 8,000억 달러의 보험 자산을 이야기했습니다. 그 자산의 5%나 10%를 전환할 수 있으면 평균 순수수료에 엄청난 상승을 더합니다. 보험 업계와의 그런 관계를 완성하는 데 도움이 됩니다. 그것이 지금 실제로 벌어지고 있습니다. 빨라지기만 하고 있습니다.</p>
+<p>모든 투자자, 특히 자기 재무상태표에서 더 높은 수익을 위해 얼마간 더 비유동성 위험을 질 수 있다는 것을 알아가고 있는 보험 업계에 걸쳐 기회를 효과적으로 넓힐 좋은 자리에 있다고 봅니다. 그것이 오늘 수요의 상당 부분을 이끄는 것입니다.</p>
+<p>저희 사모신용 위임 전반에서도 모든 다른 위임에 걸쳐 순유입이 있습니다. 당연히 소매 쪽에 대한 헤드라인이 많습니다. 저희 기관 투자자가 「사모신용에 할인이 있느냐」라고 묻지 않고 지나가는 주가 없다고 하겠습니다. 지난해 4분기에 일부 사모신용에서 개별 위험이 있었습니다. 신용 측면에서 실제로 안정을 봤습니다. 사모 투자에서 지급의 신용 품질에 실제 변화는 보이지 않습니다. 전체적으로 모금은 마감·통보 기준 약 220억 달러입니다. 그것이 계속 밀고 빨라질 것으로 봅니다.</p>
+<p>사회자: 다음 질문은 UBS 의 마이크 브라운 님입니다.</p>
+<p>로런스 핑크: 안녕하십니까, 마이크.</p>
+<p>마이크 브라운: 안녕하십니까. 마틴, 마진에 대해 여쭙고 싶습니다. 이번 분기에 45.9%에 이르렀으니 연간 45% 이상 안내에 맞춰 가고 있고, 거의 다섯 해 만의 최고 수준입니다. 이번 분기 확대의 요인을 풀어 주시겠습니까. 구성이 이끈 영업 지렛대인지, 성과보수인지, 인수 시너지가 더 뜻있게 나오기 시작한 것인지, 그리고 그 이득이 얼마나 지속 가능한지요. 앞으로 12개월이나 18개월에 마진 확대가 얼마나 더 가능하고, 구조적 요인은 무엇이며, 인공지능과 기술, 사모 시장 같은 영역의 이어지는 투자와 어떻게 균형을 잡습니까.</p>
+<p>마틴 스몰: 마이크, 질문 고맙습니다. 블랙록은 주기를 넘어 업계 최고 수준의 마진을 계속 냅니다. 저희는 계속 45% 이상의 조정 영업이익률을 목표로 하며, 되풀이되는 수수료 기반 이익의 마진은 더 높습니다.</p>
+<p>저희는 전체 포트폴리오를 중심으로, 그리고 사모 시장과 상장지수펀드, 특히 디지털 자산과 시가총액 비가중 지수화, 성과 중심, 액티브 상장지수펀드, 별도관리계좌, 모델, 타깃데이트, 기술 같은 더 높은 가치 범주라는 구조적 성장 영역을 중심으로 블랙록을 짓는 것을 이야기해 왔습니다.</p>
+<p>이 범주의 유입과 기본수수료 성장은 더 전천후입니다. 시장에 덜 민감합니다. 그것이 더 구조적인 성장을 밀고, 더 높은 이익과 더 높은 마진을 낼 수 있는 더 일관된 매출 성장을 미는 데 중요한 부분입니다. 구조적으로 더 높은 조정 영업이익률을 미는 데 핵심 몫을 합니다.</p>
+<p>당연히 시장이 마진에 위아래로 계속 영향을 줄 수 있습니다만, 지난해 인베스터 데이에서 밝힌 2030년 목표, 곧 매출의 30% 넘게를 사모 시장과 기술에서 낸다는 목표는 그 효과를 누그러뜨리고 더 꾸준한 두 자릿수 주당순이익 성장과 마진 확대를 밀려는 것입니다.</p>
+<p>이번 분기에 거의 다섯 해 만의 최고 마진을 기록했고, 영업이익률과 되풀이 수수료 기반 이익 마진 모두 전년 대비 250베이시스포인트 넘게 넓어졌습니다. 이번 분기 영업이익률은 45.9%였고 성과보수와 관련 보상을 뺀 마진은 46.5%였습니다. 2030년 계획에서 밝힌 숫자로 잘 가고 있습니다.</p>
+<p>저는 이번 분기 마진을 천장으로 보지 않습니다. 2021년에 블랙록을 47%에 가까운 마진으로 굴렸습니다. 그때는 대규모 사모 시장 조직이 없었습니다. 시스템 주식 플랫폼의 실적이나 그 폭도 없었다고 봅니다. 오늘 저희가 가진 별도관리계좌와 멀티에셋 세금 관리 전략의 규모도 없었습니다.</p>
+<p>이제 엔진이 훨씬 많습니다. GIP 와 HPS 도 있고 둘 다 블랙록에 합류할 때 수수료 기반 이익 마진이 50%를 넘었습니다.</p>
+<p>구조적으로 마진 확대를 설계하는 데 주된 지렛대가 둘이라고 봅니다. 첫째는 수수료 기반 이익 마진이 최고 수준의 사모 시장 회사 수준인 50% 넘게로 올라가는 것입니다. 인수한 사업을 계속 키우면서, 그리고 아이셰어스와 디지털 자산, 시스템 주식에서 이미 크게 규모를 갖춘 조직으로 그렇게 할 수 있습니다.</p>
+<p>둘째로 건설적인 시장과 유입의 더 높은 수수료율, 강한 유기적 성장으로 회사 전체 영업이익률도 끌어올릴 수 있다고 봅니다. 앞서 말씀드린 대로 저희는 회사를 47%로 굴린 적이 있고, 45%나 46%를 천장으로 보지 않습니다.</p>
+<p>저희는 2030년 전략 전체를, 더 빠른 매출 성장과 유입의 더 높은 수수료율, 그리고 더 큰 규모와 영업 지렛대를 만드는 효율적인 기술 자동화 활용을 통해 구조적으로 더 높은 성장과 마진을 설계하는 것으로 봅니다. 그것이 2030년 계획에서 밝힌 마진 목표로 저희를 데려갈 것이라고 봅니다.</p>
+<p>사회자: 다음 질문은 오토노머스 리서치의 패트릭 데이빗 님입니다.</p>
+<p>로런스 핑크: 안녕하십니까, 패트릭.</p>
+<p>패트릭 데이빗: 안녕하십니까. 유통 쪽 질문입니다. 이번 주에 메릴린치가 수익 배분 수수료를 꽤 크게 올린다는 소식이 있었습니다. 슈왑이 상장지수펀드에 플랫폼 수수료를 올린다고 알린 뒤입니다. 특정 협력사가 무엇을 하는지 말씀하지 않으실 줄 압니다만, 이것이 더 넓은 흐름이 되어 순매출 역풍을 볼 위험을 말씀해 주시겠습니까. 블랙록의 규모와 중요성 덕에 이런 추가 플랫폼 수수료를 어떤 식으로 피할 수 있다고 보십니까.</p>
+<p>마틴 스몰: 패트릭, 제가 답하겠습니다. 마틴입니다.</p>
+<p>블랙록은 유통 협력사와 오랜 시간에 걸친 아주 남다른 관계를 갖고 있으며, 더 작은 규모의 발행사나 틈새 참여자와는 크게 다릅니다. 저희 지수 상장지수펀드 유통 철학과 관행에는 통행료가 들어 있지 않습니다. 저희는 미국 주요 유통사 누구에게서도 접근받지 않았고, 지수 상장지수펀드 통행료에 대한 어떤 활발한 협상에도 있지 않습니다.</p>
+<p>더 중요하게는, 저희는 상품을 넘어 유통 협력사와 그 어드바이저, 고객 모두를 돕는 아주 폭넓은 상생 유통 협력을 만든 성공 기록이 있습니다. 그 모두가 더 빠르게 자라도록 돕고 블랙록도 더 빠르고 더 일관되게 자라도록 돕습니다. 저희 브랜드와 능력이 유통 협력사와 어우러져 더 많은 가치와 더 많은 성장을 만듭니다.</p>
+<p>저희는 늘 유통 협력사와 여러 포장에 걸친 초과 수익 추구 40년법 상품을 두고 협력해 왔습니다. 그것은 모두 규제 공시에 나와 있습니다. 액티브 상장지수펀드에 대한 고객과 유통사 수요가 커지면서, 저희 상업 약정은 매력적인 경제성을 지키면서 유통을 받치도록 설계되어 있습니다.</p>
+<p>솔직히 말씀드리면 패트릭, 고객 수요가 뮤추얼펀드로 표현되든 액티브 상장지수펀드로 표현되든 경제성이 뜻있게 다르지 않습니다. 오히려 액티브 상장지수펀드가 유통사와 발행사 양쪽에 더 낫습니다. 고객 자산이 위탁 계좌에서 수수료 기반 자문 계좌로 계속 옮겨 가는 것은 유통 협력사와 블랙록 양쪽의 장기 수익성 있는 성장을 받칩니다.</p>
+<p>저희는 가장 넓고 품질 높은 제품군을 가진 세계 최대 상장지수펀드 제공사입니다만, 이 관계에 상품보다 훨씬 많은 것을 가져옵니다. 모델과 알라딘 웰스, 어드바이저 센터 같은 포트폴리오 구성 도구를 통해 조언과 기술 기반 능력을 가져옵니다. 블랙록 투자 연구소를 통해 사고 리더십을 가져옵니다. 어드바이저와 실무 컨설팅을 함께 하는 전담 어드바이저 인사이트 팀이 있고, 선도 포트폴리오 매니저에 대한 접근도 가져옵니다. 또 수백만 고객이 아이셰어스 해법에 접근하도록 전담하는 가장 큰 영업 인력도 갖고 있습니다.</p>
+<p>강조하고 싶은 것은 아이셰어스와 블랙록이 자산관리 플랫폼을 그 재무 어드바이저와 개인 투자자 고객에게 더 매력적으로 만든다는 점입니다. 고객과 유통 협력사가 저희에게 늘 말하는 것은, 쓰고 싶은 플랫폼에 아이셰어스가 들어 있어야 한다는 것입니다. 상장지수펀드의 가장 크고 가장 다변화된 제공사로서 아이셰어스가 들어 있어야 한다는 것입니다. 그것이 모두에게 상생입니다. 저희가 더 빠르고 더 일관되게 자라고, 그들도 더 빠르고 더 일관되게 자라며, 모두 함께 더 수익성 있게 자랍니다.</p>
+<p>사회자: 다음 질문은 바클레이스의 벤 부디시 님입니다.</p>
+<p>로런스 핑크: 안녕하십니까.</p>
+<p>벤 부디시: 안녕하십니까, 래리. 질문 받아 주셔서 고맙습니다. 오늘 통화에서 몇 번 이번 분기 사모 시장 유입의 구성을 짚어 주셨습니다. 마틴은 신용 투입과 인프라 모금을 말씀하셨고 래리는 따낸 투자등급 위임을 말씀하셨습니다. 조금 더 풀어 주시겠습니까. 신용 쪽에서 어떤 투입 활동을 보고 계신지, 인프라 쪽은 주력 펀드 주기를 벗어난 것으로 보이니 별도관리계좌가 많을 것 같습니다. 사모주식 아웃소싱 거래도 말씀하셨습니다. 이렇게 탄탄한 유입 분기로 이어진 것이 무엇인지, 그것이 앞으로 몇 분기에 무엇을 뜻하는지 조금 더 짚어 주십시오.</p>
+<p>마틴 스몰: 모금과 투입을 둘러싸고 세 가지가 벌어지고 있다고 말씀드리겠습니다. 높은 수준의 목표와 진척, 그리고 인프라와 사모신용 투입을 조금 말씀드리겠습니다.</p>
+<p>먼저 저희는 사모 시장 투입과 모금 양쪽에서 아주 강한 파이프라인을 실행하고 있습니다. 인프라와 신용 전반에서 첫 전략과 후속 전략을 여러 건 시장에 내놓고 있습니다. 래리가 밝힌 대로 고등급과 인프라 부채 별도관리계좌에 정말 강한 참여를 보고 있으며 이번 분기에 서명한 위임도 여럿 있습니다.</p>
+<p>2025년 인베스터 데이에서 저희 투자 실적과 남다른 거래 흐름, 고객 관계가 2025년부터 2030년까지 총 모금 4,000억 달러 목표를 받칠 것이라고 말씀드린 것을 다시 짚겠습니다. 그 점에서 계속 좋은 진척을 내고 있습니다.</p>
+<p>모금에서 좋은 진척을 낸다는 것의 한 부분은 자본을 모으고, 절제 있게 투입하고, 알맞은 시점에 고객에게 돌려주는 것입니다. 그렇게 해야 사모 시장에서 성장이 복리로 쌓입니다. 저희는 그 셋 모두에서 정말 복리로 쌓고 있습니다.</p>
+<p>2분기 사모 시장 유입은 150억 달러였습니다. 그중 60억 달러가 정말 사모신용에서 나왔습니다. 시장에 놀라운 기회가 있다고 봅니다. 사모신용 스프레드가 넓어졌습니다. 팀이 좋은 기회를 보고 아주 잘 투입하고 있습니다. 싱글 B 의 공모 시장 비교 대상 대비 상대 가치 기준으로, 기관 투자자가 이 환경에서 사모신용에 더 많은 돈을 넣는 데 아주 적극적입니다.</p>
+<p>저희 인프라 플랫폼의 올해 상반기는 기록에 남을 만큼 바빴습니다. AES 의 상장 폐지 인수, 유럽의 토지 임대 회사 TCR, 그리고 당연히 얼라인드 데이터센터 거래를 알렸습니다. 바로 이번 주에 저희 중견시장 전략이 서밋 리지 파트너스의 지분을 인수했습니다. 인프라와 사모신용 모두에 정말 활발한 환경이었습니다.</p>
+<p>사모신용 60억 달러는 정말 투입 기반입니다. 인프라 쪽 50억 달러는 모금과 투입이 조금 섞여 있습니다. 중견시장 전략과 신흥시장 전략, 그리고 인프라 부채 별도관리계좌에서 모금이 있었습니다.</p>
+<p>중남미 고객과 함께 사모주식 솔루션에서 부분 아웃소싱 위임의 30억 달러 자금 집행이 있었습니다. 그것이 블랙록에 계속 아주 매력적인 기회입니다. 유한책임투자자 쪽을 보면 흔히 수십, 때로는 수백 곳의 사모주식 운용사를 두고 있고 끝내 정리해야 합니다. 사모주식에서 상위 유한책임투자자가 되려면 구매력을 모아야 하고, 저희가 그런 자산을 관리하고 최적화하고 잘 재투자하는 해법을 줄 수 있다는 것이 훌륭한 기회입니다. 사모주식 솔루션의 30억 달러 유입이 그 영역에서 계속 키울 수 있는 다른 것의 좋은 지표라고 봅니다.</p>
+<p>사회자: 다음 질문은 도이체방크의 브라이언 베델 님입니다.</p>
+<p>로런스 핑크: 안녕하십니까, 브라이언.</p>
+<p>브라이언 베델: 안녕하십니까. 유럽의 아이셰어스 진전에 대해 여쭙겠습니다. 연초 이후 800억 달러 순유입이 좋습니다. 유럽의 소매 투자 대중화가 미국 자산과 미국 주식 취득 쪽으로 어떻게 옮겨 가는지, 그리고 아이셰어스가 그 안에서 어떤 몫을 할 수 있는지 말씀해 주시겠습니까. 특히 지금 유럽에서는 되지만 미국에서는 안 되는 미국 주식 토큰화 수요가 커지는 것과 관련해서요.</p>
+<p>로런스 핑크: 먼저 유럽의 상장지수펀드 성장이 미국이 겪은 것과 같은 형태의 곡선을 겪고 있습니다. 당연히 다섯에서 여덟 해쯤 늦게요. 상장지수펀드 채택, 말씀하신 유럽의 투자 대중화가 자라고 있습니다. 유럽 자본시장의 성장이 자라고 있습니다. 유럽에서 1조 5,000억 달러를 넘었습니다. 말씀하신 대로 올해 800억 달러의 유입입니다.</p>
+<p>여러 해 만에 처음으로 자기 나라에 투자하는 쪽으로의 더 큰 움직임을 보고 있습니다. 미국 자산을 사는 것만이 아니라, 아주 많은 나라에서 갈수록 많은 사람이 자기 나라에, 적어도 유럽에 투자해야 한다고 믿는 진짜 자국화가 벌어지는 것을 보고 있습니다. 그것이 아이셰어스나 상장지수펀드를 통해 이루어지고 있습니다.</p>
+<p>저희는 계속 이끌고 있습니다. 저희 유입이 유럽의 다음 네 상장지수펀드 사업자를 합친 것과 같습니다. 저희 플랫폼의 폭과 맞춤 해법을 낼 수 있는 능력 덕입니다.</p>
+<p>질문의 틀대로, 세계적으로 그 지역에 설정된 상장지수펀드를 통해 미국에 더 투자하는 것도 보고 있습니다. 전반적으로 채택과 투자 대중화, 은행과 은행 저축에 온전히 기대던 것에서 벗어나 자기 나라와 함께 자라는 것을 세계 곳곳에서 갈수록 많이 보고 있고, 유럽에서 또렷이 나타나고 있습니다. 그것이 저희가 아주 좋은 자리에 있다고 보는 큰 이유 가운데 하나입니다.</p>
+<p>세계 상장지수펀드 시장 선도자라는 것이 그 차별화를 갖게 한다고 봅니다. 미국 기반 투자에 대한 수요가 있든 아시아나 유럽이든, 유럽에서 미국 기반 자산으로 가는 투자가 더 많거나 적다고 말씀드릴 수는 없습니다.</p>
+<p>한 해 전이라면 세계의 아주 많은 투자자가 달러 기반 자산에 너무 많이 배분되어 있었다고 말했을 것이고, 지난해에 실제로 그 과다 배분이 완만하게 줄어드는 것을 봤습니다. 미국과 미국 기술 회사의 성장 때문에 지금은 대부분 세계 투자자의 달러 기반 자산 배분이 최대 수준으로 돌아왔다고 아주 분명하게 말씀드리겠습니다.</p>
+<p>그렇게 말씀드리면서, 분명히 하자면 달러의 변동성은 사람들이 달러 기반 자산 배분을 생각하는 방식에 몫을 합니다. 이 모든 것이 서로 이어져 있고, 당연히 달러의 값은 연방준비제도가 금리를 올리거나 내리는 것과 아주 이어져 있으며 그것이 달러 가치에 영향을 줍니다.</p>
+<p>전체적으로 갈수록 많은 개인 투자자가 자기 나라와 함께 자라는 수단으로 자본시장을 향해 움직이면서, 저희는 유럽에서 유입을 받을 가장 좋은 자리에 있는 회사입니다.</p>
+<p>마틴 스몰: 래리, 유입 관련해 하나만 짚어도 될까요. 아이셰어스를 세계 곳곳 시장에 대한 접근 수단으로 생각하면, 저희는 미국에서 그 방식을 굴렸고 캐나다에서, 유럽에서 굴렸습니다.</p>
+<p>이번 분기에 정말 흥미로웠던 것 하나는, 당연히 암호화폐에서 비트코인과 이더리움이 30% 떨어지는 것을 봤습니다. 그런데 유럽 비트코인 상장지수펀드로 아주 강한 유입이 있었고 해외 노출에서 6억 5,000만 달러가 넘습니다.</p>
+<p>고객이 포트폴리오를 짓고 분산 수단을 찾을 때 아이셰어스가 접근 수단이라고 봅니다. 그것을 유럽과 캐나다, 중남미, 아시아, 미국으로 가져가 사람들이 포트폴리오에 1%나 2% 배분을 하게 하는 것입니다. 그 전략이 정말 통하고 뿌리내리기 시작하는 것을 보고 있습니다.</p>
+<p>사회자: 다음 질문은 KBW 의 알렉스 본드 님입니다.</p>
+<p>로런스 핑크: 안녕하십니까, 알렉스.</p>
+<p>알렉스 본드: 안녕하십니까. 질문 받아 주셔서 고맙습니다. 알라딘과 프레퀸에 대해 여쭙고 싶습니다. 지금 그 사업 안팎에서 보고 계신 흐름을 조금 더 짚어 주시겠습니까. 시너지는 어떻게 나아가고 있습니까. 그리고 사모 시장의 투명성 요구가 커지는 가운데 이 서비스에 대한 수요가 어떻게 나아가고 있습니까. 끝으로 인공지능이 이 사업 영역에 지금과 앞으로 어떤 영향을 준다고 보시는지 말씀해 주십시오.</p>
+<p>로런스 핑크: 마틴이 시작하고 제가 이어 가겠습니다.</p>
+<p>마틴 스몰: 알라딘에서 강한 분기를 냈고 기술·구독 매출 사업 전반에서 계속 아주 좋은 성장을 보고 있습니다. 당연히 이번 분기에 매출 13% 성장, 연간 계약가치 15% 성장입니다.</p>
+<p>기술은 투자 실적의 주 엔진입니다. 영업 지렛대의 주 엔진입니다. 훌륭한 고객 경험의 엔진이며, 고객이 기술에 더 투자하고 있습니다. 기술 지출을 앞당기고 있고, 핀테크와 자료 생태계 전반에 깊은 연동을 가진 더 적은 수의 제공사로 모으고 있습니다. 공모와 사모 시장 전체 포트폴리오 서비스에 걸쳐 그것을 묶을 수 있는 회사로서 블랙록과 일하고 싶어 합니다.</p>
+<p>프레퀸과 알라딘·이프런트 능력의 결합은 보완적입니다. 고객과 블랙록 모두에 더 많은 가치를 내고 있습니다. 알라딘의 이득을 새 고객에게 가져가고 기존 고객과의 관계를 넓히는 기회를 실행하기를 기대합니다.</p>
+<p>사모 시장의 요동과 규제 환경의 움직임이 프레퀸과 이프런트, 그리고 알라딘 전반에 진짜 촉진제가 되었다고 하겠습니다. 알라딘과 이프런트, 프레퀸 전반에서 앞에 아주 강한 거래 파이프라인이 있습니다.</p>
+<p>예를 들어 노동부가 제안한 안전항 규칙은 수탁자 기준이 401(k) 안의 사모 자산에 엄격한 자료 성과 벤치마킹을 요구할 것임을 분명히 합니다. 최근 비상장 사업개발회사와 사모신용의 요동은 전체 포트폴리오에 걸쳐 투자자가 「내가 소프트웨어에 어디에 노출되어 있는가. 문자 그대로 소프트웨어에 대한 노출이 어디인가. 헬스케어로 분류되어 있지만 실제로는 헬스케어 정보기술인 노출이 어디인가」라고 묻게 했습니다. 더 많은 투명성을 가져오는 그 능력이 프레퀸에 진짜 촉진제입니다.</p>
+<p>10%대 초중반의 연간 계약가치 목표를 다시 확인했고, 파이프라인에서 보이는 것과 규제·시장 같은 외부 촉매를 감안하면 알라딘과 프레퀸, 이프런트에 훌륭한 환경이라고 봅니다.</p>
+<p>로런스 핑크: 마틴이 말한 대로, 이것이 블랙록 안에서 가장 큰 우선순위 가운데 하나라고만 말씀드리겠습니다. 저희가 소매부터 기관까지 투자자가 포트폴리오 전반에서 공모와 사모 시장을 매끄럽게 섞도록 돕는 기술 제공사가 되는 것입니다.</p>
+<p>저희는 아직 거기 있지 않습니다. 공모 시장 영역에서 제공되는 분석과 자료의 총체에서 아직 아무도 거기 있지 않습니다. 그래서 프레퀸을 샀고 이프런트를 샀으며, 앞으로 공모와 사모 시장에 걸친 위험을 평가하도록 돕는 매끄러운 분석 플랫폼을 낼 수 있도록 큰 전담 조직을 두고 있습니다.</p>
+<p>소매 고객부터 기관 고객까지 각자가 공모와 사모를 아우르는 자기 플랫폼 전체의 위험을 매끄럽게 이해할 수 있어야 하고, 그것이 블랙록의 진짜 목적지가 될 것입니다.</p>
+<p>마틴이 말한 대로 이것이 프레퀸 인수를 확인하고 정당화하며, 왜 그것을 가져와야 했는지 보여 줍니다. 아직 100% 거기 있지는 않습니다만, 하나의 공통 기술 플랫폼에서 공모와 사모 시장을 매끄럽게 오가는 분석에 대한 수요와 다가오는 수요가 아주아주 중요합니다. 저희가 그 내용을 제공하는 곳이 되는 것이 아주 중요하고, 이것이 앞으로 한 해 동안 블랙록의 핵심 우선순위 가운데 하나입니다.</p>
+<p>사회자: 질문에 배정된 시간이 다 되었습니다. 핑크 님, 마무리 말씀이 있으십니까.</p>
+<p>로런스 핑크: 사회자님, 고맙습니다. 오늘 아침 함께해 주시고 블랙록에 이어지는 관심을 보여 주신 모든 분께 감사드립니다.</p>
+<p>블랙록은 2026년 상반기에 계속 사상 최고 성장을 내고 있으며, 회사 역사상 가장 강한 한 해의 출발입니다. 플랫폼에 한 투자가 결과로 나타나고 있으며, 블랙록의 가장 좋은 때는 아직 앞에 있다고 봅니다. 고객과 주주 모두를 위해 계속 성과를 낼 능력에 아주 자신이 있습니다.</p>
+<p>모두 좋은 분기 보내시고 여름을 즐기십시오.</p>
+<p>사회자: 이것으로 오늘 전화회의를 마칩니다. 이제 연결을 끊으셔도 됩니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good morning. My name is Shelley, and I will be your conference facilitator today. At this time, I would like to welcome everyone to the BlackRock, Inc. second quarter 2026 earnings teleconference. Our host for today&#x27;s call will be Chairman and Chief Executive Officer, Laurence D. Fink, Chief Financial Officer, Martin S. Small, President, Robert S. Kapito, and General Counsel, Christopher J. Meade. All lines have been placed on mute to prevent any background noise. After the speaker&#x27;s remarks, there will be a question and answer period. If you would like to ask a question during this time, simply press star then the number one on your telephone keypad. If you would like to withdraw your question, please press star two. Thank you and Mr. Meade, you may begin your conference.
+
+Christopher Meade: Good morning, everyone. I&#x27;m Chris Meade, the General Counsel of BlackRock. Before we begin, I&#x27;d like to remind you that during the course of this call, we may make a number of forward-looking statements. We call your attention to the fact that BlackRock&#x27;s actual results may, of course, differ from these statements. As you know, BlackRock has filed reports with the SEC, which lists some of the factors that may cause the results of BlackRock to differ materially from what we say today. BlackRock assumes no duty and does not undertake to update any forward-looking statements. With that, I&#x27;ll turn it over to Martin.
+
+Martin Small: Thanks, Chris. Good morning, everyone. It&#x27;s my pleasure to present results for the second quarter of 2026. Before I turn it over to Larry, I&#x27;ll review our financial performance and business results. Our earnings release discloses both GAAP and as adjusted financial results. A reconciliation between GAAP and our as adjusted results has been included in the tables attached to today&#x27;s press release. I&#x27;ll be focusing primarily on our as adjusted results. BlackRock&#x27;s record net inflows and organic base fees in the first half of 2026 are vivid proof points of a firm at the center of mega trends shaping the investment landscape across public markets, private markets, and technology. Wealth managers and institutions all over the world are growing with BlackRock consistently through market cycles, from ETF model portfolios to personalized SMAs, to systematic and income-focused strategies, and in infrastructure and private credit. With $868 billion of net inflows and 10% organic base fee growth over the last 12 months, our results demonstrate that BlackRock is the total portfolio all-weather strategic partner that helps clients look past short-term uncertainties and towards long-term growth. We create and we connect clients to the vast opportunities in artificial intelligence and digital and physical infrastructure. We help them position for success in generational changes to benchmarks and equity market structure. We&#x27;re driving expanded investor access to capital markets and digital assets. We&#x27;re a market leader and high share gainer in manufacturing hyper-personalized, tax-efficient portfolios that power wealth management platforms. We&#x27;re reshaping the future of retirement portfolios with access to guaranteed income and private markets. Clients are rewarding our integrated platform of asset management and technology across public and private markets. It&#x27;s what clients want because they&#x27;re building one portfolio. A world that&#x27;s more fragmented brings clients closer to BlackRock to make sense of the pieces, to put them together in one coherent strategy for a whole portfolio, and to drive outcomes at scale. BlackRock&#x27;s a leader at the center of these accelerating forces. An ecosystem disruption means more money in motion and more value to play for and win. We see strong momentum. Organic base fees are more than 50% higher compared to this time last year. Higher quality organic growth, discipline on our financial framework, and consistent capital return create a clear path to structurally higher margins and sustained double-digit earnings growth. We have high conviction in our free cash flow growth and are increasing our planned level of share repurchases. In the second quarter, we delivered double-digit increases in revenue, operating income, and earnings per share, with all three measures reaching new quarterly records. Our operating margin of 45.9% expanded 260 basis points from a year ago and reached its highest level in nearly five years. We generated $192 billion of net inflows, representing 8% organic base fee growth. Two full years of above target organic base fee growth underscores that this level of performance is sustainable. It reflects the durability of our client relationships and the diversification of our growth. Turning to financial results. Second quarter revenue of $7.1 billion was 31% higher year-over-year. The increase was driven by organic growth, the impact of higher markets on average AUM, the acquisition of HPS, and higher technology services and subscription revenue. Operating income of $2.9 billion was up 39%, and earnings per share of $13.91 was 15% higher versus a year ago. EPS also reflected lower non-operating income, a higher effective tax rate, and a higher share count in the current quarter linked to the closing of the HPS transaction on July 1st, 2025. Non-operating results for the quarter included $170 million of net investment gains, primarily driven by equity method earnings and non-cash valuation gains in our investment portfolio. Additionally, following Securitize&#x27;s public listing earlier this July, we hold 7.3 million common shares, which will continue to be marked through investment income going forward. Our as-adjusted tax rate for the second quarter was approximately 25%. We continue to estimate that 25% is a reasonable projected tax run rate for the remainder of 2026. The actual effective tax rate may differ because of non-recurring or discrete items or potential changes in tax legislation. Second quarter base fee and securities lending revenue of $5.7 billion was up 29% year-over-year, driven by the positive impact of market beta on average AUM, organic base fee growth, and approximately $230 million in base fees from HPS. On an equivalent day count basis, our annualized effective fee rate was broadly flat compared to the first quarter. Client demand for structural growers like private markets, active ETFs, and systematic continues to lift the fee rate on net flows. Performance fees of $305 million increased from a year ago, primarily reflecting higher revenue from alternatives, including $115 million of performance fees from HPS. Quarterly technology services and subscription revenue was up 13% compared to a year ago. Annual contract value, or ACV, increased 15% year-over-year. We remain committed to low to mid-teens ACV growth over the long term. Total expense increased 25% year-over-year, with higher compensation, sales, asset, and account, and G&amp;A expense. Employee compensation and benefit expense was up 28%, reflecting higher incentive compensation linked to higher operating income and performance fees and higher headcount associated with the onboarding of HPS employees. Sales, asset, and account expense increased 26% compared to a year ago, primarily driven by higher distribution and servicing costs and direct fund expense. G&amp;A expense increased 17%, primarily due to the impact of the HPS acquisition. After annualizing for the impact of HPS and Preqin, we continue to expect a mid-single-digit percentage increase in full-year G&amp;A. We continue to deliver even greater margin expansion on recurring fee-related earnings. Excluding the impact of all performance fees and related compensation, our adjusted operating margin for the second quarter would have been 46.5%, up 260 basis points year-over-year. Our capital management strategy continues to be invest first and then return excess cash to shareholders through a combination of dividends and share repurchases. We repurchased $450 million worth of shares in the second quarter. At present, based on our capital spending plans for the year and subject to market and other conditions, we anticipate repurchasing at least $550 million of shares per quarter going forward, higher than our previous guidance communicated in January. Turning to flows. In the second quarter, BlackRock generated total net inflows of $192 billion. Flows were diversified across client channels, product types, regions, and active and index strategies. We saw $178 billion of net inflows in the second quarter. Core equity and index bond ETFs led the way with net inflows of $85 billion and $61 billion respectively. Momentum in active ETFs continued with $20 billion of net inflows as clients seek performance through a liquid tax-efficient wrapper. Precision added $15 billion as clients used iShares international and sector equity ETFs to express tactical views. iShares ETFs delivered a fifth consecutive quarter of double-digit organic base fee growth, powered by higher value ETF categories such as active and precision. Retail net inflows of $19 billion were led by broad-based flows into our active fixed income offerings, as well as continued inflows into Aperio and liquid alternative funds. Institutional active net inflows of $44 billion were driven by strength in private markets, fixed income, systematic strategies, as well as OCIO and target date offerings. Institutional index net outflows of $41 billion were concentrated in low-fee index equities. Overall, our institutional channel delivered 9% long-term organic base fee growth in the quarter, benefiting from client demand for active and alternatives. In private markets, the BlackRock flywheel is in motion, raising capital, deploying with discipline, and returning it to clients. We saw an aggregate $15 billion of net inflows led by deployment in private credit, fundraising in infrastructure, and partial onboarding of an outsourcing mandate in private equity solutions. Finally, cash net outflows of $7 billion in the quarter were due to redemptions from U.S. government funds, partially offset by the creation of bespoke liquidity solutions. Our customization capabilities and scale are driving sustained growth in cash management, with AUM up 10% from a year ago. We see the road to 2030 and beyond as presenting one of the largest expansions in capital markets growth and participation in history. The forces of demographics, growing retirement needs, generational wealth transfer, structural deficits, rapid innovation cycles. These forces are increasing demand for investment solutions built by professional asset managers steeped in product breadth, scale, technology, and a global presence. These forces are expanding the investor base, increasing assets flowing through capital markets, and creating a powerful long-term growth opportunity for the breadth of global whole portfolio solutions that BlackRock&#x27;s best positioned to provide. The strong financial results we&#x27;re delivering today reflect a disciplined execution against our breadth of opportunity. We generated record revenue, operating income, and EPS, a nearly 46% operating margin, and 8% organic base fee growth. We&#x27;re confident in the durability of our growth and in the opportunity ahead. With that, I&#x27;ll turn it over to Larry.
+
+Laurence Fink: Thank you, Martin. Good morning, everyone. Thank you for joining the call. For almost four decades, BlackRock has been built around the conviction in the long-term growth of our global capital markets. The global capital markets are one of the most dynamic engines of opportunity for economies around the world and the companies and the people that power them. The U.S. equity markets continue to climb to new highs. Returns are broadening beyond the U.S. I&#x27;m very optimistic on the outlook for global markets. We see great market fundamentals with higher corporate margins and earnings momentum catalyzed by new technology. BlackRock is a direct beneficiary of this growth. Our scale and position with clients in every region of the world enables us to capture upside to capital market expansion through organic growth. The scale and depth of our clients&#x27; relationships have never been better. Clients are turning to BlackRock for insight and opportunities, as evident in our results this quarter and in over the $1 trillion increase in BlackRock&#x27;s AUM so far in 2026. This time last year, we had just closed our acquisition of HPS and launched our 2030 ambitions. Only four quarters in, our combination of GIP, HPS, and Preqin is already delivering above our plans and accelerating our 2030 growth trajectory. Clients have rewarded BlackRock $868 billion in net inflows in the last 12 months, driving 10% organic base fee growth. Our quarterly operating income is up 39% to approximately $3 billion. We set out a strategy built around our integrated public and private market platform, underpinned by the industry&#x27;s most comprehensive investment technology. Now it&#x27;s enabling us to serve clients more deeply and accelerating our growth. Clients entrusted BlackRock with $192 billion of net inflows in the second quarter, contributing to our strongest first half on record. Flows in the first six months are more than double what we saw in the first half of 2025, driving AUM to a record $15.3 trillion. Second quarter organic base fee growth of 8% also contributes to a record first half of net new base fees. We expanded our premium operating margin by 260 basis points year-over-year to nearly 46%. As Martin noted, our conviction in the growth ahead for BlackRock led us to add to our planned share repurchase. Through our planned dividend and share repurchases, we expect to return over $5.7 billion to shareholders this year, which is a 16% increase over 2025. BlackRock is simultaneously a leading public markets manager, a skilled private markets platform, and a global technology company. That&#x27;s a model built to deliver sustained growth, it&#x27;s showing up in eight consecutive quarters of organic base fee growth at or above target. It also means expanding margins and a scaling capital return program. I believe momentum is only building from here. The work we&#x27;ve done to bring together public and private market asset managers and technology positions BlackRock as a preferred destination for our clients&#x27; capital. Clients are increasingly choosing BlackRock for large-scale customized solutions in asset management and technology. Second quarter client activity included the funding of a $7 billion pension mandate from an international client, alongside the initial funding of a multi-billion dollar private equity solution outsourcing mandate. Retirement is where BlackRock&#x27;s mission comes to life for millions of individuals around the world, and it&#x27;s one of our most important growth priorities. LifePath Paycheck continues to attract new plan sponsors focused on retirement income. It has now grown to $30 billion in AUM, we believe the retirement portfolios of the future will draw on public markets, private markets, and guaranteed income together. BlackRock is centrally positioned to provide the LifePath, the investment expertise, and the technology and data needed to manage these type of accounts at scale. Technology ACV grew 15% in the second quarter as clients leveraged Aladdin for multi-product solutions and a unified operating system. We continue to build new capabilities and AI analysis tools to give our clients a comprehensive data and workflow solution across both public and private markets. iShares is the largest and broadest ETF platform in the world with over $6 trillion in AUM. We are leading and benefiting from category innovation and broader ETF adoption globally. In Europe, iShares has raised $80 billion year to date, bringing our AUM to $1.5 trillion. In Asia Pacific, locally domiciled iShares crossed $100 billion in assets in the quarter. iShares&#x27; global scale, our local reach, and pace of innovation is differentiating us in every client channel. iShares second quarter net inflows of $178 billion contribute to a record first half. We&#x27;re leading the industry with 12% organic base fee growth this year. Index bond ETFs has had a new record quarter with $61 billion. Our active ETFs have gathered more than $70 billion in net inflows over the last year and are leading the industry in active flows in 2026. In just the last three years, we&#x27;ve gone from the seventh largest active ETF manager to the third largest, and we have ambitions to take our position even higher. We have momentum across our broader active prep franchise, which saw $53 billion in net inflows diversified across asset classes. Our strategic income opportunity and high yield bond funds led $18 billion of active fixed income net inflows. Our systematic platform is one of the clearest examples of how BlackRock can turn scale, data, and technology into outcomes for our clients. Over 90% of our systematic equity AUM is ahead of peer, medium, or benchmark over the three and five-year periods, the team is delivering active returns for clients. Our systematic equity investors are leveraging decades of proprietary data, over 1,000 alpha signals, and our AI-driven research engine to deliver returns. Alpha streams from systematic equities travel across wrappers like ETFs, &#x27;40 Act funds, and institutional hedge funds. That breadth is showing up in our systematic net inflows of $20 billion this quarter. AUM has doubled in just the last two years from $200 billion to now $400 billion. Demand is accelerating as investors look for strategies that can dynamically allocate across factors and signals to generate alpha. BlackRock systematic ETFs delivered $6 billion of active ETF net inflows in the quarter. Our top quartile Global Equity Market Neutral Fund drove a record $7 billion in net inflows into liquid alternatives. Our combination of high-performing systematic long-short strategies alongside private markets evergreen funds differentiates BlackRock as an outcomes-based alternative provider in the wealth channel. We enable clients to balance long-term private investments with liquid, dynamic sources of return and risk management. In wealth, demand is increasing for customized solutions. Advisors are looking to tailor portfolios for the specific needs of their end clients. BlackRock is well positioned to deliver in these capabilities at scale, whether through model portfolios, option strategies, or direct indexing. Aperio continues to see double-digit organic growth as advisors leverage its tax-aware direct indexing and long-short strategies. Aperio&#x27;s AUM is now approaching $200 billion, up more than four times since we closed our acquisition of Aperio just five years ago. SpiderRock is following a similar path. This year it&#x27;s delivered two consecutive record quarters of over $1 billion of flows. Since our acquisition of SpiderRock two years ago, AUM has nearly tripled to $13 billion. These are just latest examples of BlackRock&#x27;s successful M&amp;A approach. We acquire capabilities our clients are in need of, we integrate them onto and into our global platform, and we scale them faster than they could have scaled on their own. I have all the confidence that at GIP, HPS, and Preqin we&#x27;ll follow the same pattern for future growth. We&#x27;re executing on significant opportunities to mobilize capital in private markets, and our momentum is already exceeding our expectations. In infrastructure, the reach of BlackRock and GIP platform has resulted in a faster pace of deployment into premier investment opportunities, and in turn, then a faster pace of fundraising. The expected close of Aligned Data Centers in the coming weeks is proof point. We brought together AIP, GIP, and MGX in the largest data center infrastructure transaction ever announced. Institutional demand for private markets continues to grow, including from insurers looking to capture higher yields in their general accounts. We signed several scaled high-grade investment debt mandates, infrastructure debt mandates this quarter, and we&#x27;re deploying capital from public to private rotation awarded to us in the last year. GIP and HPS are also coming together on the origination side. The pipeline of joint opportunities is building in ways that reinforce our conviction in the combined platform, particularly in digital infrastructure. BlackRock is not a traditional asset manager, and we&#x27;re not a pure play private markets firm. What differentiates us is the breadth of what we deliver on one common platform, public and private markets, active and index, data and technology, and whole portfolio advice. The decades we sat at the intersection of technology and investing and AI is now accelerating our ability to bring more people into the markets that will help them build long-term saving strategies. Expanding access to the capital markets remains core to our work at BlackRock. I&#x27;ve said before that one of the most important things we can do is help more people grow with their country. In the United States, BlackRock is proud to support the Treasury in the recent launch of the Trump Accounts programs. We expect two iShares ETFs to be available as investment options later this year. Helping more people benefit from the long-term growth of the capital markets is our greatest source of opportunity. That is how we deliver higher, more durable organic growth. Every investor we connect to the capital markets expands the pool of capital that BlackRock is entrusted to manage, whether through retirement, through ETFs, through Trump Accounts, or through private markets. Organic growth accelerates as clients entrust BlackRock with more of their portfolio, more of share of their wallet. It&#x27;s our breadth, not data, that powers organic growth, meaning we could deliver across market environments. Our scale lets us grow with widening margins. We see it in our results this quarter, 8% organic base fee growth and nearly 46% operating margins, 15% EPS growth, and increasingly, capital returns to our shareholders. The more clients we help participate in the markets, the more our own growth builds to higher organic growth, higher earnings growth, and more value creation for our shareholders. As I said earlier, our momentum is accelerating. I can say again, I&#x27;ve never been more optimistic about BlackRock&#x27;s future growth ahead of us. Operator, let&#x27;s open it up for questions.
+
+Operator: Thank you. If you would like to ask a question, please signal by pressing star one on your telephone keypad. If you&#x27;re using a speakerphone, please make sure your mute function is turned off to allow your signal to reach our equipment. Again, you can press star one to ask a question. We&#x27;ll pause for a brief moment to allow everyone an opportunity to signal for questions. We&#x27;ll now take your first question, coming from the line of Craig Siegenthaler with Bank of America.
+
+Laurence Fink: Good morning, Craig. How are you?
+
+Craig Siegenthaler: Good morning, Larry. I&#x27;m well. Hope you guys are doing well, too.
+
+Laurence Fink: Yep. Yep. All good.
+
+Craig Siegenthaler: Our question is on Aperio. I wanted to see if you could provide us an update on both the direct indexing, but also the long short tax-aware side, which falls in your liquid alts bucket. It looks like the underlying demand there continues to strengthen in this category, but also would appreciate your perspective on if this theme has legs.
+
+Laurence Fink: Let me have Martin answer that.
+
+Martin Small: Hi, Craig. Thanks for the question. I want to start with one macro phrasing on that was, what attracted BlackRock to Aperio was beyond technology, it was beyond scale, it was beyond investment excellence. It was beyond culture fit. It was a real mission at the Aperio firm and ethos to build optimized after-tax portfolios. Our clients don&#x27;t pay for education, home, security, and wellbeing with asset class level returns. They pay for it with after-tax dollars. I think our industry could generally do a better job at optimizing portfolios with what clients keep after taxes. That&#x27;s a structural growth theme. Building after-tax portfolios that are optimized, it&#x27;s good for clients. It&#x27;s applicable not just to the direct indexing and long short business. It&#x27;s applicable to all the portfolio construction we do here at BlackRock across our whole managed accounts, SMAs, and models business that&#x27;s closing in on $800 billion. I think Aperio is a great example of an acquisition where we anticipated and delivered on those needs. We scaled strong existing technologies and built new revenue streams for shareholders. SMAs are a real structural grower in the industry across wealth, private wealth, mass affluent, ultra-high net worth. Aperio had $7 billion of net inflows in the second quarter, split about half and half between long only and long short strategies. Our 2026 flows in Aperio are about $20 billion. They&#x27;ve already surpassed 2025&#x27;s record flows of $15 billion, representing a fifth straight record year. As Larry said in his comments, AUM is up four times since the acquisition, near $200 billion. I do think that long short strategies, whether they&#x27;re 130-30 or other variants of taking alpha streams and optimizing for tax, I do think that&#x27;s the next category of growth in tax-aware investing, I do think that BlackRock has a really, really strong toolkit to solve some of the investors&#x27; biggest challenges. We can do that across ETFs, SMAs, direct indexing, private markets, and long short strategies will be complementary to offset some of the gains happening in private markets. This is a whole portfolio phenomenon, being able to integrate long short strategies in an after-tax optimized portfolio, we see as one of the key structural growth engines in our 2030 plan.
+
+Operator: Next question will come from the line of Michael Cyprys with Morgan Stanley.
+
+Laurence Fink: Good morning, Michael.
+
+Michael Cyprys: Larry, good morning.
+
+Martin Small: Morning.
+
+Michael Cyprys: I want to ask a question on tokenization. You&#x27;ve articulated a vision to tokenize iShares ETFs, among other assets, and have already demonstrated progress with BUIDL. I was hoping you could talk about the steps you&#x27;re planning to take over the next 12 months to drive further progress toward your vision, what are some of the key milestones that you&#x27;re tracking?
+
+Martin Small: Thanks, Michael. It&#x27;s Martin. I&#x27;ll take that one. We see the operating environment in digital assets becoming more and more constructive, our strategy remains client led. We&#x27;re focused on scales regulated access. We already have about $110 billion in AUM connected to digital assets. As part of our 2030 plan, we&#x27;re aiming to make this a $500 million revenue business at BlackRock. Over the longer term, we want BlackRock&#x27;s products to be accessible natively, where many investors already hold digital assets. We&#x27;re exploring ways to tokenize long-term investment products, as you mentioned, like iShares. Investors never need to leave digital wallets to allocate efficiently across crypto, stablecoins, and exposure to long-term stocks and bonds. We&#x27;re working with a really wide group of traditional and new players on building access to high quality long-term investment products that can grow and thrive in digital wallets. We have three things we&#x27;re doing and tracking milestones against each. The first is to bridge traditional finance world and the decentralized finance markets. We&#x27;re doing that through our digital assets products, IBIT, ETHA, BUIDL. They all invest in digital native products and are the largest in their categories. They&#x27;re driving meaningful growth in the traditional capital markets and bridging digital and traditional finance. Second, we want to be the stablecoin reserve manager of choice in the industry. We already manage $60 billion of reserves for Circle, representing about a 1/4 of the $300 billion stablecoin market. We see lots of growth ahead in stablecoin, and we want to be the reserve manager of choice. The third, and I think the most exciting for us, is tokenizing long-term investment products like Treasury funds, iShares ETFs, and even private markets in the long term. To that end, two actions we&#x27;ve taken. We&#x27;ve recently filed two registration statements with the SEC for tokenized money market funds. One is a tokenized share class on Ethereum of an existing fund, and the other is a more digitally native strategy with additional features like daily dividend reinvestment and the like. We expect it to be accessible through multiple chains and to operate in an ecosystem where third parties support stablecoin-enabled subscription and redemptions so that the funding mechanism can happen all on-chain in the digital wallet. As stablecoins and digital wallets grow, clients will need high quality reserve and liquidity products that can operate natively in that digital ecosystem. These filings that we&#x27;ve made recently are about bringing BlackRock&#x27;s core cash management capabilities to where digital assets clients are already operating. They reinforce our broader ambition to help connect traditional capital markets and tokenized assets. The thing I&#x27;d observe is that there&#x27;s 5 billion digital wallets in the world. When we talk about tokenized assets, tokenized assets are the spear tip into an entirely new distribution channel. Accessing an entire new class of investor, it&#x27;s a pure organic growth opportunity for BlackRock. We have a whole scaled ecosystem of products that could, over time, be tokenized. When I think about $2 + trillion of crypto and digital wallets, when I think about another $300 billion of stablecoins all growing, these are all potential new investors with iShares. They&#x27;re all potential new users of model portfolios, SMAs, and managed accounts in tokenized format. We want to build a digital wallet native asset manager. We&#x27;re working with market participants, regulators in a way to do that creates growth and resiliency and brings more investors into the markets and more organic growth at BlackRock.
+
+Operator: Next question will come from the line of Alex Blostein with Goldman Sachs.
+
+Laurence Fink: Good morning, Alex.
+
+Alex Blostein: Hi Larry, good morning. Good morning, Martin. Larry, I was hoping to go back to your comments around GIP and HPS performing ahead of the plan, helping you accelerate towards your 2030 objectives, but really through the lens of the insurance opportunities. I think a few quarters ago, you outlined the asset base that exists within BlackRock today that could participate in some of the conversion from liquid to illiquid fixed income market. Was hoping to get an update on that, how that progress is unfolding, and where you see the private markets insurance related AUM end up at BlackRock over the next couple of years.
+
+Laurence Fink: So far in 2026, we&#x27;ve closed about $10 billion in high-grade and infra debt mandates for insurance companies. Obviously, there&#x27;s different complexities, different sectors, deal structure, where the insurance company, especially the insurance company with long liabilities, could earn 150-350 basis points over Treasuries. In our conversations with insurance companies, and probably every week we have two or three more of them, with more and more insurance companies worldwide, I want to underline worldwide, are looking to access more private markets to achieve those higher yields for their asset base. We just see this accelerating. Probably the most important thing that I said also is I am really pleased in how well integrated both HPS and GIP are on these opportunities. We&#x27;re working right now simultaneously into some very large financings together related to infrastructure that obviously equity plays a large part of it, but the debt side of the component is even much larger. We expect this to continue to accelerate, not just for obviously insurance companies, but throughout the world. The J curve for infrastructure investing is really only just starting to accelerate. Accordingly, to complete these types of large scale deals, it just is requiring large scales amount of debt. We&#x27;re at the very beginning of that. We are being asked by more and more companies in technology that how can we help them across their entire stack of need to investing. As you think about these hyperscalers, they went from balance sheet-light companies to major balance sheet needs in building out data centers, building out the infrastructure. They&#x27;re looking for strategic partners that can provide them the totality of that relationship. There&#x27;s only a few firms that can be doing that. The marriage of BlackRock, HPS, and GIP across the board on the origination side is only accelerating. As we originate more and more, then we can go to our clients, like insurance companies, and see much more conversion. When we first announced the HPS and GIP transaction, we talked about the $800 billion of insurance assets that we have. If we can convert 5% or 10% of those assets, it adds a tremendous lift to our average net fees. It helps us to complete that type of relationship that we have with the insurance industry. It is materially happening right now. It&#x27;s only accelerating. I believe we&#x27;re in a great position to effectively extend the opportunities we have across all of our investors, but particularly the insurance industry that is recognizing they can take somewhat more illiquidity risk for higher returns on their balance sheet. That is what&#x27;s driving a lot of the demand today. Across even our private credit mandates, we have net inflows across all the different mandates. Obviously there&#x27;s a lot of headlines related to the retail side of it. We could say that there isn&#x27;t a week that doesn&#x27;t go by where our institutional investors are asking, &quot;Is there any discounts to some of the private credit?&quot; We had the idiosyncratic risk in some of the private credit the last quarter of last year. We&#x27;ve seen actually a stabilization in terms of credit. We&#x27;re not seeing any real change in the credit quality of payments from our private investments. Overall, fundraising is closed and notified about $22 billion. We expect that to continue to drive and accelerate.
+
+Operator: Next question will come from the line of Mike Brown with UBS.
+
+Laurence Fink: Hello, Mike.
+
+Mike Brown: Yeah. Hello.
+
+Laurence Fink: Hey, Mike. Here we are.
+
+Mike Brown: Great. Good morning. Martin, I wanted to maybe ask about the margin here. You reached 45.9% this quarter, so you&#x27;re tracking to the 45%+ full year guide. You&#x27;re at the highest level in nearly five years. Maybe just unpack some of the drivers of expansion in the quarter, whether it was a mix-driven operating leverage. Was it performance fees, any of the acquisition synergies starting to come through more meaningful, and just talk about maybe how sustainable some of those benefits are. As we look ahead, how much additional margin expansion is achievable over that next kind of 12, 18 month horizon, and what would be the structural drivers in terms of revenue mix, scale, tech, and maybe how do you balance that with continued investments in areas like AI, technology broadly, and private markets?
+
+Martin Small: Thanks, Mike, for the question. BlackRock continues to deliver industry-leading margins over the cycle. We continue to target a 45% or greater adjusted operating margin with our margin on recurring fee-related earnings running higher. We&#x27;ve talked about building BlackRock around the whole portfolio, around the structural growth categories of investment solutions like private markets, ETFs, especially in higher value categories like digital assets, non-cap weighted indexing, outcomes, active ETFs, SMAs, models, target date technology. The flows and base fee growth in these categories, they&#x27;re more all-weather. They&#x27;re less market sensitive. That&#x27;s an important part about driving more structural growth and driving more consistent revenue growth that can power higher earnings and higher margin. They play a key part in driving structurally higher adjusted operating margins. The markets, of course, might continue to have an impact on our margins, both up and down, but our 2030 goal of reaching over 30% of revenue from private markets and technology that we laid out at Investor Day last year, that goal of 30% of revenue from private markets and technology is aimed to dampen that effect and power more steady double-digit EPS growth and margin expansion. We did record our highest margin in almost five years this quarter, with both operating and recurring FRE margins expanding by over 250 basis points year-over-year. Our operating margin for the quarter was 45.9%, and the margin ex performance fees and related comp was 46.5%, so we&#x27;re well on our way to those numbers that we laid out in the 2030 plan. I don&#x27;t see this quarter&#x27;s margin as a ceiling. We&#x27;ve run BlackRock at margins close to 47% back in 2021, and that was at a time when we didn&#x27;t have the large-scale private markets franchises. I don&#x27;t think we had the performance across our systematic equities platform or the breadth across that platform. We didn&#x27;t have the scale that we have today in SMAs and tax-managed strategies in multi-asset. We have many more engines, including GIP and HPS, both of which were north of 50% FRE margins when they joined BlackRock. I think there&#x27;s two main levers really to structurally engineering continued margin expansion. The first one is we&#x27;ll see margin on the FRE side driving higher towards the levels of the best-in-class private markets names, north of 50%. We can do that through the acquired businesses and continuing to scale and grow them, as well as with the existing highly scaled franchises we have in iShares, digital assets, and systematic equities. Then, with constructive markets, second, higher fee rates on flows and strong organic growth, we think we can pull the fully burdened operating margin of the company up as well. As I&#x27;ve said before, we&#x27;ve run the company at 47%, I don&#x27;t see 45% or 46% as a ceiling. We see the totality of our 2030 strategy as structurally engineering higher growth and margin through both faster revenue growth, higher fee rates on flows, efficient use of technology automation to create more scale and operating leverage. That&#x27;s what we think takes us to those margin targets that we&#x27;ve laid out in the 2030 plan.
+
+Operator: Next question will come from the line of Patrick Davitt with Autonomous Research.
+
+Laurence Fink: Good morning, Patrick.
+
+Patrick Davitt: Hey, good morning, everyone. My question&#x27;s on the distribution side. There&#x27;s news this week that Merrill Lynch is making some fairly dramatic increases in revenue-sharing fees. This comes after Schwab announced they were increasing platform fees on ETFs. I&#x27;m sure you won&#x27;t speak to what specific partners are doing, but could you speak to the risk that this is becoming a broader trend, and that you could see some net revenue headwind from this? Do you think BlackRock&#x27;s scale and importance could allow you to avoid these incremental platform fees in some way? Thank you.
+
+Martin Small: Thanks, Patrick. I&#x27;ll take that one. It&#x27;s Martin. Hope you&#x27;re doing well. BlackRock has longstanding, very differentiated relationships with our distribution partners that look much different to those of the smaller-scale issuers or some of the niche players. Our index ETF distribution philosophy and practice does not include tolls. We&#x27;ve not been approached by any major U.S. distributors, and we&#x27;re not in any active negotiations about tolls on index ETFs. More importantly, we have a really successful track record of creating really broad win-win distribution partnerships beyond just product that help both the distribution partners, their advisors, the clients. They help all of them grow faster, and they help BlackRock grow faster and more consistently, too. Our brand and our capabilities, combined with our distribution partners, create more value and more growth. We have always partnered with our distribution partners around alpha-seeking &#x27;40 Act products across wrappers. That&#x27;s all public in regulatory disclosures. As client and distributor demand for active ETFs grows, our commercial arrangements are designed to support distribution while maintaining attractive economics. To be honest, Patrick, the economics are not meaningfully different based on whether client demand is expressed through a mutual fund or an active ETF. If anything, it&#x27;s better on active ETFs for both the distributors and the issuers. The continued migration that we&#x27;re seeing of client assets from brokerage into fee-based advisory accounts supports long-term profitable growth for both the distribution partners and BlackRock. We are the largest global ETF provider with the broadest, highest quality lineup, but we bring so much more than product to these relationships, and our distribution partners value that. We bring advice and technology-driven capabilities through models, Aladdin Wealth, portfolio construction tools like Advisor Center. We bring thought leadership through our BlackRock Investment Institute. We have a dedicated advisor insights team that works with advisors on practice consulting, and we bring access to leading portfolio managers. We also happen to have the largest sales force dedicated to providing millions of customers access to iShares solutions. What I&#x27;d stress is that iShares and BlackRock help make wealth management platforms more attractive for their financial advisor and individual investor customers. Our clients consistently tell us, and the distribution partners, that the platforms they want to use have to include iShares. They have to include iShares as the biggest and most diversified provider of ETFs. That&#x27;s the win-win for everybody. We grow faster, more consistently, they grow faster, more consistently, and we all grow more profitably together.
+
+Operator: Next question will come from the line of Ben Budish with Barclays.
+
+Laurence Fink: Good morning.
+
+Ben Budish: Hey, good morning, Larry, and thanks for taking the question. A couple times throughout the call today, you guys gave a little bit of color on the makeup of private markets flows in the quarter. I think, Martin, you called out credit deployment, infrastructure fundraising. Larry, you talked about some IG mandates that you&#x27;ve won. I was wondering if you could unpack that a little bit more. I&#x27;m curious on the credit side, what sort of deployment activity are you seeing on the infrastructure side? I think you&#x27;re sort of out of the major flagship cycle, I assume it&#x27;s a lot of SMAs. You talked about this private equity outsourcing deal. Just curious if you could give a little bit more color on specifically what you&#x27;re seeing that led to such a solid quarter of flows, and what that sort of implies for the next couple of quarters. Thank you.
+
+Martin Small: I&#x27;d start by saying there&#x27;s three things going on around kind of fundraising and deployment. Maybe I can just give you some high levels, just targets and progress, tell you a little bit about infra and private credit deployment. We&#x27;ll start by saying we&#x27;re executing on a really strong pipeline for private markets deployment as well as fundraising. We&#x27;re in the market for a number of first-time and successor strategies across infrastructure and credit. We&#x27;re seeing really strong engagement, as Larry set out, for high-grade and infrastructure debt SMAs, including several mandates that signed this quarter. I&#x27;d remind you that at our Investor Day in 2025, we talked about how our investment performance, differentiated deal flow, client relationships, would support a target of $400 billion in gross fundraising from 2025 through 2030. We&#x27;re continuing to make good progress there. Part of making good progress in fundraising is raising the capital, deploying it with discipline, and then returning it to clients on an appropriate timeline. That&#x27;s how you compound growth in private markets, and we&#x27;re really compounding in all three. We had $15 billion of inflows in private markets in Q2. $6 billion of that was really from private credit. We&#x27;ve seen incredible opportunities, I think, in the marketplace. Private credit spreads have widened. The team sees good opportunities and is deploying very well there. On a relative value basis against sort of public market comparables in single B, institutional investors are very enthusiastic about putting more private credit money to work in this environment. The first half of the year in our infrastructure platform has been one of the busiest on records. We announced the planned acquisitions, the take private of the AES, the ground leasing company in Europe, TCR, obviously the Aligned Data Centers deal. Just this week, our mid-market strategy took an acquisition stake in Summit Ridge Partners. It&#x27;s been a really active environment for both infrastructure and private credit. The $6 billion of private credit is really deployment-based. On the infrastructure side, the $5 billion was a bit of mix of fundraising and deployment. We had fundraising in our middle market strategy, our emerging market strategy, as well as in infradebt SMAs. We had a $3 billion funding of a partial outsourcing mandate in private equity solutions with a client in Latin America. That continues to be a really attractive opportunity for BlackRock. When I look at the LP community, they often have dozens, if not hundreds, of private equity managers that ultimately need to be rationalized. They need to consolidate their buying power to become a top LP with PE, and our ability to provide GP/LP solutions to manage those portfolios, optimize them, reinvest them well, that&#x27;s a great opportunity. I think that $3 billion of inflows in PE solutions is a good indicator of potential other things we can do in that space to continue growing.
+
+Operator: Your next question will come from the line of Brian Bedell with Deutsche Bank.
+
+Laurence Fink: Hey, Brian.
+
+Brian Bedell: Great. Hey, good morning. If I can just ask on Europe, in terms of the iShares traction there, and good to see the $80 billion of net flows year to date. Can you talk a little bit about how you see the democratization of retail investing in Europe shifting toward more acquisition of U.S. assets, U.S. equities, and how iShares can play a role in that, and particularly on rising demand for tokenization of U.S. equities, which are available in Europe right now, but not in the U.S.?
+
+Laurence Fink: Got it.
+
+Brian Bedell: Can you just, yeah, talk about how you see iShares playing a role in that dynamic? What are you doing to catalyze that?
+
+Laurence Fink: Well, first and foremost, the growth in ETFs in Europe is experiencing the same type of curve that the U.S. did. Obviously, maybe five to eight years later, the adaptation of using ETFs, as you called it, the democratization of investing in Europe, it&#x27;s growing. The growth of the European capital markets is growing. We crossed a $1.5 trillion mark in Europe. As you mentioned, $80 billion of flows this year. We&#x27;re seeing, for the first time in years, a greater movement towards investing in your country. It&#x27;s not just buying U.S. assets, but we&#x27;re seeing a real nationalization going on in so many countries where more and more people believe they need to be investing in their country or at least investing in Europe. That is occurring through the utilization of iShares or through ETFs. We&#x27;re continuing to lead. Our flows are the sum of the next four ETF players in Europe. It&#x27;s because of the broadness of our platform, the ability to customize also solutions on behalf. As you frame the question also, we are seeing more investing in the U.S. globally through ETFs that are domiciled in those locations. Across the board, the adaptation and the democratization of investing, the moving away from the total reliance of bank and bank savings to growing with your country, we&#x27;re seeing this more and more worldwide, and it&#x27;s showing up vividly in Europe, and that&#x27;s one of the big reasons why we believe we&#x27;re so well positioned. I do believe by being the global market leader in ETFs globally allows us to have that differentiation. Whether there is demand for a U.S.-based investment or Asian or European, I can&#x27;t tell you we&#x27;re seeing any more or less investing from Europe into U.S.-based assets. I would&#x27;ve said a year ago, I would say so many investors globally were so over-allocated in dollar-based assets that we actually witnessed last year, a modest reduction in that over-allocation. I would say very clearly because of the growth of U.S. and U.S. technology companies, I would say most global investors&#x27; allocation to dollar-based assets are back to their fullest level. That being said, let me be clear, the volatility of the dollar does play a role in how people think about the allocation of dollar-based assets. This is all interconnected, and obviously the value of the dollar is so interconnected to what will the Federal Reserve do related to higher or lower interest rates, which would affect the valuation of the dollar. Overall, we are the most well-positioned firm in Europe to take flow as more and more individual investors are moving towards capital markets as a mechanism to grow their country.
+
+Martin Small: Can I have one flow highlight that, Larry? I think it&#x27;s interesting to what you add is, if I think about iShares globally as access vehicles to markets all around the world, we&#x27;ve run that playbook in the U.S., we&#x27;ve run it in Canada, we run it in Europe. I thought one thing that was really interesting in the quarter is that we saw obviously declines in crypto, in Bitcoin and Ethereum by 30%. We actually had very strong inflows into the European Bitcoin ETF, about $650+ million in international exposures. I think it&#x27;s just as clients build portfolios, look for diversifiers, iShares are the access vehicle. Being able to bring them to Europe, Canada, Latin America, Asia, U.S., in a way that people make 1%, 2% allocations to their portfolios. We&#x27;re seeing that strategy really starting to work and root.
+
+Operator: Next question will come from the line of Alex Bond with KBW.
+
+Laurence Fink: Morning, Alex.
+
+Alex Bond: Hey, good morning, everyone. Thanks for taking the question. Wanted to ask around Aladdin and Preqin. Maybe if you could just add a little bit more color on the trends you&#x27;re seeing in and around those businesses at the moment. How are synergies progressing here? Also maybe how is demand for these services progressing in light of calls for more transparency in private markets? Lastly, can you also expand upon how you see AI impacting this area of the business, both currently and also in the future? Thank you.
+
+Laurence Fink: Let me start it off with Martin, and then I&#x27;ll follow up.
+
+Martin Small: Yeah. We had a strong quarter.
+
+Laurence Fink: Martin. Hit the button, Martin.
+
+Martin Small: We had a strong quarter in Aladdin and continue to see really good growth across the technology and subscription revenue business. Obviously 13% revenue growth, 15% ACV growth in the quarter. Technology is the main engine for investment performance. It&#x27;s the main engine for operating leverage. It&#x27;s the engine for great client experiences, and clients are investing more in technology. They&#x27;re accelerating their tech spend, and they&#x27;re consolidating to leverage fewer providers that have deep integrations across fintech and data ecosystems. They want to work with BlackRock as a firm that can bring it together across the whole portfolio of services, public and private markets. The combination of Preqin with our capabilities in Aladdin and eFront, it&#x27;s complementary. It&#x27;s delivering more value for clients and BlackRock. We look forward to executing on the opportunities that bring the benefits of Aladdin to new clients and expanding relationships with existing clients. I&#x27;d say some of the gyrations in the private markets and moves on the regulatory landscapes have been real accelerants for Preqin, eFront and Aladdin more broadly. We have a really strong pipeline ahead of deals across Aladdin, eFront and Preqin. I&#x27;d offer, for example, the Department of Labor&#x27;s proposed Safe Harbor rule is clear that fiduciary standards are going to demand rigorous data performance benchmarking for private assets in 401(k). Some of the recent gyrations in non-traded BDCs and private credit have led investors across the whole portfolio to say, &quot;Where do I really have exposure to software? Where do I have exposure that is literally to software? Where do I have exposure to something that&#x27;s classified as healthcare but is really healthcare IT?&quot; That ability to bring more transparency is a real accelerant for Preqin. We reiterated our low to mid-teens ACV target, from what we see in the pipeline and some of these external catalysts like regulatory and the markets, we think it&#x27;s a great environment for Aladdin, Preqin and eFront.
+
+Laurence Fink: I would just say as Martin was describing, this is one of the biggest priorities within BlackRock. That we are the technology provider to help investors from retail to institutions to have a seamless blending of public and private markets across their portfolio. We are not there. Nobody is there yet in the totality of the analytics and data that is provided in the public market space. This is why we bought Preqin, why we bought eFront, and we have a huge task force in making sure that we could deliver, in the future, a seamless analytical platform to help evaluate the attended risks across public and private markets. Each and every client, from a retail client to an institutional client, can seamlessly understand their risk across their entire platform, public, private, and that is going to be the real destination for BlackRock. This also, as Martin was saying, this confirms and validates the purchase of Preqin and why we needed that to bring this forth. We&#x27;re not 100% there yet, but the demand and the pending demand to having those analytics to seamlessly move across public and private markets on one common technology platform is very, very important. It&#x27;s very important for us to be that deliverer of that content, and this is one of the key priorities for BlackRock over the coming year.
+
+Operator: Ladies and gentlemen, we have reached the allotted time for questions. Mr. Fink, do you have any closing remarks?
+
+Laurence Fink: Thank you, operator, and I want to thank everybody for joining us this morning and your continued interest in BlackRock. BlackRock continues to deliver record growth for the first half of 2026, representing the strongest start to our year in our history. The investments we made in our platform are showing up in our results, and I believe the best of BlackRock is still ahead. I&#x27;m very confident in our ability to continue to deliver for our clients and for our shareholders alike. Everyone have a good quarter and enjoy the summer.
+
+Operator: This concludes today&#x27;s teleconference. You may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 블랙록 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021','FY2022','FY2023','FY2024','FY2025'];
+const QS=['25.2Q','25.3Q','25.4Q','26.1Q','26.2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[19374,17873,17859,20407,24216]},
+    {name:'매출총이익',color:PAL[2],data:[9818,8684,8582,10086,11310]},
+    {name:'영업이익',color:PAL[1],data:[7484,6479,6339,7678,8560]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[38.6,36.2,35.5,37.6,35.3]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'$',
+  series:[
+    {name:'EPS(회계)',color:PAL[0],unit:'$',data:[38.22,33.97,36.51,42.01,35.31]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[5423,6509,7008,6698,7084]},
+    {name:'매출총이익',color:PAL[2],data:[2596,3252,2775,3216,3468]},
+    {name:'영업이익',color:PAL[1],data:[1856,2354,2356,2280,2485]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[34.2,36.2,33.6,34.0,35.1]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'$',
+  series:[
+    {name:'EPS(회계)',color:PAL[0],unit:'$',data:[10.19,8.43,7.27,14.06,12.19]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:QS,legendId:'lg-guide',h:300,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[5423,6509,7008,6698,7084]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[34.2,36.2,33.6,34.0,35.1]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='BLK_FY26Q2_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

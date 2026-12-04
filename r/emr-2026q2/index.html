@@ -1,0 +1,1785 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  에머슨 (EMR) FY2026 3분기 실적 리뷰 — 2026-08-04 컨퍼런스콜
+  · 스켈레톤_V0.html 복제본 · 빌더 빌드/build_emr.py
+  · 9월 결산. FY26Q3 = 2026년 4~6월, 분기종료 2026-06-30
+  · 실질 매출 +6% · 실질 수주 +7% · 조정 부문 EBITDA 마진 28.5%(+140bp) · 조정 EPS $1.71(+13%)
+  · 프로젝트 잠재 목록 $124억(+$12억) · 전력 $30억 · 액화천연가스 $22억 · 수주잔고 $82억
+  · 애스펜테크 연간 계약 가치 $16.8억(+9%) · 디지털 그리드 관리 +28%
+  · 호르무즈 해협 사실상 폐쇄 — 연간 매출 영향 약 $1억(0.5%포인트)
+  · 컨센서스 미확보 — 상회·하회 판정 없음
+════════════════════ -->
+<title>에머슨 (EMR) FY2026 3분기 실적 리뷰 — 2026-08-04</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">에머슨</span>
+  <span class="tb-code">EMR · 뉴욕증권거래소</span>
+  <span class="tb-price">매출 $48.7억</span>
+  <span class="tb-chg">실질 +6% · 실질 수주 +7%</span>
+  <span class="tb-badge">파이프라인 $124억</span>
+  <span class="tb-date">콜 <b>2026-08-04</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>에머슨 (EMR) FY2026 3분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+공정 자동화·계측·제어 — <b>발전소 제어와 액화천연가스 계장</b> 의 발주 시점을
+국내 플랜트 기자재보다 앞서 보여 주는 회사 |
+실적 이벤트 리포트 | 콜 <b>2026-08-04</b> · 분기종료 <b>2026-06-30</b> |
+회계 <b>US GAAP</b> · 통화 <b>USD</b> · <b>9월 결산</b> |
+데이터: 컨퍼런스콜 전문 · stockanalysis 재무 집계
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">실질 수주 +7%</span>
+    <span class="badge b-green">전망 상향 (매출·EPS·현금)</span>
+    <span class="badge b-amber">컨센서스 미제공</span>
+    <span class="badge b-amber">호르무즈 폐쇄 지속</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적 (FY26Q3 · 분기종료 2026-06-30 · US GAAP)</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출액 $48.73억</b> (<span class="up">+6.8%</span> 전분기 대비,
+            <span class="up">+7.0%</span> 전년 대비) — 회사가 밝힌 <b>실질(underlying) 성장률은 +6%</b>.
+            <b>컨센서스는 확보하지 못했음</b></li>
+        <li><b>실질 수주 +7%</b> — 전 사업군 고른 성장, <b>소프트웨어·시스템 +10%</b> 가 앞장섰음.
+            수주잔고 <b>$82억</b>(+7%), 수주 대 매출 비율 <b>1.0</b></li>
+        <li><b>조정 부문 EBITDA 마진 28.5%</b> (<span class="up">+140bp</span> 전년 대비) —
+            회사 지표임. 집계 기준 <b>영업이익률은 26.9%</b> 로 산정 범위가 다름</li>
+        <li><b>조정 주당순이익 $1.71</b> (<span class="up">+13%</span>) —
+            회사가 제시했던 전망 범위의 <b>위쪽 끝을 넘었음</b>. 늘어난 $0.19 전부를 영업이 만들었음.
+            집계 기준 회계기준 주당순이익은 <b>$1.28</b></li>
+        <li><b>잉여현금흐름 $13.22억</b> (<span class="up">+36%</span>, 마진 27.1%) —
+            <b>관세 환급 $0.82억</b> 과 <b>세금 납부 시점의 4분기 이연</b> 이 함께 들어 있음</li>
+        <li><b>가이던스: 상향</b> — 연간 매출 성장률 <b>5%</b>(실질 3.5%),
+            조정 주당순이익 <b>$6.55</b>, 잉여현금흐름 <b>$36억</b>.
+            조정 부문 EBITDA 마진은 <b>약 28% 유지</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>손익보다 «아직 장부에 없는 것» 이 큼</b> — 프로젝트 잠재 목록이 한 분기에
+            <b>$12억</b> 늘어 <b>$124억</b>(전년 대비 +8%)이 됐음. 전력만 <b>$30억</b>(+$4.5억),
+            액화천연가스 <b>$22억</b>(+$3.5억). 오베이션 수주는 <b>+31%</b> 이고
+            납기가 <b>2027년 4분기에서 2028년까지</b> 차 있음</li>
+        <li><b>소프트웨어의 마진이 유일하게 뒤로 갔음</b> — 소프트웨어·시스템 마진
+            <b>31.8%</b> 로 <b>−30bp</b>. 회사가 <b>1.5%포인트의 부담</b> 을 밝혔고
+            <b>계약 갱신 주기</b> 와 <b>마진 낮은 프로젝트 비중</b> 이 원인임.
+            갱신 효과는 <b>4분기에 뒤집힌다</b> 고 했음</li>
+        <li><b>호르무즈 해협이 «사실상 닫혀» 있음</b> — 연간 매출 영향 약 <b>$1억</b>(0.5%포인트).
+            고객 운전 능력이 <b>75%</b> 수준이고, 회사는 <b>미국과 이란의 합의</b> 전까지
+            정상화를 보지 않음</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">매출액</div><div class="kpi-val">$48.7억</div><div class="kpi-sub"><span class="up">실질 +6%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">실질 수주</div><div class="kpi-val">+7%</div><div class="kpi-sub"><span class="up">소프트웨어·시스템 +10%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">조정 부문 EBITDA 마진</div><div class="kpi-val">28.5%</div><div class="kpi-sub"><span class="up">+140bp</span></div></div>
+    <div class="kpi"><div class="kpi-lab">조정 주당순이익</div><div class="kpi-val">$1.71</div><div class="kpi-sub"><span class="up">+13%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">프로젝트 잠재 목록</div><div class="kpi-val">$124억</div><div class="kpi-sub"><span class="up">+$12억 · 전년 +8%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">소프트웨어 연간 계약 가치</div><div class="kpi-val">$16.8억</div><div class="kpi-sub"><span class="up">+9%</span></div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — 이번 분기의 무게는 손익이 아니라
+    <b>파이프라인과 납기</b> 에 있음. 잠재 목록이 한 분기에 <b>$12억</b> 늘었고
+    오베이션 납기가 <b>2028년까지</b> 차 있음. 매출로 나타나기까지 여러 분기가 걸리는 물량임.</div>
+  <p class="note">회계기준은 <b>US GAAP</b> 이며 회사는 <b>비회계기준(조정) 지표를 함께</b> 냄.
+    ⚠ <b>컨센서스 수치를 확보하지 못했음</b> — 상회·하회 판정을 하지 않았고 억지로 만들지 않았음.
+    회사가 말한 「전망 범위의 위쪽 끝을 넘었다」는 <b>회사 자신의 가이던스</b> 를 가리킴.
+    ⚠ 회사 지표(조정 부문 EBITDA 마진 28.5%)와 집계 지표(영업이익률 26.9%)는
+    <b>산정 범위가 달라 서로 비교할 수 없음</b> — 둘 다 적었음.
+    ⚠ 트랜스크립트에 <b>EBITA 와 EBITDA 표기가 섞여</b> 있음(준비발언 앞부분은 EBITA,
+    재무 설명과 전망은 EBITDA). 본문은 회사 전망 표기를 따라 <b>EBITDA</b> 로 통일했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2022~2026)</h2>
+<p class="sub">US GAAP · <b>9월 결산</b>. FY2025 = 2024년 10월~2025년 9월.
+  마지막 칸은 <b>최근 12개월</b>(FY26Q3까지 누적) 값이며 회계연도가 아직 끝나지 않았음.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="99.19999999999999" y="108.26559999999998" width="42" height="187.73440000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="120.19999999999999" y="103.26559999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13,804</text><rect x="145.2" y="262.4624" width="42" height="33.5376" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="166.2" y="257.4624" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,466</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="257.6" y="89.756" width="42" height="206.244" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="278.6" y="84.756" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">15,165</text><rect x="303.6" y="251.9224" width="42" height="44.07759999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="324.6" y="246.9224" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,241</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="416" y="58.108799999999974" width="42" height="237.89120000000003" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="53.108799999999974" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17,492</text><rect x="462" y="241.9536" width="42" height="54.046400000000006" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="236.9536" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,974</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="574.4000000000001" y="50.982399999999984" width="42" height="245.01760000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="595.4000000000001" y="45.982399999999984" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">18,016</text><rect x="620.4000000000001" y="235.9424" width="42" height="60.05760000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="641.4000000000001" y="230.9424" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,416</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">최근 12개월</text><rect x="732.8000000000001" y="42.550400000000025" width="42" height="253.44959999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="753.8000000000001" y="37.550400000000025" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">18,636</text><rect x="778.8000000000001" y="232.42" width="42" height="63.58000000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="799.8000000000001" y="227.42" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,675</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="143.2,88.82666666666665 301.6,73.86666666666667 460,59.813333333333304 618.4000000000001,56.639999999999986 776.8000000000001,54.826666666666654" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="88.82666666666665" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="73.86666666666667" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="59.813333333333304" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="56.639999999999986" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="54.826666666666654" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">최근 12개월</text><polyline points="66,79.29333333333332 262,66.53333333333333 458,54.54666666666665 654,51.84 850,50.29333333333332" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="79.29333333333332" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="66.53333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="54.54666666666665" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="51.84" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="50.29333333333332" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,186.7866666666667 262,173.25333333333333 458,168.2266666666667 654,161.26666666666665 850,158.94666666666666" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="186.7866666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="173.25333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="168.2266666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="161.26666666666665" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="158.94666666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>최근 12개월</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>13,804</td><td>15,165</td><td>17,492</td><td>18,016</td><td><b>18,636</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>6,306</td><td>7,427</td><td>9,116</td><td>9,519</td><td><b>9,907</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>2,466</td><td>3,241</td><td>3,974</td><td>4,416</td><td><b>4,675</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>3,231</td><td>13,219 ⚠</td><td>1,968</td><td>2,293</td><td><b>2,577</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>45.7</td><td>49.0</td><td>52.1</td><td>52.8</td><td><b>53.2</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>17.9</td><td>21.4</td><td>22.7</td><td>24.5</td><td><b>25.1</b></td></tr>
+<tr><td>주당순이익 ($)</td><td>5.42</td><td>22.88 ⚠</td><td>3.43</td><td>4.04</td><td><b>4.57</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>2,623</td><td>274</td><td>2,913</td><td>2,667</td><td><b>3,460</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>네 해 사이에 매출이 $138억에서 $186억으로,
+  매출총이익률이 45.7%에서 53.2%로 올라섰음</b>. 포트폴리오가 바뀐 회사의 전형적인 모양이며,
+  영업이익률도 <b>17.9% → 25.1%</b> 로 한 단계 올라갔음.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.
+  ⚠ <b>FY2023 순이익 $132.19억·주당순이익 $22.88 은 영업의 결과가 아님</b> —
+  영업이익이 $32.41억인데 순이익이 그 네 배임. <b>비영업 일회성</b> 으로 볼 수밖에 없으나
+  <b>이번 콜에서 설명이 없었고 성격을 확인하지 못했음</b>(「확인 불가」).
+  그래서 순이익률 시계열은 차트에서 뺐음.
+  ⚠ 마지막 칸은 <b>최근 12개월</b> 이지 FY2026 확정치가 아님 — 회사 연간 전망은 ⑥ 에 있음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (최근 6개 분기)</h2>
+<p class="sub">FY25 2분기부터 FY26 3분기까지. <b>9월 결산이므로 FY26 3분기 = 2026년 4~6월</b> 임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 2Q</text><rect x="84.48" y="95.08266666666665" width="27.679999999999996" height="200.91733333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="90.08266666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,432</text><rect x="116.16" y="246.67733333333334" width="27.679999999999996" height="49.32266666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="241.67733333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,088</text><rect x="147.84" y="274.0133333333333" width="27.679999999999996" height="21.98666666666668" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="269.0133333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">485</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 3Q</text><rect x="216.48000000000002" y="89.59733333333332" width="27.679999999999996" height="206.40266666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="84.59733333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,553</text><rect x="248.16000000000003" y="244.90933333333334" width="27.679999999999996" height="51.090666666666664" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="239.90933333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,127</text><rect x="279.84000000000003" y="269.43466666666666" width="27.679999999999996" height="26.565333333333342" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="264.43466666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">586</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 4Q</text><rect x="348.48" y="75.90666666666667" width="27.679999999999996" height="220.09333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="70.90666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,855</text><rect x="380.16" y="213.99200000000002" width="27.679999999999996" height="82.00799999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="208.99200000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,809</text><rect x="411.84000000000003" y="267.168" width="27.679999999999996" height="28.831999999999994" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="262.168" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">636</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 1Q</text><rect x="480.48" y="98.98133333333331" width="27.679999999999996" height="197.0186666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="93.98133333333331" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,346</text><rect x="512.1600000000001" y="247.53866666666667" width="27.679999999999996" height="48.46133333333333" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="242.53866666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,069</text><rect x="543.84" y="268.5733333333333" width="27.679999999999996" height="27.426666666666677" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="263.5733333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">605</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 2Q</text><rect x="612.48" y="89.18933333333334" width="27.679999999999996" height="206.81066666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="84.18933333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,562</text><rect x="644.16" y="245.86133333333333" width="27.679999999999996" height="50.138666666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="240.86133333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,106</text><rect x="675.84" y="267.984" width="27.679999999999996" height="28.01600000000002" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="262.984" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">618</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 3Q</text><rect x="744.48" y="75.09066666666666" width="27.679999999999996" height="220.90933333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="70.09066666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,873</text><rect x="776.16" y="236.52266666666668" width="27.679999999999996" height="59.47733333333332" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="231.52266666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,312</text><rect x="807.84" y="263.4506666666667" width="27.679999999999996" height="32.54933333333332" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="258.4506666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">718</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">40%</text><text x="864" y="28" font-size="11" fill="#fbbf24">60%</text><polyline points="130,53.46666666666664 262,57.54666666666665 394,60.72 526,54.826666666666654 658,55.28 790,48.93333333333334" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="53.46666666666664" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="57.54666666666665" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="60.72" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="54.826666666666654" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="55.28" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="48.93333333333334" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 2Q</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 3Q</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25 4Q</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 1Q</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 2Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26 3Q</text><polyline points="66,49.133333333333326 222.8,52.613333333333316 379.6,55.31999999999999 536.4000000000001,50.29333333333332 693.2,50.68000000000001 850,45.26666666666668" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="49.133333333333326" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="52.613333333333316" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="55.31999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="50.29333333333332" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="50.68000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="45.26666666666668" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,160.88 222.8,160.10666666666668 379.6,111.77333333333334 536.4000000000001,160.88 693.2,162.42666666666668 850,151.98666666666668" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="160.88" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="160.10666666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="111.77333333333334" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="160.88" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="162.42666666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="151.98666666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,213.85333333333332 222.8,206.12 379.6,205.34666666666666 536.4000000000001,202.25333333333333 693.2,203.8 850,199.16" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="213.85333333333332" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="206.12" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="205.34666666666666" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="202.25333333333333" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="203.8" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="199.16" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY25 2Q</th><th>FY25 3Q</th><th>FY25 4Q</th><th>FY26 1Q</th><th>FY26 2Q</th><th>FY26 3Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>4,432</td><td>4,553</td><td>4,855</td><td>4,346</td><td>4,562</td><td><b>4,873</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>1,088</td><td>1,127</td><td>1,809 ⚠</td><td>1,069</td><td>1,106</td><td><b>1,312</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>485</td><td>586</td><td>636</td><td>605</td><td>618</td><td><b>718</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>53.5</td><td>52.6</td><td>51.9</td><td>53.2</td><td>53.1</td><td><b>54.5</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>24.6</td><td>24.8</td><td>37.3 ⚠</td><td>24.6</td><td>24.2</td><td><b>26.9</b></td></tr>
+<tr><td>주당순이익 ($)</td><td>0.86</td><td>1.04</td><td>1.12</td><td>1.07</td><td>1.10</td><td><b>1.28</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>미제공</td><td>977</td><td>842</td><td>602</td><td>694</td><td><b>1,322</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출총이익률 54.5%는 6개 분기 가운데 가장 높음</b>.
+  영업이익률 26.9%도 FY25 4분기의 일회성 칸을 빼면 가장 높음.
+  잉여현금흐름 $13.22억에는 <b>관세 환급 $0.82억</b> 과 <b>세금 이연</b> 이 함께 들어 있음.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계. ⚠ <b>FY25 4분기 영업이익 $18.09억(영업이익률 37.3%)</b> 은
+  같은 분기 순이익이 $6.36억뿐이라 <b>영업 외 항목이 섞인 값</b> 으로 보이나
+  <b>콜에서 설명이 없어 성격을 확인하지 못했음</b>(「확인 불가」). 시계열에는 그대로 두되 표시했음.
+  ⚠ FY25 2분기 잉여현금흐름은 <b>집계에 값이 없어</b> 「미제공」으로 두었고 차트에서도 뺐음.
+  ⚠ 집계 영업이익률(26.9%)과 회사의 <b>조정 부문 EBITDA 마진(28.5%)</b> 은 다른 지표임 —
+  전자는 회계기준 전사 영업이익률, 후자는 회사가 정의한 부문 합계 기준임.</p>
+</div>
+</section>
+<section id="s-mix">
+<div class="card">
+<h2>🧩 수주 · 파이프라인 · 부문 구성</h2>
+<p class="sub">이번 분기의 핵심 숫자는 손익표 바깥에 있음.
+  <b>수주 · 프로젝트 잠재 목록 · 성장 버티컬</b> 세 곳임.</p>
+<div class="chart" id="ch-orders" data-prerendered="1"><svg viewBox="0 0 920 320" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="276" y2="276" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="280" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="213" y2="213" stroke="#252d3a" stroke-width="1"></line><text x="56" y="217" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="150" y2="150" stroke="#252d3a" stroke-width="1"></line><text x="56" y="154" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="64" x2="856" y1="87" y2="87" stroke="#252d3a" stroke-width="1"></line><text x="56" y="91" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="130" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">실질 수주 전사</text><rect x="109" y="253.95" width="42" height="22.05000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="248.95" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7.0</text><text x="262" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">소프트웨어·시스템 수주</text><rect x="241" y="244.5" width="42" height="31.5" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="239.5" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text><text x="394" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">테스트·계측 수주</text><rect x="373" y="216.15" width="42" height="59.849999999999994" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="211.15" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">19</text><text x="526" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">반도체 수주</text><rect x="505" y="55.5" width="42" height="220.5" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="50.5" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">70</text><text x="658" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">오베이션 수주</text><rect x="637" y="178.35" width="42" height="97.65" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="173.35" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">31</text><text x="790" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">디지털 그리드 관리 ACV</text><rect x="769" y="187.8" width="42" height="88.19999999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="182.8" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28</text></svg></div><div class="legend" id="lg-orders" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>전년 대비 증가율</label></div>
+<p class="cap">FY26Q3 항목별 증가율(전년 대비 %). 회사가 콜에서 밝힌 수치임.</p>
+
+<h3>지역별 실질 매출 증감</h3>
+<div class="chart" id="ch-region" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#252d3a" stroke-width="1"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-10</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="130" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">아메리카</text><rect x="109" y="116.80000000000001" width="42" height="61.866666666666674" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="111.80000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8.0</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">미국</text><rect x="241" y="101.33333333333334" width="42" height="77.33333333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="96.33333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text><text x="394" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">아시아·중동·아프리카</text><rect x="373" y="116.80000000000001" width="42" height="61.866666666666674" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="111.80000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8.0</text><text x="526" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">중동·아프리카</text><rect x="505" y="93.60000000000002" width="42" height="85.06666666666666" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="88.60000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11</text><text x="658" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">중국</text><rect x="637" y="178.66666666666669" width="42" height="23.19999999999999" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="214.86666666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-3.0</text><text x="790" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">유럽</text><rect x="769" y="178.66666666666669" width="42" height="7.73333333333332" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="199.4" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-1.0</text></svg></div><div class="legend" id="lg-region" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>실질 매출 증감</label></div>
+<p class="cap">FY26Q3 지역별 실질(underlying) 매출 증감(전년 대비 %).</p>
+
+<h3>성장 버티컬</h3>
+<div class="chart" id="ch-vert" data-prerendered="1"><svg viewBox="0 0 920 280" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="236" y2="236" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="240" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="165.33333333333334" y2="165.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="169.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="94.66666666666669" y2="94.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="98.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="196" y="254" text-anchor="middle" font-size="11.5" fill="#e6eaf2">성장 버티컬 합계</text><rect x="175" y="140.6" width="42" height="95.4" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="196" y="135.6" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">27</text><text x="460" y="254" text-anchor="middle" font-size="11.5" fill="#e6eaf2">반도체</text><rect x="439" y="48.73333333333335" width="42" height="187.26666666666665" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="43.73333333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">53</text><text x="724" y="254" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전력</text><rect x="703" y="105.26666666666665" width="42" height="130.73333333333335" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="724" y="100.26666666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">37</text></svg></div><div class="legend" id="lg-vert" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(52, 211, 153);"></span>실질 매출 증감</label></div>
+<p class="cap">FY26Q3 성장 버티컬의 실질 매출 증감(전년 대비 %).</p>
+
+<h3>사업군별 실적</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>사업군</th><th>실질 매출</th><th>마진</th><th>마진 증감</th><th class="rel">회사 설명</th></tr></thead>
+<tbody>
+<tr class="hl"><td>소프트웨어·시스템</td><td class="up"><b>+11%</b></td><td>31.8%</td>
+  <td class="dn"><b>−30bp</b></td>
+  <td class="rel">테스트·계측 <b>+23%</b>, 제어 시스템·소프트웨어 <b>+7%</b>.
+    전력·반도체·항공우주 방위에서 성장이 두드러졌음.
+    마진에는 <b>1.5%포인트의 부담</b> 이 들어 있고
+    <b>소프트웨어 계약 갱신 주기</b> 와 <b>마진 낮은 프로젝트 비중</b> 이 원인임</td></tr>
+<tr><td>인텔리전트 디바이스</td><td class="up">+5%</td><td>27.9%</td>
+  <td class="up"><b>+240bp</b></td>
+  <td class="rel">중동 실적과 프로젝트 출하·센서의 시점 덕에 기대보다 좋았음.
+    전력·액화천연가스가 꾸준했고 중류 가스와 화학도 탄탄했음.
+    마진은 <b>물량 효과 · 가격 대 원가 · 원가 절감</b> 이 올렸음</td></tr>
+<tr><td>세이프티·프로덕티비티</td><td class="up">+2%</td><td>21.2%</td>
+  <td class="up">+80bp</td>
+  <td class="rel">북미의 전기 제품과 산업 활동이 이끌었음.
+    <b>유럽과 자동차 시장은 여전히 약함</b>.
+    마진은 규율 있는 가격 대 원가와 원가 절감이 물량 감소를 상쇄한 결과임</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출이 가장 빨리 큰 사업군에서만 마진이 뒤로 갔음</b>.
+  소프트웨어·시스템 +11%에 마진 −30bp임. 회사가 원인을 <b>갱신 주기와 프로젝트 구성</b> 으로
+  돌리고 <b>4분기에 뒤집힌다</b> 고 밝혔으므로, 4분기 마진이 그 말의 검증 지점임.</div>
+
+<h3>프로젝트 잠재 목록</h3>
+<div class="chart" id="ch-funnel" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$B</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전체 잠재 목록</text><rect x="142" y="112.16" width="42" height="143.84" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="107.16" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전력</text><rect x="340" y="221.2" width="42" height="34.80000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="216.2" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.0</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">액화천연가스</text><rect x="538" y="230.48" width="42" height="25.52000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="225.48" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2.2</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">수주잔고</text><rect x="736" y="160.88" width="42" height="95.12" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="155.88" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8.2</text></svg></div><div class="legend" id="lg-funnel" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>분기 말 잔액</label></div>
+<p class="cap">FY26Q3 말 프로젝트 잠재 목록($십억). 전력과 액화천연가스는 그 안의 부분집합임.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>이번 분기</th><th>변화</th><th class="rel">회사 발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>전체 잠재 목록</td><td><b>$124억</b></td><td class="up">+$12억 · 전년 +8%</td>
+  <td class="rel"><b>「3~4년짜리 시야이고 분기마다 매우 적극적으로 관리」</b> 하는 목록임.
+    <b>10년짜리가 아니라고</b> 못 박았음</td></tr>
+<tr class="hl"><td>전력</td><td><b>$30억</b></td><td class="up">+$4.5억 (직전 분기 대비)</td>
+  <td class="rel">전력회사 쪽과 <b>계량기 뒤 발전</b> 양쪽에서 수요.
+    <b>사이버 보안 요구</b> 가 개조·업그레이드를 앞당기고 있음</td></tr>
+<tr class="hl"><td>액화천연가스</td><td><b>$22억</b></td><td class="up">+$3.5억 (직전 분기 대비)</td>
+  <td class="rel">아메리카와 중동에서 힘이 꺾이지 않음.
+    전력과 합쳐 <b>개별 프로젝트가 거의 1,000건</b> 임</td></tr>
+<tr><td>성장 버티컬 합계</td><td>—</td><td class="up">+$10억 (직전 분기 대비)</td>
+  <td class="rel">잠재 목록 증가분의 대부분이 성장 버티컬에서 나왔음</td></tr>
+<tr><td>이번 분기 수주 전환</td><td><b>약 $4억</b></td><td>2분기와 비슷</td>
+  <td class="rel"><b>80%가 성장 버티컬</b> 에서 나왔음.
+    회사는 <b>「전환도 계속 잘 되고 있다」</b> 고 밝혔음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>분기 중 주요 수주</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>고객</th><th>내용</th><th class="rel">의미</th></tr></thead>
+<tbody>
+<tr><td>CFE (멕시코 국영 전력)</td><td><b>2.1기가와트 발전소 제어 시스템 개조</b></td>
+  <td class="rel">오베이션 제어 시스템 채택. 선정 근거는
+    <b>「촉박한 일정 안에 복잡한 개조를 해내 온 검증된 실행력」</b> 이었음</td></tr>
+<tr><td>중국핵전공정유한공사</td><td><b>하이룽원 가압경수로 가압기 파일럿 작동 안전밸브</b></td>
+  <td class="rel">광둥성 신규 원전으로 <b>2.4기가와트</b> 추가.
+    <b>1차 계통 과압 보호</b> 라는 가장 결정적인 밸브 용도임</td></tr>
+<tr><td>대만 소재 선도 반도체 제조사</td><td><b>NI 반도체 시험 시스템</b></td>
+  <td class="rel">고객 이름은 <b>밝히지 않았음</b>.
+    <b>「인공지능 시장의 기회를 잡도록 제품 로드맵을 앞당긴다」</b> 는 설명임</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>출처</b>: 2026-08-04 컨퍼런스콜 준비발언. ⚠ 회사는
+  <b>사업군별 매출 금액을 이 통화에서 밝히지 않았음</b> — 위 표의 증감은 회사가 말한 비율임.
+  ⚠ 애스펜테크·NI 의 <b>부문 단독 매출과 이익은 공개되지 않음</b> —
+  소프트웨어는 <b>연간 계약 가치(ACV)</b> 로만 제시됨.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 · 주요 코멘트 + 주요 Q&amp;A</h2>
+<p class="sub">2026-08-04 · 발언자 랄 카산바이(사장 겸 최고경영자) · 마이크 보그먼(최고재무책임자) ·
+  램 크리슈난(최고운영책임자). <b>질의응답 16문항 전부</b> 를 실었음. 원문 전문은 부록에 있음.</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언 핵심)</h3>
+<div class="comment">
+  <div class="h">실질 수주 +7% · 소프트웨어·시스템이 앞장선 고른 성장</div>
+  전 사업군에서 고르게 늘었고 <b>소프트웨어·시스템 +10%</b> 가 앞에서 끌었음.
+  <b>북미와 아시아</b> 가 성장을 이끌었고 미국·인도·일본·동남아시아의 힘이 이어졌음.
+  <b>테스트·계측 수주 +19%</b>(그 안에서 <b>반도체 +70%</b>, 항공우주 방위와 포트폴리오 사업 두 자릿수),
+  <b>오베이션 수주 +31%</b>, 애스펜테크 <b>디지털 그리드 관리 연간 계약 가치 +28%</b> 임.
+  <b>유럽과 중국의 수요는 여전히 약하나 이번 분기에 나아지는 조짐</b> 을 보였음.
+</div>
+<div class="comment">
+  <div class="h">프로젝트 잠재 목록 $124억 — 한 분기에 $12억 증가</div>
+  전년 대비 <b>+8%</b> 임. 성장 버티컬만 직전 분기보다 <b>$10억</b> 늘었고
+  <b>전력 $30억</b>(+$4.5억), <b>액화천연가스 $22억</b>(+$3.5억)임.
+  회사는 이것이 <b>「10년짜리 잠재 목록이 아니라 3~4년짜리 시야」</b> 라고 못 박았고
+  <b>「분기마다 매우 적극적으로 관리한다」</b> 고 밝혔음.
+  전력과 액화천연가스 두 시장에만 <b>개별 프로젝트가 거의 1,000건</b> 임.
+</div>
+<div class="comment">
+  <div class="h">오베이션 납기 2027년 4분기~2028년</div>
+  스콧 데이비스가 납기를 묻자 랄 카산바이가 <b>「정확합니다. 지금은 2027년 4분기에 들어와 있고
+  2028년까지 뻗어 있습니다」</b> 라고 답했음. 발전 제어 시스템의 발주가
+  <b>여섯 분기 넘게 앞당겨 잡히고 있다</b> 는 뜻임.
+  전력 수요의 성격도 바뀌는 중임 — 지금까지는 <b>기존 설비 현대화</b> 였는데
+  4분기와 내년 초부터 <b>북미 가스 화력 신규 용량</b> 과 <b>계량기 뒤 데이터센터 발전</b> 이 들어옴.
+</div>
+<div class="comment">
+  <div class="h">소프트웨어 — 연간 계약 가치 +9%, 갱신 주기는 4분기에 반전</div>
+  애스펜테크 연간 계약 가치가 <b>$16.8억</b>(+9%)이고 회사는 <b>연말 10% 이상</b> 으로 마칠 것으로 봄.
+  다만 <b>계약 갱신 주기</b> 가 제어 시스템·소프트웨어 연간 성장률에
+  <b>약 3%포인트의 역풍</b> 으로 들어가 있음. 램 크리슈난은
+  <b>「그것은 4분기에 분명히 뒤집힙니다」</b> 라고 밝혔고
+  <b>「연말에 10%로 마치는 것이 2027년이 매우 탄탄하리라는 자신감을 줍니다」</b> 라고 했음.
+</div>
+<div class="comment">
+  <div class="h">중동 — 호르무즈 사실상 폐쇄, 연간 영향 약 $1억</div>
+  3분기 영향은 2월 전망 대비 <b>$0.25억</b> 역풍이었고 4분기도 비슷할 것으로 봄.
+  연간으로는 <b>약 $1억</b>, 매출의 <b>0.5%포인트</b> 임.
+  현장 서비스 엔지니어는 <b>분쟁 이전 수준</b> 으로 복귀했으나
+  <b>고객 운전 능력은 75% 안팎</b> 임. 새 프로젝트는 <b>파이프라인·저장·수송</b> 으로 옮겨 가
+  <b>호르무즈에 이어 홍해까지 피하려는</b> 설계로 짜이고 있음.
+</div>
+<div class="comment">
+  <div class="h">가격과 관세 — 가격 3%포인트, 환급 $0.82억은 조정에서 제외</div>
+  가격이 성장에 <b>3%포인트</b> 를 보탰고 연간으로는 약 <b>2.5%</b> 임.
+  유지·보수·운영이 매출의 <b>65%</b> 임. 관세 환급 <b>$0.82억</b> 을 이번 분기에 받았고
+  <b>현금 기준으로 매출원가에 반영</b> 하되 <b>조정 실적에서는 빼 두었음</b>.
+  마이크 보그먼은 연간으로 <b>「순편익이 있기는 했으나 연초 모형을 넘어선 다른 물가 상승분이
+  그것을 거의 다 먹었다」</b> 고 밝혔음.
+</div>
+<div class="comment">
+  <div class="h">경영진 교체 — 최고기술·인공지능책임자 신설</div>
+  최고기술책임자 <b>피터 조르니오가 12월 31일 은퇴</b> 하고,
+  NI 인수로 합류한 <b>루디 센굽타가 수석부사장 겸 최고기술·인공지능책임자</b> 로
+  8월 15일자 선임됐음. 회사는 이를 <b>「인공지능 기반 자동화를 선도하고 고객이
+  자율 운전을 규모 있게 이루도록 돕겠다는 전략」</b> 의 확인으로 규정했음.
+</div>
+<div class="comment">
+  <div class="h">연간 전망 상향 — 매출·이익·현금 세 항목</div>
+  연간 매출 성장률 <b>5%</b>(실질 3.5%), 조정 주당순이익 <b>$6.55</b>,
+  잉여현금흐름 <b>$36억</b> 으로 올렸음. 조정 부문 EBITDA 마진은 <b>약 28% 유지</b> 임.
+  주주환원은 <b>약 $22억</b>(배당 $12억 + 자사주 $10억)으로 변화 없고
+  3분기까지 자사주 <b>$8.98억</b> 을 샀음.
+  4분기는 매출 <b>약 +5%</b>, 조정 부문 EBITDA 마진 <b>28.5%</b>, 조정 주당순이익 <b>약 $1.85</b> 임.
+</div>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전 16문항)</h3>
+
+<div class="qa">
+<div class="q">Q1. 딘 드레이 (RBC캐피털마켓) — 반도체 53%와 전력 37%가 두드러졌음. 성장의 구성을 풀어 달라. 전방 시장 자체인지, 점유율 확대와 신제품 기여도 있는지.</div>
+<div class="a">A1. <b>「강한 시장과 참여 확대가 함께 있는 것」</b> 이라고 답했음. 램 크리슈난은 전력에서
+  <b>오베이션의 기존 설비 현대화</b> 뿐 아니라 <b>데이터센터가 이끄는 계량기 뒤 기회</b> 와
+  <b>북미 신규 용량 증설</b> 에서 침투·참여를 뜻있게 늘리고 있다고 했고,
+  애스펜테크의 <b>디지털 그리드 관리</b> 도 같다고 밝혔음.
+  테스트·계측은 그 정도가 덜하나 <b>무선 주파수와 혼성 신호 시장이 매우 강하고</b>
+  신제품으로 참여를 넓히고 있다고 했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q2. 딘 드레이 (RBC캐피털마켓) — 이번 주 수처리 시설 해킹 사건과 관련해 사이버 보안을 어떻게 보는지. 에머슨이 앞으로 투자할 영역인지.</div>
+<div class="a">A2. <b>「그 가운데 어느 곳에도 에머슨이나 오베이션 제어 시스템이 들어가 있지 않았습니다」</b> 를
+  먼저 밝혔음. 그 뒤 <b>사이버 보안 지출이 발전과 수처리 양쪽에서 제어 시스템 교체를
+  이끄는 뜻있는 힘</b> 이었고 <b>앞으로도 큰 힘이 될 것</b> 으로 본다고 답했음.
+  ⚠ <b>관련 매출 규모나 목표는 제시하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q3. 제프 스프레이그 (버티컬리서치) — 잠재 목록이 갈수록 더 먼 미래의 프로젝트로 가는 것인지. 잠재 목록에서 제안으로, 제안에서 수주로 넘어가는 흐름에 달라진 것이 있는지.</div>
+<div class="a">A3. <b>「아니요, 특별히 달라진 것은 없습니다」</b> 임. 분기 수주 전환은 <b>약 $4억</b> 으로
+  2분기와 비슷하고 자금 조달·발주 시점도 일정하다고 했음.
+  달라진 것은 <b>「프로젝트의 수, 특히 프로젝트의 금액이 크게 늘고 있다」</b> 는 점이며
+  <b>액화천연가스가 19% 늘었고</b> 전력과 합쳐 <b>개별 프로젝트가 거의 1,000건</b> 임.
+  <b>「10년짜리 잠재 목록으로 보지 않습니다. 3~4년짜리 시야」</b> 라고 못 박았음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q4. 제프 스프레이그 (버티컬리서치) — 가격 대 원가가 지금 어디쯤인지. 관세 환급을 이번 분기에 받았는지.</div>
+<div class="a">A4. <b>「가격 대 원가는 저희에게 여전히 초록불입니다」</b> 임. 연간 가격은 약 <b>2.5%</b>
+  (반올림하면 3%)이고 4분기에는 <b>관세 관련 가격 인상 효과를 모두 지나 보냄</b>.
+  관세 환급은 <b>$0.82억</b> 을 받았고 <b>현금 기준으로 매출원가에 반영</b> 하되
+  <b>조정 실적에서는 빼 두었음</b>. 이어진 추가 질문에는
+  <b>「없어진 관세도 있고 새로 생긴 관세도 있다」</b> 며 연간 순편익이
+  <b>연초 모형을 넘어선 다른 물가 상승분에 거의 다 먹혔다</b> 고 답했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q5. 스콧 데이비스 (멜리우스리서치) — 오베이션 수주가 31% 늘었는데 지금 납기가 어느 정도인지. 2027년 하반기까지 수주를 받고 있는지.</div>
+<div class="a">A5. <b>「정확합니다. 지금은 2027년 4분기에 들어와 있고 2028년까지 뻗어 있습니다」</b> 임.
+  질문자가 <b>「가시성이 아주 높다」</b> 고 받았음.
+  ⚠ 회사는 <b>오베이션의 매출 규모나 수주잔고 금액을 따로 밝히지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q6. 스콧 데이비스 (멜리우스리서치) — 화학에 대해 긍정적인 언급이 있었는데 고비를 넘긴 것인지, 잠깐 반짝인 것인지.</div>
+<div class="a">A6. <b>인텔리전트 디바이스에 국한된 언급</b> 이라고 선을 그었음. 마이크 보그먼은
+  주로 <b>파이널 컨트롤 사업</b> 에서 나온 변화라고 했고
+  <b>「중국과 유럽의 화학 시장은 여전히 느립니다만 미국과 중동은 매우 좋습니다」</b> 라고 답했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q7. 앤드루 오빈 (뱅크오브아메리카) — 중동 재건 기회는 커졌는데 4분기에도 여전히 부담이라면, 2027 회계연도 1분기에 순풍으로 바뀌는지.</div>
+<div class="a">A7. <b>바뀌지 않을 것으로 봤음</b>. 랄 카산바이는 호르무즈 해협이 열렸다 닫혔다 하는
+  상태가 이어지면 <b>「걸프에서 제품을 빼내는 어려움은 계속 아슬아슬할 것」</b> 이라 했고,
+  나아진다면 <b>2027년 하반기</b> 일 것으로 봤음. 계획으로는
+  <b>「4분기와 어쩌면 저희 회계연도 1분기까지는 조건이 거의 그대로」</b> 임.
+  질문자는 <b>「기업이 IEEPA 환급을 실적에서 뺄 수도 있다는 것이 놀랍다」</b> 며
+  보수적 처리를 짚었음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q8. 앤드루 오빈 (뱅크오브아메리카) — 소프트웨어 계약 갱신의 속도. 새 해법이 들어온다는 여러 말들 속에서 숫자로 무엇이 보이는지.</div>
+<div class="a">A8. 먼저 랄 카산바이가 <b>실질 매출은 6%, 실질 수주가 7%</b> 라고 바로잡았고
+  <b>연간 계약 가치 +9%</b> 는 맞다고 확인했음. 램 크리슈난은
+  <b>연말 10% 이상</b> 으로 마칠 것으로 보며 <b>「갱신 주기는 4분기에 분명히 뒤집힙니다」</b> 라고 답했음.
+  <b>애스펜 핵심 사업 · 디지털 그리드 관리(+28%, 계속 가속) · 테스트·계측</b> 이 모두 계획대로이며
+  <b>「연말에 10%로 마치는 것이 2027년이 매우 탄탄하리라는 자신감을 줍니다」</b> 라고 했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q9. 알렉스 버고 (에버코어 ISI) — 전력 수요가 아직 대부분 기존 설비 개조인지, 신규 프로젝트가 실제로 나타나기 시작한 것인지.</div>
+<div class="a">A9. <b>「지금까지 전력은 대단히 강했는데 대부분 기존 설비 현대화였습니다」</b> 임.
+  다만 방금 마친 분기와 4분기, 내년 초로 가면서 <b>새 용량이 들어오고</b> 있으며
+  <b>북미 가스 화력</b> 이 큰 순풍이 될 것으로 봤음.
+  <b>데이터센터 기회는 계량기 뒤로 분류되고 그것은 신규</b> 이며,
+  전력에 함께 세는 <b>디지털 그리드 관리와 원자력</b> 도 신규 비중이 훨씬 크다고 답했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q10. 알렉스 버고 (에버코어 ISI) — 동종 업체는 내년 비교 기저와 주기 때문에 테스트·계측 시장 둔화를 걱정했음. 이 사업에서 어느 정도 앞이 보이는지.</div>
+<div class="a">A10. <b>2027년 전망은 주지 않았음</b>. 다만 <b>「엄청난 수주 기세는 그대로 읽으셔도 좋습니다」</b>
+  라고 했고, 결정적으로 <b>응용 분야를 갈랐음</b> —
+  <b>「말씀하신 그 시기가 주로 걸리는 곳은 연구실 쪽이고, 저희가 주로 서 있는 곳은
+  검증과 양산 쪽입니다. 이 둘은 성장과 주기에서 서로 다르게 움직입니다」</b>.
+  <b>「2027년까지 반도체를 꽤 튼튼하게 봅니다」</b> 로 맺었음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q11. 앤디 캐플로위츠 (씨티그룹) — 유지·보수·운영 전반의 흐름. 설비를 세게 돌리는 상황에서 앞으로 무엇을 보고 있는지.</div>
+<div class="a">A11. <b>「어느 곳에서도 유지·보수·운영 비율에 뜻있는 변화는 없었습니다」</b> 이며
+  <b>대략 사업의 3분의 2 수준</b> 으로 일정함. 교체 지출도 이어지고 있음.
+  다만 설비를 세게 돌리다 보니 <b>정기 보수와 가동 중단 작업이 미뤄지는 것</b> 을 봤고
+  <b>가을 시즌</b> 이 변수라고 했음.
+  <b>「하루하루의 유지·보수·운영은 거의 모든 지역과 거의 모든 사업에서 매우 강합니다」</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q12. 앤디 캐플로위츠 (씨티그룹) — 북미 밖의 성장. 유럽에 대한 신호가 엇갈리는데 개선을 더 확신하게 됐는지.</div>
+<div class="a">A12. <b>미국은 +10%</b> 이고 <b>「그것이 사그라들 것으로 보지 않습니다」</b> 임.
+  유럽은 매출이 <b>1%포인트 줄었으나 기대보다 나았고 수주는 플러스</b> 로 돌아섰음 —
+  <b>「올해 마지막 구간과 내년 1분기로 넘어가는 데 좋은 신호」</b> 라고 했음.
+  중국은 여전히 <b>한 자릿수 중반 감소</b> 이나 직전 분기 대비로도 내년으로도 좋아지고 있다고 봤음.
+  <b>일본·인도·동남아시아</b> 가 다른 아시아를 밀고 있음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q13. 앤드루 부스칼리아 (BNP파리바) — 중국이 이번 분기에 안정됐는지. 중국이 살아나지 않아도 인텔리전트 디바이스가 과거의 두 자릿수 성장으로 돌아갈 수 있는지.</div>
+<div class="a">A13. <b>「인텔리전트 디바이스에 대해서는 답이 분명히 그렇습니다」</b> 임.
+  <b>중동 매출 영향의 대부분이 인텔리전트 디바이스에 걸려 있고</b> 그것이 성장률을 눌러 왔으나
+  <b>4분기와 내년에 풀린다</b> 고 했음. 다만 장기 틀은 <b>인텔리전트 디바이스 3~6%</b>,
+  <b>소프트웨어·시스템 6~9%</b> 임을 함께 못 박았음.
+  중국은 <b>−3%</b> 로 상반기보다 낫고 <b>3분기가 2분기보다 늘었으며</b>
+  2027년에는 <b>한 자릿수 초반 성장</b> 수준까지 개선될 것으로 계획하고 있음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q14. 앤드루 부스칼리아 (BNP파리바) — 소프트웨어·시스템의 주기 전체를 관통하는 성장률 기준을 다시 잡아 달라. 상승 국면이라면 2027년 숫자는.</div>
+<div class="a">A14. <b>제어 시스템·소프트웨어와 테스트·계측 모두 6~9% 틀</b> 이라고 답했고
+  랄 카산바이가 <b>「주기 전체를 놓고 말입니다」</b> 라고 덧붙였음.
+  상승 국면에서는 <b>「범위 위로 올라갈 수 있습니다」</b> 라고 했고
+  램 크리슈난이 <b>「테스트·계측은 올해 14%입니다」</b> 로 그 사례를 들었음.
+  ⚠ <b>2027년 수치는 주지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q15. 켄 뉴먼 (키뱅크캐피털마켓) — 잠재 목록 가운데 신규와 기존 설비 개조의 비중. 신규 수주의 가격이 이번 분기 3%와 다른지.</div>
+<div class="a">A15. <b>「124억 달러의 대부분은 신규로 보시면 되겠습니다」</b> 임.
+  기존 설비 현대화는 <b>따로 관리하고 다른 방식으로 나눠 본다</b> 고 했음.
+  가격 서열도 밝혔음 — <b>「가격은 현대화 쪽이 신규보다 좋고, 유지·보수·운영이
+  기존 설비 개조보다 좋습니다」</b>. ⚠ <b>비중의 수치는 제시하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q16. 켄 뉴먼 (키뱅크캐피털마켓) — 중동 수주가 분쟁 이전으로 정상화되려면 어느 정도의 안정이 필요한지. 그리고 그때 수주는 얼마나 빨리 들어오는지.</div>
+<div class="a">A16. <b>가늠하기 어렵다</b> 고 하면서도 새 프로젝트가
+  <b>「특히 파이프라인과 저장, 수송에 관련된 것들이고 자기 망의 회복력을 중심에 놓고」</b>
+  짜인다고 밝혔음. <b>호르무즈에 이어 홍해까지 피하려는</b> 설계임.
+  <b>「액화천연가스는 몇 킬로미터 정도는 보낼 수 있지만 640킬로미터짜리 파이프라인을 놓아
+  액화천연가스를 옮기지는 않습니다」</b> 라며 품목별 대체 가능성을 갈랐음.
+  정상화 조건으로는 <b>「미국과 이란 사이에 어떤 형태로든 합의」</b> 를 들었고,
+  합의되면 <b>카타르 액화천연가스 광구 확장과 대형 석유화학 증설</b> 이
+  <b>「꽤 빨리 풀릴 것」</b> 으로 봤음.</div>
+</div>
+
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>발전 제어 납기</b> — <b>「지금은 2027년 4분기에 들어와 있고 2028년까지 뻗어 있습니다」</b>.
+  발전 제어 시스템 발주가 여섯 분기 넘게 앞당겨 잡히고 있다는 뜻이며,
+  국내 전력기기·발전 기자재의 수주 시점도 같은 구간에 걸림.</li>
+<li><b>액화천연가스 발주 대기</b> — 잠재 목록이 <b>$22억</b> 으로 늘었고,
+  <b>「카타르의 액화천연가스 광구 확장 … 꽤 빨리 풀릴 것으로 봅니다」</b> 라고 했음.
+  국내 플랜트 설계·조달·시공과 기자재의 대기 물량이 같은 자리에 있음.</li>
+<li><b>중동 우회 인프라</b> — <b>「특히 파이프라인과 저장, 수송에 관련된 것들이고
+  자기 망의 회복력을 중심에 놓고」</b> 새 프로젝트가 짜이고 있으며
+  <b>호르무즈에 이어 홍해까지</b> 피하려 함. 강관·저장 설비 쪽의 신설 수요임.</li>
+<li><b>원자력 기자재</b> — 광둥성 하이룽원 <b>2.4기가와트</b> 신규 원전에
+  <b>가압기 파일럿 작동 안전밸브</b> 를 공급함. 원전 신규 건설이 실제 발주로 이어지는 확인임.</li>
+<li><b>반도체 시험</b> — 테스트·계측 수주 <b>+19%</b>, 그 안에서 <b>반도체 +70%</b> 이고
+  회사가 서 있는 자리를 <b>「검증과 양산 쪽」</b> 으로 못 박았음.</li>
+<li><b>⚠ 메모리 원가 언급이 없었음</b> — 로크웰오토메이션·하니웰이 <b>메모리 물가</b> 를
+  이름으로 지목한 것과 달리 이 통화에는 한 번도 나오지 않았음. 5.4 에서 대조했음.</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">⚠ 먼저 밝힐 것 — <b>이번 통화에 한국·한국 기업·한국 기관은 한 번도 나오지 않았음</b>.
+  아래는 회사가 스스로 말한 사실이 <b>국내 산업과 겹치는 자리</b> 를 짚은 것이지
+  회사가 국내를 언급한 것이 아님.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>발전 제어·전력기기 — 수요 확인</b>: 오베이션 수주 <b>+31%</b> 에 납기가
+  <b>2027년 4분기에서 2028년까지</b> 차 있고, 잠재 목록의 전력이 한 분기에
+  <b>$4.5억</b> 늘어 <b>$30억</b> 이 됐음. 회사가 <b>「전력회사 쪽과 계량기 뒤 발전 양쪽에서
+  상당한 수요」</b> 라고 밝혔음. <b>발전 설비 발주가 실제 계약으로 잡히고 있다는
+  제어 계층에서의 확인</b> 임.</li>
+<li><b>액화천연가스 기자재 — 대기 물량 확인</b>: 잠재 목록이 <b>$3.5억</b> 늘어 <b>$22억</b> 이 됐고
+  수주는 <b>+19%</b> 임. 회사가 <b>「대형 석유화학 증설과 카타르의 액화천연가스 광구 확장을
+  두고 견적과 준비 활동이 정말 활발합니다」</b> 라고 밝혔음.
+  ⚠ 다만 <b>「미국과 이란 사이의 합의」</b> 가 방아쇠라고 못 박았으므로
+  <b>시점은 회사도 모른다</b> 는 것을 함께 읽어야 함.</li>
+<li><b>중동 우회 인프라 — 신설 수요</b>: 새 프로젝트가 <b>파이프라인·저장·수송</b> 으로 옮겨 가고
+  있으며 <b>호르무즈에 이어 홍해까지</b> 피하는 설계임.
+  ⚠ 회사가 <b>「액화천연가스는 640킬로미터짜리 파이프라인으로 옮기지 않는다」</b> 고 갈랐으므로
+  <b>이 통로의 수혜는 원유·가스·석유화학 쪽이지 액화천연가스가 아님</b>.</li>
+<li><b>원자력 — 발주 확인</b>: 광둥성 하이룽원 <b>2.4기가와트</b> 신규 원전의
+  <b>가압기 파일럿 작동 안전밸브</b> 를 수주했음. 회사가 전력 잠재 목록 안에서
+  <b>「원자력도 신규 비중이 훨씬 크다」</b> 고 밝혔음.
+  ⚠ 다만 <b>중국 원전</b> 이고 <b>국내 수주 경로와는 별개</b> 임 — 업황 확인에 그침.</li>
+<li><b>반도체 시험 — 전방 확인, 국내 겹침은 좁음</b>: 테스트·계측 수주 <b>+19%</b>,
+  반도체 <b>+70%</b>, 매출 <b>+53%</b> 임. 다만 회사가 자기 자리를
+  <b>「검증과 양산 쪽」</b> 으로 못 박았고 <b>연구실 쪽과는 주기가 다르다</b> 고 했음.
+  ⚠ <b>국내 상장사와 직접 겹치는 제품군을 이 통화에서 확인하지 못했음</b>.</li>
+<li><b>⚠ 메모리 원가 — 이번 통화에는 없음</b>: 회사는 물가 상승을 여러 번 말했으나
+  <b>메모리를 한 번도 이름으로 들지 않았음</b>. 로크웰오토메이션·하니웰과 갈리는 대목이며
+  5.4 에서 따로 다뤘음.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<p class="sub" style="font-size:12.5px">⚠ 아래 종목은 <b>에머슨이 언급한 것이 아님</b> —
+  회사가 밝힌 <b>고객·품목·지역</b> 이 국내 종목의 사업 영역과 겹치는 자리를 짚은 것임.
+  겹침을 댈 수 없는 종목은 넣지 않았음.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>삼성E&amp;A (028050)</td><td><span class="badge b-green">수요 확인</span></td>
+  <td class="rel"><b>액화천연가스·석유화학 설계·조달·시공에서 같은 전방을 봄</b>.
+    회사가 액화천연가스 잠재 목록 <b>$22억</b>(+$3.5억)과
+    <b>「대형 석유화학 증설과 카타르의 액화천연가스 광구 확장 … 견적과 준비 활동이 정말 활발」</b>
+    을 밝혔음. 계장·제어는 설계·조달·시공의 <b>발주 하위 항목</b> 이므로
+    에머슨의 잠재 목록 팽창은 <b>같은 프로젝트를 다른 층에서 본 것</b> 임.
+    ⚠ <b>거래 관계가 아니라 같은 전방 수요</b> 임</td>
+  <td>회사가 품목·지역 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>두산에너빌리티 (034020)</td><td><span class="badge b-green">수요 확인</span></td>
+  <td class="rel"><b>발전 신설·원자력 주기기에서 같은 전방을 봄</b>.
+    회사가 <b>「북미의 가스 화력이 큰 순풍」</b>, <b>「원자력도 신규 비중이 훨씬 크다」</b> 고 밝혔고
+    <b>2.4기가와트 하이룽원</b> 밸브를 실제 수주했음.
+    발전 제어 납기가 <b>2028년까지</b> 찼다는 것은 <b>주기기 발주도 같은 구간에 있다</b> 는 뜻임.
+    ⚠ 에머슨이 수주한 것은 <b>중국 원전</b> 이며 국내 경로와는 별개임</td>
+  <td>회사가 시장·품목 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>LS일렉트릭 (010120)</td><td><span class="badge b-amber">경쟁 · 업황 확인</span></td>
+  <td class="rel"><b>제품군이 직접 겹치는 자리</b>. 자동화·전력 제어에서 국내 최대 사업자이며
+    에머슨의 <b>제어 시스템·계측·전력망 관리</b> 와 겨루는 영역임.
+    에머슨의 실질 수주 <b>+7%</b> 와 전력 잠재 목록 <b>$30억</b> 은
+    <b>업황 확인인 동시에 경쟁 강도 상승</b> 으로 함께 읽어야 함.
+    ⚠ 회사는 <b>경쟁 구도를 밝히지 않았음</b></td>
+  <td>제품군 대조 · 경쟁 관계는 판단</td></tr>
+<tr><td>HD현대일렉트릭 (267260) · 효성중공업 (298040)</td>
+  <td><span class="badge b-green">수요 확인</span></td>
+  <td class="rel"><b>같은 전력 설비투자 주기에 올라타 있음</b>.
+    회사가 <b>「발전 설비 증설은 속도를 내고 있고 전력회사 쪽과 계량기 뒤 발전 양쪽에서
+    상당한 수요」</b> 라고 했고 애스펜테크 <b>디지털 그리드 관리 +28%</b> 로
+    <b>전력망 현대화</b> 도 확인했음. ⚠ 거래·경쟁 관계가 아니라 <b>전방 공유</b> 임</td>
+  <td>회사가 시장 명시 · 국내 연결은 추정</td></tr>
+<tr><td>세아제강지주 (003030)</td><td><span class="badge b-gray">간접 · 약함</span></td>
+  <td class="rel"><b>중동 우회 파이프라인의 신설 수요</b>.
+    회사가 <b>「특히 파이프라인과 저장, 수송에 관련된 것들」</b> 이 새로 나오고 있고
+    <b>호르무즈에 이어 홍해까지</b> 피하려 한다고 밝혔음.
+    ⚠ 다만 <b>프로젝트 규모·시점·발주처를 하나도 밝히지 않았음</b> —
+    방향만 있고 크기가 없는 신호임</td>
+  <td>회사가 품목 명시 · 규모 「확인 불가」</td></tr>
+<tr><td>반도체 시험 국내 업체</td><td><span class="badge b-gray">연결 없음 · 확인 불가</span></td>
+  <td class="rel">⚠ 반도체 시험 수주가 <b>+70%</b> 로 뛰었으나, 회사가 자기 자리를
+    <b>「검증과 양산 쪽」</b> 으로 한정했고 <b>대만 고객 이름도 밝히지 않았음</b>.
+    <b>국내 상장사와 겹치는 제품군을 이 통화에서 확인할 수 없어</b> 종목을 대지 않았음</td>
+  <td>회사 언급 없음 · 「확인 불가」</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ <b>거론하지 않은 것</b>: 삼성전자·SK하이닉스는
+  <b>이번 통화에 메모리가 한 번도 나오지 않아</b> 넣지 않았음
+  (로크웰오토메이션·하니웰 리포트에서는 회사가 직접 지목했으므로 실었던 것임).
+  국내 시스템 통합·로봇·물류 자동화도 겹치는 사업을 짚을 수 없어 뺐음.
+  ⚠ 위 표의 「수요 확인」은 <b>같은 전방을 본다</b> 는 뜻이지
+  거래 관계나 물량 배정의 확인이 아님 — 회사가 그런 정보를 주지 않았음.</p>
+
+<h3>5.3 전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 강도 판정 근거</th></tr></thead>
+<tbody>
+<tr><td>발전 제어·전력기기</td><td>A. 전방 설비투자</td><td>●●●</td>
+  <td class="rel">오베이션 수주 <b>+31%</b>, 납기 <b>2028년까지</b>,
+    잠재 목록 전력 <b>$30억</b>(+$4.5억). <b>세 숫자가 같은 방향</b> 임</td></tr>
+<tr><td>액화천연가스 기자재·설계조달시공</td><td>A. 전방 설비투자</td><td>●●</td>
+  <td class="rel">잠재 목록 <b>$22억</b>(+$3.5억)에 수주 <b>+19%</b>.
+    ⚠ 방아쇠가 <b>미국·이란 합의</b> 라 <b>시점이 정해지지 않았음</b></td></tr>
+<tr><td>전력망 관리 소프트웨어</td><td>B. 기술·사양 강도 상승</td><td>●●</td>
+  <td class="rel">디지털 그리드 관리 연간 계약 가치 <b>+28%</b> 이고 「계속 빨라진다」고 했음.
+    <b>사이버 보안 요구</b> 가 제어 시스템 교체를 앞당기고 있음</td></tr>
+<tr><td>중동 우회 파이프라인·저장</td><td>C. 제도·물류 경로 변화</td><td>●</td>
+  <td class="rel">회사가 품목은 명시했으나 <b>규모·시점·발주처를 밝히지 않았음</b>.
+    방향만 확인된 단계임</td></tr>
+<tr><td>메모리 판가</td><td>—</td><td>확인 불가</td>
+  <td class="rel">⚠ <b>이 통화에 메모리가 나오지 않았음</b>. 로크웰오토메이션·하니웰과 달리
+    에머슨은 물가 항목을 이름으로 나누지 않았음 — 지어내지 않고 그대로 둠</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">엔진: A. 전방 설비투자(넓고 얕게) / B. 기술·사양 강도 상승(좁고 깊게) / C. 제도·경로 변화.
+  <b>시차</b>: 프로젝트 잠재 목록은 회사 스스로 <b>3~4년짜리 시야</b> 라고 밝혔고,
+  오베이션 납기는 <b>여섯 분기 넘게</b> 앞서 잡혀 있음.
+  이번 분기 파이프라인 팽창이 국내 기자재의 매출로 나타나는 것은 <b>훨씬 뒤</b> 임.</p>
+
+<h3>5.4 로크웰오토메이션과의 대조</h3>
+<p class="sub" style="font-size:12.5px">같은 회계분기(FY26Q3 · 분기종료 2026-06-30)를 두고
+  두 자동화 대형사의 진단이 어디에서 갈리는지 맞대어 놓았음.
+  로크웰 수치는 <b>같은 시리즈의 ROK FY26Q3 리포트</b> 에서 가져왔음.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th>에머슨 (EMR)</th><th>로크웰 (ROK)</th><th class="rel">갈리는 지점</th></tr></thead>
+<tbody>
+<tr class="hl"><td>주기의 길이</td><td>장주기 팽창 — 잠재 목록 <b>$124억</b>(+$12억),
+    수주잔고 <b>$82억</b>(+7%), 오베이션 납기 <b>2028년</b></td>
+  <td>짧은 주기 우세 — 소프트웨어·제어 <b>+19%</b>,
+    <b>라이프사이클 서비스 −12%</b>(수주 대 매출 0.97)</td>
+  <td class="rel"><b>공정 자동화와 이산 자동화의 국면이 어긋나 있음</b>.
+    한쪽은 장주기가 끌고 다른 쪽은 장주기가 발목임</td></tr>
+<tr class="hl"><td>원가</td><td><b>가격 대 원가 초록불</b>, 가격 3%포인트.
+    <b>메모리 언급 없음</b></td>
+  <td><b>메모리 물가를 세 분기 연속 상향</b>,
+    「조만간 안정될 것으로 보지 않는다」</td>
+  <td class="rel"><b>메모리 노출이 제품 구성에 따라 갈림</b>.
+    국내 메모리 판가를 읽을 때 <b>자동화 업체를 한 덩어리로 보면 안 됨</b></td></tr>
+<tr><td>소프트웨어</td><td>연간 계약 가치 <b>+9% → 연말 10%+</b>,
+    디지털 그리드 관리 <b>+28%</b></td>
+  <td>유기적 반복 매출 <b>+6%</b> 로 기대 하회</td>
+  <td class="rel"><b>산업 소프트웨어 안에서도 갈림</b>.
+    자산·설비에 붙은 물리 모형 쪽이 버티고 있음</td></tr>
+<tr><td>전방</td><td>전력 <b>+37%</b> · 반도체 <b>+53%</b> · 액화천연가스</td>
+  <td>데이터센터 · 자동차 · 생명과학 · 창고 물류</td>
+  <td class="rel">같은 「자동화 업황」이라도 <b>보고 있는 전방이 다름</b> —
+    두 회사의 진단 차이를 <b>업황 논쟁으로 읽으면 안 됨</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>두 회사의 다른 답은 서로 틀린 것이 아니라
+  서로 다른 시장을 본 것임</b>. 국내에서 「자동화 업황」을 한 덩어리로 읽으면
+  <b>전력·액화천연가스 쪽과 자동차·물류 쪽의 방향이 뒤섞임</b>.</div>
+<div class="note"><b>다음 분기 체크포인트</b>:
+  ① <b>소프트웨어·시스템 마진이 4분기에 실제로 돌아섰는가</b> —
+  회사가 갱신 주기 역풍이 「4분기에 뒤집힌다」고 못 박았음.
+  ② <b>연간 계약 가치가 10%를 넘겨 마쳤는가</b> — 2027년 자신감의 근거로 회사가 제시한 조건임.
+  ③ <b>잠재 목록의 전력·액화천연가스가 계속 늘었는가</b>, 그리고 분기 수주 전환이
+  <b>약 $4억</b> 수준을 유지했는가.
+  ④ <b>중동 영향이 4분기에도 $0.25억 수준에 머물렀는가</b>, 호르무즈 상태에 변화가 있는가.</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">연간 전망을 <b>매출·주당순이익·현금흐름</b> 세 항목에서 올렸음.
+  마진 전망만 그대로 두었음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 320" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="276" y2="276" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="280" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="150" y2="150" stroke="#252d3a" stroke-width="1"></line><text x="56" y="154" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="130" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전사</text><rect x="86" y="231.9" width="42" height="44.099999999999994" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="107" y="226.9" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.5</text><rect x="132" y="213" width="42" height="63" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="153" y="208" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5.0</text><text x="262" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">소프트웨어·시스템</text><rect x="218" y="200.4" width="42" height="75.6" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="239" y="195.4" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6.0</text><rect x="264" y="150" width="42" height="126" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="285" y="145" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text><text x="394" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">테스트·계측</text><rect x="350" y="99.60000000000002" width="42" height="176.39999999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="371" y="94.60000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14</text><rect x="396" y="150" width="42" height="126" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="417" y="145" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text><text x="526" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">제어 시스템·소프트웨어</text><rect x="482" y="231.9" width="42" height="44.099999999999994" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="503" y="226.9" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.5</text><rect x="528" y="150" width="42" height="126" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="549" y="145" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text><text x="658" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">인텔리전트 디바이스</text><rect x="614" y="250.8" width="42" height="25.19999999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="635" y="245.8" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2.0</text><rect x="660" y="238.2" width="42" height="37.80000000000001" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="681" y="233.2" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.0</text><text x="790" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">세이프티·프로덕티비티</text><rect x="746" y="250.8" width="42" height="25.19999999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="767" y="245.8" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2.0</text><rect x="792" y="263.4" width="42" height="12.600000000000023" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="813" y="258.4" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1.0</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>FY2026 연간 실질 성장률 전망</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>4분기 전망</label></div>
+<p class="cap">회사가 제시한 FY2026 사업군별 연간 실질 성장률 전망(%).</p>
+
+<h3>FY2026 연간 전망 (회사 제시)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>이번 전망</th><th>방향</th><th class="rel">단서</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출 성장률 (회계기준)</td><td><b>5%</b></td><td class="up"><b>상향</b></td>
+  <td class="rel">실질 기준은 <b>3.5%</b> 임</td></tr>
+<tr class="hl"><td>조정 주당순이익</td><td><b>약 $6.55</b></td><td class="up"><b>상향</b></td>
+  <td class="rel">4분기 조정 주당순이익은 <b>약 $1.85</b></td></tr>
+<tr class="hl"><td>잉여현금흐름</td><td><b>약 $36억</b></td><td class="up"><b>상향</b></td>
+  <td class="rel">3분기까지 마진 19%, 3분기 단독 27.1%</td></tr>
+<tr><td>조정 부문 EBITDA 마진</td><td>약 <b>28%</b></td><td>유지</td>
+  <td class="rel">4분기는 <b>28.5%</b> 로 봄</td></tr>
+<tr><td>4분기 매출 성장률</td><td>약 <b>5%</b></td><td>—</td>
+  <td class="rel">환율 영향은 <b>미미</b> 할 것으로 봄</td></tr>
+<tr><td>주주환원</td><td><b>약 $22억</b></td><td>변화 없음</td>
+  <td class="rel">배당 <b>$12억</b> + 자사주 <b>$10억</b>.
+    3분기까지 자사주 <b>$8.98억</b> 매입</td></tr>
+<tr><td>중동 분쟁 영향</td><td><b>약 $1억</b></td><td class="dn">부담</td>
+  <td class="rel">매출의 <b>0.5%포인트</b>. 호르무즈가 <b>사실상 닫혀</b> 있다는 전제임</td></tr>
+<tr><td>소프트웨어 연간 계약 가치</td><td><b>10% 이상</b></td><td>유지</td>
+  <td class="rel">3분기 실적은 <b>+9%</b>, 회사는 연말에 10%를 넘길 것으로 봄</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>사업군별 연간 전망</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>사업군</th><th>4분기</th><th>연간</th><th class="rel">단서</th></tr></thead>
+<tbody>
+<tr class="hl"><td>소프트웨어·시스템</td><td>약 <b>+10%</b></td><td class="up"><b>+6%</b> (상향)</td>
+  <td class="rel">테스트·계측과 제어 시스템·소프트웨어 <b>모두 4분기 10%</b>.
+    성장 버티컬과 미국의 힘이 근거임</td></tr>
+<tr><td>ㆍ테스트·계측</td><td>+10%</td><td class="up"><b>+14%</b> (상향)</td>
+  <td class="rel">반도체 수주 <b>+70%</b> 가 끌었음</td></tr>
+<tr><td>ㆍ제어 시스템·소프트웨어</td><td>+10%</td><td class="up"><b>+3.5%</b> (상향)</td>
+  <td class="rel">⚠ <b>소프트웨어 갱신에서 오는 약 3%포인트 역풍</b> 이 들어 있음</td></tr>
+<tr><td>인텔리전트 디바이스</td><td>+3%</td><td>+2%</td>
+  <td class="rel">안정적인 유지·보수·운영이 받침.
+    ⚠ 중동 영향 <b>약 $1억</b> 의 대부분이 이 사업군에 걸림</td></tr>
+<tr><td>세이프티·프로덕티비티</td><td>+1%</td><td>+2%</td>
+  <td class="rel">북미 회복과 전력 유틸리티가 받침.
+    ⚠ <b>자동차와 유럽은 여전히 약함</b></td></tr>
+<tr class="hl"><td>전사</td><td>약 <b>+5%</b></td><td><b>+3.5%</b> (실질)</td>
+  <td class="rel">회계기준으로는 <b>5%</b> 임</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>회사 발언의 뉘앙스</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>「올해는 대체로 예상한 대로 흘러가고 있다」를 두 번 말했음</b> —
+  준비발언의 처음과 끝에 같은 말이 나왔음. <b>기대보다 강한 미국이 다소 약한 중국을 메웠고</b>
+  중동 영향을 <b>매출의 0.5%포인트</b> 로 줄여 냈다는 것이 그 근거임.</li>
+<li><b>하반기 가속의 이유를 두 가지로 못 박았음</b> —
+  <b>소프트웨어 계약 갱신 주기를 지나 보내는 것</b> 과
+  <b>수주잔고에서 프로젝트를 출하하는 것</b> 임. 둘 다 <b>수요가 아니라 시점의 문제</b> 라는 뜻임.</li>
+<li><b>2027년 수치는 끝까지 주지 않았음</b> — 두 애널리스트가 각각 테스트·계측과
+  소프트웨어·시스템의 2027년을 물었으나 <b>장기 성장률 틀</b>
+  (인텔리전트 디바이스 3~6%, 소프트웨어·시스템 6~9%)로만 답했음.
+  다만 <b>「상승 국면일 때는 그 범위 위로 올라갈 수 있다」</b> 고 여지를 뒀음.</li>
+<li><b>중동 정상화의 조건을 회사가 스스로 밝혔음</b> —
+  <b>「미국과 이란 사이에 어떤 형태로든 합의가 나와 확실해져야」</b> 하며,
+  그때는 <b>「꽤 빠를 것」</b> 으로 봤음. <b>수요가 아니라 물류와 신뢰의 문제</b> 라는 진단임.</li>
+<li><b>관세 환급을 조정 실적에서 뺐음</b> — 애널리스트가 그 보수적 처리를 짚었음.
+  회계기준 마진에는 <b>$0.82억</b> 이 들어 있고 조정 마진에는 없음.</li>
+</ul>
+<p class="note">⚠ <b>직전 가이던스의 수치를 콜에서 밝히지 않았음</b> —
+  「올린다」는 방향만 말했으므로 <b>상향 폭은 「확인 불가」</b> 임.
+  ⚠ <b>FY2027 전망은 제시하지 않았음</b> — 회사가 <b>「2027년 전망을 드릴 수는 없습니다」</b> 라고
+  명시했음.
+  ⚠ 인수합병 계획·자본 배치의 추가 언급은 <b>이 통화에 없었음</b>.</p>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜 전문</b>: 2026-08-04 에머슨 FY2026 3분기 실적 컨퍼런스콜.
+  발언자는 더그 애슈비(투자자 관계 담당 이사) · 랄 카산바이(사장 겸 최고경영자) ·
+  마이크 보그먼(최고재무책임자) · 램 크리슈난(최고운영책임자)이며
+  애널리스트 <b>8명</b> 이 <b>16문항</b> 을 물었음</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>대조 리포트</b>: 같은 시리즈의 <b>로크웰오토메이션 FY26Q3</b>(분기종료 2026-06-30) ·
+  <b>하니웰 FY26Q2</b> 리포트에서 자동화 업황과 메모리 원가 대목을 가져와 5.4 에 맞대어 놓았음</li>
+<li><b>제약</b>:
+  ① <b>컨센서스 수치를 확보하지 못했음</b> — 매출·주당순이익의 시장 예상 대비 상회·하회를
+  판정하지 않았고 억지로 만들지 않았음. 회사가 말한 「전망 범위의 위쪽 끝을 넘었다」는
+  <b>회사 자신의 가이던스</b> 를 가리킴.
+  ② <b>회사 지표와 집계 지표의 산정 범위가 다름</b> — 조정 부문 EBITDA 마진 28.5%(회사) 대
+  영업이익률 26.9%(집계), 조정 주당순이익 $1.71(회사) 대 회계기준 주당순이익 $1.28(집계).
+  둘 다 적었고 어느 한쪽으로 통일하지 않았음.
+  ③ <b>트랜스크립트에 EBITA 와 EBITDA 표기가 섞여 있음</b> — 준비발언 앞부분은 EBITA,
+  재무 설명과 전망은 EBITDA 임. 본문은 전망 표기를 따라 EBITDA 로 통일했음.
+  ④ <b>FY2023 순이익 $132.19억(주당 $22.88)의 성격을 확인하지 못했음</b> —
+  영업이익의 네 배이므로 비영업 일회성으로 보이나 <b>이번 콜에 설명이 없어 「확인 불가」</b> 임.
+  같은 이유로 <b>FY25 4분기 영업이익 $18.09억</b> 도 확인하지 못했음.
+  ⑤ <b>FY25 2분기 잉여현금흐름이 집계에 없음</b> — 「미제공」으로 두고 차트에서 뺐음.
+  ⑥ <b>사업군별 매출·이익 금액을 회사가 공개하지 않음</b> — 증감률과 마진율만 제시됨.
+  애스펜테크·NI 의 단독 손익도 <b>미공개</b> 이며 소프트웨어는 <b>연간 계약 가치</b> 로만 나옴.
+  ⑦ <b>직전 가이던스의 수치를 밝히지 않아 상향 폭을 계산할 수 없음</b>.
+  ⑧ <b>FY2027 전망을 주지 않았음</b> — 회사가 명시적으로 거절했음.
+  ⑨ <b>잠재 목록의 신규·개조 비중을 수치로 주지 않았음</b> — 「대부분이 신규」라는 표현뿐임.
+  ⑩ <b>대만 반도체 고객의 이름을 밝히지 않았음</b>.
+  ⑪ <b>중동 정상화 시점을 회사도 모른다고 밝혔음</b> — 미국·이란 합의가 조건임.
+  ⑫ ⑤의 국내 종목은 <b>에머슨 자료에 명시된 것이 아니라</b> 회사가 밝힌 시장·품목과
+  겹치는 자리를 짚은 것임 — 물량과 거래 관계는 각사 사업보고서로 따로 확인해야 함</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 컨퍼런스콜 전문</h2>
+<p class="sub">2026-08-04 통화의 <b>한국어 축어 전문</b>과 영문 원문을 나란히 실음. 준비발언과 질의응답 16문항을 모두 담았음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>진행자: 안녕하십니까. 에머슨의 2026 회계연도 3분기 실적 컨퍼런스콜에 오신 것을 환영합니다. 모든 참가자는 듣기 전용으로 연결되어 있습니다. 오늘 준비된 발표가 끝나면 질문하실 기회가 있겠습니다. 이 행사는 녹음되고 있음을 알려 드립니다. 그러면 오늘 진행을 맡아 주실 에머슨 투자자 관계 담당 이사 더그 애슈비 님께 말씀을 넘기겠습니다. 시작해 주십시오.</p>
+<p>더그 애슈비: 안녕하십니까. 에머슨의 3분기 실적 컨퍼런스콜에 함께해 주셔서 감사합니다. 오늘은 에머슨의 사장 겸 최고경영자 랄 카산바이, 최고재무책임자 마이크 보그먼, 최고운영책임자 램 크리슈난이 함께 자리했습니다. 늘 그렇듯 저희 홈페이지에 올려 둔 발표 자료를 함께 보시기를 권해 드립니다. 두 번째 장을 봐 주십시오. 오늘 발표에는 사업상의 위험과 불확실성을 어느 정도 안고 있는 미래 예측 진술이 들어갈 수 있습니다. 안전 항구 조항과 비회계기준 지표에 관한 설명을 꼭 읽어 봐 주십시오. 이제 개회 발언을 위해 사장 겸 최고경영자 랄 카산바이에게 말씀을 넘기겠습니다.</p>
+<p>랄 카산바이: 고맙습니다, 더그. 여러분 안녕하십니까. 먼저 훌륭한 한 분기를 만들어 준 전 세계 에머슨 동료들에게 감사를 전하고 싶습니다. 고객과의 밀착, 혁신에 대한 투자, 그리고 실행력 위에서 사업에 탄력이 붙었습니다. 에머슨 경영 체계의 힘을 보여 주는 증거라고 생각합니다.</p>
+<p>세 번째 장을 봐 주십시오. 최고기술책임자 피터 조르니오가 에머슨에서의 빼어난 경력을 마치고 12월 31일 은퇴합니다. 피터는 2006년에 에머슨에 합류해 업계를 선도하는 제어 시스템과 소프트웨어 포트폴리오를 일구는 데 결정적인 역할을 했습니다. 2017년부터는 자동화 사업의 경영진 핵심 일원으로 일했고, 포트폴리오 전환기에는 최고기술책임자로서 혁신을 이끄는 중추 노릇을 했습니다. 지난 20년 동안의 기여와 우정에 감사드립니다. 함께 일한 것이 큰 영광이었습니다.</p>
+<p>또한 루디 센굽타를 수석부사장 겸 최고기술·인공지능책임자로 8월 15일자로 선임하게 되어 기쁩니다. 이번 인사는 인공지능 기반 자동화를 선도하고, 기술 전 계층을 끌어올려 고객이 자율 운전을 규모 있게 이루도록 돕겠다는 에머슨의 전략을 한 번 더 못 박는 것입니다. 루디는 NI 인수를 통해 에머슨에 합류했고, 엔지니어링과 제품, 전사 전략과 운영에 이르기까지 소프트웨어 정의 자동화 분야에서 수십 년의 경험을 갖고 있습니다. 현재 테스트·분석 소프트웨어 부문 부사장 겸 총괄로 일하면서 상을 받은 나이젤 인공지능을 비롯해 NI 소프트웨어의 차별화를 이끌어 왔습니다. 기술과 인공지능에 대한 깊은 이해를 갖췄고, 전사 인공지능 비전과 장기 기술 로드맵을 이끄는 그의 지휘가 에머슨 전반의 혁신을 앞당기고 회사를 계속 성장하는 자리에 놓는 열쇠가 될 것입니다.</p>
+<p>네 번째 장을 봐 주십시오. 전방 수요는 튼튼합니다. 저희 성장 버티컬의 구조적 흐름과 자동화에 대한 뜻있는 투자가 그것을 받치고 있습니다. 3분기 실질 수주는 7% 늘었고, 모든 사업군에서 고르게 성장했으며 소프트웨어·시스템이 10%로 앞장섰습니다. 수요는 북미와 아시아에서 가장 강했습니다. 수요 흐름은 다음 장에서 더 자세히 말씀드리겠습니다.</p>
+<p>에머슨은 매출과 마진 확대, 이익, 현금이 모두 기대를 넘어선 훌륭한 3분기를 보냈습니다. 실질 매출은 6% 늘었고, 테스트·계측과 오베이션 사업이 둘 다 23%로 앞에서 끌었습니다. 성장 버티컬 전체로는 27% 늘었는데, 반도체와 전력이 크게 성장하며 이끌었습니다. 조정 부문 EBITA 마진은 140bp 확대된 28.5%였고, 조정 주당순이익은 13% 늘어난 1.71달러로 저희가 제시한 전망 범위의 위쪽 끝을 넘었습니다. 소프트웨어의 연간 계약 가치는 전년 대비 9% 늘어 분기 말 16억 8,000만 달러였습니다.</p>
+<p>중동 상황은 여전히 유동적입니다만, 저희 팀과 고객의 끈질긴 노력 덕분에 낮춰 잡았던 기대치에 견주어 이번 분기 성과가 예상보다 좋았습니다. 중동의 수요 환경은 건설적이고 복구 작업이 진행 중입니다. 저희 현장 서비스 엔지니어는 이제 분쟁 이전 수준으로 일하고 있습니다만, 고객의 운전 능력은 아직 75% 안팎입니다. 대형 프로젝트는 앞으로 나아가고 있고, 역내 에너지 안보와 회복력을 뒷받침할 새 기회가 에너지 사슬 전반에서 나타나고 있습니다. 호르무즈 해협 의존을 줄이려는 가까운 시일의 투자 우선순위와 파이프라인, 대체 수출 경로를 잡아내기에 에머슨의 고객 관계와 탄탄한 현지 기반은 좋은 자리에 있습니다. 장기 자본 지출 전망은 튼튼하고, 저희는 중동의 성장 잠재력을 여전히 확신합니다.</p>
+<p>끝으로, 올해는 대체로 예상한 대로 흘러가고 있습니다. 하반기에 유기적 성장이 뜻있게 올라서고, 중동은 5월에 예상했던 것보다 조금 낫습니다. 3분기의 강한 실적과 건강한 수요 흐름을 반영해 연간 전망을 올립니다. 매출 성장률 기대치를 5%로 올리고, 실질 성장률은 3.5%로 봅니다. 조정 부문 EBITA 마진은 여전히 약 28%로 보며, 조정 주당순이익 전망은 6.55달러로 올립니다. 3분기까지 에머슨은 8억 9,800만 달러의 자사주를 매입했고, 이번 회계연도에 약 22억 달러를 주주에게 돌려드린다는 방침을 그대로 지키겠습니다.</p>
+<p>다섯 번째 장을 봐 주십시오. 3분기 실질 수주는 7% 늘었고, 고객이 생산성과 신뢰성, 운전의 회복력을 높이려고 자동화에 투자하면서 포트폴리오 전반에서 수요가 고르게 나타났습니다. 북미와 아시아가 성장을 이끌었고, 미국과 인도, 일본, 동남아시아의 힘이 이어졌습니다. 유럽과 중국의 수요는 여전히 약했습니다만 이번 분기에 나아지는 조짐을 보였습니다.</p>
+<p>테스트·계측의 수주는 19% 늘어 기대를 넘었습니다. 반도체가 70% 늘었고 항공우주·방위와 포트폴리오 사업도 두 자릿수로 성장했습니다. 발전 설비에 대한 전례 없는 투자가 이어지는 것을 보고 있으며, 오베이션 사업의 수주는 31% 늘었습니다. 전기화도 전력망 현대화에서 눈에 띄는 활동을 만들어 내고 있어, 애스펜테크의 디지털 그리드 관리 제품군 연간 계약 가치가 28% 늘었습니다.</p>
+<p>프로젝트 잠재 목록은 12억 달러 늘어 124억 달러가 됐고, 전년 대비 8% 증가입니다. 구조적 순풍이 성장 버티컬의 자본 지출 활동이 이어지도록 받쳐 주고 있으며, 이 버티컬만 직전 분기보다 10억 달러 늘었습니다. 전력은 2분기보다 4억 5,000만 달러 늘어 이제 잠재 목록에서 30억 달러를 차지합니다. 발전 설비 증설은 속도를 내고 있고, 전력회사 쪽과 계량기 뒤 발전 쪽 모두에서 상당한 수요가 있습니다. 핵심 기반시설의 사이버 보안을 더 엄격히 갖춰야 한다는 요구도 고객이 개조·업그레이드 사업을 앞당기게 하고 있습니다. 액화천연가스 잠재 목록은 3억 5,000만 달러 늘어 22억 달러가 됐습니다. 아메리카와 중동 전반에서 힘이 꺾이지 않는 것을 보고 있으며, 이는 지난 11월 인베스터 데이에서 말씀드린 수요 경로를 다시 확인해 줍니다.</p>
+<p>3분기에 에머슨은 이 잠재 목록에서 약 4억 달러를 따냈습니다. 그 가운데 80%가 성장 버티컬에서 나왔습니다. 몇 가지 중요한 수주를 짚어 드리겠습니다. 먼저 에머슨은 멕시코 최대 발전 사업자이자 국영 전력회사인 CFE의 2.1기가와트 발전소 제어 시스템 개조 사업자로 뽑혔습니다. 에머슨은 업계를 선도하는 오베이션 제어 시스템을 들여놓게 되며, 촉박한 일정 안에 복잡한 개조를 해내 온 검증된 실행력이 선정 이유였습니다. 이번 현대화로 발전소 신뢰성이 높아지고, CFE가 멕시코의 늘어나는 전력 수요를 감당하는 데 도움이 될 것입니다.</p>
+<p>다음으로 에머슨은 광둥성에 들어서는 새 하이룽원 가압경수로의 설계사인 중국핵전공정유한공사에 의해 선정됐습니다. 이 원자로는 중국의 원자력 설비 용량에 2.4기가와트를 더하게 됩니다. 에머슨은 1차 계통의 과압 보호를 책임지는, 가장 결정적인 밸브 용도의 하나인 가압기 파일럿 작동 안전밸브를 공급합니다. 뛰어난 응용 전문성과 원자력 인증, 현지 기반과 지원 체계가 선정 근거였습니다.</p>
+<p>끝으로 에머슨은 대만에 본거지를 둔 선도적인 반도체 제조사에 NI 반도체 시험 시스템을 공급하게 됩니다. 에머슨의 해법은 핵심 부품의 시험 정확도와 균일함을 높여, 고객이 인공지능 시장의 기회를 잡을 수 있도록 제품 로드맵을 앞당겨 줍니다. 그러면 이제 재무 실적과 전망을 더 자세히 말씀드릴 마이크 보그먼에게 넘기겠습니다.</p>
+<p>마이크 보그먼: 고맙습니다, 랄. 재무 실적을 좀 더 깊이 보시려면 여섯 번째 장을 봐 주십시오. 3분기 실질 매출 성장률은 6%였습니다. 모든 사업군이 기대를 넘었고, 소프트웨어·시스템이 11%로 앞장섰습니다. 지역별·사업군별 실적은 다음 두 장에서 더 말씀드리겠습니다. 가격이 성장에 3%포인트를 보탰고, 유지·보수·운영이 매출의 65%였습니다. 수주잔고는 분기 말 82억 달러로 전년 대비 7% 늘었고, 수주와 매출의 비율은 1이었습니다.</p>
+<p>조정 부문 EBITDA 마진은 28.5%로 140bp 올랐습니다. 기대보다 나은 물량과 유리한 부문 구성 덕분에 마진 확대가 기대를 넘었습니다. 가격과 원가, 그리고 원가 절감이 물가 상승분을 넘어섰습니다. 조정 주당순이익은 1.71달러로 전년 대비 13% 늘었습니다. 늘어난 0.19달러 전부를 영업이 만들어 냈고, 이는 빼어난 실행의 결과입니다. 3분기 잉여현금흐름은 13억 달러로 36% 늘었고 마진은 27.1%였습니다. 현금이 기대를 넘어선 것은 좋은 영업 성과에 더해 관세 환급과 3분기에서 4분기로 미뤄진 세금 납부 시점의 영향 때문입니다. 연초 이후 잉여현금흐름은 9% 늘었고 마진은 19%입니다.</p>
+<p>일곱 번째 장에서 3분기 지역별 실질 매출을 봐 주십시오. 아메리카는 8% 늘었고 미국은 10% 늘었습니다. 미국에서 사업 속도가 매우 건강했으며, 소프트웨어·시스템이 14%, 인텔리전트 디바이스가 9% 늘었습니다. 아시아·중동·아프리카도 8% 늘었고 중동·아프리카가 11%로 앞에서 끌었습니다. 랄이 말씀드린 대로 중동에서 저희 팀이 훌륭히 해내 준 덕분에 이번 분기에 들어올 때 낮춰 잡았던 기대보다 매출 영향이 작았습니다. 3분기 영향은 2월 전망과 견주면 대략 2,500만 달러의 역풍이었습니다. 공급망이 여전히 복잡하기에 4분기 영향도 비슷할 것으로 봅니다. 중국은 전년 대비 3% 감소로 나아졌고 이는 저희 모형과 일치합니다. 유럽은 예상대로 약해 1% 줄었습니다. 전 세계로 보면 성장 버티컬이 실적의 뜻있는 원동력 노릇을 이어 가고 있습니다. 이번 분기에 27% 늘었습니다. 반도체가 53%, 전력이 37% 늘어 성장이 매우 강했습니다.</p>
+<p>여덟 번째 장에서 세 사업군의 3분기 실질 매출과 마진을 봐 주십시오. 소프트웨어·시스템은 실질 기준 11% 성장했고, 테스트·계측이 23%, 제어 시스템·소프트웨어가 7%로 튼튼하게 늘었습니다. 전력과 반도체, 항공우주·방위에서 소프트웨어·시스템의 성장이 두드러졌습니다. 소프트웨어·시스템의 마진 31.8%는 지난해의 매우 강한 실적과 견주어 30bp 낮아졌습니다. 올해 마진에는 1.5%포인트의 부담이 들어 있는데, 주로 소프트웨어 계약 갱신 주기의 영향과 마진이 낮은 프로젝트 비중이 커진 탓입니다.</p>
+<p>인텔리전트 디바이스의 실질 매출은 5% 늘어 기대보다 좋았습니다. 중동에서의 실적과 프로젝트 출하 및 센서의 시점 덕분입니다. 전력과 액화천연가스에서 힘이 꾸준했고, 중류 가스와 화학에서도 탄탄하게 성장했습니다. 인텔리전트 디바이스의 마진 27.9%는 전년 대비 240bp 올랐는데, 물량 효과와 가격 대 원가, 원가 절감이 그 이유입니다.</p>
+<p>세이프티·프로덕티비티는 실질 기준 2% 늘었고, 북미의 전기 제품과 산업 활동이 이끌었습니다. 유럽과 자동차 시장은 여전히 약합니다. 세이프티·프로덕티비티의 마진 21.2%는 전년 대비 80bp 올랐습니다. 규율 있는 가격 대 원가와 원가 절감이 물량 감소와 물가 상승분을 상쇄한 결과입니다.</p>
+<p>아홉 번째 장에서 사업군별 2026년 실질 매출 전망을 봐 주십시오. 소프트웨어·시스템은 4분기에 약 10% 늘 것으로 보며, 테스트·계측과 제어 시스템·소프트웨어 모두 10% 성장할 것으로 봅니다. 이 사업의 성장 버티컬이 강하고 미국이 강해서 소프트웨어·시스템의 연간 기대치를 6% 증가로 올립니다. 연간 성장률 전망도 테스트·계측은 14%로, 제어 시스템·소프트웨어는 3.5%로 올립니다. 여기에는 소프트웨어 갱신에서 오는 약 3%포인트의 역풍이 들어 있습니다. 연간 계약 가치는 계획대로 자라고 있습니다. 2026년 연간 계약 가치 성장률은 여전히 10% 이상으로 봅니다.</p>
+<p>인텔리전트 디바이스는 4분기에 3%, 연간으로는 2% 성장할 것으로 봅니다. 인텔리전트 디바이스의 성장은 안정적인 유지·보수·운영이 받치고 있으며 미국과 성장 버티컬이 강합니다. 호르무즈 해협이 사실상 막혀 있어 중동 분쟁의 2026 회계연도 영향은 약 1억 달러로 잡고 있습니다. 세이프티·프로덕티비티는 4분기에 1%, 연간 2% 성장할 것으로 봅니다. 북미 시장은 계속 회복하고 있고 전력 유틸리티 쪽의 힘이 이어지고 있습니다. 다만 자동차와 유럽 시장은 여전히 약합니다. 전체적으로 에머슨은 4분기에 약 5%, 연간으로 3.5% 성장할 것으로 봅니다.</p>
+<p>열 번째 장에서 연간 및 4분기 2026년 전망을 봐 주십시오. 매출과 주당순이익, 현금흐름의 연간 전망을 올립니다. 연간으로 회계기준 매출 성장률 5%, 실질 매출 성장률 3.5%를 봅니다. 조정 부문 EBITDA 마진은 여전히 28%로 봅니다. 2026년 조정 주당순이익은 약 6.55달러, 잉여현금흐름은 약 36억 달러로 제시합니다. 배당 12억 달러와 자사주 매입 10억 달러를 합쳐 약 22억 달러를 주주에게 돌려드린다는 계획에는 변화가 없습니다. 4분기로 넘어가면 매출 성장률은 약 5%로 보고 환율 영향은 미미할 것으로 봅니다. 조정 부문 EBITDA 마진은 28.5%, 조정 주당순이익은 약 1.85달러로 봅니다.</p>
+<p>전체적으로 올해는 저희가 예상한 대로 펼쳐지고 있고, 첫 아홉 달의 실질 수주 성장률 7%는 안정적인 유지·보수·운영 활동과 장주기 자본 프로젝트를 밀어 올리는 구조적 순풍을 보여 줍니다. 기대보다 강한 미국이 다소 약한 중국을 메웠고, 중동 분쟁의 영향은 매출의 약 0.5%포인트로 줄여 냈습니다. 소프트웨어 계약 갱신 주기를 지나 보내고 수주잔고에서 프로젝트를 출하하면서 하반기 실질 매출 성장률이 빨라지고 있으며, 그 수주잔고는 전년 대비로 계속 늘고 있습니다. 그러면 질의응답을 위해 다시 알렉산드라에게 넘기겠습니다.</p>
+<p>진행자: 이제 질의응답을 시작하겠습니다. 질문 하나와 후속 질문 하나로 줄여 주시기 바랍니다. 질문하시려면 별표와 1번을 눌러 손을 들어 주십시오. 질문을 거두시려면 다시 별표와 1번을 눌러 주십시오. 음질을 위해 질문하실 때는 수화기를 들어 주시기 바랍니다. 기기가 음소거되어 있다면 해제해 주십시오. 질의응답 명단을 정리하는 동안 잠시 기다려 주십시오. 첫 질문은 RBC캐피털마켓의 딘 드레이 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>딘 드레이: 감사합니다. 여러분 안녕하십니까.</p>
+<p>랄 카산바이: 안녕하세요, 딘.</p>
+<p>딘 드레이: 안녕하십니까. 마이크께서 숫자를 빠르게 읽어 주셨는데 제가 제대로 들었다면, 반도체 53%와 전력 37%가 정말 두드러졌던 것 같습니다. 그 성장 기회를 좀 풀어 주시겠습니까. 어느 정도가 전방 시장 자체의 힘이라고 보시는지, 그리고 점유율 확대나 신제품 기여 같은 것도 있는지 색깔을 좀 입혀 주시면 좋겠습니다.</p>
+<p>램 크리슈난: 예. 딘, 저 램입니다. 아시다시피 반도체와 전력 모두 전방 시장 자체가 매우 강합니다. 다만 전력에서는 오베이션을 앞세운 발전 쪽, 곧 기존 설비 현대화뿐 아니라 데이터센터가 이끄는 계량기 뒤 기회와 북미의 신규 용량 증설 양쪽에서 저희가 시장 침투나 참여를 뜻있게 늘리고 있다고 말씀드리겠습니다. 애스펜테크가 있는 소프트웨어 쪽의 디지털 그리드 관리 사업도 마찬가지입니다. 강한 시장과 참여 확대가 함께 있는 것이며, 테스트·계측에서는 그 정도가 조금 덜하다고 하겠습니다만 무선 주파수와 혼성 신호 시장이 매우 강하고 양쪽 모두에서 신제품으로 참여를 늘리고 있습니다.</p>
+<p>딘 드레이: 좋습니다. 후속으로, 랄께서 핵심 기반시설의 사이버 보안에 관심이 커지고 있다고 하신 대목입니다. 이번 주에도 수처리 부문 여러 시설, 특히 미시간에서 해킹이 있었다는 뉴스가 있었습니다. 에머슨의 주력 분야는 아닌 줄 압니다만 존재감은 있으시고, 사이버 보안이 초점이 되고 있다는 이야기 말입니다. 앞으로 어떻게 흘러갈 것으로 보십니까. 에머슨이 앞으로 투자할 영역입니까. 어떤 기회를 보고 계십니까. 고맙습니다.</p>
+<p>랄 카산바이: 고맙습니다, 딘. 먼저 피해를 입은 시설을 저희도 잘 알고 있습니다. 그 가운데 어느 곳에도 에머슨이나 오베이션 제어 시스템이 들어가 있지 않았습니다. 이 점을 먼저 말씀드립니다. 둘째로 사이버 보안 지출은 발전과 수처리 양쪽에서 제어 시스템 교체를 이끄는 뜻있는 힘이었습니다. 앞으로도 그것이 큰 힘이 될 것으로 봅니다, 딘. 특히 이번 같은 공격과 드러나고 있는 여러 취약점을 생각하면 더욱 그렇습니다. 저희가 갖춘 제품과 시장에 내놓는 여러 표준에 자신이 있으며, 분명히 사업에서 매우 중요한 부분입니다.</p>
+<p>딘 드레이: 좋습니다. 감사드리고 좋은 분기 축하드립니다.</p>
+<p>랄 카산바이: 고맙습니다, 딘.</p>
+<p>진행자: 다음 질문은 버티컬리서치의 제프 스프레이그 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>제프 스프레이그: 감사합니다. 여러분 안녕하십니까. 잠재 목록의 움직임이 꽤 흥미롭습니다. 액화천연가스와 전력이 잠재 목록에서 늘었다는 사례를 말씀해 주셨는데요. 이것이 갈수록 더 먼 미래의 프로젝트 활동인지도 궁금합니다. 다시 말해 잠재 목록에서 제안으로, 제안에서 수주로 넘어가는 흐름에 달라진 것이 있습니까.</p>
+<p>랄 카산바이: 아니요, 특별히 달라진 것은 없습니다. 보십시오, 분기마다 따내는 규모는 비슷한 수준으로 이어지고 있습니다. 기억하시겠지만 이번에 약 4억 달러를 따냈습니다. 2분기에 말씀드린 금액과 매우 비슷합니다. 자금 조달과 발주의 시점도 시간이 지나도 꽤 일정하게 움직이고 있습니다. 저희가 보고 있는 것은 프로젝트의 수, 특히 프로젝트의 금액이 크게 늘고 있다는 점입니다. 모든 성장 버티컬에서 그렇다고 말씀드리겠습니다만, 특히 19% 늘어난 액화천연가스와 전력에서 두드러집니다. 이제 이 두 시장에서만 잠재 목록에 개별 프로젝트가 거의 1,000건 있습니다. 전환도 계속 잘 되고 있습니다. 다시 말씀드리지만 제프, 저희는 이것을 10년짜리 잠재 목록으로 보지 않습니다. 3~4년짜리 시야이고, 분기마다 매우 적극적으로 관리하고 있습니다.</p>
+<p>제프 스프레이그: 좋습니다. 다른 이야기입니다만 마이크께 여쭙겠습니다. 지금 시점에서 가격 대 원가가 어디쯤 와 있는지 알려 주시겠습니까. 이번 분기 가격 3%는 꽤 건강해 보입니다. 이른바 가격 대 원가가 초록불이라고 보십니까. 관세와 관련해서도, 이번 분기에 받으신 환급이나 이번 분기에 기대하시는 환급이 있으면 알려 주십시오.</p>
+<p>마이크 보그먼: 예. 가격 대 원가는 저희에게 여전히 초록불입니다. 연간으로 보면 약 2.5%의 가격을 잡고 있었고 지금도 그렇습니다. 반올림하면 3%가 될 수도 있겠습니다. 가격은 계속 좋고 실제로 겪고 있는 물가 상승도 잘 관리하고 있습니다. 4분기로 들어가면 관세 관련 가격 인상 효과를 모두 지나 보내게 됩니다. 3분기에 관세 관련 가격이 조금 있었습니다만, 대부분은 연중에 하는 정기 가격 조정과 개별 가격이었습니다. 가격은 강했고 가격 대 원가는 초록불입니다. 관세와 관련해서는 이번 분기에 8,200만 달러를 받았습니다. 청구는 계속하고 있습니다. 다만 이것을 받는 대로 현금 기준으로 회계 처리하고 매출원가에 반영한다는 점을 다시 말씀드립니다. 회계기준으로 보면 그 8,200만 달러 덕분에 이번 분기 마진이 좋아졌습니다. 예, 8,200만 달러 환급을 받은 것이 이번 분기 현금흐름 실적에도 분명히 한몫했습니다.</p>
+<p>제프 스프레이그: 그 8,200만 달러가 있는데도 다른 관세나 다른 변화에서 오는 순 원가 역풍이 있습니까. 그것이 마진에 흘러들었다고 봐야 합니까.</p>
+<p>마이크 보그먼: 그것은 조정 실적에서 빼 두었습니다.</p>
+<p>제프 스프레이그: 알겠습니다.</p>
+<p>마이크 보그먼: 관세 환경은 보시다시피 계속 바뀌고 있습니다. 없어진 관세도 있고 새로 생긴 관세도 있습니다. 올해를 통틀어 보면 순편익이 있기는 했습니다만, 연초에 세웠던 모형을 넘어선 다른 물가 상승분이 그것을 거의 다 먹었습니다. 손익에는 약간의 순풍이 됐고, 이는 지난 분기에 말씀드리고 예상했던 그대로입니다. 대체로 예상한 대로 가고 있습니다.</p>
+<p>제프 스프레이그: 좋습니다. 감사합니다.</p>
+<p>진행자: 다음 질문은 멜리우스리서치의 스콧 데이비스 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>스콧 데이비스: 안녕하십니까.</p>
+<p>랄 카산바이: 안녕하세요.</p>
+<p>스콧 데이비스: 오베이션 수주가 31% 늘었다고 하신 것 같습니다. 마이크께서 31%라고 하셨지요. 지금 납기가 어느 정도입니까. 아마 2027년 하반기까지도 수주를 받고 계실 것 같은데요.</p>
+<p>랄 카산바이: 정확합니다, 스콧. 지금은 2027년 4분기에 들어와 있고 2028년까지 뻗어 있습니다.</p>
+<p>스콧 데이비스: 이야, 대단하군요. 그 정도면 가시성이 아주 높다고 하겠습니다. 마이크께서 화학에 대해 긍정적인 말씀을 하신 것 같은데, 화학에 대해 좋은 말을 들어 본 지가 여러 해입니다. 이제 고비를 넘긴 것입니까. 아니면 잠깐 반짝인 것입니까. 앞으로 몇 해 동안 화학이 실제로 도움이 될 수 있는 것입니까.</p>
+<p>마이크 보그먼: 예. 화학에 대한 언급은 인텔리전트 디바이스에 국한된 것이었습니다. 이번 분기에 다소 달라져서 늘었는데, 주로 파이널 컨트롤 사업에서였습니다. 중국과 유럽의 화학 시장은 여전히 느립니다만 미국과 중동은 매우 좋습니다. 이번 분기에 늘었습니다. 그 점을 짚어 드리고 싶었고, 특히 파이널 컨트롤 사업에서 좋았습니다.</p>
+<p>스콧 데이비스: 알겠습니다. 저는 여기까지 하겠습니다. 행운을 빕니다. 감사합니다.</p>
+<p>진행자: 다음 질문은 뱅크오브아메리카의 앤드루 오빈 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>앤드루 오빈: 감사합니다. 기업이 IEEPA 환급을 실적에서 뺄 수도 있다는 것이 놀랍습니다. 농담이 지나쳤다면 죄송합니다. 더 보수적으로 잡아 주셔서 감사합니다. 중동에 대해 한 가지 여쭙겠습니다. 복구 공사가 진행 중이고 3분기에 2,500만 달러 역풍이 있었으며 4분기도 비슷할 것이라고 하셨습니다. 질문은, 중동 재건 기회는 오늘 더 커졌고 이미 시작됐는데도 4분기에는 여전히 부담이라는 것입니다. 2027 회계연도 1분기에는 순풍으로 바뀝니까.</p>
+<p>랄 카산바이: 좋은 질문입니다. 호르무즈 해협이 열렸다 닫혔다 하는 지금 상태가 이어진다면, 걸프에서 제품을 빼내는 어려움은 계속 아슬아슬할 것으로 봅니다. 상황이 나아져서 2027년 하반기로 가면서 조금 좋아질 수도 있겠습니다. 다만 지금 계획을 세우면서는 현실적으로, 4분기와 어쩌면 저희 회계연도 1분기까지는 조건이 거의 그대로일 것으로 봅니다.</p>
+<p>앤드루 오빈: 감사합니다. 소프트웨어 이야기도 조금 나눌 수 있을까요. 연간 계약 가치가 9% 늘었고 실질 매출이 7% 늘었다고 하신 것 같습니다. 전년 대비 계약 갱신의 속도를 좀 말씀해 주시겠습니까. 지난 분기에는 소프트웨어가 큰 화제였습니다. 이번 분기에는 다시 물가 이야기로 돌아온 듯한데요. 새로운 해법이 들어온다는 여러 어수선한 이야기들 속에서 운영상 무엇을 보고 계신지, 숫자로 어떤 것이 보이는지 색깔을 좀 입혀 주십시오. 감사합니다.</p>
+<p>랄 카산바이: 실질 매출은 바로잡자면 6%입니다. 말씀하신 7%는 실질 수주 숫자입니다.</p>
+<p>앤드루 오빈: 예.</p>
+<p>랄 카산바이: 예, 연간 계약 가치 성장률 9%는 맞습니다. 램, 사업 전체에 대해 말씀해 주시겠습니까.</p>
+<p>램 크리슈난: 연간 계약 가치 9%이고, 연말에는 10% 이상으로 마칠 수 있다고 봅니다. 소프트웨어 쪽에서 말씀하신 질문이 계약 갱신 주기에 관한 것이라면, 그것은 4분기에 분명히 뒤집힙니다. 4분기 숫자에서 —</p>
+<p>앤드루 오빈: 알겠습니다.</p>
+<p>램 크리슈난: — 그것이 드러나는 것을 보시게 될 것입니다. 소프트웨어 사업의 모든 부분, 곧 애스펜의 핵심 사업이든 디지털 그리드 관리든 마찬가지입니다. 디지털 그리드 관리는 아까 28% 성장이라고 말씀드렸는데 계속 빨라지고 있습니다. 그쪽의 연간 계약 가치 실적이 매우 강합니다. 테스트·계측 쪽도 그렇습니다. 소프트웨어 사업은 계획대로 실행되고 있습니다. 연말에 10%로 마치는 것이 2027년이 매우 탄탄하리라는 자신감을 줍니다.</p>
+<p>앤드루 오빈: 좋습니다. 정말 감사합니다.</p>
+<p>진행자: 다음 질문은 에버코어 ISI의 알렉스 버고 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>알렉스 버고: 예, 감사합니다. 여러분 안녕하십니까. 질문 받아 주셔서 고맙습니다. 전력 수요를 조금 더 자세히 풀어 주시겠습니까. 아직 대부분 기존 설비 개조입니까. 아니면 2027년 4분기와 2028년까지 뻗어 있다는 말씀처럼 신규 프로젝트가 실제로 나타나기 시작한 것입니까. 조금 더 자세히 알고 싶습니다. 후속으로, 테스트·계측 숫자가 정말 강해서 반갑습니다. 동종 업체 한 곳은 내년으로 넘어가면서 비교 기저가 높아지고 주기가 길어져 시장이 느려질 것을 걱정한다고 했습니다. 2027년 전망을 달라고 몰아붙이려는 것은 아니고, 이 사업에서 어느 정도 앞이 보이는지, 2027년을 생각하기 시작할 때 무엇을 염두에 두어야 할지 감을 주시면 좋겠습니다. 감사합니다.</p>
+<p>램 크리슈난: 예. 전력 쪽은 제가 말씀드리겠습니다. 지금까지 전력은 대단히 강했는데 대부분 기존 설비 현대화였습니다. 이제 막 보이기 시작한 것은, 특히 방금 마친 분기와 4분기 그리고 내년 초로 넘어가면서, 새 용량이 들어오는 것입니다. 북미의 가스 화력이 분명히 큰 순풍이 될 것입니다. 데이터센터 기회도 계량기 뒤로 분류할 수 있는데 그것은 신규입니다. 저희가 전력에 함께 넣어 세는 디지털 그리드 관리와 원자력도 신규 비중이 훨씬 큽니다. 예, 이제 숫자에서 그것이 더 많이 보이기 시작하실 것입니다. 지금까지는 말씀하신 대로 기존 설비 현대화 쪽이 흐름을 이끌었습니다.</p>
+<p>랄 카산바이: 반도체 질문은 제가 이어서 말씀드리겠습니다. 보십시오, 2027년 전망을 드릴 수는 없습니다. 다만 오늘 테스트·계측 안에서 반도체 사업이 보이는 엄청난 수주 기세는 그대로 읽으셔도 좋습니다. 한 가지 짚어 드리면, 응용 분야에 따라 성장에 차이가 있습니다. 말씀하신 그 시기가 주로 걸리는 곳은 연구실 쪽이고, 저희가 주로 서 있는 곳은 검증과 양산 쪽입니다. 이 둘은 성장과 주기에서 서로 다르게 움직입니다. 지금 시점에서 저는 2027년까지 반도체를 꽤 튼튼하게 봅니다.</p>
+<p>알렉스 버고: 아주 도움이 됐습니다. 대단히 감사합니다.</p>
+<p>진행자: 다음 질문은 씨티그룹의 앤디 캐플로위츠 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>앤디 캐플로위츠: 여러분 안녕하십니까. 어떻게 지내십니까.</p>
+<p>랄 카산바이: 잘 지냅니다. 고맙습니다, 앤디.</p>
+<p>앤디 캐플로위츠: 유지·보수·운영 전반에 대한 생각을 말씀해 주시겠습니까. 오늘 안정적이라고 짚어 주셨습니다만, 대체로 귀사와 동종 업체 모두에서 꽤 강했던 것으로 압니다. 무엇을 보고 계십니까. 북미가 이끌고 있으리라 짐작합니다만, 설비를 꽤 세게 돌리고 있는 상황에서 앞으로 무엇을 보고 계십니까.</p>
+<p>랄 카산바이: 예, 저희가 관찰한 어느 곳에서도 유지·보수·운영 비율에 뜻있는 변화는 없었습니다. 대략 사업의 3분의 2 수준입니다. 그 정도로 꽤 일정하게 유지되고 있습니다. 교체 지출도 계속 이어지고 있습니다. 말씀하신 대로, 설비를 지금 꽤 세게 돌리고 있다 보니 정기 보수와 가동 중단 작업이 미뤄지는 것을 보았습니다. 가을 시즌이 어떻게 풀리는지 지켜봐야겠고 그것이 유지·보수·운영 활동에 영향을 줄 수 있겠습니다만, 하루하루의 유지·보수·운영은 거의 모든 지역과 거의 모든 사업에서 저희에게 매우 강하게 이어지고 있습니다.</p>
+<p>앤디 캐플로위츠: 그와 관련해서, 랄, 지역별 성장은 어떻습니까. 중국이 에머슨의 속도를 조금 늦춰 왔는데 여기서는 조금 나아진 듯하고, 유럽도 조금 나아졌다고 하신 것 같습니다. 이번 분기에 유럽에 대한 신호는 엇갈렸습니다. 북미 밖에서 무엇을 보고 계십니까. 북미와 중동 밖에서 개선을 좀 더 확신하게 되셨습니까.</p>
+<p>랄 카산바이: 예. 앤디, 다시 말씀드리지만 저희가 미국과 미국에서 이뤄지는 투자에 대해 얼마나 낙관하는지는 이미 말씀드렸고, 그것이 상당히 오래갈 힘을 갖고 있다고 봅니다. 이번 분기에 미국 매출이 10% 늘었습니다. 그것이 사그라들 것으로 보지 않습니다. 유럽은 회복 중입니다. 이번 분기 유럽 매출은 1%포인트 줄었습니다만 기대보다는 조금 나았습니다. 유럽의 수주는 플러스였고, 올해 마지막 구간과 내년 1분기로 넘어가는 데 좋은 신호입니다. 중국은 조금 나아졌습니다. 여전히 마이너스이고 한 자릿수 중반 감소입니다만, 직전 분기와 견주어도 그렇고 내년으로 가면서도 좋아지고 있다고 봅니다. 대략 그런 환경입니다. 물론 다른 아시아는 매우 강했고, 일본과 인도, 동남아시아가 그것을 밀어 주고 있습니다. 마이크, 덧붙이시겠습니까.</p>
+<p>마이크 보그먼: 아닙니다. 잘 말씀해 주셨습니다.</p>
+<p>앤디 캐플로위츠: 자세한 설명 감사합니다.</p>
+<p>진행자: 다음 질문은 BNP파리바의 앤드루 부스칼리아 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>앤드루 부스칼리아: 여러분 안녕하십니까. 아, 오후지요.</p>
+<p>랄 카산바이: 안녕하세요, 예.</p>
+<p>앤드루 부스칼리아: 긴 하루였습니다. 중국에 대해 조금 더 말씀해 주시겠습니까. 먼저 이번 분기에 안정됐습니까. 예상하신 대로입니까. 그리고 인텔리전트 디바이스 안에서 여쭙는데, 중국이 실제로 살아나지 않고도 그 성장률이 과거의 정점 수준으로 돌아갈 수 있습니까. 북미와 다른 지역에 그것을 메우고도 남을 만큼의 성장이 있어서, 과거에 보았던 두 자릿수 성장으로 그 부문이 돌아갈 수 있다고 보십니까.</p>
+<p>램 크리슈난: 인텔리전트 디바이스에 대해서는 답이 분명히 그렇습니다. 수주 실적을 선행 지표로 보시면 그것이 보이기 시작할 것입니다. 중동에서 받은 매출 영향의 대부분이 인텔리전트 디바이스 사업에 걸려 있습니다. 그것이 지금까지 성장률을 눌러 온 것을 보실 텐데, 4분기와 내년으로 가면서 풀릴 것입니다. 인텔리전트 디바이스가 성장으로 돌아오는 데 대해서는 걱정하지 않습니다. 이 부문의 전망은 3~6%입니다. 두 자릿수를 낸 해도 있었습니다만, 저희 장기 틀 안에서 인텔리전트 디바이스는 3~6%입니다. 제어 시스템·소프트웨어와 테스트·계측을 포함하는 소프트웨어·시스템 사업은 6~9% 성장 사업입니다. 이 틀에 대해 매우 좋게 보고 있습니다. 중국에 대한 질문입니다. 중국은 3% 감소로 상반기보다 낫습니다. 나아지고 있는 것이며, 3분기가 2분기보다 늘었습니다. 2027년을 계획하면서 중국이 한 자릿수 초반 성장 수준까지 계속 좋아질 것으로 봅니다.</p>
+<p>앤드루 부스칼리아: 예, 알겠습니다. 다른 질문은 소프트웨어와 제어에 관한 것입니다. 앞서 누군가 비슷한 것을 물었습니다만 저는 조금 다르게 여쭙겠습니다. 지난 몇 해 동안 그 부문을 두고 말이 아주 많았습니다. 소프트웨어·시스템의 주기 전체를 관통하는 성장률로 무엇을 생각하고 계신지 다시 기준을 잡아 주시겠습니까. 과거 주기에는 없었던 테스트·계측 사업이 이제 있는데, 상승 국면에서 그 성장을 어떻게 봐야 합니까. 정말 강한 상승 국면에 있다면 2027년 숫자가 어떻게 될지 가늠해 보려는 것입니다.</p>
+<p>램 크리슈난: 2027년에 대해 언급하기에는 아직 이릅니다만, 질문이 이 포트폴리오를 짜면서 소프트웨어·시스템 가운데 제어 시스템·소프트웨어 부분의 장기 성장을 어떻게 생각하느냐는 것이라면 —</p>
+<p>앤드루 부스칼리아: 예.</p>
+<p>램 크리슈난: — 제어 쪽과 테스트·계측 모두 6~9%짜리 틀 안에 있습니다. 저희는 그렇게 생각하고 있습니다.</p>
+<p>랄 카산바이: 주기 전체를 놓고 말입니다.</p>
+<p>램 크리슈난: 주기 전체를 놓고요.</p>
+<p>앤드루 부스칼리아: 주기 전체를 놓고 말이지요. 그래도 수주가 살아나고 여기서 더 빨라진다면 그보다는 높지 않겠습니까.</p>
+<p>랄 카산바이: 질문이 있으셨습니까, 앤드루. 죄송합니다.</p>
+<p>앤드루 부스칼리아: 예. 수주가 여기서 빨라지고 있다면 그 범위의 위쪽이나 그보다 나은 것을 기대해야 하는지 여쭙는 것입니다.</p>
+<p>랄 카산바이: 올해 테스트·계측은 분명히 그 상승 국면에 있습니다. 분명히 범위 밖에 있습니다. 예, 상승 국면일 때는 그 범위 위로 올라갈 수 있습니다.</p>
+<p>램 크리슈난: 예. 테스트·계측은 올해 14%입니다.</p>
+<p>랄 카산바이: 예.</p>
+<p>램 크리슈난: 예.</p>
+<p>앤드루 부스칼리아: 알겠습니다. 감사합니다.</p>
+<p>진행자: 마지막 질문은 키뱅크캐피털마켓의 켄 뉴먼 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>켄 뉴먼: 안녕하십니까. 끼워 주셔서 감사합니다.</p>
+<p>랄 카산바이: 물론입니다.</p>
+<p>켄 뉴먼: 앞서 나온 신규 프로젝트 질문을 조금 다르게 여쭙겠습니다. 램, 아까 전력과 반도체 시장에 대해 말씀해 주셔서 감사합니다. 오늘 전체 프로젝트 잠재 목록 가운데 신규가 얼마이고 기존 설비 개조가 얼마인지 가늠할 방법이 있겠습니까. 그리고 이번 분기에 기록하신 3%와 견주어 그런 신규 수주의 가격에 뚜렷한 차이가 보이는지 궁금합니다.</p>
+<p>램 크리슈난: 저희가 프로젝트 잠재 목록을 정의하는 방식으로 보면 대부분이 신규이고, 기존 설비 현대화는 따로 관리하며 그런 잠재 목록은 다른 방식으로 나눠 봅니다. 가격은 당연히 현대화 쪽이 신규보다 좋고, 유지·보수·운영이 기존 설비 개조보다 좋습니다. 저희가 늘 설명해 온 것과 거의 같습니다. 124억 달러의 대부분은 신규로 보시면 되겠습니다.</p>
+<p>켄 뉴먼: 알겠습니다. 도움이 됐습니다. 지금 환경에서 중동을 내다보는 것이 안개 속이라는 것은 압니다만, 고객에게서 들으시는 이야기로는 수주가 분쟁 이전으로 정상화되기까지 어느 정도의 안정이나 시간이 필요하다고 보고 있습니까. 아니면 지금 시점에서 그것을 가늠하기는 너무 어렵습니까.</p>
+<p>랄 카산바이: 어렵습니다. 쉽지 않은 일입니다. 새 프로젝트가 나오는 것을 보고 있는데, 특히 파이프라인과 저장, 수송에 관련된 것들이고 자기 망의 회복력을 중심에 놓고 짜여 있습니다. 당연히 호르무즈 해협을 피하려는 것이고 이제는 홍해까지 피하려는 것입니다. 여기에 어려움이 있습니다. 파이프라인으로 쉽게 옮길 수 있는 제품이 있는가 하면 액화천연가스처럼 불가능한 것도 있습니다. 액화천연가스는 몇 킬로미터 정도는 보낼 수 있지만 640킬로미터짜리 파이프라인을 놓아 액화천연가스를 옮기지는 않습니다. 지금 고객이 씨름하고 있는 어려움이 많고, 미국과 이란 사이에 어떤 형태로든 합의가 나와 확실해져야 상황이 가라앉고 체계에 대한 믿음이 돌아올 것으로 봅니다.</p>
+<p>켄 뉴먼: 그런 상황이 실제로 이뤄지면 그 수주가 얼마나 빨리 들어올 것으로 보십니까.</p>
+<p>랄 카산바이: 솔직히 말씀드려 꽤 빠를 것으로 봅니다. 대형 석유화학 증설과 카타르의 액화천연가스 광구 확장을 두고 견적과 준비 활동이 정말 활발합니다. 그것이 오고 있다는 것을 알고 있습니다. 꽤 빨리 풀릴 것으로 봅니다.</p>
+<p>켄 뉴먼: 아주 도움이 됐습니다. 감사합니다.</p>
+<p>진행자: 더 이상 질문이 없습니다. 이것으로 오늘 통화를 마치겠습니다. 참석해 주셔서 감사합니다. 이제 연결을 끊으셔도 좋습니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good afternoon, welcome to the Emerson third quarter and full year 2026 earnings conference call. All participants will be in a listen-only mode. After today&#x27;s prepared presentation, there will be an opportunity to ask questions. Please note, this event is being recorded. I would now like to turn the conference over to your host, Doug Ashby, Director of Investor Relations at Emerson. Please go ahead.
+
+Doug Ashby: Good afternoon, thank you for joining Emerson&#x27;s third quarter 2026 earnings conference call. Today, I&#x27;m joined by Emerson&#x27;s President and Chief Executive Officer, Lal Karsanbhai, Chief Financial Officer, Mike Baughman, and Chief Operating Officer, Ram Krishnan. As always, I encourage everyone to follow along with the slide presentation, which is available on our website. Please turn to slide two. This presentation may include forward-looking statements which contain a degree of business risk and uncertainty. Please take time to read the safe harbor statement and note on the non-GAAP measures. I will now pass the call over to Emerson&#x27;s President and CEO, Lal Karsanbhai, for his opening remarks.
+
+Lal Karsanbhai: Thank you, Doug. Good afternoon, everyone. I&#x27;d like to begin by thanking my Emerson colleagues around the world for delivering an outstanding quarter. We have created momentum in our business, built on customer intimacy, investment in innovation, and operational execution, a testament of the strength of the Emerson Management System. Please turn to slide three. I would like to recognize our Chief Technology Officer, Peter Zornio, who will retire on December 31st following an exceptional career at Emerson. Peter joined Emerson in 2006 and played an instrumental role in the development of our industry-leading control systems and software portfolio. He has been a key member of the executive leadership team in our automation business since 2017 and played a pivotal role driving innovation as CTO during our portfolio transformation. Thank you, Peter, for your contributions and friendship over the past 20 years, please know it has been an honor working with you. I&#x27;m also excited to announce Rudy Sengupta as our Senior Vice President and Chief Technology and AI Officer, effective August 15th. This appointment reinforces Emerson&#x27;s strategy to lead an AI-enabled automation, advancing the full technology stack and helping customers achieve autonomous operations at scale. Rudy joined Emerson through the acquisition of NI and brings decades of experience in software-defined automation, spanning engineering, product, and corporate strategy and operations. Currently serving as Vice President and General Manager of Test and Analytics Software, Rudy has advanced NI software differentiation, including the development of award-winning Nigel AI. He brings a deep understanding of technology and AI, and his leadership of our enterprise AI vision and long-term technology roadmap will be key in accelerating innovation across Emerson and positioning the company for continued growth. Please turn to slide four. End market demand is robust, supported by secular trends in our growth verticals and meaningful investment in automation. Underlying orders grew 7% in the third quarter, with broad-based growth across all business groups, led by Software &amp; Systems, which was up 10%. Demand was strongest in North America and Asia, and I&#x27;ll discuss demand trends in more detail on the next slide. Emerson delivered an outstanding third quarter, with sales, margin expansion, earnings, and cash all exceeding expectations. Underlying sales grew 6%, led by sustained momentum in Test &amp; Measurement and in our Ovation business, both up 23%. Overall, our growth verticals were up 27%, led by semiconductor and power, which both saw significant growth. Adjusted segment EBITA margin expanded 140 basis points to 28.5%, and adjusted earnings per share grew 13% to $1.71, above the top of our guidance. Annual contract value of our software grew 9% year-over-year and ended the quarter at $1.68 billion. While the situation in the Middle East remains dynamic, the resilient efforts by our teams and customers drove a better-than-expected performance in the quarter relative to our reduced expectations. The demand environment in the Middle East is constructive, with repair work underway. Our field service engineers are now operating at pre-conflict levels, but customer operational capacity remains approximately 75%. Large projects are moving forward, and we are seeing new opportunities emerge across the energy chain to support energy security and resiliency in the region. Emerson&#x27;s customer relationships and strong local presence position us well to capture the near-term investment priorities, pipelines, and alternative export routes to reduce dependence on the Strait of Hormuz. The long-term capital outlook is robust, and we remain confident in the growth potential of the Middle East. Lastly, the year is shaping up largely as expected, with a meaningful second half step-up in organic growth and a slightly better Middle East than what we forecast in May. We are raising our full-year guidance, reflecting strong third quarter results and healthy demand trends. We are raising sales growth expectations to 5%, with underlying growth of 3.5%. Adjusted segment EBITA margin is still expected to be approximately 28%, and we are raising our adjusted EPS guide to $6.55. Through the third quarter, Emerson completed $898 million of share repurchases, and we remain committed to returning approximately $2.2 billion of capital to shareholders this fiscal year. Please turn to slide five. Underlying orders grew 7% in the third quarter, with broad-based demand across the portfolio as customers are investing in automation to enhance productivity, reliability, and resilience in their operations. North America and Asia drove the growth, led by the continued strength in the U.S., India, Japan, and Southeast Asia. Demand in Europe and China remained soft but showed signs of improvement in the quarter. Test &amp; Measurement orders growth of 19% exceeded expectations, with semiconductor up 70% and double-digit growth in aerospace and defense, and the portfolio business. We are seeing a continuation of the unprecedented investment in power generation, with orders in our Ovation business up 31%. Electrification is also driving exceptional activity in grid modernization, ACV in AspenTech&#x27;s Digital Grid Management suite was up 28%. Our project funnel grew $1.2 billion to $12.4 billion, up 8% year-over-year. Secular tailwinds are supportive of sustained capital activity in our growth verticals, which were up $1 billion sequentially. Power was up $450 million from the second quarter and now accounts for $3 billion of the funnel. The power generation build-out is accelerating, with substantial demand for both utility and behind-the-meter power. The need for more stringent cybersecurity in critical infrastructure is also leading customers to accelerate retrofit and upgrade programs. The LNG funnel grew $350 million to $2.2 billion, we see resilient momentum across the Americas and the Middle East, reinforcing the demand trajectory we outlined at our Investor Day last November. In the third quarter, Emerson won approximately $400 million from the funnel. 80% came from our growth verticals, I want to highlight a few key wins. First, Emerson was selected to retrofit control systems for a 2.1 GW power plant for CFE, Mexico&#x27;s largest power producer and national utility. Emerson will deploy its industry-leading Ovation Control System, which was selected for our proven ability to execute complex retrofits within accelerated timelines. This modernization will enhance plant reliability and support CFE in meeting Mexico&#x27;s growing power generation demand. Next, Emerson was chosen by China Nuclear Power Engineering company, the design firm for the new Hualong One pressurized water reactor in Guangdong Province, which will add 2.4 GW to China&#x27;s nuclear installed base. Emerson will supply pressurizer pilot-operated safety valves, one of the most critical valve applications to ensure overpressure protection of the primary circuit. We were selected based upon our strong application expertise, nuclear qualifications, our local presence and support. Lastly, Emerson will provide NI semiconductor test systems for a leading semiconductor manufacturer based in Taiwan. Emerson&#x27;s solution improves test accuracy and consistency for critical components, ensuring a faster product roadmap to help the customer capture opportunities in the AI market. With that, I will now turn the call over to Mike Baughman to discuss our financial results and guidance in more detail.
+
+Mike Baughman: Thanks, Lal. Please turn to slide six for a more in-depth look at our financial results. Q3 underlying sales growth was 6%. Each of our business groups exceeded expectations, led by Software &amp; Systems, up 11%. I will provide more details on geographic and group performance on the next two slides. Price contributed three points to growth, MRO was 65% of sales. Backlog ended the quarter at $8.2 billion, up 7% year-over-year, our book-to-bill was one. Adjusted segment EBITDA margins of 28.5% were up by 140 basis points. Margin expansion exceeded expectations due to better volume than expected and favorable segment mix. Price cost and cost reductions more than offset inflation. Adjusted earnings per share was $1.71, up 13% year-over-year. Operations contributed the full $0.19 increase, reflecting outstanding performance. Q3 free cash flow of $1.3 billion was up 36% and at a margin of 27.1%. Cash exceeded expectations due to good operational performance, along with the impact of tariff refunds and the timing of tax payments, which shifted from Q3 to Q4. Year- to- date, free cash flow is up 9% with a margin of 19%. Please turn to slide seven for details on Q3 underlying sales by region. The Americas were up 8%, with the U.S. up 10%. We saw a very healthy pace of business in the U.S., with Software &amp; Systems up 14% and Intelligent Devices up 9%. Asia, Middle East, and Africa was also up 8%, led by the Middle East and Africa, up 11%. As Lal mentioned, a great performance by our teams in the Middle East resulted in a revenue impact that was better than our revised expectations coming into the quarter. Overall, the impact in Q3 was about a $25 million headwind compared to our February guidance. We expect the Q4 impact to be similar as supply chains remain complex. China improved to down 3% year-over-year, which was in line with our model. Europe remained soft as expected and declined 1%. Globally, our growth verticals continue to be meaningful drivers of performance. We were up 27% in the quarter. Growth was very strong in semiconductor, which was up 53%, and power, which was up 37%. Please turn to slide eight for details on the third quarter underlying sales and margin performance for our three business groups. Software &amp; Systems grew 11% underlying, with robust growth at Test &amp; Measurement up 23% and Control Systems &amp; Software, which was up 7%. We saw significant Software &amp; Systems growth in power, semiconductor, and aerospace and defense. Software &amp; Systems margin of 31.8% decreased 30 basis points year-over-year compared to a very strong performance last year. The current year margin included a drag of one and a half points, due primarily to the software contract renewal dynamic and a higher mix of lower margin projects. Intelligent Devices underlying sales were up 5%, better than expected, due to our performance in the Middle East and the timing of project shipments and sensors. We saw consistent strength in power and LNG, as well as solid growth in midstream gas and chemical. Intelligent Devices margins of 27.9% increased 240 basis points year-over-year from volume leverage, price cost, and cost reductions. Safety &amp; Productivity was up 2% underlying, driven by electrical products and industrial activity in North America. European and automotive markets remain soft. Safety &amp; Productivity&#x27;s margin of 21.2% was up 80 basis points year-over-year, driven by disciplined price cost and cost reductions offset by lower volume and inflation. Please turn to slide nine for our 2026 underlying sales guidance by business group. We expect Software &amp; Systems to be up approximately 10% in Q4, with both Test &amp; Measurement and Control Systems &amp; Software expected to grow 10%. We are increasing our full year expectations for Software &amp; Systems to up 6% based on the strength of our growth verticals in this business and strength in the U.S. We are raising full year growth guidance for Test &amp; Measurement, now 14%, and Control Systems &amp; Software, now 3.5%, including approximately three points of headwind from software renewals. ACV continues to grow on plan. We still expect ACV growth of 10% + in 2026. Intelligent Devices is projected to grow 3% in Q4 and 2% for the full year. Growth in Intelligent Devices is supported by stable MRO, with strength in the U.S. and growth verticals. We are modeling an approximately $100 million full year 2026 impact from the conflict in the Middle East as the Strait of Hormuz remains effectively closed. Safety &amp; Productivity is expected to grow 1% in Q4 and 2% for the full year. The North America market continues to recover, and we are seeing sustained strength in electric utilities. However, automotive and European markets remain weak. Overall, Emerson expects to grow approximately 5% in Q4 and 3.5% for the full year. Please turn to slide 10 for details on our full year and Q4 2026 guidance. We are raising full year guidance for sales, EPS, and cash flow. For the full year, we expect 5% GAAP sales growth and 3.5% underlying sales growth. We still expect adjusted segment EBITDA margin of 28%. We are guiding 2026 adjusted EPS of approximately $6.55 and free cash flow of approximately $3.6 billion. There are no changes to our planned return of approximately $2.2 billion to shareholders through $1.2 billion in dividends and $1 billion of share repurchase. Moving to the fourth quarter, sales growth is expected to be approximately 5% with minimal impact from FX. We expect adjusted segment EBITDA margin of 28.5% and adjusted EPS of approximately $1.85. Overall, the full year is unfolding largely as we expected, and underlying orders growth of 7% for the first nine months reflects stable MRO activity and the secular tailwinds driving long-cycle capital projects. A stronger than expected growth in the U.S. has offset a slightly weaker China, and we have minimized the effects of the Middle East conflict to approximately half a point of revenue. Our second half underlying sales growth is accelerating as we lap the software contract renewal dynamic and execute project shipments from our backlog, which continues to grow year-over-year. With that, I would like to turn the call back to Alexandra for Q&amp;A.
+
+Operator: We will now begin the question and answer session. Please limit yourself to one question and one follow-up. If you would like to ask a question, please press star one to raise your hand. To withdraw your question, press star one again. We ask that you pick up your handset when asking a question to allow for optimum sound quality. If you are muted locally, please remember to unmute your device. Please stand by while we compile the Q&amp;A roster. Your first question comes from the line of Deane Dray with RBC Capital Markets. Your line is now open. Please go ahead.
+
+Deane Dray: Thank you. Good afternoon, everyone.
+
+Lal Karsanbhai: Hi, Deane. Good afternoon.
+
+Deane Dray: Afternoon. Hey, I think I got the numbers right there as Mike, was zipping through them. It really sounded like semiconductor and power at 53% and 37% were really standouts here. Can you unpack the growth opportunity? How much do you think was the underlying market, and are there any share gains going on as well, new product contributions, that type of color, please?
+
+Ram Krishnan: Yeah. Hey, Deane, this is Ram here. Certainly, the underlying market in both semis and power, as you know, is very strong. I will contend that certainly in power, both on the generation side with Ovation, with fleet modernizations, but also behind the meter opportunities driven by data centers and new capacity adds in North America, there is significant penetration gains or participation gains we&#x27;re driving. Similarly with our DGM business, our Digital Grid Management business, on the software side with AspenTech. A combination of a strong market, but participation gains, and I would venture to say maybe to a lesser extent in Test &amp; Measurement, but a very strong market in RF and mixed signal, and participation gains with new products in both spaces.
+
+Deane Dray: Great. Then just as a follow-up, Lal, your comments about increasing focus on cybersecurity and critical infrastructure, that was in the news this week with all of the cyber hacks across the water sector, a number of facilities, especially in Michigan. Now, I know that&#x27;s not a big focus for Emerson, but you do have a presence there, and this idea here that cybersecurity is a focus. How do you think this plays out? Is this a place for future investment for Emerson? What kind of opportunity do you see? Thanks.
+
+Lal Karsanbhai: No. Thanks, Deane. Just first of all, yes, we&#x27;re very aware of the facilities that were impacted. None of those facilities had an Emerson or an Ovation Control System in them. That&#x27;s first and foremost. Secondly, cybersecurity spend has been a significant driver of upgrades in control systems, both in power generation and in water systems. We continue to see that, Deane, as a significant driver on a forward basis, particularly with these attacks and other vulnerabilities that are in light. Feel good about the offering that we have and the various standards that we bring to market, but a very important part of the business, for sure.
+
+Deane Dray: Great. Thank you, and congrats on the quarter.
+
+Lal Karsanbhai: Thanks, Deane.
+
+Operator: Your next question comes from the line of Jeff Sprague with Vertical Research. Your line is now open. Please go ahead.
+
+Jeff Sprague: Hey, thank you. Good afternoon, everyone. The funnel movement is quite intriguing, obviously. You gave some anecdotal color of the growth in LNG and power in the funnel. Also wondering, is this even increasingly long-dated sort of project activity? In other words, kind of conversion of funnel to proposal to order. Anything changing there of note?
+
+Lal Karsanbhai: No, not really. Look, we continue to see about the same level of awards in the quarter. If you recall, we won approximately $400 million. That&#x27;s very similar to the amount that we reported in the second quarter as well. The timing on financing and awards continues to move relatively consistently over time. What we&#x27;re seeing is just a very significant increase in the number of projects and the value of projects particularly, well, I&#x27;d suggest across all the growth fact verticals, but certainly in liquefied natural gas, which was up 19%, and in power. Now we have almost 1,000 individual projects in the funnel across those two markets alone. Continue to see good conversion there. Again, as you know, Jeff, we don&#x27;t look at this. This is not a 10-year funnel. This is a relatively three to four-year view, we do work it very actively in the quarter.
+
+Jeff Sprague: Great. Unrelated, maybe pivoting to Mike, just a little bit of update on where we&#x27;re at on price cost at this point, 3% price looked pretty healthy in the quarter. Are you sort of quote unquote green on price cost? Just any tariff update there, refunds you may have gotten in the quarter or expectations in the current quarter for anything on the refund front?
+
+Mike Baughman: Yeah. Price cost certainly remains green for us. If we look to the full year, we were tracking to about 2.5% price for the year. That&#x27;s still the case. Might catch a round and be at 3%, we continue to see good price and managing the inflation, which we certainly have seen. I think as we head into the fourth quarter here, we will be lapsing all of the tariff pricing. We did have a little bit of tariff pricing in Q3, the majority was just our annual and spot prices that we do through the year. Price has been strong, and we&#x27;re green on price costs. Relative to tariffs, we got $82 million in the quarter. We continue to file some claims. Just a reminder that we are accounting for those on a cash basis as we get them, we report them in cost of sales. The margin, certainly on a GAAP basis, improved in the quarter due to that $82 million that we saw. Yes, that was certainly part of the cash flow performance in the quarter as well, the receipt of $82 million in refunds.
+
+Jeff Sprague: Even with that $82, do you have net cost headwinds related to other tariffs or other changes? We should think of if you had some drop through the margins on that?
+
+Mike Baughman: Well, that was taken out of our adjusted so i t&#x27;s been removed.
+
+Jeff Sprague: Good.
+
+Mike Baughman: The tariff landscape has obviously been changing. Some tariffs have come off, some tariffs have come on. When we look at the year, we certainly got a net benefit that was largely eaten up by other inflation that was above and beyond the model that we had when we started the year. A little bit of a tailwind to the bottom line, which was what we talked about and expected last quarter. Pretty much tracking the way we expected.
+
+Jeff Sprague: Great. Thank you.
+
+Operator: Your next question comes from the line of Scott Davis with Melius Research. Your line is now open. Please go ahead.
+
+Scott Davis: Hey, good afternoon guys.
+
+Lal Karsanbhai: Hello.
+
+Scott Davis: The Ovation orders, I think you said up 31%. I think you said, Mike, up 31%. What kind of lead times are you looking at now? Are you taking orders well into, I would imagine, well into maybe even the back half of 2027 at this point?
+
+Lal Karsanbhai: That&#x27;s exactly right, Scott. We&#x27;re sitting in the fourth quarter of 2027, reaching into 2028 at this point.
+
+Scott Davis: Of [2020] Geez. Wow, okay. Fantastic. I&#x27;d call that high visibility, I suppose. I think Mike said something positive about chemicals, I haven&#x27;t heard a positive thing said about chemicals in a lot of years. Have we turned a corner there, or it&#x27;s just a little bit of a blip, chemicals could actually be somewhat helpful to you guys the next couple years?
+
+Mike Baughman: Yeah, the chemical comment was specific to Intelligent Devices. It was a bit of a change in the quarter, it was up, that was largely in the Final Control business. We still have slow chemical markets in China and Europe, but the United States and Middle East is doing very well. It was up in the quarter. We did want to make that comment, it was particularly up in the Final Control business.
+
+Scott Davis: Okay. I&#x27;ll pass it on. Best of luck, guys. Thank you.
+
+Operator: Your next question comes from the line of Andrew Obin with Bank of America. Your line is now open. Please go ahead.
+
+Andrew Obin: Thanks so much. It is remarkable that turns out companies can exclude IEEPA refunds from their numbers. Sorry about this quip. Thank you for taking a more conservative approach. Just a question on Middle East. I think you said repair construction is underway, $25 million headwind on third quarter, fourth quarter to be similar. The question is, Middle East rebuild opportunity is larger today and starting, but still in a drag in fourth quarter. Does it flip to tailwind in the first quarter of 2027?
+
+Lal Karsanbhai: It is a good question. In the status quo, in terms of an on/off situation in the Strait of Hormuz, challenges with getting product out of the Gulf, I think that is going to continue to be touch and go. Maybe conditions improve and that gets a little bit better for us as we go through the second half of 2027. Right now, as we are planning, I would expect to be realistic that certainly the fourth quarter and perhaps into the first quarter of our fiscal year, the conditions remain relatively the same.
+
+Andrew Obin: Thank you. Maybe, can we just talk a little bit about software? I think you said ACV was up nine, underlying sales were seven. Can we just talk about sort of the pace of contract renewals year-over-year? Just generally, I think software, a big topic of conversation last quarter. This quarter, I guess we are back to inflation. Just what are you seeing operationally given all the sort of brouhaha about sort of new solutions coming in? Just give us some color as to what you are seeing in the numbers. Thank you.
+
+Lal Karsanbhai: No. Underlying sales, just a correction there, 6% on underlying sales. Underlying orders was the 7% number that you referenced.
+
+Andrew Obin: Yeah.
+
+Lal Karsanbhai: Yes, you were right, ACV growth of 9%. Ram, if you want to comment on the business as a whole.
+
+Ram Krishnan: ACV nine, I think we feel pretty good about exiting the year at 10%+ on ACV. I think from a software perspective, the dynamics of, if your specific question was the renewal dynamic, that certainly reverses in the fourth quarter, you&#x27;ll see that —
+
+Andrew Obin: Okay.
+
+Ram Krishnan: — reflected in the numbers in the fourth quarter. All segments of our software business, whether it is the Aspen core business. Certainly DGM, when we threw out the number there for DGM, was 28% growth in DGM, that continues to accelerate. The ACV performance there is very strong. certainly on the Test &amp; Measurement side as well. Our software business is executing according to plan. I think exiting the year at 10% gives us confidence about a very solid 2027.
+
+Andrew Obin: Sounds great. Thank you so much.
+
+Operator: Your next question comes from the line of Alex Virgo with Evercore ISI. Your line is now open. Please go ahead.
+
+Alex Virgo: Yeah. Thanks very much. Good afternoon, gentlemen. Thanks for taking the question. I wondered if you could just flesh out a little bit of that power demand for us. Is that still mostly brownfield now, or are we actually starting to see some of the more greenfield projects with your comment there on Q4 2027 and moving into 2028? I just would like a little bit more detail on that. As a follow-up, really strong numbers on Test &amp; Measurement, really great to see that. One of your peers talked about concerns of a slowing market as you roll into next year on tougher comps and the length of the cycle. Without pushing you for a guidance for 2027, I wondered if you could give us a sense of the visibility that you have in that business and what we should be thinking about as we do start to think about 2027. Thank you.
+
+Ram Krishnan: Great. I&#x27;ll take the one on power. Power to- date, which has been extremely strong, has been mostly fleet modernizations. What we are starting to see, particularly in the quarter we concluded, going into Q4 and into the early part of next year, some of the newer capacity coming online, certainly gas-fired in North America, will be a big part about the tailwind. Certainly the data center opportunity, you can classify that as behind the meter, and that&#x27;s greenfield. Certainly on the DGM side, which we also capture in power and nuclear power, a lot more of that is greenfield. Yeah, you&#x27;re going to start seeing more of that in the numbers. To- date, the momentum has been on fleet modernizations or brownfield, as you referenced.
+
+Lal Karsanbhai: I&#x27;ll follow up on the semiconductor question. Look, we&#x27;re not going to obviously guide into 2027. You can certainly read into the tremendous order momentum that we have in the semiconductor business within T&amp;M today. I will highlight that there is a differentiation in growth in the applications from the laboratory, where I think the period that you&#x27;re referencing largely plays, to the validation and production side, where we largely play. That has a different dynamic on growth and in the cycle as well. At this point in time, I continue to be relatively robust on semiconductor through 2027.
+
+Alex Virgo: Super helpful. Thank you very much.
+
+Operator: Your next question comes from the line of Andy Kaplowitz with Citigroup. Your line is now open. Please go ahead.
+
+Andy Kaplowitz: Good afternoon, everyone. How you doing?
+
+Lal Karsanbhai: Good, thank you, Andy.
+
+Andy Kaplowitz: Well, maybe just your thoughts on MRO in general. I think you&#x27;ve highlighted it today as stable, but I think generally it&#x27;s been pretty strong across at least you and your peers. What are you seeing there? I assume, led by North America, but obviously we&#x27;re running facilities pretty hard, so what are you seeing going forward here?
+
+Lal Karsanbhai: Yeah, really no material change to the MRO rates anywhere that we&#x27;ve observed. We&#x27;re around that two-thirds of the business level. That seems to be pretty consistent. There continues to be spend on replacement. We have seen, and I think your point, we have seen some delays in shutdown turnaround activity because exactly, facilities are being run relatively hard right now. We&#x27;ll see how the fall season ultimately shapes up there, which may have an impact to MRO activity, but day-to-day MRO continues to be very strong for us across just about every region and every business.
+
+Andy Kaplowitz: Maybe related to that, Lal, just growth by region. Obviously, China&#x27;s been kind of slowing Emerson down a bit, but maybe a little bit better here. I think you mentioned Europe a little bit better. We&#x27;ve had mixed reads this quarter out of Europe. What are you seeing outside of North America, and does it give you a little more confidence in improvements outside of North America and outside the Middle East?
+
+Lal Karsanbhai: Yeah. No, look, again, obviously, Andy, we&#x27;ve spoken how bullish we continue to be about the U.S.A. and the investments that are being made in the U.S.A., and I think that&#x27;s got a significant amount of legs to it, and we were up 10% in sales in the U.S. in the quarter. I don&#x27;t expect that to subside. Recovering Europe. Look, Europe was down a point in sales in the quarter, but again, a little better than expected. Orders were positive in Europe, so that&#x27;s a good sign as we go through the last part of this year and into the first quarter of next. China, slightly better. Still negative, mid-single digit negative, but we believe improving, certainly sequentially and as we go into next year. That&#x27;s kind of how that environment looks like. Of course, other Asia was very strong, and that&#x27;s powered by Japan and India and Southeast Asia. Go ahead, Mike.
+
+Mike Baughman: No, that&#x27;s it. That&#x27;s great.
+
+Andy Kaplowitz: Appreciate all the color, guys.
+
+Operator: Your next question comes from the line of Andrew Buscaglia with BNP Paribas. Your line is now open. Please go ahead.
+
+Andrew Buscaglia: Hey, good morning, everyone. Good afternoon rather.
+
+Lal Karsanbhai: Good afternoon, yes.
+
+Andrew Buscaglia: It&#x27;s been a long day. If you guys could expand on the China comment. First off, did it stabilize in the quarter? Is it as expected? Then, within Intelligent Devices, I wonder, can that growth rate get back to kind of historical peak levels without China really picking up? Do you think there&#x27;s enough growth in North America and elsewhere to more than offset it and get back to types of growth we&#x27;ve seen in the past in the double digits in that segment?
+
+Ram Krishnan: On Intelligent Devices, the answer is absolutely. If you looked at orders performance as a leading indicator, you&#x27;ll start seeing that. Majority of the sales impact in the Middle East is in our Intelligent Devices business. You&#x27;ll see that obviously suppress the growth rate so far, but that will unlock in Q4 and into next year. No concerns about the return to growth of Intelligent Devices. Our guide there is 3%-6%. We&#x27;ve had years of double digits, but Intelligent Devices are in our long range framework. Our Software &amp; Systems business is a 6%-9% growth business, which includes Control Systems &amp; Software and T&amp;M, and Intelligent Devices in 3%-6%. We feel very good in that framework. Your question on China. China, -3% is better than what we had seen in the first half, so it is improving, and it was sequential growth in Q3 over Q2. We expect China to continue to improve into low single-digit type growth levels as we plan for 2027.
+
+Andrew Buscaglia: Okay, fair enough. My other question&#x27;s on software control. Someone tried to get at this, but maybe I&#x27;ll ask it in a different way. There&#x27;s been a lot of noise in that segment the last couple of years, and can you just help us kind of rebase what you anticipate to be more of a through cycle growth rate in Software &amp; Systems? How do we think about that growth more in an up cycle now that we have this Test &amp; Measurement business that you didn&#x27;t have in past cycles to anchor us to? I guess I&#x27;m trying to get at what the 2027 number looks like if we are indeed in a strong up cycle.
+
+Ram Krishnan: Obviously, it&#x27;s a little early to comment yet on 2027, but if your question is what is our thinking as we built this portfolio around long range growth for the Control Systems &amp; Software part of Software &amp; Systems —
+
+Andrew Buscaglia: Yeah
+
+Ram Krishnan: — &amp; Control as well as Test &amp; Measurement, they&#x27;re both in the six to nine type framework. That&#x27;s kind of how we&#x27;re thinking about it.
+
+Lal Karsanbhai: Through the cycle.
+
+Ram Krishnan: Through the cycle.
+
+Andrew Buscaglia: Through the cycle. Presumably more than that, though, if orders are starting to pick up and accelerate from here.
+
+Lal Karsanbhai: Was there a question, Andrew? Sorry.
+
+Andrew Buscaglia: Yeah. I guess I&#x27;m just saying if orders are accelerating here, should we anticipate more of the high end of that or better in an upcycle?
+
+Lal Karsanbhai: Well, certainly T&amp;M this year is in that upcycle. Is certainly outside of the range. Yes, when things are on an upcycle, they can get outside above that range.
+
+Ram Krishnan: Yeah. T&amp;M&#x27;s 14 this year.
+
+Lal Karsanbhai: Yeah.
+
+Ram Krishnan: Yeah.
+
+Andrew Buscaglia: Okay, fair enough. Thank you.
+
+Operator: Your last question comes from the line of Ken Newman with KeyBanc Capital Markets. Your line is now open. Please go ahead.
+
+Ken Newman: Hey, good afternoon, guys. Thanks for squeezing me in.
+
+Lal Karsanbhai: Sure.
+
+Ken Newman: Maybe just to ask the Greenfield question in a different way that was asked earlier. Ram, I appreciate the comments on the power and the semi markets that you made earlier. Is there a way to help frame how much of the total project funnel today is for new Greenfield versus Brownfield? I&#x27;m just curious if you&#x27;re seeing any kind of material differential in pricing for those new orders versus the 3% you recorded this past quarter.
+
+Ram Krishnan: Majority of how we define our project funnel, the bulk of it is Greenfield, and the Brownfield modernization is led separately, and it&#x27;s a different cut we take to those type of funnels. The pricing, obviously, we get better pricing on the modernizations than we do typically on Greenfield and w e get better pricing on MRO than Brownfield, that&#x27;s somewhat consistent with how we&#x27;ve always kind of positioned it. Most of the $12.4 billion, I would venture to say, we look at that as Greenfield.
+
+Ken Newman: Got it. That&#x27;s helpful. Look, I know the crystal ball on the Middle East is kind of clear as mud in this environment, just given what you&#x27;re hearing from your customers, do they have any comments or thoughts about what kind of stability or a certain amount of stability in terms of timing that they need to see before they can start to normalize orders back to pre-conflict conditions o r is that just too hard of an exercise to do at this point?
+
+Lal Karsanbhai: It is. It&#x27;s a challenge. We&#x27;re seeing new projects coming online, particularly related to pipeline, storage transportation, built around the resiliency of their networks, obviously trying to avoid the Strait of Hormuz and now avoiding the Red Sea as well. There&#x27;s a challenge there. There&#x27;s certain products that are easily transportable via pipeline, there&#x27;s some that are impossible, like LNG. LNG can be transported over a couple miles, you&#x27;re just not going to build a 400 mi pipeline to take LNG. There are a lot of challenges that customers are wrestling with right now, I think they&#x27;re going to need certainty in some kind of a agreement between the United States and Iran before things calm down and there&#x27;s some trust back in the system.
+
+Ken Newman: Whenever that situation does come to fruition, is there a way to think about how quickly you would expect to see those orders come through?
+
+Lal Karsanbhai: I think relatively quickly, to be very honest. We&#x27;re seeing really good activity in quotation and preparedness for some large petrochemical expansions, LNG field expansions in Qatar. We know that&#x27;s coming. We expect that to be released relatively quickly.
+
+Ken Newman: Very helpful. Thanks.
+
+Operator: There are no further questions at this time. This concludes today&#x27;s call. Thank you for attending. You may now disconnect.</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 에머슨 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2022','FY2023','FY2024','FY2025','최근 12개월'];
+const QS=['FY25 2Q','FY25 3Q','FY25 4Q','FY26 1Q','FY26 2Q','FY26 3Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[13804,15165,17492,18016,18636]},
+    {name:'영업이익',color:PAL[1],data:[2466,3241,3974,4416,4675]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[45.7,49.0,52.1,52.8,53.2]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[45.7,49.0,52.1,52.8,53.2]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[17.9,21.4,22.7,24.5,25.1]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[4432,4553,4855,4346,4562,4873]},
+    {name:'영업이익',color:PAL[1],data:[1088,1127,1809,1069,1106,1312]},
+    {name:'순이익',color:PAL[4],data:[485,586,636,605,618,718]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[53.5,52.6,51.9,53.2,53.1,54.5]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[53.5,52.6,51.9,53.2,53.1,54.5]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[24.6,24.8,37.3,24.6,24.2,26.9]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[10.9,12.9,13.1,13.9,13.5,14.7]}
+  ]});
+
+createToggleBarChart($('ch-orders'),{labels:['실질 수주 전사','소프트웨어·시스템 수주','테스트·계측 수주','반도체 수주','오베이션 수주','디지털 그리드 관리 ACV'],
+  legendId:'lg-orders',h:320,unit:'%',
+  series:[
+    {name:'전년 대비 증가율',color:PAL[0],unit:'%',data:[7,10,19,70,31,28]}
+  ]});
+
+createToggleBarChart($('ch-region'),{labels:['아메리카','미국','아시아·중동·아프리카','중동·아프리카','중국','유럽'],
+  legendId:'lg-region',h:300,unit:'%',
+  series:[
+    {name:'실질 매출 증감',color:PAL[2],unit:'%',data:[8,10,8,11,-3,-1]}
+  ]});
+
+createToggleBarChart($('ch-vert'),{labels:['성장 버티컬 합계','반도체','전력'],
+  legendId:'lg-vert',h:280,unit:'%',
+  series:[
+    {name:'실질 매출 증감',color:PAL[1],unit:'%',data:[27,53,37]}
+  ]});
+
+createToggleBarChart($('ch-funnel'),{labels:['전체 잠재 목록','전력','액화천연가스','수주잔고'],
+  legendId:'lg-funnel',h:300,unit:'$B',
+  series:[
+    {name:'분기 말 잔액',color:PAL[0],unit:'$B',data:[12.4,3.0,2.2,8.2]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['전사','소프트웨어·시스템','테스트·계측','제어 시스템·소프트웨어','인텔리전트 디바이스','세이프티·프로덕티비티'],
+  legendId:'lg-guide',h:320,unit:'%',
+  series:[
+    {name:'FY2026 연간 실질 성장률 전망',color:PAL[0],unit:'%',data:[3.5,6,14,3.5,2,2]},
+    {name:'4분기 전망',color:PAL[2],unit:'%',data:[5,10,10,10,3,1]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='EMR_FY26Q3_20260804_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

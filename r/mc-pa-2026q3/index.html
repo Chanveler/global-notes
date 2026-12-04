@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  LVMH (MC) FY26Q3 실적 리뷰 — 분기 종료 2026-09-30 · 콜 2026-10-12 (현지, 캘린더 추정일 10-26은 틀렸음)
+  · 9개월 매출 EUR 571억(유기 +2%, 보고 -2%) · 3분기 유기 성장은 플러스(수치 미제시)
+  · 3분기 아시아 -5%, 유럽·미국(+5%)·일본(+6%)이 상쇄 · 분기 영업이익·EPS 미공시
+  · 하반기 환율 마진 부담 약 70bp(상반기와 비슷)
+════════════════════ -->
+<title>LVMH (MC) FY26Q3 실적 리뷰</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+table.glance td:not(:first-child), table.glance th:not(:first-child){text-align:right; white-space:nowrap}
+table.glance td:first-child{font-weight:600}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">LVMH</span>
+  <span class="tb-code">MC · 파리</span>
+  <span class="tb-price">9개월 매출 EUR 571억</span>
+  <span class="tb-chg">유기 +2% · 3분기 아시아 -5%</span>
+  <span class="tb-badge">중국 둔화</span>
+  <span class="tb-date">콜 <b>2026-10-12</b> · 분기종료 2026-09-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>LVMH (MC) FY26Q3 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+명품·럭셔리 | 실적 이벤트 리포트 | 콜 <b>2026-10-12</b> (현지) ·
+분기종료 <b>2026-09-30</b> | 회계 <b>회사 발표 9개월 누계 + 유기 성장률</b> · 통화 <b>EUR</b> |
+데이터: 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 3분기에도 성장은 유지했으나 중국 고객 수요가 크게 꺾였음</span>
+    <span class="badge b-amber">아시아 -5%</span>
+    <span class="badge b-green">환율 효과 플러스 전환</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <p class="note" style="margin:0 0 8px">FY26Q3 · 분기 종료 2026-09-30 · 3분기는 매출 성장률만 공시(영업이익·EPS 미공시) · EUR · 유기 = 환율·범위 변동 제외</p>
+      <div class="tbl-wrap">
+      <table class="glance">
+      <thead><tr><th>지표</th><th>이번 분기</th><th>전분기 대비</th><th>전년 대비</th><th>컨센서스 대비</th></tr></thead>
+      <tbody>
+      <tr><td>매출 (9개월 누계)</td><td>EUR 571억</td><td>확인 불가</td><td>유기 +2%, 보고 -2%</td><td>미제공</td></tr>
+      <tr><td>매출 (3분기, 직접 계산)</td><td>약 EUR 185억</td><td>확인 불가</td><td>확인 불가</td><td>미제공</td></tr>
+      <tr><td>그룹 유기 성장 (3분기)</td><td>플러스 (수치 미제시)</td><td>확인 불가</td><td>확인 불가</td><td>미제공</td></tr>
+      <tr><td>패션·가죽제품 (9개월)</td><td>EUR 264억</td><td>3분기 둔화 (2분기 수치 확인 불가)</td><td>유기 -2%, 보고 -4%</td><td>미제공</td></tr>
+      <tr><td>시계·주얼리 (3분기)</td><td>유기 +6%</td><td>2분기 +11%에서 둔화 (애널리스트 언급)</td><td>9개월 유기 +8%</td><td>미제공</td></tr>
+      <tr><td>와인·주류 (3분기)</td><td>유기 +6%</td><td>3분기 연속 한 자릿수 중반</td><td>9개월 유기 +5%</td><td>미제공</td></tr>
+      <tr><td>아시아 (3분기)</td><td>유기 약 -5% (-4.5%)</td><td>확인 불가</td><td>미국 +5%, 일본 +6%</td><td>미제공</td></tr>
+      <tr><td>영업이익·EPS</td><td>미공시</td><td>미공시</td><td>미공시</td><td>미제공</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>가이던스</b>: 수치 안내 없음. 하반기 환율의 마진 부담은 상반기와 비슷한 약 70bp, 3분기 환율은 매출에 플러스로 전환</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>중국 고객 수요 두 자릿수 중반 감소</b>: 미국 고객은 한 자릿수 중반 증가</li>
+        <li><b>유럽·미국·일본이 아시아 감소를 상쇄</b>: 유럽이 크게 가속</li>
+        <li><b>패션·가죽제품 3분기 둔화</b>: Vuitton 물류 차질이 1%p 넘게 깎음</li>
+        <li><b>시계·주얼리는 +6%로 둔화</b>: 4분기는 Bvlgari 기준이 더 높음</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">9개월 매출</div><div class="kpi-val">EUR 571억</div><div class="kpi-sub">유기 +2%</div></div>
+    <div class="kpi"><div class="kpi-lab">패션·가죽제품 9개월</div><div class="kpi-val">유기 -2%</div><div class="kpi-sub">EUR 264억</div></div>
+    <div class="kpi"><div class="kpi-lab">시계·주얼리 9개월</div><div class="kpi-val">유기 +8%</div><div class="kpi-sub">EUR 77억</div></div>
+    <div class="kpi"><div class="kpi-lab">자사주 매입 (9개월)</div><div class="kpi-val">EUR 23억</div><div class="kpi-sub">누계</div></div>
+  </div>
+  <p class="note">LVMH는 3분기에 매출만 발표하고 영업이익·EPS는 반기·연간에만 공시함. 3분기 매출은 9개월 EUR 571억(반올림)에서 상반기 EUR 386억(stockanalysis)을 뺀 직접 계산값이라 오차가 있음. 3분기 그룹 유기 성장률은 콜에서 「플러스」로만 말해 수치는 확인 불가. 컨센서스는 확인하지 못해 「미제공」.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~FY2025 + 최근 12개월)</h2>
+<p class="sub">12월 결산 · 단위 EUR 백만 · stockanalysis 집계(2차 자료) · 마진은 직접 계산 · 최근 12개월은 2026년 상반기까지 반영</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">90,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">EUR M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="84.48" y="101.928" width="27.679999999999996" height="194.072" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="96.928" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">64,215</text><rect x="116.16" y="163.44533333333334" width="27.679999999999996" height="132.55466666666666" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="158.44533333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,860</text><rect x="147.84" y="244.20515555555556" width="27.679999999999996" height="51.794844444444436" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="239.20515555555556" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17,138</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="216.48000000000002" y="56.688355555555574" width="27.679999999999996" height="239.31164444444443" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="51.688355555555574" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">79,184</text><rect x="248.16000000000003" y="132.20764444444444" width="27.679999999999996" height="163.79235555555556" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="127.20764444444444" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">54,196</text><rect x="279.84000000000003" y="232.49102222222223" width="27.679999999999996" height="63.50897777777777" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="227.49102222222223" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">21,014</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="348.48" y="35.6264888888889" width="27.679999999999996" height="260.3735111111111" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="30.6264888888889" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">86,153</text><rect x="380.16" y="116.85173333333336" width="27.679999999999996" height="179.14826666666664" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="111.85173333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">59,277</text><rect x="411.84000000000003" y="227.15075555555555" width="27.679999999999996" height="68.84924444444445" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="222.15075555555555" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">22,781</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="480.48" y="40.06915555555557" width="27.679999999999996" height="255.93084444444443" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="35.06915555555557" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">84,683</text><rect x="512.1600000000001" y="124.44355555555558" width="27.679999999999996" height="171.55644444444442" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="119.44355555555558" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">56,765</text><rect x="543.84" y="236.83093333333335" width="27.679999999999996" height="59.16906666666665" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="231.83093333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">19,578</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="612.48" y="51.783288888888904" width="27.679999999999996" height="244.2167111111111" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="46.783288888888904" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">80,807</text><rect x="644.16" y="134.22648888888887" width="27.679999999999996" height="161.77351111111113" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="129.22648888888887" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">53,528</text><rect x="675.84" y="242.60337777777778" width="27.679999999999996" height="53.39662222222222" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="237.60337777777778" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17,668</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">최근 12개월</text><rect x="744.48" y="55.307199999999995" width="27.679999999999996" height="240.6928" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="50.307199999999995" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">79,641</text><rect x="776.16" y="136.26346666666666" width="27.679999999999996" height="159.73653333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="131.26346666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">52,854</text><rect x="807.84" y="243.47377777777777" width="27.679999999999996" height="52.52622222222223" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="238.47377777777777" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17,380</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">10%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="130,53.91999999999999 262,55.73333333333335 394,56.639999999999986 526,86.56 658,97.44 790,98.34666666666666" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="53.91999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="55.73333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="56.639999999999986" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="86.56" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="97.44" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="98.34666666666666" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 영업이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">최근 12개월</text><polyline points="66,57.93000000000001 222.8,57.639999999999986 379.6,56.47999999999999 536.4000000000001,61.69999999999999 693.2,64.02000000000001 850,63.44" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="57.93000000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="57.639999999999986" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="56.47999999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="61.69999999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="64.02000000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="63.44" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,178.57 222.8,179.15 379.6,179.44 536.4000000000001,189.01 693.2,192.49 850,192.78" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="178.57" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="179.15" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="179.44" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="189.01" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="192.49" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="192.78" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,201.77 222.8,204.38 379.6,204.95999999999998 536.4000000000001,213.07999999999998 693.2,216.85 850,216.27" fill="none" stroke="#c4a5fd" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="201.77" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="204.38" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="204.95999999999998" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="213.07999999999998" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="216.85" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="216.27" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(196, 165, 253);"></span>순이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>최근 12개월</th></tr></thead>
+<tbody>
+<tr><td>매출 (EUR 백만)</td><td>64,215</td><td class="up">79,184</td><td class="up">86,153</td><td class="dn">84,683</td><td class="dn">80,807</td><td class="hl dn"><b>79,641</b></td></tr>
+<tr><td>매출총이익 (EUR 백만)</td><td>43,860</td><td class="up">54,196</td><td class="up">59,277</td><td class="dn">56,765</td><td class="dn">53,528</td><td class="hl dn"><b>52,854</b></td></tr>
+<tr><td>영업이익 (EUR 백만)</td><td>17,138</td><td class="up">21,014</td><td class="up">22,781</td><td class="dn">19,578</td><td class="dn">17,668</td><td class="hl dn"><b>17,380</b></td></tr>
+<tr><td>순이익 (EUR 백만)</td><td>12,036</td><td class="up">14,084</td><td class="up">15,174</td><td class="dn">12,550</td><td class="dn">10,878</td><td class="hl dn"><b>10,877</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>68.3</td><td class="up">68.4</td><td class="up">68.8</td><td class="dn">67.0</td><td class="dn">66.2</td><td class="hl up"><b>66.4</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>26.7</td><td class="dn">26.5</td><td class="dn">26.4</td><td class="dn">23.1</td><td class="dn">21.9</td><td class="hl dn"><b>21.8</b></td></tr>
+<tr><td>순이익률 (%)</td><td>18.7</td><td class="dn">17.8</td><td class="dn">17.6</td><td class="dn">14.8</td><td class="dn">13.5</td><td class="hl up"><b>13.7</b></td></tr>
+<tr><td>EPS (EUR)</td><td>23.89</td><td class="up">28.03</td><td class="up">30.33</td><td class="dn">25.12</td><td class="dn">21.85</td><td class="hl up"><b>21.94</b></td></tr>
+<tr><td>잉여현금흐름 (EUR 백만)</td><td>15,984</td><td class="dn">12,864</td><td class="dn">10,922</td><td class="up">13,393</td><td class="up">14,307</td><td class="hl up"><b>14,372</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출은 FY2023 EUR 861.5억에서 최근 12개월 796.4억으로 7.6% 줄었고 영업이익률은 26.4%에서 21.8%로 내려왔음(직접 계산).</div>
+<p class="note"><b>출처</b>: stockanalysis 연간 재무(2차 자료). 최근 12개월 = 25.H2 + 26.H1.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (반기 단위 10개)</h2>
+<p class="sub">단위 EUR 백만 · LVMH는 손익을 반기(H1·H2)로만 공시해 stockanalysis 분기 표도 반기 단위임 · 3분기 단독 손익은 없음 · 표는 최근 5개 반기</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="316" y2="316" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="320" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="218.66666666666669" y2="218.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="222.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="121.33333333333334" y2="121.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="125.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">EUR M</text><text x="103.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21.H2</text><rect x="77.088" y="142.98999999999998" width="15.008" height="173.01000000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="84.592" y="137.98999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">35,550</text><rect x="96.09599999999999" y="197.73026666666667" width="15.008" height="118.26973333333333" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="103.6" y="192.73026666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">24,302</text><rect x="115.10399999999998" y="269.78613333333334" width="15.008" height="46.21386666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="122.60799999999999" y="264.78613333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9,496</text><text x="182.79999999999998" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22.H1</text><rect x="156.28799999999998" y="137.25220000000002" width="15.008" height="178.74779999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163.79199999999997" y="132.25220000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">36,729</text><rect x="175.296" y="192.8198" width="15.008" height="123.18020000000001" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="182.79999999999998" y="187.8198" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,311</text><rect x="194.30399999999997" y="266.2042666666667" width="15.008" height="49.79573333333332" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="201.80799999999996" y="261.2042666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,232</text><text x="262" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22.H2</text><rect x="235.488" y="109.38566666666665" width="15.008" height="206.61433333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="242.992" y="104.38566666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42,455</text><rect x="254.496" y="175.42633333333333" width="15.008" height="140.57366666666667" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="170.42633333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,885</text><rect x="273.504" y="263.5081333333333" width="15.008" height="52.49186666666668" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="281.00800000000004" y="258.5081333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,786</text><text x="341.20000000000005" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23.H1</text><rect x="314.68800000000005" y="110.43200000000002" width="15.008" height="205.56799999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="322.19200000000006" y="105.43200000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42,240</text><rect x="333.696" y="173.32393333333334" width="15.008" height="142.67606666666666" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="341.20000000000005" y="168.32393333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,317</text><rect x="352.70400000000006" y="259.6342666666667" width="15.008" height="56.36573333333331" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="360.2080000000001" y="254.6342666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,582</text><text x="420.40000000000003" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23.H2</text><rect x="393.88800000000003" y="102.29006666666666" width="15.008" height="213.70993333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="401.39200000000005" y="97.29006666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,913</text><rect x="412.896" y="170.19466666666665" width="15.008" height="145.80533333333335" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="420.40000000000003" y="165.19466666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,960</text><rect x="431.90400000000005" y="261.4982" width="15.008" height="54.5018" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="439.4080000000001" y="256.4982" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,199</text><text x="499.6" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H1</text><rect x="473.088" y="113.17193333333333" width="15.008" height="202.82806666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="480.59200000000004" y="108.17193333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">41,677</text><rect x="492.096" y="176.36073333333334" width="15.008" height="139.63926666666666" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="499.6" y="171.36073333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,693</text><rect x="511.10400000000004" y="264.13106666666664" width="15.008" height="51.86893333333336" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="518.6080000000001" y="259.13106666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,658</text><text x="578.8000000000001" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H2</text><rect x="552.288" y="106.70413333333335" width="15.008" height="209.29586666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559.792" y="101.70413333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,006</text><rect x="571.296" y="179.38293333333334" width="15.008" height="136.61706666666666" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="578.8000000000001" y="174.38293333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,072</text><rect x="590.304" y="272.58933333333334" width="15.008" height="43.41066666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="597.808" y="267.58933333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,920</text><text x="658" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H1</text><rect x="631.488" y="122.25800000000001" width="15.008" height="193.742" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="638.9920000000001" y="117.25800000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">39,810</text><rect x="650.4960000000001" y="186.498" width="15.008" height="129.502" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658.0000000000001" y="181.498" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">26,610</text><rect x="669.504" y="272.2438" width="15.008" height="43.75619999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="677.008" y="267.2438" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,991</text><text x="737.2" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H2</text><rect x="710.6880000000001" y="116.48126666666667" width="15.008" height="199.51873333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="718.1920000000001" y="111.48126666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">40,997</text><rect x="729.6960000000001" y="184.99906666666666" width="15.008" height="131.00093333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="737.2000000000002" y="179.99906666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">26,918</text><rect x="748.7040000000001" y="273.7719333333333" width="15.008" height="42.22806666666668" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="756.2080000000001" y="268.7719333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,677</text><text x="816.4000000000001" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.H1</text><rect x="789.8880000000001" y="127.93253333333334" width="15.008" height="188.06746666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="797.3920000000002" y="122.93253333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">38,644</text><rect x="808.8960000000002" y="189.77813333333333" width="15.008" height="126.22186666666667" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="816.4000000000002" y="184.77813333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,936</text><rect x="827.9040000000001" y="273.6454" width="15.008" height="42.354600000000005" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="835.4080000000001" y="268.6454" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,703</text><text x="864" y="320" font-size="11" fill="#fbbf24">0%</text><text x="864" y="222.66666666666669" font-size="11" fill="#fbbf24">10%</text><text x="864" y="125.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="103.6,56.120000000000005 182.79999999999998,44.44 262,68.77333333333337 341.20000000000005,49.30666666666667 420.40000000000003,67.80000000000001 499.6,66.82666666666665 578.8000000000001,114.52000000000001 658,96.02666666666664 737.2,109.65333333333334 816.4000000000001,97" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="103.6" cy="56.120000000000005" r="3.5" fill="#fbbf24"></circle><circle cx="182.79999999999998" cy="44.44" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="68.77333333333337" r="3.5" fill="#fbbf24"></circle><circle cx="341.20000000000005" cy="49.30666666666667" r="3.5" fill="#fbbf24"></circle><circle cx="420.40000000000003" cy="67.80000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="499.6" cy="66.82666666666665" r="3.5" fill="#fbbf24"></circle><circle cx="578.8000000000001" cy="114.52000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="96.02666666666664" r="3.5" fill="#fbbf24"></circle><circle cx="737.2" cy="109.65333333333334" r="3.5" fill="#fbbf24"></circle><circle cx="816.4000000000001" cy="97" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 영업이익률(우축) · 21.H2~26.H1</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 320" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="276" y2="276" stroke="#252d3a"></line><text x="58" y="280" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="213" y2="213" stroke="#252d3a"></line><text x="58" y="217" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="150" y2="150" stroke="#252d3a"></line><text x="58" y="154" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="87" y2="87" stroke="#252d3a"></line><text x="58" y="91" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">80</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">21.H2</text><text x="153.11111111111111" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22.H1</text><text x="240.22222222222223" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">22.H2</text><text x="327.33333333333337" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23.H1</text><text x="414.44444444444446" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23.H2</text><text x="501.55555555555554" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H1</text><text x="588.6666666666667" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H2</text><text x="675.7777777777778" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H1</text><text x="762.8888888888889" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H2</text><text x="850" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.H1</text><polyline points="66,60.539999999999964 153.11111111111111,58.964999999999975 240.22222222222223,61.80000000000001 327.33333333333337,57.389999999999986 414.44444444444446,61.16999999999999 501.55555555555554,59.28 588.6666666666667,70.305 675.7777777777778,65.58000000000001 762.8888888888889,69.04499999999999 850,64.63500000000002" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="60.539999999999964" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="153.11111111111111" cy="58.964999999999975" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="240.22222222222223" cy="61.80000000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="327.33333333333337" cy="57.389999999999986" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="414.44444444444446" cy="61.16999999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="501.55555555555554" cy="59.28" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="588.6666666666667" cy="70.305" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="675.7777777777778" cy="65.58000000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="762.8888888888889" cy="69.04499999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="64.63500000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,191.89499999999998 153.11111111111111,188.115 240.22222222222223,195.99 327.33333333333337,189.69 414.44444444444446,195.675 501.55555555555554,195.36 588.6666666666667,210.79500000000002 675.7777777777778,204.81 762.8888888888889,209.22 850,205.125" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="191.89499999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="153.11111111111111" cy="188.115" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="240.22222222222223" cy="195.99" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="327.33333333333337" cy="189.69" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="414.44444444444446" cy="195.675" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="501.55555555555554" cy="195.36" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="588.6666666666667" cy="210.79500000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="675.7777777777778" cy="204.81" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="762.8888888888889" cy="209.22" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="205.125" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,216.465 153.11111111111111,219.93 240.22222222222223,219.93 327.33333333333337,212.685 414.44444444444446,228.12 501.55555555555554,221.19 588.6666666666667,237.255 675.7777777777778,230.95499999999998 762.8888888888889,236.31 850,229.695" fill="none" stroke="#c4a5fd" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="216.465" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="153.11111111111111" cy="219.93" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="240.22222222222223" cy="219.93" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="327.33333333333337" cy="212.685" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="414.44444444444446" cy="228.12" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="501.55555555555554" cy="221.19" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="588.6666666666667" cy="237.255" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="675.7777777777778" cy="230.95499999999998" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="762.8888888888889" cy="236.31" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="229.695" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(196, 165, 253);"></span>순이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>24.H1</th><th>24.H2</th><th>25.H1</th><th>25.H2</th><th>26.H1</th></tr></thead>
+<tbody>
+<tr><td>매출 (EUR 백만)</td><td>41,677</td><td class="up">43,006</td><td class="dn">39,810</td><td class="up">40,997</td><td class="hl dn"><b>38,644</b></td></tr>
+<tr><td>매출총이익 (EUR 백만)</td><td>28,693</td><td class="dn">28,072</td><td class="dn">26,610</td><td class="up">26,918</td><td class="hl dn"><b>25,936</b></td></tr>
+<tr><td>영업이익 (EUR 백만)</td><td>10,658</td><td class="dn">8,920</td><td class="up">8,991</td><td class="dn">8,677</td><td class="hl up"><b>8,703</b></td></tr>
+<tr><td>순이익 (EUR 백만)</td><td>7,267</td><td class="dn">5,283</td><td class="up">5,698</td><td class="dn">5,180</td><td class="hl up"><b>5,697</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>68.8</td><td class="dn">65.3</td><td class="up">66.8</td><td class="dn">65.7</td><td class="hl up"><b>67.1</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>25.6</td><td class="dn">20.7</td><td class="up">22.6</td><td class="dn">21.2</td><td class="hl up"><b>22.5</b></td></tr>
+<tr><td>순이익률 (%)</td><td>17.4</td><td class="dn">12.3</td><td class="up">14.3</td><td class="dn">12.6</td><td class="hl up"><b>14.7</b></td></tr>
+<tr><td>EPS (EUR)</td><td>14.54</td><td class="dn">10.58</td><td class="up">11.42</td><td class="dn">10.43</td><td class="hl up"><b>11.51</b></td></tr>
+<tr><td>잉여현금흐름 (EUR 백만)</td><td>4,556</td><td class="up">8,837</td><td class="dn">5,521</td><td class="up">8,786</td><td class="hl dn"><b>5,586</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 26.H1 영업이익률은 22.5%로 25.H2의 21.2%보다 1.3%p 높고 매출은 5.7% 줄었음(직접 계산).</div>
+<p class="note"><b>출처</b>: stockanalysis 반기 재무(2차 자료). 3분기 손익은 회사가 공시하지 않음.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 (주요 코멘트 + 주요 Q&amp;A)</h2>
+<p class="sub">2026-10-12(현지) · Cécile Cabanis CFO · Rodolphe Ozun 재무 커뮤니케이션 책임자 ·
+애널리스트 10명 · 질의응답 <b>28문항 전부</b>를 4.2에 실었고 발언 순서대로 줄인 요약은 부록에 있음</p>
+
+<h3>4.1 ▶️ 주요 코멘트</h3>
+
+<div class="comment">
+  <div class="h">분기 총평</div>
+  <ul class="blt">
+    <li>9개월 매출 EUR 571억, 유기 +2%, 보고 -2%(환율 -3%, 범위 변동 -1%)</li>
+    <li>3분기 유기 성장은 플러스이고 환율 효과는 5분기 연속 마이너스 뒤 플러스로 전환</li>
+    <li>3분기 아시아는 한 자릿수 중반 감소, 유럽·미국·일본은 한 자릿수 중반 증가</li>
+    <li><b>「3분기에도 유기 성장은 플러스였고, 환율 효과는 5분기 만에 플러스로 돌아섰습니다」</b>(Cabanis)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">지역과 고객</div>
+  <ul class="blt">
+    <li>누계 지역 비중은 미국 25%, 아시아 27%, 유럽 26%로 전년과 같음</li>
+    <li>중국 고객 수요는 두 자릿수 중반 감소, 미국 고객 한 자릿수 중반 증가, 유럽 고객 소폭 증가, 일본·중동 고객 한 자릿수 중반 감소</li>
+    <li>중국 고객의 해외 소비는 한 자릿수 중반, 중국 내 소비는 두 자릿수 감소</li>
+    <li><b>「중국 고객 수요는 두 자릿수 중반 감소, 미국 고객은 한 자릿수 중반 증가했습니다」</b>(Cabanis)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">패션·가죽제품</div>
+  <ul class="blt">
+    <li>9개월 매출 EUR 264억, 유기 -2%. 아시아 비중이 커서 3분기 타격이 가장 큼</li>
+    <li>Dior는 3분기 보합, 누계 플러스(미국 고객 누계 두 자릿수). Loro Piana·Rimowa는 계속 강함</li>
+    <li>Louis Vuitton은 평균보다 조금 아래이고 일회성 물류 차질로 성장률이 1%p 넘게 깎였으며 지금은 해소됨</li>
+    <li><b>「한 운송 업체의 일회성 물류 차질이 성장률을 1%p 넘게 깎았고 지금은 해소됐습니다」</b>(Cabanis)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">자체 개선과 가격 정책</div>
+  <ul class="blt">
+    <li>Vuitton은 Alma·Speedy 상시 상품, Multipass·Squire 신제품, 고가 P9(대기 명단)이 받침</li>
+    <li>Celine은 소프트 백과 신발(두 자릿수)로 미국에서 탄력이 붙고 Fendi·Loewe는 초기 단계</li>
+    <li>가격 인하는 권하지 않고 고급화와 신규 고객 확보의 균형을 유지하는 전략</li>
+    <li><b>「가격 인하는 권할 만하지 않습니다. 브랜드의 갈망 가치를 지켜야 합니다」</b>(Cabanis)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">시계·주얼리</div>
+  <ul class="blt">
+    <li>9개월 매출 EUR 77억, 유기 +8%. 3분기는 +6%로 둔화(애널리스트 언급 기준 2분기 +11%)</li>
+    <li>둔화 요인은 중국 수요, 미국 Tiffany의 높은 비교 기준. 구조적 둔화는 아니라는 설명</li>
+    <li>금값 안정으로 가격 인상 효과는 줄 전망이고 4분기는 Bvlgari 기준이 더 높음</li>
+    <li><b>「Tiffany는 매장 40%를 개보수했고 개보수한 매장이 뚜렷하게 앞섭니다」</b>(Ozun)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">와인·주류와 향수·화장품</div>
+  <ul class="blt">
+    <li>와인·주류 9개월 EUR 40억, 유기 +5%이고 3분기 +6%. 샴페인은 물량과 가격이 모두 한 자릿수 초중반 증가</li>
+    <li>Hennessy는 중국, 여행소매, 유럽 중심으로 3분기에도 개선</li>
+    <li>향수·화장품 9개월 EUR 59억, 유기 보합. 향수가 성장을 이끌고 COO를 새로 임명</li>
+    <li><b>「Dom Pérignon과 Krug가 계속 앞서 믹스에 도움이 됐습니다」</b>(Ozun)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">선택적 유통</div>
+  <ul class="blt">
+    <li>9개월 매출 EUR 125억, 유기 +6%, 보고 -1%(환율 -3%, 범위 변동 -4%)</li>
+    <li>Sephora는 모든 지역에서 성장하고 Rhode의 유럽 출시, 미국 TikTok 판매, 영국 Marks &amp; Spencer 제휴를 발표</li>
+    <li>DFS Abu Dhabi를 Falic Group에 매각하는 등 3분기 범위 변동은 -7%</li>
+    <li><b>「Sephora는 모든 지역에서 성장했고, 동일 매장 성장은 보고 성장의 절반입니다」</b>(Cabanis)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">마진과 환율</div>
+  <ul class="blt">
+    <li>하반기 환율의 마진 부담은 상반기와 비슷한 약 70bp</li>
+    <li>비용 절감은 우선순위지만 단기 절감이 매출을 늘리지는 못한다는 입장. 광고·판촉비는 단기 마진을 위해 줄이지 않음</li>
+    <li>내년 환율 부담은 줄 전망이나 와인·주류는 재고 시차 때문에 마진 반영이 늦음</li>
+    <li><b>「하반기에도 환율은 상반기와 비슷하게 약 70bp 마진 부담입니다」</b>(Cabanis)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">주주환원과 소매망</div>
+  <ul class="blt">
+    <li>자사주 매입 9개월 누계 EUR 23억</li>
+    <li>Vuitton의 중국 폐점 보도 뒤 충칭에 신규 개점, 12개월 매장 면적은 변동 없음</li>
+    <li>9월 분기 말 흐름은 분기 평균보다 좋았고 중국권에서 더 좋았음</li>
+    <li><b>「지난 12개월 동안 Vuitton의 중국 매장 면적은 변하지 않았습니다」</b>(Cabanis)</li>
+  </ul>
+</div>
+
+<h3>4.2 ▶️ Q&amp;A 전 문항 · 애널리스트 10명 · 28문항</h3>
+<p class="note">오간 문항을 모두 실었음. 발언 순서대로 줄인 요약은 부록에 있음.</p>
+<div class="qa"><div class="q">Q1. (Chiara Battistini · JP Morgan) 패션·가죽제품 브랜드별 상황과 Louis Vuitton의 제품 파이프라인 질문.</div>
+<div class="a">A1. (Cabanis) <b>둔화는 중국 수요에서 왔고 폭넓게 퍼짐.</b> Dior, Loro Piana, Rimowa가 앞섰고 Vuitton은 평균보다 조금 아래였음. 물류 일회성이 1%p 넘게 깎았고, Alma·Speedy 같은 상시 상품과 Multipass·Squire·Silktech 소재가 호응을 얻음. 고가는 P9, 저가는 향수가 받친다고 답함.</div></div>
+<div class="qa"><div class="q">Q2. (Chiara Battistini · JP Morgan) 시계·주얼리 3분기 둔화의 요인과 지역·브랜드별 영향 질문.</div>
+<div class="a">A2. (Cabanis) <b>첫째 요인은 중국 수요 둔화.</b> 미국도 2분기보다 조금 둔화했고 Tiffany의 비교 기준이 높았음. Tiffany 아이콘 라인은 계속 앞서고 Bvlgari는 폭넓게 좋다고 답함.</div></div>
+<div class="qa"><div class="q">Q3. (Chiara Battistini · JP Morgan) 3분기 마진이 마이너스인데 하반기 마진을 어떻게 봐야 하는지.</div>
+<div class="a">A3. (Cabanis) <b>하반기 환율 부담은 상반기처럼 약 70bp.</b> 비용 절감은 우선이지만 단기 절감이 매출을 늘리지는 못함. 단기 매출 압박을 아마 상쇄할 수 있다고 답했으나 이후 답변에서는 확신하지 않는다고 함. 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q4. (Charles-Louis Scotti · Kepler Cheuvreux) 분기 말 흐름과 추석·국경절 연휴, 10월 22일 중국 세금 시한과 미국 중간선거가 4분기에 미칠 영향.</div>
+<div class="a">A4. (Cabanis) <b>분기 중 흐름은 나아졌으나 더 속도를 내야 함.</b> 세금과 선거는 거시 전망이라 말하지 않았고, 여름 중국 뉴스가 소비 심리를 눌렀다고 설명함. 통제할 수 있는 자체 개선에 집중한다고 답함.</div></div>
+<div class="qa"><div class="q">Q5. (Charles-Louis Scotti · Kepler Cheuvreux) 물류 일회성 1%p가 Louis Vuitton 수치인지 부문 전체 수치인지 확인하는 질문.</div>
+<div class="a">A5. (Cabanis) <b>Louis Vuitton 유기 성장률 기준 1%p를 조금 넘음.</b> 부문 전체 수치가 아님.</div></div>
+<div class="qa"><div class="q">Q6. (Charles-Louis Scotti · Kepler Cheuvreux) 주얼리 가격 기여가 10% 안팎인지, 10월에 가격을 또 올리는지.</div>
+<div class="a">A6. (Cabanis) <b>가격 인상 효과는 앞으로 줄 전망.</b> 금값 상승에 따른 인상이었고 금값이 안정되고 있다고 답함. 4분기는 Bvlgari 비교 기준이 더 높음. 가격 기여 비중과 10월 인상 계획은 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q7. (Antoine Belge · BNP Paribas) 패션·가죽제품 둔화 6%p를 중국 탓으로 보면 중국 감소폭이 20% 가까운지 묻는 질문.</div>
+<div class="a">A7. (Cabanis) <b>중국 고객 수요는 두 자릿수 중반 감소.</b> 미국 고객은 한 자릿수 중반 증가, 유럽은 소폭 증가, 일본·중동은 한 자릿수 중반 감소임. 아시아 -5%는 실제 약 -4.5%. 미국도 조금 둔화했고 물류 일회성은 미국에서 가장 컸다고 답함.</div></div>
+<div class="qa"><div class="q">Q8. (Antoine Belge · BNP Paribas) Molini 논란의 영향이 사라지는지, 전년 3분기 상하이 The Louis가 기준을 높였는지.</div>
+<div class="a">A8. (Cabanis) <b>Molini는 분기 초에 부정적이었을 것으로 봄.</b> 정확한 크기는 재기 어렵다고 함. The Louis는 1년 뒤에도 예약이 꽉 차 비교 기준 부담보다 이미지 효과가 크다고 답함.</div></div>
+<div class="qa"><div class="q">Q9. (Antoine Belge · BNP Paribas) Dior가 부문 평균보다 5%p 이상 높은지, 기대에 못 미치는지.</div>
+<div class="a">A9. (Cabanis) <b>실망스럽지 않음.</b> Dior는 누계 플러스, 미국 고객 기준 누계 두 자릿수, 3분기는 보합임. 여성 기성복 호응이 Jonathan Anderson 수요를 가장 분명히 보여 주고 가방은 시간이 더 걸린다고 답함.</div></div>
+<div class="qa"><div class="q">Q10. (Erwan Rambourg · Goldman Sachs) Molini 이후 Vuitton이 중국 투자를 줄였다가 다시 늘릴 수 있는 위치인지.</div>
+<div class="a">A10. (Cabanis) <b>중국 투자를 멈추지 않았음.</b> Molini보다 지금의 거시 압박에 집중하며 자체 개선을 더 날카롭게 하되 너무 전술적이지 않게 하겠다고 답함.</div></div>
+<div class="qa"><div class="q">Q11. (Erwan Rambourg · Goldman Sachs) 3분기에 못 한 물류 출하를 4분기에 만회하는지.</div>
+<div class="a">A11. (Cabanis) <b>만회 여부는 알 수 없음.</b> 그렇게 되기를 바라며 몇 주 뒤 확인하겠다고 답함. 3분기에만 있던 요인으로 지금은 해소됐다고 함.</div></div>
+<div class="qa"><div class="q">Q12. (Erwan Rambourg · Goldman Sachs) Dior에서 Jonathan Anderson 제품 비중이 어떻게 커질지.</div>
+<div class="a">A12. (Cabanis) <b>여성 기성복 수요가 크고 남성은 더 해야 함.</b> 가방은 기존 아이콘을 손보면서 새 아이콘을 준비 중이며, 시즌마다 비중이 늘며 지속 가능한 탄력을 만드는 것이 목표라고 답함. 비중 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q13. (Erwan Rambourg · Goldman Sachs) Celine, Fendi, Givenchy 등의 창작 쇄신 시점 질문.</div>
+<div class="a">A13. (Cabanis) <b>이 질문에서는 직접 답하지 않음.</b> 브랜드별 설명은 Chauvet 질문 답변에서 이어짐.</div></div>
+<div class="qa"><div class="q">Q14. (Erwan Rambourg · Goldman Sachs) Sephora의 동일 매장 성장과 매장 확장 비교(미국, 유럽) 질문.</div>
+<div class="a">A14. (Cabanis) <b>시장과 카테고리 전반에서 고르게 좋음.</b> 동일 매장 성장은 보고 성장의 약 절반이라고 답함. 미국·유럽 분리 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q15. (Thomas Chauvet · Citi) 중국권과 기타 아시아의 구분, 중국 고객의 해외·중국 내 소비 구분 질문.</div>
+<div class="a">A15. (Cabanis) <b>중국 고객 수요는 두 자릿수 중반 감소.</b> 일본 고객은 한 자릿수 중반 감소, 나머지 중화권은 전분기와 비슷함. 중국 고객의 해외 소비는 한 자릿수 중반 감소, 중국 내 소비는 두 자릿수 감소이며 분기 말에는 조금 나아졌다고 답함.</div></div>
+<div class="qa"><div class="q">Q16. (Thomas Chauvet · Citi) Dior에 비해 Celine, Loewe, Fendi가 부진한 이유와 2027년 성장 복귀 지원 계획.</div>
+<div class="a">A16. (Cabanis) <b>Celine은 성장 동력이 될 만한 수준으로 올라오는 중.</b> 소프트 백이 호응을 얻고 신발이 두 자릿수이며 미국 탄력이 좋음. Fendi는 디자이너 교체가 가장 늦어 한두 시즌이 더 필요하고 Loewe는 일부에서 탄력이 보인다고 답함.</div></div>
+<div class="qa"><div class="q">Q17. (Thomas Chauvet · Citi) 패션·가죽제품 마진을 하반기에도 지킬 수 있는지.</div>
+<div class="a">A17. (Cabanis) <b>단기 비용 절감에는 한계가 있음.</b> 지속 가능한 효율은 시간이 더 걸려 단기 매출 압박을 전부 상쇄할 수 있을지는 확신하지 않는다고 답함. 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q18. (Luca Solca · Bernstein) Louis Vuitton이 어려운 시장과 중산층 수요에 맞는 제품과 믹스를 갖췄는지.</div>
+<div class="a">A18. (Cabanis) <b>거시 악화는 급격했고 아래에서 위로의 대응은 점진적이지만 효과가 있음.</b> 신선한 디자인, 기능과 소재, 지역·연령·소득별 고객군 관리가 필요하다고 답함.</div></div>
+<div class="qa"><div class="q">Q19. (Luca Solca · Bernstein) Dior처럼 큰 창작 쇄신 대신 Vuitton은 점진적으로 가는 것이 맞는지.</div>
+<div class="a">A19. (Cabanis) <b>점진적 접근이 맞다고 봄.</b> 가격 인하 같은 급진적 수단은 브랜드 가치를 해쳐 권하지 않고, 갈망 가치와 체감 가치의 균형점을 지켜야 하며 지름길은 많지 않다고 답함.</div></div>
+<div class="qa"><div class="q">Q20. (Edouard Aubin · Morgan Stanley) 3분기 나머지 브랜드(Givenchy, Fendi, Celine 등)가 한 자릿수 후반 감소인지, Dior가 9개월 성장인지.</div>
+<div class="a">A20. (Cabanis) <b>Dior는 누계 플러스, 3분기는 보합.</b> 보합과 약보합은 다른 말이라고 정정함. Loro Piana는 매우 강하고 Rimowa도 앞서며 Celine은 나아지고 있다고 답함. 나머지 브랜드별 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q21. (Edouard Aubin · Morgan Stanley) 패션·가죽제품이 12~18개월 점유율을 잃은 것으로 보이는데 이전에 없던 일 아닌지.</div>
+<div class="a">A21. (Cabanis) <b>어려운 분기가 있었으나 오래가지 않았음.</b> 이번에도 중국 소비 변화가 회복을 늦출 뿐 구조적 문제는 없고 시간이 더 걸릴 뿐이라고 답함.</div></div>
+<div class="qa"><div class="q">Q22. (Edouard Aubin · Morgan Stanley) 4분기 시계·주얼리가 비교 기준과 가격 효과 감소를 감안하면 보합 근처인지.</div>
+<div class="a">A22. (Cabanis) <b>성장은 이어질 것으로 기대함.</b> Bvlgari의 기준이 3분기보다 높아 영향이 있을 수 있다고 답함. 4분기 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q23. (Viktoria Petrova · Barclays) 4분기 초 흐름에서 나아지거나 나빠지는 지역·국적과 10월 말 중국 세금 관련 관찰.</div>
+<div class="a">A23. (Cabanis) <b>9월과 분기 말은 분기 평균보다 좋았고 중국권에서 더 좋았음.</b> 시장 환경은 예측하기 어렵고 나빠지면 자체 실행을 더 날카롭게 하겠다고 답함.</div></div>
+<div class="qa"><div class="q">Q24. (Viktoria Petrova · Barclays) 시계·주얼리가 11%에서 6%로 둔화한 것이 가격 때문인지 미국 비교 기준 때문인지, Tiffany는 가속인지 감속인지.</div>
+<div class="a">A24. (Cabanis) <b>미국 비교 기준이 포함되고 구조적 둔화는 아님.</b> Tiffany의 3분기 기준이 높았고 아이콘 라인은 계속 좋음. 기존 일부 사업과 은 제품은 부진하나 계획대로 가고 있다고 답함. Tiffany 분기별 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q25. (Jean Danjou · Oddo BHF) 유럽 현지 수요가 패션·가죽제품에서 소폭 증가인데 그룹 성장이 4%p 가속한 것은 다른 부문 덕분인지.</div>
+<div class="a">A25. (Cabanis) <b>그렇다고 답함.</b> 유럽 현지 수요는 완만한 증가이고 Sephora, 샴페인 중심의 와인·주류, 시계·주얼리도 좋아 부문 전반에서 폭넓은 성과였음.</div></div>
+<div class="qa"><div class="q">Q26. (Jean Danjou · Oddo BHF) 최근 유로 강세로 2027년 환율이 매출과 마진에 크게 플러스인지.</div>
+<div class="a">A26. (Cabanis) <b>매출은 3분기부터 플러스, 마진 반영은 시차가 있음.</b> 하반기는 마진에 마이너스가 남고 내년에는 부담이 줄 것이라고 답함. 와인·주류는 재고 시차로 늦게 반영됨. 2027년 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q27. (Zuzanna Pusz · UBS) 패션·가죽제품의 광고·판촉 비용 비중과 지금 수준이 적절한지, 늘려야 하는지.</div>
+<div class="a">A27. (Cabanis) <b>비중은 연도별로 크게 바뀌지 않고 안정적임.</b> 창작 책임자가 바뀐 브랜드는 그만큼 투자하며, 브랜드 매력과 장기 탄력을 해칠 항목은 단기 마진을 위해 줄이지 않는다고 답함. 비중 수치는 제시하지 않음.</div></div>
+<div class="qa"><div class="q">Q28. (Zuzanna Pusz · UBS) 중국 Louis Vuitton 매장 폐점 보도와 소매망 정비 상황 질문.</div>
+<div class="a">A28. (Cabanis) <b>지난 12개월 동안 매장 면적은 변하지 않았음.</b> 보도 일주일 뒤 충칭에 새 매장을 열었고, 임대 만료 때 위치를 다시 보며 소매망을 실용적으로 관리한다고 답함.</div></div>
+
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>중국 고객 수요</b> — 「중국 고객 수요는 두 자릿수 중반 감소, 미국 고객은 한 자릿수 중반 증가했습니다」(Cabanis)</li>
+<li><b>면세·여행소매 정리</b> — DFS 자산 매각으로 선택적 유통의 3분기 범위 변동이 -7%임(Ozun)</li>
+<li><b>화장품 유통</b> — 「Sephora는 모든 지역에서 성장했고, 동일 매장 성장은 보고 성장의 절반입니다」(Cabanis)</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">⚠ 이 통화에 한국과 한국 기업은 한 번도 나오지 않았음. 아래 연결은 사업 영역을 근거로 한 추정이며, 관계·출처를 못 대는 종목은 거론하지 않음</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>명품·럭셔리 소비</b>: 혼재. 중국 고객 수요는 두 자릿수 중반 감소, 미국 고객은 한 자릿수 중반 증가. 한국 고객 수치는 확인 불가.</li>
+<li><b>면세·여행소매</b>: 부담. 중국 고객 소비가 꺾였고 LVMH는 DFS 자산을 계속 매각 중.</li>
+<li><b>화장품·뷰티 유통</b>: 중립. Sephora가 전 지역에서 성장했으나 한국 브랜드 언급은 없음.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목/카테고리</th><th>구분</th><th class="rel">연결 관계 (납품·고객·경쟁·기술)</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td><b>호텔신라</b></td><td><span class="badge b-amber">부담</span></td><td class="rel">국내 면세 사업자로 중국 고객 소비 둔화와 면세 구조 조정이 같은 방향. LVMH가 DFS 자산을 매각 중이라는 점은 면세 업계 재편 신호이나, 한국 면세점과의 직접 연결은 확인 불가. <span class="badge b-amber">업종 추정</span></td><td><a href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm=호텔신라">DART 사업보고서</a></td></tr>
+<tr><td><b>신세계 · 현대백화점 · 롯데쇼핑</b></td><td><span class="badge b-gray">중립</span></td><td class="rel">국내 명품 판매 채널. 미국·유럽·일본 고객 호조와 아시아 약세가 엇갈리나 한국 고객 수치는 나오지 않아 방향은 확인 불가. <span class="badge b-amber">업종 추정</span></td><td><a href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm=신세계">DART 사업보고서</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 거론 제외</span> 화장품·소비재 국내사는 이 통화에서 연결 근거를 찾지 못해 뺐음.</div>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>카테고리</th><th>전이 엔진</th><th>강도</th><th class="rel">밸류체인 위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>면세·여행소매</td><td>A. 전방 가동</td><td>●●</td><td class="rel">중국 고객 수요 감소와 DFS 자산 매각이 근거이며 국내 면세점과의 직접 연결은 추정임.</td></tr>
+<tr><td>국내 명품 유통</td><td>C. 특정 제품 사이클 증폭</td><td>●</td><td class="rel">고가 라인 P9과 주얼리 호조가 근거이나 한국 수치는 확인 불가라 약하게 봄.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note"><b>다음 분기 체크포인트</b>: ①중국 고객 수요의 4분기 흐름 ②Vuitton 물류 차질 이후 매출 만회 여부 ③2027년 환율 부담의 마진 반영 시점</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">이 회사는 매출·이익 수치 가이던스를 내지 않음 · 출처는 모두 컨콜 · 컨센서스 대비는 미제공</p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">EUR M</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H1</text><rect x="122.19999999999999" y="94.84893333333332" width="42" height="161.15106666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="89.84893333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">41,677</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24.H2</text><rect x="280.6" y="89.71013333333335" width="42" height="166.28986666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="84.71013333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,006</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H1</text><rect x="439" y="102.06800000000001" width="42" height="153.932" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="97.06800000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">39,810</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.H2</text><rect x="597.4000000000001" y="97.47826666666666" width="42" height="158.52173333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="92.47826666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">40,997</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.H1</text><rect x="755.8000000000001" y="106.57653333333334" width="42" height="149.42346666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="101.57653333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">38,644</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="182.66666666666669" font-size="11" fill="#fbbf24">10%</text><text x="864" y="105.33333333333334" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="143.2,58.02666666666664 301.6,95.92000000000002 460,81.22666666666666 618.4000000000001,92.05333333333334 776.8000000000001,82" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="58.02666666666664" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="95.92000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="81.22666666666666" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="92.05333333333334" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="82" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 반기 매출, 선은 영업이익률(우축) · 최근 5개 반기</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>값</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>환율 (마진)</td><td class="dn"><b>하반기 약 70bp 부담</b></td><td class="rel">상반기와 비슷 · 내년에는 부담이 줄 전망</td></tr>
+<tr class="hl"><td>환율 (매출)</td><td class="up"><b>3분기 플러스 전환</b></td><td class="rel">5분기 연속 마이너스 뒤 처음</td></tr>
+<tr><td>와인·주류 마진</td><td>환율 반영 지연</td><td class="rel">재고 시차 때문에 플러스가 마진에 늦게 반영</td></tr>
+<tr><td>시계·주얼리 4분기</td><td>성장 지속 기대</td><td class="rel">Bvlgari 비교 기준이 3분기보다 높음 · 금값 안정으로 가격 효과 감소</td></tr>
+<tr><td>분기 말 흐름</td><td>9월이 분기 평균보다 나음</td><td class="rel">중국권에서 더 좋음 · 4분기 전망은 말하지 않음</td></tr>
+<tr><td>자사주 매입</td><td>9개월 EUR 23억</td><td class="rel">계속 진행 중</td></tr>
+<tr><td>하반기 매출·이익</td><td>수치 미제시</td><td class="rel">단기 비용 절감으로 매출 압박을 전부 상쇄할 수 있을지는 확신하지 않음</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge"><b>💡 핵심 판단</b><ul>
+<li>3분기는 중국 고객 수요 급락을 유럽·미국·일본이 메워 성장은 유지했으나 패션·가죽제품은 회복이 늦어짐</li>
+<li>하반기 마진은 환율 부담 약 70bp가 남고 비용 절감만으로는 부족해 개선 요인이 뚜렷하지 않음</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-10-12(현지) 전문(원문/MC_716218-q3-2026.txt). Cécile Cabanis, Rodolphe Ozun. 애널리스트 10명, 질의응답 28문항 전부 수록. 보도자료와 발표 슬라이드는 확보하지 못함</li>
+<li><b>발표일 정정</b>: 캘린더의 추정 발표일은 2026-10-26이었으나 실제 콜은 2026-10-12(슬러그 716218-q3-2026)였음. 전문 첫 문단이 2026년 9개월 실적을 다루는 것으로 이번 분기임을 확인함</li>
+<li><b>연간·반기 재무</b>: stockanalysis 집계(2차 자료), 12월 결산 · EUR. 마진·증감률은 직접 계산. 분기 표가 반기(H1·H2) 단위인 것은 회사가 손익을 반기로만 공시하기 때문</li>
+<li><b>3분기 손익 미공시</b>: LVMH는 3분기에 매출과 유기 성장률만 발표함. 영업이익·순이익·EPS·마진은 「미공시」이며 추정하지 않음</li>
+<li><b>직접 계산값</b>: 3분기 매출 약 EUR 185억은 9개월 EUR 571억(회사 낭독 반올림)에서 상반기 EUR 386.4억(집계)을 뺀 값이라 오차가 있음. 그룹 3분기 유기 성장률은 수치를 말하지 않아 확인 불가</li>
+<li><b>시계·주얼리 2분기 +11%</b>: 애널리스트 질문에서 나온 수치이며 회사가 정정하지 않았음. 회사가 직접 낭독한 값은 아님</li>
+<li><b>한국 밸류체인</b>: 국내 종목 사업 내용은 DART 사업보고서 기준. LVMH는 한국 고객·협력사를 언급하지 않음</li>
+<li><b>제약</b>: 컨센서스는 확인하지 못함(미제공). 전분기·전년 3분기 매출 비교값 확인 불가</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">발표와 질의응답을 발언 순서대로 <b>빠짐없이 요약</b>함. 말 그대로의 표현은 접어 둔 영문 원문에 있음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 요약 (한국어 · 발언 순서대로 빠짐없이)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>진행자 Rodolphe Ozun(재무 커뮤니케이션 책임자): 인사와 면책 안내를 낭독함. 이번 통화는 2026년 9개월 실적을 다루며 CFO Cécile Cabanis가 3분기 요점을 먼저 설명하고 자신이 사업 부문별 실적을 설명한 뒤 CFO가 마무리하고 질문을 받는다고 안내함.</p>
+<p>Cécile Cabanis(CFO): 9개월 동안 그룹은 좋은 방어력을 보였고 3분기에도 유기 성장이 플러스였음. 환율 효과는 5분기 연속 마이너스를 끝내고 3분기에 플러스로 돌아섰음. 중국 소비자의 거시 환경이 나빠져 아시아가 3분기에 한 자릿수 중반 감소했고, 이 지역 비중이 가장 큰 패션·가죽제품이 가장 크게 영향을 받았음. 와인·주류, 시계·주얼리, 선택적 유통은 한 자릿수 중후반 성장했고 향수·화장품은 그룹 평균 수준이었음. 유럽, 미국, 일본은 3분기에 한 자릿수 중반 성장해 아시아 감소를 넘어섰음.</p>
+<p>Cécile Cabanis(CFO): 9개월 매출은 571억 유로로 유기 +2%, 보고 기준 -2%임. 환율 -3%, 범위 변동 -1%가 들어 있고, 범위 변동은 DFS 추가 자산 매각과 9월 1일 마무리된 Marc Jacobs 매각 때문임. 지역 구성은 전년과 같아 미국 25%, 아시아 27%, 유럽 26%임. 올해 누계로는 모든 지역이 플러스지만 분기별 흐름은 빠르게 바뀌었음. 3분기 아시아는 중국 소비 심리 급락과 재량 지출 감소로 줄었고, 유럽은 모든 부문이 좋아져 크게 가속했음. 미국은 +5%, 일본은 +6%로 누계 평균을 조금 웃돌았고, 일본은 비교 기준이 들쭉날쭉했음.</p>
+<p>Rodolphe Ozun: 와인·주류의 9개월 매출은 40억 유로로 유기 +5%, 보고 +3%(환율 -2%)임. 샴페인·와인은 22억 유로(유기 +6%), 코냑·증류주는 18억 유로(유기 +4%)임. 상반기 흐름이 이어지며 소폭 가속해 3분기 유기 성장은 +6%였음. 주요 샴페인 브랜드가 모두 성장에 기여했고 유럽·일본·여행소매 수요가 탄탄했으며, Dom Pérignon과 Krug가 계속 앞서 믹스에 도움이 됐음. 누계로 샴페인은 물량과 가격이 모두 한 자릿수 초중반 늘었음. 유럽의 여름 성수기로 일반 와인 물량이 늘었고, Chandon은 미국 수요와 새 Garden Spritz 제품이 좋았음. Hennessy는 중국, 여행소매, 유럽을 중심으로 3분기에도 나아졌고 VSOP가 좋았으며, 미국에서 Hennessy Ready to Serve를 새로 냈음. Belvedere와 Glenmorangie도 성장함.</p>
+<p>Rodolphe Ozun: 패션·가죽제품의 9개월 매출은 264억 유로로 유기 -2%, 보고 -4%(환율 -2%)임. 3분기는 아시아 소비가 나빠졌고 미국 수요는 계속 늘었으며 유럽과 일본은 상반기보다 나아졌음. Louis Vuitton은 Monogram 강점을 살려 Speedy와 고가 라인 P9(대기 명단이 있음), 최근 출시한 Squire와 Multipass가 좋았고, 기성복과 Back to School 행사도 호응이 컸음. 중국 창춘에 새 매장을 열었고 최근 재개장한 플래그십도 성과가 좋음. Christian Dior는 9개월 유기 성장이 플러스이며 Jonathan Anderson의 컬렉션, 특히 여성 가방과 기성복이 이끌었고 Lady Dior와 Toujours 가방이 호응을 얻음. 9월 중순 Milan의 House of Dior를 새로 열었음. Loewe, Loro Piana, Rimowa는 평균 이상의 성장을 이어갔고 Celine, Fendi, Givenchy의 창작 쇄신도 성과가 나오기 시작함.</p>
+<p>Rodolphe Ozun: 향수·화장품의 9개월 매출은 59억 유로로 유기 보합, 보고 -2%(환율 -2%)임. Parfums Christian Dior와 Guerlain이 앞섰고 향수가 올해 성장의 중심이며 Parfums Loewe와 Maison Francis Kurkdjian도 좋았음. 아시아와 일본은 흐름이 좋고 중동은 버텼음. 제조·공급망·구매 협력을 키우려고 최고운영책임자(COO)를 새로 임명했음.</p>
+<p>Rodolphe Ozun: 시계·주얼리의 9개월 매출은 77억 유로로 유기 +8%, 보고 +4%(환율 -4%)임. 주얼리가 모든 지역에서 좋았음. Tiffany는 HardWear와 Knot이 크게 앞섰고 Sixteen Stone과 Bird on a Rock도 호응을 얻었으며, 매장 개보수는 40%까지 끝났고 개보수한 매장이 뚜렷하게 앞섬. 하이주얼리 Hidden Garden 컬렉션도 좋았음. Bvlgari는 Serpenti, Diva, B.zero1과 시계(Serpenti, Octo)가 좋았고 미국에서 첫 설치 작품을 선보였음. Hublot은 Jeff Koons를 협업 작가이자 글로벌 앰배서더로 맞았음.</p>
+<p>Rodolphe Ozun: 선택적 유통의 9개월 매출은 125억 유로로 유기 +6%, 보고 -1%임. 환율 -3%와 DFS 매각에 따른 범위 변동 -4%가 들어 있음. Sephora는 모든 지역에서 성장했고 최대 시장인 미국과 유럽이 좋았음. 유럽에 Rhode를 출시했고 미국에서 TikTok 판매를, 영국에서 Marks & Spencer와 제휴를 발표했음. Le Bon Marché도 성장했음. DFS Abu Dhabi를 Falic Group에 파는 등 DFS 자산 매각이 이어져 3분기 이 부문의 범위 변동은 -7%였음.</p>
+<p>Cécile Cabanis(CFO): 3분기는 중국 소비 환경이 분기 초부터 나빠졌고 중동 상황도 여전히 부담임. 상황이 가라앉기를 바라지만 그동안은 자체 개선 노력이 우선임. Louis Vuitton은 가격 피라미드 전반에서 최근 출시품이 힘을 얻고 있고, Dior는 지역 전반에서 앞서며 미국 고객 기준 누계 두 자릿수 성장임. Celine은 미국에서 빠르게 좋아지고 있음. 자체 개선을 앞으로 더 빠르게 이어가고 Loro Piana와 Rimowa의 탄탄한 흐름을 살릴 계획임. 시계·주얼리와 Sephora는 매우 탄탄한 성장을 이어갔고 와인·주류는 3분기 연속 한 자릿수 중반 성장임. 자사주 매입은 9개월 누계 23억 유로임. 곧 열리는 Journées Particulières에 초대함.</p>
+<p>질의응답</p>
+<p>Q(Chiara Battistini · JP Morgan): 패션·가죽제품을 브랜드별로, 특히 큰 두 브랜드 중심으로 설명해 달라는 질문과 Louis Vuitton의 제품 파이프라인과 혁신 계획. 시계·주얼리 3분기 둔화의 요인을 지역과 브랜드별로. 3분기 마진이 마이너스인데 4분기에도 매출이 줄면 하반기 마진은 어떻게 보아야 하는지.
+A(Cabanis): 둔화는 중국 수요 부진에서 왔고 폭넓게 퍼짐. Dior, Loro Piana, Rimowa가 앞섰고 Louis Vuitton은 평균보다 조금 아래였음. 한 운송 업체의 일회성 물류 차질로 Louis Vuitton 성장률이 1%p를 조금 넘게 깎였으며 지금은 해소됨. 파이프라인은 공개하지 않으나 Alma와 Speedy 같은 상시 상품이 탄탄하고 Multipass, Squire, Monogram Emblème, Silktech 소재가 호응을 얻었음. 고가 쪽은 P9과 주얼리, 저가 쪽은 향수가 받쳐 줌. 시계·주얼리는 중국 수요 둔화가 첫째 요인이고 미국도 2분기보다 조금 둔화했으며 Tiffany의 비교 기준이 높았음. Bvlgari는 폭넓게 좋음. 마진은 하반기에도 환율이 상반기처럼 약 70bp 부담이고, 비용 절감은 이어가나 단기 비용 절감이 매출을 늘리지는 못함. 단기 매출 압박을 비용으로 아마 전부 상쇄할 수 있다고 답했으나(Chauvet 질문 답변에서는 확신하지 않는다고 함) 수치는 제시하지 않음.</p>
+<p>Q(Charles-Louis Scotti · Kepler Cheuvreux): 패션·가죽제품의 분기 말 흐름은 어땠는지. 추석과 국경절 연휴에는 중국 소비가 나빠진 상태였는지. 10월 22일 중국 해외 신탁 세금 납부 시한이나 미국 중간선거가 4분기 수요에 영향을 주는지. 물류 일회성이 Louis Vuitton만의 수치인지 부문 전체인지. 주얼리 가격 기여가 10% 안팎인지, 10월에 가격을 또 올리는지.
+A(Cabanis): 일회성 영향은 Louis Vuitton 유기 성장률 기준 1%p를 조금 넘음. 분기 중 흐름은 나아졌고 브랜드 노력이 효과를 내고 있으나 더 속도를 내야 함. 세금과 선거 영향은 거시 전망이라 말하지 않음. 여름 중국 뉴스가 소비 심리를 눌렀고 회사가 통제할 수 있는 자체 개선에 집중한다고 답함. 주얼리 가격 효과는 금값 상승에 따른 것이었고 금값이 안정되면 가격 인상 효과는 앞으로 줄 것으로 봄. 4분기는 Bvlgari의 전년 기준이 더 높음. 가격 기여 비중 수치는 제시하지 않음.</p>
+<p>Q(Antoine Belge · BNP Paribas): 패션·가죽제품 둔화 6%p를 모두 중국 탓으로 보면 중국이 20% 가까이 줄었다는 뜻인지, 미국 등 다른 곳도 둔화했는지. Molini 논란의 영향이 서서히 사라지는지, 전년 3분기 자체 개선(상하이 The Louis)이 기준을 높였는지. Dior가 플러스라면 부문 평균보다 5%p 이상 높은지, 새 디자이너 제품이 나왔는데 기대에 못 미치는지.
+A(Cabanis): 고객 국적별로 중국 수요가 두 자릿수 중반 감소, 미국 고객은 한 자릿수 중반 증가, 유럽은 소폭 증가, 일본과 중동은 한 자릿수 중반 감소임. 아시아 -5%는 실제로 약 -4.5%임. 미국도 조금 둔화에 기여했고 물류 일회성이 미국에서 가장 컸음. 2분기와 3분기 사이 다른 고객층은 변화가 크지 않았음. Molini는 정확한 크기를 재기 어렵지만 분기 초에는 부정적이었을 것으로 봄. The Louis는 1년 뒤에도 예약이 꽉 차 비교 기준 부담보다 이미지 효과가 큼. Dior는 누계로 플러스, 미국 고객 기준 누계 두 자릿수이며 3분기는 보합임. 실망스럽지 않다고 밝혔고 여성 기성복 호응이 Jonathan Anderson 디자인 수요를 가장 분명히 보여 줌. 가방은 상시 상품이라 시간이 더 걸리며 Toujours Hobo와 Cigale이 좋음.</p>
+<p>Q(Erwan Rambourg · Goldman Sachs): Molini 이후 Vuitton이 중국 투자를 줄였다가 다시 늘릴 수 있는 위치인지. 3분기에 못 한 물류 출하를 4분기에 만회하는지. Dior에서 Jonathan Anderson 제품 비중이 어떻게 커질지. Celine, Fendi, Givenchy 등의 창작 쇄신 시점. Sephora의 동일 매장 성장과 매장 확장 비교(미국, 유럽).
+A(Cabanis): 중국 투자를 멈추지 않았다고 답함. Molini보다 지금의 거시 압박에 집중하며 자체 개선을 더 날카롭게 해야 하고 너무 전술적이지 않게 해야 한다고 함. 물류 일회성은 매출을 만회할지 알 수 없고 몇 주 뒤에 보겠다고 답함. Dior는 여성 기성복 수요가 크고 남성은 더 해야 하며 가방은 아이콘을 손보면서 새 아이콘을 준비 중임. 지속 가능한 탄력을 만드는 것이 목표라고 함. Celine, Fendi 등의 시점은 이 질문에서는 답하지 않았고 Chauvet 질문 답변에서 다룸. Sephora는 시장과 카테고리 전반에서 고르게 좋고, 동일 매장 성장은 보고 성장의 약 절반임. 미국·유럽 분리 수치는 제시하지 않음.</p>
+<p>Q(Thomas Chauvet · Citi): 중국권 대 기타 아시아 시장 비중과 중국 고객의 온라인·오프라인 구분. Dior 대비 Celine, Loewe, Fendi가 부진한 이유와 2027년 성장 복귀를 위한 지원 계획. 패션·가죽제품 마진을 하반기에도 지킬 수 있는지.
+A(Cabanis): 중국 고객 수요는 두 자릿수 중반 감소, 일본 고객은 한 자릿수 중반 감소, 나머지 중화권은 전분기와 크게 다르지 않음. 중국 고객의 해외 소비는 한 자릿수 중반 감소, 중국 내 소비는 두 자릿수 감소로 평균보다 조금 더 나쁨. 분기 말에는 순차로 조금 나아졌음. Celine은 소프트 백이 호응을 얻고 신발이 두 자릿수 성장이며 미국 탄력이 좋아 성장 동력이 될 만한 수준이라고 함. Fendi는 Maria Grazia가 가장 늦게 바뀌어 한두 시즌이 필요하고 Baguette 개선판이 좋음. Loewe는 일부에서 탄력이 보임. 마진은 단기 비용 절감에 한계가 있고 지속 가능한 효율은 시간이 더 걸려 단기 매출 압박을 전부 상쇄할 수 있을지는 확신하지 않는다고 답함.</p>
+<p>Q(Luca Solca · Bernstein): Louis Vuitton이 중국 등 어려운 시장과 중산층 수요에 맞는 제품과 믹스를 갖췄다고 보는지. Dior처럼 대규모 창작 쇄신을 하는 대신 Vuitton은 점진적으로 가는 것이 맞는지.
+A(Cabanis): 거시 환경은 급격히 나빠졌고 아래에서 위로 올라가는 대응은 점진적이지만 효과가 있음. Vuitton은 오랫동안 가장 탄탄한 브랜드였고 고급화와 신규 고객 확보의 균형을 지키는 것이 맞는 전략이라고 봄. 갈망 가치와 체감 가치의 균형점을 지켜야 하고, 신선한 디자인, 기능과 소재, 지역·연령·소득별 고객군 관리가 필요함. 가격 인하 같은 급진적 수단은 브랜드 가치를 해쳐 권하지 않으며 지름길은 많지 않다고 답함.</p>
+<p>Q(Edouard Aubin · Morgan Stanley): 3분기 Dior가 보합, Loro Piana와 Rimowa가 플러스, Vuitton이 평균 아래라면 나머지 브랜드(Givenchy, Fendi, Celine 등)는 한 자릿수 후반 감소인지. Dior가 9개월 환율 불변 기준으로 성장인지. 패션·가죽제품이 12~18개월 동안 점유율을 잃은 것으로 보이는데 이전에 없던 일 아닌지. 시계·주얼리의 4분기가 비교 기준과 가격 효과 감소를 감안하면 보합 근처인지.
+A(Cabanis): Dior는 누계 플러스이고 3분기는 보합이며 보합과 약보합은 다른 말이라고 정정함. Loro Piana는 매우 강하고 Rimowa도 앞서며 Celine은 나아지고 있음. 패션·가죽제품이 어려운 분기를 겪은 적이 있으나 오래가지 않았고 이번에도 중국 소비 변화가 회복을 늦출 뿐 구조적 문제는 없다고 답함. 시계·주얼리 4분기는 Bvlgari의 기준이 3분기보다 높아 영향이 있을 수 있으나 성장은 이어질 것으로 기대함. 4분기 수치 가이던스는 제시하지 않음.</p>
+<p>Q(Viktoria Petrova · Barclays): 4분기 초 흐름에서 나아지거나 나빠지는 지역·국적이 있는지, 10월 말 중국 해외 세금 시행 관련 관찰. 시계·주얼리가 전분기 11%에서 6%로 둔화한 것이 가격 때문인지 미국 비교 기준 때문인지, Tiffany는 가속인지 감속인지.
+A(Cabanis): 분기 말과 9월 흐름은 분기 평균보다 좋았고 중국권에서 더 좋았음. 시장 환경을 예측하기 어렵고 나빠지면 자체 실행을 더 날카롭게 하겠다고 답함. 시계·주얼리 둔화에는 미국 비교 기준이 포함되고 Tiffany의 3분기 기준이 높았음. 구조적 둔화는 아니며 아이콘 라인은 계속 좋고 Sixteen Stone과 Vertu Constellation도 탄력이 붙었음. 기존 일부 사업과 은 제품은 부진함. 계획대로 가고 있어 특별한 걱정은 없다고 함. Tiffany의 분기별 가속·감속 수치는 제시하지 않음.</p>
+<p>Q(Jean Danjou · Oddo BHF): 유럽 현지 수요가 패션·가죽제품에서 소폭 증가였는데 그룹 성장이 4%p 가속한 것은 다른 부문이 가속해서인지. 최근 유로 강세를 반영하면 2027년 환율이 매출과 마진에 크게 플러스인지.
+A(Cabanis): 유럽 현지 수요는 완만한 증가이고 Sephora, 샴페인 중심의 와인·주류, 시계·주얼리도 좋아 부문 전반에서 폭넓은 성과였음. 환율은 3분기부터 매출에 플러스로 돌아섰지만 마진 반영 시점은 다르며 하반기에는 마진에 마이너스가 남음. 내년에는 부담이 줄 것이나 와인·주류는 재고 시차 때문에 플러스가 마진에 늦게 반영됨. 2027년 환율 수치는 제시하지 않음.</p>
+<p>Q(Zuzanna Pusz · UBS): 패션·가죽제품의 광고·판촉 비용 비중과 지금 수준이 적절한지, 자체 개선 노력을 알리려면 늘려야 하는지. 중국 Louis Vuitton 매장 폐점 보도와 소매망 정비 상황.
+A(Cabanis): 광고·판촉비 비중은 연도별로 크게 바뀌지 않고 안정적이며 평균으로 말하기는 의미가 적음. 창작 책임자가 바뀌는 브랜드는 그만큼 투자함. 브랜드 매력과 장기 탄력을 해칠 수 있는 항목은 단기 마진을 위해 줄이지 않는다고 답함. 중국 폐점 보도 일주일 뒤 충칭에 새 매장을 열었고 지난 12개월 동안 매장 면적은 변하지 않음. 임대 만료 때 위치를 다시 보는 식으로 소매망을 실용적으로 관리하고 있어 건강한 방식이라고 설명함. 광고비 수치는 제시하지 않음.</p>
+<p>마무리: Cécile Cabanis가 질문에 감사하고 곧 열리는 Journées Particulières에 참석해 달라고 안내함. Ozun이 인사로 통화를 끝냄.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Rodolphe Ozun: Ladies and gentlemen, good afternoon, and welcome to today&#x27;s conference call. I&#x27;m Rodolphe Ozun, Director of Financial Communications, and with me is Cécile Cabanis, our Chief Financial Officer. Cécile will start by taking you through the key highlights of the first nine months of 2026. I will then comment on performance by business group. After that, Cécile will conclude, and then we&#x27;ll be happy to take your questions. Before I begin, I refer you to the safe harbor statement included in our press release and on slide two of our presentation, which is available on the LVMH website, lvmh.com. Let&#x27;s now move on to today&#x27;s topic, our nine month figures, and passing over to Cécile.
+
+Cécile Cabanis: Thank you, Rodolphe. Good afternoon, and thank you all for joining today. I will start with slide three with a few comments on the third quarter. As you&#x27;ve seen in the press release, LVMH showed good resilience over the first nine months of the year and recorded, again, positive organic growth in the third quarter. Currency impact on revenue turned positive in Q3 after five consecutive negative quarters. The quarter was marked by a more macro-led challenging consumer backdrop among Chinese clientele, which resulted in a mid-single-digit decline in Asia for the quarter, with a more tangible impact on fashion and leather goods, the division most exposed to the region. As far as the other divisions are concerned, the strongest performance came from wine and spirits, watches and jewelry, and selective distribution, all up mid to high single digit, while perfume and cosmetics grew in line with the group average. At group level, Europe, the U.S., and Japan all grew mid-single digit in the third quarter, more than offsetting the decline in Asia. Moving to slide four, where you see the revenue bridge for the first nine months of 2026. Group revenue reached EUR 57.1 billion, up 2% organic, down 2% on a reported basis. The reported figure includes a - 3% currency impact and a - 1% perimeter impact from the disposal of additional DFS assets and the sale of Marc Jacobs closed on September 1st. As shown on chart five, the geographic revenue mix remained entirely stable versus the same period last year. So again, a very balanced geographical footprint, with U.S. representing 25%, Asia 27%, and Europe 26%. Moving to slide six, you can see that all regions are positive year-to-date but with fast-evolving quarterly patterns. In the third quarter, specifically, Asia was penalized by a sharp macro-led deterioration in Chinese consumer sentiment, with tangible impact on discretionary expenses, which explain the mid-single-digit decline that you see. Europe, on the other end, accelerated markedly, driven by improving trends across all division. Finally, the U.S. and Japan, up 5% and 6% respectively, were slightly above year-to-date average, with fairly consistent trends in the U.S., more uneven in Japan, but mostly due to very uneven comparison basis. Rodolphe will now take you through division performance in more detail. Rodolphe.
+
+Rodolphe Ozun: Thank you. Thank you, Cécile. As usual, we will start with wines and spirits. Slide nine shows the wines and spirits business group delivered EUR 4 billion in revenue for the first nine months of 2026. This represents a 5% increase on an organic basis and a 3% increase on a reported basis after taking into account a - 2% currency effect. Broken down, champagne and wines generated EUR 2.2 billion in revenue over the nine month period, up 6% organic and up 3% reported. Cognac and spirit recorded EUR 1.8 billion in revenue, up 4% organic and up 2% reported over the nine month period. On Slide 10, which details some of the key highlights of the business group, the positive trends seen over the course of the first half continued and even accelerated modestly, resulting in 6% organic growth in Q3 for wines and spirits as a whole. In the third quarter, our key champagne brands all contributed to growth, driven by solid demand in Europe, Japan and travel retail, and by the continued outperformance of Dom Pérignon and Krug, which resulted in a positive mix impact. Year-to-date, our champagne business also benefits from low single-digit volume growth and low single-digit price impact. Other wines enjoyed a strong summer season in Europe, supporting tangible volume growth in the third quarter. Chandon enjoyed strong U.S. demand and a good response to its new Garden Spritz collection. In cognac, Hennessy&#x27;s performance continued to improve in Q3, driven by China, travel retail, and Europe, as well as good momentum in the VSOP quality. In the U.S., we are pleased by the launch of the new Hennessy Ready to Serve. Still early days, of course, but it appeals to both existing and new customers and creates a positive halo effect on the brand. Lastly, in spirits, Belvedere and Glenmorangie continued to grow in the third quarter. Now turning to fashion and leather goods on slide 12. Revenue reached EUR 26.4 billion for the first nine months of the year. This represents a 2% decrease on an organic basis and a 4% decrease on a reported basis after taking into account a negative 2% currency impact. Now on slide 13, as per Cécile&#x27;s introduction, the quarter was marked by a more challenging consumer backdrop in Asia, whilst U.S. demand continued to grow and Europe and Japan improved compared to the first half of the year. On Louis Vuitton, specifically, the brand continued to capitalize on the strengths of the Monogram through iconic products such as the Speedy and its high-end incarnation, the P9, which continues to enjoy increasingly strong demand with waiting lists across markets, as well as more recent product launches such as the Squire and the Multipass. Also worth highlighting is the strong performance of ready-to-wear year-to-date and the rising success of animations such as the Back to School collection. Finally, the quarter saw the opening of a new store in Changchun in China, which is off to a good start. Recent flagship reopenings are also delivering strong results. Christian Dior delivered positive organic growth in the first nine months of the year, driven by the success of Jonathan Anderson&#x27;s collection, especially women bags and ready-to-wear. The Maison&#x27;s icon, the Lady Dior, is performing well, while the Toujours bag continues to gain excellent traction. A new House of Dior renovated by Peter Marino also opened in Milan mid-September. Finally, Loewe, Loro Piana, and Rimowa continue to enjoy above-average momentum. Elsewhere, the creative renewal of our brands is yielding encouraging results, exemplified by the success of the Soft Triomphe at Celine, the new Baguette at Fendi, women ready-to-wear collections at Givenchy, or the new Amazona 180 at Loewe, to give a few examples. Moving to perfumes and cosmetics on slide 15, revenue reached EUR 5.9 billion for the first nine months. This is flat on an organic basis and down 2% on a reported basis after taking into account a - 2% currency impact. Turning to slide 16, which lists some of the product innovation by our Maison. To summarize the quarter, I would say, once again, our historic Maison, notably Parfums Christian Dior and Guerlain, continued to outperform. Fragrances remained strong and the main driver of growth year-to-date, also including a good performance from Parfums Loewe and Maison Francis Kurkdjian. By region, Asia and Japan enjoyed good momentum and the Middle East remained resilient. The division also saw the appointment of a Chief Operating Officer to help drive stronger convergence between Maisons across manufacturing, supply chain, and purchasing functions. On watches and jewelry, I am on slide 18. Revenue rose to EUR 7.7 billion in the first nine months, up 8% on an organic basis and up 4% on a reported basis after taking into account a negative 4% currency impact. Turning to slide 19, jewelry recorded an excellent performance year-to-date, supported by growth across geographies, and our Maisons made good progress on strategic priorities. Tiffany&#x27;s iconic lines, for instance, HardWear and Knot, continued to outperform materially alongside Sixteen Stone and Bird on a Rock, which are resonating with a broad clientele. Tiffany also progressed in its store renovation plan with now 40% of stores renovated also outperforming significantly. In high jewelry, the Hidden Garden collection has been well-received and contributed to the continued growth of the high jewelry segment. Bvlgari enjoyed another quarter of strong momentum, thanks to the growing success of iconic lines Serpenti, Diva, and B.zero1, and good success in watches, notably Serpenti and Octo, which are adding further to its momentum. The Maison also unveiled its Ovos art installation on the New York High Line as a part of New York Fashion Week, it is Bvlgari&#x27;s first installation in the United States, which has consistently been a fast-growing market for the Maison over the past few years. Additionally, our watch Maison continued to showcase their expertise with several unique new launches, and Hublot notably welcomed artist Jeff Koons as collaborator and global brand ambassador. To discuss our last business group, Selective Retailing on slide 21. Revenue in the first nine months came to EUR 12.5 billion, a 6% increase on an organic basis and a 1% decline on a reported basis after taking into account a minus 3% currency impact and a minus 4% perimeter impact due to DFS disposals. Moving to slide 22, Sephora continues to excite worldwide with growth across all regions, notably its two largest markets, the U.S. and Europe, where Sephora continues to expand into new geographies and new countries. Its unique selling proposition of a fun shopping experience, exclusive brands, exciting stores, continues to resonate. For example, with the brand Rhode, which just launched with Sephora in Europe. Sephora more recently announced the launch of TikTok in the U.S. and Marks &amp; Spencer, a partnership in the U.K. to help expand its reach with customers and complement existing footprint. Le Bon Marché enjoyed another quarter of growth, supported by a rich array of artistic and cultural events, the latest bringing the best of Japan to Paris. Meanwhile, the group continued with the sale of DFS assets, including the latest announcement in August of the sale of DFS Abu Dhabi travel retail to Falic Group, all of which resulted in a 7% perimeter impact on the division in Q3.
+
+Cécile Cabanis: Thank you, Rodolphe. As a conclusion, maybe a few words. As presented, the third quarter brought a more challenging Chinese consumer backdrop with a feel-good factor deteriorating at the very beginning of the quarter, and this added to a Middle East situation that is still a headwind. We hope these situations will subside, but in the meantime, self-help is a priority for performance to improve. On that front, we are seeing progress across our brands. Louis Vuitton keeps gaining traction on recently launched product across its price pyramid. We can go back on that later. Dior is now outperforming across geographies, double digit with the American clientele year-to-date. Celine is improving fast and building real momentum in the U.S. Obviously, we will continue and accelerate self-help initiatives in the coming months while building on the strong momentum of Loro Piana and Rimowa. At the same time, it is worth noting that Watches &amp; Jewelry and Sephora kept delivering very solid growth. Wine and spirit posted mid-single-digit growth for a third straight quarter, proof that the team&#x27;s effort are paying off. While the environment got tougher, the group continues to grow in the third quarter, supported by its geographical balance and diverse portfolio. Finally, share buyback continued and amounts to EUR 2.3 billion for the first nine months of 2026. Thank you for your attention. We are now ready for your question.
+
+Operator: Thank you. This is the conference operator. Welcome. We will now begin the question-and-answer session. Anyone who wishes to ask a question may press star and one on their touchtone telephone. The first question is from Chiara Battistini, JP Morgan.
+
+Chiara Battistini: Good morning. Good evening. Thank you for taking my questions. The first question on the performance in fashion and leather goods. I was wondering if you could give some more color by brand, possibly, especially the two bigger ones. As you mentioned, Cécile, that we would go back to the product pipeline and the pyramid of LV. If you could give us any updates on the strategic actions you&#x27;re taking on the product and innovation for LV specifically. The second question on watches and jewelry and the slowdown that you also recorded there in Q3. I was wondering if also there, you could give us a bit more color in terms of the drivers of that slowdown, possibly by region and any brand in particular that you would call out driving that slowdown. The third question, if I may, on the margins implications as we are tracking on a negative number in Q3. If top line remains negative also in Q4, so for H2, how should we be thinking about the margins implications? I know it&#x27;s early and a sales call, but I&#x27;ll try my luck. Thank you.
+
+Cécile Cabanis: Thank you, Chiara. On the first question regarding the performance by brands in fashion and leather goods, the first thing to consider is that the slowdown came from subdued Chinese demand, so this is broad base. Obviously, as always, you have outperformance. In the Q3, it&#x27;s the case of Christian Dior. It&#x27;s the case of Loro Piana and Rimowa, for example. Louis Vuitton is not very far from the average, as usual. It&#x27;s a bit below this quarter. Louis Vuitton was also impacted by a one-off logistic and transportation disruption from one of our freight forwarder, which costed a bit more than a point of growth for the quarter. It was unfortunate it&#x27;s behind us, but it didn&#x27;t help for the performance on the quarter. So that would be for your questions regarding the different brands. Regarding pipeline and innovation for LV, I obviously won&#x27;t unveil all the products that are today in the pipe. What we can already say is that self-helps are delivering, and we continue to work, making sure that we strike the right balance between elevation and recruitment. What we see in the mix of initiatives that started and that will continue is a robust growth on evergreen products like the Alma and the Speedy, for example. A good response on recently launched bags such as the Multipass and the Squire. Good response as well on new designs and materials such as the Monogram Emblème or the Silktech, which is this new material, getting quite a good success. Women ready-to-wear has been positive year-to-date, and the Back to School animation, as Rodolphe mentioned, was quite positively received. So overall, we are seeing that the initiatives are bearing fruit. On the high-end part, on the elevation part, we still have P9 that is doing very well. As you know, it is on waiting list. Rodolphe mentioned that as well. We have Jewelry doing well. On the other side of the spectrum, perfume continue to do well. Indeed, to counter the macro short-term pressure, it is absolutely necessary that bottom-up execution and self-help are there. What we have started to do is delivering. We need more, and more will come. On Watches &amp; Jewelry slowdown, the first explanation is the same as for everyone, by the way, it is for the industry and even beyond. It is the slowdown macro led from Chinese demand and the fact that the consumers were less inclined to spend on discretionary goods. This is one of the explanation. We had also, even if it is still growing very nicely, some slowdown in the U.S. between Q2 and Q3. There was a bit of a tougher basis of comparison for Tiffany, for example. Overall, on Watches &amp; Jewelry, we still have a very good growth. We still have icons that are continuing to be over-performing, especially at Tiffany. You remember that Q3, we had a very nice dynamic around the icon like HardWear, Knot, but also joining them for this quarter, the Sixteen Stone and Bird on a Rock, which are performing well. We are still having some legacy business that is weighing on the performance, but overall, it is doing well and we are very confident. Then on Bvlgari, there is really a broad-based performance. We are very happy with that. Bvlgari is really basing his all strategy on his high-end positioning, but able to launch a new line that are more accessible and enables also recruitment and volume. It has been a great journey for Bvlgari. On margin implication, which is your third question, the first technical item, which is something we mention in H1, is that FX will remain a headwind around 70 bps similar to H1. This will not change much. Cost discipline and efficiency, of course, remain a clear priority. But for the short term, cutting costs will not bring additional sales. We can probably fully offset the short-term top-line pressure, but we are keeping, and pushing on every level we can for improvement.
+
+Operator: The next question is from Charles-Louis Scotti, Kepler Cheuvreux.
+
+Charles-Louis Scotti: Yes, good evening, and thank you for taking my questions. I have three. The first one, would you be able to comment on the exit rate for fashion and leather goods? As you mentioned that there have been a deterioration of the Chinese consumer backdrop at the very beginning of the quarter, has it been the case also at the end of the quarter and during the Mid-Autumn Festival and the Golden Week? Do you think the October 22nd deadline for the payment of taxes on offshore trust in China and potentially the U.S. midterm elections could have an impact on the demand, also in Q4? My second question is on this one-off logistic issue at Louis Vuitton. Just to make clear, you mentioned that it has had an impact of 1 percentage point. Were you referring to the Louis Vuitton organic sales growth or the overall fashion and leather goods division? Finally, on Jewelry, I would be interested in understanding the contribution from pricing, which I suspect close to around 10%. Are you planning to implement further price increase in October? If not, should we expect growth to slow down further as you start lapping the significant price increases implemented in October last year? Thank you.
+
+Cécile Cabanis: Thank you, Charles-Louis. Maybe a response to your technical question. I was mentioning the impact of the logistic disruption that we had in Q3 is for Louis Vuitton, so it&#x27;s a bit more than 1 point on Louis Vuitton organic growth. So that&#x27;s for your clarification question. On the exit rate and is it improving? Overall, what we&#x27;ve seen is the exit rate did improve across the quarter. The brand initiatives are also paying off, but we need to continue to accelerate. We can hope for the context to subside, but the best way to answer it is really about bottom-up execution and self-help initiatives that needs to continue to come. So that&#x27;s for what we&#x27;ve seen in the quarter. Your question on tax impact, I don&#x27;t really like to comment macro. Your view is as good as mine. What we can say is that the news flow has not been particularly good in China in the summer. So this has really waited on the feel-good factor and created a short-term subdued Chinese backdrop. Again, we hope it will subside. We are not sure when, and we make sure that we work on what we control, which are really self-help initiatives that are gradual, but that are already paying off. As we&#x27;ve seen, for example, Dior is outperforming in many markets, with the newness working very well, but also the work on the mix that has been done in the bags portfolio. So there are many good things. We need more while the context is a bit under pressure. On the pricing on Watches &amp; Jewelry, there was some price impact, which is not new. It was also subsequent to the increase of gold prices. What we can say now is that probably price increasing should moderate because the prices of gold is stabilizing. We shouldn&#x27;t see as much as price impact in the future as we&#x27;ve seen in the recent year to overcome the gold prices. In Q4, you need to have in mind that the basis of comparison will be a bit tougher for Bvlgari, which was performing very well in Q4 last year. Next question.
+
+Operator: The next question is from Antoine Belge at BNP Paribas.
+
+Antoine Belge: Yes. Hello, good evening. It&#x27;s Antoine at BNP. Three questions, if I may. You already gave a bit of flavor on the slowdown on fashion and leather, but out of the 6 points of deceleration, if all is attributed to the Chinese cluster, and I think the Chinese cluster was flat the previous quarter, would it be down around 20% or are there maybe some kind of a slowdown maybe in U.S. or elsewhere? On my second question about China, you mentioned the macro and the news flow. You didn&#x27;t allude to the Molini controversy, and especially if the exit rate is a bit better, maybe it&#x27;s that the impact of that is progressively disappearing. Would you agree on that? You&#x27;re talking about quite a lot of self-help. I thought Q3 last year was quite full of self-help, notably with the boat in Shanghai. Did that created a bit of a tough base also for you? If you could maybe comment a bit more about what you&#x27;re doing in terms of clientele. Finally, on Dior. Dior, you said is outperforming, is it in positive territory, so at least 5 points higher than the division? In a way, do you consider that you&#x27;re on track or isn&#x27;t it a bit disappointing not to see stronger growth now that there are more products from the new designer in store? Thank you.
+
+Cécile Cabanis: Thank you, Antoine. Maybe the best way to answer your first question is to give you a bit of details around clienteles. As you hinted, the macro news flow that led to a rapid shift in our consumer Chinese backdrop translated in Chinese demand down mid-teens. American clientele, by contrast, held up well, up mid-single digit. Europeans were up modestly. Japanese and Middle Eastern were down mid-single digit. If your figures don&#x27;t fully reconcile, it&#x27;s because the -5% is a small -5%, it&#x27;s much closer to -4.5%. That would be for the year-on-year. If we look at the dynamic, the deceleration is obviously largely driven by the Chinese clientele. Americans, while still growing, also contributed a bit to the slowdown. It&#x27;s also where the one-off in term of logistic for Vuitton impacted the most. Otherwise, the clientele is up in a very healthy way and growing nicely. All the other clienteles overall between Q2 and Q3 remained unchanged, so no big move there. On your question on Molini, very difficult to size a precise impact, but the net it&#x27;s probably fair to say that it had a negative impact, at least at the beginning of the quarter. On your mention regarding Q3 last year, the self-help and The Louis, and is it now putting a heavier comparison basis? I think it&#x27;s very interesting to come back on The Louis, because it&#x27;s one store, so you make the count and you look at how big it can be in term of comparison basis. But what is very interesting is that one year later, it&#x27;s still full. So the bookings are always, we kept the bookings, it&#x27;s always full. You have a huge traffic there. For the brand, it continues to create a halo in term of image that is much beyond the traffic. But it shows that when traffic is subdued, if you are able to create real experience, you can get the customers to come to you. So, this is good because after one year, it&#x27;s still going very well. Dior positive. Yes, Dior is positive year-to-date. It&#x27;s, as I said, double digit year-to-date with the American clientele, which is very good. On the quarter it&#x27;s flat, but it&#x27;s also linked to the Chinese backdrop, which as I said, it&#x27;s creating impact across brand, but Dior is outperforming in this situation and with the Chinese as well. We are not at all disappointing, to say the truth. If we look qualitatively at what is happening, newness is getting good results in all category. We are seeing great traction on women ready-to-wear, which is the clearest read on consumer appetite for Jonathan Anderson designs. Bags are of different nature. They are more permanent products, so it takes a bit more time, but we are seeing successes across diverse design and price point. Either some tweaking into already existing iconic lines, or some new lines, or some adding mixes that are working very well, like the Dior Toujours Hobo or like the Cigale on the higher end. This is ultimately how you build icons along the road, rather than simply doing more of the same, which might create a short-term higher impact, but might not create enduring momentum. And we believe that Jonathan has a very clear vision on Dior and where he wants to take the brand, and he has been building very nicely and consistently quarter after quarter, season after season, as far as he is concerned, adding new pages with great results. So no, we are not disappointing.
+
+Rodolphe Ozun: Next question.
+
+Operator: The next question is from Erwan Rambourg, Goldman Sachs.
+
+Erwan Rambourg: Yeah. Hi. I hope you can hear me. Erwan Rambourg, Goldman Sachs. So, maybe a follow-up on Vuitton. Is it the case that following Molini, maybe you stopped investing a bit in that market? And would it be the case that you are now in a position to maybe restart that? Then maybe a naive question on the one-off on logistics. Whatever you missed out on shipping in Q3, do you make up for part of that in Q4? Secondly, looking at the creative renewal, is there a way to think about the Jonathan Anderson product at Dior and potentially a ramp-up in terms of, I do not know how you express it, percentage of his products within the brand, or potential for this to go higher? Then maybe if you can mention between Celine, Fendi, Givenchy or others, what you&#x27;re seeing in terms of creative renewal and what the timeline might be. Then maybe lastly, on Sephora, if you could talk about maybe comparing, contrasting like for like versus space expansion for the U.S. on one side and Europe on the other. Thank you so much.
+
+Cécile Cabanis: Thank you, Erwan. You&#x27;re talking very fast. So on the first question regarding Vuitton and Molini, no, we are not stopping investing because there was the Molini topic. I think, let&#x27;s maybe park Molini and really focus on the current macro pressure because the truth, and it&#x27;s broad based, is that there was a shift in Chinese consumer backdrop, and this forces us to sharpen our self-help effort. On that point, we&#x27;re fully aligned and we&#x27;re working. That&#x27;s why also I listed some of the initiatives to say that it&#x27;s what we need to do, and we need to be very careful not to be too tactical when we do that. But what we do is working. We need to do more, but we have not stopped investing in China. On logistic, on the one-off, well, it&#x27;s always very difficult to say whether we&#x27;re going to catch up the sales or not. We hope we will. Then we&#x27;ll see in the next weeks. But that was definitely an additional factor in Q3 that is now behind us that didn&#x27;t help Vuitton in the performance. On Dior, again, we&#x27;ve been happy with the performance. What we are seeing is a lot of appetite on the ready-to-wear for women. Men is less advanced, so we need to do a bit more work. On bags, there is really a good dynamic on tweaking the icons, but also starting preparing to have more icon in the future. So it takes a bit of time, but it yield short-term benefits. I was mentioning the Hobo. So we are very confident with Dior. Again, as we discussed in H1, we are aiming to build enduring and long-lasting momentum and not being too tactical. So it&#x27;s season after season that you can build, and that it&#x27;s gradually increasing in your mix with all the new design and initiatives. Sephora, like for like versus reported. So first, let me take this opportunity to say a few words on Sephora, which had, as Rodolphe said, a very good performance again this quarter. It&#x27;s really broad based on markets, it broad based on category, and it&#x27;s really about continuing to gain leadership in key markets. Like for like is today overall half of the reported figures, if you want to take it. So it&#x27;s still very strong and nice.
+
+Rodolphe Ozun: Next question.
+
+Operator: The next question is from Thomas Chauvet of Citi.
+
+Thomas Chauvet: Good evening, Cécile and Rodolphe. My first question on Asia, it&#x27;s Japan and the -5%. Could you give us a rough indication of Greater China versus the other Asian markets? In the past, you gave a lot of color on these other Asian markets, which sometimes perform quite well. How was, in that Chinese cluster you gave earlier, the onshore versus offshore performance? Secondly, on the other fashion houses, beyond Louis Vuitton and Christian Dior, it looks the creative change has benefited Christian Dior more than Celine, Loewe, or Fendi. Is that a function of the greater investments and efforts you&#x27;ve put very early on at Christian Dior? Are you now ready to support these other three smaller houses, in a similar way to return to growth in 2027? Just coming back thirdly on the F&amp;L margins, you protected margin in H2 last year and H1 2026, at constant FX, despite a single-digit revenue decline, thanks to the cost reduction efforts you&#x27;ve mentioned. Is that effort still continuing in H2, or is it more difficult to protect margin at constant FX? I understand the message you gave on FX, but with that kind of revenue decline, because you&#x27;ve come to the end of that, perhaps that cost reduction cycle. Thank you.
+
+Cécile Cabanis: Thank you. On the clienteles, you have the Chinese demand, which has been negative mid-teens. Japanese have been down mid-single digit negative, and the rest of the Greater Chinese part has not changed a lot versus the previous quarter. On offshore versus onshore, for the Chinese cluster, offshore was negative mid-single digit. Onshore, a decline double digits, so a bit more than the cluster average. In both cases, the quarter-on-quarter swing perfectly mirrors the comp base. Sequentially, it has been a bit better at the end of the quarter, as I mentioned. LV, Dior, Celine, Loewe, Fendi. It is not that we are not happy that I did not get the question, but thank you for asking. As I mentioned earlier, Celine is getting a very nice traction on recently launched soft bags. It is also double-digit in shoes, getting great momentum in the U.S., so it is progressing very well, and we are very confident that Celine is now getting the right level of traction to become a growth driver for us. Fendi, as you know, Maria Grazia has been the latest to change, so you need, again, to wait a bit of a season so that it takes gradually part in the mix. As mentioned, Rodolphe, the Baguette Fendi that was tweaked with a softer material is doing well, and we are quite confident. On Loewe, we are starting to see areas and pockets of momentum, especially on some of the recently launched bag. It is a journey. Overall, we are quite encouraged by the results on the different brands. It is a question of maturity. It is a question of growing in the mix for the newness. But we are encouraged. On the margin, yes, we are working on cost, obviously, as you know. Short-term cost-cutting has its limits. It does not bring sales, but it also has its limits, and efficiency and pursuing sustainable efficiency, as we had the opportunity to discuss, takes a bit more time. I am not sure we can fully offset the short-term top-line pressure, but we keep pushing, and we will keep pushing until the last day for improvement.
+
+Operator: The next question is from Luca Solca, Bernstein.
+
+Luca Solca: Yes. Good evening, and thank you for taking my questions. One question to clarify where you see Louis Vuitton in the current situation. Do you feel that you have what it takes in terms of product and mix to address the market and, in particular, a more difficult market in China and elsewhere, I presume, when it comes to the aspirational middle class? Comparing and contrasting, that&#x27;s my second question, Louis Vuitton and Christian Dior, we saw that the revival of Christian Dior has followed a method of injecting significant new creativity, so changing creative directors, appointing Jonathan Anderson, and letting Jonathan leverage the equity of the brand with newness and with excitement. Where do you stand when it comes to the opportunity to improve Louis Vuitton? Do you think that an incremental approach is more appropriate in this case, or do you envisage a more significant action to move the brand forward?
+
+Cécile Cabanis: Thank you, Luca. On your first question, what we can say is the top-down deterioration of the context was abrupt, and our bottom-up response are being more gradual and still working progress. But yes, they are effective. I mentioned a few. I mentioned Christian Dior, that is materially outperforming year-to-date with newness as you mentioned, but also with declination of different format and material on some bags, which is working well on the mix as well. I cited Celine also. Celine, which is getting a good success on the newly launched bags, and also shoes double digit. On Louis Vuitton, I gave a few examples. What we need, because we are all agreeing that to counter a macro that is deteriorating, we need to increase and to sharpen self-help initiative and bottom-up execution, and that&#x27;s exactly what we are doing. When it comes to Vuitton, I think, first, Vuitton has been the most resilient brand for a long time. I think the work we&#x27;re doing in ensuring that we have the right balance between elevation on one side and recruitment on the other side is the right strategy. You can be tempted, when there is deterioration, to go for a very tactical or drastic change or things that are a bit disruptive. In our case, what we need absolutely to do is continue to be hitting the sweet spot between desirability on one hand and perceived value on the other hand. So it&#x27;s really about finding the differentiated design that stay fresh. It&#x27;s about ensuring that functionality, material are in tune with the zeitgeist. It&#x27;s about ensuring that we pay attention to all clusters of customers geographically, by age cohort, by income cohort, and that&#x27;s really what we need to deploy in a very consistent manner. We&#x27;ve been seeing and having debates on what could be some more drastic immediate moves, like price cuts. We don&#x27;t believe this is something that is advisable, because whatever you do, you need to keep in mind the desirability of your brand and making sure that what you do can endure momentum for the next cycle to come. So yes, it take a bit of time, but I don&#x27;t think there are a lot of shortcuts here. Again, I gave many examples that I hope will give you the proof that self-help initiatives are working. So we&#x27;ll continue to do that.
+
+Luca Solca: Thank you.
+
+Operator: The next question is from Edouard Aubin, Morgan Stanley.
+
+Edouard Aubin: Hey, good evening. Thank you for taking my questions. Cécile, just to come back on the performance by brand, I know you&#x27;ve said a lot already, but just to make sure I understood correctly, I think you mentioned that Dior was more or less flattish in the third quarter. I think obviously Loro Piana and Rimowa should have remained positive, and Louis Vuitton just below the average. So would that be fair that the rest, Givenchy, Fendi, Celine, et cetera, would be down kind of in the high single digit? I know you&#x27;re limited in terms of what you can say brand by brand, but if you could clarify a little bit. Just related to that, do you confirm that Dior is up at constant FX over the past nine months? Because in the presentation, you talked about good growth over the past nine months. So if you could just confirm that. So that would be question number one. Question number two, it&#x27;s not an easy one to answer, but if you look at the history of LVMH, fashion leather goods had sometimes a few difficult quarters because of the headwinds and the macro top-down, but it would seem to be that the division has been underperforming and potentially losing share on a kind of trailing 12 - 18 months. How do you explain this new situation, which basically never really happened before at LVMH? Then the last one on watches and jewelry. So you commented on the headwinds for Q4 in terms of the comps and then the lower price impact. If we keep the kind of two-year stack constant, we get to basically a flat growth for the division. I know you guys don&#x27;t like to guide, but would that be kind of in the ballpark what you have in mind in terms of what we should expect for Watches &amp; Jewelry in the fourth quarter? Thank you very much.
+
+Cécile Cabanis: Thank you, Edouard. On the performance by brand, maybe I can repeat what I said. Jewelry is outperforming overall. Yes, it&#x27;s positive year-to-date. It&#x27;s not flattish on the Q3, it&#x27;s flat, which is a big difference in the language we&#x27;re all using, but it can be a big difference. The rest is Loro Piana is still enjoying a very strong growth. Rimowa is also an outperformer. And the rest is Celine is doing better. That&#x27;s what we had said. F&amp;L had sometimes difficult quarters. Yes, it had. The good news is that it didn&#x27;t last. I don&#x27;t think we can compare a world that is changing so fast to any other situation, but it&#x27;s definitely clear that if something has been proven is a skill set and a track record. What we&#x27;ve been seeing this quarter, obviously in term of macro news and change in backdrop for Chinese consumer is delaying a bit the recovery, but there&#x27;s nothing structural or specific that would impair the recovery. It&#x27;s just going to take a bit more time. Again, what I said is, in order to respond to that, you need to ensure you have the right level of initiatives and bottom-up execution. That&#x27;s what we will be continuing to focus on and to do. On Watches &amp; Jewelry, what I can say for Q4 overall is that for Bvlgari, the basis of comparison, sorry, will be tougher than it was in Q3, so that might have an impact on the performance. But we expect growth to continue in Watches &amp; Jewelry, obviously.
+
+Rodolphe Ozun: Next question.
+
+Operator: The next question is from Viktoria Petrova, Barclays.
+
+Viktoria Petrova: Thank you very much. I have two clarification questions. One, looking at the exit rate in the beginning of Q4, is any region getting better or any nationality getting better once compared to Q3? Or if there is anything getting worse as well? Obviously, we also have Chinese offshore tax getting in action at the end of October. Any observations there? Do you think the market environment would get tougher or easier for you? Just one follow-up. When we look at Watches &amp; Jewelry quarter-on-quarter, there was a decline from 11% - 6%. Is it purely pricing or is it also U.S. comps? If you could comment on Tiffany performance within Watches &amp; Jewelry. Has it been accelerating or decelerating quarter-on-quarter? Thank you so much.
+
+Cécile Cabanis: Thank you. On the exit rate for beginning of Q4, or at least for end of Q3 and the month of September, it was better than the average of the quarter overall and better for the Chinese cluster. Very difficult to predict the market environment and what might be the reaction of some to certain news or certain macro decision. We can hope that it will subside, but we are definitely planning to sharpen our bottom-up execution in the cases it does not. On Watches &amp; Jewelry, quarter-on-quarter, it is also about U.S. comps. As I said, Tiffany had a bit of a tougher comp base in Q3. So it is part of the slowdown. It does not mean that there is a structural slowdown, because as I said, the icons continue to perform very well in term of growth, with Sixteen Stone and Vertu Constellation as well gaining momentum. We still have the legacy business that is underperforming and the silver. Overall, we are going according to plan. So, no specific worry there. It is mostly a movement in the basis of comparison and short-term impact.
+
+Rodolphe Ozun: And we&#x27;ll take another two questions.
+
+Operator: The next question is from Jean Danjou, Oddo BHF.
+
+Jean Danjou: Thank you. Good evening. I had two questions. The first one is about local demand in Europe. If I&#x27;m not mistaken, you said that the cluster was up slightly for F&amp;L in Q3, but at the group level, there was a quite strong sequential improvement of 4 points in the growth. So was it that other divisions in Europe were basically enjoying an acceleration Q3 compared to Q2? The second one is about FX. You commented already there was an impact to expect in the second half is negative. In light of recent developments on FX that are very positive for EUR-based companies, would it be fair for us now to assume that FX could be a significant positive in 2027, sales-wise and margin-wise? Thank you.
+
+Cécile Cabanis: Thank you, Jean. On EU in Q3, yes, the local demand was positive, moderate growth overall. There was strong performance also in other divisions, like Sephora is doing very well in Europe in Q3. Wine and Spirit as well, with the champagne, which are going very well in Europe. So it&#x27;s quite broad-based in term of division and performance, and watches and jewelry as well. On the FX, it&#x27;s true that on top line, as of Q3, the FX impact turned positive. It&#x27;s not exactly the same timing when it comes to margin. That&#x27;s why, again, in H2, we&#x27;re going to have a negative impact in term of FX. For next year, it should ease, with the exception of Wine and Spirit, where you have a delay in stock, so you might have a delayed impact of getting this positive into the margin.
+
+Rodolphe Ozun: And last question.
+
+Operator: The next question is from Zuzanna Pusz, UBS.
+
+Zuzanna Pusz: Good evening. Thank you for taking my questions. I have just two quick ones left. First of all, maybe for your margins, but I guess, obviously, I know you don&#x27;t have a crystal ball, but can you remind us what is more or less the A&amp;P spend for the Fashion Leather Goods division, as of last year or versus the history? And given your comments that there is obviously a limit to cost-cutting, and I think LVMH has historically been known for really thinking about the long-term investing in the brands. I was just wondering, do you think that your marketing spend is at the right level, or maybe given all of the self-help initiatives, you may have to step up a little bit in order to give more of a spotlight to all of the work you&#x27;re doing around the brands? So that&#x27;s my first question. And second one is very quickly on retail network. Correct me if I&#x27;m wrong, but I think there&#x27;s been some commentary in the press, which obviously can always be selective, about some store closures for Louis Vuitton in China. So would you be able to tell us where you are in terms of the retail network development for Fashion Leather Goods or maybe Louis Vuitton? Because what we tend to see historically is that after very strong growth, brands tend to open more stores, and then when we go for a slowdown, there&#x27;s a bit of a consolidation. So just to get an idea of where we are in that cycle. Thank you.
+
+Cécile Cabanis: Sure. On A&amp;P and marketing spend, overall, as a percentage of sales, it has not changed a lot between years, so it remained quite stable. But of course, it will depend on the agenda of the maison. For example, if you go with a change in creative, obviously, you will invest in order to ensure that you activate all the levers to give the best chance in order to double down on the start. It is very difficult to answer as an average. I am not sure. It is very meaningless, but we are very mindful of not cutting for short-term margin benefit, not to cut anything that would or might deteriorate anything in the brand desirability or building the long-term momentum, so that you can be fully reassured on that. On the store closure in China for Vuitton, yes, it was picked up somehow. One week later, we were opening another one in Chongqing. Overall, the surface has not changed over the past 12 months. I think it is a very healthy behavior to be managing our store networks dynamically and always asking ourselves the question on, &quot;Is it the best one? Can we relocate?&quot; We are doing that very pragmatically at the end of leases. One store that is good for one brand might be better for another one tomorrow. So it is very active. I think it is quite best in class when it comes to managing the network, and it is very healthy. Again, in China, we opened Chongqing, Rodolphe Ozun mentioned it, and it has been off a very good start. So overall, we will continue to do like that. Again, it depends on the brands and on the agenda. So it is something that is dynamic. It is very difficult to be theoretical about this answer. Thank you for all your questions. Maybe one word, because we will be welcoming everyone to the Journées Particulières that will open in a few days. We hope to see you there. It is really a unique opportunity to enter into the heart of our maison and brands and witness their unique savoir-faire, which this industry is all about. So I hope you will be a lot to join. Thank you very much.
+
+Rodolphe Ozun: Thank you.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — MC 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', '최근 12개월'];
+const Q20=['21.H2', '22.H1', '22.H2', '23.H1', '23.H2', '24.H1', '24.H2', '25.H1', '25.H2', '26.H1'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'EUR M',
+  series:[
+    {name:'매출',color:PAL[0],data:[64215, 79184, 86153, 84683, 80807, 79641]},
+    {name:'매출총이익',color:PAL[2],data:[43860, 54196, 59277, 56765, 53528, 52854]},
+    {name:'영업이익',color:PAL[1],data:[17138, 21014, 22781, 19578, 17668, 17380]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[26.7, 26.5, 26.4, 23.1, 21.9, 21.8]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[2],unit:'%',data:[68.3, 68.4, 68.8, 67.0, 66.2, 66.4]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[26.7, 26.5, 26.4, 23.1, 21.9, 21.8]},
+    {name:'순이익률',color:PAL[3],unit:'%',data:[18.7, 17.8, 17.6, 14.8, 13.5, 13.7]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:Q20,legendId:'lg-quarter',h:360,unit:'EUR M',
+  series:[
+    {name:'매출',color:PAL[0],data:[35550, 36729, 42455, 42240, 43913, 41677, 43006, 39810, 40997, 38644]},
+    {name:'매출총이익',color:PAL[2],data:[24302, 25311, 28885, 29317, 29960, 28693, 28072, 26610, 26918, 25936]},
+    {name:'영업이익',color:PAL[1],data:[9496, 10232, 10786, 11582, 11199, 10658, 8920, 8991, 8677, 8703]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[26.7, 27.9, 25.4, 27.4, 25.5, 25.6, 20.7, 22.6, 21.2, 22.5]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:Q20,legendId:'lg-quarter-mgn',h:320,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[2],unit:'%',data:[68.4, 68.9, 68.0, 69.4, 68.2, 68.8, 65.3, 66.8, 65.7, 67.1]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[26.7, 27.9, 25.4, 27.4, 25.5, 25.6, 20.7, 22.6, 21.2, 22.5]},
+    {name:'순이익률',color:PAL[3],unit:'%',data:[18.9, 17.8, 17.8, 20.1, 15.2, 17.4, 12.3, 14.3, 12.6, 14.7]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['24.H1', '24.H2', '25.H1', '25.H2', '26.H1'],legendId:'lg-guide',h:300,unit:'EUR M',
+  series:[
+    {name:'매출',color:PAL[0],data:[41677, 43006, 39810, 40997, 38644]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[25.6, 20.7, 22.6, 21.2, 22.5]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='MC_FY26Q3_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

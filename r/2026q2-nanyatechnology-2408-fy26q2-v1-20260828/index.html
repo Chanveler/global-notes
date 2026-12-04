@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  난야테크놀로지 (2408.TW) 2026년 2분기 실적 리뷰 — 2026년 2분기 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 「2028년에 시장이 우리 쪽으로 돌아설 것으로 보지 않는다」 — 공급 과잉 부정
+  · ASP 전분기 +60% · 전년 +500%인데 출하량은 보합 · 매출총이익률 79.5%
+  · ⚠ 「DDR5 를 더 못 하는 이유는 생산능력이 없어서」 — 구세대 부족의 실물 증언
+  · ⚠ 「D램은 전략 국가 자산」 질문에 한국·미국·중국 대비 대만 지원 부족을 인정
+  · ⚠ 엔비디아 베라 루빈 LPDDR 채택 보도에 「고객 기밀」로 답함(부인 아님)
+  · 새 팹 첫 램프업 2028년 월 3만 장 · EUV 도입 2028년부터
+  · ⚠ LTA 에 take-or-pay·가격 밴드·현금 선급을 넣겠느냐는 제안에 「검토하겠다」
+  · ⚠ 이 통화에 한국 기업 이름이 나오지 않았음(질문자가 「한국 메모리 업체」를 한 번 언급)
+════════════════════ -->
+<title>난야테크놀로지 (2408.TW) 2026년 2분기 실적 리뷰</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">난야테크놀로지</span>
+  <span class="tb-code">2408 · 타이베이</span>
+  <span class="tb-price">매출 NT$825억</span>
+  <span class="tb-chg">전년 +684%</span>
+  <span class="tb-badge">매출총이익률 79.5%</span>
+  <span class="tb-date">2026년 <b>2분기</b> · <b>12월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>난야테크놀로지 (2408.TW) 2026년 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+D램 — 「저희는 2028년에 시장이 우리 쪽으로 돌아설 것으로 보지 않습니다」,
+판매 단가가 전분기 +60% · 전년 +500%인데 출하량은 보합 |
+실적 이벤트 리포트 | 2026년 <b>2분기</b> · <b>12월 결산</b> |
+회계 <b>대만 회계기준</b> · 통화 <b>TWD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 값만으로 만든 분기</span>
+    <span class="badge b-green">ASP 전분기 +60%</span>
+    <span class="badge b-green">영업이익률 73.7%</span>
+    <span class="badge b-amber">출하량 보합</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li>2분기 매출 NT$825.49억 — 직전 분기 +68.2% · 전년 +684.2%.
+            <b>매출총이익률 79.5%</b>(1분기 67.9%) ·
+            <b>영업이익률 73.7%</b>(1분기 61.3%) · <b>순이익률 60.8%</b></li>
+        <li>판매 단가가 직전 분기 +약 60% · 전년 +500% 인데
+            <b>「출하량은 직전 분기 대비 보합」</b> 임.
+            <b>「대부분 판매 단가 상승 때문입니다」</b> 이며
+            <b>「원가 구조는 아주 안정적입니다」</b></li>
+        <li><b>주당순이익 NT$14.66</b>(1분기 8.41) ·
+            <b>주당순자산 NT$93.49</b>(1분기 62.25) ·
+            <b>상반기 순이익 NT$762.5억</b>(주당 23.38)</li>
+        <li><b>순현금이 NT$1,984억</b>(1분기 685억) —
+            <b>영업활동 NT$550억</b> 과 <b>2분기 유상증자 NT$795억</b> 때문</li>
+        <li><b>3분기에도 계속 개선</b> 전망 ·
+            「운영 실적이 앞으로 몇 분기 동안 이어질 수 있다」.
+            ⚠ 4분기는 3분기 대비 큰 변화 여지가 안 보인다고 밝혔음</li>
+        <li>인공지능 기반(서버 포함)이 매출의 20% 초과.
+            ⚠ 다만 소비자(클라우드·모바일 제외 전부)가 60% 초과</li>
+        <li>⚠ <b>제품 믹스가 구세대 중심임</b> —
+            DDR4 + LPDDR4 가 60%대 후반~70% 근접 ·
+            <b>DDR5 약 10% · DDR3 약 10%</b></li>
+        <li><b>설비투자 연간 NT$520억 계획</b>(상반기 집행 NT$69억) ·
+            <b>대부분 건설이고 약 30%가 장비</b> ·
+            <b>새 팹 첫 램프업 2028년 월 3만 장</b> · <b>극자외선 도입 2028년부터</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li>D램 4위가 2028년 공급 과잉을 정면으로 부정했음 —
+            「최근 여러 공급사가 알린 확장을 연간 생산능력 증가로 되짚어 계산해 보면
+            여전히 꽤 합리적인 범위 안에 있습니다. 현재 시장 수요 상황을 바탕으로 보면,
+            저희는 2028년에 시장이 우리 쪽으로 돌아설 것으로 보지 않습니다」.
+            마이크론(06-24)의 「공급이 수요를 맞추는 때를 보지 못한다」와 같은 진단임</li>
+        <li>「DDR5 를 더 못 하는 이유는 생산능력이 없어서」임 —
+            「지금 저희가 DDR5 를 더 하지 못하는 이유는 대부분 그럴 생산능력이 충분하지
+            않기 때문입니다. 한편 시장에서 고객은 DDR5 공급을 더 많은 공급사에서 받을 수
+            있습니다. DDR4 와 저전력 DDR4 는 더 제한적입니다 … 그래서 저희가 이 영역에
+            생산능력을 더 쓰는 것입니다」.
+            구세대 D램이 더 부족하다는 것을 공급자가 직접 밝힌 실물 증언임</li>
+        <li>「D램은 전략 국가 자산」이라는 질문이 나왔고 회사가 인정했음 —
+            질문자가 「미국과 한국, 중국 정부가 국가 자원을 써서 자국 메모리 회사를
+            지원합니다」 라고 짚었고, 회사는
+            「메모리 쪽은 더 많은 지원이 필요한 영역입니다 … 이 시점에 D램 산업은
+            로직 산업에 확실히 뒤처져 있습니다」 라고 답했음</li>
+        <li>⚠ 엔비디아 베라 루빈 채택 보도에 부인하지 않았음 —
+            「난야의 저전력 D램 제품이 TSMC 기술로 뒷받침되어 엔비디아의 차세대
+            인공지능 플랫폼 베라 루빈의 메모리 공급망에 성공적으로 설계 채택되었다는 시장
+            보도」 에 대해 「고객의 기밀과 관련되어 … 자세히 말씀드릴 수 없습니다」.
+            ⚠ <b>확인도 부인도 아님</b></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2022~FY2025 · 12개월 이동)</h2>
+<p class="sub">12월 결산 · 단위 NT$백만 · 마진은 원자료에서 직접 계산했음</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-100,000</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">100,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">NT$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="88.17599999999999" y="153.6968533333333" width="34.016" height="51.636480000000034" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="148.6968533333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">56,952</text><rect x="126.19199999999998" y="185.98325333333332" width="34.016" height="19.35008000000002" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="180.98325333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">21,342</text><rect x="164.20799999999997" y="195.35818666666665" width="34.016" height="9.975146666666689" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="190.35818666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,002</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="246.57600000000002" y="178.23125333333334" width="34.016" height="27.10208" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="173.23125333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,892</text><rect x="284.59200000000004" y="205.33333333333334" width="34.016" height="4.064586666666656" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="222.39792" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-4,483</text><rect x="322.608" y="205.33333333333334" width="34.016" height="13.110399999999998" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="231.44373333333334" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-14,460</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="404.976" y="174.38698666666667" width="34.016" height="30.94634666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="169.38698666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">34,132</text><rect x="442.992" y="205.33333333333334" width="34.016" height="0.3817066666666449" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="218.71504" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-421</text><rect x="481.008" y="205.33333333333334" width="34.016" height="9.569866666666655" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="227.9032" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-10,555</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="563.3760000000001" y="144.96112000000002" width="34.016" height="60.37221333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="139.96112000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">66,587</text><rect x="601.392" y="191.74602666666667" width="34.016" height="13.587306666666677" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="186.74602666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,986</text><rect x="639.4080000000001" y="200.57968" width="34.016" height="4.753653333333347" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="195.57968" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,243</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><rect x="721.7760000000001" y="41.672746666666654" width="34.016" height="163.6605866666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="36.672746666666654" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">180,508</text><rect x="759.792" y="99.10101333333333" width="34.016" height="106.23232000000002" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="94.10101333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">117,168</text><rect x="797.8080000000001" y="111.18778666666665" width="34.016" height="94.14554666666669" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="106.18778666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">103,837</text><text x="864" y="300" font-size="11" fill="#fbbf24">-20%</text><text x="864" y="245.6" font-size="11" fill="#fbbf24">0%</text><text x="864" y="191.2" font-size="11" fill="#fbbf24">20%</text><text x="864" y="136.8" font-size="11" fill="#fbbf24">40%</text><text x="864" y="82.39999999999998" font-size="11" fill="#fbbf24">60%</text><text x="864" y="28" font-size="11" fill="#fbbf24">80%</text><polyline points="143.2,139.60000000000002 301.6,282.4 460,244.864 618.4000000000001,180.4 776.8000000000001,65.07199999999997" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="139.60000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="282.4" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="244.864" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="180.4" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="65.07199999999997" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><polyline points="66,96.5 262,157.4 458,141.392 654,113.89999999999998 850,64.71600000000001" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="96.5" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="157.4" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="141.392" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="113.89999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="64.71600000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,117.612 262,196.144 458,175.844 654,130.836 850,73.30000000000001" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="117.612" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="196.144" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="175.844" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="130.836" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="73.30000000000001" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>12개월 이동</th></tr></thead>
+<tbody>
+<tr><td>매출 (NT$백만)</td><td>56,952</td><td class="dn">29,892</td><td class="up">34,132</td><td class="up">66,587</td><td class="hl up"><b>180,508</b></td></tr>
+<tr><td>매출총이익 (NT$백만)</td><td>21,342</td><td class="dn">-4,483</td><td class="up">-421</td><td class="up">14,986</td><td class="hl up"><b>117,168</b></td></tr>
+<tr><td>영업이익 (NT$백만)</td><td>11,002</td><td class="dn">-14,460</td><td class="up">-10,555</td><td class="up">5,243</td><td class="hl up"><b>103,837</b></td></tr>
+<tr><td>순이익 (NT$백만)</td><td>14,619</td><td class="dn">-7,440</td><td class="up">-5,083</td><td class="up">6,614</td><td class="hl up"><b>88,908</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>37.5</td><td class="dn">-15.0</td><td class="up">-1.2</td><td class="up">22.5</td><td class="hl up"><b>64.9</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>19.3</td><td class="dn">-48.4</td><td class="up">-30.9</td><td class="up">7.9</td><td class="hl up"><b>57.5</b></td></tr>
+<tr><td>EPS (NT$)</td><td>4.68</td><td class="dn">-2.40</td><td class="up">-1.64</td><td class="up">2.10</td><td class="hl up"><b>26.95</b></td></tr>
+<tr><td>잉여현금흐름 (NT$백만)</td><td>371</td><td class="dn">-19,340</td><td class="up">-14,191</td><td class="up">5,123</td><td class="hl up"><b>97,700</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>이 시계열이 D램 사이클의 진폭 그 자체임</b> —
+  FY2023 영업이익률 −48.4%에서 12개월 이동 +57.5%로 105%포인트 움직였음.
+  <b>같은 기간 매출은 여섯 배임</b>.</div>
+<p class="note"><b>회사가 이 순환성을 누그러졌다고 주장했음</b> —
+  「지난 13년 동안 11년은 상당한 이익을 냈고 두 해는 손실이었습니다. 이는 D램 산업의
+  순환성이 누그러졌음을 가리킵니다」 이며 <b>누적 이익 NT$2,820억</b>.
+  ⚠ 다만 그 「두 해 손실」이 바로 직전 두 해였고 폭이 컸다는 점을 함께 봐야 함.
+  국내 2社의 실적 진폭을 읽을 때 같은 사이클, 다른 폭으로 보는 잣대임.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 제품·가격</h2>
+<p class="sub">단위 NT$백만 · 26.2Q 는 2026년 4~6월</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-30,000</text><line x1="64" x2="856" y1="228" y2="228" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">90,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">NT$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="88.17599999999999" y="204.14106666666666" width="34.016" height="23.85893333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="199.14106666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,526</text><rect x="126.19199999999998" y="228" width="34.016" height="4.90506666666667" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="245.90506666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-2,164</text><rect x="164.20799999999997" y="228" width="34.016" height="10.202266666666674" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="251.20226666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-4,501</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="246.57600000000002" y="185.43426666666667" width="34.016" height="42.56573333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="180.43426666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">18,779</text><rect x="284.59200000000004" y="220.14826666666667" width="34.016" height="7.851733333333328" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="215.14826666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,464</text><rect x="322.608" y="225.46359999999999" width="34.016" height="2.5364000000000146" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="220.46359999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,119</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="404.976" y="159.78693333333334" width="34.016" height="68.21306666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="154.78693333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">30,094</text><rect x="442.992" y="194.54173333333335" width="34.016" height="33.458266666666646" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="189.54173333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,761</text><rect x="481.008" y="201.2964" width="34.016" height="26.703599999999994" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="196.2964" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11,781</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="563.3760000000001" y="116.73613333333333" width="34.016" height="111.26386666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="111.73613333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">49,087</text><rect x="601.392" y="152.46333333333334" width="34.016" height="75.53666666666666" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="147.46333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">33,325</text><rect x="639.4080000000001" y="159.75066666666666" width="34.016" height="68.24933333333334" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="154.75066666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">30,110</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="721.7760000000001" y="40.88893333333334" width="34.016" height="187.11106666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="35.88893333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">82,549</text><rect x="759.792" y="79.26813333333334" width="34.016" height="148.73186666666666" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="74.26813333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">65,617</text><rect x="797.8080000000001" y="90.12773333333334" width="34.016" height="137.87226666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="85.12773333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">60,826</text><text x="864" y="300" font-size="11" fill="#fbbf24">-100%</text><text x="864" y="164" font-size="11" fill="#fbbf24">0%</text><text x="864" y="28" font-size="11" fill="#fbbf24">100%</text><polyline points="143.2,188.016 301.6,134.97599999999997 460,93.36000000000001 618.4000000000001,67.656 776.8000000000001,51.879999999999995" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="188.016" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="134.97599999999997" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="93.36000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="67.656" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="51.879999999999995" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 매출총이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><polyline points="66,163.89600000000002 262,118.65599999999998 458,83.16 654,61.23599999999999 850,47.78" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="163.89600000000002" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="118.65599999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="83.16" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="61.23599999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="47.78" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,189.648 262,133.04 458,94.644 654,68.89199999999997 850,54.50800000000001" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="189.648" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="133.04" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="94.644" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="68.89199999999997" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="54.50800000000001" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.2Q</th><th>25.3Q</th><th>25.4Q</th><th>26.1Q</th><th>26.2Q</th></tr></thead>
+<tbody>
+<tr><td>매출 (NT$백만)</td><td>10,526</td><td class="up">18,779</td><td class="up">30,094</td><td class="up">49,087</td><td class="hl up"><b>82,549</b></td></tr>
+<tr><td>매출총이익 (NT$백만)</td><td>-2,164</td><td class="up">3,464</td><td class="up">14,761</td><td class="up">33,325</td><td class="hl up"><b>65,617</b></td></tr>
+<tr><td>영업이익 (NT$백만)</td><td>-4,501</td><td class="up">1,119</td><td class="up">11,781</td><td class="up">30,110</td><td class="hl up"><b>60,826</b></td></tr>
+<tr><td>순이익 (NT$백만)</td><td>-4,102</td><td class="up">1,563</td><td class="up">11,093</td><td class="up">26,059</td><td class="hl up"><b>50,192</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>-20.6</td><td class="up">18.4</td><td class="up">49.0</td><td class="up">67.9</td><td class="hl up"><b>79.5</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>-42.8</td><td class="up">6.0</td><td class="up">39.1</td><td class="up">61.3</td><td class="hl up"><b>73.7</b></td></tr>
+<tr><td>EPS (NT$) ⚠</td><td>-1.32</td><td class="up">0.50</td><td class="up">3.58</td><td class="up">8.08</td><td class="hl up"><b>14.12</b></td></tr>
+<tr><td>잉여현금흐름 (NT$백만)</td><td>-3,716</td><td class="up">3,883</td><td class="up">13,265</td><td class="up">28,740</td><td class="hl up"><b>51,813</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 다섯 분기 만에 영업이익률 −42.8% → +73.7%임 —
+  <b>116%포인트 움직였고 매출은 7.8배</b>.
+  <b>그런데 출하량은 거의 안 늘었음</b> — <b>전부 판매 단가가 만든 실적임</b>.</div>
+<p class="note">⚠ <b>표의 주당순이익 NT$14.12는 집계 기준</b> 이며
+  <b>회사가 발표한 값은 NT$14.66</b> 임 — 희석 여부 등 산정 기준 차이로 보이며 확인 불가.
+  매출도 회사 발표가 NT$825.49억과 NT$825.97억 두 가지로 나왔음(발표 중 표기 차이).
+  본문은 회사 발표 수치를 쓰고 표는 집계 수치를 씀.</p>
+
+<h3>가격·물량 분해 · 회사가 밝힌 수치</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>직전 분기 대비</th><th>전년 대비</th><th class="rel">회사 설명</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td class="up"><b>+68.2%</b></td><td class="up"><b>+684.2%</b></td>
+  <td class="rel"><b>「대부분 판매 단가 상승 때문입니다」</b></td></tr>
+<tr class="hl"><td>판매 단가</td><td class="up"><b>+약 60%</b></td><td class="up"><b>+500%</b></td>
+  <td class="rel">이번 사이클의 성격을 가장 날것으로 보여 주는 숫자임</td></tr>
+<tr class="hl"><td>⚠ 출하량</td><td><b>보합</b></td><td class="up">20%대 후반</td>
+  <td class="rel">⚠ 「지금 저희 재고 수준은 아주 낮습니다. 2026년 출하 대부분은
+    재고 소진에 따른 것입니다」</td></tr>
+<tr><td>환율</td><td>보합</td><td class="rel">한 자릿수 초반 유리</td><td class="rel">—</td></tr>
+<tr><td>원가</td><td class="rel">—</td><td class="rel">—</td>
+  <td class="rel">「원가 구조는 아주 안정적입니다. 대부분 판매 단가 변화 때문입니다」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>⚠ 제품 믹스 · 구세대가 주력</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>제품</th><th>비중</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>⚠ DDR4 + LPDDR4</td><td><b>약 60%대 후반~70%</b></td>
+  <td class="rel">「지금 저희가 DDR5 를 더 하지 못하는 이유는 대부분 그럴 생산능력이
+    충분하지 않기 때문입니다 … DDR4 와 저전력 DDR4 는 더 제한적입니다. 고객이 여러
+    공급사에서 충분한 공급을 받지 못합니다. 그래서 저희가 이 영역에 생산능력을 더 쓰는
+    것입니다」</td></tr>
+<tr><td>DDR5</td><td><b>약 10%</b></td>
+  <td class="rel">「고객은 DDR5 공급을 더 많은 공급사에서 받을 수 있습니다」</td></tr>
+<tr><td>DDR3</td><td><b>약 10%</b></td>
+  <td class="rel">LPDDR2 도 <b>일부 여전히 지원</b></td></tr>
+<tr><td>기타</td><td><b>약 10%</b></td><td class="rel">—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 통화의 가장 값진 정보는 구세대 D램이 더 부족하다는
+  공급자 증언임.
+  「DDR5 는 여러 곳에서 살 수 있는데 DDR4·LPDDR4 는 못 산다」이며,
+  그래서 4위 업체가 캐파를 구세대에 더 쓴다는 것임.</div>
+
+<h3>응용별 구성</h3>
+<ul class="blt">
+<li>인공지능 기반(서버 포함)이 매출의 20% 초과</li>
+<li>⚠ <b>소비자가 60% 초과</b> — 다만 정의가 넓음.
+  「클라우드가 아닌 것, 휴대전화·모바일이 아닌 것 모두를 소비자 범위에 넣습니다.
+  자동차와 산업이 들어갑니다」.
+  ⚠ 「일부 통신도 소비자에 들어가지만 고급 통신은 인공지능 기반에」</li>
+<li><b>나머지가 개인용 컴퓨터·서버·일부 모바일</b></li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026년 2분기 · 이페이잉 사장 · 쑤린친 총괄 부사장 · 조지프 우 수석 부사장 ·
+필립 자오 재무 임원 · 전화 애널리스트 2명(질문 4회) + 웹캐스트 4명
+(질의응답 전 문항과 축어 전문은 부록)</p>
+
+<h3>수급 진단 · 2028년에도 안 돌아선다</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>2028년 전망</td>
+  <td class="rel">「최근 여러 공급사가 알린 확장을 연간 생산능력 증가로 되짚어
+    계산해 보면 여전히 꽤 합리적인 범위 안에 있습니다. 현재 시장 수요 상황을 바탕으로 보면,
+    저희는 2028년에 시장이 우리 쪽으로 돌아설 것으로 보지 않습니다」.
+    마이크론(06-24)의 「공급이 수요를 맞추는 때를 보지 못한다」와 독립적으로 같은 진단임</td></tr>
+<tr class="hl"><td>구조 변화 주장</td>
+  <td class="rel">「인공지능이 이끄는 구조 변화가 메모리 시장의 순환성을 누그러뜨리고
+    있습니다 … 인공지능과 범용 서버가 고대역폭 메모리와 레지스터드 메모리에서 강한 수요를
+    계속 이끌고 있으며, 그것이 스마트폰과 개인용 컴퓨터, 자동차, 소비자 전자용 메모리 공급도
+    제약합니다」.
+    「공급 빡빡함은 앞으로 여러 분기 동안 이어질 것」</td></tr>
+<tr><td>신규 캐파의 성격</td>
+  <td class="rel">「새 생산능력, 곧 새 부지 생산능력은 2028년 너머의 다년 장기계약과
+    맞물립니다」.
+    공급사가 고마진 제품으로 제품 구성을 동적으로 옮기고 있다고 밝혔음</td></tr>
+<tr><td>가격 흐름</td>
+  <td class="rel">「전반적으로 가격 흐름은 계속 더 올라갈 수 있습니다 … 장기 계약은
+    갈수록 안정되고 있습니다. 단기 계약은 새로 대체되는 계약에서 가격이 얼마간 오를
+    가능성이 큽니다. 더 짧은 것이 더 많이 오를 수 있습니다」.
+    ⚠ <b>구체적 폭은 밝히지 않았음</b></td></tr>
+<tr><td>⚠ 4분기</td>
+  <td class="rel"><b>3분기는 「계속 개선」 이며 영업이익률이 <b>「더 높아질 것」</b>.
+    ⚠ 「4분기는 시장 상황 변화에 달려 있습니다. 이 시점에 4분기가 3분기 대비 크게
+    달라질 큰 여지는 보이지 않습니다」</td></tr>
+<tr><td>⚠ 순환성 인정</td>
+  <td class="rel">⚠ 「예, D램 산업은 순환적이라고 봅니다. 특히 말씀드린 저가 품목에서
+    그렇습니다 … 그 생태계는 지금 더 힘들고 얼마간 도움이 필요할 수 있습니다」.
+    다만 「전체 시장의 부족 상황에는 여전히 영향을 주지 않습니다」</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — D램 4위가 증설을 세어 보고도 공급 과잉이 오지 않는다고
+  판단했음.
+  마이크론(3위)과 독립적으로 같은 결론이며, 두 회사 다 증설 일정을 직접 아는 쪽임.</div>
+
+<h3>장기계약 구조 · 마이크론과의 격차</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">난야</th><th class="rel">마이크론(06-24) 대비</th></tr></thead>
+<tbody>
+<tr class="hl"><td>계약 형태</td>
+  <td class="rel"><b>두 종류</b> — ① <b>물량·가격 모두 고정</b>(기간 끝에 갱신)
+    ② 물량만 약정, 가격은 시장 흐름」에 따라 분기 단위 결정</td>
+  <td class="rel">마이크론은 취소 불가 인수 또는 지불 + 가격 상·하한 밴드 + 선수 현금 의
+    세 겹</td></tr>
+<tr class="hl"><td>⚠ 조건 강화</td>
+  <td class="rel">⚠ 웹캐스트 질문 — 「하강 국면에 장기계약 불이행을 막기 위해 인수 또는
+    지불, 가격 하한과 상한, 또는 현금 선급 같은 더 엄격한 조건으로 장기계약을 맺는 것을
+    생각하시겠습니까」 →
+    <b>「예, 아주 좋은 제안이며 검토하겠습니다」</b></td>
+  <td class="rel">마이크론은 이미 16건 체결했고 선수 현금 $180억 근접을 받았음.
+    ⚠ <b>난야는 아직 검토 단계임</b></td></tr>
+<tr><td>가격 결정</td>
+  <td class="rel">「장기 계약도 특정 시점의 공정 시장 가격에 근거합니다」 ·
+    <b>대부분 분기 단위</b></td>
+  <td class="rel">마이크론은 <b>상한·하한 밴드 안에서 분기 협상</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — <b>같은 라운드에서 계약서의 격차가 드러났음</b>.
+  마이크론은 네 겹 설계를 관철했는데, 난야는 그 조건을 제안받고 검토하겠다고 답했음.
+  계약 조건이 업체별로 크게 다르다는 뜻이며, 국내 2社의 협상력 판단에 참고가 됨.</div>
+
+<h3>맞춤형 D램·웨이퍼 대 웨이퍼</h3>
+<ul class="blt">
+<li>「맞춤형 D램은 고객과 함께 일하고 있습니다. 여러 고객과 그 작업을 하고 있습니다.
+  고대역폭 메모리와 관련해서도 고객과 함께 그런 과제를 하고 있을 수 있습니다」.
+  ⚠ 매출 전망은 「고객의 시장 개발에 크게 달려 있어」 주지 않았음</li>
+<li>웨이퍼 대 웨이퍼 접합이 그 안에 포함된다고 확인했음</li>
+<li><b>대만 파운드리와의 이점을 인정했음</b> —
+  「선도 파운드리도 대만 회사라는 점 … 저희 맞춤형 과제를 매끄럽게 하는 데 정말
+  도움이 됩니다. 그런 과제를 여럿 진행하고 있고 도움이 됩니다」</li>
+<li>⚠ 엔비디아 베라 루빈 채택 보도에는 고객 기밀로 답했음 —
+  <b>확인도 부인도 아님</b></li>
+</ul>
+
+<h3>⚠ 정부 지원 · 「D램은 전략 국가 자산」</h3>
+<ul class="blt">
+<li>⚠ <b>질문 원문</b> — 「D램은 더는 그저 범용품이 아닙니다. 전략적 국가 자산이 되고
+  있습니다. 미국과 한국, 중국 정부가 국가 자원을 써서 자국 메모리 회사를 지원합니다.
+  우리 정부가 이것을 인식한다고 보십니까」</li>
+<li>⚠ <b>회사의 답</b> — 「저희 정부는 그동안 특히 TSMC 로부터 로직 쪽 발전을 인식해
+  왔습니다 … 메모리 쪽은 더 많은 지원이 필요한 영역입니다. 그것은 사실입니다」</li>
+<li>⚠ 「이 시점에 D램 산업은 로직 산업에 확실히 뒤처져 있습니다 … 한 부처 다음 또 한
+  부처, 열 개 부처를 거쳐야 한 가지를 처리할 수 있는 대신, 특별 전담 조직과 통합 지원을
+  내놓을 수 있으면 좋겠습니다」</li>
+</ul>
+
+<h3>설비투자·주주환원</h3>
+<ul class="blt">
+<li><b>새 팹</b> — <b>첫 램프업 2028년, 월 3만 웨이퍼 투입</b> ·
+  완전 생산능력 4만 5,000장에 총 NT$160억(건설 포함) ·
+  <b>건설비만 NT$30억 미만</b>(나머지가 장비, <b>극자외선 포함</b>)</li>
+<li><b>기술</b> — <b>1C · 1D · 1E 개발 일정대로</b> ·
+  <b>「2028년에 극자외선을 도입하기 시작할 것」</b> ·
+  적용 노드는 「1C 일 수도, 1D 일 수도, 1E 일 수도 있습니다 … 장비 배치에 달려」</li>
+<li>⚠ 설비투자 NT$520억은 약정 기준이며 지급 기준이 아님 —
+  「아직 지급이 아닙니다. 지금은 NT$69억만 지급되었고 이 숫자는 앞으로의 분기에
+  훨씬 많이 늘어날 것」</li>
+<li><b>배당성향 40% 남짓</b> — <b>「구체적인 숫자를 드릴 수는 없습니다」</b>.
+  <b>직원 상여용 현금을 분기마다 적립 중</b></li>
+</ul>
+
+<h3>질의응답 전 문항</h3>
+
+<h3>티파니 예 (모건스탠리) · 1차</h3>
+<div class="qa"><div class="q">Q1. 앞으로 몇 분기 <b>DDR4·DDR5 가격 흐름</b> 을 어떻게 보는지, 폭은 얼마인지.</div>
+<div class="a">(이페이잉 사장) 「전반적으로 가격 흐름은 계속 더 올라갈 수 있습니다 …
+  장기 계약은 갈수록 안정되고 있습니다. 단기 계약은 새로 대체되는 계약에서 가격이
+  얼마간 오를 가능성이 큽니다」.
+  ⚠ 폭에 대해서는 「아주 구체적인 폭을 드릴 수는 없습니다 … 더 짧은 것이 더 많이
+  오를 수 있습니다」.</div></div>
+<div class="qa"><div class="q">Q1-1. 경쟁사 신규 캐파 가동 뒤 <b>2028~2029년 수급</b> 을 어떻게 보는지.</div>
+<div class="a">(이페이잉 사장) 「최근 여러 공급사가 알린 확장을 연간 생산능력 증가로
+  되짚어 계산해 보면 여전히 꽤 합리적인 범위 안에 있습니다 … 저희는 2028년에 시장이
+  우리 쪽으로 돌아설 것으로 보지 않습니다」.</div></div>
+
+<h3>사이먼 우 (뱅크오브아메리카) · 1차</h3>
+<div class="qa"><div class="q">Q2. 좋은 실적이 <b>ASP +60%</b> 때문인지, 원가 절감은 제한적이었는지.</div>
+<div class="a">(이페이잉 사장) <b>「출하량은 기본적으로 보합입니다」</b> ·
+  「원가 구조는 아주 안정적입니다. 대부분 판매 단가 변화 때문입니다」.</div></div>
+<div class="qa"><div class="q">Q2-1. <b>장기계약 구조</b> 와 가격 협상 주기, 3·4분기 전망, 중국 로컬 D램의 영향, 제품 믹스, 신규 팹 건설비.</div>
+<div class="a">(이페이잉 사장) <b>장기계약 두 종류</b> — <b>물량·가격 모두 고정</b> 과
+  물량만 약정, 가격은 시장 흐름(대부분 분기 단위).
+  3분기 <b>「계속 개선」</b>, 영업이익률 <b>「더 높아질 것」</b>, 4분기는 <b>「큰 변화 여지 없음」</b>.
+  ⚠ 중국 로컬 D램은 「난야에 직접적으로는 아닙니다 … 저희 세계 사업은 꽤 안정적」.
+  믹스는 DDR4+LPDDR4 60%대 후반~70% · DDR5 10% · DDR3 10%.
+  신규 팹 건설비 NT$30억 미만, 나머지 장비(극자외선 포함) · <b>극자외선은 2028년부터</b>.</div></div>
+
+<h3>티파니 예 (모건스탠리) · 2차</h3>
+<div class="qa"><div class="q">Q3. <b>맞춤형 D램·맞춤형 AI 해법</b> 개발과 「고대역폭 메모리 비슷한 제품」 계획.</div>
+<div class="a">(이페이잉 사장) 「맞춤형 D램은 고객과 함께 … 여러 고객과 … 고대역폭
+  메모리와 관련해서도 고객과 함께 그런 과제를 하고 있을 수 있습니다」.
+  ⚠ 매출 전망은 「고객의 시장 개발에 크게 달려 … 구체적인 목표 시점은 드릴 수
+  없습니다」.
+  <b>웨이퍼 대 웨이퍼 접합도 포함된다고 확인했음</b>.</div></div>
+<div class="qa"><div class="q">Q3-1. <b>비인공지능 제품</b> 의 하반기와 2027년 전망, PC·스마트폰 출하 전망.</div>
+<div class="a">(이페이잉 사장) ⚠ 「고급 모델, 고급 제품이 저가 제품보다 나을 수 있습니다.
+  낡은 생태계는 이 기간에 얼마간 자기 조정을 거칠 것입니다」.
+  지원 방침은 「DDR3, 저전력 DDR3, DDR4, 저전력 DDR4 … 저전력 DDR2도 일부
+  여전히 받치고 있습니다」.
+  ⚠ <b>PC·스마트폰 출하 전망에는 답하지 않았음</b>(질문을 못 들었다고 함).</div></div>
+
+<h3>사이먼 우 (뱅크오브아메리카) · 2차</h3>
+<div class="qa"><div class="q">Q4. DDR5 가 10%뿐인데 DDR3·DDR4 수요가 왜 좋은지, 응용 구성, 배당, 설비투자 집행.</div>
+<div class="a">(이페이잉 사장) 「지금 저희가 DDR5 를 더 하지 못하는 이유는 대부분
+  그럴 생산능력이 충분하지 않기 때문입니다. 한편 시장에서 고객은 DDR5 공급을 더 많은
+  공급사에서 받을 수 있습니다. DDR4 와 저전력 DDR4 는 더 제한적입니다」.
+  소비자 정의는 「클라우드가 아닌 것, 모바일이 아닌 것 모두」 이며 <b>60% 초과</b>.
+  배당성향 <b>40% 남짓</b>.
+  ⚠ 설비투자는 <b>「아직 지급이 아닙니다 … 약정 기준」</b>.</div></div>
+
+<h3>마이클 청 (KGI 증권) · 웹캐스트</h3>
+<div class="qa"><div class="q">Q5. <b>「D램은 전략 국가 자산」</b> 인데 대만 정부가 인식하는지, 지원 확보 전략이 있는지.</div>
+<div class="a">(이페이잉 사장) ⚠ 「저희 정부는 … 특히 TSMC 로부터 로직 쪽 발전을 인식해
+  왔습니다 … 메모리 쪽은 더 많은 지원이 필요한 영역입니다. 그것은 사실입니다」.
+  ⚠ 「D램 산업은 로직 산업에 확실히 뒤처져 있습니다 … 특별 전담 조직과 통합 지원을
+  내놓을 수 있으면 좋겠습니다」.</div></div>
+<div class="qa"><div class="q">Q5-1. 웨이퍼 대 웨이퍼에서 <b>대만 파운드리</b> 가 경쟁력을 어떻게 튼튼히 하는지.</div>
+<div class="a">(이페이잉 사장) 「예, 아주 사실입니다 … 저희 맞춤형 과제를 매끄럽게 하는 데
+  정말 도움이 됩니다. 그런 과제를 여럿 진행하고 있고 도움이 됩니다」.</div></div>
+
+<h3>찬디옌 (캐피털 증권) · 웹캐스트</h3>
+<div class="qa"><div class="q">Q6. 하강 국면 불이행을 막기 위해 <b>인수 또는 지불·가격 상하한·현금 선급</b> 을 넣을 것인지.</div>
+<div class="a">(이페이잉 사장) <b>「예, 아주 좋은 제안이며 검토하겠습니다」</b>.
+  ⚠ 마이크론(06-24)은 이미 16건 체결하고 선수 현금 $180억 근접을 받았음 —
+  <b>계약 조건에서 격차가 있다는 뜻임</b>.</div></div>
+
+<h3>쑤이션 (이산 투자자문) · 웹캐스트</h3>
+<div class="qa"><div class="q">Q7. 기가디바이스가 경고한 <b>메모리 순환성</b> 위험을 어떻게 평가하는지.</div>
+<div class="a">(이페이잉 사장) ⚠ 「예, D램 산업은 순환적이라고 봅니다. 특히 … 저가 품목에서
+  … 대부분 인공지능과 관련 없는 저가 품목입니다 … 그 생태계는 지금 더 힘들고」.
+  다만 「전체 시장의 부족 상황에는 여전히 영향을 주지 않습니다」.</div></div>
+<div class="qa"><div class="q">Q7-1. 난야 LPDDR 이 <b>엔비디아 「베라 루빈」 공급망</b> 에 채택됐다는 보도에 대해.</div>
+<div class="a">(이페이잉 사장) ⚠ 「이는 고객의 기밀과 관련되어 있어, 난야는 고객의 영업 비밀과
+  기밀을 존중해야 한다고 말씀드려야겠습니다. 그것에 대해 자세히 말씀드릴 수 없습니다」.
+  ⚠ <b>확인도 부인도 아님</b>.</div></div>
+
+<h3>루이화 (화난 증권) · 웹캐스트</h3>
+<div class="qa"><div class="q">Q8. <b>웨이퍼 가격 인상</b> 이 매출총이익률에 주는 영향과, 소비자 가격 저항 뒤 <b>당겨 오는 흐름</b>.</div>
+<div class="a">(이페이잉 사장) 「2분기의 판매 단가 인상이 저희 매출총이익률을 개선한 가장
+  최근 요인이며, 이 개선은 3분기에도 도움이 될 수 있습니다」.
+  ⚠ 「전반적으로 공급이 계속 더 빡빡해 고객의 중복 발주 요구를 받치기가 아주
+  어렵습니다 … 당겨 오는 흐름을 받치기 어렵습니다」.</div></div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">⚠ <b>이 통화에 한국 기업 이름이 나오지 않았음</b> —
+질문자가 <b>「한국 메모리 업체 같은 연말 특별 상여」</b> 와 「미국과 한국, 중국 정부가 자국 메모리
+회사를 지원한다」 로 한국을 두 번 언급했음.
+이 회사는 국내 D램 3社의 직접 경쟁사이므로 발언이 그대로 업계 진단임</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>축</th><th>방향</th><th class="rel">근거와 🔎 해석</th></tr></thead>
+<tbody>
+<tr class="hl"><td>구세대 D램 부족</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel">DDR4·LPDDR4 가 DDR5 보다 더 부족하다는 공급자 증언 —
+    「고객은 DDR5 공급을 더 많은 공급사에서 받을 수 있습니다. DDR4 와 저전력 DDR4 는
+    더 제한적입니다. 고객이 여러 공급사에서 충분한 공급을 받지 못합니다」.
+    국내 2社가 구세대 라인을 줄인 결과이며, 그 부족이 판가로 돌아오고 있음.
+    아리스타(08-04)가 「DDR4 가 여전히 목록에 있다」고 한 것과 수요 쪽에서 맞물림</td></tr>
+<tr class="hl"><td>2028년 공급 과잉 부정</td><td><span class="badge b-green">우호</span></td>
+  <td class="rel"><b>D램 4위가 증설을 세어 보고 내린 판단임</b> —
+    「최근 여러 공급사가 알린 확장을 연간 생산능력 증가로 되짚어 계산해 보면 …
+    꽤 합리적인 범위 … 2028년에 시장이 우리 쪽으로 돌아설 것으로 보지 않습니다」.
+    마이크론(3위)의 「공급이 수요를 맞추는 때를 보지 못한다」와 독립적으로 같은 결론임.
+    3위와 4위가 따로 같은 말을 했다는 것이 이 판단의 무게임</td></tr>
+<tr class="hl"><td>사이클의 진폭</td><td><span class="badge b-blue">기준</span></td>
+  <td class="rel">다섯 분기 만에 영업이익률 −42.8% → +73.7% 이며
+    판매 단가 전분기 +60% · 전년 +500%인데 출하량은 보합.
+    국내 2社의 실적 추정에서 물량이 아니라 판가가 전부라는 것을 보여 주는 잣대임.
+    ⚠ 거꾸로 판가가 꺾이면 같은 속도로 되돌아온다는 뜻이기도 함(FY2023 매출총이익률 −15.0%)</td></tr>
+<tr class="hl"><td>계약서의 격차</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">마이크론이 네 겹 설계를 관철한 반면 난야는 검토하겠다고 답했음 —
+    take-or-pay·가격 밴드·현금 선급 제안에 <b>「예, 아주 좋은 제안이며 검토하겠습니다」</b>.
+    <b>즉 계약 조건이 업체별로 크게 다름</b>.
+    국내 2社가 어느 쪽에 가까운지가 다음 하강 국면의 완충 두께를 정함</td></tr>
+<tr><td>맞춤형 D램</td><td><span class="badge b-amber">주의</span></td>
+  <td class="rel">4위도 맞춤형 D램·웨이퍼 대 웨이퍼에 들어와 있음 —
+    「여러 고객과 … 고대역폭 메모리와 관련해서도 … 과제를 하고 있을 수」.
+    대만 파운드리와의 같은 나라 이점을 스스로 밝혔음 —
+    「선도 파운드리도 대만 회사 … 맞춤형 과제를 매끄럽게 하는 데 정말 도움」.
+    ⚠ 국내 2社의 맞춤형 고대역폭 메모리에 대만 연합이 경쟁 축으로 붙는 구도임</td></tr>
+<tr><td>⚠ 엔비디아 채택 보도</td><td><span class="badge b-gray">확인 불가</span></td>
+  <td class="rel">⚠ 「난야 LPDDR 이 TSMC 기술로 뒷받침되어 베라 루빈 메모리 공급망에
+    채택」이라는 보도에 고객 기밀로 답했음 — <b>확인도 부인도 아님</b>.
+    ⚠ 사실이라면 저전력 D램 데이터센터 진입에 4위가 들어오는 것이나, 근거가 보도뿐임.
+    <b>다음 분기에 확인할 항목임</b></td></tr>
+<tr><td>⚠ 정부 지원 대비</td><td><span class="badge b-blue">참고</span></td>
+  <td class="rel">⚠ 「미국과 한국, 중국 정부가 국가 자원을 써서 자국 메모리 회사를
+    지원합니다」 라는 질문에 회사가 <b>대만의 메모리 지원 부족을 인정했음</b>.
+    국내 지원 체계가 경쟁사 관점에서 우위로 인식된다는 뜻임</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 국내에 가장 값진 것은 구세대 D램이 더 부족하다는 증언임.
+  4위 업체가 DDR5 를 만들 캐파가 없어 DDR4·LPDDR4 에 캐파를 쓰고 있고,
+  그 이유가 DDR5 는 여러 곳에서 살 수 있는데 DDR4 는 못 사서임.</div>
+<p class="note"><b>이 판단은 국내 2社에 두 갈래로 걸림</b> —
+  ① <b>구세대 라인을 줄인 것이 판가 상승으로 돌아옴</b>(순방향),
+  ② ⚠ 다만 그 캐파를 다시 늘릴 유인이 생기면 부족이 풀림.
+  난야가 구세대에 캐파를 더 쓴다고 밝혔으므로 그 방향이 이미 시작됐음.
+  ⚠ 다음 분기에 DDR4 판가 상승률이 DDR5 를 계속 앞지르는지가 확인 항목임.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">⚠ <b>이 회사는 수치 가이던스를 제시하지 않음</b> — 정성 전망과 설비투자 계획만 밝힘</p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">90,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">NT$M</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="122.19999999999999" y="228.86631111111112" width="42" height="27.133688888888884" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="223.86631111111112" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10,526</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="280.6" y="207.5919111111111" width="42" height="48.4080888888889" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="202.5919111111111" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">18,779</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="439" y="178.42435555555556" width="42" height="77.57564444444444" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="173.42435555555556" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">30,094</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="597.4000000000001" y="129.46462222222223" width="42" height="126.53537777777777" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="124.46462222222223" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">49,087</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="755.8000000000001" y="43.207022222222236" width="42" height="212.79297777777776" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="38.207022222222236" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">82,549</text><text x="864" y="260" font-size="11" fill="#fbbf24">-100%</text><text x="864" y="144" font-size="11" fill="#fbbf24">0%</text><text x="864" y="28" font-size="11" fill="#fbbf24">100%</text><polyline points="143.2,189.648 301.6,133.04 460,94.644 618.4000000000001,68.89199999999997 776.8000000000001,54.50800000000001" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="189.648" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="133.04" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="94.644" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="68.89199999999997" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="54.50800000000001" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 분기 매출, 선은 영업이익률(우축)</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>3분기</td>
+  <td class="rel">「운영 실적이 계속 좋아질 것으로 보며, 운영 실적이 앞으로 몇 분기 동안
+    이어질 수 있다고 봅니다」 ·
+    「영업이익률이 이미 꽤 높다고 봅니다. 3분기에 계속 개선되면 더 높아질 것」</td></tr>
+<tr class="hl"><td>⚠ 4분기</td>
+  <td class="rel">⚠ 「시장 상황 변화에 달려 있습니다. 이 시점에 4분기가 3분기 대비 크게
+    달라질 큰 여지는 보이지 않습니다」</td></tr>
+<tr><td>출하량</td>
+  <td class="rel">연간 <b>10%대 후반 증가</b> 전망 ·
+    ⚠ 「재고 수준이 아주 낮고 2026년 출하 대부분은 재고 소진에 따른 것」</td></tr>
+<tr class="hl"><td>설비투자</td>
+  <td class="rel"><b>연간 NT$520억</b>(상반기 집행 NT$69억) ·
+    <b>대부분 건설, 약 30%가 장비</b> ·
+    ⚠ <b>「아직 지급이 아닙니다 … 약정 기준」</b></td></tr>
+<tr class="hl"><td>새 팹</td>
+  <td class="rel"><b>첫 램프업 2028년, 월 3만 웨이퍼 투입</b> ·
+    완전 생산능력 <b>4만 5,000장에 총 NT$160억</b>(건설 NT$30억 미만, 나머지 장비) ·
+    <b>극자외선 2028년부터</b></td></tr>
+<tr><td>기술</td>
+  <td class="rel">1C · 1D · 1E · 극자외선 개발 일정대로 ·
+    극자외선 적용 노드는 「1C 일 수도, 1D 일 수도, 1E 일 수도 … 장비 배치에 달려」</td></tr>
+<tr><td>주주환원</td>
+  <td class="rel"><b>배당성향 40% 남짓</b>(구체 수치 미공개) · <b>직원 상여 분기마다 적립</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="judge">💡 <b>핵심 판단</b> — 이 회사의 전망에서 읽을 것은 수치가 아니라 시점임.
+  새 팹이 2028년에야 램프업하고 극자외선도 2028년부터임 —
+  <b>2027년까지 이 회사의 공급은 늘지 않음</b>.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>DDR4 대 DDR5</b> — 구세대 판가 상승률이 DDR5 를 계속 앞지르는지.</li>
+<li><b>2028년 판단</b> — 「시장이 우리 쪽으로 돌아설 것으로 보지 않는다」가 유지되는지.</li>
+<li><b>4분기</b> — <b>「큰 변화 여지 없음」이 상향되는지 하향되는지</b>.</li>
+<li><b>계약 조건</b> — take-or-pay·가격 밴드·현금 선급을 실제로 도입하는지.</li>
+<li><b>엔비디아 베라 루빈</b> — <b>LPDDR 채택 보도가 확인되는지</b>.</li>
+<li><b>맞춤형 고대역폭 메모리</b> — <b>고객·일정이 공개되는지</b>.</li>
+<li><b>설비투자</b> — <b>NT$520억 가운데 하반기 집행 속도</b>.</li>
+<li>⚠ <b>중국</b> — <b>「난야에 직접 영향 없음」이 바뀌는지</b>.</li>
+<li>⚠ <b>비AI 저가 품목</b> — 「생태계가 더 힘들다」가 전체 부족에 영향을 주기 시작하는지.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026년 2분기 「난야테크놀로지 실적 컨퍼런스콜」 전문.
+  <b>이페이잉 사장</b>, <b>쑤린친 총괄 부사장</b>, <b>조지프 우 수석 부사장</b>,
+  <b>필립 자오 재무 임원</b>. 전화 애널리스트 2명(질문 4회) + 웹캐스트 4명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음.
+  <b>12월 결산</b> · 통화 <b>TWD</b></li>
+<li><b>제약</b>: ① ⚠ <b>회사가 수치 가이던스를 제시하지 않음</b> — 정성 전망만 밝힘.
+  ② ⚠ 발표 중 매출이 NT$825.49억과 NT$825.97억 두 가지로 나왔음 — 표기 차이로 보임.
+  ③ ⚠ 주당순이익이 회사 발표 NT$14.66과 집계 NT$14.12로 다름 — 산정 기준 차이이며 「확인 불가」.
+  ④ ⚠ <b>가격 인상 폭을 밝히지 않았음</b> — 「아주 구체적인 폭을 드릴 수 없다」.
+  ⑤ ⚠ 맞춤형 D램·고대역폭 메모리의 고객·매출 전망·시점을 밝히지 않았음.
+  ⑥ ⚠ 엔비디아 베라 루빈 채택 보도에 고객 기밀로 답했음 — 확인도 부인도 아님.
+  ⑦ ⚠ <b>PC·스마트폰 출하 전망 질문에 답하지 않았음</b>(질문을 못 들었다고 함).
+  ⑧ ⚠ 2분기 재무활동 유입 NT$795억이 유상증자이므로 주당 지표에 희석이 걸림.
+  ⑨ ⚠ 설비투자 NT$520억은 약정 기준이며 지급 기준이 아님.
+  ⑩ ⚠ 배당성향 40% 남짓」은 회사가 「구체적인 숫자를 드릴 수 없다」고 단서를 달았음.
+  ⑪ <b>컨센서스 수치를 확보하지 못했음</b>.
+  ⑫ ⚠ <b>이 통화에 한국 기업 이름이 나오지 않았음</b> — 질문자가 「한국 메모리 업체」와
+  「한국 정부」를 각각 한 번씩 언급했을 뿐임. ⑤ 는 경쟁사의 업계 진단으로 읽은 것임</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 난야테크놀로지 2026년 2분기 컨퍼런스콜</p>
+<p>사회자: 난야테크놀로지 2026년 2분기 실적 컨퍼런스콜에 오신 것을 환영합니다. 모든 회선은 듣기 전용 상태입니다. 세계 투자자를 위해 이 회의는 영어로만 진행됩니다. 오늘 회의는 약 60분입니다.</p>
+<p>난야테크놀로지 사장 이페이잉 박사가 2026년 2분기 운영을 정리한 뒤 다음 분기 전망과 핵심 메시지를 드립니다. 질의응답에는 총괄 부사장 쑤린친 박사, 수석 부사장 조지프 우, 재무 임원 필립 자오가 함께합니다.</p>
+<p>오늘 발표 자료는 난야테크놀로지 웹사이트에서 내려받으실 수 있습니다. 늘 그렇듯 오늘 논의에는 상당한 위험과 불확실성을 안은 미래 예측 진술이 담길 수 있으며, 실제 결과가 그와 크게 다를 수 있음을 알려 드립니다. 발표 자료의 안전항 고지를 봐 주십시오.</p>
+<p>그럼 운영 정리와 이번 분기 전망을 위해 이페이잉 박사께 넘기겠습니다.</p>
+<p>이페이잉: 여러분, 난야테크놀로지 투자자 컨퍼런스에 오신 것을 환영합니다. 이페이잉입니다.</p>
+<p>발표는 2026년 2분기 매출과 실적으로 시작해, 설비투자와 출하, 그다음 시장 전망, 사업 검토와 전망으로 마무리하겠습니다.</p>
+<p>2026년 2분기 순매출은 825억 4,900만 대만달러로, 1분기 490억 대만달러 남짓 대비 68.2% 올랐습니다. 매출총이익은 656억 1,900만 대만달러로 333억 1,600만 대만달러 대비 97% 올랐습니다. 매출총이익률은 약 79.5%입니다. 영업이익은 608억 2,600만 대만달러로 73.7%이며 1분기 61.3%와 견줍니다. 순이익은 501억 9,200만 대만달러로 순이익률 60.8%이며 1분기 53.1%와 견줍니다.</p>
+<p>2분기 주당순이익은 14.66대만달러로 1분기 8.41대만달러와 견줍니다. 주당순자산은 93.49대만달러로 1분기 62.25대만달러와 견줍니다. 2분기가 1분기 대비 크게 좋아졌습니다.</p>
+<p>분기 매출 비교입니다. 직전 분기 대비 매출이 68.2% 올랐고, 지난해 2분기 대비로는 684.2% 올랐습니다. 판매 단가는 직전 분기 대비 약 60% 올랐고 전년 대비 500% 올랐습니다. 출하량은 직전 분기 대비 보합이고 전년 대비로는 20%대 후반 늘었습니다. 환율은 직전 분기 대비 보합이고 전년 대비로는 한 자릿수 초반 유리했습니다.</p>
+<p>2분기와 1분기를 조금 더 자세히 보면, 순매출 825억 9,700만 대만달러 대 490억 8,700만 대만달러로 68.2% 올랐으며 대부분 판매 단가 상승 때문입니다. 출하량은 직전 분기 대비 보합입니다.</p>
+<p>매출총이익은 656억 1,900만 대만달러로 마진 79.5%이며 1분기 333억 1,600만 대만달러, 마진 67.9%와 견줍니다. 매출총이익이 323억 대만달러 늘었고 주로 더 높은 판매 단가 때문입니다.</p>
+<p>영업비용은 47억 9,300만 대만달러로 1분기 32억 500만 대만달러와 견줍니다. 영업비용이 약 16억 대만달러 늘었고 대부분 직원 이익 분배, 그리고 운영 원가 증가와 연구개발 원가 증가 때문입니다.</p>
+<p>영업이익은 608억 2,600만 대만달러로 영업이익률 73.7%이며 1분기 301억 1,100만 대만달러와 견줍니다. 영업이익이 307억 대만달러 늘었고 대부분 판매 단가 상승 때문입니다.</p>
+<p>맨 아래 순이익은 2분기에 501억 9,200만 대만달러로 순이익률 60.8%이며 1분기 260억 5,800만 대만달러, 순이익률 53.1%와 견줍니다. 순이익이 241억 대만달러 늘었습니다. 기본적으로 영업이익에서 법인세가 65억 대만달러 불리하게 작용한 것을 뺀 것입니다.</p>
+<p>영업비용에서 왼쪽 표의 판매관리비는 2026년 2분기에 15억 6,300만 대만달러입니다. 핵심 이유는 직원 이익 분배 증가와 늘어난 판매 활동입니다. 오른쪽 연구개발비는 계속 늘어 지난 분기 32억 3,000만 대만달러가 되었습니다. 이유도 역시 직원 이익 분배 증가와 늘어난 연구개발 활동입니다.</p>
+<p>현금 상황입니다. 분기 초 잔액은 862억 8,100만 대만달러였고 영업활동 현금이 550억 1,300만 대만달러였습니다. 여기서 설비투자 40억 4,600만 대만달러를 뺍니다. 재무활동에서 795억 900만 대만달러의 큰 유입이 있었고 이는 대부분 2분기에 이루어진 유상증자 때문입니다. 분기 말 잔액은 2,167억 5,700만 대만달러입니다.</p>
+<p>이 표 맨 아래에서 보시듯 2분기 순현금과 현금성 자산은 1,984억 대만달러입니다. 현금성 자산에서 장기부채 184억 대만달러를 뺀 것입니다. 이 숫자는 1분기 685억 대만달러와 견주면 영업활동 현금과 유상증자 유입 덕에 크게 좋아진 것입니다.</p>
+<p>난야의 지난 13년 수익성은 이 도표로 설명됩니다. 위 도표는 순이익입니다. 지난 13년 동안 11년은 상당한 이익을 냈고 두 해는 손실이었습니다. 이는 D램 산업의 순환성이 누그러졌음을 가리킵니다. 또 난야의 지난 13년 반 누적 이익은 2,820억 대만달러입니다. 순현금도 계속 좋아지고 있습니다.</p>
+<p>설비투자와 출하입니다. 왼쪽 설비투자는 올해 520억 대만달러를 쓸 것으로 봅니다. 상반기까지는 69억 대만달러입니다. 올해 설비투자 대부분은 건설이고 약 30%가 장비입니다.</p>
+<p>오른쪽 출하는 올해 전체로 10%대 후반 늘 것으로 봅니다. 2분기는 1분기 대비 기본적으로 보합입니다. 지금 저희 재고 수준은 아주 낮습니다. 2026년 출하 대부분은 재고 소진에 따른 것입니다.</p>
+<p>재무 요약과 전망입니다. 2분기 순이익은 501억 9,000만 대만달러로 주당순이익 14.66대만달러입니다. 2분기 매출총이익률은 79.5%, 순이익률은 60.8%입니다. 상반기 요약으로는 순이익 762억 5,000만 대만달러, 주당순이익 23.38대만달러입니다.</p>
+<p>3분기에는 운영 실적이 계속 좋아질 것으로 보며, 운영 실적이 앞으로 몇 분기 동안 이어질 수 있다고 봅니다.</p>
+<p>운영 갱신과 전망입니다. 서버를 비롯한 인공지능 기반이 저희 매출의 20% 넘게 보탭니다. 저희 새 팹의 첫 램프업은 2028년으로 잡혀 있으며 월 3만 웨이퍼 투입까지 갑니다. 새 팹의 완전 생산능력 4만 5,000장에 대한 총 설비투자 계획은 건설을 포함해 160억 대만달러입니다.</p>
+<p>새 개발인 1C, 1D, 1E 와 극자외선 개발은 일정대로입니다. 저희는 DDR5, LPDDR5, DDR4, LPDDR4, DDR3, LPDDR3 를 아우르는 넓은 제품 묶음을 계속 제공할 것입니다. 맞춤형 인공지능과 웨이퍼 대 웨이퍼 제품, 그리고 인공지능 기반 해법도 계속 받칠 것입니다.</p>
+<p>환경·사회·지배구조 인정으로는 다우존스 지속가능성 세계지수에 다섯 해 연속 선정되었고, S&P 글로벌 지속가능성 연감 회원에도 일곱 해 연속 선정되었습니다.</p>
+<p>시장 전망입니다. 첫째, 인공지능이 이끄는 구조 변화가 메모리 시장의 순환성을 누그러뜨리고 있습니다. 인공지능과 범용 서버가 고대역폭 메모리와 레지스터드 메모리에서 강한 수요를 계속 이끌고 있으며, 그것이 스마트폰과 개인용 컴퓨터, 자동차, 소비자 전자용 메모리 공급도 제약합니다. 공급 빡빡함은 앞으로 여러 분기 동안 이어질 것으로 봅니다. 다년 장기계약이 공급과 수요를 맞춰 가고 있습니다.</p>
+<p>공급 쪽에서는 지금 이 순간에도 공급사가 생산능력을 넓히면서 마진이 더 높은 제품으로 제품 구성을 동적으로 옮기고 있습니다. 새 생산능력, 곧 새 부지 생산능력은 2028년 너머의 다년 장기계약과 맞물립니다.</p>
+<p>수요 쪽은 주로 인공지능이 이끌며, 그래픽처리장치에서 중앙처리장치, TPU, 주문형 반도체로 이어지는 진화가 고대역폭 메모리와 LPDDR5, DDR5 에서 튼튼한 수요를 이끕니다. 또 인공지능 기반이 기업용 SSD 와 스마트 네트워크 카드, 베이스보드 관리 컨트롤러에서 더 높은 용량, 더 높은 성능의 D램 채택을 앞당기고 있습니다.</p>
+<p>범용 쪽, 곧 인공지능과 관련 없는 응용에서는 고급 시장과 고급 제품 모델이 유리합니다. 그 결과 최종 시장 전반에서 가격 조정이 일어나고 있습니다.</p>
+<p>전체적으로 이 구조 전환이 메모리 부족을 심화시키면서 에이전트형 인공지능, 가장자리 인공지능, 물리 인공지능 같은 다양한 인공지능 혁신을 키우고 있습니다.</p>
+<p>이것으로 발표를 마치겠습니다. 이제 질의응답으로 넘어가겠습니다.</p>
+<p>사회자: 이페이잉 박사님, 고맙습니다. 이제 질의응답으로 넘어가겠습니다. 전화 참여자부터 받고 이어서 웹캐스트 문자 질문을 받겠습니다. 첫 질문은 모건스탠리의 티파니 예 님입니다.</p>
+<p>티파니 예: 질문 받아 주셔서 고맙습니다. 훌륭한 결과를 축하드립니다. 첫 질문은 앞으로 몇 분기 동안 DDR4 와 DDR5 의 전반적인 가격 흐름을 어떻게 보시느냐입니다. 후속 질문도 있습니다. 고맙습니다.</p>
+<p>이페이잉: 티파니, 질문을 잘 못 들었습니다. 판매 단가를 말씀하시는 것입니까, DDR4 와 DDR5 판매 단가입니까.</p>
+<p>티파니 예: 예, 가격 흐름입니다.</p>
+<p>이페이잉: 가격 흐름이군요. 알겠습니다.</p>
+<p>티파니 예: 예, 고맙습니다.</p>
+<p>이페이잉: 전반적으로 가격 흐름은 계속 더 올라갈 수 있습니다. 그것은 시장의 부문마다, 그리고 단기 계약이냐 장기 계약이냐에 따라 다릅니다. 장기 계약은 갈수록 안정되고 있습니다. 단기 계약은 새로 대체되는 계약에서 가격이 얼마간 오를 가능성이 큽니다.</p>
+<p>티파니 예: 알겠습니다. 폭을 조금 나눠 주실 수 있습니까.</p>
+<p>이페이잉: 폭 말입니까.</p>
+<p>티파니 예: 예.</p>
+<p>이페이잉: 아주 구체적인 폭을 드릴 수는 없습니다. 전반적으로 말씀드린 대로 아주 장기인 계약은 가격이 비교적 안정적입니다. 비교적 단기인 것은 가격이 어떤 식으로든 계속 나아질 수 있습니다. 더 짧은 것이 더 많이 오를 수 있습니다.</p>
+<p>티파니 예: 알겠습니다. 두 번째 질문은, 가까운 시일에 수급이 여전히 꽤 어긋나 있다고 하셨는데, 경쟁사나 동종 업체 일부가 새 생산능력을 가동한 뒤인 2028년이나 2029년의 수급 상황을 어떻게 보시는지 나눠 주시겠습니까. 고맙습니다.</p>
+<p>이페이잉: 저희가 시장 정보에서 파악한 바로는, 최근 여러 공급사가 알린 확장을 연간 생산능력 증가로 되짚어 계산해 보면 여전히 꽤 합리적인 범위 안에 있습니다. 현재 시장 수요 상황을 바탕으로 보면, 저희는 2028년에 시장이 우리 쪽으로 돌아설 것으로 보지 않습니다.</p>
+<p>티파니 예: 알겠습니다. 이페이잉 박사님, 질문 받아 주셔서 고맙습니다. 다시 넘기겠습니다.</p>
+<p>이페이잉: 티파니, 고맙습니다.</p>
+<p>사회자: 다음 질문은 뱅크오브아메리카의 사이먼 우 님입니다.</p>
+<p>사이먼 우: 예, 이페이잉 박사님, 대단히 고맙습니다. 훌륭한 결과를 축하드립니다. 아주 좋은 2분기 결과의 핵심 기여 요인은 직전 분기 대비 60%가 넘는 판매 단가 상승으로 보입니다. 출하량은 아주 보합이었고요. 2분기에 원가 구조도 크게 바뀌지 않았을 것 같습니다.</p>
+<p>이페이잉: 첫 질문의 답은 예입니다. 저희 출하량은 기본적으로 보합입니다.</p>
+<p>사이먼 우: 원가 구조도, 직전 분기 대비 원가 절감도 아주 제한적이었지요.</p>
+<p>이페이잉: 원가 구조는 아주 안정적입니다. 대부분 판매 단가 변화 때문입니다.</p>
+<p>사이먼 우: 예. 일부 고객이 장기 계약을 요청했고 선급금도 있었던 것으로 기억합니다만, 한 분기에 판매 단가가 60% 넘게 올랐습니다. 그러면 여전히 사업 대부분이 월별, 분기별 가격 협상에 근거한다는 뜻입니까.</p>
+<p>이페이잉: 장기 계약도 특정 시점의 공정 시장 가격에 근거합니다. 기본적으로 이 모두가 시장 변화 상황과 관련됩니다.</p>
+<p>사이먼 우: 예. 예를 들어 어떤 고객이 장기 계약을 요청하고 난야테크가 동의한다면, 그것은 주로 물량에 대한 것이고 가격은 월별이나 분기별로 협상 가능하다는 것이지요.</p>
+<p>이페이잉: 장기 계약에는 여러 종류가 있습니다.</p>
+<p>사이먼 우: 예.</p>
+<p>이페이잉: 물량과 가격을 모두 고정하는 장기 계약이 있습니다. 그러면 양쪽 약정 기간이 끝날 때 갱신합니다. 그런 장기 계약이 많았습니다. 또</p>
+<p>사이먼 우: 예.</p>
+<p>이페이잉: 약정 물량을 논의하고 가격은 시장 흐름에 따라 정하는 장기 계약도 있습니다.</p>
+<p>사이먼 우: 시장 흐름에 따른다는 것은 월 단위입니까, 분기 단위입니까. 아니면 반반입니까.</p>
+<p>이페이잉: 대부분 분기 단위입니다.</p>
+<p>사이먼 우: 예. 지금까지 난야테크의 훌륭한 결과는 판매 단가 상승에 근거합니다. 9월 분기나 12월 분기에 대해 설명해 주실 것이 있습니까. 여전히 오르는 흐름으로 보십니까.</p>
+<p>이페이잉: 3분기는 말씀드린 대로 저희 운영 실적이 계속 좋아질 가능성이 큽니다.</p>
+<p>사이먼 우: 예.</p>
+<p>이페이잉: 난야의 운영 관점에서 영업이익률이 이미 꽤 높다고 봅니다. 3분기에 계속 개선되면 더 높아질 것입니다. 4분기는 시장 상황 변화에 달려 있습니다. 이 시점에 4분기가 3분기 대비 크게 달라질 큰 여지는 보이지 않습니다.</p>
+<p>사이먼 우: 예. 지금까지 중국 로컬 D램 업체의 매출 증가, 생산 증가, 높은 마진의 영향은 보지 못하십니까. 그들도 로컬 시장 상장 절차를 밟고 있는데요.</p>
+<p>이페이잉: 난야에 직접적으로는 아닙니다.</p>
+<p>사이먼 우: 예.</p>
+<p>이페이잉: 중국 사업을 포함한 저희 세계 사업은 꽤 안정적이었습니다.</p>
+<p>사이먼 우: 여전히 DDR3 와 DDR4 가 전체 매출의 80% 넘게이고 DDR5 는 20% 미만입니까. 구성이 대략 어떻습니까.</p>
+<p>이페이잉: 지금은 DDR4 비중이 더 큽니다. DDR5 와 DDR3 는 대략 같습니다.</p>
+<p>사이먼 우: 20 대 20 말씀이십니까. DDR5 20%, DDR3 20% 말입니까.</p>
+<p>이페이잉: 아마 10과 10일 것이고 저전력도 있습니다. DDR4 를 저전력까지 포함해 말씀하시면 70% 정도이고 그다음 10과 10, 나머지가 10%입니다.</p>
+<p>사이먼 우: DDR4 와 저전력 DDR4 를 합쳐 70% 넘게라는 말씀이지요.</p>
+<p>이페이잉: 60% 몇쯤, 70%에 가깝습니다. DDR4 말입니다.</p>
+<p>사이먼 우: 70%요.</p>
+<p>이페이잉: 예. DDR4 와 저전력 DDR4 입니다.</p>
+<p>사이먼 우: 예.</p>
+<p>이페이잉: 사이먼, 이것은 고객 요청에 따라 조금씩 바뀝니다.</p>
+<p>사이먼 우: 예. DDR5 만은 10% 범위입니까.</p>
+<p>이페이잉: 예, 10% 범위입니다.</p>
+<p>사이먼 우: 예, 알겠습니다. 투자자를 위해 마지막으로 하나 여쭙겠습니다. 4만 5,000장에 160억 대만달러 지출을 말씀하셨는데, 건설비가 대략 얼마입니까. 50억 대만달러쯤입니까.</p>
+<p>이페이잉: 지금으로서는 건설비만 따로 보면 30억 대만달러 미만, 아마 20억 몇쯤일 것입니다.</p>
+<p>사이먼 우: 나머지가 장비군요.</p>
+<p>이페이잉: 나머지가 장비입니다. 극자외선도 포함됩니다.</p>
+<p>사이먼 우: 극자외선은 1E 다음부터니까 1F 기술쯤이겠군요.</p>
+<p>이페이잉: 저희는 2028년에 극자외선을 도입하기 시작할 것입니다.</p>
+<p>사이먼 우: 1E 노드까지는 필요 없다는 말씀이군요.</p>
+<p>이페이잉: 1C 일 수도, 1D 일 수도, 1E 일 수도 있습니다.</p>
+<p>사이먼 우: 그 가운데 하나에 극자외선을 쓰실 수 있다는 말씀이군요.</p>
+<p>이페이잉: 예. 저희 장비 배치에 달려 있습니다.</p>
+<p>사이먼 우: 알겠습니다. 대단히 고맙습니다. 다른 분도 질문하실 것 같으니 저는 여기까지 하고 나중에 다시 여쭙겠습니다. 정말 고맙습니다.</p>
+<p>이페이잉: 사이먼, 천만에요.</p>
+<p>사회자: 다음 질문은 모건스탠리의 티파니 예 님입니다.</p>
+<p>티파니 예: 이페이잉 박사님, 다시 질문 받아 주셔서 고맙습니다. 맞춤형 D램 또는 맞춤형 인공지능 해법 개발에 대해 여쭙고 싶습니다. 고대역폭 메모리와 비슷한 제품을 개발할 계획이 있습니까. 고맙습니다.</p>
+<p>이페이잉: 맞춤형 D램은 고객과 함께 일하고 있습니다. 여러 고객과 그 작업을 하고 있습니다. 고대역폭 메모리와 관련해서도 고객과 함께 그런 과제를 하고 있을 수 있습니다.</p>
+<p>티파니 예: 이런 맞춤형 고대역폭 메모리 제품에 대한 매출 전망이 있습니까.</p>
+<p>이페이잉: 그것은 고객의 시장 개발에 크게 달려 있습니다. 지금은 구체적인 전망을 드릴 수 없습니다. 어느 고객이 더 성공할지, 더 오래 걸릴지에 달려 있습니다. 고객의 과제 일정에 달려 있습니다. 다시 말씀드리면 저희는 고객의 성공을 돕기 위해 최선을 다할 것입니다. 그것이 저희 목표입니다. 구체적인 목표 시점은 지금 드릴 수 없습니다.</p>
+<p>티파니 예: 알겠습니다. 여기에는 앞서 보여 주신 웨이퍼 대 웨이퍼 과제도 들어갑니까.</p>
+<p>이페이잉: 예, 웨이퍼 대 웨이퍼 접합입니다. 예, 모두 들어갑니다.</p>
+<p>티파니 예: 알겠습니다. 두 번째 질문은 인공지능과 관련 없는 제품에 대한 관찰과, 하반기와 2027년 전망입니다.</p>
+<p>이페이잉: 비인공지능은 방금 말씀드린 대로 지금은 고급 모델, 고급 제품이 저가 제품보다 나을 수 있습니다. 낡은 생태계는 이 기간에 얼마간 자기 조정을 거칠 것입니다.</p>
+<p>티파니 예: 알겠습니다. 마지막으로, 2027년 개인용 컴퓨터와 스마트폰 출하를 어떻게 보십니까. 전년 대비 보합으로 보십니까, 계속 감소로 보십니까.</p>
+<p>이페이잉: 티파니, 죄송합니다만 질문을 잘 못 들었습니다. 우선 방금 비인공지능 질문에 대해 말씀드리면, 난야는 방금 말씀드린 제품 묶음, 곧 DDR3, 저전력 DDR3, DDR4, 저전력 DDR4 를 통해 비인공지능 고객을 계속 받칠 것입니다. 저전력 DDR2 도 일부 여전히 받치고 있습니다. 또 곧 나올 DDR5 와 저전력 DDR5 도 비인공지능 응용을 위해 받칠 것입니다.</p>
+<p>티파니 예: 알겠습니다. 고맙습니다.</p>
+<p>사회자: 다음 질문은 뱅크오브아메리카의 사이먼 우 님입니다.</p>
+<p>사이먼 우: 이페이잉 박사님, 다시 대단히 고맙습니다. 장기 흐름을 다시 확인하고 싶습니다. 개인용 컴퓨터와 스마트폰, 심지어 서버까지 대부분 DDR5 나 저전력 DDR5 가 필요한데, 2분기 결과를 보면 DDR5 가 전체 매출의 10% 범위에 머물러 있습니다. 그러면 DDR3, DDR4 수요가 여전히 꽤 좋다는 뜻인데, 왜 그런지 짚어 주시겠습니까.</p>
+<p>이페이잉: 지금은</p>
+<p>사이먼 우: 예.</p>
+<p>이페이잉: 사이먼, 지금은 DDR4, 저전력 DDR4, 심지어 DDR3 와 DDR5 에 대한 고객 수요가 아주 강합니다. 지금 저희가 DDR5 를 더 하지 못하는 이유는 대부분 그럴 생산능력이 충분하지 않기 때문입니다. 한편 시장에서 고객은 DDR5 공급을 더 많은 공급사에서 받을 수 있습니다. DDR4 와 저전력 DDR4 는 더 제한적입니다. 고객이 여러 공급사에서 충분한 공급을 받지 못합니다. 그래서 저희가 이 영역에 생산능력을 더 쓰는 것입니다.</p>
+<p>사이먼 우: 어떤 응용에 집중하고 계신지 다시 말씀해 주시겠습니까. 여전히 소비자가 매출의 50% 넘게입니까.</p>
+<p>이페이잉: 전반적으로 저희의 소비자 정의는 아주 넓습니다. 클라우드가 아닌 것, 휴대전화·모바일이 아닌 것 모두를 소비자 범위에 넣습니다. 자동차와 산업이 들어갑니다. 일부 통신도 소비자에 들어가지만 고급 통신은 인공지능 기반에 들어갑니다.</p>
+<p>사이먼 우: 이것을 다 합치면 여전히 60% 넘습니까.</p>
+<p>이페이잉: 예.</p>
+<p>사이먼 우: 나머지가 개인용 컴퓨터와 서버, 일부 모바일이군요.</p>
+<p>이페이잉: 맞습니다.</p>
+<p>사이먼 우: 알겠습니다. 재무 질문에 가깝습니다. 현금이 아주 많으십니다. 축하드립니다. 그 큰 금액을 주주에게, 또는 직원에게 어떻게 돌려주실 생각이십니까.</p>
+<p>이페이잉: 배당 말씀이십니까.</p>
+<p>사이먼 우: 배당과 한국 메모리 업체 같은 연말 특별 상여 말입니다.</p>
+<p>이페이잉: 말씀드린 대로 이미 계획하고 있고 직원 상여 분배를 위해 현금을 얼마간 적립하기 시작했습니다. 숫자에서 말씀드린 대로입니다. 그것이 직원 쪽입니다. 배당 쪽에서는 앞으로의 장비와 설비투자 성장 필요를 생각하면서 배당을 나누는 데 신경 쓰겠습니다. 전반적으로 투자자에게도 배당으로 돌려드릴 것입니다.</p>
+<p>사이먼 우: 배당성향은 30%, 40%, 20% 가운데 어느 쪽입니까.</p>
+<p>이페이잉: 40% 남짓 범위일 수 있습니다. 지금 구체적인 숫자를 드릴 수는 없습니다.</p>
+<p>사이먼 우: 40% 남짓이라는 것은 순이익 대비 말씀이시군요.</p>
+<p>이페이잉: 예.</p>
+<p>사이먼 우: 그 순이익은 2분기 기준이고 특별 상여나 직원 성과급은 이미 비용으로 반영되어 있고요.</p>
+<p>이페이잉: 비용 일부가 반영되어 있습니다.</p>
+<p>사이먼 우: 2분기에요.</p>
+<p>이페이잉: 예, 2분기입니다. 1분기에도 있었습니다.</p>
+<p>사이먼 우: 1분기에도요.</p>
+<p>이페이잉: 예. 분기마다 직원 상여를 위해 현금을 계속 적립할 것입니다.</p>
+<p>사이먼 우: 예. 올해 목표 지출이 520억 대만달러인데 1·2분기에 69억 대만달러뿐입니다. 남은 400억 대만달러 넘는 설비투자를 어떻게 쓰실 것입니까.</p>
+<p>이페이잉: 지출은 저희 대금 지급에 근거합니다. 건설을 할 때 저희는 검토와 그 엔지니어링 작업의 인수 일정을 갖고 있습니다. 특정 시점에만 지급을 시작합니다. 건설은 일정대로 계속 진행되고 있습니다. 지급 시점이 아직 오지 않았을 뿐입니다. 모든 엔지니어링 검사와 검토를 마치고 인수 기준이 충족되어야 지급합니다.</p>
+<p>사이먼 우: 520억 대만달러 설비투자는 실제 지급 기준이 아니라 약정 기준이군요.</p>
+<p>이페이잉: 아직 지급이 아닙니다. 지금은 69억 대만달러만 지급되었고 이 숫자는 앞으로의 분기에 훨씬 많이 늘어날 것입니다.</p>
+<p>사이먼 우: 예, 알겠습니다. 대단히 고맙습니다.</p>
+<p>이페이잉: 사이먼, 천만에요.</p>
+<p>사회자: 전화 질문이 더 없는 것으로 보여 웹캐스트 질문으로 넘어가겠습니다. 이페이잉 박사님, 시작해 주십시오.</p>
+<p>이페이잉: 예. 첫 질문은 KGI 증권의 마이클 청 님입니다.</p>
+<p>첫 질문은 「D램은 더는 그저 범용품이 아닙니다. 전략적 국가 자산이 되고 있습니다. 미국과 한국, 중국 정부가 국가 자원을 써서 자국 메모리 회사를 지원합니다. 우리 정부가 이것을 인식한다고 보십니까. 그렇지 않다면 우리 가치를 보여 주고 더 강한 정부 지원을 확보할 전략이 있습니까」입니다.</p>
+<p>아주 좋은 질문입니다. 예, 저희 정부는 그동안 특히 TSMC 로부터 로직 쪽 발전을 인식해 왔습니다. 아주 잘 인식되고 있습니다. 메모리 쪽은 더 많은 지원이 필요한 영역입니다. 그것은 사실입니다.</p>
+<p>정부 구조는 꽤 복잡합니다. 중앙정부에서 지방정부, 개별 부처 등으로 꽤 복잡합니다. 어떤 정부 부서는 D램 산업에 아주 도움이 되었다고 말씀드리겠습니다. 아주 도움이 되었습니다. 어떤 부서는 그리 도움이 되지 않습니다. 그것도 사실입니다. 저희는 여러 부서의 정부와 계속 일하며 D램 산업에 대한 이해를 얻으려고 애쓸 것입니다.</p>
+<p>이 시점에 D램 산업은 로직 산업에 확실히 뒤처져 있습니다. 특히 어떤 정부에 대해서는, 한 부처 다음 또 한 부처, 열 개 부처를 거쳐야 한 가지를 처리할 수 있는 대신, 특별 전담 조직과 특별 지원, 통합 지원을 내놓을 수 있으면 좋겠습니다. 그것이 앞으로 D램 산업의 성장에 필요할 것이고 저희는 계속 그 일을 할 것입니다.</p>
+<p>두 번째 질문은 표준 고대역폭 메모리와 웨이퍼 대 웨이퍼에서 로직 기반 인공지능의 역할이 갈수록 중요해지고 있다는 것입니다. 예, 아주 사실입니다. 선도 파운드리도 대만 회사라는 점을 볼 때 그것이 웨이퍼 대 웨이퍼 제품의 경쟁력을 어떻게 튼튼히 하는지 나눠 주시겠습니까.</p>
+<p>예, 저희 맞춤형 과제를 매끄럽게 하는 데 정말 도움이 됩니다. 그런 과제를 여럿 진행하고 있고 도움이 됩니다.</p>
+<p>다음 질문은 캐피털 증권의 찬디옌 님입니다. 첫 질문은 「하강 국면에 장기계약 불이행을 막기 위해 인수 또는 지불, 가격 하한과 상한, 또는 현금 선급 같은 더 엄격한 조건으로 장기계약을 맺는 것을 생각하시겠습니까」입니다.</p>
+<p>예, 아주 좋은 제안이며 검토하겠습니다.</p>
+<p>다음 질문은 이산 투자자문의 쑤이션 님입니다. 첫 질문은 「최근 기가디바이스가 메모리 산업이 본질적으로 순환적이라고 경고했습니다. 회사는 현재 산업 전망과 이 잠재 위험을 어떻게 평가합니까」입니다.</p>
+<p>예, D램 산업은 순환적이라고 봅니다. 특히 말씀드린 저가 품목에서 그렇습니다. 이 시점에 그것은 대부분 인공지능과 관련 없는 저가 품목입니다. 그것은 아주 사실이며 그 생태계는 지금 더 힘들고 얼마간 도움이 필요할 수 있습니다.</p>
+<p>전체적으로 시장 상황은 공급 부족으로 남아 있습니다. 지금 그 소액 품목 생태계 문제와 그들의 어려운 사업에도 불구하고 전체 시장의 부족 상황에는 여전히 영향을 주지 않습니다.</p>
+<p>두 번째 질문은 「난야의 저전력 D램 제품이 TSMC 기술로 뒷받침되어 엔비디아의 차세대 인공지능 플랫폼 베라 루빈의 메모리 공급망에 성공적으로 설계 채택되었다는 시장 보도가 있었습니다. 경영진이 이 보도에 대해 추가로 설명하거나 갱신해 주실 수 있습니까」입니다.</p>
+<p>이는 고객의 기밀과 관련되어 있어, 난야는 고객의 영업 비밀과 기밀을 존중해야 한다고 말씀드려야겠습니다. 그것에 대해 자세히 말씀드릴 수 없습니다.</p>
+<p>다음 질문은 화난 증권의 루이화 님입니다. 두 가지 질문을 주셨습니다. 첫 질문은 「최근 웨이퍼 가격 인상이 매출총이익률에 어떤 영향을 줍니까」입니다.</p>
+<p>2분기의 판매 단가 인상이 저희 매출총이익률을 개선한 가장 최근 요인이며, 이 개선은 3분기에도 도움이 될 수 있습니다.</p>
+<p>두 번째 질문은 「앞선 소비자 가격 저항 뒤에 당겨 오는 흐름이 나아지는 것을 보고 계십니까」입니다.</p>
+<p>전반적으로 공급이 계속 더 빡빡해 고객의 중복 발주 요구를 받치기가 아주 어렵습니다. 예, 모든 고객이 더 많은 지원을 원하지만 이 시점에 공급 부족이 있습니다. 당겨 오는 흐름을 받치기 어렵습니다.</p>
+<p>이것으로 인터넷 질문을 마칩니다.</p>
+<p>사회자: 이페이잉 박사님, 고맙습니다. 여러분, 이것으로 오늘 컨퍼런스콜을 마칩니다. 다시 듣기는 지금부터 세 시간 안에 난야테크놀로지 웹사이트에서 들으실 수 있습니다. 다음 분기에 다시 뵙기를 바랍니다. 참여해 주셔서 고맙습니다. 좋은 하루 보내십시오. 이제 연결을 끊으셔도 됩니다.</p>
+<p>이페이잉: 고맙습니다. 안녕히 계십시오.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Welcome to Nanya Technology&#x27;s 2026 second quarter earnings conference call. All lines are in a listen-only mode. The conference will be held only in English for investors around the world. Today&#x27;s conference will be approximately 60 minutes. Nanya Technology&#x27;s President, Dr. Pei-Ing Lee, will summarize our operations in the second quarter of 2026, followed by our guidance for the next quarter and key messages. Nanya Technology&#x27;s Executive Vice President, Dr. Lin-Chin Su, Senior Vice President, Mr. Joseph Wu, and Financial Executive, Mr. Philip Zhao, will join us as we open our Q&amp;A session. Today&#x27;s presentation materials are available for download at Nanya Technology&#x27;s website at www.nanya.com. As usual, we would like to remind everyone that today&#x27;s discussions may contain forward-looking statements that are subject to significant risks and uncertainties, which could cause the actual result to differ materially from those contained in the forward-looking statement. Please refer to the safe harbor notice that appears in our presentation slide. Now, I would like to turn the call over to Nanya Technology&#x27;s President, Dr. Pei-Ing Lee, for the summary of operations and current quarter guidance. Dr. Lee, please begin.
+
+Pei-Ing Lee: Ladies and gentlemen, welcome to Nanya Technology investor conference. I&#x27;m Pei-Ing Lee. Content of my presentation to you starts with the Q2 2026 revenue and result, followed by CapEx and shipment, then market outlook, conclude by business review and outlook. For Q2 2026, our net sale, TWD 82.549 billion, compared to Q1, TWD 49 billion or so, that is up by 68.2%. Gross profit, TWD 65.619 billion versus TWD 33.316 billion, up by 97%. Gross margin comes to around 79.5%. Operating income, TWD 60.826 billion at 73.7% versus Q1 at 61.3%. And comes to net income at the number seven, nine. Net income comes to TWD 50.192 billion at net margin of 60.8% and versus Q1 of 53.1%. Our earning per share for Q2, TWD 14.66 per share versus Q1 of TWD 8.41 per share. Book value, TWD 93.49 per share versus Q1 of TWD 62.25. Okay. That&#x27;s a significant improvement from Q2 compared to Q1. Quarterly revenue result comparison. Q-to-Q, revenue up by 68.2% and compared to Q2 last year, up by 684.2%. For ASP, Q-to-Q increased by around 60% and year-to-year increased by 500%. Our shipment Q-to-Q wise is flat and year-to-year comparison increasing by high 20s. Exchange rate is flat and year-to-year wise is favorable, low single digit. For the Q2 and Q1 comparison in more detail, the net sale, TWD 82.597 billion versus TWD 49.087 billion, up by 68.2%, mostly by increasing in ASP. Okay? Our shipment Q-to-Q remain flat. For gross profit, TWD 65.619 billion, a margin of 79.5% versus Q1 of TWD 33.316 billion, a margin of 67.9%. The gross profit increased by TWD 32.3 billion, mainly due to higher ASP. Operating expense, TWD 4.793 billion versus Q1 TWD 3.205 billion. The increase in operating expense is about TWD 1.6 billion, mostly due to employee profit sharing, as well as the operating cost increasing and R&amp;D cost increase. Operating income comes to TWD 60.826 billion, an operating margin of 73.7% versus Q1 of TWD 30.111 billion. Operating income increased by TWD 30.7 billion, mostly due to ASP increase. Net income, at the bottom line here, the net income in Q2, TWD 50.192 billion, a net margin of 60.8% compared to Q1 of TWD 26.058 billion, a net margin 53.1%. The net income increased by TWD 24.1 billion. This basically is operating income minus the income tax unfavorable by TWD 6.5 billion. For operating expense on the left-hand side of the table you see the SG&amp;A expense at Q2 2026, it comes to TWD 1.563 billion. The key reason is due to higher employee profit sharing and expanded sale activity. The right-hand side, R&amp;D expense, it has been increasing continuously to TWD 3.23 billion for the last quarter. The reason behind it is also again due to higher employee profit sharing and expanded R&amp;D activities. For cash situation, beginning of the quarter, the beginning balance is TWD 86.281 billion, with the cash from operating income, TWD 55.013 billion. Then minus capital expenditure, TWD 4.046 billion. We have a significant improvement in the financial activities, income of TWD 79.509 billion. This is mostly due to private placement happened on Q2. The end balance for the quarter is TWD 216.757 billion. With the bottom line that you may see at the bottom of this chart is that the Q2, our net cash and equivalent comes to TWD 198.4 billion. This takes the cash equivalent minus the long-term debt of TWD 18.4 billion. This number compared to Q1 TWD 68.5 billion is significant improvement due to the cash from operating activity as well as the private placement injection. For Nanya, our profitability over the past 13 years is described by this chart. On the top chart is the net income. For the past 13 years, we had substantially profit for 11 and then the two years of loss. This indicated that the cyclicality has been mitigated in DRAM industry. Also for accumulated profit for the last 13.5 years for Nanya is TWD 282 billion. For net cash, it is also continually improving. For CapEx and shipment, left-hand side, the CapEx, we expect to spend TWD 52 billion for the CapEx. First half, so far is TWD 6.9 billion. Most of the CapEx for this year will be for construction with around 30% for capital equipment. Shipments on the right-hand side of the chart. This year, we expect for the whole year will be up by high teens. Q2 compared to Q1 is basically flat. At this time, we have very low inventory level. For this 2026, most of the shipment is due to the inventory consumption. For financial summary and outlook, our Q2 net profit is TWD 50.19 billion with EPS of TWD 14.66 per share. Q2 gross margin is 79.5%, net margin of 60.8%. For the first half summary, net profit of TWD 76.25 billion, with EPS of TWD 23.38 per share. For Q3, we are expecting operational results to continue to improve, and also operational results may be sustainable in the next few quarters. For operation update and outlook, for our AI infrastructure, including the server, contribute to more than 20% of our revenue. Our new fab, first fab ramp-up, is scheduled for 2028, for up to 30,000 wafers start per month. Total CapEx plan is TWD 16 billion for the full capacity of 45,000 for the new fab. That is including constructions. For our new development 1C, 1D, and 1E, EUV development is on schedule. We will continue to provide broad product portfolio, including DDR5, LPDDR5, DDR4, LPDDR4, DDR3, and LPDDR3. We will continue to support customized AI, wafer-to-wafer products, and also AI infrastructure solutions. For ESG recognitions, we were selected in the Dow Jones Sustainability World Index for the fifth consecutive year. We are also selected in S&amp;P Global Sustainability Yearbook member for the seventh consecutive year. For market outlook, market-wise, the first point is AI-driven structural change is mitigating memory market cyclicality. AI and general purpose server continue to drive strong demand in High Bandwidth Memory and registered memory, which also constrain memory supply for smartphone, PC, automotive, and consumer electronics. The supply tightness is expected to persist over the next several quarters. Multi-year long-term agreement is aligning between supply and demand. For the supply side, the suppliers are expanding capacity as we speak, while dynamically shifting their product mix for higher margin products. The new capacity, the greenfield capacity, aligning with multi-year LTA beyond 2028. On the demand side, AI driven mostly, the evolution from GPU, CPU, TPU, and ASIC, driving robust demand in HBM, LPDDR5, and DDR5. Also AI infrastructure is accelerating adoption of higher content, higher performance DRAM in enterprise SSD, SmartNICs, and BMC. For general purpose, for those non-AI related applications are favoring high-end markets, high-end product models. Resulting in pricing adjustment across end markets. Overall speaking, the structure shift is intensifying memory shortage and fostering diverse AI innovation. For example, agentic AI, edge AI, and physical AI. With that, I will conclude my presentation to you. Now we may move to question and answer.
+
+Operator: Yes. Thank you, Dr. Lee. Ladies and gentlemen, we are now moving on to the Q&amp;A session. We will begin taking questions from dialing first and followed by the text questions from webcast. For webcast participants, please message your questions with your name and company name to Nanya operator in the chat box. Now, for dialing participants, please press star key and one on your telephone keypad if you would like to ask questions. To cancel your questions, please press star key and two. As a reminder, it is greatly appreciated that you turn off the speakerphone mode of your device to prevent possible echo effect. Limit your questions to two at a time to allow all participants an opportunity to ask questions. We thank you for your cooperation. Now, the first one to ask questions, Tiffany Yeh from Morgan Stanley. Line is open to you now.
+
+Tiffany Yeh: Thanks, management, for taking my question. Congratulations on the great results. My first question for management is, what&#x27;s your view on the overall pricing trend for DDR4 and DDR5 into the next few quarters? I have a follow-up. Thank you.
+
+Pei-Ing Lee: Tiffany, I did not quite catch your question. You meant the ASP or DDR4 and DDR5 ASP?
+
+Tiffany Yeh: Yes. The pricing trend for-
+
+Pei-Ing Lee: Pricing trend. Okay.
+
+Tiffany Yeh: Yes. Thank you.
+
+Pei-Ing Lee: In general, the pricing trend may continue to go higher, okay? That depends on each different sector of the market, depends on the short-term agreement or long-term agreement. Okay? For long-term agreement, may becoming more and more stable. For those short-term agreement, likely, the new replacement of the agreement will have some price increasing.
+
+Tiffany Yeh: Got it. Is it possible to share some magnitude, if possible?
+
+Pei-Ing Lee: Magnitude?
+
+Tiffany Yeh: Yeah.
+
+Pei-Ing Lee: I cannot give you a very specific magnitude, okay? In general, as I described to you, for those very long-term agreement, the price is relatively stable. For those relatively short-term, the price may continue to improve in some way. The shorter one may be improving more.
+
+Tiffany Yeh: Got it. My second question is, as you just indicated that the supply-demand is still quite imbalanced in the near term, but can you just share your view on the supply-demand dynamic into 2028 or 2029 after some of our competitors or peers having more new capacity coming online? Thank you.
+
+Pei-Ing Lee: Based on what we learned from the market information, the expansion that happened, recently announced by several suppliers, looks like their expansion, if you basically calculate back to yearly capacity increasing, is still within the quite reasonable range. Okay? Based on current market demand situation, we are not expecting that the market will be turning our way in 2028.
+
+Tiffany Yeh: Got it. All right, sir. Thank you, Dr. Lee, for taking my question. I&#x27;ll feed back to you. Okay. Thank you.
+
+Pei-Ing Lee: Thank you, Tiffany.
+
+Operator: Next one to ask questions, Simon Wu from Bank of America. The line is open now.
+
+Simon Wu: Okay. Yeah, great. Thank you very much, Dr. Lee. Congratulations on the great result. We think the key contributor to the very good second quarter result is the more than 60% ASP increase quarter-on-quarter, right? Your volume shipment very flat. Maybe your cost structure not much changed, right, in second quarter?
+
+Pei-Ing Lee: The first question, the answer is yes. Okay. Our shipment is basically flat.
+
+Simon Wu: The cost structure, also cost reduction quarter-on-quarter, very limited, right?
+
+Pei-Ing Lee: Cost structure is very stable, yeah. Mostly due to ASP change.
+
+Simon Wu: Yeah. I do remember you have some customers which ask the LTA, long-term agreement, and also some customers prepayment, but just one quarter, more than 60% ASP increase. That means still most of your business based on the monthly, quarterly price and negotiations then?
+
+Pei-Ing Lee: The long-term LTA also based on fair market price at the certain time. Okay? Basically, this is all related to market change situation.
+
+Simon Wu: Yeah. For example, if any customer ask LTA, if the Nanya Tech agrees on this, that is mainly for the volume, right? But the price should be negotiable maybe monthly, quarterly.
+
+Pei-Ing Lee: There are several different kind of LTA. There were.
+
+Simon Wu: Yeah
+
+Pei-Ing Lee: LTA that we fixed volume and fixed price. Then we renew at the end of the period of the commitment from both sides. Okay? We had. many of this LTA this way. We also.
+
+Simon Wu: Yeah
+
+Pei-Ing Lee: have LTA, we discuss about a committed volume, then we will determine the pricing according to the market trend.
+
+Simon Wu: Yeah. According to the market trend, you mean the more monthly basis or quarterly basis, sir? Or half and half, or?
+
+Pei-Ing Lee: Mostly quarterly based.
+
+Simon Wu: Yeah. Yeah. So far, the Nanya Tech&#x27;s great result based on the ASP increases. Any color for September quarter or December quarter, still you just see rising trends? Right.
+
+Pei-Ing Lee: I think July quarter, for third quarter, as I described, our operational result is likely to continue to improve.
+
+Simon Wu: Yeah.
+
+Pei-Ing Lee: For Nanya&#x27;s operation point of view, we think that the operating margin is already reasonably high. Okay? With the continued improvement on Q3 will be even higher. Okay? Q4 wise, it will subject to market situation change. At this moment, we don&#x27;t see major opportunity of major change from Q4 versus Q3.
+
+Simon Wu: Yeah. Far, you don&#x27;t see any impact of the Chinese local DRAM makers&#x27; revenue increase, production increase, high margin. These guys also working for some local market listing process. You don&#x27;t see any impact from the Chinese local DRAM makers?
+
+Pei-Ing Lee: Not directly to Nanya. Okay?
+
+Simon Wu: Yeah.
+
+Pei-Ing Lee: Our business worldwide, including our business in China, has been quite stable.
+
+Simon Wu: Still roughly DDR4, maybe 40%-50%. Sorry, DDR3 and DDR4, maybe more than 80% of the total revenue these days. DDR5, less than 20%? What&#x27;s the rough idea of mix?
+
+Pei-Ing Lee: Currently, maybe DDR4 is more percentage. DDR5 and DDR3 is about equal. Yeah.
+
+Simon Wu: 20/ 20? You mean the DDR5 20%, DDR3 20%?
+
+Pei-Ing Lee: Maybe 10 and 10, but also low power. You talk about DDR4, if you&#x27;re including low power, then maybe it something like 70% and then 10/10, and the others are 10%. Yeah.
+
+Simon Wu: Yeah. DDR4 and the low-power DDR4 all together more than 70% in that component-
+
+Pei-Ing Lee: Around probably 60-some, near 70%. DDR4.
+
+Simon Wu: 70%.
+
+Pei-Ing Lee: Yeah. DDR4 and low-power DDR4.
+
+Simon Wu: Yeah.
+
+Pei-Ing Lee: Simon, this is dynamically changing a little bit according to customer requests.
+
+Simon Wu: Yeah. Only the DDR5 is around, what, 10% range or?
+
+Pei-Ing Lee: Yeah, 10% range. Yeah.
+
+Simon Wu: Yeah. All clear, sir. Okay. Yeah. Sorry, one last question for some investors. You already mentioned the TWD 45 billion spending. Sorry, TWD 16 billion of spending for the 45,000, including the construction cost.
+
+Pei-Ing Lee: Right.
+
+Simon Wu: Any rough idea, construction cost is what? TWD 5 billion or how?
+
+Pei-Ing Lee: At the moment, construction cost by itself, probably less than TWD 3 billion, maybe two-point-some billion.
+
+Simon Wu: Yeah, the rest, equipment.
+
+Pei-Ing Lee: The rest are equipment. That&#x27;s including EUV as well.
+
+Simon Wu: Yeah. The EUV starts from after 1E, so it must be 1F technology, something.
+
+Pei-Ing Lee: We will start to implement EUV in 2028.
+
+Simon Wu: Yeah. Up to 1E technology, 1E node. No need the E.
+
+Pei-Ing Lee: That could be 1C, could be 1D, or could be 1E.
+
+Simon Wu: Oh, one of these-
+
+Pei-Ing Lee: Yeah
+
+Simon Wu: you may use EUV.
+
+Pei-Ing Lee: Yeah. It depends on our equipment arrangement.
+
+Simon Wu: I see.
+
+Pei-Ing Lee: Yeah.
+
+Simon Wu: All clear, sir. Thank you so much. I&#x27;m sure that the other guys want to ask questions. I&#x27;m off now, but maybe I&#x27;ll get back to you later. Thank you so much, sir.
+
+Pei-Ing Lee: You&#x27;re welcome, Simon.
+
+Simon Wu: Thank you.
+
+Operator: Please press star key and one if you would like to ask questions. Thank you. Next one to ask questions, Tiffany Yeh from Morgan Stanley. Go ahead, please.
+
+Tiffany Yeh: Thank you, Dr. Lee, for taking my question again. I&#x27;d like to ask about your development on the customized DRAM or customized AI solution part. Do you have any plans for developing HBM-like product? Thank you.
+
+Pei-Ing Lee: Customized DRAM, we are working with our customers. We have multiple customer working on that. Okay? Regarding to [inaudible] HBM , okay, we may be also working with the customer together on the project like that.
+
+Tiffany Yeh: Do you have a revenue guidance towards all these kind of customized HBM products?
+
+Pei-Ing Lee: That very much depends on the customer&#x27;s market development. Okay. I cannot give you specific guidance on that for now, depends on which customer who may be more successful or taking longer time. It&#x27;s going to depend on customers&#x27; projects schedule. Okay? Again, we will do our best to help the success of our customer. That&#x27;s our goal. For specific target date, I don&#x27;t have a specific date for you.
+
+Tiffany Yeh: Got it. This includes the wafer-to-wafer project for products that you previously showed, right?
+
+Pei-Ing Lee: Tiffany, your voice is a little echo for me. I cannot hear you well. Could you repeat?
+
+Tiffany Yeh: Sorry about that. Is it clear enough?
+
+Pei-Ing Lee: Oh, it&#x27;s better.
+
+Tiffany Yeh: Yeah. Sorry about that. Does this customized AI product include all those wafer-to-wafer projects that you mentioned in previous earnings call?
+
+Pei-Ing Lee: Yeah. Wafer-to-wafer bonding. Yes. That&#x27;s included, all included.
+
+Tiffany Yeh: Right.
+
+Pei-Ing Lee: Yeah.
+
+Tiffany Yeh: All right. Okay. My second question would be, what&#x27;s your observation and monitor on the non-AI related products, and then into second half and also into 2027?
+
+Pei-Ing Lee: Oh, non-AI, right now, as I said just now, is the high-end model, high-end product may be doing better than the low-end product. Okay? The old ecosystem will go through some self-adjustment over this time.
+
+Tiffany Yeh: Got it. One last follow-on from me would be, what&#x27;s your view on the PC and smartphone shipment, in 2027? Do you expect a flat year-over-year or continue to decrease on a year-over-year basis?
+
+Pei-Ing Lee: Tiffany, I&#x27;m sorry that I didn&#x27;t quite get your question. Okay? First of all, for your non-AI situation, non-AI question just now, I would say that Nanya will continue to support non-AI customer, through our product portfolio I described just now, including DDR3, low-power DDR3, DDR4, low-power DDR4. Even some low-power DDR2, we&#x27;re still supporting. Also upcoming DDR5 and low-power DDR5 as well for the non-AI application.
+
+Tiffany Yeh: Got it. Thank you.
+
+Operator: Ladies and gentlemen, we are now in Q&amp;A session. If you would like to ask questions, please press the star key and one on your telephone keypad. Please limit yourself to two questions at a time in order for more participants to ask questions. We thank you. Next one to ask question, Simon Wu from Bank of America. Line is open to you now.
+
+Simon Wu: Oh, thank you very much, Dr. Lee, again. Let me double-check long-term trend because most of the PC, smartphone, even server, need DDR5 or low-power DDR5, but your point is, according to the second quarter results, DDR5 remained only the 10% range of the total revenue. That means DDR3, DDR4 demand remains quite good. Would you recap why your customers-
+
+Pei-Ing Lee: Right now-
+
+Simon Wu: Yeah.
+
+Pei-Ing Lee: Simon, right now is that our customer demand on DDR4, low-power DDR4, or even DDR3 and DDR5 is very strong. Okay? Right now, the reason why we&#x27;re not doing more DDR5, mostly because we don&#x27;t have sufficient capacity to do more. Okay? On the other hand, in the market, customer can get DDR5 supply from more supplier. DDR4 and LPDDR4 is more restricted. They are not able to get sufficient supply from different supplier. That&#x27;s the reason why we spend more capacity in this area.
+
+Simon Wu: Would you remind us which applications you are focusing? Still consumer more than 50% your revenue still? Consumer applications?
+
+Pei-Ing Lee: In general speaking, our definition of consumer is very wide. Okay? That&#x27;s everything other than cloud, other than mobile phone, mobile. We all put it into consumer range, that&#x27;s including automotive, industrial, the Some communication is in the consumer, but high-end communication is in AI infrastructure.
+
+Simon Wu: Yeah. These things all together still more than 60%, right?
+
+Pei-Ing Lee: Yeah.
+
+Simon Wu: The rest, again, the PC server, some mobile.
+
+Pei-Ing Lee: Right.
+
+Simon Wu: Sort of range.
+
+Pei-Ing Lee: Yeah.
+
+Simon Wu: All right, sir. Almost to the financial questions, sir. You have a lot of cash. Great. Congrats. Any rough idea how you&#x27;re going to return such big amount of cash for shareholders or even, why not, your lovely colleagues, employees, or any idea?
+
+Pei-Ing Lee: You mean dividend?
+
+Simon Wu: Dividend and then some year-end special bonus, like Korean [memory] makers or-
+
+Pei-Ing Lee: As I described, we already planning on that and start already the reserve some cash for employee bonus sharing, as I described to you in our numbers. Okay? That&#x27;s for the employee area. For the dividend area, we will be paying attention to distribute some dividend, considering our need for future growth in equipment and CapEx. In general speaking, we will also pay back to our investor for the dividends.
+
+Simon Wu: Any color payout ratio, 30%, 40%, 20% or?
+
+Pei-Ing Lee: Maybe 40% ± range, okay? I cannot give you specific number at this moment.
+
+Simon Wu: Yeah. You mean the 40% ±-
+
+Pei-Ing Lee: Yeah
+
+Simon Wu: as an example, out of the net profit, right?
+
+Pei-Ing Lee: Yes.
+
+Simon Wu: This net profit, again, from second quarter, special bonus or employee incentives already expensed, already included.
+
+Pei-Ing Lee: Some of the expense is included in the.
+
+Simon Wu: Mm-hmm. Second quarter.
+
+Pei-Ing Lee: Yes, second quarter. Also first quarter too.
+
+Simon Wu: First quarter, too.
+
+Pei-Ing Lee: Yeah.
+
+Simon Wu: Yes.
+
+Pei-Ing Lee: We&#x27;ll continue to reserve cash each quarter for employee bonus.
+
+Simon Wu: Yeah. Your target spending this year, like TWD 50 billion, TWD 70 something, TWD 52 billion, Q1, Q2, only the TWD 7 billion. How are you going to spend almost more than TWD 40 billion in full CapEx? So far, very minimal spending. your spending?
+
+Pei-Ing Lee: The spending is based on our payment. Okay. When we do construction, we do have a schedule of review and also acceptance of those engineering work. Only when there are certain point, we start to pay. Okay. The construction continue to move on as scheduled. Okay. The payment point is not there yet. Okay. Only when we finish all the engineering inspection and review, and then acceptance criteria is met, and then we pay.
+
+Simon Wu: TWD 52 billion CapEx is commitment basis rather than actual payment basis, right?
+
+Pei-Ing Lee: Not yet payment. Right now is only TWD 6.9 billion has been paid, this number will increasing a lot more in the upcoming quarters.
+
+Simon Wu: Yeah. All right, sir. All clear. Thank you so much, sir. Thank you.
+
+Pei-Ing Lee: You&#x27;re quite welcome, Simon.
+
+Operator: It appears there are no more questions from dial-in, we are going to move on to the webcast questions. Dr. Lee, please begin.
+
+Pei-Ing Lee: Okay. Our first question is from Michael Cheung, KGI Securities. Question one is, &quot;DRAM is no longer just a commodity. It&#x27;s becoming a strategic national asset. Government in U.S. and South Korea and China are using national resources to support their domestic memory company. Do you think our government recognize this? If not, do you have a strategic to demonstrate our value and secure stronger government support?&quot; That&#x27;s very good question. Yes. Our government now has been recognizing the logic side development, particularly from TSMC. They&#x27;ve been recognized very well, the memory side is an area that would require more support. That&#x27;s very true. The government structure is quite complicated. From central government to local government and individual department, et cetera. It&#x27;s quite complicated. I would say there are some units, some government units Has been very helpful for DRAM industry. Very helpful. In some units, it&#x27;s not so helpful. That&#x27;s quite true. We will have to continue to work with government in different unit, try to get their appreciation on the DRAM industry. At this moment, DRAM industry is lagging behind logic industry, for sure. Especially for some government, we like to see if they can come out with special office and special support, unified support, instead of we have to go through one department after another department, have to go through 10 department to get one thing done. That&#x27;s going to be needed for future growth in DRAM industry, and we will continue to work on that. Your second question is whether in standard HBM, in wafer-to-wafer, the role of logic-based AI is becoming increasingly important. Yes, that&#x27;s very true. Given that Leading Foundry is also a Taiwanese company, could you share how this help strengthen the competitiveness of your wafer-to-wafer products? Yeah, it really helps to streamline our customized project. We have several of those projects going on, and that helps. The next question coming from Capital Securities, from [Di-Yen Chan]. Mr. Chan&#x27;s first question is, &quot;To prevent LTA defaults during downturn, would you consider signing LTAs with stricter terms, such as take or pay, such as price floor and ceiling, and/or cash prepayment?&quot; Yes, that&#x27;s a very good suggestion, and we will consider that. The next question from E.Sun Investment Consulting, by Yi-Shen Su, Mr. Su&#x27;s first question is, &quot;Recently, GigaDevice cautioned that memory industry is cyclical in nature. How does the company assess the current industry outlook and this potential risk?&quot; Yes, I think DRAM industry is cyclical, especially in those low-ticket items, as I mentioned. At this moment, mostly it&#x27;s non-AI related low-ticket items. That&#x27;s very true, and the ecosystem is tougher now for now, and may need some help. Overall speaking, the market situation remains in supply shortage. Currently, even with that small-ticket item ecosystem problem and tougher business for them, it&#x27;s still not impacting the overall market shortage situation. Question two is that there has been market report indicating that Nanya LPDDR product supported by TSMC technology, has successfully been designed into memory supply chain of NVIDIA&#x27;s next generation AI platform, Vera Rubin. Could management provide any additional comment or update regarding to this report? I must say that this related to our customer&#x27;s confidentiality, Nanya has to respect our customer&#x27;s trade secret and confidentiality. I cannot go through too much detail on that. Next question come from Hua Nan Securities by Yi-Hua Lu. Mr. Lu had two questions. His first question is, &quot;What will recent wafer price hike impact your gross margin?&quot; For Q2, ASP hike is the most recent our gross margin been improved, and likely, this improvement may also help in Q3. Second question is, &quot;Are you seeing better pull-in momentum after earlier consumer price resistance?&quot; This, in general, is supply remain tighter and is very difficult to support double booking requirement from customer. Yes, all the customers would like to have more support, but at this moment, the supply shortage is there. It&#x27;s difficult to support pull-in momentum. This is the end question from the internet.
+
+Operator: Yes. Thank you, Dr. Lee. Ladies and gentlemen, that concludes our conference call today. Please be advised that the replay of the conference will be accessible within three hours from now, which will be available through the Nanya Technology&#x27;s website at www.nanya.com. We hope you would join us again next quarter. Thank you for your participation. Have a wonderful day. You may disconnect your lines now. Thank you. Goodbye.
+
+Pei-Ing Lee: Thank you. Bye-bye.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 난야테크놀로지 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2022','FY2023','FY2024','FY2025','12개월 이동'];
+const QS=['25.2Q','25.3Q','25.4Q','26.1Q','26.2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'NT$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[56952,29892,34132,66587,180508]},
+    {name:'매출총이익',color:PAL[2],data:[21342,-4483,-421,14986,117168]},
+    {name:'영업이익',color:PAL[1],data:[11002,-14460,-10555,5243,103837]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[37.5,-15.0,-1.2,22.5,64.9]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[37.5,-15.0,-1.2,22.5,64.9]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[19.3,-48.4,-30.9,7.9,57.5]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'NT$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[10526,18779,30094,49087,82549]},
+    {name:'매출총이익',color:PAL[2],data:[-2164,3464,14761,33325,65617]},
+    {name:'영업이익',color:PAL[1],data:[-4501,1119,11781,30110,60826]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[-20.6,18.4,49.0,67.9,79.5]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[-20.6,18.4,49.0,67.9,79.5]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[-42.8,6.0,39.1,61.3,73.7]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:QS,legendId:'lg-guide',h:300,unit:'NT$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[10526,18779,30094,49087,82549]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[-42.8,6.0,39.1,61.3,73.7]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='NANYA_FY26Q2_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

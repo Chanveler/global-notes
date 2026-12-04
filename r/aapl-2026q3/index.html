@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  애플 (AAPL) FY26Q4 실적 리뷰 — 분기 종료 2026-09-26 · 콜 2026-11-02 (현지)
+  · 매출 $114.5B(+12%) · 매출총이익률 47.9%(관세 환급 약 1%p 포함) · 희석 EPS $2.10(+14%)
+  · 12월 분기 전망: 매출 +7~10% · 매출총이익률 45~46% · 서비스 +8~9%
+  · 신임 CEO John Ternus 첫 콜 · Siri AI 한국어 지원 언급
+════════════════════ -->
+<title>애플 (AAPL) FY26Q4 실적 리뷰 · 콜 2026-11-02</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+table.glance td:not(:first-child), table.glance th:not(:first-child){text-align:right; white-space:nowrap}
+table.glance td:first-child{font-weight:600}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">애플</span>
+  <span class="tb-code">AAPL · NASDAQ</span>
+  <span class="tb-price">4분기 매출 $114.5B</span>
+  <span class="tb-chg">전년 대비 +12% · EPS $2.10</span>
+  <span class="tb-badge">사상 최대 · 마진 압박</span>
+  <span class="tb-date">콜 <b>2026-11-02</b> · 분기종료 2026-09-26</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>애플 (AAPL) FY26Q4 실적 리뷰 · 콜 2026-11-02</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+스마트폰·PC·웨어러블 + 서비스 플랫폼 | 실적 이벤트 리포트 | 콜 <b>2026-11-02</b> (현지, 장 마감 후) ·
+분기종료 <b>2026-09-26</b> | 회계 <b>GAAP 단일(9월 결산)</b> · 통화 <b>USD</b> |
+데이터: 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 매출·EPS는 사상 최대이나 12월 분기 마진은 메모리 비용 때문에 내려갈 전망</span>
+    <span class="badge b-green">매출 +12%</span>
+    <span class="badge b-amber">12월 분기 GPM 45~46%</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <p class="note" style="margin:0 0 8px">FY26Q4 · 분기 종료 2026-09-26 · 단위 USD · GAAP 단일 · 컨센서스는 출처마다 달라 잠정치</p>
+      <div class="tbl-wrap">
+      <table class="glance">
+      <thead><tr><th>지표</th><th>이번 분기</th><th>전분기 대비</th><th>전년 대비</th><th>컨센서스 대비</th></tr></thead>
+      <tbody>
+      <tr><td>매출</td><td>$114.5B</td><td>+4.6% (직접 계산)</td><td>+11.7% (회사 발표 +12%)</td><td>약 $113.5B 대비 +0.9% (Benzinga, 직접 계산) · 전망 상단 $113.7B 위</td></tr>
+      <tr><td>매출총이익률</td><td>47.9%</td><td>-2.2%p (Q3 50.1%, 직접 계산)</td><td>+0.7%p (Q4 FY25 47.2%)</td><td>미제공 · 관세 환급 약 1%p 포함</td></tr>
+      <tr><td>영업이익</td><td>약 $35.7B</td><td>-0.1% (직접 계산)</td><td>+9.9% (직접 계산)</td><td>미제공 · 영업비용 $19.2B(+21%)로 역산</td></tr>
+      <tr><td>EPS (희석)</td><td>$2.10</td><td>+4.0% (Q3 $2.02)</td><td>+14% (Q4 FY25 $1.84)</td><td>약 $2.01 대비 +4.5% (FXEmpire, 직접 계산)</td></tr>
+      <tr><td>걷어낸 EPS</td><td>$2.05</td><td>확인 불가</td><td>+11.4% (직접 계산)</td><td>미제공 · 관세 환급 효과 $0.05 제외</td></tr>
+      <tr><td>iPhone 매출</td><td>$57.6B</td><td>+6.1% (Q3 $54.3B)</td><td>+17%</td><td>미제공 · 공급 제약 속 9월 분기 최대</td></tr>
+      <tr><td>서비스 매출</td><td>$31.6B</td><td>+2.9% (Q3 $30.7B)</td><td>+10%</td><td>미제공 · 분기 최대</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>가이던스</b>: 12월 분기 매출 +7~10% · 매출총이익률 45~46% · 서비스 +8~9% · 영업비용 $20.4~20.8B</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>매출 $114.5B(+12%)</b>, 9월 분기와 회계연도 모두 사상 최대</li>
+        <li><b>12월 분기 매출총이익률 45~46%</b>: 메모리 비용 상승이 주원인</li>
+        <li><b>공급 제약 지속</b>: iPhone Duo는 부족, Mac·iPad는 메모리가 병목</li>
+        <li><b>서비스 성장 10%에서 8~9%로 둔화</b>: 환율과 모바일 게임 부진</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">4분기 매출</div><div class="kpi-val">$114.5B</div><div class="kpi-sub">전년 대비 +12%</div></div>
+    <div class="kpi"><div class="kpi-lab">희석 EPS</div><div class="kpi-val">$2.10</div><div class="kpi-sub">FY26 합계 $8.98</div></div>
+    <div class="kpi"><div class="kpi-lab">매출총이익률</div><div class="kpi-val">47.9%</div><div class="kpi-sub">12월 분기 전망 45~46%</div></div>
+    <div class="kpi"><div class="kpi-lab">12월 분기 매출 전망</div><div class="kpi-val">+7~10%</div><div class="kpi-sub">공급 제약 반영</div></div>
+  </div>
+  <p class="note">전분기 비교값 중 iPhone·서비스 금액은 직전 분기 리뷰 기준, 영업이익은 매출총이익(47.9% 환산)에서 영업비용 $19.2B를 뺀 직접 계산. 컨센서스는 매출 Benzinga $113.47B, EPS FXEmpire $2.01(애널리스트 27명)이며 출처가 둘 뿐이라 잠정. FXEmpire 매출 $115.06B는 Benzinga와 달라 병기하지 않음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~FY2026)</h2>
+<p class="sub">9월 결산 · 단위 USD 백만 · FY2021~FY2025는 stockanalysis 집계(2차 자료) · FY2026은 콜 발언과 1~3분기 집계를 합쳐 직접 계산</p>
+
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">400,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">600,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">USD M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="84.48" y="130.16296" width="27.679999999999996" height="165.83704" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="125.16296" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">365,817</text><rect x="116.16" y="226.71434666666667" width="27.679999999999996" height="69.28565333333333" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="221.71434666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">152,836</text><rect x="147.84" y="246.60978666666665" width="27.679999999999996" height="49.39021333333335" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="241.60978666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">108,949</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="216.48000000000002" y="117.23797333333334" width="27.679999999999996" height="178.76202666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="112.23797333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">394,328</text><rect x="248.16000000000003" y="218.57882666666666" width="27.679999999999996" height="77.42117333333334" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="213.57882666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">170,782</text><rect x="279.84000000000003" y="241.85522666666668" width="27.679999999999996" height="54.14477333333332" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="236.85522666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">119,437</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="348.48" y="122.24413333333334" width="27.679999999999996" height="173.75586666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="117.24413333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">383,285</text><rect x="380.16" y="219.31957333333332" width="27.679999999999996" height="76.68042666666668" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="214.31957333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">169,148</text><rect x="411.84000000000003" y="244.18354666666667" width="27.679999999999996" height="51.81645333333333" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="239.18354666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">114,301</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="480.48" y="118.73079999999999" width="27.679999999999996" height="177.2692" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="113.73079999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">391,035</text><rect x="512.1600000000001" y="214.09037333333333" width="27.679999999999996" height="81.90962666666667" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="209.09037333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">180,683</text><rect x="543.84" y="240.14208000000002" width="27.679999999999996" height="55.85791999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="235.14208000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">123,216</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="612.48" y="107.34034666666668" width="27.679999999999996" height="188.65965333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="102.34034666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">416,161</text><rect x="644.16" y="207.50888" width="27.679999999999996" height="88.49112" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="202.50888" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">195,201</text><rect x="675.84" y="235.684" width="27.679999999999996" height="60.316" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="230.684" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">133,050</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><rect x="744.48" y="78.94399999999999" width="27.679999999999996" height="217.056" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="73.94399999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">478,800</text><rect x="776.16" y="190.08682666666667" width="27.679999999999996" height="105.91317333333333" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="185.08682666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">233,632</text><rect x="807.84" y="224.33616" width="27.679999999999996" height="71.66384" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="219.33616" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">158,082</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="130,93.36000000000001 262,89.95999999999998 394,93.36000000000001 526,81.80000000000001 658,78.39999999999998 790,71.60000000000002" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="93.36000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="89.95999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="93.36000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="81.80000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="78.39999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="71.60000000000002" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 영업이익률(우축)</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2026</text><polyline points="66,94.37333333333333 222.8,88.57333333333335 379.6,85.47999999999999 536.4000000000001,77.35999999999999 693.2,74.65333333333334 850,67.3066666666667" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="94.37333333333333" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="88.57333333333335" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="85.47999999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="77.35999999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="74.65333333333334" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="67.3066666666667" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,140.7733333333333 222.8,138.84 379.6,140.7733333333333 536.4000000000001,134.2 693.2,132.26666666666665 850,128.39999999999998" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="140.7733333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="138.84" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="140.7733333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="134.2" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="132.26666666666665" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="128.39999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,155.85333333333335 222.8,158.17333333333335 379.6,158.17333333333335 536.4000000000001,163.2 693.2,151.98666666666668 850,149.28" fill="none" stroke="#c4a5fd" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="155.85333333333335" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="158.17333333333335" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="158.17333333333335" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="163.2" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="151.98666666666668" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="149.28" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(196, 165, 253);"></span>순이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th></tr></thead>
+<tbody>
+<tr><td>매출 (USD 백만)</td><td>365,817</td><td class="up">394,328</td><td class="dn">383,285</td><td class="up">391,035</td><td class="up">416,161</td><td class="hl up"><b>478,800</b></td></tr>
+<tr><td>매출총이익 (USD 백만)</td><td>152,836</td><td class="up">170,782</td><td class="dn">169,148</td><td class="up">180,683</td><td class="up">195,201</td><td class="hl up"><b>233,632</b></td></tr>
+<tr><td>영업이익 (USD 백만)</td><td>108,949</td><td class="up">119,437</td><td class="dn">114,301</td><td class="up">123,216</td><td class="up">133,050</td><td class="hl up"><b>158,082</b></td></tr>
+<tr><td>순이익 (USD 백만)</td><td>94,680</td><td class="up">99,803</td><td class="dn">96,995</td><td class="dn">93,736</td><td class="up">112,010</td><td class="hl up"><b>132,164</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>41.8</td><td class="up">43.3</td><td class="up">44.1</td><td class="up">46.2</td><td class="up">46.9</td><td class="hl up"><b>48.8</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>29.8</td><td class="up">30.3</td><td class="dn">29.8</td><td class="up">31.5</td><td class="up">32.0</td><td class="hl up"><b>33.0</b></td></tr>
+<tr><td>순이익률 (%)</td><td>25.9</td><td class="dn">25.3</td><td class="dn">25.3</td><td class="dn">24.0</td><td class="up">26.9</td><td class="hl up"><b>27.6</b></td></tr>
+<tr><td>EPS (USD)</td><td>5.61</td><td class="up">6.11</td><td class="up">6.13</td><td class="dn">6.08</td><td class="up">7.46</td><td class="hl up"><b>8.98</b></td></tr>
+<tr><td>잉여현금흐름 (USD 백만)</td><td>92,953</td><td>111,443</td><td>99,584</td><td>108,807</td><td>98,767</td><td>확인 불가</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출은 FY2021 $365.8B에서 FY2026 $478.8B로 늘었고 영업이익률은 29.8%에서 33.0%로 올랐음(직접 계산). FY2024 순이익은 EU 세금 일회성에 눌렸음.</div>
+<p class="note"><b>출처</b>: 매출 $478.8B와 EPS $8.98은 CFO 발언. FY2026 매출총이익·영업이익·순이익은 1~3분기 집계에 4분기 콜 값을 더한 근사치라 10-K 확정치와 다를 수 있음. 4분기 잉여현금흐름은 콜에서 영업현금흐름 $28.1B만 나와 확인 불가.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (최근 12개 분기)</h2>
+<p class="sub">단위 USD 백만 · stockanalysis 집계(GAAP) · FY26Q4는 콜 발언에서 직접 계산 · 표는 최근 5개 분기</p>
+
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="316" y2="316" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="320" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="170" y2="170" stroke="#252d3a" stroke-width="1"></line><text x="56" y="174" text-anchor="end" font-size="11" fill="#b9c2d0">100,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">USD M</text><text x="97" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24Q1</text><rect x="75.24000000000001" y="141.42049999999998" width="11.839999999999998" height="174.57950000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="81.16000000000001" y="136.42049999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">119,575</text><rect x="91.08000000000001" y="235.9117" width="11.839999999999998" height="80.0883" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="97.00000000000001" y="230.9117" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">54,855</text><rect x="106.92" y="257.05542" width="11.839999999999998" height="58.94457999999997" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="112.84" y="252.05542000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">40,373</text><text x="163" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24Q2</text><rect x="141.24" y="183.50062" width="11.839999999999998" height="132.49938" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="147.16" y="178.50062" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">90,753</text><rect x="157.08" y="254.28434" width="11.839999999999998" height="61.715660000000014" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="249.28434" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42,271</text><rect x="172.92000000000002" y="275.266" width="11.839999999999998" height="40.73399999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="178.84" y="270.266" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">27,900</text><text x="229" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24Q3</text><rect x="207.24" y="190.76558" width="11.839999999999998" height="125.23442" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="213.16" y="185.76558" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">85,777</text><rect x="223.08" y="258.07012" width="11.839999999999998" height="57.929880000000026" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="229" y="253.07011999999997" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">39,678</text><rect x="238.92000000000002" y="278.98608" width="11.839999999999998" height="37.013919999999985" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="244.84" y="273.98608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,352</text><text x="295" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24Q4</text><rect x="273.24" y="177.4022" width="11.839999999999998" height="138.5978" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="279.16" y="172.4022" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">94,930</text><rect x="289.08" y="251.93666000000002" width="11.839999999999998" height="64.06333999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="295" y="246.93666000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,879</text><rect x="304.92" y="272.79714" width="11.839999999999998" height="43.20285999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="310.84000000000003" y="267.79714" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,591</text><text x="361" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q1</text><rect x="339.24" y="134.522" width="11.839999999999998" height="181.478" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="345.16" y="129.522" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">124,300</text><rect x="355.08" y="230.9185" width="11.839999999999998" height="85.0815" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="225.9185" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">58,275</text><rect x="370.92" y="253.46528" width="11.839999999999998" height="62.53471999999999" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="376.84000000000003" y="248.46528" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42,832</text><text x="427" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q2</text><rect x="405.24" y="176.77586" width="11.839999999999998" height="139.22414" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="411.16" y="171.77586" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">95,359</text><rect x="421.08" y="250.49418" width="11.839999999999998" height="65.50582" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="427" y="245.49418" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">44,867</text><rect x="436.92" y="272.80006000000003" width="11.839999999999998" height="43.19993999999997" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="442.84000000000003" y="267.80006000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">29,589</text><text x="493" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q3</text><rect x="471.24" y="178.70744" width="11.839999999999998" height="137.29256" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="477.16" y="173.70744" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">94,036</text><rect x="487.08" y="252.17172" width="11.839999999999998" height="63.82828000000001" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="493" y="247.17172" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">43,718</text><rect x="502.92" y="274.82508" width="11.839999999999998" height="41.174919999999986" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="508.84000000000003" y="269.82508" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,202</text><text x="559" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q4</text><rect x="537.24" y="166.39964" width="11.839999999999998" height="149.60036" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="543.16" y="161.39964" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">102,466</text><rect x="553.08" y="245.42214" width="11.839999999999998" height="70.57785999999999" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="240.42214" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">48,341</text><rect x="568.92" y="268.65658" width="11.839999999999998" height="47.34341999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="574.8399999999999" y="263.65658" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">32,427</text><text x="625" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q1</text><rect x="603.24" y="106.11624" width="11.839999999999998" height="209.88376" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="609.16" y="101.11624" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">143,756</text><rect x="619.08" y="214.92274" width="11.839999999999998" height="101.07726" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="625" y="209.92274" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">69,231</text><rect x="634.92" y="241.75608" width="11.839999999999998" height="74.24392" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="640.8399999999999" y="236.75608" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">50,852</text><text x="691" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q2</text><rect x="669.24" y="153.67136000000002" width="11.839999999999998" height="162.32863999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="675.16" y="148.67136000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">111,184</text><rect x="685.08" y="236.01974" width="11.839999999999998" height="79.98025999999999" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="691" y="231.01974" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">54,781</text><rect x="700.92" y="263.6079" width="11.839999999999998" height="52.39210000000003" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="706.8399999999999" y="258.6079" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">35,885</text><text x="757" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q3</text><rect x="735.24" y="156.25117999999998" width="11.839999999999998" height="159.74882000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="741.16" y="151.25117999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">109,417</text><rect x="751.08" y="236.0358" width="11.839999999999998" height="79.9642" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="231.0358" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">54,770</text><rect x="766.92" y="263.88530000000003" width="11.839999999999998" height="52.11469999999997" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="772.8399999999999" y="258.88530000000003" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">35,695</text><text x="823" y="334" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q4</text><rect x="801.24" y="148.82999999999998" width="11.839999999999998" height="167.17000000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="807.16" y="143.82999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">114,500</text><rect x="817.08" y="235.91899999999998" width="11.839999999999998" height="80.08100000000002" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="823" y="230.91899999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">54,850</text><rect x="832.92" y="263.951" width="11.839999999999998" height="52.04899999999998" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="838.8399999999999" y="258.951" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">35,650</text><text x="864" y="320" font-size="11" fill="#fbbf24">0%</text><text x="864" y="247" font-size="11" fill="#fbbf24">10%</text><text x="864" y="174" font-size="11" fill="#fbbf24">20%</text><text x="864" y="101" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="97,69.26000000000002 163,91.89000000000001 229,99.92000000000002 295,88.23999999999998 361,64.14999999999998 427,89.69999999999999 493,97 559,85.32 625,57.579999999999984 691,80.21000000000004 757,78.01999999999998 823,88.96999999999997" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="97" cy="69.26000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="163" cy="91.89000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="229" cy="99.92000000000002" r="3.5" fill="#fbbf24"></circle><circle cx="295" cy="88.23999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="64.14999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="427" cy="89.69999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="493" cy="97" r="3.5" fill="#fbbf24"></circle><circle cx="559" cy="85.32" r="3.5" fill="#fbbf24"></circle><circle cx="625" cy="57.579999999999984" r="3.5" fill="#fbbf24"></circle><circle cx="691" cy="80.21000000000004" r="3.5" fill="#fbbf24"></circle><circle cx="757" cy="78.01999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="823" cy="88.96999999999997" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 매출·매출총이익·영업이익, 선은 영업이익률(우축) · FY24Q1~FY26Q4</p>
+
+<h3>마진 추이</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 320" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="276" y2="276" stroke="#252d3a"></line><text x="58" y="280" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="192" y2="192" stroke="#252d3a"></line><text x="58" y="196" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="108" y2="108" stroke="#252d3a"></line><text x="58" y="112" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24Q1</text><text x="137.27272727272725" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24Q2</text><text x="208.54545454545453" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24Q3</text><text x="279.8181818181818" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY24Q4</text><text x="351.09090909090907" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q1</text><text x="422.3636363636363" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q2</text><text x="493.6363636363636" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q3</text><text x="564.9090909090909" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q4</text><text x="636.1818181818181" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q1</text><text x="707.4545454545454" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q2</text><text x="778.7272727272726" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q3</text><text x="849.9999999999999" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q4</text><polyline points="66,83.22 137.27272727272725,80.27999999999997 208.54545454545453,81.54000000000002 279.8181818181818,81.96000000000001 351.09090909090907,79.02000000000001 422.3636363636363,78.17999999999998 493.6363636363636,80.69999999999999 564.9090909090909,77.75999999999999 636.1818181818181,73.56 707.4545454545454,68.94 778.7272727272726,65.57999999999998 849.9999999999999,74.82" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="83.22" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="137.27272727272725" cy="80.27999999999997" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="208.54545454545453" cy="81.54000000000002" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="279.8181818181818" cy="81.96000000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="351.09090909090907" cy="79.02000000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="422.3636363636363" cy="78.17999999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="493.6363636363636" cy="80.69999999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="564.9090909090909" cy="77.75999999999999" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="636.1818181818181" cy="73.56" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="707.4545454545454" cy="68.94" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="778.7272727272726" cy="65.57999999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="849.9999999999999" cy="74.82" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,134.04000000000002 137.27272727272725,147.06 208.54545454545453,151.68 279.8181818181818,144.96 351.09090909090907,131.10000000000002 422.3636363636363,145.79999999999998 493.6363636363636,150 564.9090909090909,143.27999999999997 636.1818181818181,127.32000000000002 707.4545454545454,140.34 778.7272727272726,139.08 849.9999999999999,145.38" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="134.04000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="137.27272727272725" cy="147.06" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="208.54545454545453" cy="151.68" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="279.8181818181818" cy="144.96" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="351.09090909090907" cy="131.10000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="422.3636363636363" cy="145.79999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="493.6363636363636" cy="150" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="564.9090909090909" cy="143.27999999999997" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="636.1818181818181" cy="127.32000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="707.4545454545454" cy="140.34" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="778.7272727272726" cy="139.08" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="849.9999999999999" cy="145.38" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,156.72 137.27272727272725,166.8 208.54545454545453,171 279.8181818181818,210.89999999999998 351.09090909090907,153.36 422.3636363636363,166.8 493.6363636363636,171.42000000000002 564.9090909090909,163.44 636.1818181818181,152.94 707.4545454545454,164.28 778.7272727272726,161.76 849.9999999999999,163.44" fill="none" stroke="#c4a5fd" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="156.72" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="137.27272727272725" cy="166.8" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="208.54545454545453" cy="171" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="279.8181818181818" cy="210.89999999999998" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="351.09090909090907" cy="153.36" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="422.3636363636363" cy="166.8" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="493.6363636363636" cy="171.42000000000002" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="564.9090909090909" cy="163.44" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="636.1818181818181" cy="152.94" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="707.4545454545454" cy="164.28" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="778.7272727272726" cy="161.76" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle><circle cx="849.9999999999999" cy="163.44" r="3.8" fill="#c4a5fd" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(196, 165, 253);"></span>순이익률</label></div>
+
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY25Q4</th><th>FY26Q1</th><th>FY26Q2</th><th>FY26Q3</th><th>FY26Q4</th></tr></thead>
+<tbody>
+<tr><td>매출 (USD 백만)</td><td>102,466</td><td class="up">143,756</td><td class="dn">111,184</td><td class="dn">109,417</td><td class="hl up"><b>114,500</b></td></tr>
+<tr><td>매출총이익 (USD 백만)</td><td>48,341</td><td class="up">69,231</td><td class="dn">54,781</td><td class="dn">54,770</td><td class="hl up"><b>54,850</b></td></tr>
+<tr><td>영업이익 (USD 백만)</td><td>32,427</td><td class="up">50,852</td><td class="dn">35,885</td><td class="dn">35,695</td><td class="hl dn"><b>35,650</b></td></tr>
+<tr><td>순이익 (USD 백만)</td><td>27,466</td><td class="up">42,097</td><td class="dn">29,578</td><td class="up">29,789</td><td class="hl up"><b>30,700</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>47.2</td><td class="up">48.2</td><td class="up">49.3</td><td class="up">50.1</td><td class="hl dn"><b>47.9</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>31.6</td><td class="up">35.4</td><td class="dn">32.3</td><td class="up">32.6</td><td class="hl dn"><b>31.1</b></td></tr>
+<tr><td>순이익률 (%)</td><td>26.8</td><td class="up">29.3</td><td class="dn">26.6</td><td class="up">27.2</td><td class="hl dn"><b>26.8</b></td></tr>
+<tr><td>EPS (USD)</td><td>1.84</td><td class="up">2.84</td><td class="dn">2.01</td><td class="up">2.02</td><td class="hl up"><b>2.10</b></td></tr>
+<tr><td>잉여현금흐름 (USD 백만)</td><td>26,486</td><td>51,552</td><td>26,731</td><td>31,914</td><td>확인 불가</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> FY26Q4 매출은 FY25Q4보다 11.7% 늘었고 영업이익률은 31.1%로 31.6%에서 내려갔음(직접 계산). 12월 분기는 계절적으로 매출이 가장 큰 분기임.</div>
+<p class="note"><b>출처</b>: stockanalysis 분기 재무(2차 자료). FY26Q4 매출총이익은 매출에 47.9%를 곱했고 영업이익은 거기서 영업비용 $19.2B를 뺀 값이라 소수 자리 오차가 있음.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 (주요 코멘트 + 주요 Q&amp;A)</h2>
+<p class="sub">2026-11-02(현지) · John Ternus CEO · Kevan Parekh CFO · Sabih Khan COO · Suhasini Chandramouli IR 총괄 ·
+애널리스트 10명 · 질의응답 <b>21문항 전부</b>를 4.2에 실었고 발언 순서대로 줄인 요약은 부록에 있음</p>
+
+<h3>4.1 ▶️ 주요 코멘트</h3>
+
+<div class="comment">
+  <div class="h">분기 총평</div>
+  <ul class="blt">
+    <li>CEO로서 첫 콜이며 매출 $114.5B는 9월 분기 최대, 회계연도 매출 $478.8B·EPS $8.98도 최대</li>
+    <li>신제품 출시 기간이 역사상 가장 풍성했다는 설명</li>
+    <li>활성 기기 설치 기반 25억 대 이상</li>
+    <li><b>「iPhone은 지능형 개인 허브로서 기회의 중심에 있습니다」</b>(Ternus)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">제품별 실적</div>
+  <ul class="blt">
+    <li>iPhone $57.6B(+17%), Mac $10.8B(+24%), iPad $6.2B(-10%), 웨어러블·홈·액세서리 $8.3B(-8%)</li>
+    <li>iPad와 웨어러블 감소는 전년 신제품 기저와 공급 제약 탓</li>
+    <li>Mac은 MacBook Neo와 MacBook Pro가 이끌었고 필리핀 교육부가 MacBook Neo 17만 대를 도입</li>
+    <li><b>「중화권 매출은 9월 분기에 21% 늘어 분기 최대를 기록했습니다」</b>(Parekh)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">Siri AI</div>
+  <ul class="blt">
+    <li>9월에 미국 영어 베타로 출시</li>
+    <li>사용자 데이터를 Apple도 볼 수 없는 구조라고 강조</li>
+    <li>서버 추론 비용은 서비스 매출원가로 잡고 기기 매출 일부를 이연함</li>
+    <li><b>「10월에 프랑스어, 일본어, 한국어, 포르투갈어, 스페인어로 넓혔습니다」</b>(Ternus)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">서비스</div>
+  <ul class="blt">
+    <li>매출 $31.6B(+10%)로 분기 최대, 유료 구독 15억 개 이상</li>
+    <li>12월 분기 성장 8~9% 전망, 제3자 라이선스와 환율이 부담</li>
+    <li>모바일 게임 부진과 미국 링크아웃 판결이 App Store에 영향</li>
+    <li><b>「서비스 성장률 변화의 주된 요인은 환율이었습니다」</b>(Parekh)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">마진과 메모리</div>
+  <ul class="blt">
+    <li>4분기 매출총이익률 47.9%, 관세 환급 약 1%p 포함. 이를 빼면 전분기보다 약 1%p 낮음</li>
+    <li>12월 분기는 45~46%로 메모리 비용과 Siri AI 초기 비용이 반영됨</li>
+    <li>Mac·iPad는 6월, iPhone은 9월에 가격 인상</li>
+    <li><b>「메모리 가격은 지금 전례 없는 수준입니다」</b>(Ternus)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">공급 제약</div>
+  <ul class="blt">
+    <li>9월 분기 제약은 첨단 공정 물량이 주원인이고 2나노 전환으로 완화 중</li>
+    <li>12월 분기는 Mac·iPad가 메모리 때문에 제약, 이후 전망은 제시하지 않음</li>
+    <li>iPhone Duo는 수급 균형 시점을 예측하기 어렵다는 입장</li>
+    <li><b>「제조 구매 약정이 6월 분기에서 9월 분기 사이 330억 달러 늘었습니다」</b>(Ternus)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">자본 배분과 비용</div>
+  <ul class="blt">
+    <li>현금 $137B, 총부채 $80B, 분기 중 $28B 환원(배당 $3.9B, 자사주 $24B)</li>
+    <li>순현금 중립 목표는 폐지, 남는 현금은 환원한다는 원칙 유지</li>
+    <li>12월 분기 영업비용 $20.4~20.8B(+11~13%), 증가 폭은 FY26보다 낮아짐</li>
+    <li><b>「마지못해 여러 제품의 가격을 올리기로 했습니다」</b>(Parekh)</li>
+  </ul>
+</div>
+
+<div class="comment">
+  <div class="h">12월 분기 전망</div>
+  <ul class="blt">
+    <li>총매출 +7~10%, 서비스 +8~9%, 매출총이익률 45~46%</li>
+    <li>OI&amp;E 약 $300M, 세율 약 17%, 분기 배당 주당 $0.27</li>
+    <li>전제는 관세와 거시 환경이 지금과 같은 것</li>
+    <li><b>「12월 분기는 회사 역사상 매출이 가장 큰 분기가 될 것입니다」</b>(Parekh)</li>
+  </ul>
+</div>
+
+<h3>4.2 ▶️ Q&amp;A 전 문항 · 애널리스트 10명 · 21문항</h3>
+<p class="note">오간 문항을 모두 실었음. 한 사람이 두 번 이상 질문한 경우 따로 셈. 발언 순서대로 줄인 요약은 부록에 있음.</p>
+<div class="qa"><div class="q">Q1. (Michael Ng · Goldman Sachs) 9월 라인업에서 표준 iPhone 18이 빠진 이유가 공급 제약인지 Duo 출시 때문인지 질문.</div>
+<div class="a">A1. (Ternus) <b>이유를 밝히지 않았음.</b> iPhone 17, Air, 17e가 연말 라인업을 받친다고만 하고 앞으로의 제품 계획은 말하지 않는다고 함.</div></div>
+<div class="qa"><div class="q">Q2. (Michael Ng · Goldman Sachs) iCloud+가 전략 상품이 되는지, Apple Intelligence로 돈을 벌 기회가 있는지 질문.</div>
+<div class="a">A2. (Ternus) <b>클라우드 서비스가 분기 최대였고 서버 모델 기능에는 사용 한도를 둘 계획이라고 답함.</b> Siri AI, 사진 편집 등이 대상이고 더 쓰려는 사용자는 앞으로 확장 이용권을 살 수 있게 한다고 함. 가격과 시점은 수치 미제시.</div></div>
+<div class="qa"><div class="q">Q3. (Erik Woodring · Morgan Stanley) 소비자 AI 에이전트 시대에 Siri AI가 맡을 역할과, 에이전트가 서비스 사업을 잠식할 위험 질문.</div>
+<div class="a">A3. (Ternus) <b>에이전트 기능은 유망한 도구이나 사용자가 접근 권한을 알도록 보안과 개인정보를 지키겠다고 답함.</b> Siri AI는 지금 요청 중심이고 오케스트레이터 구조라 기능을 넓힐 여지가 있다고 함. 서비스 잠식 위험에는 직접 답하지 않음.</div></div>
+<div class="qa"><div class="q">Q4. (Erik Woodring · Morgan Stanley) 검색 변화와 App Store 규제 속에서 서비스 성장의 지속성과 새 성장 서비스 질문.</div>
+<div class="a">A4. (Parekh · Ternus) <b>9월 분기 서비스 성장률 하락의 주원인은 환율이라고 답함.</b> 3월 분기 대비 약 4%p 부담이었고 12월 분기에 약 0.5%p가 더 있음. 모바일 게임 부진은 12월 분기에도 이어지고, Ternus는 설치 기반 25억 대를 근거로 장기 기회를 낙관함.</div></div>
+<div class="qa"><div class="q">Q5. (Amit Daryanani · Evercore) 고객 관계가 기기에서 에이전트로 옮겨 갈 수 있는지, Siri가 어디까지 왔는지 질문.</div>
+<div class="a">A5. (Ternus) <b>iPhone을 지능형 개인 허브로 본다고 답함.</b> 연락처, 건강, 금융 데이터가 iPhone에 있고 Siri가 이를 안전하게 쓰는 점이 차별점이라고 함. 진행 정도는 수치 미제시.</div></div>
+<div class="qa"><div class="q">Q6. (Amit Daryanani · Evercore) 12월 분기 매출총이익률이 관세 환급을 빼면 전분기보다 약 140bp 낮은 이유, 메모리·믹스·Siri AI 비용의 비중 질문.</div>
+<div class="a">A6. (Parekh · Ternus) <b>하락의 대부분이 메모리 비용이라고 답함.</b> 6월(Mac, iPad)과 9월(iPhone) 가격 인상, 이월 재고, 비메모리 부품 가격 하락이 일부 상쇄함. Siri AI 서버 비용은 서비스 매출원가로 잡고 기기 매출 일부는 이연함. 항목별 금액은 수치 미제시.</div></div>
+<div class="qa"><div class="q">Q7. (Ben Reitzes · Melius Research) 순현금 중립 목표를 접은 뒤 순부채로 자사주 매입이나 인수를 할지, 현금을 쌓을지 질문.</div>
+<div class="a">A7. (Parekh) <b>현금과 부채를 따로 최적화하려고 목표를 접었다고 답함.</b> 필요한 투자를 모두 하고 남는 현금은 주주에게 돌려준다는 원칙은 그대로임. 구체 계획은 수치 미제시.</div></div>
+<div class="qa"><div class="q">Q8. (Ben Reitzes · Melius Research) 서비스 성장이 8~9%에서 다시 빨라질 수 있는지, AI가 새 서비스를 만들 수 있는지 질문.</div>
+<div class="a">A8. (Parekh) <b>장기 성장을 낙관한다고만 답하고 가속 여부는 말하지 않음.</b> 설치 기반, App Store 방문자 기록, 유료 이용자 증가, 신흥시장 두 자릿수 성장, iCloud 요금제 확대, AppleCare One Family를 근거로 듦.</div></div>
+<div class="qa"><div class="q">Q9. (Wamsi Mohan · Bank of America) 대형 업체가 장기 계약으로 메모리를 확보하는 상황에서 조달 방식이 바뀌는지, 가격이 더 오를지 질문.</div>
+<div class="a">A9. (Khan · Parekh) <b>조달 방식의 변화는 직접 말하지 않고 제조 구매 약정이 $33B 늘었다고 답함.</b> Parekh는 원가 절감과 이월 재고 효과를 들고, 마지못해 가격을 올렸으며 단기와 장기를 함께 따져 균형을 맞춘다고 함.</div></div>
+<div class="qa"><div class="q">Q10. (Wamsi Mohan · Bank of America) Siri AI 토큰 처리가 기기, Private Cloud Compute, GCP에 어떻게 나뉘는지, 컴퓨팅 지출이 달라지는지 질문.</div>
+<div class="a">A10. (Parekh) <b>기기 안 처리와 Private Cloud Compute를 함께 쓰며 비중은 아직 모른다고 답함.</b> 기기 안 처리는 비용이 거의 없고 서버 추론 비용은 서비스 매출원가로 잡음. 추가 컴퓨팅 필요는 수치 미제시.</div></div>
+<div class="qa"><div class="q">Q11. (Samik Chatterjee · JPMorgan) iPhone Duo의 수요 반응과 공급 병목, 수급 균형 시점 질문.</div>
+<div class="a">A11. (Khan) <b>초기 반응이 매우 좋고 Duo는 지금 공급이 부족하다고 답함.</b> 생산은 순조롭게 늘고 있으나 수급이 언제 맞을지는 예측하기 어렵다고 함.</div></div>
+<div class="qa"><div class="q">Q12. (Samik Chatterjee · JPMorgan) 공급 제약이 9월과 12월 분기 매출에 주는 영향 질문.</div>
+<div class="a">A12. (Khan) <b>9월 분기 제약의 주원인은 SoC를 만드는 첨단 공정 물량이었다고 답함.</b> 2나노로 옮겨 가며 완화 중이고, 12월 분기에는 수요가 예상보다 높은 Mac과 iPad가 메모리 때문에 제약을 받음. 매출 영향은 수치 미제시.</div></div>
+<div class="qa"><div class="q">Q13. (Krish Sankar · TD Cowen) 메모리 가격 상승 영향이 1~2%p 수준인지, 메모리 공급이 부족한지, 장기 계약을 맺는지 질문.</div>
+<div class="a">A13. (Khan) <b>공급을 늘리는 중이고 제조 구매 약정이 $33B 늘었다고만 답함.</b> 장기 계약 여부는 직접 말하지 않음.</div></div>
+<div class="qa"><div class="q">Q14. (Krish Sankar · TD Cowen) 앞으로의 마진 영향 질문.</div>
+<div class="a">A14. (Parekh) <b>관세를 뺀 6월 대비 9월 마진 변화 약 1%p는 전부 메모리 때문이었다고 답함.</b> 총 메모리 영향은 더 컸으나 이월 재고, 비메모리 부품, 가격 인상이 상쇄함. 12월 분기 하락의 대부분도 메모리 비용임.</div></div>
+<div class="qa"><div class="q">Q15. (Krish Sankar · TD Cowen) OS에 내장된 Siri 에이전트와 앱 안에 갇힌 AI 에이전트의 경쟁 질문.</div>
+<div class="a">A15. (Ternus) <b>가장 중요한 것은 개인정보와 보안이라고 답함.</b> Siri는 지금 요청 중심이고 오케스트레이터 구조로 기능을 넓힐 수 있다고 함. 경쟁 구도는 직접 평가하지 않음.</div></div>
+<div class="qa"><div class="q">Q16. (David Vogt · UBS) 12월 분기 전망에서 수량과 가격 효과 구분 질문.</div>
+<div class="a">A16. (Parekh) <b>그 수준의 세부 내용은 내지 않는다고 답함.</b> 전년 12월 분기 매출이 16% 늘어 기저가 높다고 함. 가격 조정 직후라 탄력성을 읽기엔 이르다고 함.</div></div>
+<div class="qa"><div class="q">Q17. (David Vogt · UBS) 12월 분기 영업비용 증가세가 둔화되는 이유 질문.</div>
+<div class="a">A17. (Parekh · Ternus) <b>영업비용은 11~13% 증가를 예상하고 AI 중심 R&amp;D 때문이라고 답함.</b> FY26 증가율보다 낮아졌으나 AI 투자는 크게 늘린다고 함. Ternus는 로드맵에 필요한 만큼 쓰고 있다고 덧붙임.</div></div>
+<div class="qa"><div class="q">Q18. (Richard Kramer · Arete Research) macOS와 iOS가 가까워져 단일 OS로 갈 가능성 질문.</div>
+<div class="a">A18. (Ternus) <b>Mac과 iPad 각각의 최선 제품을 만든다는 원칙을 말함.</b> 근본적으로 다른 변화는 계획에 없고 있어도 말하지 않는다고 함.</div></div>
+<div class="qa"><div class="q">Q19. (Richard Kramer · Arete Research) 2년 감소 뒤 FY26에 중화권이 28% 성장한 이유와 지속 가능성 질문.</div>
+<div class="a">A19. (Parekh) <b>좋은 제품 덕분이라고 답함.</b> 9월 분기 21% 증가로 분기 최대이고 iPhone과 Mac이 이끌었음. 중국 본토 업그레이드 고객이 연간 최대임. 지속 가능성은 직접 말하지 않음.</div></div>
+<div class="qa"><div class="q">Q20. (Ben Bollin · Cleveland Research) 기기 가격이 오르는 환경에서 보상판매와 보조금 같은 구매 지원 프로그램 질문.</div>
+<div class="a">A20. (Ternus) <b>메모리 가격이 전례 없어 가격에 압력이 있다고 인정함.</b> Apple Upgrade Program 같은 구매 지원이 중요한 요인이라고 함. 외부 보조금 구상은 말하지 않음.</div></div>
+<div class="qa"><div class="q">Q21. (Ben Bollin · Cleveland Research) 제품군별 수급 균형 상태와 목표 시점 질문.</div>
+<div class="a">A21. (Khan) <b>12월 분기에는 Mac과 iPad가 메모리 때문에 제약을 받는다고 답함.</b> 수요가 예상보다 높다고 하고, 12월 분기 이후는 전망을 주지 않는다고 함.</div></div>
+
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>메모리 가격과 구매 약정</b> — 「메모리 가격은 지금 전례 없는 수준입니다」(Ternus)</li>
+<li><b>Siri AI 한국어 지원</b> — 「10월에 프랑스어, 일본어, 한국어, 포르투갈어, 스페인어로 넓혔습니다」(Ternus)</li>
+<li><b>12월 분기 Mac·iPad 제약</b> — 「12월 분기에는 메모리 때문에 Mac과 iPad에서 제약이 예상됩니다」(Khan)</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">이번 콜에서 한국 기업 실명은 나오지 않았고 한국어 Siri AI 지원만 직접 언급됨. 아래 종목 연결은 업계에 알려진 공급 관계에 따른 추정이며 콜의 근거는 메모리 가격과 제품 라인업 두 가지임</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>한국 메모리</b>: 우호. 「메모리 가격은 지금 전례 없는 수준입니다」(Ternus), 「제조 구매 약정이 6월 분기에서 9월 분기 사이 330억 달러 늘었습니다」(Ternus). 가격 상승과 구매 약정 증가가 공급사 쪽에는 반대급부이나 Apple의 조달 상대 이름은 확인 불가.</li>
+<li><b>Mac·iPad 부품</b>: 단기 제약. 「12월 분기에는 메모리 때문에 Mac과 iPad에서 제약이 예상됩니다」(Khan). 메모리가 병목이라 완제품 물량의 상한이 됨.</li>
+<li><b>OLED 패널·카메라 모듈</b>: 우호. iPad mini OLED, MacBook Pro OLED(PROLED XDR), iPhone Duo, iPhone 18 Pro 카메라가 근거. 「iPhone Duo는 지금 공급이 제약된 상태입니다」(Khan)로 물량은 공급이 제약.</li>
+<li><b>한국어 Siri AI</b>: 직접 언급. 「10월에 프랑스어, 일본어, 한국어, 포르투갈어, 스페인어로 넓혔습니다」(Ternus). 국내 사용자 대상 출시이며 수익 효과는 확인 불가.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목/카테고리</th><th>구분</th><th class="rel">연결 관계 (납품·고객·경쟁·기술)</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td><b>SK하이닉스 (000660)</b></td><td><span class="badge b-green">수혜</span></td><td class="rel">DRAM·NAND 공급사로 알려짐. 콜은 메모리 가격 급등과 구매 약정 $33B 증가를 말했고 공급사 이름은 없음. <span class="badge b-gray">업계 추정</span></td><td><a href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm=SK하이닉스">DART 사업보고서</a></td></tr>
+<tr><td><b>삼성전자 (005930)</b></td><td><span class="badge b-green">수혜</span></td><td class="rel">메모리 공급과 삼성디스플레이를 통한 iPhone OLED 공급으로 알려짐. 콜에 실명 없음. 폴더블 Duo용 패널 공급 여부는 확인 불가. <span class="badge b-gray">업계 추정</span></td><td><a href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm=삼성전자">DART 사업보고서</a></td></tr>
+<tr><td><b>LG디스플레이 (034220)</b></td><td><span class="badge b-gray">중립</span></td><td class="rel">iPhone·iPad OLED 패널 공급사로 알려짐. iPad mini OLED 채용이 콜에서 언급됐으나 공급 물량 배분은 확인 불가. <span class="badge b-gray">업계 추정</span></td><td><a href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm=LG디스플레이">DART 사업보고서</a></td></tr>
+<tr><td><b>LG이노텍 (011070)</b></td><td><span class="badge b-gray">중립</span></td><td class="rel">iPhone 카메라 모듈 공급사로 알려짐. 콜은 iPhone 18 Pro의 가변 조리개 카메라 기술을 미국 Qnity Electronics가 만든다고 했고 모듈 공급 구조는 확인 불가. <span class="badge b-gray">업계 추정</span></td><td><a href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm=LG이노텍">DART 사업보고서</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 거론 제외</span> 한국 기업을 콜이 직접 실명한 대목은 없음. 위 네 곳은 업계 알려진 관계에 근거하므로 투자 판단 전 각 사 공시로 비중을 확인해야 함.</div>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>카테고리</th><th>전이 엔진</th><th>강도</th><th class="rel">밸류체인 위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>메모리(DRAM/NAND)</td><td>B. 가격 강도 상승</td><td>●●●</td><td class="rel">메모리 가격 상승이 Apple 마진을 직접 누름. 12월 분기 매출총이익률 하락의 대부분이 메모리 비용임.</td></tr>
+<tr><td>OLED 패널</td><td>A. 완제품 물량 비례</td><td>●●</td><td class="rel">Duo와 18 Pro는 공급 제약 속에서 팔림. iPad mini와 MacBook Pro의 OLED 채용이 물량을 더함.</td></tr>
+<tr><td>카메라 모듈</td><td>A. 완제품 물량 비례</td><td>●</td><td class="rel">18 Pro 카메라 개선이 근거이나 한국 공급 구조는 콜에서 확인되지 않음.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note"><b>다음 분기 체크포인트</b>: ①12월 분기 매출총이익률이 45~46%에 맞는지 ②메모리 가격과 구매 약정 추이 ③iPhone Duo 공급 정상화 시점 ④한국어 Siri AI 이용 확산</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">출처는 컨콜 · 12월 분기(FY27Q1) 한 분기만 제시하며 연간 전망은 없음 · 전제는 관세 정책과 거시 환경이 콜 시점과 같은 것</p>
+
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">100,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">USD M</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY25Q4</text><rect x="122.19999999999999" y="137.13944" width="42" height="118.86055999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="132.13944" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">102,466</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q1</text><rect x="280.6" y="89.24304000000001" width="42" height="166.75696" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="84.24304000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">143,756</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q2</text><rect x="439" y="127.02656000000002" width="42" height="128.97343999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="122.02656000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">111,184</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q3</text><rect x="597.4000000000001" y="129.07628" width="42" height="126.92372" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="124.07628" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">109,417</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY26Q4</text><rect x="755.8000000000001" y="123.18" width="42" height="132.82" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="118.18" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">114,500</text><text x="864" y="260" font-size="11" fill="#fbbf24">0%</text><text x="864" y="202" font-size="11" fill="#fbbf24">10%</text><text x="864" y="144" font-size="11" fill="#fbbf24">20%</text><text x="864" y="86" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,72.72 301.6,50.68000000000001 460,68.66000000000003 618.4000000000001,66.91999999999999 776.8000000000001,75.61999999999998" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="72.72" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="50.68000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="68.66000000000003" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="66.91999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="75.61999999999998" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대는 분기 매출, 선은 영업이익률(우축, GAAP 집계 기준) · 최근 5개 분기</p>
+
+<h3>2026년 12월 분기 전망</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>전망</th><th class="rel">비고</th></tr></thead>
+<tbody>
+<tr class="hl"><td>총매출</td><td class="up"><b>전년 대비 +7~10%</b></td><td class="rel">전년 12월 분기 $143.8B 기준 약 $153.8B~158.1B(직접 계산) · 공급 제약 반영 · 회사 역사상 최대 분기</td></tr>
+<tr><td>서비스 매출</td><td>전년 대비 +8~9%</td><td class="rel">9월 분기 +10%에서 둔화 · 제3자 라이선스와 환율이 부담</td></tr>
+<tr class="hl"><td>매출총이익률</td><td class="dn"><b>45~46%</b></td><td class="rel">9월 분기 47.9%에서 하락 · 메모리 비용과 Siri AI 초기 비용 반영</td></tr>
+<tr><td>영업비용</td><td>$20.4B~20.8B</td><td class="rel">전년 대비 +11~13% · AI 중심 R&amp;D</td></tr>
+<tr><td>OI&amp;E · 세율</td><td>약 $300M · 약 17%</td><td class="rel">소수 투자 평가손익 제외</td></tr>
+<tr><td>분기 배당</td><td>주당 $0.27</td><td class="rel">2026-11-16 지급 · 기준일 2026-11-12</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge"><b>💡 핵심 판단</b><ul>
+<li>매출은 사상 최대 분기를 예고했으나 매출총이익률이 약 2%p 내려가 영업이익 증가폭은 매출보다 작아질 전망</li>
+<li>메모리 비용은 이후에도 오른다고 밝혀 마진 부담이 12월 분기에 그치지 않을 수 있음</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-11-02(현지) 전문(원문/AAPL_702819-q4-2026.txt). John Ternus, Kevan Parekh, Sabih Khan, Suhasini Chandramouli. 애널리스트 10명, 질의응답 21문항 전부 수록</li>
+<li><b>전문 확인</b>: 첫 문단이 Apple 회계연도 2026 4분기 컨퍼런스콜 개시를 알림. 원문 페이지에 화자 표시가 없어 발언자는 내용으로 구분함. 원문/AAPL.txt는 옛 분기 파일이라 쓰지 않음</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료), 9월 결산 · USD. 해당 집계에는 FY26Q4가 아직 없어 4분기와 FY2026은 콜 발언에서 직접 계산함</li>
+<li><b>직접 계산한 값</b>: 4분기 매출총이익은 매출에 47.9%를 곱했고 영업이익은 그 값에서 영업비용 $19.2B를 뺌. 4분기 순이익 $30.7B와 EPS $2.10은 콜 발언. 10-K 확정치와 다를 수 있음</li>
+<li><b>컨센서스</b>: 매출 약 $113.5B는 Benzinga, EPS 약 $2.01은 FXEmpire(애널리스트 27명). FXEmpire의 매출 $115.06B는 Benzinga와 달라 쓰지 않음. 이익률과 영업이익 컨센서스는 확인 불가</li>
+<li><b>전분기 비교값</b>: iPhone $54.3B, 서비스 $30.7B는 직전 분기 리뷰의 값</li>
+<li><b>한국 밸류체인</b>: 한국 기업이 콜에서 실명되지 않음. 종목 연결은 업계에 알려진 관계에 따른 추정이고 사업 내용은 DART 기준</li>
+<li><b>제약</b>: 4분기 잉여현금흐름, 메모리 비용 영향 금액, 수량과 가격 효과, 서비스 잠식 위험에 대한 답은 수치 미제시 또는 확인 불가</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">발표와 질의응답을 발언 순서대로 <b>빠짐없이 요약</b>함. 말 그대로의 표현은 접어 둔 영문 원문에 있음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 요약 (한국어 · 발언 순서대로 빠짐없이)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>Operator(진행자): 2026 회계연도 4분기 컨퍼런스콜 개시를 알림.</p>
+<p>Suhasini Chandramouli(IR 총괄): 발언 순서를 안내함(CEO John Ternus, CFO Kevan Parekh 순). 미래 예측 진술 면책을 낭독하고 10-K는 다음 날 제출한다고 밝힘.</p>
+<p>John Ternus(CEO): CEO로서 첫 콜이라고 인사함. 매출 1,145억 달러(전년 대비 12% 증가)로 9월 분기 최대이고, 회계연도 매출과 EPS도 사상 최대라고 함. 한 해 동안 신제품을 가장 많이 낸 시기를 마쳤다고 함. iPhone Duo(폴더블)를 아이폰 출시 이래 가장 큰 변화로 소개함. iPhone 18 Pro와 Pro Max는 카메라, 배터리, 성능이 크게 좋아졌다고 함. 터치가 처음 들어간 MacBook Pro, 새 iMac, 14인치 MacBook Pro, OLED를 쓴 iPad mini, 건강 센싱을 강화한 Apple Watch, AirPods 5, 스마트홈 신제품(HomeView, Apple TV 4K, HomePod mini)을 차례로 언급함.</p>
+<p>John Ternus(CEO): Siri AI를 개인 맥락을 이해하는 새 비서라고 설명함. 9월에 미국 영어 베타로 내놓았고 10월에 프랑스어, 일본어, 한국어, 포르투갈어, 스페인어로 넓혔다고 함. 사용자 데이터는 Apple도 볼 수 없다고 강조함. 필리핀 교육부가 MacBook Neo 17만 대를 도입하기로 한 것이 Mac 사상 최대 교육 계약이라고 함. 활성 기기 설치 기반은 25억 대를 넘었음. Mac mini와 Mac Studio가 기기 안에서 돌리는 AI의 중심이 되고 있다고 함.</p>
+<p>John Ternus(CEO): 제품별 실적을 정리함. iPhone 576억 달러(17% 증가)로 공급 제약과 환율 부담 속에서도 9월 분기 최대임. 미국과 중화권에서 두 자릿수 성장했고 업그레이드 고객 수도 9월 분기 최대임. Mac은 108억 달러(24% 증가)로 신흥시장이 강했고 IDC 기준 점유율이 올랐다고 함. iPad는 62억 달러, 웨어러블·홈·액세서리는 83억 달러임. 서비스는 316억 달러(10% 증가)로 분기 최대임. 아메리카, 유럽, 중화권, 아시아태평양에서 9월 분기 최대 매출이고 인도는 분기 최대임.</p>
+<p>John Ternus(CEO): 서비스 소식을 전함. Apple TV는 에미상에서 가장 많은 상을 받았고, 인도에서 Axis Bank와 Apple Pay를 시작했으며, 런던에 Apple Music Hall을 열었음. 미국 제조 프로그램도 소개함. 티타늄을 대는 Perryman Company가 iPhone Duo에, Qnity Electronics가 iPhone 18 Pro의 가변 조리개 카메라 기술에 참여함. 최신 iPhone 부품 약 100개가 미국 기업에서 오고, 4년 6,000억 달러 미국 투자 약속을 유지함.</p>
+<p>Kevan Parekh(CFO): 매출 1,145억 달러(12% 증가)는 전분기 대비 환율 부담 약 2%p와 iPhone, Mac, iPad 공급 제약 속에서 나왔다고 함. 제품 매출은 829억 달러(12% 증가), 서비스 매출은 316억 달러(10% 증가)임. 전사 매출총이익률은 47.9%, 제품은 37.2%이고 둘 다 관세 환급 효과 약 1%p를 포함함. 이를 빼면 전분기보다 약 1%p 낮고 원인은 메모리 비용 상승임. 서비스 매출총이익률은 76%(전분기 대비 40bp 상승)임.</p>
+<p>Kevan Parekh(CFO): 영업비용은 192억 달러(21% 증가)로 R&D 투자가 늘었음. 순이익은 307억 달러, 희석 EPS는 2.10달러(14% 증가)이며 관세 환급 효과 0.05달러를 포함함. 영업현금흐름은 281억 달러임. 회계연도 매출은 4,788억 달러(15% 증가), EPS는 8.98달러(20% 증가)임. 현금과 시장성 증권은 1,370억 달러, 총부채는 800억 달러임. 분기 중 280억 달러를 주주에게 돌려줌(배당 39억 달러, 자사주 매입 240억 달러).</p>
+<p>Kevan Parekh(CFO): 제품별 보충 설명을 함. iPad는 62억 달러로 10% 감소했고 공급 제약과 전년 신제품 출시 기저 때문이라고 함. 웨어러블·홈·액세서리는 83억 달러로 8% 감소했고 전년 Watch SE 3와 AirPods Pro 3 출시 기저 때문이라고 함. 서비스는 환율 부담 1.5%p 이상에도 분기 최대이고, 유료 구독은 15억 개를 넘어 두 자릿수 늘었음. iCloud+에 Apple TV와 Apple Arcade를 넣고 Apple Maps 광고를 미국과 캐나다에서 시작함. 기업 고객 사례로 American Airlines의 iPhone 3만 7천 대 도입 등을 들었음.</p>
+<p>Kevan Parekh(CFO): 12월 분기 전망을 제시함. 전제는 관세와 거시 환경이 지금과 같다는 것임. 총매출은 전년 대비 7~10% 증가이고 공급 제약을 반영한 수치이며 회사 역사상 최대 분기가 될 것이라고 함. 서비스는 8~9% 증가이고 제3자 라이선스와 환율이 전분기 대비 부담임. 매출총이익률은 45~46%로 메모리 비용 상승과 Siri AI 초기 비용을 담았음. 영업비용은 204억~208억 달러, OI&E는 약 3억 달러, 세율은 약 17%임. 분기 배당은 주당 0.27달러로 11월 16일 지급함.</p>
+<p>John Ternus(CEO): 질의응답에 최고운영책임자 Sabih Khan이 함께한다고 소개함. 공급망과 제조를 이끌어 온 인물이라고 함.</p>
+<p>Suhasini Chandramouli(IR 총괄): 질문은 두 개로 제한해 달라고 요청함.</p>
+<p>Q(Michael Ng · Goldman Sachs): 9월 라인업에서 표준 iPhone 18이 빠진 이유가 공급 제약인지 Duo 출시 때문인지 물음.
+A(John Ternus): 이유를 밝히지 않음. iPhone 17, Air, 17e가 연말 라인업을 받친다고 하고 앞으로의 제품 계획은 말하지 않는다고 함.</p>
+<p>Q(Michael Ng · Goldman Sachs): iCloud+가 전략 상품이 되는지, Apple Intelligence로 돈을 벌 기회가 있는지 물음.
+A(John Ternus): 클라우드 서비스가 분기 최대였다고 함. 서버 모델을 쓰는 기능(Siri AI, 사진 편집 등)에는 사용 한도를 두고, 더 쓰려는 사람은 앞으로 확장 이용권을 살 수 있게 한다고 함. 가격과 시점은 수치 미제시.</p>
+<p>Q(Erik Woodring · Morgan Stanley): 소비자 AI 에이전트 시대에 Apple과 Siri AI가 맡을 역할과, 에이전트가 서비스 사업을 잠식할 위험을 물음.
+A(John Ternus): Siri는 하루 25억 건 넘는 요청을 처리하고, Siri AI는 지금 요청 중심이지만 오케스트레이터 구조라 기능을 넓힐 여지가 있다고 함. 에이전트 기능은 유망하되 사용자가 접근 권한을 알도록 보안과 개인정보를 지키겠다고 함. 서비스 잠식 위험에는 직접 답하지 않음.</p>
+<p>Q(Erik Woodring · Morgan Stanley): 검색 변화와 App Store 규제 속에서 서비스 성장의 지속성과 새 성장 서비스를 물음.
+A(Kevan Parekh): 9월 분기 서비스 성장률 하락의 주된 이유는 환율이고, 3월 분기 대비 약 4%p 부담이었다고 함. 12월 분기에는 환율 부담이 약 0.5%p 더 있다고 함. App Store 실적은 전년과 비슷했고 모바일 게임 부진이 12월 분기에도 이어진다고 함. 일부 국가의 App Store 사업 모델 변경과 미국 링크아웃 판결도 영향이라고 함.
+A(John Ternus): 설치 기반 25억 대, App Store 주간 방문자 10억 명 가까이, 유료 서비스 이용자 증가를 근거로 장기 기회에 자신감을 보임. 지능 서비스도 새 기회라고 함.</p>
+<p>Q(Amit Daryanani · Evercore): 에이전트 시대에 고객 관계가 기기에서 에이전트로 옮겨 갈 수 있는지, Siri가 어디까지 왔는지 물음.
+A(John Ternus): iPhone을 지능형 개인 허브로 본다고 함. 연락처, 대화, 건강, 금융 데이터가 iPhone에 있고 Siri가 이를 안전하게 쓰는 점이 차별점이라고 함. 진행 정도는 수치 미제시.</p>
+<p>Q(Amit Daryanani · Evercore): 12월 분기 매출총이익률이 관세 환급을 빼면 전분기보다 약 140bp 낮은데 메모리, 믹스, Siri AI 비용이 각각 얼마인지 물음.
+A(Kevan Parekh): 하락 대부분이 메모리 비용 때문이라고 함. Siri AI 서버 비용은 서비스 매출원가로 잡고, 기기 판매에 묶인 서비스는 매출 일부를 이연해 기기 수명 동안 인식하는 기존 방식을 그대로 쓴다고 함. 항목별 금액은 수치 미제시.
+A(John Ternus): 메모리 가격 상승이 전례 없는 수준이라고 함. 12월 분기에는 비용이 더 오르고, 6월(Mac, iPad)과 9월(iPhone) 가격 인상, 이월 재고, 비메모리 부품 가격 하락이 일부 상쇄한다고 함. 이후에도 메모리 구매 가격은 계속 오르고 이월 재고 효과는 줄어든다고 봄. 제조 구매 약정이 6월 분기에서 9월 분기 사이 330억 달러 늘었다고 밝힘.</p>
+<p>Q(Ben Reitzes · Melius Research): 순현금 중립 목표를 접은 뒤 순부채로 자사주 매입이나 인수를 할지, 현금을 쌓을지 물음.
+A(Kevan Parekh): 현금과 부채를 따로 최적화하려고 목표를 접었다고 함. 사업에 필요한 투자를 모두 하고 남는 현금은 주주에게 돌려준다는 원칙은 그대로라고 함. 구체 계획은 수치 미제시.</p>
+<p>Q(Ben Reitzes · Melius Research): 서비스 성장이 8~9%에서 다시 빨라질 수 있는지, AI가 새 서비스를 만들 수 있는지 물음.
+A(Kevan Parekh): 장기 성장을 낙관한다고만 답하고 가속 여부는 말하지 않음. 설치 기반, App Store 방문자 기록, 유료 이용자 증가, 신흥시장 두 자릿수 성장, iCloud 요금제 확대, AppleCare One Family를 근거로 듦.</p>
+<p>Q(Wamsi Mohan · Bank of America): 대형 업체가 장기 계약으로 메모리를 쓸어 가는 상황에서 Apple의 조달 방식이 바뀌는지, 가격이 더 오를지 물음.
+A(Sabih Khan): 공급사와 수십 년 협력해 왔다고 하고 제조 구매 약정이 330억 달러 늘었다고 답함. 조달 방식의 변화는 직접 말하지 않음.
+A(Kevan Parekh): 원가 절감을 계속 추진하고 이월 재고 효과가 있으며, 마지못해 가격을 올렸다고 함. 단기와 장기를 함께 보고 균형을 맞춘다고 함.</p>
+<p>Q(Wamsi Mohan · Bank of America): Siri AI 토큰 처리가 기기, Private Cloud Compute, GCP에 어떻게 나뉘는지, 사용이 빨리 늘면 컴퓨팅 지출이 달라지는지 물음.
+A(Kevan Parekh): 기기 안 처리와 Private Cloud Compute를 함께 쓸 계획이라고 함. 기기 안 처리는 비용이 거의 없고 서버 추론 비용은 서비스 매출원가로 잡는다고 함. 출시 초기라 비중과 추가 컴퓨팅 필요는 아직 모른다고 함. 수치 미제시.</p>
+<p>Q(Samik Chatterjee · JPMorgan): iPhone Duo 수요 반응과 공급 병목, 수급 균형 시점을 물음.
+A(Sabih Khan): 초기 반응이 매우 좋고 Duo는 지금 공급이 부족하다고 함. 생산은 순조롭게 늘고 있으나 수급이 언제 맞을지는 예측하기 어렵다고 함.</p>
+<p>Q(Samik Chatterjee · JPMorgan): 공급 제약이 9월과 12월 분기 매출에 얼마나 영향을 주는지 물음.
+A(Sabih Khan): 9월 분기에는 iPhone, Mac, iPad에서 제약이 있었고 주원인은 SoC를 만드는 첨단 공정 물량이었다고 함. 라인업 상당 부분이 2나노로 옮겨 가며 완화되는 중이라고 함. 12월 분기에는 수요가 예상보다 높은 Mac과 iPad가 메모리 때문에 제약을 받는다고 함. 매출 영향은 수치 미제시.</p>
+<p>Q(Krish Sankar · TD Cowen): 메모리 가격 상승이 1~2%p 수준인지, 메모리 공급 자체가 부족한지, 장기 계약을 맺는지 물음.
+A(Sabih Khan): 공급을 늘리는 중이고 제조 구매 약정이 330억 달러 늘었다고만 답함. 장기 계약 여부는 직접 말하지 않음.</p>
+<p>Q(Krish Sankar · TD Cowen): 앞으로의 마진 영향을 물음.
+A(Kevan Parekh): 관세를 뺀 6월 대비 9월 마진 변화 약 1%p는 전부 메모리 때문이었고, 총 메모리 영향은 이보다 컸으나 이월 재고, 비메모리 부품, 가격 인상이 상쇄했다고 함. 12월 분기 하락의 대부분도 메모리 비용이라고 함.</p>
+<p>Q(Krish Sankar · TD Cowen): OS에 내장된 Siri 에이전트와 앱 안에 갇힌 AI 에이전트의 경쟁을 어떻게 보는지 물음.
+A(John Ternus): Siri는 지금 요청 중심이고 오케스트레이터 구조로 기능을 넓힐 수 있다고 함. 가장 중요한 것은 개인정보와 보안이라고 답하고 경쟁 구도는 직접 평가하지 않음.</p>
+<p>Q(David Vogt · UBS): 12월 분기 전망에서 수량과 가격 효과를 나눠 설명해 달라고 물음.
+A(Kevan Parekh): 그 수준의 세부 내용은 내지 않는다고 함. 전년 12월 분기에 매출이 16% 늘어 기저가 높다고 함. Mac과 iPad는 가격 조정 이후에도 공급 제약이 있었고 iPhone 가격 조정은 최근이라 가격 탄력성을 읽기엔 이르다고 함.</p>
+<p>Q(David Vogt · UBS): 12월 분기 영업비용 증가세가 둔화되는 이유를 물음.
+A(Kevan Parekh): 12월 분기 영업비용은 11~13% 증가를 예상하고 R&D, 특히 AI 투자 때문이라고 함. FY26 증가율보다는 낮아졌으나 AI 투자는 크게 늘린다고 함. 항목별 설명은 하지 않음.
+A(John Ternus): 로드맵을 이루는 데 필요한 만큼 쓰고 있다고 자신함.</p>
+<p>Q(Richard Kramer · Arete Research): macOS와 iOS가 더 가까워져 단일 OS로 갈 가능성을 물음.
+A(John Ternus): Mac과 iPad 각각의 최선 제품을 만든다는 원칙을 말함. 근본적으로 다른 변화는 계획에 없고 있어도 말하지 않는다고 함.</p>
+<p>Q(Richard Kramer · Arete Research): 2년 감소 뒤 FY26에 중화권이 28% 성장한 이유와 지속 가능성을 물음.
+A(Kevan Parekh): 중화권은 9월 분기 21% 증가로 분기 최대이고 iPhone과 Mac이 이끌었다고 함. 연간 28% 증가이고 mainland 업그레이드 고객이 연간 최대라고 함. Worldpanel 기준 도시 중국 판매 상위 세 모델이 iPhone이고, Counterpoint 기준 노트북 상위 둘이 MacBook Air와 MacBook Neo임. 성공 이유는 좋은 제품이라고 답함. 지속 가능성은 직접 말하지 않음.</p>
+<p>Q(Ben Bollin · Cleveland Research): 기기 가격이 오르는 환경에서 보상판매와 보조금 같은 구매 지원 프로그램을 어떻게 보는지 물음.
+A(John Ternus): 메모리 가격이 전례 없어 가격에 압력이 있다고 인정함. Apple Upgrade Program 같은 구매 지원 프로그램이 중요한 요인이라고 함. 외부 보조금 구상은 말하지 않음.</p>
+<p>Q(Ben Bollin · Cleveland Research): 제품군별 수급 균형 상태와 목표 시점을 물음.
+A(Sabih Khan): 12월 분기에 Mac과 iPad가 메모리 때문에 제약을 받고 수요가 예상보다 높다고 함. 12월 분기 이후는 전망을 주지 않는다고 함.</p>
+<p>Operator(진행자): 콜 종료를 알림. 다시 듣기는 Apple Podcasts와 투자자 사이트에서 가능함.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Good afternoon, and welcome to the Apple Q4 fiscal year 2026 earnings conference call. My name is Suhasini Chandramouli, Head of Investor Relations. Today&#x27;s call is being recorded. Speaking first today is Apple CEO John Ternus, and he&#x27;ll be followed by CFO Kevan Parekh. After that, we&#x27;ll open the call to questions from analysts. Please note that some of the information you&#x27;ll hear during our discussion today will consist of forward-looking statements, including, without limitation, those regarding revenue, gross margin, operating expenses, other income and expense, taxes, and future business outlook. These statements involve risks and uncertainties that may cause actual results or trends to differ materially from our forecast, including risks related to the potential impact to the company&#x27;s business and results of operations from macroeconomic conditions, tariffs and other measures, and legal and regulatory proceedings.
+
+For more information, please refer to the risk factors discussed in Apple&#x27;s most recently filed reports on Form 10-Q and Form 10-K, and the Form 8-K filed with the SEC today, along with the associated press release. Additional information will also be in our report on Form 10-K for the year ended September 26, 2026, to be filed tomorrow, and in other reports and filings we make with the SEC. Apple assumes no obligation to update any forward-looking statements, which speak only as of the date they are made. I&#x27;d now like to turn the call over to John for introductory remarks.
+
+Thank you, Suhasini. Hello, everyone, and thanks for joining us. It&#x27;s a privilege to be with you for the first time as Apple CEO. I&#x27;m honored to represent our teams and the work they do every day. Today, Apple is pleased to report $114.5 billion in revenue, up 12% from a year ago, and a September quarter record. These results helped Apple achieve its best-ever fiscal year for revenue and EPS. This is an amazing time at Apple. We just completed one of the most prolific launch periods in our history. It&#x27;s been a remarkable time for innovation across all of our categories. One of the greatest testaments to that is the all-new iPhone Duo, the most transformational iPhone since the original.
+
+We&#x27;re also incredibly excited about iPhone 18 Pro and 18 Pro Max, which take massive leaps forward on camera, battery life, and performance, features that our users care deeply about. Meanwhile, touch has arrived on Mac for the first time with the all-new MacBook Pro, and we were excited to announce the new iMac and 14-inch MacBook Pro. The all-new iPad mini features a stunning new OLED display and brings a super-thin design to the smallest member of the iPad family. Apple Watch now offers users the clearest window yet into their heart health. We introduced AirPods 5, which feature industry-leading active noise cancellation in an open-ear design. And we&#x27;ve laid the foundation for an even more intelligent smart home with the all-new HomeView, Apple TV 4K, and HomePod mini.
+
+On top of it all, we&#x27;re unlocking more powerful AI experiences across our lineup, including with the all-new Siri AI, a profoundly capable and deeply personal assistant seamlessly integrated across our platforms. Like everything we make, Siri AI is built with essential privacy protections, so no one can access users&#x27; data, not even Apple. We launched Siri AI in beta for U.S. English users in September and expanded to French, Japanese, Korean, Portuguese, and Spanish in October. We&#x27;re really excited to have rolled all these innovations out, and there&#x27;s still so much more we plan to do. I&#x27;m feeling great about the opportunities ahead for Apple, from our product roadmap and broad range of services to promising areas like health, emerging markets, enterprise, and education. As one example, we recently secured our biggest education deal ever for Mac with the Department of Education in the Philippines.
+
+They&#x27;re going to deploy 170,000 MacBook Neos to teachers and staff. Opportunities like this bring more users into our ecosystem and help fuel growth across our business. Apple is the greatest company in the world. We&#x27;ve assembled an extraordinary collection of talent, the best engineers, designers, developers, and experts in every corner of our business, from our supply chain to our stores. Every day, we bring the right people together with the best ideas to build products and services that change lives, guided by a foundational set of values and a belief that the best technology should make a better world. We do that by making products that are powerful and intuitive and meet Apple&#x27;s uncompromising standards for quality, performance, design, and durability. That&#x27;s the Apple experience customers love. With our latest lineup, people have even more reasons than ever to upgrade or switch to an Apple product.
+
+At the same time, Apple services amplify the experience of every device, helping people work, play, listen, watch, and stay connected to the world around them. I&#x27;m delighted with where our services business is today and where it&#x27;s going. With an installed base of more than 2.5 billion active devices, I&#x27;m looking forward to expanding our offerings and improving the lives of users around the world. We see tremendous opportunity in AI as well. Siri AI marks a new chapter in AI at Apple. It is a completely reimagined assistant that is powerful, personal, private, and deeply relevant to our users&#x27; daily lives. Siri AI picks up what&#x27;s relevant to our users, understands what&#x27;s on their screen, and holds a natural conversation, all to help them with the things they do every day. It&#x27;s the Siri we&#x27;ve always wanted.
+
+We are very pleased with the reviews and feedback we&#x27;ve received, and we&#x27;re so excited that more and more users are getting to experience it. iPhone remains at the center of our opportunity as the intelligent personal hub. It&#x27;s always with you and understands your personal context, from your messages to your photos, notes, and apps, to deliver powerful intelligence right when you need it. There&#x27;s Mac, which is having an AI moment all its own. Mac is what brought me to Apple, and through the years, it has opened a world of possibilities. More than 40 years after the first Mac, the category is having its biggest moment yet, with every Mac in our latest lineup a powerful platform for AI. Mac mini and Mac Studio in particular are pushing the boundaries of local, private AI, giving users the ability to do things once considered impossible.
+
+From Mac to iPhone to iPad, we are proud that our products are the best platforms in the industry for AI, for both first-party and third-party applications, and we are excited about the opportunities that creates. Ultimately, everything we do at Apple is for our users. The success of every innovation is best measured by its impact on people&#x27;s lives, and that is what drives us to keep building great products and to get them into the hands of people all around the world. Now, let us take a deeper dive into our results for the quarter. As I mentioned earlier, we had an excellent quarter at Apple. In addition to September quarter and fiscal year records in total company revenue, iPhone set a September quarter revenue record, capping its best fiscal year ever. Services achieved an all-time record during the quarter to close out our best year ever there too.
+
+We grew in the vast majority of markets we track, setting September quarter records in the Americas, Europe, Greater China, and the rest of Asia Pacific. We also set September quarter revenue records in both developed and emerging markets, in addition to an all-time record in India. Turning to our lineup, iPhone revenue was $57.6 billion for the September quarter, up 17% from a year ago, despite supply constraints and FX headwinds. We grew strong double digits in the U.S. and Greater China to achieve September quarter revenue records. We also set a September quarter record for upgraders worldwide, as well as in the U.S., China Mainland, and India, helping to deliver our best fiscal year ever for upgraders globally. At the launch in September, we introduced the all-new iPhone Duo.
+
+From the very beginning, we knew what we wanted to create, a foldable form factor with a larger display that feels as natural and intuitive as iPad. We designed the hardware and software together to make it unmistakably iPhone, while enabling entirely new ways to use it. The result is a series of remarkable innovations that we believe will redefine what a foldable phone can be. We are so proud of what our teams have built. Developers have been quickly adapting to this new form factor, and we are excited to see more and more apps optimized for iPhone Duo. We have been thrilled with the early response from reviewers and customers, and we are working hard to get iPhone Duo into customers&#x27; hands as quickly as we can. We have also been thrilled with the response to iPhone 18 Pro and Pro Max. It is easy to see why customers are embracing them.
+
+Our latest models feature a dramatically improved camera system with breakthrough upgrades like variable aperture and all-new photographic styles. The A20 Pro and next-generation vapor chamber together deliver the highest sustained performance in iPhone history. iPhone 18 Pro Max delivers the biggest increase in battery life ever on an iPhone. A20 Pro also features a new dual 16-core Neural Engine, accelerating on-device AI and computational photography. Turning to Mac, revenue was $10.8 billion, up 24% from a year ago, despite supply constraints. We had double-digit growth in the majority of markets we track, and particularly strong performance in our emerging markets, where we set a September quarter revenue record. We also set a September quarter record for customers new to the Mac.
+
+According to IDC, we gained share globally during the quarter and for the full fiscal year. We have never sold more Macs in a fiscal year than we did this time, which is a truly remarkable testament to these incredible products. Last week, we introduced a whole new way for people to experience Mac. The all-new MacBook Pro with PROLED XDR brings touch to the Mac for the first time. It also boasts the best pro laptop display we have ever shipped, plus all-day battery and our most immersive laptop audio. It all comes together in a thinner and lighter design. We also brought the power of M6 to the new 14-inch MacBook Pro and the new iMac.
+
+This latest generation of Apple silicon includes the world&#x27;s fastest CPU core to speed up everyday tasks, in addition to a dual 16-core Neural Engine to drive private on-device AI tasks. Now turning to iPad, where revenue was $6.2 billion for the September quarter. Last week, we introduced the all-new iPad mini with an amazing new OLED display, super thin design, and the power of A20 Pro. With the newest edition, our iPad lineup is more capable and versatile than ever before. Anywhere our users go, there&#x27;s a place for iPad, like a classroom, where it helps students explore the world in amazing ways, or a design studio, giving artists and creatives an expansive canvas to explore their ideas. In wearables, home, and accessories, revenue was $8.3 billion for the September quarter.
+
+Apple Watch makes the simple act of wearing a watch a powerful way to help take care of your health. We were thrilled to introduce our all-new Health Sensing System to help our users get the most out of health tracking. Paired with the S11 chip, Apple&#x27;s most powerful wearable chip, the Health Sensing System delivers the most accurate heart rate sensing in a wearable. We were also happy to unveil new features like Health Age and Readiness, which will tell you when to push forward or hold back, as well as the all-new Health app redesign. We are excited for Audio Intelligence, which will be coming in a future software update and will help you remember moments you might otherwise miss.
+
+Apple Watch Series 12 brings it all together in a beautifully light design, while Apple Watch Ultra 4 goes further with longer battery life compared to the previous generation and the most accurate on-device GPS in a sports watch. Meanwhile, AirPods 5 offers best-in-class open-ear active noise cancellation at an incredible price, while improving sound quality, battery life, and durability. With iPhone and Apple Intelligence, including Siri AI, AirPods allow users to do remarkable things, like connect with someone who&#x27;s speaking another language with live translation, or get answers with broad world knowledge entirely hands-free. Just a few weeks ago, we introduced a whole new generation of hardware for the home. That includes Apple HomeView, which was designed to be central to the home and personal to everyone in it, bringing entertainment, connection, and home management together in one place.
+
+We announced this alongside the new Apple TV 4K, now smarter with Apple Intelligence, the all-new HomePod mini, and Apple Home Collection, a new program that extends Apple Home beyond our own products through deep collaboration with key partners. All of it, as always, is built on Apple&#x27;s approach to privacy. Now, let&#x27;s turn to services. Revenue was $31.6 billion, up 10% from a year ago, and an all-time record. We saw double-digit growth in the majority of markets that we track, and we set all-time revenue records in the Americas and Europe, as well as the September quarter record in the rest of Asia Pacific. The 78th Primetime Emmy Awards were a night to remember for Apple TV, with our shows earning more awards than any other network. &quot;Widow&#x27;s Bay,&quot; the show of the summer, became the most awarded comedy ever in a single year with 14 wins.
+
+We&#x27;re very excited about our programming, from fan favorites like &quot;Slow Horses&quot; and &quot;Ted Lasso&quot; to the upcoming film &quot;Being Heumann.&quot; To date, Apple TV productions have earned more than 900 wins and over 3,800 nominations. Turning to Apple Pay, we recently launched in India with Axis Bank, bringing a seamless, safe, and secure way to pay in one of the biggest markets in the world. Today, Apple Pay is available in over 90 markets, giving customers around the world peace of mind built into every transaction. Apple Music was created to bring artists and fans closer together, and with the opening of Apple Music Hall, we have a beautiful new venue for intimate shows that bring them even closer. To celebrate the opening of the site in London, we hosted an unforgettable performance by Elton John.
+
+People love Apple products and services for the countless ways they make life easier, more enjoyable, and just plain better. They also count on Apple to create technology responsibly, built the right way, not the easy way. That means building products with even more recycled content to take less from the earth, and with even better durability so they last longer. It means developing intelligent capabilities like sound recognition on Apple Watch to alert users who are deaf or hard of hearing to what&#x27;s happening around them. It means designing privacy protections like on-device processing so personal data stays on a user&#x27;s device. And it means introducing new child safety features to make it easier for parents to manage when and how their kids can use their devices. We&#x27;re also pleased to be doing more and more manufacturing in the U.S.
+
+Through our American Manufacturing Program, we&#x27;re deepening partnerships with suppliers across the country, including Perryman Company, a titanium producer now supplying iPhone Duo, and Qnity Electronics, which is producing the camera technology behind iPhone 18 Pro&#x27;s new variable aperture system. Nearly 100 components in our newest iPhones come from American companies in more than a dozen states. All told, Apple supports more than 450,000 American jobs with thousands of suppliers and partners across all 50 states. It&#x27;s all part of our $600 billion four-year commitment to U.S. innovation and advanced manufacturing. I am proud of what we&#x27;ve accomplished this quarter, and I&#x27;m excited for what&#x27;s ahead. We have everything we need to be extraordinarily successful, and with this team, this vision, this mission, and these values, I have no doubt that we will. With that, I&#x27;ll hand it over to Kevan.
+
+Thanks, John, and good afternoon, everyone. Here&#x27;s a quick rundown of our key financial metrics. Our revenue of $114.5 billion was up 12% year-over-year, a September quarter revenue record. This strong performance was despite sequential foreign exchange headwinds of nearly 2 percentage points, as well as supply constraints on iPhone, Mac, and iPad. Products revenue was $82.9 billion, up 12% year-over-year, driven by strong double-digit growth on iPhone and Mac. Our install base of over 2.5 billion active devices has reached another all-time high across all major product categories and geographic segments. Services revenue was $31.6 billion, up 10% year-over-year. We saw strong performance in many services categories with all-time records in video, cloud services, payment services, and advertising, and a September quarter record in music. Company gross margin was 47.9%, and products gross margin was 37.2%.
+
+These both included a benefit from tariff refunds, which had a favorable impact of approximately 1 percentage point in the September quarter. When you remove the tariff refunds from both the June and September quarter, both company and products gross margin would be down about 1 point sequentially, primarily driven by higher memory costs. As of the September quarter, we have received the vast majority of the refunds related to tariffs paid. Services gross margin was 76%, up 40 basis points sequentially. Operating expenses came in at $19.2 billion, up 21% year-over-year, as we continued to make investments in R&amp;D. Net income was $30.7 billion. Diluted earnings per share was $2.10, up 14% year-over-year, and included $0.05 of favorable impact from tariff refunds. Both net income and EPS set September quarter records, even when excluding the tariff refund benefit.
+
+Operating cash flow was also very strong at $28.1 billion. This performance marked our best fiscal year yet, with $478.8 billion in revenue, up 15% year-over-year, and a fiscal year record for EPS of $8.98, up 20% year-over-year. Now, I&#x27;m going to provide some more details for each of our revenue categories. iPhone revenue was $57.6 billion, up 17% year-over-year, despite supply constraints. We grew double digits in the majority of markets we track, and we also reached September quarter revenue records across both developed and emerging markets. As John mentioned, it was a record year for the total company, and we also had our best year ever for iPhone, both worldwide and in every geographic segment.
+
+The iPhone active install base grew to an all-time high, and iPhone had a record year for upgraders globally and in several markets, including the U.S., China Mainland, India, and Japan. According to a recent survey from Worldpanel, iPhone was a top-selling model in the U.S., urban China, India, the U.K., Germany, Australia, and Japan. Mac revenue was $10.8 billion, up 24% year-over-year, despite supply constraints. This performance was driven by the strength of the MacBook Neo and MacBook Pro. We saw double-digit growth in both developed and emerging markets, with all-time records in markets like India and Southeast Asia. Emerging markets continued to see strong performance on Mac, resulting in Mac&#x27;s best fiscal year there, driven by record upgraders and customers new to the Mac.
+
+iPad revenue was $6.2 billion, down 10% year-over-year, driven by the supply constraints I mentioned earlier, as well as a continued difficult compare against the launch of the A16-powered iPad in the prior year. The iPad install base reached an all-time high during the quarter, and over half of the customers who purchased an iPad were new to the product. Wearables, home, and accessories revenue was $8.3 billion, down 8% year-over-year, as we faced a difficult compare against the launch of the Watch SE 3 and the AirPods Pro 3 in the prior year. The wearables install base reached a new all-time high, and over half of customers who bought an Apple Watch in the quarter were new to the product. Services revenue set an all-time record of $31.6 billion, up 10% year-over-year, despite over 1.5 points of sequential FX headwinds.
+
+We set all-time revenue records in the majority of markets we track, including several emerging markets like Latin America and India. We are optimistic about the long-term future of our services business. With our large install base of over 2.5 billion active devices, we have an incredibly strong foundation for growth opportunities. Our services continue to attract more customers, and both transacting and paid accounts reached new all-time highs in the quarter. We also have over 1.5 billion paid subscriptions, which grew double digits during the quarter, reaching an all-time high. We continue to improve and expand our services offerings, from iCloud+ plans that now include Apple TV and Apple Arcade in more than 100 countries and regions, to ads in Apple Maps, now live in the U.S. and Canada, which will give local businesses a new way to reach customers while respecting our users&#x27; privacy.
+
+Turning now to enterprise, organizations are continuing to expand their fleets of Apple devices to transform operations and drive productivity. Duke Health performed the first surgical procedure using Apple Vision Pro for hip arthroscopy with an FDA-authorized app from Stryker. American Airlines is deploying over 37,000 iPhone 17 devices to flight attendants for in-flight purchases with tap to pay, in addition to 25,000 iPads for pilots and mechanics. More companies are choosing Mac across a growing range of use cases, including for on-device AI. For example, Gap Inc. is running AI entirely on Mac mini for loss prevention across hundreds of stores, eliminating cloud token costs. Christie&#x27;s, a world-leading auction house, is running local models on Mac Studio to improve core productivity workflows such as pricing estimates. Let&#x27;s turn to our cash position and capital return program.
+
+We ended the quarter with $137 billion in cash and marketable securities and $80 billion in total debt. During the quarter, we returned $28 billion to shareholders. This included $3.9 billion in dividends and equivalents and $24 billion in share repurchases. As we move ahead into the December quarter, I&#x27;d like to review our outlook, which includes the types of forward-looking information that Suhasini referred to. Importantly, the color we&#x27;re providing assumes that global tariff rates, policies, and their application remain in effect as of this call, and the global macroeconomic outlook does not worsen from today. We expect our December quarter total company revenue to grow between 7% and 10% year-over-year, which reflects our best view of constrained supply. We expect this to be the best quarter for revenue in the history of the company.
+
+We expect services revenue to grow between 8% and 9% year-over-year in the December quarter. This contemplates sequential headwinds primarily driven by third-party licensing and foreign exchange. We expect gross margin to be between 45% and 46%. This includes primarily the impact of higher memory costs, as well as some costs related to the ramp of Siri AI. We expect operating expenses to be between $20.4 billion and $20.8 billion. We expect OI&amp;E to be around $300 million, excluding any potential impact from the mark-to-market of minority investments, and our tax rate to be around 17%. Finally, today, our board of directors has declared a cash dividend of $0.27 per share of common stock payable on November 16, 2026, to shareholders of record as of November 12, 2026. With that, I&#x27;ll hand it back to John.
+
+Thanks, Kevin. Before we get into questions, I&#x27;d like to introduce Sabih Khan, Apple&#x27;s Chief Operating Officer. Many of you know Sabih from his work with worldwide operations and supply chain, leading many important functions at Apple, including manufacturing, AppleCare, environmental efforts, and supplier partnerships around the world. Sabih and his team are the reason we&#x27;re able to build and deliver products at a scale and of a caliber unlike anyone else out there. I&#x27;ve asked Sabih to join Kevin and me on these calls as we take your questions.
+
+Thank you, John. We ask that you limit yourself to two questions. Operator, may we have the first question, please?
+
+Our first question is from Michael Ng of Goldman Sachs. Please go ahead.
+
+Hey, good afternoon. Thank you for the questions. I have two. First, on the iPhone 18, the standard model was left out of the September lineup. I was just wondering if you could share some of the reasons why, whether there were some supply constraints and component-related things that led to that decision, or if it had to do with the launch of the Duo. Any color there would be helpful. Then I have a follow-up. Thank you.
+
+Yeah. Thanks, Michael. Look, we were thrilled to introduce the iPhone Duo and iPhone 18 Pro earlier this year in September. We have iPhone 17, iPhone Air, and 17e continuing to kind of round out this incredibly strong lineup for the holidays. Obviously, we don&#x27;t make any comments about future roadmap, but we&#x27;re excited about where we&#x27;re at.
+
+Great. Thank you. My second question is just around iCloud+. It seems like it&#x27;s becoming a more strategic product, just given the tie-in with home security as well as the potential monetization opportunity for Apple Intelligence. I was just wondering, what are you seeing on iCloud+? Are there any tailwinds in terms of attach rates, just particularly given the rising cost for increased storage options on iPhone and the company&#x27;s push into home products? Thank you.
+
+Yeah. Thanks for the question. I think, we just, in the September quarter, had an all-time record for our cloud services for revenue. You mentioned iCloud+. This is something we&#x27;re very excited about. We have these iCloud+ plans that now include Apple TV and Apple Arcade in more than 100 countries and regions where we think we can really reach new potential subscribers. Then, as you mentioned, we think there&#x27;s good opportunities on Apple Intelligence. There&#x27;s going to be some usage limits on features that rely on server-side models, which include Siri AI and intelligent photo editing and some other things like that. Anyone who needs greater capacity will be able to purchase expanded access in the future. So, kind of to your point, in the beginning, iCloud tiers were largely about storage, but we&#x27;ve been adding more capabilities and features to it.
+
+Thank you so much, John.
+
+Awesome. Thank you, Mike. Operator, could we get the next question, please?
+
+Our next question is from Erik Woodring from Morgan Stanley. Please go ahead.
+
+Hey, guys. Thank you for taking my questions, and John, congrats on your first quarter here. As the world of AI evolves from chatbots to consumer agents, it seems like there are growing opportunities for Apple. It also seems like there are risks. John, I&#x27;d just love to get your perspective on what role you want Apple and Siri AI to play in kind of this consumer agentic AI landscape, and just how you look at any potential risks of some of these agents trying to encroach on your services business. Then a quick follow-up, please. Thank you.
+
+Sure. Thanks, Erik. Look, first and foremost, we are incredibly excited to launch Siri AI alongside the latest generation of Apple Intelligence features. Siri has long been popular with our users, with more than 2.5 billion requests every day. With Siri AI, we really have the Siri that we always wanted. It is primarily request-based today, but as we talked about at WWDC, it is built on a modern, orchestrator-driven architecture that gives us real room to expand its capabilities over time. As far as agentic capabilities, we think these are promising tools for users. We just want to make sure that users are aware of what they are giving access to. We want to make sure this is done in a way that protects security and privacy.
+
+We are pushing really hard on that with Siri AI, but we are also really encouraged the fact that Apple devices, we think, are the best places to use all forms of AI.
+
+Okay. Awesome. I appreciate that, John. Then just quickly as a follow-up, if we take a big step back, how should we think about the durability of services growth? I realize that was 10% in the September quarter. We are a little bit below that in the December quarter. As certain things like search evolves and regulatory changes impact App Store monetization, are there new services that we should be looking towards that you believe can become a more sizable offset to maybe take some pressure off these historically important revenue streams? Thanks so much, guys.
+
+Yeah. Hey, Erik. It is Kevan. Thanks for the question. Let me take this one. Let me start by just talking through what we did. We talked about during the September quarter, services grew by 10% year over year, and we look at that relative to the June quarter. Foreign exchange was the main driver in that change on year-on-year growth rate sequentially. We continue to see strong performance in September in many of our service categories, all-time records in video, cloud services, payment services, and advertising, including our first-party Apple Ads, and September quarter record in music. But I think it is important to step back also and look at the progression of what we see in our services business over the last several quarters. I think it is an important backdrop.
+
+We spoke about in the last call, we expected foreign exchange to be the largest driver of the change in the year-on-year growth rate from the March to September quarter. This ended up being a significant headwind of about 4 percentage points, and we expect additional sequential headwind of about another half of a percentage point for the services business as we go into the December quarter. We&#x27;ve also seen some factors that impacted the performance of the App Store. During the September quarter, the performance on the App Store was similar to the prior year, and we had a record number of paid subscriptions with double-digit growth for third-party apps on the App Store. At the same time, we did see some headwinds in mobile gaming that we&#x27;ve talked about before and expect to see those continue into the December quarter.
+
+Keep in mind, we also made some changes to the App Store business model in certain countries, and in the U.S., we continue to operate under a court ruling impacting the link-out transactions. As we move ahead, we expect services growth to be between 8%-9%, as I mentioned in the prepared remarks, in the December quarter, and this outlook contemplates our best estimates on sequential headwinds, primarily from third-party licensing and the additional half percentage point of foreign exchange I just mentioned. I&#x27;ll turn it over to John to talk about some perspectives as we look ahead.
+
+Yeah. Thanks. I guess I&#x27;d like to add to that, Erik. I think fundamentally, we feel really good about the long-term opportunity that we have in our services business. We see continued growth in the install base of over 2.5 billion active devices, which is fundamentally the foundation for future growth as more customers are able to experience our products and services. Example of this, during the September quarter, App Store saw a record number of nearly a billion average weekly visitors, and we saw growth in the number of users who are paying for at least one service, reaching an all-time high. Another good example of this, in India, we recently launched Apple Pay with Axis Bank, bringing the seamless, safe, secure way to pay to one of the biggest markets in the world.
+
+On top of all this, as we talked about, we think intelligence is going to be another opportunity as well. Overall, we&#x27;re feeling really good about where we&#x27;re headed in the long term.
+
+Awesome, guys. Thanks so much for the color. Best of luck.
+
+Thanks, Erik. Operator, could we take the next question, please?
+
+Our next question is from Amit Daryanani from Evercore. Please go ahead.
+
+Yep. Thanks a lot, and congrats on mine as well, John, on your first earnings call here. John, you sort of described the iPhone as the intelligent personal hub in your opening comments, and as personal AI agents become more prominent, do you see the potential for the primary customer relationship to shift from the device to the agent over time? Really, given Apple&#x27;s integration of Apple silicon, hardware, and software, where do you see the greatest opportunity to combine things like personal context and on-screen awareness into an agent that can perhaps move beyond answering questions? How far along do you think Siri is in bringing those pieces together right now?
+
+Yeah. Thank you, Amit, for the question. As I said before, and we said in our announcement, we really do think of the iPhone as the intelligent personal hub. I mean, if you think about it, so much of your personal data is on your iPhone, whether it&#x27;s your contacts, your communications, health data, financial data, all of that. Siri can tap into that and help you access it in a way that&#x27;s very secure and private and that nobody else has access to. Even Apple doesn&#x27;t have access to it. We think that is a core kind of differentiator that we&#x27;re excited about, and we&#x27;re going to continue to push on that. I think this is an area that we feel really good about.
+
+Got it. Kevin, the December quarter gross margin, I wonder if you&#x27;d spend a bit of time on that. I think if I exclude all the tariff refunds, you started implying gross margin would be down about 140 basis points sequentially at least. Can you separate how much of this is maybe commodity memory inflation versus mix versus, you called out Siri AI ramp costs as well? Could you just talk about what the different moving parts are as you think about the sequential gross margin? That would be helpful. Thank you.
+
+Yeah, Amit, sounds good. Let me try to address that for you. As you alluded, for the December quarter, we talked about a gross margin outlook of between 45% and 46%. As you said, when you remove the benefit of the tariff refunds in September, the midpoint of the range is a decline sequentially in the magnitude you mentioned. We expect most of that decline to be driven by higher memory costs, and I&#x27;ll give John kind of the mic here to give you perspective on that, and then I&#x27;ll take the balance of your question.
+
+Yeah, let me give you an overall view on memory. What we&#x27;re seeing with memory pricing right now is unprecedented. As we said earlier in the September quarter, we did see higher memory costs as compared to the June quarter, which were partly offset by the benefit of carry-in inventory and lower costs on certain non-memory components. For the December quarter, we expect even higher memory costs, partly offset by a few factors. As you know, we changed the price on many of our products, including Mac and iPad at the end of June and iPhone in September, and these price increases provided some offset. We also expect to see some benefit from carry-in inventory in the December quarter as well, as well as lower costs on certain non-memory components. Looking beyond the December quarter, we see the pricing for memory purchases continuing to increase.
+
+As we said before, we do believe we will see a decreasing benefit from the carry-in inventory on memory over time. There is one more thing I wanted to add. As we work to improve supply, our manufacturing purchase obligations have increased by $33 billion from June to the September quarter, which you will see in our annual filing when it comes out tomorrow. Now back to Kevan for the other parts of it.
+
+Yeah, Amit, you mentioned Siri AI and what I alluded to in the prepared remarks. As we continue to roll out Siri AI to more customers, the associated cloud costs will be recognized through services cost of sales. Consistent with how we have always accounted for Maps, Siri, and iCloud for the devices we sell that include these bundled services, we defer a portion of the revenue and recognize it over the life of the device. Our hardware deferrals as of the December quarter will reflect the addition of Siri AI. Both of these items will have an impact to the gross margin. As always, we look to continue to make the investments necessary to support the business, and we also see a wide range of ways that AI can contribute to revenue growth over time.
+
+On the product side, we feel AI offers a compelling reason for customers to upgrade and switch in order to get the latest capabilities, and we also feel there are opportunities across third-party apps and partnerships as well as first-party opportunities, as John highlighted earlier, with the expanded access to server-side features of Siri AI and Apple Intelligence features as well.
+
+Really helpful. Thank you.
+
+Thank you, Amit. Operator, could we have the next question, please?
+
+Our next question is from Ben Reitzes from Melius Research. Please go ahead.
+
+Hey, guys. Thanks. Hey, John, my first question, I wanted to ask you about your cash neutral policy. On one of the previous calls, you guys said that you weren&#x27;t going to focus on that anymore and that that was no longer the policy. Under your leadership, what do you mean by that? Do you mean like you may go to net debt to buy back stock or do some M&amp;A or go the opposite way and hoard some cash again? Your thoughts on that would be welcome. Thanks.
+
+Yeah. Hey, Ben, it&#x27;s Kevan. Let me take that one. As you know, we did talk about the fact that we&#x27;re no longer using net cash neutral as a target. I think as we explained on the last call, the last time we talked about that was the fact that we think it makes sense to evaluate our cash and debt position independently and making sure we can optimize that and giving us the right flexibility. We remain committed to our capital allocation philosophy, which is we&#x27;re going to invest everything we need to invest in our business and return excess cash to shareholders. We continue to maintain that discipline, and we do think this removal of net cash neutral gives us flexibility to optimize so we can make the right investments for the company.
+
+All right, thanks. I wanted to ask about services. I realize you only guide one quarter at a time, but from the 8% to 9%, when you think long term, I was wondering if you are willing to say you think whether it can accelerate from there and whether AI could help you launch new services we have not thought of yet that are accretive to the growth rate there. Thanks.
+
+Yeah, I think, Ben, on that one, I think you heard John talk about a lot of the long-term attributes that we really feel give us optimism about the long-term opportunity in our services business. Again, I think we talked about things like the installed base of over 2.5 billion active devices. We obviously saw a record number of weekly visitors in the App Store in the September quarter. We also continue to see growth in users who are paying for at least a service, reaching an all-time high in both transacting and paid accounts. We are excited about emerging markets. We talked about the launch of Apple Pay in India, but we continue to see good momentum in emerging markets in our services business, where we had double-digit growth.
+
+We continue to feel really bullish about all the different elements as we look ahead to the longer arc of time. I think, as John mentioned, we are continuing to improve the features and reach of existing and new services as well. The example was the expansion of iCloud plans to include Apple TV and Apple Arcade, obviously reaching a lot of new potential subscribers. AppleCare One Family is another example of that. We continue to look for opportunities to grow our services business.
+
+Thank you.
+
+All right. Thank you, Ben. Operator, could we have the next question, please?
+
+Our next question is from Wamsi Mohan from Bank of America. Please go ahead.
+
+Yes, thank you so much. John, great to have you on the call as CEO. I appreciate the comments on memory. Clearly, you are now competing for memory more so versus historically from pretty well-capitalized companies who are signing long-term agreements. My question is Apple changing anything in the way that you are procuring memory? How do you think about the progression of memory over time? If it continues to be a headwind, is pricing also going to remain dynamic and potentially move higher? I have a follow-up.
+
+Hi, good afternoon, Wamsi. This is Sabih. Let me take that one. As you know, we have worked with many of our suppliers for decades, and we deeply value their partnership over the years. We know our products would simply not be possible without them, and we look forward to continuing to work together. We are always working hard to improve supply, and as John said earlier, our manufacturing purchase obligations have increased by $33 billion from the June to the September quarter.
+
+Wamsi, maybe I will add here, because you asked the question about pricing and how we are managing it. So, look, we are trying to manage this with a number of actions. You heard us talk about the fact we are continuing to pursue lower costs, and now on memory components, John mentioned the fact that we have some benefit of carry-in inventory. We did reluctantly make the decision to change pricing on a number of our products, starting with the iPad and Mac in the June timeframe, and then iPhone more recently in September. I think what we try to do is evaluate, and doing all that, we evaluate the unit&#x27;s revenue margin, and we are really being thoughtful and deliberate at evaluating kind of the short-term and long-term considerations, and we really believe we are balancing this well.
+
+Okay, thanks, Kevan. Thanks, Sabih. I guess my follow-up is on Siri AI. In the early days of launching this, can you give us some sense of how the token consumption associated with Siri AI is being done on-device versus Private Cloud Compute versus GCP? Have you started to see any acceleration of usage? If it does accelerate really fast globally, would it change your outlook on what you need to spend for compute? Thank you so much.
+
+You know, Wamsi, I can take that one as well. So we do envision Siri AI to kind of have queries that kind of are managed on-device and also in the Private Cloud Compute environment that we have outlined. The mix of that is still very early days, so it is hard to predict exactly what the mix of those costs are going to look like. Obviously, on-device is very, very efficient, no real cost associated with that. But on the server side, we would have some inference costs, and that is really the connection of the Siri AI-related costs that I mentioned that would be recognized with services cost of sales.
+
+But I think, again, we have just recently launched it and made it available to more users, so in very, very early stages of understanding the kind of mix of those costs, as well as any further requirements we might have on the compute side.
+
+Thanks, Kevan.
+
+Thank you, Wamsi. Operator, could we have the next question, please?
+
+Our next question is from Samik Chatterjee from JPMorgan. Please go ahead.
+
+Hi. Thanks for taking my question. John, Sabih, good to get a chance to talk to you guys, and Kevan, same there. Maybe on the Duo, can I just ask in terms of maybe your thoughts in terms of or learnings from the launch of the Duo and the demand that you&#x27;ve seen on that front? What are the sort of supply chain-related issues that you&#x27;re facing right now that you probably need to iron out if you&#x27;re trying to meet demand on that front? Any more visibility there? When you reach supply-demand balance on the Duo as well will be helpful. I have a quick follow-up. Thank you.
+
+Hi, Samik. This is Sabih. Let me start with that question. We are thrilled with the initial response on the iPhone Duo. iPhone Duo is constrained as of today. The ramp is going well, and we are working hard to get this revolutionary new product into the hands of our customers as quickly as possible. But at this time, it is really hard to predict when supply and demand will be in balance.
+
+Okay. Okay, good. Then maybe, Kevan, for you, just in terms of you have mentioned supply chain constraints impacting September quarter and going into December, but any way to sort of help us think about whether those are getting overall for the company? Are those increasing in terms of magnitude relative to sort of the impact on revenue? If you are willing to sort of quantify those impacts for September and December?
+
+Yeah, let me start with that. This is Sabih. During the September quarter, we experienced supply constraints on iPhone, Mac, and iPad, and this was driven by the high levels of demand. As we have said before, we are seeing less flexibility in the supply chain than normal. The Q4 constraints were primarily driven by the availability of the advanced nodes our SoCs are produced on. But as we have transitioned more of our lineup to the latest 2-nanometer technology nodes, our constraints on advanced nodes are easing. For the December quarter, we expect constraints on Mac and iPad, primarily driven by memory, as demand has been higher than what we expected.
+
+Thank you.
+
+Thank you, Samik. Operator, could we take the next question, please?
+
+Our next question is from Krish Sankar from TD Cowen. Please go ahead.
+
+Yeah. Hi. Thanks for taking my question. First one is for either Kevan or Sabih. I understand the memory price inflation. Kevan, it seems like it&#x27;s probably like 1-1.5 or 2 percentage points. A, is that true? Sabih, I&#x27;m just wondering, is there an availability issue with memory? Are you signing LTAs with memory suppliers so that availability is not an issue, even though pricing could still be an issue down the road? I had a quick follow-up.
+
+Yeah. Thanks, Krish. As we said earlier, we are continuing to work to improve supply, and you&#x27;ll see that our manufacturing purchase obligations have increased by $33 billion from the June to the September quarter.
+
+Got it. Any comments on the margin impact to think about going forward, Kevin?
+
+Well, I think, Krish, let me maybe take that one. I know you&#x27;d asked about it. So when we look at the margin change from the June quarter to the September quarter, and you remove the impact of the tariffs from both the June quarter and September quarter, we saw about a one-point sequential change in margin, and that was driven entirely by memory impacts. Now, we did have some offsets because the gross memory impact was larger than that, but we had some offsets, as John talked about earlier, driven by the benefit of carry-in inventory, some offsets from non-memory costs, as well as some of the benefits of pricing. As we talked about, we expect the memory costs to continue to be a challenge for us as we look in the December quarter, and our guide contemplates that right now.
+
+If you look at the midpoint, most of this sequential decline we&#x27;re expecting for the December quarter, we expect to be driven by higher memory costs.
+
+Gotcha. Just a quick follow-up for John, and John, congrats on the first call. It seems like consumer AI agent space is seeing increasing competition with several app-based options. I&#x27;m just wondering, when you look at the agentic capability of Siri built into the OS platform versus AI agents that are confined within an app architecture, how do you see that evolving?
+
+Yeah. Thanks, Krish. As I said before, Siri right now is primarily request-based, and as we talked about before, it is built on a modern orchestrator-driven architecture. We see an opportunity to expand its capabilities over time. We think fundamentally, what is most important to us is that we are giving people these capabilities that are private and secure, and we are really focused on protecting people&#x27;s data.
+
+Thanks, John.
+
+Thank you, Krish. Operator, could we take the next question, please?
+
+Our next question is from David Vogt from UBS. Please go ahead.
+
+Great. Thanks, guys, for taking my questions, and congrats, John. Maybe wanted to start with Kevin. If I kind of unpack the comments around supply chain, about availability of components, and your outlook for the December quarter, can you help us understand sort of the difference or maybe the delta of quantity versus price across sort of the product lineup? Because it certainly looks like you&#x27;re looking at double-digit growth across the iPhone and the Mac business, and we all know, I think, in the industry that there&#x27;s been pretty strong price inflation across the PC/Mac ecosystem, and you guys mentioned that you&#x27;ve reluctantly taken price as well. So, can you help us understand kind of what&#x27;s the driving dynamics in that market? Then I have a follow-up.
+
+Yeah, David, thanks for the question. This is Kevin. We don&#x27;t normally provide that level of detail or color as we look at the outlook, other than to say, again, we did guide to 7%-10% year-on-year. Again, just as a reminder, that is on top of a phenomenal December quarter last year, where revenue grew 16%. We don&#x27;t provide the level of detail, but I would say it&#x27;s early to really read price elasticity at this point in time. The iPad and Mac were constrained since we made those adjustments, and again, we just recently just adjusted the price on iPhone, so it&#x27;s really early to really assess any elasticity impact at this stage.
+
+Yeah, great. Then maybe just as a follow-up, going back to the investment cycle, whether it&#x27;s agentic, Siri-related, it looks like you guys are coming off of a year of very aggressive investments in R&amp;D to fund the business going forward and to grow the business. If I just think about kind of the commentary on Q1 of fiscal 2027, certainly sounds like that spending is moderating a little bit. Can you maybe walk through some of the puts and takes in terms of what&#x27;s driving that moderation in spend across the operating line items? Thanks.
+
+Yeah, David, again, here we don&#x27;t break out detail on our outlook, but I would reiterate the fact that for the December quarter, we do expect OpEx to grow between 11% and 13% year-over-year, which is driven by increased and continued investment in R&amp;D, in particular AI. This growth rate is coming down, as you alluded, from the levels of growth we had in FY 2026, but as we&#x27;ve said before, we continue to significantly increase our overall investments in AI while continuing to invest in the product roadmap, and our December guide is a continued reflection of that.
+
+Yeah, I will just add-
+
+Great. Thanks, Kevan.
+
+that we feel confident that we are spending what we need to spend to achieve our roadmap.
+
+Thanks, John.
+
+Awesome. Thank you, David. Operator, could we have the next question, please?
+
+Our next question is from Richard Kramer from Arete Research. Please go ahead.
+
+Thanks very much. John, your latest MacBook Pros included more iOS features like Touch and Dynamic Island, as well as obviously Siri AI. Should we anticipate further close linking of macOS and iOS features, maybe even pointing at some point to a single unified OS, either for simplicity or to reduce costs? And I have a follow-up. Thanks.
+
+Yeah, thanks for the question, Richard. Look, we are very proud of both the Mac and the iPad. I think what you&#x27;ve seen over the years is, we&#x27;ve really enjoyed the ability to bring features and capabilities across the ecosystem and create really compelling features that span things between handoff between iPhone and Mac and iPad. When we design the products, we&#x27;re looking at how can we make the best version of each and every product. If you look at what we just did last week with the MacBook Pro, we took a huge leap forward. These MacBook Pros are better in every way than the ones that came before them, and we&#x27;re really proud of that. We don&#x27;t have any fundamentally different changes that we&#x27;re planning right now, nor would we talk about it anyway.
+
+Okay, thanks. Then, we saw two years of declines in China sales, and this year, Apple obviously grew a very healthy 28% in FY 2026. Can you talk through to what you attribute that recovery and whether you think Greater China can sustain these sort of elevated levels of growth, which are really leading the company regionally now? Thanks.
+
+Yeah. Let me give you some color on China. We were very pleased with the performance in Greater China, right? Revenue was up 21% during the September quarter, which was a quarterly record. The performance was primarily driven by iPhone, where we set a September quarter record, and by Mac, where we saw very strong double-digit growth. Taking a step back, Greater China was up 28% for the full year. Tim and Sabih were just in China meeting with customers and developers and partners, and it has been wonderful to see the customer reaction to our latest lineup of products, including iPhone Duo. Our installed base of active devices has reached an all-time high, and we had a record year for iPhone upgraders in mainland China.
+
+According to a survey from Worldpanel, iPhone models were the top three selling smartphones in urban China, and we think we gained share on iPhone and Mac. A couple other really compelling things. On Mac, we had a record year for both upgraders and customers new to the product. According to Counterpoint, MacBook Air and MacBook Neo were the top two selling laptop models, and Mac mini was the top-selling desktop model in the September quarter. So, I guess to answer your question, we think the success comes from having really great products.
+
+Okay. Super. Thank you.
+
+Awesome. Thank you, Richard. Operator, may we have our last question, please?
+
+We will now go to Ben Bollin of Cleveland Research. Please go ahead.
+
+Good evening, everyone. Thanks for getting me in. John, I am interested in your thoughts with higher device prices, how you think about the environment around affordability programs and the importance to volumes with respect to trade-ins, subsidies, and other options, and what Apple can do to encourage more of that independently of funding it yourselves?
+
+Yeah. Look, when we are building products and then when we are pricing them, we are always focused on building the best products and services in the world and delivering incredible value to our customers. Obviously, as we have talked about, these memory prices are unprecedented, and so that has put pressure on our prices. It has been great to see the success of the products, and we have been investing in programs like the Apple Upgrade Program, which is a great way to help affordability. So, these affordability programs are definitely an important factor.
+
+When you look at, I guess, the level of supply-demand balance, could you speak to where you see that at? Not necessarily where it is, where you would like it to be, and how you are thinking about the opportunity to get there across the portfolio?
+
+Yeah. Let me take that one, Ben. This is Sabih. For the December quarter, we expect constraints on Mac and iPad, and it is primarily driven by memory, and that is because the demand has been higher than what we expected. Beyond December quarter, we are not providing an outlook.
+
+All right. Thank you, Ben. A replay of today&#x27;s call will be available on Apple Podcasts and at apple.com/investor. Thanks again for joining us today, everyone.
+
+Once again, this does conclude today&#x27;s conference. We do appreciate your participation.</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — AAPL 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', 'FY2026'];
+const Q20=['FY24Q1', 'FY24Q2', 'FY24Q3', 'FY24Q4', 'FY25Q1', 'FY25Q2', 'FY25Q3', 'FY25Q4', 'FY26Q1', 'FY26Q2', 'FY26Q3', 'FY26Q4'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'USD M',
+  series:[
+    {name:'매출',color:PAL[0],data:[365817, 394328, 383285, 391035, 416161, 478800]},
+    {name:'매출총이익',color:PAL[2],data:[152836, 170782, 169148, 180683, 195201, 233632]},
+    {name:'영업이익',color:PAL[1],data:[108949, 119437, 114301, 123216, 133050, 158082]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[29.8, 30.3, 29.8, 31.5, 32.0, 33.0]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[2],unit:'%',data:[41.8, 43.3, 44.1, 46.2, 46.9, 48.8]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[29.8, 30.3, 29.8, 31.5, 32.0, 33.0]},
+    {name:'순이익률',color:PAL[3],unit:'%',data:[25.9, 25.3, 25.3, 24.0, 26.9, 27.6]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:Q20,legendId:'lg-quarter',h:360,unit:'USD M',
+  series:[
+    {name:'매출',color:PAL[0],data:[119575, 90753, 85777, 94930, 124300, 95359, 94036, 102466, 143756, 111184, 109417, 114500]},
+    {name:'매출총이익',color:PAL[2],data:[54855, 42271, 39678, 43879, 58275, 44867, 43718, 48341, 69231, 54781, 54770, 54850]},
+    {name:'영업이익',color:PAL[1],data:[40373, 27900, 25352, 29591, 42832, 29589, 28202, 32427, 50852, 35885, 35695, 35650]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[33.8, 30.7, 29.6, 31.2, 34.5, 31.0, 30.0, 31.6, 35.4, 32.3, 32.6, 31.1]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:Q20,legendId:'lg-quarter-mgn',h:320,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[2],unit:'%',data:[45.9, 46.6, 46.3, 46.2, 46.9, 47.1, 46.5, 47.2, 48.2, 49.3, 50.1, 47.9]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[33.8, 30.7, 29.6, 31.2, 34.5, 31.0, 30.0, 31.6, 35.4, 32.3, 32.6, 31.1]},
+    {name:'순이익률',color:PAL[3],unit:'%',data:[28.4, 26.0, 25.0, 15.5, 29.2, 26.0, 24.9, 26.8, 29.3, 26.6, 27.2, 26.8]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['FY25Q4', 'FY26Q1', 'FY26Q2', 'FY26Q3', 'FY26Q4'],legendId:'lg-guide',h:300,unit:'USD M',
+  series:[
+    {name:'매출',color:PAL[0],data:[102466, 143756, 111184, 109417, 114500]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[31.6, 35.4, 32.3, 32.6, 31.1]}]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='AAPL_FY26Q4_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

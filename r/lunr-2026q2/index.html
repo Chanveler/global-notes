@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  인튜이티브 머신스 (LUNR) 2026 2분기 실적 리뷰 — 2026-08-13 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 매출 전년의 4배 · 잔고 $18억 · 계약 우주선 80대 초과 · 사상 최고 분기 수주
+  · TAM 을 $200억 → $1,500억 초과로 · 인수 세 건(란테리스·키네틱스·군힐리+콤샛)
+  · 골든 돔 위성 18대 추가(L3해리스 하도급) · IM 300 이 70대 초과 동시 생산
+  · 상업 GEO 3대에 $6억 초과 · 「같은 고출력 구조가 궤도 데이터센터에 맞다」
+  · CLPS 2.0 이 $100억 초과 다수 수주 — 「CLPS 1 에서 네 배」
+  · ⚠ 영업손실 $4,700만 · 현금 유출 $8,400만 · ATM $2.35억
+════════════════════ -->
+<title>인튜이티브 머신스 (LUNR) 2026 2분기 실적 리뷰 — 2026-08-13</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">인튜이티브 머신스</span>
+  <span class="tb-code">LUNR · 나스닥</span>
+  <span class="tb-price">분기 매출 $2.06억</span>
+  <span class="tb-chg">전년의 4배</span>
+  <span class="tb-badge">잔고 $18억</span>
+  <span class="tb-date">발표일 <b>2026-08-13</b> · <b>12월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>인튜이티브 머신스 (LUNR) 2026 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+우주 기반 — <b>매출이 전년의 네 배</b>,
+「다음 세대 우주 주계약사」를 목표로 인수 세 건으로 시장을 $1,500억으로 넓혔다고 밝힘 |
+실적 이벤트 리포트 | 컨퍼런스콜 <b>2026-08-13</b> · <b>12월 결산</b> |
+회계 <b>US-GAAP</b>(회사 강조 지표는 조정 EBITDA) · 통화 <b>USD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 강한 전환 · 현금 소모 큼</span>
+    <span class="badge b-green">매출 4배</span>
+    <span class="badge b-green">사상 최고 수주</span>
+    <span class="badge b-amber">현금 유출 $0.84억</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>2분기 매출 $2.06억</b> — <b>전년의 네 배 초과</b>.
+            <b>매출총이익 $0.36억</b>(전년 <b>−$0.12억</b>),
+            <b>조정 EBITDA −$0.14억</b>(전년 −$0.25억)</li>
+        <li><b>수주잔고 $18억</b> 사상 최고, <b>계약 우주선 80대 초과</b>.
+            <b>올해 수주 $17억</b>, <b>2분기 이후 신규 $12억</b> —
+            <b>「회사 역사상 가장 높은 분기 수주」</b></li>
+        <li>참여 가능 시장을 몇 해 전 $200억 → $1,500억 초과 로 넓혔다고 밝혔음.
+            란테리스(제조) · 키네틱스(운영·항법) · 군힐리+콤샛(지상국) 인수가 근거임</li>
+        <li>잔고 구성 — 민간 37% · 상업 49% · 국가 안보 14%.
+            2분기 수주는 민간 20% · 상업 50% · 국가 안보 30%</li>
+        <li><b>골든 돔 AMDT3 위성 18대 추가</b>(L3해리스 하도급),
+            <b>우주개발국 트랜치 1 위성 16대 전량 인도</b>,
+            <b>IM 300 우주선 70대 초과 동시 생산</b></li>
+        <li><b>상업 정지궤도 통신 위성 3대에 $6억 초과</b>(30개월).
+            <b>CS-8 수주로 달 인도 속도가 2030년까지</b> 늘었음</li>
+        <li><b>연간 매출 $9억~10억 재확인</b>, <b>연간 조정 EBITDA 흑자 기대 유지</b>.
+            ⚠ <b>현금 $3.67억</b>(<b>시장가 발행 순 $2.35억 포함</b>),
+            <b>분기 현금 유출 $0.84억</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li>CLPS 2.0 이 $100억 초과의 다수 수주로 올해 나온다고 밝혔음 —
+            「올해 CLPS 2.0 이 나올 것으로 보는데,
+            100억 달러가 넘는 다수 수주 무기한 무제한 계약으로 추정됩니다.
+            … 10년에 걸치고 아마 5년 선택권… 더 무거운 화물 착륙선까지 가려고
+            CLPS 1 에서 네 배쯤 늘었고」.
+            여기에 착륙 임무 2건 · 궤도 측량선 1건 · CLPS CP-32 를 더해
+            <b>올해~내년 초에 다섯 건</b> 을 노림</li>
+        <li>궤도 데이터센터를 고출력 위성 경험으로 노리고 있음 —
+            「전통적인 통신 위성 너머로 저희는 같은 고출력 우주선 구조가 떠오르는
+            상업 궤도 데이터센터 시장에 저희를 좋은 자리에 놓는다고 봅니다.
+            저희는 지금 이 커지는 시장에 저희 전문성과 위성 생산 능력을 가져갈
+            전략적 협력을 논의하고 있습니다」.
+            「저희가 입찰한 전략적 협력이 몇 가지 있고,
+            고출력 위성에서의 저희 경험이 통해 그 개발을 따는지 지켜보겠다」</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">분기 매출</div><div class="kpi-val">$2.06억</div><div class="kpi-sub">전년의 4배</div></div>
+    <div class="kpi"><div class="kpi-lab">수주잔고</div><div class="kpi-val">$18억</div><div class="kpi-sub">사상 최고</div></div>
+    <div class="kpi"><div class="kpi-lab">참여 가능 시장</div><div class="kpi-val">$1,500억 초과</div><div class="kpi-sub">직전 $200억</div></div>
+    <div class="kpi"><div class="kpi-lab">IM 300 생산</div><div class="kpi-val">70대 초과</div><div class="kpi-sub">동시 생산</div></div>
+    <div class="kpi"><div class="kpi-lab">상업 GEO 수주</div><div class="kpi-val">$6억 초과</div><div class="kpi-sub">3대 · 30개월</div></div>
+    <div class="kpi"><div class="kpi-lab">CLPS 2.0</div><div class="kpi-val">$100억 초과</div><div class="kpi-sub">올해 예정</div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — 이 회사는 달 착륙 회사에서 위성 제조사로 바뀌었음.
+    <b>IM 300 이 70대 초과 동시 생산</b> 이고
+    「비되풀이 비용의 대부분이 … 첫 16대로 회수되었고,
+    앞으로 본체 전반에 아주 높은 공통성이 있습니다.
+    그것이 정말로 공통 위성의 생산 흐름」 이라고 밝혔음.</div>
+  <div class="judge">💡 <b>핵심 판단</b> — ⚠ <b>가이던스 하단은 보이고 중간값은 시점에 달렸음</b> —
+    「저희는 범위 하단에 대단히 강한 가시성이 있습니다. …
+    그 확정 시점이 올해로 매출을 당겨 옵니다.
+    반대로 늦게 굴러가면 내년으로 미뤄집니다」.
+    「주된 변수는 계약 확정과 매출 전환의 시점이지 고객 수요가 아니다」.</div>
+  <p class="note">⚠ <b>회사 강조 지표는 조정 EBITDA</b> 이며 <b>②③ 의 회계기준 영업이익과 다름</b>.
+    ⚠ 영업손실 $0.47억에 IM-4 완료 시점 추정 조정 $0.147억 이 들어 있음.
+    ⚠ FY2022 순이익과 FY2023 매출총이익 등 일부 항목이 집계에서 튐 —
+    과거 실적은 인수와 회계 항목으로 비교가 어려움.
+    ⚠ 정지궤도 위성 3대 $6억의 고객과 대역을 밝히지 않았음.
+    ⚠ <b>궤도 데이터센터 협력은 논의·입찰 단계</b> 임.
+    ⚠ <b>컨센서스 수치는 확보하지 못했음</b>.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2023~FY2025 · 12개월 이동)</h2>
+<p class="sub">⚠ FY2022 이전은 인수와 회계 항목으로 비교가 어려워 뺐음.
+  매출이 FY2023 $0.80억 → 12개월 이동 $4.90억 으로 여섯 배가 됐음.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-400</text><line x1="64" x2="856" y1="241.6" y2="241.6" stroke="#252d3a" stroke-width="1"></line><text x="56" y="245.6" text-anchor="end" font-size="11" fill="#b9c2d0">-200</text><line x1="64" x2="856" y1="187.2" y2="187.2" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="191.2" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="132.8" y2="132.8" stroke="#252d3a" stroke-width="1"></line><text x="56" y="136.8" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><line x1="64" x2="856" y1="78.39999999999998" y2="78.39999999999998" stroke="#252d3a" stroke-width="1"></line><text x="56" y="82.39999999999998" text-anchor="end" font-size="11" fill="#b9c2d0">400</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">600</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="163" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="96" y="165.5488" width="42" height="21.65119999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="117" y="160.5488" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">80</text><rect x="142" y="187.2" width="42" height="16.37440000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="216.5744" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-60</text><rect x="188" y="157.008" width="42" height="30.19199999999998" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="209" y="152.008" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">111</text><text x="361" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="294" y="125.184" width="42" height="62.01599999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="315" y="120.184" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">228</text><rect x="340" y="187.2" width="42" height="14.252800000000008" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="214.4528" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-52</text><rect x="386" y="187.2" width="42" height="77.32960000000003" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="407" y="277.5296" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-284</text><text x="559" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="492" y="130.05280000000002" width="42" height="57.14719999999997" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="513" y="125.05280000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">210</text><rect x="538" y="187.2" width="42" height="23.718400000000003" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="223.9184" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-87</text><rect x="584" y="187.2" width="42" height="22.82079999999999" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="605" y="223.02079999999998" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-84</text><text x="757" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><rect x="690" y="53.892799999999994" width="42" height="133.3072" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="711" y="48.892799999999994" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">490</text><rect x="736" y="187.2" width="42" height="28.36960000000002" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="228.5696" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-104</text><rect x="782" y="187.2" width="42" height="35.68639999999999" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="803" y="235.88639999999998" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-131</text><text x="864" y="300" font-size="11" fill="#fbbf24">-40%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">-20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">0%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="163,253.84 361,109.22666666666663 559,95.17333333333335 757,40.77333333333337" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="163" cy="253.84" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="109.22666666666663" r="3.5" fill="#fbbf24"></circle><circle cx="559" cy="95.17333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="757" cy="40.77333333333337" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).
+  마지막 칸은 12개월 이동(2026년 6월말 기준).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-90</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">-60</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">-30</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="327.3333333333333" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="588.6666666666666" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><polyline points="66,141.35333333333335 327.3333333333333,79.68 588.6666666666666,73.68666666666667 850,50.48666666666665" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="141.35333333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="327.3333333333333" cy="79.68" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="588.6666666666666" cy="73.68666666666667" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="50.48666666666665" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,228.16 327.3333333333333,126.46666666666667 588.6666666666666,162.23333333333335 850,123.18" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="228.16" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="327.3333333333333" cy="126.46666666666667" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="588.6666666666666" cy="162.23333333333335" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="123.18" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>12개월 이동</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>79.6</td><td class="up">228.0</td><td class="dn">210.1</td><td class="hl up"><b>490.1</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td class="dn">−24.4</td><td class="up">2.8</td><td class="up">9.0</td><td class="hl up"><b>80.1</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>−60.2</td><td class="up">−52.4</td><td class="dn">−87.2</td><td class="hl dn"><b>−104.3</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>111.0 ⚠</td><td class="dn">−284.3</td><td class="up">−83.9</td><td class="hl dn"><b>−131.2</b> ⚠</td></tr>
+<tr><td>매출총이익률 (%)</td><td class="dn">−30.7</td><td class="up">1.2</td><td class="up">4.3</td><td class="hl up"><b>16.3</b></td></tr>
+<tr><td>영업이익률 (%)</td><td class="dn">−75.6</td><td class="up">−23.0</td><td class="dn">−41.5</td><td class="hl up"><b>−21.3</b></td></tr>
+<tr><td>EPS ($)</td><td>2.42 ⚠</td><td class="dn">−4.63</td><td class="up">−0.73</td><td class="hl"><b>−0.96</b> ⚠</td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>−75.2</td><td class="up">−67.7</td><td class="up">−56.0</td><td class="hl dn"><b>−187.8</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출총이익률이 −30.7% → 16.3%로 뒤집혔음.
+  <b>위성 제조가 매출의 축이 되면서 생긴 변화</b> 임.
+  ⚠ 다만 잉여현금흐름은 12개월 −$1.88억으로 크게 나빠졌음 —
+  <b>장납기 재고 선구매와 근우주망 위성 설비투자</b> 때문임.</div>
+<p class="note">⚠ 순이익과 주당순이익은 워런트·전환 관련 평가 손익 등이 섞여 있어
+  사업 흐름을 읽는 데 쓰기 어려움 — <b>FY2023 의 +$1.11억이 대표적</b> 임.
+  <b>2026년 상반기 누계 매출 $3.93억</b> 으로 <b>연간 가이던스 $9억~10억의 40~44%</b> 를 채웠음.
+  시장가 지분 발행으로 지금까지 총 $2.91억을 가중평균 $26.81에 조달했음.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 사업·기술</h2>
+<p class="sub">집계 기준 분기 시계열. <b>26.1분기부터 매출 규모가 한 단계 올라섰음</b> —
+  란테리스 인수 뒤 위성 제조가 실적에 들어온 결과 임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="64" x2="856" y1="228" y2="228" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">300</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="88.17599999999999" y="193.796" width="34.016" height="34.20400000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="188.796" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">50</text><rect x="126.19199999999998" y="228" width="34.016" height="19.44799999999998" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="260.448" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-29</text><rect x="164.20799999999997" y="228" width="34.016" height="17.204000000000008" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="258.204" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-25</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="246.57600000000002" y="192.368" width="34.016" height="35.632000000000005" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="187.368" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">52</text><rect x="284.59200000000004" y="228" width="34.016" height="10.472000000000008" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="251.472" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-15</text><rect x="322.608" y="228" width="34.016" height="4.759999999999991" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="245.76" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-7.0</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="404.976" y="197.536" width="34.016" height="30.464" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="192.536" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">45</text><rect x="442.992" y="228" width="34.016" height="22.50799999999998" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="263.508" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-33</text><rect x="481.008" y="228" width="34.016" height="27.19999999999999" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="268.2" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-40</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="563.3760000000001" y="101.04400000000001" width="34.016" height="126.95599999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="96.04400000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">187</text><rect x="601.392" y="228" width="34.016" height="13.056000000000012" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="254.056" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-19</text><rect x="639.4080000000001" y="228" width="34.016" height="25.567999999999984" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="266.568" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-38</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="721.7760000000001" y="87.78400000000002" width="34.016" height="140.21599999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="82.78400000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">206</text><rect x="759.792" y="228" width="34.016" height="25.364000000000004" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="266.36400000000003" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-37</text><rect x="797.8080000000001" y="228" width="34.016" height="31.687999999999988" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="272.688" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-47</text><text x="864" y="300" font-size="11" fill="#fbbf24">-40%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">-20%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">0%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="143.2,221.2 301.6,65.7066666666667 460,28.53333333333336 618.4000000000001,41.67999999999998 776.8000000000001,35.78666666666669" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="221.2" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="65.7066666666667" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="28.53333333333336" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="41.67999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="35.78666666666669" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-90</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">-60</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">-30</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><polyline points="66,127.43333333333334 262,61.120000000000005 458,45.26666666666668 654,50.873333333333335 850,48.359999999999985" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="127.43333333333334" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="61.120000000000005" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="45.26666666666668" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="50.873333333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="48.359999999999985" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,192.00666666666666 262,138.84 458,224.87333333333333 654,101.91333333333333 850,116.99333333333331" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="192.00666666666666" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="138.84" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="224.87333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="101.91333333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="116.99333333333331" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.2분기</th><th>25.3분기</th><th>25.4분기</th><th>26.1분기</th><th>26.2분기</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>50.3</td><td>52.4</td><td class="dn">44.8</td><td class="up">186.7</td><td class="hl up"><b>206.2</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td class="dn">−11.8</td><td class="up">5.7</td><td class="up">8.5</td><td class="up">30.1</td><td class="hl up"><b>35.9</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>−28.6</td><td class="up">−15.4</td><td class="dn">−33.1</td><td class="up">−19.2</td><td class="hl dn"><b>−37.3</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>−25.3</td><td class="up">−7.0</td><td class="dn">−40.0</td><td class="up">−37.6</td><td class="hl dn"><b>−46.6</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td class="dn">−23.5</td><td class="up">10.8</td><td class="up">19.0</td><td class="dn">16.1</td><td class="hl up"><b>17.4</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>−56.9</td><td class="up">−29.4</td><td class="dn">−73.9</td><td class="up">−10.3</td><td class="hl dn"><b>−18.1</b></td></tr>
+<tr><td>EPS ($)</td><td>−0.22</td><td class="up">−0.06</td><td class="dn">−0.34</td><td class="up">−0.25</td><td class="hl dn"><b>−0.29</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>−27.3</td><td class="up">−19.0</td><td>−22.9</td><td class="dn">−64.6</td><td class="hl dn"><b>−81.2</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출이 넉 배로 뛰면서 매출총이익률이 −23.5% → 17.4% 가 됐음.
+  ⚠ 다만 영업손실은 −$0.19억 → −$0.37억으로 다시 커졌음 —
+  IM-4 조정 $0.147억 + 판매관리비 $0.60억(주식보상 $0.11억·인수 통합비 $0.08억 포함)이
+  이끌었음.</div>
+<p class="note">⚠ <b>영업 현금 유출 $0.60억</b> 의 구성 —
+  <b>앞당긴 재고·기반 투자 $0.17억</b> + <b>인수·통합 비용 $0.08억</b> +
+  스페이스X 에 대한 IM-4 이정표 지급 $0.17억.
+  <b>설비투자 $0.24억</b> — <b>근우주망 위성과 지상 부문</b>,
+  <b>「앞으로 몇 분기 동안 이런 높은 수준」</b>.
+  「새 CLPS 계약은 이제 스페이스X 지급과 이정표가 맞춰져 있다」 —
+  IM-4 에서 어긋났던 것이 CS-8·CT-4 에서는 맞춰짐.
+  <b>연구개발비 $0.08억</b>.</p>
+
+<h3>세 기둥 · 짓다 · 잇다 · 운영하다</h3>
+<div class="chart" id="ch-seg" data-prerendered="1"><svg viewBox="0 0 920 290" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="246" y2="246" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="250" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="172" y2="172" stroke="#252d3a" stroke-width="1"></line><text x="56" y="176" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="98" y2="98" stroke="#252d3a" stroke-width="1"></line><text x="56" y="102" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="196" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">상업 우주</text><rect x="152" y="64.70000000000002" width="42" height="181.29999999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="173" y="59.70000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">49</text><rect x="198" y="61" width="42" height="185" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="219" y="56" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">50</text><text x="460" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">민간 우주</text><rect x="416" y="109.1" width="42" height="136.9" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="437" y="104.1" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">37</text><rect x="462" y="172" width="42" height="74" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="483" y="167" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">20</text><text x="724" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">국가 안보 우주</text><rect x="680" y="194.2" width="42" height="51.80000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="701" y="189.2" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14</text><rect x="726" y="135" width="42" height="111" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="747" y="130" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">30</text></svg></div><div class="legend" id="lg-seg" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>2분기 말 잔고 비중</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>2분기 이후 수주 비중</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>기둥</th><th>핵심 자산</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td><b>① 짓다</b></td><td>IM 300 · IM 1300 · 착륙선 · 네뷸라</td>
+  <td class="rel"><b>IM 300 이 70대 초과 동시 생산</b>(<b>「전례 없는 수」</b>) —
+    우주개발국 트랜치 1(16대 전량 인도) · 트랜치 2 · 트랜치 3(18대) ·
+    골든 돔 AMDT3(18대) · 제한 2대.
+    「비되풀이 비용의 대부분이 첫 16대로 회수… 본체 전반에 아주 높은 공통성」.
+    <b>IM 1300 정지궤도</b> — <b>3대에 $6억 초과</b>, <b>에코스타·시리우스 XM</b>.
+    <b>착륙선</b> — <b>CLPS 3·4·5·6호</b>. <b>네뷸라 궤도 이동체 3단계 진행 승인</b></td></tr>
+<tr class="hl"><td><b>② 잇다</b></td><td><b>알투스 별자리 · 군힐리 · 콤샛</b></td>
+  <td class="rel">알투스-1 이 2027년 1분기 IM 3호 임무 로 발사.
+    <b>알투스-2~5 를 2028년에 한 번에 배치</b> —
+    「네 대를 한꺼번에 실어 독립 임무로… 2028년에 온전한 운영 능력」
+    (종전 2029~2030년).
+    <b>K·X·S 대역 5대 별자리</b>.
+    <b>펜실베이니아 커타위사에 3중 대역 안테나</b>, <b>영국 군힐리·미국 콤샛 통합</b></td></tr>
+<tr class="hl"><td><b>③ 운영하다</b></td><td><b>키네틱스 · 근우주망 서비스</b></td>
+  <td class="rel"><b>분당 과금 + 최소 분수</b>, <b>초기 입찰 연 50만 분</b>.
+    여기에 위치·항법·시각 방송 이 「늘 켜져 있는 서비스」 로 별도.
+    <b>달 정찰 궤도선 카메라·섀도캠 운영</b>.
+    「하드웨어를 인도하는 데서 기반을 운영하는 데로 가는 이 전환이…
+    가장 큰 값어치 창출 기회의 하나」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>수주·파이프라인 세부</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>CLPS 2.0</td>
+  <td class="rel">「100억 달러가 넘는 다수 수주 무기한 무제한 계약으로 추정…
+    10년에 걸치고 아마 5년 선택권… 더 무거운 화물 착륙선까지 가려고
+    CLPS 1 에서 네 배쯤 늘었고 다수 수주」.
+    올해~내년 초에 노리는 다섯 건 —
+    착륙 임무 2건(초안 제안요청서 나옴) · 궤도 측량선 1건 ·
+    CLPS 2.0 · CLPS CP-32(1월 무렵)</td></tr>
+<tr class="hl"><td>올해 수주</td>
+  <td class="rel"><b>올해 $17억</b>, <b>2분기 이후 신규 $12억</b>
+    (<b>「회사 역사상 가장 높은 분기 수주」</b>).
+    <b>2분기 신규 $9.2억</b> — 상업 정지궤도 3건 · CS-8 · 골든 돔 18대.
+    <b>진행 승인이 확정되면서 하반기에 $3억 추가</b> 예상</td></tr>
+<tr class="hl"><td>궤도 데이터센터</td>
+  <td class="rel">「같은 고출력 우주선 구조가 떠오르는 상업 궤도 데이터센터 시장에
+    저희를 좋은 자리에 놓는다」,
+    <b>「전략적 협력을 논의하고 있습니다」</b>.
+    「저희가 입찰한 전략적 협력이 몇 가지 있고,
+    고출력 위성에서의 저희 경험이 통해 그 개발을 따는지 지켜보겠다」</td></tr>
+<tr><td>다른 파이프라인</td>
+  <td class="rel">추적·자료 중계 위성망(TDRS) 대체 K 대역 상업화(세 단계로 입찰).
+    <b>안드로메다 / RG-XX</b> — <b>국가 안보용 기동성 높은 정지궤도 위성</b>.
+    <b>달 지형 차량</b> — <b>$45억 · 3개 업체 · 약 10년</b>.
+    ⚠ 「긴 장대는 더 큰 달 지형 차량을 실을 무거운 화물 착륙선이 없다는 사실」</td></tr>
+<tr><td>착륙선 여정표</td>
+  <td class="rel"><b>노바-C</b> — <b>CS-8 에 26개월 개발·제작</b> 으로 입찰, <b>2028년 비행</b>.
+    <b>노바-D</b> — <b>표면에 500kg</b>, <b>CT-4 로 온전히 자금 확보</b>,
+    <b>2029년에 두 대 나란히</b> 목표.
+    <b>3엔진 짐벌 구성이면 최소 1미터톤</b>,
+    ⚠ <b>나사는 2~5미터톤 을 요구</b>(엔진 개선·전기 펌프 필요)</td></tr>
+<tr><td>생산능력</td>
+  <td class="rel"><b>휴스턴에 7만 5,000 제곱피트 추가</b>,
+    <b>총 100만 제곱피트 초과</b>.
+    「300 시리즈 생산 라인을 아직 다 쓰지 않았습니다」.
+    <b>노바-D 시설 확장의 절반 완료</b></td></tr>
+<tr><td>IM-3 · IM-4</td>
+  <td class="rel"><b>IM-3 발사 창 2027년 1~3월</b>(스페이스X 팰컨 9).
+    남은 것 — <b>엔진 연소 시험</b>, <b>레이저 감지기·카메라·관성 측정 장치 통합</b>,
+    <b>10월 델타 비행 준비 심사</b>.
+    <b>IM-4 는 2027년 늦게</b> 로 유지</td></tr>
+<tr><td>⚠ 국가 안보 위치</td>
+  <td class="rel">⚠ <b>골든 돔에서는 L3해리스의 하도급사</b>(본체 제공).
+    「저희가 여기서 주계약사로 떠오르는 것을 보시게 될 것」 —
+    <b>달 측량선에서 영상기와 본체, 자료 분석까지</b>.
+    <b>「기반을 서비스로 파는 모습」</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026-08-13 · 4.1 발표 핵심 · 4.2 질의응답 전 문항.
+  <b>스티브 알테머스 최고경영자</b>, <b>피트 맥그래스 최고재무책임자</b>,
+  <b>스티븐 장 투자자관계 총괄</b>. 애널리스트 10명.</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">「다음 세대 우주 주계약사」</div>
+  「두 해 전 인튜이티브 머신스는 아폴로 이후 처음으로 미국을 달에 돌려보냈습니다. …
+  그것은 결코 저희의 최종 목적지가 아니었습니다.
+  그것은 다음 세대 우주 주계약사, 곧 근본적으로 다른 회사를 짓는 바탕이었습니다」.
+  「이 능력이 저희 참여 가능 시장을 몇 해 전 200억 달러쯤에서 …
+  1,500억 달러를 훨씬 넘는 규모로 넓혔다」.
+</div>
+<div class="comment">
+  <div class="h">인수 세 건의 몫</div>
+  <b>란테리스</b> — 「이 나라 선도 위성 제조사의 하나로 바꾸어 검증된 생산 능력」.
+  <b>키네틱스</b> — 「임무 운영과 비행 역학, 심우주 정밀 항법, 위성 별자리 관리」.
+  <b>군힐리 + 콤샛</b> — <b>「세계적으로 인정받는 심우주 지상 시스템」</b>.
+</div>
+<div class="comment">
+  <div class="h">수요보다 앞선 투자</div>
+  「고객이 갈수록 더 큰 생산 물량과 더 빠른 인도를 찾고 있습니다.
+  회사가 더는 조달이나 계약이 나올 때까지 기다렸다 준비를 시작하는 전통적인 방식에만
+  기댈 수 없습니다」.
+  그 결과가 <b>이번 분기 재고 선구매와 생산능력 확대</b> 이며
+  「그 투자의 효과는 이번 분기 수주가 최근 오른 데서 보실 수」 있음.
+</div>
+<div class="comment">
+  <div class="h">국가 안보와 상업</div>
+  <b>우주개발국 트랜치 1 위성 16대 전량 인도</b>, <b>트랜치 3 18대</b>,
+  <b>골든 돔 AMDT3 18대 추가</b>, <b>IM 300 70대 초과 계약</b>.
+  <b>상업 정지궤도 3대에 $6억 초과</b>(30개월), <b>시리우스 XM SXM-11 발사·전개</b>.
+</div>
+<div class="comment">
+  <div class="h">재무와 가이던스</div>
+  <b>매출 $2.06억</b>(전년의 4배 초과), <b>매출총이익 $0.36억</b>(전년 −$0.12억),
+  <b>조정 EBITDA −$0.14억</b>(전년 −$0.25억).
+  <b>잔고 $18억</b>(2026년에 25~30% · 2027년에 35~40% 전환).
+  <b>연간 매출 $9억~10억 재확인</b>, <b>연간 조정 EBITDA 흑자 기대</b>.
+</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">애널리스트 10명 · 18문항(후속 포함). 문항을 고르지 않고 전부 실음. 전문은 부록 참조.</p>
+
+<h3>그리핀 보스 (B. 라일리 증권)</h3>
+<div class="qa"><div class="q">Q1. <b>가이던스 중간값</b> 으로 가는 주된 변수가 무엇인지.</div>
+<div class="a">(맥그래스 CFO) 「저희는 범위 하단에 대단히 강한 가시성이 있습니다.
+  범위 중간으로 갈 기회는 두어 가지입니다. 하나는 조달 시점과 들어오는 것의 시점입니다」.
+  「그 진행 승인이 확정되면서, 그 확정 시점이 올해로 매출을 당겨 옵니다.
+  반대로 늦게 굴러가면 내년으로 미뤄집니다」.</div></div>
+<div class="qa"><div class="q">Q2. <b>CLPS 과업 지시</b> 의 일정과 <b>CLPS 2.0</b> 은 어떤지.</div>
+<div class="a">(알테머스 CEO) 「올해 CLPS 2.0 이 나올 것으로 보는데,
+  100억 달러가 넘는 다수 수주 무기한 무제한 계약으로 추정됩니다. …
+  10년에 걸치고 아마 5년 선택권… 더 무거운 화물 착륙선까지 가려고
+  CLPS 1 에서 네 배쯤 늘었고 다수 수주가 될 것입니다」.
+  「그다음 해가 바뀌어 1월 무렵에는 CLPS 1.0 의 마지막 수주… CLPS CP-32」.</div></div>
+
+<h3>조너선 지그만 (스티펠)</h3>
+<div class="qa"><div class="q">Q3. <b>위성을 동시에 짓는 것</b> 이 마진에 어떤 뜻인지.</div>
+<div class="a">(알테머스 CEO) 「300 시리즈 위성은 온전한 생산입니다. …
+  50대에서 70대처럼 수십 대 단위의 생산이 보이고,
+  다섯 대쯤에서 열 대쯤인 한 줌짜리가 있으며, 그다음 한 대에서 다섯 대인 한 번짜리」.
+  <br>(맥그래스 CFO) 「비되풀이 비용의 대부분이 … 첫 16대로 회수되었고,
+  앞으로 본체 전반에 아주 높은 공통성이 있습니다.
+  그것이 정말로 공통 위성의 생산 흐름에 가깝습니다」.</div></div>
+<div class="qa"><div class="q">Q4. <b>추가 주문 생산능력</b> 이 있는지.</div>
+<div class="a">(알테머스 CEO) 「휴스턴에서 7만 5,000 제곱피트를 더하고 있습니다.
+  또 저희는 300 시리즈 생산 라인을 아직 다 쓰지 않았습니다. …
+  100만 제곱피트가 넘는 가운데 아직 자랄 자리가 넉넉합니다」.</div></div>
+
+<h3>안드레스 셰퍼드 (캔터 피츠제럴드)</h3>
+<div class="qa"><div class="q">Q5. <b>IM-3 남은 이정표</b> 와 <b>2027년 1분기 발사 창</b> 에 대한 자신은.</div>
+<div class="a">(알테머스 CEO) 「1월에서 3월 발사 창에 스페이스X 팰컨 9으로 3호 임무를
+  예정하고 있습니다. … 엔진 연소 시험을 해야 하며 …
+  레이저 감지기와 카메라, 관성 측정 장치의 통합 묶음을 마무리하고」 있음.
+  「10월에 … 델타 비행 준비 심사를 할 것이며, 그것이 청신호」.</div></div>
+<div class="qa"><div class="q">Q6. <b>달 지형 차량</b> 기회를 어떻게 보는지.</div>
+<div class="a">(알테머스 CEO) 「45억 달러 값어치에 입찰할 수 있는 세 업체에 대한 큰 수주…
+  약 10년 기간에 5년 선택권」.
+  ⚠ 「실제 느린 속도를 이끄는 긴 장대는 더 큰 달 지형 차량을 실을
+  무거운 화물 착륙선이 없다는 사실」.</div></div>
+
+<h3>수지 데실바 (로스 캐피털)</h3>
+<div class="qa"><div class="q">Q7. <b>파이프라인 확대</b> 를 수치로 잡을 수 있는지.</div>
+<div class="a">(알테머스 CEO) 「추적·자료 중계 위성 서비스망의 일부를 상업화하는 요청이
+  있었습니다. 저희는 K 대역인 그 위성망 대체에 입찰했습니다. … 세 단계로 옵니다」.
+  「궤도 데이터센터와 관련해 저희가 입찰한 전략적 협력이 몇 가지 있고,
+  고출력 위성에서의 저희 경험이 통해 그 개발을 따는지 지켜보겠습니다」.
+  「안드로메다… RG-XX… 국가 안보 우주를 위한 정지궤도의 기동성이 높은 위성」.</div></div>
+<div class="qa"><div class="q">Q8. <b>알투스 2~5호</b> 가 네 번의 임무인지, 한 임무에 여러 대인지.</div>
+<div class="a">(알테머스 CEO) 「처음 계획은 … 착륙선 임무마다 위성 두 대를 편승…
+  그렇게 하면 … 온전한 운영 능력이 2029년이나 2030년으로 밀립니다」.
+  「나사와 이야기해 보니 온전한 운영 능력을 앞당기는 데 관심이 있었습니다.
+  그래서 … 네 대를 한꺼번에 실어 독립 임무로… 2028년에 온전한 운영 능력」.</div></div>
+
+<h3>에디슨 유 (도이체방크)</h3>
+<div class="qa"><div class="q">Q9. <b>정지궤도 3대 $6억</b> 이 C 대역 재배정과 관련 있는지,
+  <b>하반기 현금흐름</b> 은 어떤지.</div>
+<div class="a">(알테머스 CEO) ⚠ 「그것은 아직 밝히지 않았고 앞으로 조금 더 짚어 드리겠습니다」.
+  <br>(맥그래스 CFO) 「란테리스와의 거래 합의의 일부로 … 주식보상비가 올해 말까지
+  조금 오른 상태… 내년에 내려갈 것」.
+  「새 CLPS 계약이 이제 스페이스X 지급과 이정표가 맞춰져 있다…
+  CS-8 과 CT-4 의 … 현금이 그 큰 사건과 더 맞아떨어질 것」.</div></div>
+
+<h3>그레그 펜디 (클리어 스트리트)</h3>
+<div class="qa"><div class="q">Q10. <b>근우주망 다섯 대</b> 의 속도와 <b>분당 과금 수요</b> 는 어떤지,
+  <b>왜 앞당겼는지</b>.</div>
+<div class="a">(알테머스 CEO) 「K, X, S 대역으로 통신하는 위성 다섯 대…
+  2028년에 모두 배치·운영」.
+  「분당 과금 구조… 여기에 위치·항법·시각 서비스 매출도 따로 …
+  늘 켜져 있는 방송 서비스」.
+  「2028년에 사람을 달에 보내는 아르테미스 4를 뒷받침해야 하는
+  모든 시스템을 맞추는 것… 그것은 위성을 어떻게 짓느냐의 제약이 아니었습니다.
+  그것을 궤도에 올릴 발사 용량을 언제 얻을 수 있느냐였습니다」.
+  <br>(맥그래스 CFO) 「이제 네 벌 묶음을 사게 되어… 사업 관점에서도
+  앞당기는 것이 실제로 더 이롭습니다」.</div></div>
+
+<h3>마이클 레숙 (키뱅크 캐피털 마켓)</h3>
+<div class="qa"><div class="q">Q11. <b>노바-C 생산 속도</b> 와 <b>노바-D</b> 는 어떤지.</div>
+<div class="a">(알테머스 CEO) 「임무마다 맞춤 착륙선을 짓는 것이 아니라
+  생산 속도를 어떻게 올리느냐가 온전한 발상입니다.
+  저희는 CS-8 에 26개월 개발·제작 기간으로 입찰했고 2028년에 날 것입니다」.
+  「500kg… 노바-D 급을 CT-4 에서 계약… 2029년 시기에 두 번째 노바-D 수주를
+  예상하며 … 두 대를 나란히」.</div></div>
+<div class="qa"><div class="q">Q12. <b>2028년 근우주망 연간 기회 규모</b> 는 얼마인지.</div>
+<div class="a">(알테머스 CEO) 「처음에 그 운영 능력에 대해 한 해 50만 분쯤으로 입찰했습니다.
+  최종 수요가 어떨지는 지켜봐야 합니다」.
+  ⚠ 「위쪽 끝은 수치로 말씀드릴 수 없습니다만,
+  아래쪽 끝은 대략 50만 분… 그것은 위치·항법·시각 방송 신호를 담지 않은 것」.</div></div>
+
+<h3>알렉스 프레스턴 (뱅크오브아메리카)</h3>
+<div class="qa"><div class="q">Q13. <b>탑재체까지 맡아 처음부터 끝까지 공급자</b> 가 될 뜻이 있는지.</div>
+<div class="a">(알테머스 CEO) 「저희가 여기서 주계약사로 떠오르는 것을 보시게 될 것」.
+  「달 측량선에 모든 영상기와 본체를 대어 달을 지도로 만들고, …
+  저희 자료 보관소로 가져와 … 파생 제품과 달의 디지털 지형도를 제공하는 것」.
+  「그것이 제가 말씀드리는 기반을 서비스로 파는 모습」.
+  ⚠ 「지금 골든 돔 영역에서 저희는 … L3해리스를 뒷받침하는 하도급사」.</div></div>
+
+<h3>오스틴 묄러 (캐너코드)</h3>
+<div class="qa"><div class="q">Q14. <b>지상망으로 우주군 사업</b> 을 뒷받침할 기회가 있는지,
+  <b>노바-D 자본</b> 은 어떤지.</div>
+<div class="a">(알테머스 CEO) 「예, 사실 그렇고 … 미국뿐 아니라 영국에서도 얼마간 논의해 왔습니다.
+  … 온전한 원시 자료 흐름을 내려받고 … 어떤 고객에게든 줄 수 있습니다」.
+  「500kg 노바-D 는 오늘 계약으로 자금이 대어져 있고 …
+  3엔진 … 최소 1미터톤… 나사는 2에서 5미터톤을 요구… 엔진 개선과
+  어쩌면 전기 펌프」.</div></div>
+
+<h3>비제이 (크레이그핼럼 캐피털 그룹)</h3>
+<div class="qa"><div class="q">Q15. <b>IM-4 일정</b> 과 <b>잉여현금흐름 손익분기</b> 목표는 어떤지.</div>
+<div class="a">(알테머스 CEO) 「IM-4 는 여전히 2027년 늦게로 잡혀 있고 계속 궤도에 있습니다」.
+  <br>(맥그래스 CFO) ⚠ 「저희는 아직 잉여현금흐름에 대해 안내하지 않았으므로
+  공식 시점을 드리지는 않겠습니다. …
+  저희의 가까운 초점은 EBITDA 흑자이고, 그다음 단계가 … 잉여현금흐름 흑자」.</div></div>
+
+<p class="note">발언 수치는 회사 발표자료로 교차검증했음. 확보하지 못한 항목(정지궤도 3대의 고객·대역,
+  근우주망 매출 상한, 잉여현금흐름 흑자 시점, 컨센서스 등)은 지어내지 않고 「확인 불가」로 표기함.
+  ④ 는 압축해 다시 쓴 글이라 음/함 문체를 쓰고, <b>축어 전문은 부록</b> 에 실음.</p>
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>국내 위성 제조</b> <span class="to">· 양산 전환</span> — 위성이 맞춤 제작에서 공통 본체 양산으로 넘어간 실증 — IM 300 이 70대 초과 동시 생산 이고 「 비되풀이 비용의 대부분이 첫 16대로 회수 」 됐음.</li>
+<li>⚠ <b>발사 용량</b> <span class="to">· 병목 확인</span> — 발사 부족이 구매자 쪽에서 확인됐음 — 별자리를 앞당긴 이유가 「 위성을 어떻게 짓느냐의 제약이 아니었습니다. 그것을 궤도에 올릴 발사 용량을 언제 얻을 수 있느냐 였습니다」. 로켓랩의 「발사가 이토록 빡빡한 적이 없었다」와 정확히 맞물리는 반대편 증언 임</li>
+<li><b>궤도 데이터센터</b> <span class="to">· 세 곳이 같은 말</span> — 같은 라운드에 세 회사가 궤도 연산을 말했음 — LUNR(「고출력 구조가 좋은 자리」·전략 협력 입찰), AST(47·48호에 연산 능력 탑재), RKLB(「진짜 기회이나 규모는 조심스럽다」·전용 태양전지). 지상 데이터센터의 전력·냉각 병목에 대한 대안 서사가 세 회사의 실제 사업 계획으로 나타났음</li>
+<li><b>우주 정부 조달</b> <span class="to">· 규모 확대</span> — CLPS 2.0 이 $100억 초과, CLPS 1 의 네 배, 달 지형 차량 $45억, 골든 돔. 「 더 무거운 화물 착륙선까지 」 가 핵심 — 중량 등급 경쟁. ⚠ 다만 이 회사는 2~5미터톤급에 엔진 개선과 전기 펌프 가 필요 하다고 밝혔음</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">달 착륙 회사가 위성 양산사로 바뀌었고 IM 300 이 70대 초과 동시 생산 임.
+  궤도 데이터센터를 고출력 위성 경험으로 노리고 있음.
+  ⚠ <b>한국 기업·기관 이름은 나오지 않았음</b>.</p>
+
+<h3>5.1 회사가 직접 밝힌 사실</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>주제</th><th class="rel">발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>위성 양산</td>
+  <td class="rel"><b>IM 300 70대 초과 동시 생산</b>(<b>「전례 없는 수」</b>).
+    「비되풀이 비용의 대부분이 … 첫 16대로 회수되었고,
+    앞으로 본체 전반에 아주 높은 공통성… 정말로 공통 위성의 생산 흐름」.
+    <b>매출총이익률이 −23.5% → 17.4%</b> 로 바뀐 원인임</td></tr>
+<tr class="hl"><td>참여 가능 시장</td>
+  <td class="rel">「몇 해 전 200억 달러쯤에서 … 1,500억 달러를 훨씬 넘는 규모로」.
+    근거는 <b>인수 세 건</b> — 란테리스(제조) · 키네틱스(운영·심우주 항법) ·
+    군힐리+콤샛(지상국).
+    「고객이 개별 우주선을 넘어 온전한 운영 시스템으로 옮겨 가면서
+    그 통합이 갈수록 값져지고 있다」</td></tr>
+<tr class="hl"><td>궤도 데이터센터</td>
+  <td class="rel">「같은 고출력 우주선 구조가 떠오르는 상업 궤도 데이터센터 시장에
+    저희를 좋은 자리에 놓는다」,
+    <b>「전략적 협력을 논의」</b>, <b>「저희가 입찰한 전략적 협력이 몇 가지」</b>.
+    로켓랩(「진짜 기회이나 규모는 조심스럽다」)·AST(47·48호에 연산 탑재)와 함께
+    <b>세 곳이 같은 분기에 궤도 연산을 말했음</b></td></tr>
+<tr class="hl"><td>CLPS 2.0</td>
+  <td class="rel">「100억 달러가 넘는 다수 수주 무기한 무제한 계약…
+    10년 + 5년 선택권… CLPS 1 에서 네 배쯤」.
+    <b>「더 무거운 화물 착륙선까지 가려고」</b> —
+    <b>착륙선 중량 등급이 새 경쟁 축</b> 임</td></tr>
+<tr class="hl"><td>달 통신 별자리</td>
+  <td class="rel"><b>알투스-2~5 를 2028년에 한 번에</b> 배치(<b>종전 2029~2030년</b>).
+    이유가 중요함 — 「위성을 어떻게 짓느냐의 제약이 아니었습니다.
+    그것을 궤도에 올릴 발사 용량을 언제 얻을 수 있느냐였습니다」 —
+    <b>로켓랩의 발사 부족 증언과 정확히 맞물림</b></td></tr>
+<tr><td>국가 안보</td>
+  <td class="rel"><b>골든 돔 AMDT3 18대 추가</b>(⚠ <b>L3해리스 하도급</b>),
+    우주개발국 트랜치 1 16대 전량 인도 · 트랜치 3 18대.
+    「저희가 여기서 주계약사로 떠오르는 것을 보시게 될 것」</td></tr>
+<tr><td>상업 위성</td>
+  <td class="rel"><b>정지궤도 통신 위성 3대에 $6억 초과</b>(30개월).
+    <b>에코스타 · 시리우스 XM SXM-11</b>.
+    ⚠ <b>고객과 대역은 밝히지 않았음</b></td></tr>
+<tr><td>⚠ 현금</td>
+  <td class="rel">⚠ <b>분기 현금 유출 $0.84억</b>,
+    <b>설비투자가 앞으로 몇 분기 높은 수준</b>.
+    <b>시장가 발행으로 지금까지 $2.91억</b>(가중평균 $26.81).
+    ⚠ <b>「아직 잉여현금흐름에 대해 안내하지 않았다」</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>국내 위성 제조</td><td><span class="badge b-green">양산 전환</span></td>
+  <td class="rel">위성이 맞춤 제작에서 공통 본체 양산으로 넘어간 실증 —
+    <b>IM 300 이 70대 초과 동시 생산</b> 이고
+    <b>「비되풀이 비용의 대부분이 첫 16대로 회수」</b> 됐음.
+    이것이 매출총이익률을 −23.5% → 17.4%로 바꾼 원인 임.
+    국내 위성 제조에도 몇 대 만드느냐가 마진을 정한다는 기준 을 줌</td>
+  <td>회사가 구조·수치를 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>⚠ 발사 용량</td><td><span class="badge b-red">병목 확인</span></td>
+  <td class="rel"><b>발사 부족이 구매자 쪽에서 확인됐음</b> —
+    별자리를 앞당긴 이유가 「위성을 어떻게 짓느냐의 제약이 아니었습니다.
+    그것을 궤도에 올릴 발사 용량을 언제 얻을 수 있느냐였습니다」.
+    로켓랩의 「발사가 이토록 빡빡한 적이 없었다」와 정확히 맞물리는 반대편 증언 임</td>
+  <td>회사가 원인을 명시 · 교차 확인됨</td></tr>
+<tr class="hl"><td>궤도 데이터센터</td><td><span class="badge b-green">세 곳이 같은 말</span></td>
+  <td class="rel"><b>같은 라운드에 세 회사가 궤도 연산을 말했음</b> —
+    LUNR(「고출력 구조가 좋은 자리」·전략 협력 입찰),
+    <b>AST(47·48호에 연산 능력 탑재)</b>,
+    RKLB(「진짜 기회이나 규모는 조심스럽다」·전용 태양전지).
+    지상 데이터센터의 전력·냉각 병목에 대한 대안 서사가
+    세 회사의 실제 사업 계획으로 나타났음</td>
+  <td>세 회사 발언 대조 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>우주 정부 조달</td><td><span class="badge b-green">규모 확대</span></td>
+  <td class="rel">CLPS 2.0 이 $100억 초과, CLPS 1 의 네 배,
+    <b>달 지형 차량 $45억</b>, <b>골든 돔</b>.
+    <b>「더 무거운 화물 착륙선까지」</b> 가 핵심 — <b>중량 등급 경쟁</b>.
+    ⚠ 다만 이 회사는 2~5미터톤급에 엔진 개선과 전기 펌프 가 필요 하다고 밝혔음</td>
+  <td>회사가 규모·요건을 명시 · 국내 연결은 추정</td></tr>
+<tr><td>지상국 · 안테나</td><td><span class="badge b-green">통합 진행</span></td>
+  <td class="rel"><b>군힐리(영국)·콤샛(미국) 인수</b>,
+    펜실베이니아 커타위사에 3중 대역 안테나 급전부 첫 설치.
+    「온전한 원시 자료 흐름을 내려받고 … 어떤 고객에게든」 넘길 수 있음 —
+    <b>지상국이 서비스 사업이 되는 중</b> 임</td>
+  <td>회사가 시설·용도를 명시 · 국내 연결은 추정</td></tr>
+<tr><td>⚠ 하도급 대 주계약</td><td><span class="badge b-amber">구조 이동</span></td>
+  <td class="rel">⚠ <b>골든 돔에서는 L3해리스의 하도급사</b>(본체만 제공).
+    「저희가 여기서 주계약사로 떠오르는 것을 보시게 될 것…
+    기반을 서비스로 파는 모습」 —
+    본체 공급자가 데이터 서비스까지 올라가려는 구도 임.
+    <b>국내 부품·본체 공급사에도 같은 선택이 놓임</b></td>
+  <td>회사가 위치·의도를 명시 · 국내 연결은 추정</td></tr>
+<tr><td>⚠ 자본 조달</td><td><span class="badge b-amber">주시</span></td>
+  <td class="rel">⚠ <b>시장가 지분 발행으로 $2.91억</b>(가중평균 $26.81),
+    <b>이번 분기만 순 $2.35억</b>.
+    ⚠ <b>「아직 잉여현금흐름에 대해 안내하지 않았다」</b>.
+    다만 <b>연간 조정 EBITDA 흑자</b> 는 유지했고
+    「새 CLPS 계약은 스페이스X 지급과 이정표가 맞춰져 있다」 고 밝혔음</td>
+  <td>회사가 조달·구조를 명시 · 국내 연결은 추정</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>위성 양산</td><td>A. 구조 전환</td><td>●●●</td>
+  <td class="rel"><b>IM 300 70대 초과</b> · <b>비되풀이 비용 첫 16대로 회수</b></td></tr>
+<tr><td>⚠ 발사 용량</td><td>B. 병목</td><td>●●●</td>
+  <td class="rel"><b>「발사 용량을 언제 얻느냐가 제약이었다」</b></td></tr>
+<tr><td>궤도 데이터센터</td><td>A. 새 시장</td><td>●●</td>
+  <td class="rel"><b>세 회사가 같은 분기에 언급</b></td></tr>
+<tr><td>우주 정부 조달</td><td>A. 규모 확대</td><td>●●●</td>
+  <td class="rel"><b>CLPS 2.0 $100억 초과</b> · <b>골든 돔</b></td></tr>
+<tr><td>지상국·안테나</td><td>A. 서비스화</td><td>●●</td>
+  <td class="rel"><b>군힐리·콤샛</b> · <b>3중 대역 급전부</b></td></tr>
+<tr><td>⚠ 착륙선 중량</td><td>B. 기술 문턱</td><td>●●</td>
+  <td class="rel">⚠ <b>2~5미터톤에 엔진 개선·전기 펌프 필요</b></td></tr>
+<tr><td>⚠ 자본</td><td>D. 희석</td><td>●●</td>
+  <td class="rel">⚠ <b>ATM $2.91억</b> · <b>FCF 안내 없음</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">우주 기반: A. 구조 전환·새 시장·규모 확대·서비스화 /
+  B. 병목·기술 문턱 / D. 희석.
+  시차: <b>IM-3 는 2027년 1~3월</b>, <b>IM-4 는 2027년 늦게</b>,
+  <b>알투스 별자리는 2028년</b>, <b>CS-8 은 2028년</b>,
+  <b>CLPS 2.0 은 올해</b>, <b>CP-32 는 내년 1월 무렵</b> 임.
+  ⚠ 이 통화에 한국 기업·기관 이름은 한 번도 나오지 않았음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">연간 매출 $9억~10억과 연간 조정 EBITDA 흑자를 모두 재확인 했음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 290" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="246" y2="246" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="250" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="163" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="142" y="204.5526" width="42" height="41.44739999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="199.5526" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">187</text><text x="361" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="340" y="200.2236" width="42" height="45.776399999999995" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="195.2236" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">206</text><text x="559" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">연간 하단</text><rect x="538" y="46.19999999999999" width="42" height="199.8" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="41.19999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">900</text><text x="757" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">연간 상단</text><rect x="736" y="24" width="42" height="222" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="19" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,000</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label></div>
+<p class="cap">막대 = 분기 매출 추이와 2026년 연간 가이던스 범위($백만).</p>
+
+<h3>2026년 가이던스 (재확인)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>전망</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>매출</td><td class="up"><b>$9억~10억</b></td>
+  <td class="rel"><b>상반기 누계 $3.93억</b> — <b>하반기에 $5.1억~6.1억</b> 필요.
+    <b>「범위 하단에 대단히 강한 가시성」</b>,
+    「주된 변수는 계약 확정과 매출 전환의 시점이지 고객 수요가 아니다」</td></tr>
+<tr class="hl"><td>조정 EBITDA</td><td class="up"><b>연간 흑자</b></td>
+  <td class="rel"><b>2분기 실적은 −$0.14억</b>(전년 −$0.25억).
+    ⚠ <b>하반기에 크게 뒤집혀야 함</b></td></tr>
+<tr><td>⚠ 설비투자</td><td class="dn"><b>높은 수준 지속</b></td>
+  <td class="rel"><b>근우주망 위성 다섯 대 모두 작업</b>.
+    <b>「앞으로 몇 분기 동안 이런 높은 수준」</b></td></tr>
+<tr><td>잔고 전환</td><td><b>2026년 25~30%<br>2027년 35~40%</b></td>
+  <td class="rel"><b>나머지는 그 뒤</b>.
+    <b>진행 승인 확정으로 하반기에 $3억 추가</b> 예상</td></tr>
+<tr><td>⚠ 잉여현금흐름</td><td><b>안내 없음</b></td>
+  <td class="rel">⚠ 「아직 안내하지 않았으므로 공식 시점을 드리지는 않겠다」.
+    <b>「하반기 내내 나아질 것」</b> 이라고만 했음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>앞으로의 계기</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>시점</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>CLPS 2.0</td><td class="up"><b>올해</b></td>
+  <td class="rel">$100억 초과 · 10년 + 5년 · 다수 수주.
+    <b>「CLPS 1 에서 네 배쯤」</b></td></tr>
+<tr><td>CLPS 착륙 임무 2건</td><td><b>이번 여름</b></td>
+  <td class="rel"><b>초안 제안요청서가 나왔음</b></td></tr>
+<tr><td>궤도 측량선</td><td><b>여름 늦게~초가을</b></td>
+  <td class="rel"><b>달 정찰 궤도선 대체</b>.
+    <b>여기서 주계약사 를 노림</b></td></tr>
+<tr><td>CLPS CP-32</td><td><b>내년 1월 무렵</b></td>
+  <td class="rel"><b>CLPS 1.0 의 마지막 수주</b></td></tr>
+<tr class="hl"><td>IM-3 발사</td><td><b>2027년 1~3월</b></td>
+  <td class="rel"><b>10월 델타 비행 준비 심사</b> 가 관문.
+    <b>알투스-1 을 함께 실음</b></td></tr>
+<tr><td>IM-4</td><td><b>2027년 늦게</b></td>
+  <td class="rel"><b>「계속 궤도에 있습니다」</b></td></tr>
+<tr class="hl"><td>알투스 별자리 완성</td><td class="up"><b>2028년</b></td>
+  <td class="rel"><b>네 대를 한 번에</b>. <b>아르테미스 4를 뒷받침</b></td></tr>
+<tr><td>노바-C (CS-8)</td><td><b>2028년</b></td>
+  <td class="rel"><b>26개월 개발·제작</b></td></tr>
+<tr><td>노바-D 두 번째</td><td><b>2029년</b></td>
+  <td class="rel"><b>두 대를 나란히</b> 목표</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 통화의 가장 큰 정보는 회사의 성격이 바뀌었다는 것임.
+  달 착륙 회사에서 IM 300 을 70대 넘게 동시 생산하는 위성 제조사 가 됐음.</div>
+<p class="note">그 결과 매출총이익률이 −23.5% → 17.4% 로 뒤집혔고
+  잔고 구성도 상업 49% · 민간 37% · 국가 안보 14% 로 흩어졌음.</p>
+<div class="judge">💡 <b>핵심 판단</b> — <b>발사 부족이 구매자 쪽에서 확인됐음</b> —
+  달 통신 별자리를 앞당긴 이유가
+  「위성을 어떻게 짓느냐의 제약이 아니었습니다.
+  그것을 궤도에 올릴 발사 용량을 언제 얻을 수 있느냐였습니다」 임.
+  같은 라운드 로켓랩의 「발사가 이토록 빡빡한 적이 없었다」와 정확히 맞물림.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>CLPS 2.0</b> — <b>$100억 초과 수주</b> 가 실제로 나오는지, 선정되는지.</li>
+<li><b>연간 조정 EBITDA 흑자</b> — <b>하반기에 뒤집히는지</b>.</li>
+<li><b>매출</b> — <b>하반기 $5.1억~6.1억</b> 이 나오는지.
+  <b>진행 승인 $3억</b> 이 확정되는지.</li>
+<li><b>IM-3</b> — <b>10월 델타 비행 준비 심사</b> 통과.</li>
+<li><b>궤도 데이터센터</b> — <b>전략적 협력</b> 이 계약으로 바뀌는지.</li>
+<li><b>주계약사 전환</b> — <b>궤도 측량선</b> 수주 여부.</li>
+<li><b>알투스</b> — <b>전용 발사 협의</b> 가 마무리되는지.</li>
+<li>⚠ <b>현금</b> — <b>설비투자</b> 가 계속 높은지, <b>추가 지분 발행</b> 이 있는지.</li>
+<li>⚠ <b>IM-4</b> — <b>추가 완료 시점 추정 조정</b> 이 나오는지.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-08-13 「인튜이티브 머신스 2026년 2분기 실적 통화」 전문.
+  <b>스티브 알테머스 최고경영자</b>, <b>피트 맥그래스 최고재무책임자</b>,
+  <b>스티븐 장 투자자관계 총괄</b>. 애널리스트 10명 (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① ⚠ <b>회사 강조 지표는 조정 EBITDA</b> 이며
+  <b>②③ 의 회계기준 영업이익과 다름</b> — 2분기 조정 EBITDA −$0.14억 대
+  회계기준 영업손실 −$0.37억.
+  ② ⚠ 영업손실에 IM-4 완료 시점 추정 조정 $0.147억 이 들어 있음.
+  ③ ⚠ 순이익과 주당순이익이 비영업 손익으로 크게 흔들려 사업 흐름을 읽는 데 쓰기 어려움 —
+  <b>FY2023 의 +$1.11억이 대표적</b> 이며 <b>FY2022 이전은 ② 의 표에서 뺐음</b>.
+  ④ ⚠ 정지궤도 위성 3대 $6억의 고객과 대역을 밝히지 않았음 —
+  <b>「아직 밝히지 않았다」</b> 고 답했음.
+  ⑤ ⚠ <b>궤도 데이터센터는 논의·입찰 단계</b> 이며 <b>계약이 아님</b>.
+  ⑥ ⚠ <b>근우주망 매출의 위쪽 끝을 밝히지 않았음</b> —
+  <b>「위쪽 끝은 수치로 말씀드릴 수 없다」</b>.
+  ⑦ ⚠ <b>잉여현금흐름 흑자 시점을 안내하지 않았음</b>.
+  ⑧ ⚠ CLPS 2.0 의 $100억 초과는 회사 추정 이며 <b>발주처가 확정한 값이 아님</b>.
+  ⑨ ⚠ <b>골든 돔에서 이 회사는 L3해리스의 하도급사</b> 이며 <b>주계약사가 아님</b>.
+  ⑩ <b>컨센서스 수치를 확보하지 못했음</b>.
+  ⑪ ⚠ 이 통화에 한국 기업·기관 이름이 한 번도 나오지 않았음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 인튜이티브 머신스 2026년 2분기 컨퍼런스콜 — 2026년 8월 13일</p>
+<p>사회자: 신사 숙녀 여러분, 기다려 주셔서 고맙습니다. 인튜이티브 머신스 2026년 2분기 컨퍼런스콜에 오신 것을 환영합니다. 지금은 모든 참여자가 듣기 전용 상태입니다. 발표자 말씀 뒤에 질의응답을 진행하겠습니다. 그동안 질문하시려면 전화기에서 별표와 1을 눌러 주십시오. 손을 드셨다는 자동 안내가 들립니다. 질문을 거두시려면 다시 별표와 1을 눌러 주십시오. 오늘 회의는 녹음되고 있음을 알려 드립니다.</p>
+<p>이제 투자자관계 총괄 스티븐 장 님께 넘기겠습니다.</p>
+<p>스티븐 장: 안녕하십니까. 인튜이티브 머신스 2026년 2분기 실적 통화에 오신 것을 환영합니다. 오늘은 최고경영자 스티브 알테머스와 최고재무책임자 피트 맥그래스가 진행합니다.</p>
+<p>시작하기 전에, 오늘 통화에서 다루는 정보 가운데 얼마는 사업과 경제, 다른 사건의 앞날에 대한 지금의 기대를 밝히는 미래 예측 진술임을 알려 드립니다. 회사의 실제 결과는 여러 요인 때문에 미래 예측 진술이 가리키는 것과 크게 다를 수 있습니다. 이 요인은 회사의 실적 보도자료와 증권거래위원회에 제출한 최근 10-K, 10-Q 의 미래 예측 진술 부문에 적혀 있습니다. 저희는 미래 예측 진술을 갱신할 의무를 지지 않습니다.</p>
+<p>저희는 또 관련 증권거래위원회 규정에 정의된 비회계기준 지표인 일부 재무 지표와 정보를 다룰 것으로 봅니다. 회사의 회계기준 지표와의 조정은 8-K 서식으로 제출한 실적 보도자료에 담겨 있습니다.</p>
+<p>끝으로 저희 운영과 재무 실적에 대한 추가 맥락을 주는 실적 통화 발표 자료를 웹사이트에 올렸습니다.</p>
+<p>그럼 스티브 알테머스에게 넘기겠습니다.</p>
+<p>스티브 알테머스: 안녕하십니까. 함께해 주셔서 고맙습니다.</p>
+<p>저희는 강한 분기를 냈고, 매출 2억 600만 달러로 전년의 네 배가 넘습니다. 약 18억 달러의 수주잔고로 분기를 마쳤고 회사를 다음 성장 단계에 놓았습니다. 저희 잔고는 이제 민간과 상업, 국가 안보 고객에 걸쳐 있고 계약된 우주선이 80대가 넘습니다.</p>
+<p>그 가시성에 근거해 저희는 9억에서 10억 달러 매출 전망과 연간 조정 EBITDA 흑자 기대를 다시 확인하며 계속 자신이 있습니다.</p>
+<p>두 해 전 인튜이티브 머신스는 아폴로 이후 처음으로 미국을 달에 돌려보냈습니다. 지난해 저희는 달 남극에 두 번째로 착륙한 첫 회사가 되었습니다. 그 임무는 달 탐사의 상태를 밀어 올린 복잡한 우주 임무를 해낼 저희 능력을 보여 주었습니다.</p>
+<p>그것은 결코 저희의 최종 목적지가 아니었습니다. 그것은 다음 세대 우주 주계약사, 곧 근본적으로 다른 회사를 짓는 바탕이었습니다.</p>
+<p>저희 전략은 시장과 함께 바뀌어 왔습니다. 고객이 저궤도와 정지궤도, 지구·달 사이, 심우주 전반에서 존재를 키우면서 그들의 필요는 이제 개별 임무만이 아닙니다. 저희는 다음 우주 시대가 우주선을 짓고, 그것을 회복력 있는 망으로 잇고, 그렇게 만들어진 기반을 우주 생태계 전반에서 운영할 수 있는 다음 세대 우주 주계약사를 필요로 한다고 봅니다.</p>
+<p>지난 열여덟 달 동안 저희가 내린 모든 전략적 결정이 그 다음 세대 우주 주계약사를 짓는 데 맞춰져 있었습니다.</p>
+<p>란테리스 인수는 인튜이티브 머신스를 이 나라 선도 위성 제조사의 하나로 바꾸어 검증된 생산 능력을 더했습니다. 키네틱스 인수는 임무 운영과 비행 역학, 심우주 정밀 항법, 위성 별자리 관리를 더해, 고객 임무의 운영 수명 내내 뒷받침할 수 있게 했습니다. 가장 최근의 군힐리 지구국과 콤샛 인수는 세계적으로 인정받는 심우주 지상 시스템으로 지상 부문 통신 기반을 넓혔고, 지구 궤도에서 지구·달 사이와 그 너머까지 회복력 있는 통신·항법 서비스를 낼 저희 능력을 튼튼하게 했습니다.</p>
+<p>이 인수로 인튜이티브 머신스는 우주 기반으로서 시스템의 시스템을 짓고 잇고 운영할 수 있는 통합 항공우주 회사가 되었습니다. 고객이 개별 우주선을 넘어 온전한 운영 시스템으로 옮겨 가면서 그 통합이 갈수록 값져지고 있다고 봅니다.</p>
+<p>달 수송과 기반에서의 기존 선도와 합쳐, 이 능력이 저희 참여 가능 시장을 몇 해 전 200억 달러쯤에서 민간과 상업, 국가 안보 우주 부문에 걸쳐 1,500억 달러를 훨씬 넘는 규모로 넓혔다고 봅니다.</p>
+<p>전략의 하나로 저희는 여러 해에 걸쳐 값어치를 낼 것이라고 보는 능력을 세우기 위해 오늘 투자하고 있습니다. 이번 분기에 그 투자에는 재고 구매와 생산능력 확대, 제조 효율 활동이 담깁니다.</p>
+<p>고객이 갈수록 더 큰 생산 물량과 더 빠른 인도를 찾고 있습니다. 회사가 더는 조달이나 계약이 나올 때까지 기다렸다 준비를 시작하는 전통적인 방식에만 기댈 수 없습니다. 저희 투자는 저희가 더 빠르게 대응하고 고객 일정에 맞춰 인도할 자리에 놓아 줍니다.</p>
+<p>나사 문베이스가 훌륭한 예입니다. 저희는 CLPS 계약 아래 나사를 위해 달 인도 시스템을 짓고 착륙시키는 것으로 시작했지만, 그 뒤 근우주망 서비스 계약 아래 나사와 다른 정부 고객에게 통신·항법 시스템을 제공하며 능력을 넓혔습니다. 저희는 문베이스 임무에 필요한 빠른 속도를 뒷받침하기 위해 생산 준비가 된 착륙 시스템과 위성으로 계속 나아가고 있습니다.</p>
+<p>제조와 통신, 임무 운영 전반에서 이 투자는 우주 기반을 인도하고 운영하며 오래가는 운영 매출을 넓힌다는 저희 목표를 뒷받침합니다.</p>
+<p>이 투자의 효과는 이번 분기 수주가 최근 오른 데서 보실 수 있습니다. 이 통화 시점에 인튜이티브 머신스는 올해 17억 달러의 수주를 냈고, 여기에는 2분기부터 오늘까지의 새 수주 12억 달러가 담깁니다. 회사 역사상 가장 높은 분기 수주이며 저희가 앞날을 위해 짓고 있는 기반 기반을 넓힘으로써 전략을 확인해 줍니다.</p>
+<p>2분기 수주에는 진행 승인이 난 부분 수주도 담깁니다. 저희는 계약이 온전히 확정되면서 이 진행 승인이 하반기에 걸쳐 3억 달러의 수주를 더 보탤 것으로 봅니다.</p>
+<p>저희 다변화 전략과 능력 투자가 참여 가능 시장을 넓혀, 저희를 주로 나사와 민간 달 인도 회사에서 더 넓은 우주 생태계를 다룰 수 있는 회사로 옮겨 놓았습니다. 이번 분기 수주가 그 다변화를 나타냅니다.</p>
+<p>18억 달러의 2분기 잔고는 대략 민간 우주 37%, 상업 우주 49%, 국가 안보 우주 14%로 나뉩니다. 오늘까지의 2분기 수주는 대략 민간 20%, 상업 50%, 국가 안보 우주 30%로 이루어져 이어지는 다변화를 보여 줍니다.</p>
+<p>앞선 실적 통화에서 말씀드린 대로 저희 전략은 우주 기반을 짓고, 잇고, 운영하는 세 통합 기둥으로 짜여 있습니다. 하나씩 짚겠습니다.</p>
+<p>첫째 기둥 「짓다」는 더 넓은 전략을 가능하게 하는 우주선과 물리적 기반에서 시작합니다. 오늘 저희는 달 착륙선과 정부·상업 통신 위성, 국가 안보 우주선, 궤도 이동체, 심우주 시스템 전반에 공학과 생산 규율을 적용하고 있습니다.</p>
+<p>민간 포트폴리오부터 말씀드리면, 나사는 문베이스 활동을 통해 지속적인 달 탐사라는 장기 구상을 계속 밀고 있습니다. 올해 초 저희는 CT-4 임무를 받았고, 이번 분기에 나사가 CS-8 임무에 인튜이티브 머신스를 골라 저희 달 인도 속도를 2028년 너머 2030년까지 늘렸습니다. 이 수주는 CLPS 계약 아래 저희의 다섯 번째와 여섯 번째 임무입니다.</p>
+<p>앞을 보면 저희는 올해 CLPS 과업 지시 네 건에 더 입찰할 것으로 보며, 여기에는 10년짜리 CLPS 2.0 다수 수주 후속 계약이 담깁니다. 이 기회는 개별 인도 임무 훨씬 이상입니다. 시연 임무에서 더 높은 속도의, 되풀이할 수 있고 믿을 만한 달 수송으로 넘어가는 전환을 뒷받침하며 달의 장기 운영을 떠받칩니다.</p>
+<p>저희는 또 나사의 대표 화성 임무 SR-1 프리덤을 위한 게이트웨이 동력·추진 요소 재구성을 뒷받침하는 첫 계약으로 나사와 일하기 시작했습니다. 이 사업은 달 탐사를 위해 개발한 우주선이 어떻게 완전히 새 임무, 이 경우 심우주 화성 임무로 바뀔 수 있는지 보여 주며, 기존 기술의 값어치를 늘리면서 앞으로의 탐사 구조에 대한 개발 위험을 줄입니다.</p>
+<p>동시에 저희는 달 정찰 궤도선 카메라와 섀도캠 사업을 계속 운영하며 임무 운영과 자료 수집, 달 표면 분석을 제공합니다. 다음 주에 저희는 최근 폐기된 상단이 달 표면에 부딪힌 지역 위를 지나며 촬영할 것입니다. 달 활동이 빨라지면서 저희는 나사 아르테미스 사업과 문베이스 활동을 뒷받침하는 앞으로의 달 측량과 지도 제작, 자료 보관 서비스로 이 능력을 넓힐 큰 기회를 봅니다.</p>
+<p>이제 국가 안보 우주입니다. 이번 분기에 저희는 우주개발국 트랜치 1 추적 층을 뒷받침하는 위성 16대를 모두 성공적으로 인도했고 트랜치 2 추적 층 생산을 이어 가고 있습니다. 올해 초 저희는 우주개발국 트랜치 3 추적 층 수주로 그 생산 라인을 넓혔고 이는 위성 18대를 더한 것입니다.</p>
+<p>이 실적 통화 시점에 저희는 이 나라 골든 돔 구조의 일부인 AMDT3 를 뒷받침하는 위성 18대를 더 받았습니다. 여기에 더해 밝히지 않은 고객에게 제한된 300 시리즈 우주선 두 대에 대한 수주의 진행 승인을 받았습니다. 이 최근 수주로 저희는 오늘 IM 300 우주선을 70대 넘게 계약해 두고 있습니다. 이는 IM 300 시리즈 우주선이 동시에 생산에 들어간 전례 없는 수입니다.</p>
+<p>이번 달에 저희는 또 정부 고객을 위한 3단계 계약으로 네뷸라 궤도 이동체의 이어지는 개발에 대한 진행 승인을 받았습니다. 이 수주는 궤도 이동체 설계를 종이에서 온전한 규모의 우주선 개발과 통합, 시험을 거쳐 비행까지 가져갑니다.</p>
+<p>이 사업을 모두 놓고 보면 저희가 이 나라의 가장 높은 우선순위 국가 안보 임무를 뒷받침하면서 생산 규모로 우주선을 만들 수 있음을 보여 줍니다.</p>
+<p>상업 우주에서 저희는 비행으로 검증된 IM 1300 시리즈 플랫폼에 대한 강한 수요를 계속 봅니다. 2분기에 저희는 밝히지 않은 고객에게서 정지궤도 통신 위성 세 대를 받았고 앞으로 30개월에 걸쳐 6억 달러가 넘는 값어치입니다. 시리우스 XM 의 SXM-11 도 이번 분기에 발사되어 전개되었고, 저희는 이번 달 안에 그 우주선을 고객에게 넘길 궤도에 있으며 업계에서 가장 믿을 만한 상업 통신 위성의 하나라는 오랜 이력을 이어 갑니다.</p>
+<p>전통적인 통신 위성 너머로 저희는 같은 고출력 우주선 구조가 떠오르는 상업 궤도 데이터센터 시장에 저희를 좋은 자리에 놓는다고 봅니다. 저희는 지금 이 커지는 시장에 저희 전문성과 위성 생산 능력을 가져갈 전략적 협력을 논의하고 있습니다.</p>
+<p>둘째 기둥은 「잇다」이며, 회복력 있는 통신·항법 망으로 우주선과 지상 시스템, 이용자를 잇는 것입니다. 활동이 지구 궤도 너머로 넓어지면서 통신과 항법, 자료 전송이 보조 능력이 아니라 필수 기반이 됩니다.</p>
+<p>근우주망 서비스와 저희 달 자료 중계 구조, 군힐리, 콤샛, 그리고 회복력 있는 통신망 투자를 통해 저희는 지구 궤도에서 지구·달 사이, 그리고 끝내 달 표면까지 우주선을 잇는 시스템을 짓고 있습니다. 이 투자는 하나의 계약이 아니라 여러 임무의 여러 고객을 뒷받침하도록 설계되었습니다.</p>
+<p>달 개척지에서 저희 첫 달 통신 중계 위성 알투스-1 은 계속 생산 중이며 2027년 1분기에 IM 의 3호 임무에 실려 발사될 예정입니다. 어떤 발사 일정과도 마찬가지로 시점은 우주선 준비 상태와 발사체 가용성, 나사 이해관계자 우선순위를 반영할 것입니다.</p>
+<p>문베이스와 관련한 가속의 하나로 알투스-2 에서 5까지의 개발이 이어지고 있습니다. 저희는 이제 남은 네 대를 2028년에 함께 배치해 달 통신 별자리를 예정보다 앞당겨 완성할 계획입니다.</p>
+<p>지구에서 저희는 펜실베이니아주 커타위사를 시작으로 여러 3중 대역 안테나 급전부 가운데 첫 설치를 포함해 근우주망의 지상 부문을 계속 개선하고 있고, 새로 인수한 영국 군힐리와 미국 콤샛 시설을 저희 망에 통합하고 있습니다. 이 투자는 지구와 달, 지구·달 사이, 심우주 운영 전반에서 안전한 통신과 항법, 시각, 자료 중계 서비스를 제공할 저희 능력을 넓힙니다.</p>
+<p>셋째 기둥은 「운영하다」입니다. 저희는 오래가는 되풀이 매출로 가는 길이 시스템을 개발하고 인도하는 것만이 아니라 그 기반을 수명 내내 운영하는 것이라고 봅니다.</p>
+<p>임무 운영 전문성을 가진 키네틱스와 달 항법 능력, 통신 기반, 그리고 앞으로의 망 운영을 통해 저희는 배치한 시스템에서 되풀이 운영 매출을 낼 자리에 인튜이티브 머신스를 놓고 있습니다. 근우주망 서비스와 달 정찰 궤도선 카메라·섀도캠을 뒷받침하는 운영, 그리고 이어지는 통신 구조 확대가 그 전환을 보여 줍니다.</p>
+<p>기반이 더 가동되면서 저희는 통신과 항법, 위탁 탑재체, 임무 운영, 자료 서비스를 넓혀 고객 관계를 깊게 하고 되풀이 매출 기회를 늘릴 것으로 봅니다.</p>
+<p>나사의 바뀌는 문베이스를 뒷받침하든, 국가 안보 우주 능력을 넓히든, 상업 통신을 가능하게 하든, 다음 세대 우주 통신망의 상업화를 돕든, 모든 기회가 회사 안에 이미 있는 능력 위에 쌓입니다. 임무와 자산, 고객을 더하면서 저희는 플랫폼을 튼튼하게 하고 오래가는 서비스와 매출을 제공할 기회를 넓힙니다.</p>
+<p>저희는 하드웨어를 인도하는 데서 기반을 운영하는 데로 가는 이 전환이 떠오르는 우주 경제에서 가장 큰 값어치 창출 기회의 하나라고 봅니다. 인튜이티브 머신스가 그 전환을 이끌 자리에 있는 것은 이제 우주선 제조와 통신망, 항법 전문성, 임무 운영, 지상 기반을 한 회사 안에 모았기 때문입니다.</p>
+<p>저희 목표는 그저 다음 임무를 따는 것이 아니라, 그 뒤에 오는 임무를 가능하게 하는 시스템을 짓고 잇고 운영하는 것입니다. 이것이 저희가 짓고 있는 다음 세대 우주 기반 주계약사입니다.</p>
+<p>그럼 재무 실적을 짚어 줄 피트에게 넘기겠습니다.</p>
+<p>피트 맥그래스: 스티브, 고맙습니다. 오늘 함께해 주신 모든 분께도 고맙습니다.</p>
+<p>2분기는 저희가 민간과 상업, 국가 안보 시장 전반에서 규모를 키우면서 사업이 어떻게 바뀌고 있는지 보여 줍니다. 전년 대비로 저희는 큰 매출 성장을 냈고 매출총이익과 조정 EBITDA 를 크게 개선했으며, 고객 수요에 앞서 계속 투자하면서 상당한 잔고를 더했습니다. 스티브가 설명한 그 투자는 가까운 시점의 현금 사용을 늘렸습니다만, 이미 확보한 잔고를 해낼 저희 능력도 튼튼하게 했습니다.</p>
+<p>저희는 이번 분기에 2억 600만 달러의 매출을 냈습니다. 주로 위성 제조와 CLPS 임무, 근우주망 서비스, OMES 사업 전반의 실행이 이끌었습니다.</p>
+<p>매출총이익은 이번 분기에 3,600만 달러로 늘어 전년 마이너스 1,200만 달러에서 크게 개선되었습니다. 이 개선은 위성 사업의 커지는 이바지와 사업 전반의 원가·실행에 대한 이어지는 집중이 이끌었습니다.</p>
+<p>판매관리비는 이번 분기에 6,000만 달러였고 여기에는 주식보상비 1,100만 달러쯤과 인수 관련 거래·통합 비용 800만 달러, 성장 활동을 조정하면서 늘어난 인원, 그리고 이번 분기 소프트웨어 사용권 갱신 시점이 담깁니다.</p>
+<p>이번 분기 영업손실은 4,700만 달러였고, 높아진 판매관리비 상각과 탑재체 변경을 받아들이기 위한 IM-4 의 완료 시점 추정 조정 1,470만 달러가 이끌었습니다.</p>
+<p>연구개발비는 이번 분기에 800만 달러였습니다. 이 투자는 달 착륙선 개선, 소프트웨어 정의 위성 구조 확대, 정지궤도와 시스템 통신의 참여 가능 시장 기회 확대, 그리고 앞으로의 높은 마진 기반 서비스 뒷받침에 집중되어 있습니다.</p>
+<p>2분기 수익성은 계속 나아져 조정 EBITDA 가 지난해 마이너스 2,500만 달러에서 마이너스 1,400만 달러가 되었고, 주로 란테리스의 높은 마진 이바지가 이끌었으며 IM-4 완료 시점 추정 조정과 판매관리비, 연구개발 투자가 부분적으로 상쇄했습니다.</p>
+<p>이번 분기 영업활동에 쓴 현금은 6,000만 달러였습니다. 영업 현금은 스티브가 앞서 설명한 대로 경쟁 수주에 대비한 장납기 재고에 대한 전략적 투자를 나타냅니다. 영업 현금에는 수주했거나 예상되는 사업을 뒷받침하는 앞당긴 재고·기반 투자 1,700만 달러쯤과, 인수·통합 비용 800만 달러, 그리고 스페이스X 에 대한 IM-4 이정표 지급 1,700만 달러가 담겼습니다.</p>
+<p>이번 분기의 전략적 투자가 저희 생산 준비를 튼튼하게 하고 최근 수주를 뒷받침했으며 커지는 잔고를 앞으로의 매출로 바꿀 자리에 놓았다고 봅니다.</p>
+<p>설비투자 2,400만 달러는 주로 근우주망 위성 별자리와 지상 부문을 위한 것이었습니다. 이번 분기 설비투자에는 첫 근우주망 위성뿐 아니라 지상 부문 개선과, 나사와의 논의에 따라 온전한 별자리를 앞당기려 하면서 위성 2호에서 5호까지의 장납기 자재 구매도 담겨 있습니다. 설비투자는 다섯 대 모두를 계속 작업하면서 앞으로 몇 분기 동안 이런 높은 수준일 것으로 봅니다.</p>
+<p>이것을 모두 합치고 받은 이정표 지급 시점까지 감안하면 이번 분기에 8,400만 달러의 현금이 나갔습니다. 투자가 가까운 시점의 현금 사용을 늘렸습니다만, 저희는 그것이 사상 최고 잔고를 해낼 능력을 튼튼하게 하고 장기 경쟁 자리를 넓히며 되풀이 기반 서비스를 앞당겼다고 봅니다.</p>
+<p>잉여현금흐름은 투자가 안정되고 최근 수주에 따른 이정표 채권이 들어오면서 하반기 내내 나아질 것으로 봅니다.</p>
+<p>저희는 3억 6,700만 달러의 현금으로 분기를 마쳤고, 여기에는 시장가 지분 발행 제도에서 이번 분기에 받은 순액 2억 3,500만 달러가 담깁니다. 지금까지 모두 가중평균 26.81달러에 총 2억 9,100만 달러를 조달했습니다. 지금의 유동성이 지금 운영에 필요한 자본을 줍니다.</p>
+<p>성장과 잔고로 넘어가면, 저희는 사상 최고인 18억 달러의 잔고로 분기를 마쳤고 새 수주 9억 2,000만 달러가 뒷받침했습니다. 상업 정지궤도 위성 세 건과 여섯 번째 CLPS 임무 CS-8, 그리고 L3해리스가 자기 국가 안보 우주 고객을 뒷받침하는 데 쓰는 AMDT3 골든 돔 위성 18대가 두드러집니다.</p>
+<p>이 잔고는 여러 해에 걸친 강한 가시성을 주며 민간과 국가 안보 시장 모두에서 커지는 수요를 나타냅니다. 2분기 잔고의 25~30%쯤이 2026년 매출로, 35~40%가 2027년으로, 나머지가 그 뒤로 잡힐 것으로 봅니다.</p>
+<p>앞을 보면 스티브가 말한 대로 저희는 3분기에 이미 잡힌 AMDT3 골든 돔 수주를 포함해 여러 큰 다년 나사·국가 안보 사업에서 하반기에 잔고가 더 자랄 것으로 봅니다. 여기에 더해 계약을 앞둔 다른 진행 승인과 선정을 기다리는 제안이 있고, 다른 나사 문베이스 기회와 함께 올해 안에 새 CLPS 수주 세 건에 입찰할 것으로 봅니다.</p>
+<p>8월 6일 기준 저희 총 발행 주식은 2억 2,890만 주이며 A종 1억 7,320만 주와 C종 5,570만 주입니다.</p>
+<p>가이던스로 넘어가겠습니다. 저희는 연간 매출 전망 9억에서 10억 달러를 다시 확인하며 연간 조정 EBITDA 흑자를 계속 기대합니다. 18억 달러의 잔고가 2026년 남은 기간에 상당한 가시성을 줍니다. 범위 안에서 어디에 안착할지를 정하는 주된 변수는 계약 확정과 매출 전환의 시점이지 고객 수요가 아닙니다.</p>
+<p>수익성 쪽에서는 연간 조정 EBITDA 흑자를 계속 기대합니다.</p>
+<p>가이던스를 다시 확인한 저희 결정은 실행에 대한 자신뿐 아니라 크게 더 다양해진 사업 포트폴리오의 이득도 나타냅니다. 이번 분기는 인튜이티브 머신스가 더는 성장을 위해 하나의 시장이나 고객, 임무 속도에 기대지 않는다는 것을 보여 줍니다. 저희는 이제 18억 달러의 잔고와 커지는 통신·임무 운영 기반과 함께 민간과 상업, 국가 안보 우주에 걸쳐 뜻있는 사업을 갖고 있습니다.</p>
+<p>하반기 초점은 단순합니다. 잔고를 실행하고, 수익성을 개선하면서 그것을 매출로 바꾸고, 되풀이 기반 매출을 계속 짓는 것입니다. 연간 전망에 계속 자신이 있습니다.</p>
+<p>그럼 사회자님, 이제 질문을 받겠습니다.</p>
+<p>■ 질의응답</p>
+<p>사회자: 고맙습니다. 이제 질의응답을 시작하겠습니다. 질문하시려면 다시 전화기에서 별표와 1을 눌러 대기줄에 들어와 주십시오. 한 분당 질문 하나와 후속 하나로 제한해 주시기 바랍니다. 첫 질문은 B. 라일리 증권의 그리핀 보스 님입니다.</p>
+<p>【Q1】 그리핀 보스 (B. 라일리 증권): 안녕하십니까. 고맙습니다. 먼저 잔고를 짚고 싶습니다. 25~30%가 올해 매출로 바뀔 것으로 보신다고 하셨고, 이미 3분기에 3억 달러를 잔고에 더하셨습니다. 그 추가 3억 달러의 5%나 10%만 올해 전환된다고 해도 가이던스 하단에 꽤 가까워집니다. 중간값으로 올라가는 주된 변수가 무엇인지 파고들고 싶습니다. 하반기에 나올 것으로 보시는 이 입찰 사업이 곧바로 영향을 주는 것입니까, 아니면 그 차이가 주로 이미 딴 계약의 추가 진행 승인이 올해 남은 기간에 흘러드는 것입니까. 고맙습니다.</p>
+<p>피트 맥그래스: 예, 그리핀, 고맙습니다.</p>
+<p>매출 전환을 보면 말씀이 맞습니다. 저희는 범위 하단에 대단히 강한 가시성이 있습니다. 범위 중간으로 갈 기회는 두어 가지입니다. 하나는 조달 시점과 들어오는 것의 시점입니다. 그것이 빨라지는 것을 보면 범위에서 위로 올라갈 기회가 생깁니다.</p>
+<p>또 그 진행 승인이 확정되면서, 그 확정 시점이 올해로 매출을 당겨 옵니다. 반대로 늦게 굴러가면 내년으로 미뤄집니다. 그래서 저희가 하단에서 상단까지 기회가 보이므로 넓은 범위를 유지하고 있습니다.</p>
+<p>그리핀 보스: 알겠습니다. 피트, 짚어 주셔서 고맙습니다. 두 번째로 CLPS, 입찰하시는 과업 지시를 파고들고 싶습니다. 올해 남은 기간에 말씀하신 네 건의 CLPS 과업 지시의 입찰 제출 일정은 어떻습니까. 다수 착륙선 수주로 보십니까, 아니면 네 건의 개별 수주입니까. 그리고 그 넷 가운데 하나가 첫 CLPS 2.0 일 것으로 말씀하신 것입니까.</p>
+<p>스티브 알테머스: 예. 그리핀, 안녕하십니까.</p>
+<p>예, 초안 제안요청서와 함께 나온 과업 지시가 둘이며 이번 여름에 잇달아 오고 있습니다. 그것은 착륙 임무입니다. 올해 조금 늦게, 여름 늦게나 초가을에 나오는 다른 임무는 달 정찰 궤도선을 대체해 달을 지도로 만드는 궤도 측량선입니다.</p>
+<p>그리고 올해 CLPS 2.0 이 나올 것으로 보는데, 100억 달러가 넘는 다수 수주 무기한 무제한 계약으로 추정됩니다. 그러니 CLPS 1.0 과 비슷하게 10년에 걸치고 아마 5년 선택권이 있을 것입니다. 더 무거운 화물 착륙선까지 가려고 CLPS 1 에서 네 배쯤 늘었고 다수 수주가 될 것입니다.</p>
+<p>그다음 해가 바뀌어 1월 무렵에는 CLPS 1.0 의 마지막 수주가 있고 CLPS CP-32 라는 조달입니다. 그러니 올해 남은 기간과 새해로 넘어가면서 저희가 기대하는 수주나 과업 지시, 계약이 그 다섯 건입니다.</p>
+<p>그리핀 보스: 훌륭합니다. 스티브, 그리고 피트, 고맙습니다. 질문 받아 주셔서 감사합니다.</p>
+<p>사회자: 다음 질문은 스티펠의 조너선 지그만 님입니다.</p>
+<p>【Q2】 조너선 지그만 (스티펠): 안녕하십니까. 질문 받아 주셔서 고맙습니다. 잔고 형성을 축하드립니다. 대단한 힘입니다.</p>
+<p>위성을 동시에 짓는다는 것이 무슨 뜻인지 조금 말씀해 주시겠습니까. 이 위성이 서로 얼마나 비슷합니까. 따신 것의 세부를 많이 나누실 수 없다는 것은 압니다만, 이렇게 많이 한꺼번에 짓는 것이 마진에 어떤 뜻입니까. 고맙습니다.</p>
+<p>스티브 알테머스: 조너선, 안녕하십니까.</p>
+<p>300 시리즈 위성은 온전한 생산입니다. 저희가 우주개발국 추적 층 트랜치 1, 2, 3 을 이야기하는 것을 들으셨습니다. 그 위성은 늘어난 저궤도 별자리를 위해 300 시리즈 위성을 찍어 내는 온전한 생산 라인입니다.</p>
+<p>저희에게는 1300 시리즈 정지궤도 통신 위성 생산 라인이 있습니다. 최근 에코스타 위성을 발사하고 점검한 것을 들으셨습니다. 시리우스 XM 위성을 발사해 점검하고 있습니다. 그것은 더 적은 수로 들어오지만 온전한 생산입니다. 저희는 그 위성 80대를 계약해 두고 있습니다. 300 시리즈가 생산의 대부분입니다.</p>
+<p>저희에게는 한 번짜리 위성도 있습니다. 그것이 저희 우주선입니다. CLPS 임무 착륙선이며 3호, 4호, 5호, 6호 임무를 지어야 합니다. 그다음 네뷸라 궤도 이동체라고 부르는 것이 있고, 이는 한 번짜리로 시작하지만 나중에 추가 주문으로 생산으로 옮길 가능성이 있습니다. 알투스 위성은 다섯 대를 짓고 있습니다.</p>
+<p>50대에서 70대처럼 수십 대 단위의 생산이 보이고, 다섯 대쯤에서 열 대쯤인 한 줌짜리가 있으며, 그다음 한 대에서 다섯 대인 한 번짜리가 있습니다. 회사 전반의 생산 구성이 그렇습니다.</p>
+<p>피트 맥그래스: 한 가지만 덧붙이겠습니다. 스티브가 300 등급 위성을 말했습니다. 저희가 지금 70대를 만들고 있는 것입니다. 비되풀이 비용의 대부분이 우주개발국 트랜치 1 에 인도한 첫 16대로 회수되었고, 앞으로 본체 전반에 아주 높은 공통성이 있습니다. 그것이 정말로 공통 위성의 생산 흐름에 가깝습니다. 그래서 저희가 한 시점에 공장에 70대를 넣을 수 있는 것입니다.</p>
+<p>조너선 지그만: 추가 주문의 생산능력을 생각하면 가까운 시점에 더 얹을 수 있습니까, 아니면 대기줄 뒤에 붙습니까. 고맙습니다.</p>
+<p>스티브 알테머스: 저희에게 생산능력이 있고 계속 더해 왔습니다. 여기 휴스턴에서도 자료 중계 별자리를 위한 추가 착륙선과 위성을 실제로 짓기 위해 생산·제조 공간 7만 5,000 제곱피트를 더하고 있습니다. 또 저희는 300 시리즈 생산 라인을 아직 다 쓰지 않았습니다. 추가 주문이 들어오면 그 생산의 처리량을 더 넓힐 여지가 있습니다.</p>
+<p>그러니 회사에 제조 생산 공간과 사무 공간이 100만 제곱피트가 넘는 가운데 아직 자랄 자리가 넉넉합니다.</p>
+<p>조너선 지그만: 고맙습니다.</p>
+<p>사회자: 다음 질문은 캔터 피츠제럴드의 안드레스 셰퍼드 님입니다.</p>
+<p>【Q3】 안드레스 셰퍼드 (캔터 피츠제럴드): 여러분, 안녕하십니까. 이번 분기를 축하드리고 질문 받아 주셔서 고맙습니다. 커지는 잔고를 보게 되어 대단히 신납니다.</p>
+<p>스티브, 질의응답에서 아직 다루지 않은 것 같아 IM 을 짚고 싶습니다. 지금부터 발사 창까지 남은 이정표가 무엇이고 2027년 1분기 발사 창에 얼마나 자신이 있으십니까. 고맙습니다.</p>
+<p>스티브 알테머스: 저희는 내년 1월에서 3월 발사 창에 스페이스X 팰컨 9으로 3호 임무를 예정하고 있습니다.</p>
+<p>저희는 조립과 통합, 시험 중입니다. 지금 전원이 들어간 우주선에서 기능 시험을 하고 있습니다. 발사체에 통합되면 엔진 연소 시험을 해야 하며, 착륙선의 액체산소·메탄 엔진에 불을 붙여 모든 시스템이 점화 내내 제대로 작동하는지 확인하는 것입니다. 그것이 다음 달에 남아 있습니다.</p>
+<p>저희는 2호 임무와 거기서 겪은 레이저 감지기 문제를 마무리하고 있습니다. 정밀 착륙과 위험 회피를 위해 발사체에 통합되는 레이저 감지기와 카메라, 관성 측정 장치의 통합 묶음을 마무리하고 있습니다. 그것이 발사 승인 전에 끝내고 옳고 정확하다고 증명해야 하는 기술 시험입니다.</p>
+<p>저희는 7월에 첫 비행 준비 심사를 했고 10월에 모든 시스템 상태를 점검하는 델타 비행 준비 심사를 할 것이며, 그것이 2027년 1분기에 날 준비가 되었다는 청신호를 줍니다. 그것이 앞에 놓인 것이고, 그 비행과 부드러운 착지를 정말 기대하고 있습니다.</p>
+<p>안드레스 셰퍼드: 훌륭합니다. 스티브, 잘 들었습니다. 짧게 후속으로 달 지형 차량을 짚고 싶습니다. 여기서 기회를 어떻게 생각하고 계십니까. 수주된 전체 계약의 10%쯤인 것으로 압니다. 이것을 어떻게 보시고 어떤 자리에 계신지, 기대할 만한 계기가 있는지 궁금합니다. 고맙습니다.</p>
+<p>스티브 알테머스: 예. 달 지형 차량 계약은 45억 달러 값어치에 입찰할 수 있는 세 업체에 대한 큰 수주였고 10년쯤 기간에 5년 선택권이 있는 것으로 압니다. 아주 작은 초기 수주가 5월에 나왔습니다.</p>
+<p>문베이스 활동을 두고 나사 쪽과 이야기해 보면 달 지형 차량에서 그들이 갈수록 큰 능력을 지어 가면서 할 일이 훨씬 많이 남아 있습니다. 그 과업 지시가 언제 나오는지 지켜보고 입찰해 밀고 나가겠습니다.</p>
+<p>달 지형 차량의 실제 느린 속도를 이끄는 긴 장대는 더 큰 달 지형 차량을 실을 무거운 화물 착륙선이 없다는 사실이라고 봅니다. 그것이 저희의 주된 입찰이었습니다. 저희는 앞으로 달 지형 차량 비행을 받아들일 수 있는 더 무거운 화물형 노바-C 급 착륙선을 짓는 데 매달리고 있습니다. 그것이 나사 문베이스가 2단계에서 찾고 있는 여정표의 일부이고, 저희가 그 자리를 잡고 있습니다.</p>
+<p>안드레스 셰퍼드: 훌륭합니다. 정말 고맙습니다. 다시 한번 모든 진전을 축하드립니다. 넘기겠습니다.</p>
+<p>스티브 알테머스: 안드레스, 고맙습니다.</p>
+<p>사회자: 다음 질문은 로스 캐피털의 수지 데실바 님입니다.</p>
+<p>【Q4】 수지 데실바 (로스 캐피털): 스티브, 피트, 안녕하십니까. 강한 잔고 성장을 축하드립니다. 피트, 파이프라인을 말씀하셨는지 모르겠습니다만, 잔고 전환을 감안하면 파이프라인에 무엇이 일어나고 있는지 불분명한데 앞에 기회가 많으리라 봅니다. 파이프라인 확대를 수치로 잡거나 이해할 방법이 있습니까.</p>
+<p>스티브 알테머스: 예, 수지, 안녕하십니까. 첫 질문에서 그리핀에게 CLPS 기회를 짧게 말씀드렸습니다. 저희에게 올해 추가 CLPS 임무에 입찰할 기회가 네 건 있습니다.</p>
+<p>최근에 통신·망 영역에서 추적·자료 중계 위성 서비스망의 일부를 상업화하는 요청이 있었습니다. 저희는 K 대역인 그 위성망 대체에 입찰했습니다. 그 수주를 받을지 지켜보겠습니다. 그것은 세 단계로 옵니다.</p>
+<p>그다음 궤도 데이터센터와 관련해 저희가 입찰한 전략적 협력이 몇 가지 있고, 고출력 위성에서의 저희 경험이 통해 그 개발을 따는지 지켜보겠습니다.</p>
+<p>주요 활동이 그런 것입니다. 국가 안보 우주에서 저희가 정말 눈여겨보는 것이 하나 더 있는데 안드로메다입니다. RG-XX 라고 부릅니다. 국가 안보 우주를 위한 정지궤도의 기동성이 높은 위성입니다.</p>
+<p>정말 신나는 기회가 앞에 있고 모두 큰 사업이며, 아직 저희 잔고에 잡히지 않았습니다.</p>
+<p>수지 데실바: 좋습니다, 스티브. 정말 바쁘시군요. 다른 질문은 2028년쯤의 알투스 위성 2호에서 5호 파이프라인입니다. 그 위성이 각각 하나씩 네 번의 임무를 뜻합니까, 아니면 한 임무에 여러 대를 실을 수 있습니까. 짚어 주시면 도움이 되겠습니다.</p>
+<p>스티브 알테머스: 예. 수지, 처음에 저희가 계획한 것은 알투스-1 을 발사하고, 추가 위성을 실을 임무는 저희가 받은 CLPS 수주에 맞춰 기회를 살려 착륙선 임무마다 위성 두 대를 편승시키는 것이었습니다.</p>
+<p>그렇게 하면 알투스-1 다음 두 대는 더 일찍 궤도에 올라가지만, 저희의 온전한 운영 능력이 2029년이나 2030년으로 밀립니다.</p>
+<p>나사와 이야기해 보니 그들은 온전한 운영 능력을 앞당기는 데 관심이 있었습니다. 그래서 저희는 그 위성을 CLPS 임무에서 떼어 내고, 네 대를 한꺼번에 실어 독립 임무로 달 전이 궤도에 올린 뒤 넷을 모두 달 궤도에 내려놓아 2028년에 온전한 운영 능력을 갖추도록 나사와 전용 발사를 협의하고 있습니다. 그것이 저희가 말씀드리는 가속입니다.</p>
+<p>그래서 저희는 그것에 대단히 들떠 있고 아르테미스 임무에 맞춰 그 망을 가동하게 되어 기쁩니다.</p>
+<p>수지 데실바: 좋습니다. 도움이 되는 설명입니다. 스티브, 고맙습니다.</p>
+<p>사회자: 다음 질문은 도이체방크의 에디슨 유 님입니다.</p>
+<p>【Q5】 에디슨 유 (도이체방크): 안녕하십니까. 질문 받아 주셔서 고맙습니다. 먼저 정리 차원의 질문입니다. 정지궤도 위성 세 대에 대한 6억 달러가 C 대역에 대한 것입니까. C 대역 재배정과 관련된 것입니까, 아니면 별개입니까.</p>
+<p>스티브 알테머스: 에디슨, 그것은 아직 밝히지 않았고 앞으로 조금 더 짚어 드리겠습니다.</p>
+<p>에디슨 유: 알겠습니다. 둘째로 현금흐름입니다. 그 동인을 말씀하신 것은 압니다. 하반기를 어떻게 보고 계십니까. 이 역풍이 이어질 것으로 봐야 합니까. 운전자본이 나아지고 있습니까. 소모를 어떻게 모형화해야 하는지 대략의 수치를 주실 수 있는지 모르겠습니다.</p>
+<p>피트 맥그래스: 조금 짚어 드리겠습니다. 지금 운영비와 현금 소모를 보면 두어 가지 특이한 것이 있습니다.</p>
+<p>란테리스와의 거래 합의의 일부로 저희에게 양도제한 주식이나 주식보상비가 올해 말까지 조금 오른 상태가 있으며, 거래의 일부로 일부 직원에 대한 유지 합의의 일부입니다. 그것은 내년에 내려가겠지만 올해는 늘어난 것이 보이고 그것이 운영비 증가의 일부를 만듭니다.</p>
+<p>그 조정을 모두 빼면 연말까지 정상 상태에 가까운 것이 보인다고 봅니다.</p>
+<p>저희가 보고 있는 다른 이득은 새 CLPS 계약이 이제 스페이스X 지급과 이정표가 맞춰져 있다는 점입니다. 2분기에 보신 IM-4 에 해당하는 것은 그렇지 않았습니다. 이제 CS-8 과 CT-4 의 스페이스X 지급에서 현금이 그 큰 사건과 더 맞아떨어질 것입니다. 그것도 현금을 고르게 할 것이라고 봅니다.</p>
+<p>특이한 것을 빼면 대체로 정상 상태라고 보시면 되고, 그것이 아마 좋은 보는 방법입니다.</p>
+<p>에디슨 유: 좋습니다. 고맙습니다.</p>
+<p>사회자: 다음 질문은 클리어 스트리트의 그레그 펜디 님입니다.</p>
+<p>【Q6】 그레그 펜디 (클리어 스트리트): 안녕하십니까. 질문 받아 주셔서 고맙습니다. 근우주망 서비스 계약에서 위성 다섯 대에 이르는 지금 가장 가능성 높은 속도를 말씀해 주시겠습니까. 그리고 분당 과금 서비스 관점에서 지금 환경의 수요는 어떻습니까. 고맙습니다.</p>
+<p>스티브 알테머스: 예. 서두에서 들으신 대로 저희는 2027년 1분기에 3호 임무로 첫 통신·자료 중계 위성 알투스-1 을 발사합니다. 그다음 추가 위성 네 대가 이어집니다.</p>
+<p>저희 온전한 별자리는 달 둘레에서 K, X, S 대역으로 통신하는 위성 다섯 대입니다. 그것을 모두 2028년에 배치해 운영하는 것이 계획입니다.</p>
+<p>저희는 자료 중계에 최소 분수가 정해진 분당 과금 구조를 쓸 것입니다. 다만 항법과 시각을 더하면서 위치·항법·시각 서비스 매출도 따로 생기며, 그것은 달 둘레를 도는 어떤 임무에도 신호 처리를 유지하도록 정부가 뒷받침하는 늘 켜져 있는 방송 서비스가 될 것입니다. 그것이 지급과 매출 관점에서 두 단계 구조이고, 시점은 온전한 운영 능력의 2028년 가동입니다.</p>
+<p>그레그 펜디: 알겠습니다. 제가 여쭙는 것은 그것이 앞선 생각보다 앞당겨졌다는 점입니다. 앞서는 하나를 올리고 그다음 2028년에 두 대를 실은 임무였던 것으로 압니다. 그것이 이 서비스에 시장의 수요가 상당하다는 것을 나타냅니까.</p>
+<p>스티브 알테머스: 예. 나사 점화 행사의 일부로 정말 중요했던 것은 2028년에 사람을 달에 보내는 아르테미스 4를 뒷받침해야 하는 모든 시스템을 맞추는 것이었습니다.</p>
+<p>저희의 온전한 운영 능력은 3호 임무 다음 두 CLPS 임무에 위성 두 대를 실어 기회를 살리는 것이었고, 그것이 저희를 2029년 7월까지 밀어냈습니다. 저희는 그것을 앞으로 당겨야 했고, 그것은 정말로 위성을 어떻게 짓느냐의 제약이 아니었습니다. 그것은 어려움이 아니었습니다. 그것을 궤도에 올릴 발사 용량을 언제 얻을 수 있느냐였습니다.</p>
+<p>나사와 그 위성의 발사 전략을 다시 협의함으로써 저희는 온전한 운영 능력을 2028년으로 왼쪽으로 당겨 아르테미스 사업을 뒷받침할 수 있습니다.</p>
+<p>피트 맥그래스: 예, 그리고 저희가 거기서 얻는 이득도 있습니다. 이제 네 벌 묶음을 사게 되어 구매뿐 아니라 조립과 통합에서도 좋은 공통성이 생기기 때문입니다. 사업 관점에서도 앞당기는 것이 실제로 더 이롭습니다.</p>
+<p>그레그 펜디: 알겠습니다. 대단히 도움이 됩니다. 정말 고맙습니다.</p>
+<p>사회자: 다음 질문은 키뱅크 캐피털 마켓의 마이클 레숙 님입니다.</p>
+<p>【Q7】 마이클 레숙 (키뱅크 캐피털 마켓): 안녕하십니까. 달 착륙선에 대해 여쭙고 싶습니다. 나사의 빨라진 착륙선 수요를 감안할 때 지금 발자국으로 노바-C 를 얼마나 빠르게 만들 수 있습니까. 나사 활동을 뒷받침하려고 착륙선 쪽 생산능력을 더 넓힐 필요가 보이십니까. 노바-D 생산 기대와는 어떻게 견줍니까. 고맙습니다.</p>
+<p>스티브 알테머스: 예. 저희는 최근 CS-8 이라는 임무에 입찰했는데, 바로 짚으신 그것, 곧 어떻게 생산 착륙선에 이르느냐입니다. 임무마다 맞춤 착륙선을 짓는 것이 아니라 생산 속도를 어떻게 올리느냐가 온전한 발상입니다.</p>
+<p>저희는 CS-8 에 26개월 개발·제작 기간으로 입찰했고 2028년에 날 것입니다. 그것이 노바-C 입니다.</p>
+<p>저희는 CT-4 에서 표면에 화물 500kg 을 보내는 노바-D 급을 계약해 두고 있습니다. 저희는 같은 시기, 곧 2029년 시기에 두 번째 노바-D 수주를 예상하며 여기 시설에서 두 대를 잇달아, 더 정확히는 나란히 짓는 것을 보고 있습니다.</p>
+<p>저희는 한 해쯤 전에 노바-D 의 성장을 예상해 시설 확장을 시작했고 그 시설이 이제 가동되고 있습니다. 여기 확장의 절반을 마쳤고 지금 기계 가공장과 제조 구역을 마무리하고 있습니다. 그것이 더 무거운 화물 임무를 뒷받침할 이 속도와 공장 처리량 증가를 받아들일 것입니다.</p>
+<p>마이클 레숙: 좋습니다. 근우주망에 이어서, 2028년의 온전한 운영 매출을 볼 때 말씀하신 수요와 일정을 감안하면 그 사업의 연간 기회 규모를 대략 어느 정도로 보십니까.</p>
+<p>스티브 알테머스: 저희는 처음에 그 운영 능력에 대해 한 해 50만 분쯤으로 입찰했습니다. 최종 수요가 어떨지는 지켜봐야 합니다. 달 안팎에서 예상되는 모든 활동을 감안하면 그 망의 수요가 민간 우주와 상업, 국가 안보 우주에 걸쳐 있을 것이라고 봅니다.</p>
+<p>그러니 제가 말씀드린 50만 분은 민간 쪽의 정부 요구에 대한 첫 입찰이었습니다. 위쪽 끝은 수치로 말씀드릴 수 없습니다만, 아래쪽 끝은 대략 50만 분 정도로 말씀드릴 수 있습니다. 말씀드린 대로 그것은 저희가 예상하는 분당 과금 방식에 더해지는 위치·항법·시각 방송 신호를 담지 않은 것입니다.</p>
+<p>마이클 레숙: 좋습니다. 고맙습니다.</p>
+<p>사회자: 다음 질문은 뱅크오브아메리카의 알렉스 프레스턴 님입니다.</p>
+<p>【Q8】 알렉스 프레스턴 (뱅크오브아메리카): 안녕하십니까. 질문 받아 주셔서 고맙습니다. 국가 안보 골든 돔 쪽으로 돌아가겠습니다. L3해리스를 뒷받침하는 추가 AMDT3 수주 말입니다. 여러분이 본체 쪽에서 힘을 얻고 계신 것이 분명합니다. 이 사업이 계속 커지면서 탑재체 쪽에 더 들어가 처음부터 끝까지 공급자로 시장에 나설 뜻이 있습니까. 더 넓게 보면 최근 수주를 감안할 때 그 국가 안보 사업의 여정표는 어떤 모습입니까.</p>
+<p>스티브 알테머스: 예, 아주 좋습니다. 저희가 여기서 주계약사로 떠오르는 것을 보시게 될 것이라고 봅니다.</p>
+<p>저희는 L3해리스와 하도급으로 일하며 본체를 제공하고 있고 계속 그렇게 할 것입니다. 다만 다른 기회로 옮겨 가면서 저희가 주계약사로 입찰하는 것을 보실 것입니다. 달 측량선에 모든 영상기와 본체를 대어 달을 지도로 만들고, 그 자료를 통합해 저희 망으로 내려받아 저희 자료 보관소로 가져와 그 자료를 분석하고, 파생 제품과 달의 디지털 지형도를 제공하는 것입니다.</p>
+<p>이렇게 생각해 보면 주계약사 측면은 그저 감지기가 달린 본체를 제공하는 것이 아니라, 그 본체와 감지기를 저희 통신·분석 플랫폼에 통합해 정부가 원할 자료 제품과 정보를 제공하는 것입니다. 그것이 제가 말씀드리는 기반을 서비스로 파는 모습이며, 거기서 저희가 떠오르는 것을 보시게 될 것입니다.</p>
+<p>그리고 저희가 지금 네뷸라 궤도 이동체를 키우고 있는 다른 곳에서도, 그것을 가져가 앞으로 탑재체가 달린 추가 이동체를 제공하는 더 통합된 해법을 낼 것으로 봅니다.</p>
+<p>또 달 둘레의 위성 별자리를 생각하시면 저희가 위성을 제공합니다. 저희는 이미 X, S, K 대역 통신 묶음을 제공하고 있고 그 위성에 추가 탑재체 공간이 있어, 자료 별자리에서 더 온전한 제공물을 만들려고 추가 탑재체를 통합할 것입니다.</p>
+<p>저희는 앞으로 나아가면서 감지기를 저희 본체와 통합하는 주계약사가 되는 쪽으로 가고 있습니다. 다만 지금 골든 돔 영역에서 저희는 본체에서 L3해리스를 뒷받침하는 하도급사입니다.</p>
+<p>피트 맥그래스: 예, 한마디만 덧붙이면, 저희가 말씀드리는 그 진행 승인을 내놓고 그것이 계약으로 바뀌는 것을 보시면서, 그 가운데 저희가 주계약사인 것도 있다는 것을 보시게 될 것입니다.</p>
+<p>알렉스 프레스턴: 알겠습니다. 짚어 주셔서 고맙습니다. 정말 감사합니다.</p>
+<p>사회자: 다음 질문은 캐너코드의 오스틴 묄러 님입니다.</p>
+<p>【Q9】 오스틴 묄러 (캐너코드): 안녕하십니까. 최근에 더한 지상국과 지상망을 감안할 때, 커지는 우주군 함대를 뒷받침하며 공군부와 미국 우주군 사업에 자료 상향·하향과 원격 측정·추적·명령을 제공할 기회를 보시는지 궁금했습니다.</p>
+<p>스티브 알테머스: 오스틴, 안녕하십니까. 예, 사실 그렇고 저희는 그것에 대해 미국뿐 아니라 영국에서도 얼마간 논의해 왔습니다.</p>
+<p>저희는 온전한 원시 자료 흐름을 내려받고 그 자료 흐름을 필요한 곳 어디로든 넘겨, 그 자료 흐름을 보고 싶어 하는 어떤 고객에게든 줄 수 있습니다. 그러니 그 망은 지구·달 사이 영역의 이용자와 우주 영역 인식에 쓸 수 있습니다. 저희는 그 고객과 지금 활발히 이야기하고 있습니다.</p>
+<p>오스틴 묄러: 좋습니다. 노바-D 계획과 건조, 연구개발 과정이 어디쯤인지 말씀해 주시겠습니까. 이를 뒷받침하는 데 자본이 얼마나 필요하고 그 가운데 얼마나가 고객이 대는 연구개발과 설비투자입니까.</p>
+<p>스티브 알테머스: 예. 노바-D 는 달 표면에 탑재체 500kg 을 보내는 저희 착륙선 등급입니다. 그것은 지금 사실상 온전히 자금이 대어져 비행과 달 착륙까지 개발을 가져갑니다.</p>
+<p>투자와 설비투자, 기술 자체 연구개발이 필요할 수 있는 두 영역은 온전히 짐벌이 달린 주엔진 세 개 구성으로 옮겨 가는 경우입니다. 그러면 표면에 적어도 1미터톤을 보낼 수 있습니다. 그다음 나사가 표면에 2에서 5미터톤을 나를 수 있는 착륙선을 요구하고 있습니다. 그것은 엔진 자체의 개선과 어쩌면 그 엔진 묶음에 붙는 전기 펌프까지 필요할 것입니다. 그것이 저희가 앞으로 무거운 화물 등급에서 어디에 기술 투자를 할지 여정표를 마련하려고 지금 보고 있는 영역입니다.</p>
+<p>다만 500kg 노바-D 는 오늘 계약으로 자금이 대어져 있고, 말씀드린 대로 그 등급의 착륙선을 또 다른 임무에 다시 입찰할 기회가 있습니다. 그러니 두 대를 나란히 지을 수 있으면 좋겠습니다. 저희가 하고 있는 것이 그것이고, 갈수록 무거운 화물에 이르는 데 어떤 기술이 무르익어야 하는지 여정표를 마련하고 있으며, 그것이 CLPS 2.0 의 핵심이 될 것입니다.</p>
+<p>오스틴 묄러: 훌륭합니다. 자세한 말씀 고맙습니다.</p>
+<p>사회자: 다음 질문은 크레이그핼럼 캐피털 그룹의 제프 밴 리 님입니다.</p>
+<p>【Q10】 비제이 (크레이그핼럼 캐피털 그룹): 안녕하십니까. 제프를 대신한 비제이입니다. 먼저 IM-4 에 대해 일정을 짚어 주실 것이 있습니까. 원래 2027년으로 계획된 것으로 기억합니다만, IM-3 가 여러 번 옮겨진 것을 감안해 갱신이 있는지 궁금합니다.</p>
+<p>스티브 알테머스: 예. IM-4 는 여전히 2027년 늦게로 잡혀 있고 계속 궤도에 있습니다. 저희가 완료에 가까워지는 IM-3 에서 IM-4 로 자원을 옮기면서 완료 시점 추정을 말씀드린 것을 들으셨습니다. 거기서 살짝 올라간 것입니다. 지금까지 IM-4 는 모두 궤도에 있어 보입니다.</p>
+<p>비제이: 좋습니다. 잉여현금흐름에 대해서는 하반기 내내 나아질 것으로 보신다고 하신 것 같습니다. 잉여현금흐름 손익분기에 이르고 싶은 목표 시기가 있습니까, 아니면 그저 분기마다 이어서 나아지는 것입니까.</p>
+<p>피트 맥그래스: 저희는 아직 잉여현금흐름에 대해 안내하지 않았으므로 공식 시점을 드리지는 않겠습니다. 다만 분기마다 매출총이익을 개선해 왔다고 말씀드리겠습니다. 이번 분기의 완료 시점 추정 조정을 빼면 EBITDA 성장도 좋게 보이고 있다고 봅니다. 저희의 가까운 초점은 EBITDA 흑자이고, 그다음 단계가 분명히 잉여현금흐름 흑자로 가는 것입니다.</p>
+<p>비제이: 알겠습니다. 질문 받아 주셔서 고맙습니다.</p>
+<p>스티브 알테머스: 고맙습니다.</p>
+<p>사회자: 더는 질문이 없습니다. 이제 마무리 말씀을 위해 스티브 알테머스 님께 넘기겠습니다.</p>
+<p>스티브 알테머스: 오늘 참석해 주시고 질문해 주신 모든 분께 고맙습니다. 인튜이티브 머신스가 계속 다변화하고 있는 것을 보실 수 있습니다. 저희는 모든 고객 통로에서 사상 최고 수주를 보았고, 올해 남은 기간에도 실행하면서 잔고를 더 넓혀 가기를 기대합니다. 정말 고맙습니다.</p>
+<p>사회자: 신사 숙녀 여러분, 함께해 주셔서 고맙습니다. 이것으로 오늘 컨퍼런스콜을 마칩니다. 이제 모두 연결을 끊으셔도 됩니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Ladies and gentlemen, thank you for standing by and welcome to the Intuitive Machines second quarter 2026 conference call. At this time, all participants are in a listen-only mode. After the speaker&#x27;s remarks, there will be a question- and- answer session. To ask a question during the session, you will need to press star one on your telephone. You will then hear an automated message advising you that your hand is raised. To withdraw your question, please press star one again. Please be advised that today&#x27;s conference is being recorded. I would now like to turn the conference over to Stephen Zhang, Head of Investor Relations. Go ahead.
+
+Stephen Zhang: Good morning. Welcome to the Intuitive Machines second quarter 2026 earnings call. Chief Executive Officer, Steve Altemus, and Chief Financial Officer, Pete McGrath, are leading the call today. Before we begin, please note that some of the information discussed during today&#x27;s call will consist of forward-looking statements setting forth our current expectations with respect to the future of our business, the economy, and other events. The company&#x27;s actual results could differ materially from those indicated in any forward-looking statements due to many factors. These factors are described under forward-looking statements in the company&#x27;s earnings press release and the company&#x27;s most recent 10-K and 10-Q filed with the SEC. We do not undertake any obligation to update forward-looking statements. We also expect to discuss certain financial measures and information that are non-GAAP measures as defined in the applicable SEC rules and regulations. Reconciliations to the company&#x27;s GAAP measures are included in the earnings release filed on Form 8-K. Finally, we posted an earnings call presentation to our website, which provides additional context on our operational and financial performance. You can find this presentation on our investor relations page at www.intuitivemachines.com/investors. Now I&#x27;ll turn the call over to Steve Altemus.
+
+Steve Altemus: Good morning, and thank you for joining us. We delivered a strong quarter, highlighted by $206 million of revenue, more than four times the prior year, exited the quarter with approximately $1.8 billion of backlog and have positioned the company for the next phase of growth. Our backlog now spans civil, commercial, and national security customers, and we have more than 80 spacecraft under contract. Based on that visibility, we are reaffirming and remain confident in our $900 million to $1 billion revenue outlook and our expectation for positive adjusted EBITDA for the full year. Two years ago, Intuitive Machines returned America to the Moon for the first time since Apollo. Last year, we became the first company to land a second time at the lunar south pole. Those missions demonstrated our ability to deliver complex space missions that advanced the state of lunar exploration. That was never our ultimate destination. It was the foundation for building the next generation space prime, a fundamentally different company. Our strategy has evolved alongside the market. As our customers increase their presence across LEO, GEO, cislunar, and deep space, their need is now for more than individual missions alone. We believe the next era of space will require a next generation space prime capable of building spacecraft, connecting them through resilient networks, and operating the resulting infrastructure across the space ecosystem. Over the past 18 months, every strategic decision we have made has been focused on building that next generation space prime. The Lanteris acquisition transformed Intuitive Machines to one of the nation&#x27;s leading satellite manufacturers, adding proven production capabilities. The KinetX acquisition added mission operations, flight dynamics, deep space precision navigation, and satellite constellation management, allowing us to support customers throughout the operational lives of their missions. Our most recent acquisition of Goonhilly Earth Station and COMSAT expanded our ground segment communications infrastructure with globally recognized deep space ground systems that strengthen our ability to deliver resilient communications and navigation services from Earth orbit to cislunar space and beyond. With these acquisitions, Intuitive Machines is an integrated aerospace company capable of building, connecting, and operating a system of systems as space infrastructure. We believe that integration is becoming increasingly valuable as customers move beyond individual spacecraft toward complete operational systems. Combined with our existing leadership in lunar transportation and infrastructure, we believe these capabilities have expanded our addressable market from roughly $20 billion only a few years ago to well over $150 billion across civil, commercial, and national security space sectors. As part of our strategy, we are investing today to establish capabilities that we believe will generate value over many years. This quarter, those investments include inventory purchases, production capacity increases, and manufacturing efficiency initiatives. Customers are increasingly seeking greater production volume and faster delivery. Companies can no longer rely solely on the traditional model of waiting until a procurement or contract is awarded to begin preparing. Our investments position us to respond more quickly and deliver on our customers&#x27; timelines. NASA Moon Base is an example, an excellent example. While we begin by building and landing lunar delivery systems for NASA under the CLPS contract, we&#x27;ve since expanded our capability by providing communications and navigation systems for NASA and other government customers under the Near Space Network Services contract. We continue to evolve towards production-ready landing systems and satellites in support of the rapid cadence of Moon Base missions required. Across manufacturing, communications, and mission operations, these investments support our objective of delivering and operating space infrastructure and expanding long-term durable operational revenue. The effect of these investments can be seen in the recent uptick in bookings this quarter. As of this call, Intuitive Machines generated $1.7 billion in bookings this year, including $1.2 billion in new bookings in quarter two through today. This marks the highest quarterly bookings in company history and validates our strategy by expanding the infrastructure base we are building for the future. Quarter two bookings also include partial awards with authority to proceed. We anticipate these ATPs will contribute an additional $300 million in bookings through the second half of the year as the contracts are fully definitized. Our diversification strategy and capability investments have expanded our total addressable market, moving us beyond a primarily NASA and civil lunar delivery company to one able to address the broader space ecosystem. This quarter&#x27;s bookings reflect that diversification. Our $1.8 billion Q2 backlog is split approximately 37% civil space, 49% commercial space, and 14% national security space. Q2 bookings through today were composed of approximately 20% civil, 50% commercial, and 30% national security space, highlighting our continued diversification. As you&#x27;ve heard me talk about on previous earnings calls, our strategy is organized around three integrated pillars: build, connect, and operate space infrastructure. Let me walk through each. The first pillar, build, begins with the spacecraft and physical infrastructure that make our broader strategy possible. Today, we are applying our engineering and production discipline across lunar landers, government and commercial communication satellites, national security spacecraft, orbital transfer vehicles, and deep space systems. Beginning with our civil portfolio, NASA continues to advance its long-term vision for sustained lunar exploration through the Moon Base initiative. Earlier this year, we were awarded the CT-4 mission, and this quarter, NASA selected Intuitive Machines for the CS-8 mission, extending our lunar delivery cadence beyond 2028 into 2030. These awards represent our fifth and sixth missions under the CLPS contract. Looking ahead, we expect to compete for four additional CLPS task order opportunities this year, including the 10-year CLPS 2.0 Multi-award follow-on contract. These opportunities represent far more than individual delivery missions. They reinforce the transition from demonstration missions toward higher cadence, repeatable, and reliable lunar transportation, supporting long-term operations on the Moon. We also began work with NASA under our first contract supporting the reconfiguration of the gateway power and propulsion element for NASA&#x27;s flagship Mars mission, SR-1 Freedom. This program demonstrates how spacecraft developed for lunar exploration can be adapted for entirely new missions, in this case, a deep space Mars mission, extending the value of existing technologies while reducing development risk for future exploration architectures. At the same time, we continue operating the Lunar Reconnaissance Orbiter Camera and ShadowCam programs, providing mission operations, data collection, and lunar surface analysis. Next week, we&#x27;ll fly over and image the impact area of a recently disposed upper stage on the surface of the Moon. As lunar activity accelerates, we see significant opportunities to expand these capabilities through future lunar surveying, mapping, and data repository services supporting NASA&#x27;s Artemis program and moonb ase initiatives. Now moving to national security space. This quarter, we successfully delivered all 16 satellites supporting the SDA Tranche 1 tracking layer while continuing production on Tranche 2 tracking layer. Earlier this year, we expanded that production line with awards for the SDA Tranche 3 tracking layer, representing another 18 satellites. As of this earnings call, we were awarded an additional 18 satellites supporting AMDT3, part of the nation&#x27;s Golden Dome architecture. In addition, we received ATP on an award for two restricted 300 series spacecraft to an undisclosed customer. With these recent awards, we have more than 70 IM 300 spacecraft under contract today. This represents an unprecedented number of IM 300 series spacecraft simultaneously in production. This month, we also received authority to proceed for continued development of our Nebula orbital transfer vehicle on a phase III contract for a government customer. This award will take the OTV design from paper to full-scale spacecraft development, integration, and testing, all the way through flight. Collectively, these programs demonstrate our ability to manufacture spacecraft at production scale while supporting some of the nation&#x27;s highest priority national security missions. In commercial space, we continue to see strong demand for our flight-proven IM 1300 series platform. In Q2, we were awarded three geostationary communication satellites from an undisclosed customer, valued at over $600 million over the next 30 months. Sirius XM SXM-11 also launched and deployed during the quarter, and we are on track to hand that spacecraft over to the customer later this month, continuing the long heritage of one of the industry&#x27;s most reliable commercial communication satellites. Beyond traditional communication satellites, we believe the same high-power spacecraft architecture positions us well for the emerging commercial orbital data center market. We are currently discussing strategic partnerships to bring our expertise and satellite production capability to this burgeoning market. The second pillar is connect, linking spacecraft, ground systems, and users through resilient communications and navigation networks. As activity expands beyond Earth orbit, communications, navigation, and data transport become essential infrastructure rather than supporting capabilities. Through Near Space Network Services, our lunar data relay architecture, Goonhilly, COMSAT, and our investments in resilient communication networks, we are building systems that connect spacecraft from Earth orbit to cislunar space, and ultimately to the lunar surface. These investments are designed to support many customers across many missions rather than a single contract. At the lunar frontier, Altus-1, our first lunar communications relay satellite, remains in production and is scheduled to launch aboard IM&#x27;s Mission 3 during the first quarter of 2027. As with any launch manifest, timing will reflect spacecraft readiness, launch vehicle availability, and NASA stakeholder priorities. As part of the acceleration associated with Moon Base, development continues on Altus-2 through Altus-5. We now plan to deploy these remaining four satellites together in 2028 to complete our lunar communications constellation ahead of schedule. On Earth, we continue enhancing the ground segment of our Near Space Network, including installation of our first of several triband antenna feeds, starting with Catawissa, Pennsylvania, and integrating the newly acquired Goonhilly, U.K., and COMSAT U.S. facilities into our network. These investments extend our ability to provide secure communications, navigation, timing, and data relay services across Earth, lunar, cislunar, and deep space operations. The third pillar is operate. We believe the path toward durable recurring revenue is to not only develop and deliver systems, it is to then operate the infrastructure throughout its life cycle. Through KinetX, with our mission operations expertise, lunar navigation capabilities, communications infrastructure, and future network operations, we are positioning Intuitive Machines to generate recurring operational revenue from the systems we deploy. Near Space Network Services, our operations supporting LROC and ShadowCam, and the continued expansion of our communications architecture demonstrate that evolution. As additional infrastructure comes online, we expect to expand communications, navigation, hosted payload, mission operations, and data services that deepen customer relationships and increase recurring revenue opportunities. Whether supporting NASA&#x27;s evolving moonb ase, expanding national security space capabilities, enabling commercial communications, or helping commercialize the next generation of space communications networks, each opportunity builds upon capabilities that already exist within the company. As we add missions, assets, and customers, we strengthen the platform and expand the opportunity to provide long duration services and revenue. We believe this transition from delivering hardware to operating infrastructure represents one of the largest value creation opportunities in the emerging space economy. Intuitive Machines is positioned to lead that transition because we now bring spacecraft manufacturing, communication networks, navigation expertise, mission operations, and ground infrastructure together within one company. Our objective is not simply to win the next mission, it is to build, connect, and operate the systems that enable the missions that follow. This is the next generation space infrastructure prime we are building. With that, I will turn the call over to Pete for a review of our financial results.
+
+Pete McGrath: Thank you, Steve, and thanks to everyone joining us today. Q2 demonstrates how the business is changing as we scale across civil, commercial, and national security markets. Year-over-year, we generate significant revenue growth, materially improve gross profit and adjusted EBITDA, and added substantial backlog while continuing to invest ahead of customer demand. Those investments, which Steve described, increased near-term cash usage, but they also strengthened our ability to execute the backlog we have already secured. We delivered $206 million in revenue for the quarter. That was driven primarily by execution across satellite manufacturing, CLPS missions, NSNS, and OMES programs. Gross profit increased to $36 million in the quarter, up significantly from - $12 million in the prior year. This improvement was driven by the growing contribution from our satellite business and the continued focus on cost and execution across our programs. SG&amp;A was $60 million in the quarter, which includes approximately $11 million of share-based compensation, $8 million of acquisition-related transaction and integration costs, some additional headcount as we adjusted our growth initiatives, as well as some timing on software license renewals in the quarter. Operational loss for the quarter was $47 million, driven by a higher SG&amp;A amortization and $14.7 million estimated at complete adjustment on the IM-4 to accommodate payload changes. Research and development was $8 million in the quarter. These investments are focused on upgrading our lunar landers, expanding our software-defined satellite architecture, increasing addressable market opportunities in GEO and systems communications, and supporting future high-margin infrastructure services. Q2 profitability continues to improve as adjusted EBITDA was - $14 million compared to - $25 million last year, driven primarily by higher margin contributions from Lanteris, partially offset by IM-4 EAC adjustments, SG&amp;A, and investment in R&amp;D. Operating cash used was $60 million during the quarter. Operating cash reflected strategic investments in long lead inventory to position for competitive awards, as Steve described earlier. Operating cash included approximately $17 million of accelerated inventory and infrastructure investment supporting awarded or anticipated programs, $8 million of acquisition and integration costs, and $17 million associated with the IM-4 milestone payment to SpaceX. We believe the strategic investment in the quarter has strengthened our production readiness, supported recent awards, and positioned us to convert our growing backlog into future revenue. Capital expenditures of $24 million was primarily for our NSNS satellite constellation and ground segment. Note that CapEx in the quarter includes not only our first NSNS satellite, but also upgrades to our ground segment and long lead material buys for satellites 2 through 5, as we look to accelerate the full constellation following our discussions with NASA. CapEx is expected to be at these elevated levels in the coming quarters as we continue to work on all five satellites. Taken together, these investments, along with timing of milestone payments received, resulted in an $84 million of cash deployment during the quarter. While investments increased near-term cash usage, we believe it strengthened our ability to execute our record backlog, expand our long-term competitive position, and accelerate recurring infrastructure services. Free cash flow is expected to improve throughout the second half of the year as investments stabilize and milestone receivables come in following our recent awards. We ended the quarter with $367 million in cash, which includes $235 million in net proceeds in the quarter from our at-the-market program. Total to date, we have raised $291 million gross at a VWAP of $26.81. Our current liquidity provides the capital necessary to fund current operations. Turning to growth and backlog. We exited the quarter with a record $1.8 billion in backlog, supported by $920 million in new bookings, highlighted by three commercial GEO satellite awards, our sixth CLPS mission, CS-8, and 18 AMDT3 Golden Dome satellites for L3Harris in support of their national security space customer. This backlog provides strong multi-year visibility and reflects increasing demand across both civil and national security markets. Approximately 25%-30% of our Q2 backlog is expected to be revenue in 2026, 35%-40% in 2027, and the remaining thereafter. Looking ahead, as Steve mentioned, we expect additional backlog growth from several large multi-year NASA national security programs in the second half of the year, including the AMDT3 Golden Dome award that was already booked in the third quarter. In addition, we have other ATPs with contracts pending, proposals submitted awaiting selection, and expect to bid on three new CLPS awards later this year, along with other NASA Moon Base opportunities. As of August 6th, our total share outstanding are 228.9 million, with 173.2 million shares of Class A and 55.7 million shares of Class C. Moving on to guidance. We are reaffirming our full-year revenue outlook of $900 million to $1 billion and continue to expect positive adjusted EBITDA for the year. Our $1.8 billion backlog provides substantial visibility into the remainder of 2026. The primary variable determining where we land within the range is the timing of contract definitization and revenue conversion, not customer demand. On the profitability side, we continue to expect positive adjusted EBITDA for the full year. Our decision to reaffirm guidance reflects not only our confidence in execution, but also the benefits of a significantly more diverse business portfolio. This quarter demonstrates that Intuitive Machines is no longer dependent on a single market, customer, or mission cadence for growth. We now have meaningful business across civil, commercial, and national security space with $1.8 billion of backlog with a growing communication and mission operations infrastructure. Our focus for the second half is straightforward: execute the backlog, convert it into revenue while improving profitability, and continue building recurring infrastructure revenue. We remain confident in our full-year outlook. With that, operator, we are now ready for questions.
+
+Operator: Thank you. We will now begin the question- and- answer session. If you would like to ask a question, again, please press star one on your telephone keypad to join the queue. If you would like to withdraw your question, simply press star one again. If you are now called to ask your question and are listening via loudspeaker on your device, please pick up your handset and ensure that your phone is not on mute when asking your question. Just a reminder, we ask you that please limit yourself with one question and one follow-up only. After that, you can just simply join the queue again. Thank you. Your first question comes from Griffin Boss from B. Riley Securities. Please go ahead.
+
+Griffin Boss: Hi. Thank you, and good morning. Just off the bat, wanted to touch on backlogs. You just mentioned 25%-30% expected to convert to revenue this year, and you have already added $300 million to the backlog in 3Q. Assuming maybe even just 5% or 10% of that extra $300 million is also converted this year, you are getting relatively close to the lower of the guidance. I just kind of want to dig into what the major swing factor is to get up to the midpoint. Is it these programs that you are bidding on that you expect to come through in the second half that are going to have immediate impact, or is the delta primarily additional ATPs on contracts already won that you expect to flow through over the remainder of the year? Thank you.
+
+Pete McGrath: Yeah. So thank you, Griffin. I would say when I look at revenue conversion, you are right. We have a very strong visibility at the bottom end of the range. The opportunities to get to the middle of the range are a couple of things. One is timing of procurements and things as they come in. We see some acceleration of that gives us opportunities to move higher into the range. There are also those ATPs as we definitize them, and the timing of that definitization will pull revenue into this year. Versus, if they roll later, it would defer it to next year. So that is why we are keeping, I would say, the wider range because we see opportunities at the low end all the way through that high end.
+
+Griffin Boss: Got it. Thanks for the color, Pete. Just for my second or my follow-up, wanted to dive into CLPS, the task orders that you are bidding on. What is the timeline for bid submission of the remaining four, I believe you said, CLPS task orders for the remainder of the year? Do you expect those to be multi-lander awards, or are these four individual awards? Also related, did you say that one of those four is expected to be an initial CLPS 2.0?
+
+Steve Altemus: Yeah. Griffin, good morning. Yes. Well, there&#x27;s two awards, or I&#x27;m sorry, task orders issued with draft RFPs that are coming on top of each other here for this summer. Plus, those are landed missions. The other mission coming out this year, a little bit later this summer, maybe early fall, is the orbiter surveyor to map the Moon in replacement of the Lunar Reconnaissance Orbiter. Then there is this year, we expect the CLPS 2.0, which is estimated to be over $10 billion multi-award IDIQ. So that&#x27;ll be much like CLPS 1.0 That spans 10 years with probably an option for five more years. Plussed up about 4x from where CLPS 1 was, to really get to the heavier cargo landers, and that&#x27;ll be multi-award. Then we think as we cross the new year into January timeframe, there&#x27;s the final award for CLPS 1.0, which will be a procurement called CLPS CP-32. So those are the, what, five awards or task orders that we&#x27;re expecting and contracts we&#x27;re expecting for the balance of the year and crossing into the new year.
+
+Griffin Boss: Excellent. Thank you for that, Steve, and thanks, Pete. Appreciate you taking the questions.
+
+Operator: Your next question comes from Jonathan Siegmann from Stifel. Please go ahead.
+
+Jonathan Siegmann: Hey, good morning. Thanks for taking my questions. Congratulations on the backlog build in your hall. Fantastic momentum there. Can you talk a little bit about what it means to have simultaneous satellite construction? Just how similar are some of these satellites? I know you cannot share too many details on what you have won, but just what does that mean for margins building this many satellites all at once? Thank you.
+
+Steve Altemus: Good morning, Jonathan. The 300 series satellite is a full-on production. You hear us talking about SDA tracking layer, tranche 1, 2, and 3. Those satellites, full production line spinning off those 300 series satellites for proliferated low Earth orbit constellation. We have production line for the 1300 series geosynchronous satellites, communication satellites. You heard recently we have launched and checked out EchoStar satellite. We have launched and are checking out the Sirius XM satellites. You see them coming in lesser numbers, but full production. We have a series of that 80 satellites under contract. The 300 series has the bulk in production. We have a series of one-off satellites. Those are our spacecraft. Those are our CLPS mission landers, which we have mission 3, 4, 5, and 6 to build. We have then what we call the Nebula orbital transfer vehicle, which is a one-off to start with the possibility of moving that spacecraft into production later with further orders. We have our satellites, which we are building five of those Altus satellites. You see us production in the 10s, like 50- 70. You see those that are a handful, five or so to 10, and then you see the one-offs that are one to five satellites. That is what the production kind of layout is across the company.
+
+Pete McGrath: Just to add one more thing to that. Steve mentioned the 300 class satellite. That is the one where we are producing 70 currently. The bulk of the non-recurring was retired with the first 16 satellites that were delivered to SDA for tranche 1, and there is very high commonality across the BUS going forward. That is truly more of a production run of a common satellite. That is how we can put 70 through the factory at a given time.
+
+Jonathan Siegmann: When we think about the capacity for additional orders, can you layer on more in the near term, or do they get added to the back of the queue? Thank you.
+
+Steve Altemus: We have capacity and have been putting on additional capacity, not only here in Houston, where we are adding another 75,000 sq ft of production space and manufacturing space to actually build the additional landers and satellites for the data relay constellation. Also, we have not yet tapped out the full 300 series production line. We have additional room to expand that throughput in that production as further orders come in. So with over 1 million square feet of manufacturing production space and office space in the company, we have ample room to grow still.
+
+Jonathan Siegmann: Thank you.
+
+Operator: Your next question comes from Andres Sheppard from Cantor Fitzgerald. Please go ahead.
+
+Andres Sheppard: Hey, everyone. Good morning. Congratulations on the quarter, and thanks for taking our questions, and very exciting to see the growing backlog. Steve, I wanted to maybe touch on IM since I don&#x27;t think we&#x27;ve touched that on the Q&amp;A. Just curious, what are the milestones left between now and the launch window, and how confident are we in that Q1 2027 launch window? Thank you.
+
+Steve Altemus: We are scheduled in the launch window January through March for Mission 3 of next year on a SpaceX Falcon 9. We are in assembly, integration, and test. We are doing functional testing right now on the powered-up spacecraft. We have engine hot fire once it&#x27;s integrated into the vehicle to do, which is where we fire the LOX/Methane engine on the lander to verify that all systems are functioning through an engine ignition. That&#x27;s yet to come here in the coming month. We&#x27;re finalizing with Mission 2 and the laser sensor challenges that we had there. We&#x27;re finalizing the integrated suite of laser sensors, cameras, IMUs that get integrated on the vehicle for precision landing and hazard avoidance. Those are the technical tests that need to be done and proved correct and accurate before we are go for launch. We&#x27;ve had our initial flight readiness review back in July, and we&#x27;ll have a Delta flight readiness review to check out all the status of all the systems in October, which will give us our green light ready to fly in the first quarter of 2027. So that&#x27;s what&#x27;s ahead of us, and we&#x27;re really looking forward to that flight and a soft touchdown.
+
+Andres Sheppard: Excellent. Thank you, Steve. That&#x27;s well said. Maybe just as a quick follow-up, I wanted to touch on LTVs. How are you thinking about the opportunities here? I think it&#x27;s roughly about 10% or so of the total LTV contracts that have been awarded. Just how are you thinking about these? How are you positioned? Perhaps any catalysts here that we can look forward to. Thank you.
+
+Steve Altemus: Yeah. The LTV contract was a massive award to three vendors that could bid on that $4.5 billion worth of value over a period of about 10 years, I think, with a five-year option. The very small initial awards were issued back in May, if you recall. In talking to Moon Base initiative, folks at NASA, there is a lot more activity left to go on LTV as they build greater and greater capability, and we will wait to see when those task orders come out, and we will bid on those and move that forward. I think the long pole or what is driving the actually slow pace of the LTV is the fact that there are no heavy cargo landers available to fly the larger LTV, which was what our primary bid was. We are working heads down to build a heavier cargo variant of our Nova-C class lander that can accommodate LTV flights in the future. That is part of the roadmap that NASA Moon Base is looking for in phase II, and that is where we are positioning ourselves.
+
+Andres Sheppard: Excellent. Thank you very much, and congrats again on all the great progress. I will pass it on.
+
+Steve Altemus: Thanks, Andres.
+
+Operator: Your next question comes from Suji Desilva from Roth Capital. Please go ahead.
+
+Suji Desilva: Hi, Steve. Hi, Pete. Congratulations on the strong backlog growth here. Just curious, I do not know if you talked, Pete, about the pipeline, but I imagine with all the backlog conversion, unclear what could be happening with the pipeline, but I am sure there is a lot of opportunity ahead of you. Any quantification or understanding of the pipeline expansion here as well?
+
+Steve Altemus: Yeah, Suji, good morning. I did talk briefly about the CLPS opportunities with Griffin in the first question. We have four opportunities this year to bid on additional CLPS missions. Recently, there was a call, in addition in our communications and networking area, there was a call for commercialization of a portion of the Tracking and Data Relay Satellite service network, TDRS. We bid on the TDRS replacement that is in K-band . We will wait and see whether or not we will receive that award. That comes in three phases. Then there is some other strategic partnerships we are looking at in terms of orbital data centers that we bid, and we will wait to hear whether or not our experience in high-power satellites wins the day, and we win those development efforts on orbital data centers. So those are some of the major activities. I think there is one other in national security space that we are really keenly looking for, that is Andromeda. It is called the RG-XX. It is a GEO, highly maneuvered geosynchronous orbit satellite for national security space. So really exciting opportunities in front of us, all major programs, and that is yet to be seen in our backlog.
+
+Suji Desilva: No, sounds good, Steve. You guys are very busy, certainly. My other question is around the pipeline for the Altus satellites 2 to 5 in 2028, roughly. Do those satellites imply four separate missions, one per? Or is there the ability to take multiple in a mission? Any color there would be helpful.
+
+Steve Altemus: Yeah. So initially, Suji, what we had planned was a launch of Altus-1, and then our missions to fly additional satellites were opportunistic to align with the CLPS awards that we had received, and we would rideshare two additional satellites on every lander mission. What that did, in effect, was while it got the next two after Altus-1 up in orbit sooner, our fully operational capability was delayed out to 2029 or 2030. When we spoke to NASA, they were interested in putting on the fully operational capability. So we pulled the satellites off of our CLPS missions, are negotiating with NASA for a dedicated launch to fly all four simultaneously on an independent mission to take all four of the trans-lunar injection and then fly all four out and deposit them in lunar orbit, all at once to get a fully operational capability in 2028. That is the acceleration that we are talking about. So we are very excited about that and getting that network up and running in time for the Artemis missions.
+
+Suji Desilva: Great. Helpful color. Thanks, Steve.
+
+Operator: Your next question comes from Edison Yu from Deutsche Bank. Please go ahead.
+
+Edison Yu: Good morning. Thanks for taking our questions. One, to start off, housekeeping. The $600 million in GEO sats, for the three GEO sats, is that for the C-band? Is that related to the C-band reallocation or is that separate?
+
+Steve Altemus: I have that yet undisclosed, Edison, and in the future, we&#x27;ll come out and give you a little more color on that one.
+
+Edison Yu: Okay. Secondly, on the cash flow, I know you talked about some of the drivers for that. How are you thinking about it in the second half? Should we expect some of these headwinds to continue? Is the working capital getting better? I do not know if you can provide some rough numbers around how we should be modeling the burn.
+
+Pete McGrath: I will give you a little color around that. When I look at the current OpEx and cash burn, there are a couple of anomalies that are occurring. We have, as part of our transaction agreement with Lanteris, we have a slight uptick in RSUs or share-based comp that will exist through this year, through the end of this year, as part of our retention agreement on certain employees as part of the transaction. Those will tick down next year, but we are seeing that increase this year, which is causing some of that OpEx growth. We do see, I would say, something more of a steady state through the end of the year if you take all the adjustments out. The other benefit we are seeing, too, is our new CLPS contracts now have milestones lined up with the SpaceX payments. The one you saw in the second quarter, which was specific IM-4, did not. We will see cash more match those significant events now on the SpaceX payments for CS-8 and CT-4. I think those will balance out the cash as well. You take the anomalies out, I think you are pretty much at a steady state. That is probably a good way to look at it.
+
+Edison Yu: Great. Thank you.
+
+Operator: Your next question comes from Greg Pendy from Clear Street. Please go ahead.
+
+Greg Pendy: Hi, thanks for taking my question. Just on the NSNS contract, can you give us what the most likely cadence right now is to get to five satellites? Also, what does the demand right now look like in the environment in terms of the pay-by-the-minute service? Thanks.
+
+Steve Altemus: Yeah. As you heard in this introduction, we&#x27;re going to fly the Altus-1 first communication and data relay satellite on Mission 3 in the first quarter of 2027. We&#x27;ll then follow it up with four additional satellites. Our complete constellation includes five satellites around the Moon that do communications in K, X, and S-band. Those will all be deployed and operational in 2028, is the plan. We&#x27;ll have a pay-by-the-minute structure with a minimum set of minutes for data relay, but then there&#x27;s an additional position, navigation, and timing service revenue as we add the PNT, the navigation and timing, which will be a kind of a broadcast always-on service that&#x27;ll be supported by the government to keep that signal processing for any missions that go around the Moon. That&#x27;s kind of the two-phase structure for the business in terms of payments and revenue, and the timing being the 2028 activation of the full operational capability.
+
+Greg Pendy: Okay. I guess what I&#x27;m saying is that&#x27;s ahead of the prior thought process, which I think was just one and then a mission with two in 2028. Is that a reflection that there&#x27;s significant demand in the market, I guess, for the services?
+
+Steve Altemus: Yeah. What is really important as part of the NASA ignition event was to align all of the systems that, pardon me, all the systems that have to support Artemis IV, which is humans on the Moon in 2028. Our fully operational capability was opportunistic, flying two birds on the next two subsequent missions after Mission 3, the CLPS missions, which extended us out into July of 2029. We needed to pull those back in, and it really was not a constraint for how we build the satellites. That was not a challenge. It was when we could get launch capacity to put those in orbit. By renegotiating with NASA the launch strategy for those satellites, we are able to pull full operational capability back to the left into 2028 to support the Artemis program.
+
+Pete McGrath: Yeah, and just to know, we are seeing some benefits in that too, because now we are buying four ship sets, and we have got good commonality in purchasing as well as assembly and integration. It actually is becoming more beneficial from a business perspective to accelerate as well.
+
+Greg Pendy: Got it. That is very, very helpful. Thanks a lot.
+
+Operator: Your next question comes from Michael Leshock from KeyBanc Capital Markets. Please go ahead.
+
+Michael Leshock: Hey, good morning. Just wanted to ask on lunar landers and given NASA&#x27;s accelerated demand for landers, how quickly can you produce a Nova-C with your current footprint? Do you see any need to expand capacity further on the lander side to support NASA&#x27;s initiatives? Also, how does that compare for the Nova-D production expectations? Thank you.
+
+Steve Altemus: Yeah. We recently bid a mission called CS-8, which was exactly what you&#x27;re pulling on, is how do you get to production lander. That&#x27;s the whole idea here is no longer building bespoke landers for each individual mission, but how do you get the production rate up? We bid a 26-month development and build time for CS-8, and that&#x27;ll fly in 2028. That&#x27;s for the Nova-C. We do have a Nova-D class, roughly 500 kg of payload to the surface, under contract in CT-4. We&#x27;re looking at building two in a row or two in parallel, is a better way to put it, in our facilities here, anticipating an award for a second Nova-D in the same time frame, which is the 2029 time frame. We have about a year ago or so, began a facility expansion in anticipation of growth of the Nova-D, and so those facilities are coming online now. We finished half of the expansion here and we&#x27;re completing the machine shop and manufacturing area right now. That&#x27;ll accommodate this increase in cadence and throughput through the factory to support the heavier cargo missions.
+
+Michael Leshock: Okay, great. Just following up on NSNS, as you look ahead to fully operational revenue in 2028, given the demand you talked about and timelines, what do you see as kind of the ballpark opportunity size for that program on an annual basis as it matures?
+
+Steve Altemus: Well, we initially bid about 500,000 minutes a year for that operational capability. We will have to wait and see what the ultimate demand is. I think that demand for that network will span across civil space, commercial, and national security space with all the activity that is projected to be in and around the Moon. So what I quote in terms of 500,000 minutes was an initial bid into a government requirement on the civil side. I cannot quantify the top end of that, but I can quantify roughly the bottom end at about a 500,000 minutes of time. That does not include, like I mentioned, the PNT broadcast signal, which is an additional over and above the pay-by-the-minute model that we are anticipating.
+
+Michael Leshock: Okay, great. Thank you.
+
+Operator: Our next question comes from Alex Preston from Bank of America. Please go ahead.
+
+Alex Preston: Hey, good morning, guys. Thanks for taking the question. Just curious, going back to the National Security Golden Dome side of things, right? The additional AMDT3 award supporting L3Harris. It is clear that you guys are gaining traction on the BUS side of things. I am curious, as these programs begin to continue to scale, is there appetite to get involved more on the payloads and really come to market as an end-to-end supplier? I guess maybe more broadly, what does the roadmap for that national security business look like given the recent wins?
+
+Steve Altemus: Yeah, very good. I think you will see us emerge as a prime contractor here. We do work with L3Harris as a sub to provide the BUS, which we are going to continue to do. But as we move into other opportunities, you will see us bidding as a prime on a lunar surveyor, supplying all the imagers for, and the BUS for mapping the Moon, and then integrating those data products, downlinking them through our networks, bringing them back to our data repository, and doing the analytics on those data products, and providing derived products and digital terrain maps of the Moon. As I think about this, the prime aspect of it is not just providing a BUS with the sensors, but integrating that BUS and the sensor into our platform of communications and analytics to provide the data products and information that the government is going to want. That is where you will see us emerge as I talk about this, selling the infrastructure as a service. Then other places where we are working now to incubate the Nebula Orbital Transfer Vehicle, we will take that and provide more of an integrated solution in the future, I anticipate, in terms of providing additional transfer vehicles with payloads. Also, as you think about the satellite constellation around the Moon, we provide the satellites. We already provide the communications package in X, S, and K-band, and there is additional payload space on those birds, which we will integrate additional payloads to create a more fulsome offering in the data constellation. We are moving towards being that prime and integrating the sensors with our BUSes as we move forward. But right now in the Golden Dome area, we are a subcontractor supporting the L3Harris on the BUSes.
+
+Pete McGrath: Yeah, just to comment. As you see us rolling out those ATPs that we are talking about and as they transition to contracts, there are some in that mix that we are a prime contractor on that you will see as we roll those out.
+
+Alex Preston: All right. Thanks for the color. Really appreciate it.
+
+Operator: Your next question comes from Austin Moeller from Canaccord. Please go ahead.
+
+Austin Moeller: Hi, good morning. I was just wondering if you see an opportunity, given the recent additions to the ground stations and the ground network to support Department of the Air Force, U.S. Space Force programs in providing data uplink or downlink and TT&amp;C as the growing Space Force fleet continues to expand.
+
+Steve Altemus: Morning, Austin. Yes, in fact, that&#x27;s the case, and we&#x27;ve been having some discussions about that, not only here in the U.S., but in the U.K. We can bring down the full raw data stream, then patch that data stream to wherever that needs to go, to give it to any customers that are interested in looking at that data stream. So the network is available for users in the cislunar space arena and for space domain awareness. We&#x27;re talking about that presently and actively with those customers.
+
+Austin Moeller: Great. Can you comment on where we&#x27;re at on Nova-D planning, construction, R&amp;D process? What the capital might be required to support this, and how much might be customer-funded R&amp;D and CapEx?
+
+Steve Altemus: Yeah. For Nova-D, that is our class of lander that is 500 kg to the surface of the Moon, of payload. That is currently essentially fully funded to take that development to flight and land on the Moon. The two areas that may take investment in CapEx and technology IRAD would be when you are talking about moving to a three-engine configuration with a fully gimbaled package of three main engines. That gets you to at least 1 metric ton delivery to the surface. Then NASA is calling for landers that can carry 2- 5 metric tons to the surface. That would require an upgrade to the engine itself and maybe even an e-pump or electric pump that goes with that engine package. Those are areas we are looking at now to provide a road map of where we are going to make technology investments in the future heavy cargo class. However, the 500-kg Nova-D is funded under contracts today, and there are opportunities, like I mentioned, to rebid that class of lander for yet a subsequent mission. So hopefully we could build two in parallel. So that is kind of what we are doing and coming up with that road map of where those technologies need to be matured to get to the heavier and heavier cargo, which will be an essential point or piece of CLPS 2.0.
+
+Austin Moeller: Awesome. Thanks for all the details.
+
+Operator: Your next question comes from Jeff Van Rhee from Craig-Hallum Capital Group. Please go ahead.
+
+Speaker 14: Hey, guys. This is Vijay on for Jeff. First on IM-4, is there anything you can provide us in terms of timeline? I think originally that was planned for 2027, if I remember correctly, but obviously with how IM-3 has moved around. Just wondering if you have any update there.
+
+Steve Altemus: Yeah. IM-4 is still on the books for late 2027 and still on track. You heard us talk about EAC as we shift resources over from IM-3, which is nearing completion to IM-4. A slight upper there. Everything seems to be on track so far for IM-4.
+
+Speaker 14: Great. Glad to hear that. As far as free cash flow, I think you guys mentioned that you expected to improve throughout the second half. Do you guys have a target timeframe for when you want to hit free cash flow breakeven, or is it just sequential improvements each quarter?
+
+Pete McGrath: We haven&#x27;t guided yet on free cash flow, so we&#x27;re not providing a formal date, although I will say that quarter over quarter, we&#x27;ve been improving gross profit. With the exception of the EAC this quarter, I think we&#x27;re seeing good EBITDA growth as well. I think our near-term focus is EBITDA positive, then I think the next step is definitely moving into free cash flow positive.
+
+Speaker 14: Got it. Thanks for taking the questions.
+
+Steve Altemus: Thank you.
+
+Operator: There are no further questions at this time. I would now like to turn the call back over to Steve Altemus for the closing remarks. Please go ahead.
+
+Steve Altemus: Well, thank you everybody for attending today, and for your questions. You can see Intuitive Machines continues to diversify. We saw record orders across all of our customer channels, and we look forward to executing while also expanding backlog even further throughout the rest of the year. Thank you very much.
+
+Operator: Ladies and gentlemen, thank you all for joining, and that concludes today&#x27;s conference call. All participants may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 인튜이티브 머신스 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2023','FY2024','FY2025','12개월 이동'];
+const QS=['25.2Q','25.3Q','25.4Q','26.1Q','26.2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[79.6,228.0,210.1,490.1]},
+    {name:'영업이익',color:PAL[1],data:[-60.2,-52.4,-87.2,-104.3]},
+    {name:'순이익',color:PAL[4],data:[111.0,-284.3,-83.9,-131.2]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[-30.7,1.2,4.3,16.3]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[-30.7,1.2,4.3,16.3]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[-75.6,-23.0,-41.5,-21.3]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[50.3,52.4,44.8,186.7,206.2]},
+    {name:'영업이익',color:PAL[1],data:[-28.6,-15.4,-33.1,-19.2,-37.3]},
+    {name:'순이익',color:PAL[4],data:[-25.3,-7.0,-40.0,-37.6,-46.6]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[-23.5,10.8,19.0,16.1,17.4]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[-23.5,10.8,19.0,16.1,17.4]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[-56.9,-29.4,-73.9,-10.3,-18.1]}
+  ]});
+
+createToggleBarChart($('ch-seg'),{labels:['상업 우주','민간 우주','국가 안보 우주'],
+  legendId:'lg-seg',h:290,unit:'%',
+  series:[
+    {name:'2분기 말 잔고 비중',color:PAL[0],unit:'%',data:[49,37,14]},
+    {name:'2분기 이후 수주 비중',color:PAL[1],unit:'%',data:[50,20,30]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['26.1Q','26.2Q','연간 하단','연간 상단'],
+  legendId:'lg-guide',h:290,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[186.7,206.2,900,1000]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='LUNR_FY26Q2_20260813_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

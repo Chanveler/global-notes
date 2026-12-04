@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  플로우서브 (FLS) 2026년 2분기 실적 리뷰 — 2026-07-30 컨퍼런스콜
+  · 스켈레톤_V0.html 복제본 · 빌더 빌드/build_fls.py
+  · 12월 결산. FY26Q2 = 2026년 4~6월, 분기종료 2026-06-30
+  · 수주 $13.5억 (+26%) · book-to-bill 1.15배 · 수주잔고 전년 +9% (트릴리움 제외)
+  · 매출은 보고 −2% · 유기적 −3% — 수주와 매출의 방향이 반대인 분기
+  · 애프터마켓 수주 사상 최대 약 $7.0억 (+12%) · 9분기 연속 $6억 초과
+  · 원자력 수주 분기 $1.1억 초과 · 상반기 누적 +34%
+  · 중동 비중 12~13% · 반복 매출 −20% · 연초 이후 매출 −$6,000만
+  · 조정(non-GAAP) 값과 stockanalysis 집계(GAAP) 값이 다름 — 둘 다 적었음
+  · 「데이터센터」는 이 통화에 한 번도 나오지 않았음
+════════════════════ -->
+<title>플로우서브 (FLS) 2026년 2분기 실적 리뷰 — 2026-07-30</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">플로우서브</span>
+  <span class="tb-code">FLS · 뉴욕증권거래소</span>
+  <span class="tb-price">수주 $13.5억</span>
+  <span class="tb-chg">수주 +26% · 매출 −2%</span>
+  <span class="tb-badge">애프터마켓 수주 사상 최대 $7.0억</span>
+  <span class="tb-date">콜 <b>2026-07-30</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>플로우서브 (FLS) 2026년 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+산업용 펌프·밸브·실(seal) — <b>수주와 수주잔고</b> 가 플랜트 기자재 발주 흐름을
+한두 해 앞서 알려 주는 회사 |
+실적 이벤트 리포트 | 콜 <b>2026-07-30</b> · 분기종료 <b>2026-06-30</b> |
+회계 <b>US GAAP</b> · 통화 <b>USD</b> · <b>12월 결산</b> |
+데이터: 컨퍼런스콜 전문 · stockanalysis 재무 집계
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">수주 +26% · book-to-bill 1.15배</span>
+    <span class="badge b-green">애프터마켓 수주 사상 최대</span>
+    <span class="badge b-amber">매출 전망 하향 · 이익 전망 상향</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적 (FY26Q2 · 분기종료 2026-06-30 · 12월 결산)</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>수주 $13.50억</b> (<span class="up">+26%</span> 전년 대비) — <b>book-to-bill 1.15배</b>.
+            애프터마켓 <b>약 $7.0억</b>(<span class="up">+12%</span>, 사상 최대·9분기 연속 $6억 초과),
+            신규 장비 <b>약 $6.5억</b>(<span class="up">+44%</span>)</li>
+        <li><b>매출 $11.69억</b> (<span class="dn">−1.6%</span> 전년 대비, 집계 기준) —
+            회사 보고 <b>−2%</b>, 유기적 <b>−3%</b>. 컨센서스는 확보하지 못했음</li>
+        <li><b>조정 영업이익률 15.3%</b> (<span class="up">+70bp</span>),
+            <b>조정 매출총이익률 35.9%</b> (<span class="up">+100bp</span>) —
+            전년 대비 확대가 <b>14개 분기 연속</b> 임</li>
+        <li><b>조정 주당순이익 $0.95</b> (<span class="up">+4%</span>) —
+            같은 분기 집계 기준 값은 <b>$0.77</b> 임</li>
+        <li><b>수주잔고</b> 직전 분기 대비 <b>+6%</b>, 전년 대비 <b>+9%</b>
+            (<b>트릴리움 인수분 제외</b>) — 하반기와 2027년 매출의 바탕임</li>
+        <li><b>가이던스: 매출 하향 · 이익 상향</b> — 유기적 매출을 <b>약 −1%</b> 로 낮추고
+            조정 주당순이익 범위의 아래쪽을 올려 <b>$4.05~4.20</b> 으로 제시했음</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>수주와 매출이 반대 방향임</b> — 수주가 <b>+26%</b> 인데 매출은 <b>−2%</b> 임.
+            중동이 원인이며 회사가 지역 비중을 <b>12~13%</b>, 반복 매출을 <b>−20%</b>,
+            연초 이후 매출 감소를 <b>약 $6,000만</b>(유기적 매출에 <b>−3%포인트</b>)이라고 밝혔음.
+            <b>취소는 없고 인도 시점만 밀린 것</b> 이라고 못 박았음</li>
+        <li><b>하반기에 유기적 매출을 +5% 로 돌려세워야 함</b> — 상반기가 <b>−7%</b> 였음.
+            회사는 걷히는 역풍 <b>80/20 200bp · 북미 MRO 200bp</b> 와
+            남는 <b>약 400bp</b> 가 <b>이미 수주잔고 안에 있다</b> 고 설명했음.
+            <b>4분기에 몰린 구조</b> 라 실행 위험이 4분기에 집중됨</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">수주</div><div class="kpi-val">$13.50억</div><div class="kpi-sub"><span class="up">전년 대비 +26%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">book-to-bill</div><div class="kpi-val">1.15배</div><div class="kpi-sub">수주잔고 <span class="up">+9%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">애프터마켓 수주</div><div class="kpi-val">$7.0억</div><div class="kpi-sub"><span class="up">+12% · 사상 최대</span></div></div>
+    <div class="kpi"><div class="kpi-lab">매출</div><div class="kpi-val">$11.69억</div><div class="kpi-sub"><span class="dn">보고 −2% · 유기적 −3%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">조정 영업이익률</div><div class="kpi-val">15.3%</div><div class="kpi-sub"><span class="up">+70bp</span></div></div>
+    <div class="kpi"><div class="kpi-lab">원자력 수주</div><div class="kpi-val">$1.1억+</div><div class="kpi-sub"><span class="up">상반기 +34%</span></div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — 이 분기의 실체는 매출이 아니라 <b>수주</b> 임.
+    중동이 매출을 눌렀으나 수주잔고가 <b>전년 대비 9%</b> 늘어 매출이 하반기와 2027년으로 옮겨 실렸음.
+    잔고의 «질»을 정하는 축은 <b>원자력과 애프터마켓</b> 임.</div>
+  <p class="note">⚠ <b>회사가 말하는 숫자와 집계 숫자가 다름</b> — 회사는 조정(non-GAAP) 기준으로
+    영업이익률 <b>15.3%</b>, 매출총이익률 <b>35.9%</b>, 주당순이익 <b>$0.95</b> 를 밝혔고,
+    stockanalysis 집계(GAAP)로는 각각 <b>13.9% · 35.7% · $0.77</b> 임.
+    본문 판정은 <b>회사 값</b> 을 쓰고 ②③ 시계열은 <b>집계 값</b> 을 그대로 두었음.
+    회사가 조정 항목의 내역을 콜에서 밝히지 않아 차이의 구성은 <b>「확인 불가」</b> 임.
+    <b>컨센서스 수치는 확보하지 못했음</b> — 상회·하회 판정을 하지 않았음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~2025)</h2>
+<p class="sub">US GAAP · <b>12월 결산</b>. FY2026 은 아직 진행 중이라 표에 넣지 않았음.
+  회사가 콜에서 밝힌 <b>조정 영업이익률 2023년 9.5% → 2026년 약 16% → 2030년 목표 20%</b> 의
+  앞부분이 아래 시계열임.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">4,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">6,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="88.17599999999999" y="135.47466666666668" width="34.016" height="160.52533333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="130.47466666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,541</text><rect x="126.19199999999998" y="283.08" width="34.016" height="12.920000000000016" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="278.08" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">285</text><rect x="164.20799999999997" y="290.288" width="34.016" height="5.711999999999989" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="285.288" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">126</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="246.57600000000002" y="132.12" width="34.016" height="163.88" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="127.12" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,615</text><rect x="284.59200000000004" y="285.936" width="34.016" height="10.064000000000021" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="280.936" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">222</text><rect x="322.608" y="287.432" width="34.016" height="8.567999999999984" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="282.432" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">189</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="404.976" y="100.11466666666666" width="34.016" height="195.88533333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="95.11466666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,321</text><rect x="442.992" y="277.912" width="34.016" height="18.088000000000022" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="272.912" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">399</text><rect x="481.008" y="287.5226666666667" width="34.016" height="8.47733333333332" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="282.5226666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">187</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="563.3760000000001" y="89.37066666666666" width="34.016" height="206.62933333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="84.37066666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,558</text><rect x="601.392" y="272.69866666666667" width="34.016" height="23.301333333333332" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="267.69866666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">514</text><rect x="639.4080000000001" y="283.17066666666665" width="34.016" height="12.829333333333352" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="278.17066666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">283</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="721.7760000000001" y="81.61866666666666" width="34.016" height="214.38133333333334" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="76.61866666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,729</text><rect x="759.792" y="267.168" width="34.016" height="28.831999999999994" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="262.168" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">636</text><rect x="797.8080000000001" y="280.31466666666665" width="34.016" height="15.685333333333347" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="275.31466666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">346</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="143.2,91.32 301.6,106.95999999999998 460,92 618.4000000000001,77.03999999999999 776.8000000000001,60.72" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="91.32" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="106.95999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="92" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="77.03999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="60.72" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><polyline points="66,81.41999999999999 262,94.75999999999999 458,82 654,69.23999999999998 850,55.31999999999999" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="81.41999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="94.75999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="82" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="69.23999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="55.31999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,209.02 262,220.62 458,202.64 654,190.45999999999998 850,177.7" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="209.02" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="220.62" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="202.64" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="190.45999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="177.7" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,235.12 262,225.84 458,231.06 654,220.04 850,213.66" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="235.12" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="225.84" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="231.06" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="220.04" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="213.66" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>3,541</td><td>3,615</td><td>4,321</td><td>4,558</td><td><b>4,729</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>285</td><td>222</td><td>399</td><td>514</td><td><b>636</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>126</td><td>189</td><td>187</td><td>283</td><td><b>346</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>30.1</td><td>27.8</td><td>30.0</td><td>32.2</td><td><b>34.6</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>8.1</td><td>6.1</td><td>9.2</td><td>11.3</td><td><b>13.5</b></td></tr>
+<tr><td>순이익률 (%)</td><td>3.6</td><td>5.2</td><td>4.3</td><td>6.2</td><td><b>7.3</b></td></tr>
+<tr><td>주당순이익 ($)</td><td>0.96</td><td>1.44</td><td>1.42</td><td>2.14</td><td><b>2.64</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>195</td><td>−116</td><td>258</td><td>344</td><td><b>435</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출은 3년 만에 $36억 → 47억으로 늘었는데
+  영업이익은 $2.2억 → 6.4억으로 세 배 가까이 늘었음</b>.
+  마진 확대가 매출 증가보다 훨씬 빠른 구간임.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.
+  ⚠ 회사가 콜에서 말한 <b>「2023년 9.5%」</b> 는 <b>조정(non-GAAP) 영업이익률</b> 이고
+  위 표의 FY2023 <b>9.2%</b> 는 집계 GAAP 값임 — 산정 범위가 다름.
+  ⚠ <b>FY2022 잉여현금흐름 −$1.16억</b> 의 사유를 회사가 이번 콜에서 다루지 않아 <b>「확인 불가」</b> 임.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (최근 6개 분기)</h2>
+<p class="sub">2025년 1분기부터 2026년 2분기까지. <b>12월 결산이므로 2026년 2분기 = 4~6월</b> 임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-1,000</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 1Q</text><rect x="84.48" y="101.52000000000001" width="27.679999999999996" height="103.81333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="96.52000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,145</text><rect x="116.16" y="193.09333333333333" width="27.679999999999996" height="12.240000000000009" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="188.09333333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">135</text><rect x="147.84" y="198.62400000000002" width="27.679999999999996" height="6.709333333333319" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="193.62400000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">74</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 2Q</text><rect x="216.48000000000002" y="97.62133333333335" width="27.679999999999996" height="107.71199999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="92.62133333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,188</text><rect x="248.16000000000003" y="191.00799999999998" width="27.679999999999996" height="14.325333333333361" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="186.00799999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">158</text><rect x="279.84000000000003" y="197.89866666666666" width="27.679999999999996" height="7.434666666666686" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="192.89866666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">82</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 3Q</text><rect x="348.48" y="98.89066666666668" width="27.679999999999996" height="106.44266666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="93.89066666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,174</text><rect x="380.16" y="190.82666666666665" width="27.679999999999996" height="14.506666666666689" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="185.82666666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">160</text><rect x="411.84000000000003" y="185.38666666666666" width="27.679999999999996" height="19.946666666666687" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="180.38666666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">220</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 4Q</text><rect x="480.48" y="94.53866666666667" width="27.679999999999996" height="110.79466666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="89.53866666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,222</text><rect x="512.1600000000001" y="189.46666666666667" width="27.679999999999996" height="15.866666666666674" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="184.46666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">175</text><rect x="543.84" y="205.33333333333334" width="27.679999999999996" height="2.629333333333335" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="220.96266666666668" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-29</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 1Q</text><rect x="612.48" y="108.50133333333332" width="27.679999999999996" height="96.83200000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="103.50133333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,068</text><rect x="644.16" y="192.27733333333333" width="27.679999999999996" height="13.056000000000012" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="187.27733333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">144</text><rect x="675.84" y="197.89866666666666" width="27.679999999999996" height="7.434666666666686" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="192.89866666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">82</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 2Q</text><rect x="744.48" y="99.344" width="27.679999999999996" height="105.98933333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="94.344" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,169</text><rect x="776.16" y="190.55466666666666" width="27.679999999999996" height="14.77866666666668" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="185.55466666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">163</text><rect x="807.84" y="196.35733333333332" width="27.679999999999996" height="8.976000000000028" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="191.35733333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">99</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">10%</text><text x="864" y="164" font-size="11" fill="#fbbf24">20%</text><text x="864" y="96" font-size="11" fill="#fbbf24">30%</text><text x="864" y="28" font-size="11" fill="#fbbf24">40%</text><polyline points="130,70.91999999999999 262,60.03999999999999 394,60.72 526,51.879999999999995 658,43.72 790,53.23999999999998" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="70.91999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="60.03999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="60.72" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="51.879999999999995" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="43.72" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="53.23999999999998" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-10</text><line x1="66" x2="850" y1="209.6" y2="209.6" stroke="#252d3a"></line><text x="58" y="213.6" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="163.2" y2="163.2" stroke="#252d3a"></line><text x="58" y="167.2" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="116.80000000000001" y2="116.80000000000001" stroke="#252d3a"></line><text x="58" y="120.80000000000001" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="70.39999999999998" y2="70.39999999999998" stroke="#252d3a"></line><text x="58" y="74.39999999999998" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 1Q</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 2Q</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 3Q</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 4Q</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 2Q</text><polyline points="66,56.01599999999999 222.8,48.591999999999985 379.6,49.05599999999998 536.4000000000001,43.02400000000003 693.2,37.45599999999999 850,43.952" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="56.01599999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="48.591999999999985" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="49.05599999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="43.02400000000003" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="37.45599999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="43.952" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,154.848 222.8,147.88799999999998 379.6,146.49599999999998 536.4000000000001,142.784 693.2,147.424 850,145.10399999999998" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="154.848" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="147.88799999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="146.49599999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="142.784" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="147.424" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="145.10399999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,179.44 222.8,177.584 379.6,122.83200000000002 536.4000000000001,220.736 693.2,174.336 850,170.16" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="179.44" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="177.584" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="122.83200000000002" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="220.736" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="174.336" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="170.16" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25년 1Q</th><th>25년 2Q</th><th>25년 3Q</th><th>25년 4Q</th><th>26년 1Q</th><th>26년 2Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>1,145</td><td>1,188</td><td>1,174</td><td>1,222</td><td>1,068</td><td><b>1,169</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>135</td><td>158</td><td>160</td><td>175</td><td>144</td><td><b>163</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>74</td><td>82</td><td>220</td><td>−29</td><td>82</td><td><b>99</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>33.1</td><td>34.7</td><td>34.6</td><td>35.9</td><td>37.1</td><td><b>35.7</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>11.8</td><td>13.3</td><td>13.6</td><td>14.4</td><td>13.4</td><td><b>13.9</b></td></tr>
+<tr><td>주당순이익 ($)</td><td>0.56</td><td>0.62</td><td>1.67</td><td>−0.23</td><td>0.64</td><td><b>0.77</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출은 여섯 분기 가운데 아래에서 두 번째인데
+  영업이익률은 위에서 세 번째임</b>. 물량이 줄어도 마진이 지켜졌다는 뜻이며,
+  회사가 <b>「매출이 줄어든 상황에서도 증분 이익이 플러스」</b> 라고 밝힌 대목과 맞아떨어짐.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계. ⚠ 2026년 2분기 집계 영업이익률 <b>13.9%</b> 는
+  <b>회사 발표 조정 15.3%</b> 와 다름 — 산정 범위 차이임. 판정은 회사 값을 썼음.
+  ⚠ <b>2025년 3분기 순이익 $2.20억</b>(주당 1.67달러)과 <b>4분기 −$0.29억</b>(주당 −0.23달러)의
+  급등락은 이번 콜의 대상이 아니라 사유를 밝히지 않았음 — <b>「확인 불가」</b> 로 둠.</p>
+</div>
+</section>
+<section id="s-mix">
+<div class="card">
+<h2>🧩 수주 믹스 &amp; 전방 시장</h2>
+<p class="sub">이 회사를 읽는 축은 매출이 아니라 <b>수주</b> 임.
+  <b>전방 시장 네 곳이 모두 플러스</b> 였고 발전과 에너지가 가장 크게 움직였음.</p>
+<div class="chart" id="ch-end" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">에너지</text><rect x="119" y="70.39999999999998" width="42" height="185.60000000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="65.39999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">48</text><rect x="165" y="190.26666666666665" width="42" height="65.73333333333335" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="185.26666666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">17</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">발전</text><rect x="317" y="105.19999999999999" width="42" height="150.8" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="100.19999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">39</text><rect x="363" y="228.93333333333334" width="42" height="27.066666666666663" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="223.93333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7.0</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">일반 산업</text><rect x="515" y="213.46666666666667" width="42" height="42.53333333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="208.46666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">11</text><rect x="561" y="244.4" width="42" height="11.599999999999994" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="239.4" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3.0</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">화학</text><rect x="713" y="228.93333333333334" width="42" height="27.066666666666663" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="223.93333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7.0</text><rect x="759" y="236.66666666666666" width="42" height="19.333333333333343" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="231.66666666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5.0</text></svg></div><div class="legend" id="lg-end" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>2분기 수주 증감</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>연초 이후 수주 증감</label></div>
+<p class="cap">전방 시장별 수주 증감(전년 대비 %). 짙은 색 = 2분기, 옅은 색 = 연초 이후 누적.</p>
+
+<h3>전방 시장별 수주</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>전방 시장</th><th>2분기</th><th>연초 이후</th><th class="rel">회사 발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>에너지</td><td class="up"><b>+48%</b></td><td class="up">+17%</td>
+  <td class="rel">대형 엔지니어드 프로젝트 수주가 이끌었음 —
+    <b>중동 LNG 한 건 + 캐나다 LNG 한 건</b>. 세계 여러 대형 공정 설비에서
+    <b>가동률과 정비 활동이 더 강해진 것</b> 도 봤다고 밝혔음</td></tr>
+<tr class="hl"><td>발전</td><td class="up"><b>+39%</b></td><td class="up">+7%</td>
+  <td class="rel"><b>원자력과 전통 발전 양쪽</b> 이 이끌었음.
+    원자력 수주만 <b>$1.1억 초과</b> — <b>아시아 신규 대형 원자로</b> 수주와
+    <b>북미 수명 연장</b> 여러 건이 들어 있음</td></tr>
+<tr><td>일반 산업</td><td class="up">+11%</td><td class="up">+3%</td>
+  <td class="rel"><b>제약·물</b> 이 힘을 냈음. 앞으로 <b>식품·음료, 제약, 광업, 농업</b>
+    에서 성장이 더 나올 것으로 본다고 밝혔음</td></tr>
+<tr><td>화학</td><td class="up">+7%</td><td class="up">+5%</td>
+  <td class="rel"><b>중동 대형 화학 프로젝트 한 건</b> 이 들어 있음.
+    그 건을 빼면 <b>「대체로 보합」</b> 이며 네 전방 시장 가운데 <b>유일하게 평평한 곳</b> 임</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>부문별 수주와 매출</h3>
+<div class="chart" id="ch-seg" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="198" y2="198" stroke="#252d3a" stroke-width="1"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">300</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">600</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">900</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">1,200</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FPD (펌프)</text><rect x="218" y="74.65333333333334" width="42" height="181.34666666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="239" y="69.65333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">938</text><rect x="264" y="98.62666666666667" width="42" height="157.37333333333333" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="285" y="93.62666666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">814</text><text x="658" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FCD (밸브)</text><rect x="614" y="175.38" width="42" height="80.62" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="635" y="170.38" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">417</text><rect x="660" y="186.98000000000002" width="42" height="69.01999999999998" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="681" y="181.98000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">357</text></svg></div><div class="legend" id="lg-seg" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>수주</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>매출</label></div>
+<p class="cap">2026년 2분기 부문별 수주·매출($백만). 두 부문 모두 수주가 매출을 넘겼음.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>수주</th><th>매출</th><th class="rel">조정 마진 · 회사 설명</th></tr></thead>
+<tbody>
+<tr class="hl"><td>FPD (펌프)</td><td class="up"><b>$938M · +30%</b></td><td class="dn">$814M · −1%</td>
+  <td class="rel">조정 매출총이익률 <b>37.8%</b>(<span class="up">+100bp</span>) ·
+    조정 영업이익률 <b>21.3%</b>(<span class="up">+100bp</span>) · 조정 영업이익 <b>$173M</b>(+4%).
+    <b>제품 구성 · 80/20 · 프로젝트 실행</b> 이 이끌었고 <b>특이 항목은 없었다</b> 고 밝혔음</td></tr>
+<tr class="hl"><td>FCD (밸브)</td><td class="up"><b>$417M · +18%</b></td><td class="dn">$357M · −4%</td>
+  <td class="rel">조정 매출총이익률 <b>31.1%</b>(<span class="up">+30bp</span>) ·
+    조정 영업이익률 <b>12.6%</b>(<span class="up">+40bp</span>) · 조정 영업이익 <b>$45M</b>.
+    ⚠ 중동 역풍이 이쪽에 몰림 — <b>「중동이 없었다면 100bp 넘는 개선을 봤을 것」</b>
+    이라고 밝혔음. <b>원자력·에너지 프로젝트 수주</b> 가 특히 강했음</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>중동 충격이 FCD 에 몰림</b> —
+  받아서 바로 실어 보내는 밸브 영업이 멈춘 반면, FPD 는 <b>큰 프로젝트 수주잔고가 계속 매출로 바뀌어</b>
+  매출 감소가 1%에 그쳤음.</div>
+
+<h3>중동 상황의 네 갈래</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>갈래</th><th>현재</th><th class="rel">회사 발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>반복 매출</td><td class="dn"><b>−20%</b></td>
+  <td class="rel">현장 접근과 작업 수행이 막혔고 <b>「고객이 다른 일과 다른 우선순위에 정신이 팔려 있는 탓」</b>
+    도 있다고 밝혔음. 하반기도 <b>같은 수준</b> 으로 놓았음</td></tr>
+<tr><td>대형 프로젝트</td><td class="up">2건 수주</td>
+  <td class="rel">2분기에 두 건이 결실을 봤고 <b>매출은 2027년 쪽</b> 임.
+    잠재 목록은 여전히 건강하나 <b>더 큰 건 일부는 2027년으로 밀릴 가능성이 큼</b></td></tr>
+<tr class="hl"><td>복구</td><td>약 <b>$5,000만</b></td>
+  <td class="rel">피해 현장은 <b>온전히 파악</b> 했고 수리·교체 대상을 알아 가는 중임.
+    <b>「이번 주 상황에 따라 그 숫자는 올라갈 수도 있다」</b>.
+    2026년 하반기부터 2027년에 걸쳐 수주로 잡힘</td></tr>
+<tr><td>이중화</td><td><b>미제공</b></td>
+  <td class="rel">배관 이중화·저장 설비·용량 증설임. <b>「아주 큰 상」</b> 이라면서도
+    <b>「그런 종류의 일에 대해서는 아직 숫자를 드릴 준비가 되지 않았습니다」</b> 라고 밝혔음.
+    2027~2030년 구간의 기회로 제시했음</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>출처</b>: 2026-07-30 컨퍼런스콜 준비발언과 질의응답.
+  ⚠ 회사는 <b>전방 시장별 수주 «금액»을 공개하지 않음</b> — 위 표의 증감률은 회사가 밝힌 값이고
+  원자력 <b>$1.1억 초과</b> 만 금액이 나왔음. 나머지 금액은 <b>「확인 불가」</b> 임.
+  ⚠ 중동 비중 <b>12~13%</b> 는 전사 기준이며 부문별 비중은 밝히지 않았음.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 · 주요 코멘트 + 주요 Q&amp;A</h2>
+<p class="sub">2026-07-30 · 발언자 스콧 로우(사장 겸 최고경영자) · 에이미 슈웨츠(최고재무책임자) ·
+  브라이언 에젤(투자자 관계 담당 부사장). <b>질의응답 13문항 전부</b> 를 실었음.
+  원문 전문은 부록에 있음.</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언 핵심)</h3>
+<div class="comment">
+  <div class="h">수주 $13.5억 · book-to-bill 1.15배 — 이 분기의 진짜 사건</div>
+  전년 대비 <b>26%</b> 늘었고 신규 장비와 애프터마켓 양쪽이 함께 컸음.
+  애프터마켓이 <b>약 $7.0억</b> 으로 사상 최대이며 <b>+12%</b>, <b>6억 달러를 넘긴 것이 9분기 연속</b> 임.
+  신규 장비는 <b>약 $6.5억</b> 으로 <b>+44%</b> 임. 수주잔고는 <b>직전 분기 대비 +6%,
+  전년 대비 +9%</b>(트릴리움 제외) 늘어 <b>「앞으로의 매출 성장을 위한 활주로」</b> 를 만들었음.
+  연간 유기적 수주 <b>한 자릿수 중반</b> 전망은 그대로 두었고, 연초 이후 실적은 <b>+8%</b> 임.
+</div>
+<div class="comment">
+  <div class="h">매출 −2% · 유기적 −3% — 중동과 80/20 이 갈라 놓은 두 방향</div>
+  회사가 매출 변동을 <b>바탕 성장 +1%포인트, 중동 −2%포인트, 80/20 −2%포인트</b> 로 쪼개
+  <b>유기적 −3%</b> 를 설명했음. 여기에 인수 <b>+90bp</b>, 환율 <b>+80bp</b> 가 얹혀 보고 <b>−2%</b> 임.
+  애프터마켓 매출은 <b>+7%</b> 인데 신규 장비 매출은 <b>−11%</b> 임 —
+  <b>「매출로 바꿀 수 있는 대형 엔지니어드 프로젝트 수주잔고가 적었기 때문」</b> 이라고 밝혔음.
+</div>
+<div class="comment">
+  <div class="h">조정 영업이익률 15.3% — 물량이 줄어도 마진이 늘어난 분기</div>
+  조정 매출총이익률이 <b>100bp</b> 올라 <b>35.9%</b> 이며 <b>14개 분기 연속</b> 전년 대비 확대임.
+  조정 영업이익률은 <b>70bp</b> 올라 <b>15.3%</b>, 조정 주당순이익은 <b>$0.95</b>(+4%)임.
+  <b>「매출이 줄어든 상황에서도 증분 이익이 플러스」</b> 라고 밝혔음.
+  회사는 조정 영업이익률 궤적을 <b>2023년 9.5% → 2026년 약 16% → 2030년 목표 20%</b> 로 제시했음.
+</div>
+<div class="comment">
+  <div class="h">원자력 수주 $1.1억 초과 — 신규 원자로·수명 연장·애프터마켓 세 갈래</div>
+  분기 원자력 수주가 <b>$1.1억</b> 을 넘었고 <b>아시아의 신규 대형 원자로</b> 수주와
+  <b>북미의 수명 연장</b> 여러 건이 들어 있음. 상반기 누적 원자력 수주는 <b>+34%</b> 임.
+  회사는 시장 규모를 <b>「10년에 걸쳐 100억 달러」</b> 로 다시 짚었고,
+  원자로 한 기당 받을 수 있는 몫이 <b>자체 약 $1.0억 → 트릴리움 포함 약 $1.15억</b> 으로
+  올라간다고 밝혔음. SMR 은 <b>「1년 전에 제가 예상했던 것보다 더 빠르게」</b> 움직인다고 했음.
+</div>
+<div class="comment">
+  <div class="h">중동 — 취소가 아니라 인도 시점의 문제</div>
+  지역 비중이 <b>12~13%</b> 이고 반복 매출이 <b>약 20%</b> 줄었음.
+  연초 이후 중동 매출이 <b>약 $6,000만</b> 줄어 유기적 매출에 <b>−3%포인트</b> 로 걸렸음.
+  회사는 <b>「이 지역의 취소율에는 변화가 없으며 여전히 미미한 수준」</b> 이라고 못 박았고,
+  발표 자료에 <b>선적 승인을 기다리며 공장에 서 있는 펌프와 밸브 사진</b> 을 실었음.
+  기회 쪽으로는 <b>복구 약 $5,000만</b>(2026년 말~2027년)과 <b>이중화</b>(금액 미제공)를 제시했음.
+</div>
+<div class="comment">
+  <div class="h">트릴리움 밸브 인수 완료 — 6월 30일 종결</div>
+  <b>5월에 2036년 만기 5.7% 선순위 채권 $5억</b> 을 발행해 자금을 댔고
+  <b>6월 30일</b> 에 거래를 마쳤음. 매출의 <b>약 85%가 FCD</b>, 나머지 <b>15%는 FPD 의 펌프 애프터마켓</b>
+  으로 <b>3분기부터</b> 들어감. 2026년 조정 영업이익 금액은 늘리되 금융비용을 감안하면
+  <b>조정 주당순이익에는 대체로 중립</b> 이라고 밝혔음.
+  <b>80/20 자료 분석은 이미 모두 마쳤고</b>, 그 조치 때문에
+  <b>2027년 트릴리움 매출에는 얼마간 역풍</b> 이 있을 가능성이 크다고 했음.
+  중동 합작회사의 남은 지분도 이번 분기에 사들였음.
+</div>
+<div class="comment">
+  <div class="h">현금과 자본 배분 — 순부채비율 1.8배</div>
+  영업활동 현금흐름 <b>$1.29억</b>, 잉여현금흐름은 <b>조정 순이익의 92%</b> 였고
+  연간으로도 <b>약 90%</b> 를 유지함. 여기에는 1분기에 계상한 <b>IEPA 관세 환급 청구분의 현금 수령</b>
+  이 들어 있고 <b>나머지는 7월에 받았음</b>. 연초 이후 주주에게 <b>$8,000만</b> 을 돌려줬으며
+  <b>배당 $5,500만 + 자사주 $2,500만</b>(주당 평균 <b>$67</b>)이고 <b>7월에 $2,500만</b> 을 더 샀음.
+  하반기 현금흐름에는 <b>공장 통합을 포함한 생산 거점 재편</b> 지출이 들어감.
+</div>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전 13문항)</h3>
+
+<div class="qa">
+<div class="q">Q1. 앤드루 카플로위츠 (씨티그룹) — 2분기 발전·에너지·일반 산업의 가속을 뜯어봐 달라. 에너지 가속이 LNG 두 건에서 온 것인지 고른 것인지, 중동이 풀리면 한 자릿수 중반을 넘는 수주 성장도 가능한지.</div>
+<div class="a">A1. <b>대형 프로젝트 네 건이지만 쏠림은 아니라고 답했음</b>.
+  2,000만 달러가 넘는 건이 <b>네 건</b> 이고 그 가운데 <b>두 건이 중동</b>,
+  <b>LNG 두 건</b>(중동·캐나다), <b>아시아 대형 원자력 한 건</b> 임.
+  <b>「건강했다고 말씀드리겠습니다만, 결코 한쪽으로 쏠린 것은 아닙니다」</b> 라고 못 박았음.
+  <b>전방 시장 부문 전체가 전년 대비·직전 분기 대비 모두 성장</b> 했고,
+  연초 이후 수주가 <b>+8%</b> 라 연간 한 자릿수 중반에 확신이 있다고 밝혔음.
+  가장 큰 이야깃거리로는 <b>사상 최대 애프터마켓 수주</b> 를 들었음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q2. 앤드루 카플로위츠 (씨티그룹) — FCD 마진 개선이 FPD 에 계속 뒤처지는데, 고정비 흡수 부진 말고 바로잡을 다른 문제가 있는지. 하반기 확신은 어느 정도인지.</div>
+<div class="a">A2. <b>「중동이 없었다면 이번 분기 FCD 에서 100bp 넘는 개선을 봤을 것」</b> 이라고 답했음.
+  하반기 근거로 <b>80/20 생산 거점 재편의 상당한 통합 두 건</b> 이 이미 이뤄져 하반기에 효과를 내는 것과
+  <b>수주잔고에 확보해 둔 물량</b> 을 들었음. 이 사업이 <b>역사적으로 계절성이 더 컸다</b> 는 점,
+  지난해 FCD 영업이익률이 <b>15%를 넘겼다</b> 는 점도 짚었음.
+  ⚠ <b>FCD 개선 폭이 FPD 를 넘어서는지에 대해서는 직접 답하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q3. 딘 드레이 (RBC 캐피털 마켓) — 복구 $5,000만 추정은 어떻게 나왔는지. 에너지 안보 확충, 곧 배관과 저장 설비의 시장 규모를 가늠해 본 것이 있는지.</div>
+<div class="a">A3. <b>중동을 네 갈래로 나눠 답했음</b> — ① 반복 매출 <b>−20%</b>,
+  ② 대형 프로젝트(2분기 2건, 매출은 2027년), ③ 복구 <b>$5,000만</b>, ④ 이중화.
+  복구 추정의 근거로 <b>「어느 현장이 피해를 입었는지 온전히 파악」</b> 했고
+  <b>「매주 그림이 조금씩 또렷해집니다」</b> 를 들었으며 <b>「그 숫자는 올라갈 수도 있습니다」</b> 라고 했음.
+  ⚠ 이중화의 규모는 <b>「아직 숫자를 드릴 준비가 되지 않았습니다」</b> 로 <b>제시하지 않았음</b>.
+  중동 비중이 <b>12~13%</b> 라는 것과 <b>「이것이 한때의 일」</b> 이라는 판단을 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q4. 딘 드레이 (RBC 캐피털 마켓) — 애프터마켓 성장 가운데 그동안의 프로젝트 선별 작업 덕분인 부분은 얼마나 되는지. 지속 가능성에 대해 무엇을 말해 주는지.</div>
+<div class="a">A4. <b>「선별 입찰」이라는 개념으로 답했음</b>.
+  <b>「긴 애프터마켓 꼬리가 따라올 것을 아는 프로젝트를 이기도록 챙깁니다」</b>,
+  그 결과 <b>「전체 대형 프로젝트 잠재 목록에서 조금 물러선 셈」</b> 이라고 밝혔음.
+  중동을 <b>「애프터마켓에서 원제작사의 몫을 인정하고 존중하는 지역」</b> 이라 규정하며
+  그래서 중동 일감에 힘을 싣는다고 했음. 사상 최대 수주의 원인으로는
+  <b>「속도가 이긴다」 — 빠른 견적·빠른 인도·가까운 지원</b> 을 들었고
+  그 결과 <b>수주를 잡아내는 비율이 올라간다</b> 고 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q5. 마이클 핼로런 (베어드) — 상반기 중동 역풍 $6,000만이 하반기에도 같은 규모인지. 3분기에서 4분기로 가는 가파른 상승의 근거는.</div>
+<div class="a">A5. <b>「$6,000만이 역풍의 크기를 가늠하기에 맞는 자리」</b> 라고 답했음.
+  걷히는 역풍 둘로 <b>80/20 약 200bp</b>(주로 밸브)와 <b>북미 MRO 부진 약 200bp</b> 를 들었음.
+  4분기 상승은 <b>과거에도 본 계절성</b> 이며 <b>「지난해에도 3분기에서 4분기로 유기적 매출이 4% 올라갔다」</b>
+  는 실측을 근거로 <b>「저희가 낸 결과의 범위를 벗어나지 않습니다」</b> 라고 밝혔음.
+  <b>2분기 말 수주잔고 +9%</b> 와 <b>4분기에 매출로 잡힐 신규 장비 프로젝트</b> 를 뒷받침으로 들었음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q6. 마이클 핼로런 (베어드) — 중동 밖 고객이 프로젝트를 미루는 기색이 있는지. 2분기에 1분기 지연분의 따라잡기가 있었는지. 이런 환경에서 가격을 어떻게 보는지.</div>
+<div class="a">A6. <b>산업별로 나눠 답했음</b>.
+  에너지는 <b>중동 밖의 에너지 안보</b> 가 축이며 <b>「캐나다의 LNG 수주는 저희 예상보다 조금 빨리 왔습니다」</b>,
+  그 가속의 일부가 <b>중동에서 벌어지는 일의 결과일 수 있다</b> 고 봤음.
+  정유는 <b>「신규 장비보다는 정유 자산을 아주 높은 수준으로 계속 돌릴 수 있게 하는 쪽이 더 크다」</b> 고 했음.
+  발전은 <b>「어떤 둔화도 보지 못하고 있으며」</b> 전통 발전과 원자력 모두 강하고,
+  일반 산업도 느려질 것 같지 않다고 했음. 화학만 <b>「대체로 보합」</b> 임.
+  ⚠ <b>가격에 대해서는 답하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q7. 애덤 팔리 (스티펠, 네이선 존스 대리) — 중동 선적 지연과 회수 지연을 감안하면 2026년 운전자본을 어떻게 봐야 하는지.</div>
+<div class="a">A7. <b>두 경로로 걸린다고 답했음</b> — ① 선적 지연이 현금 전환 주기를 늦추는 것,
+  특히 <b>「물건을 실어 보낸 뒤에 매출을 인식하고 대금을 받는」</b> 반복 매출 사업,
+  ② 진행기준으로 인식하는 대형 프로젝트에서 <b>「일부 고객의 대금 지급 주기가 조금 길어지는 것」</b>.
+  스콧 로우는 <b>「공장에 묶여 있는 밸브와 펌프」</b> 사진을 다시 짚으며
+  상황이 풀리면 실어 보내고 평소로 돌아갈 것으로 본다고 했음.
+  ⚠ <b>운전자본의 금액 목표는 제시하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q8. 애덤 팔리 (스티펠, 네이선 존스 대리) — FPD 마진을 이끈 주된 요인과 특이 제품 구성 효과 여부, 하반기 기대치.</div>
+<div class="a">A8. <b>「이번 분기에 특이 항목은 없었습니다」</b> 라고 답했음.
+  <b>애프터마켓의 힘이 만든 제품 구성 효과</b> 와 <b>프로젝트 쪽의 좋은 실행</b> 을 들었음.
+  ⚠ 다만 <b>「더 큰 프로젝트가 돌아오면 하반기에 전년 대비로는 그 폭이 다소 완만해질 수 있다」</b>
+  고 미리 짚었음. 각본은 <b>운영 우수성 · 80/20 규율 · 공장의 효율적 사용</b> 으로 같다고 했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q9. 아밋 메로트라 (UBS) — 애프터마켓 $7억의 가격과 물량 구성, 강했던 지역과 시장. 그리고 상반기 −7%에서 하반기 +5%로 가는 전환 가운데 이미 수주잔고로 뒷받침되는 몫은.</div>
+<div class="a">A9. <b>애프터마켓의 바닥을 $6.0억~6.5억으로 규정했음</b> —
+  <b>「여기서 바닥을 하나 만든 셈」</b> 이라며 그 위에서 키우겠다고 밝혔음.
+  펌프 부품과 밸브 부품이 <b>높은 마진 잠재력</b> 을 가지며 <b>수리</b> 가 개선된 영역이라고 했음.
+  성장 원인으로 <b>2023년의 전담 조직 설계 변경</b> 과 <b>상업 우수성</b>(시장·거래처 지도 그리기,
+  거래처별 계획, 설치 기반 가시화)을 들었음.
+  ⚠ <b>가격과 물량의 구분, 지역·시장별 내역은 밝히지 않았음</b>.
+  에이미 슈웨츠는 하반기 <b>약 400bp</b> 가 <b>+9% 늘어난 수주잔고 안에 이미 있다</b> 고 답했고,
+  <b>중동 반복 매출이 좋아지는 것은 전제로 놓지 않았다</b> 고 못 박았음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q10. 아밋 메로트라 (UBS) — 대형 에너지·LNG·원자력이 매출로 바뀔 때 계약의 경제성이 지금의 마진 구조 대비 어떤지. 마진이 좋아지는 쪽인지.</div>
+<div class="a">A10. <b>「애프터마켓 사업은 언제나 신규 장비보다 이익에 더 보탬이 됩니다」</b> 라고 전제한 뒤,
+  <b>「2030년 마진 목표를 이루는 데 걸림돌이 된다고 보는 프로젝트는 받지 않습니다」</b> 라고 답했음.
+  수주잔고에 넣는 것은 모두 <b>2030년 마진 목표로 가는 걸음</b> 으로 전제하며,
+  그 경로가 <b>신규 장비에서 얻는 마진</b> 과 <b>「주기 초반에 빠르게 실현하려고 하는 애프터마켓이라는 연금」</b>
+  두 갈래라고 밝혔음. ⚠ <b>대형 프로젝트의 마진율 수치는 제시하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q11. 크리스 그렌가 (TD 카우언, 조 조르다노 대리) — 4분기 성장 상승을 이루는 데 가장 큰 실행 위험은 무엇인지.</div>
+<div class="a">A11. <b>「받아서 바로 실어 보내는 사업」이 유일한 교란 요인이라고 답했음</b>.
+  실어 보낼 수 있는 수주잔고와 전환율을 보면 <b>「이것은 특별한 일이 아닙니다. 저희는 실행하기만 하면 됩니다」</b>
+  라고 했음. 다만 <b>3분기나 4분기 초의 book-and-ship</b> 이 흔들 수 있다고 짚으면서,
+  <b>「3월 이후로 정말 뚜렷한 계단식 변화를 봤습니다」</b>,
+  <b>3·4·5·6월에 걸쳐 그 흐름이 좋아지는 것</b> 을 봤다고 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q12. 크리스 그렌가 (TD 카우언, 조 조르다노 대리) — 성장 축 가운데 원자력은 어디쯤인지. 최근 몇 달 사이 고객 의사결정이나 자금 조달에서 달라진 것이 있는지.</div>
+<div class="a">A12. <b>상반기 원자력 수주 +34%</b> 를 앞세우며 세 지렛대를
+  <b>신규 원자로 · 북미 수명 연장 · 일반 애프터마켓</b> 으로 정리했음.
+  ⚠ 신규 대형 원자로는 <b>「여러 별이 자리를 맞춰야」</b> 하는 일이라며
+  정부·주정부·전력회사가 걸린 구조를 짚었음. 미국의 <b>원자로 열 기 구상</b> 과
+  <b>에너지부의 대출 구조</b> 를 들며 <b>「첫 번째가 움직이고 나면 … 꽤 빠르게」</b> 갈 것으로 봤음.
+  유럽·동유럽은 구상 단계, <b>인도는 「아주 빠르게 움직이고」</b> 있고,
+  <b>미국·사우디아라비아 원자력 기술 공유 발표</b> 는 <b>「제 단기 각본에 넣어 두지는 않았습니다」</b> 라고 했음.
+  <b>SMR 이 예상보다 빠르다</b> 는 것이 상방 요인이며 <b>GE 히타치의 건설 진입</b> 을 들었음.
+  시장 규모는 <b>10년 100억 달러</b>, 원자로 한 기당 몫은 <b>$1.0억 → 트릴리움 포함 $1.15억</b> 임.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q13. 앤드루 오빈 (뱅크오브아메리카) — 하반기 미국 정유의 MRO·정기보수 시즌 시야. 그리고 LNG 수주에서 선적까지의 일정과 잠재 목록 시야.</div>
+<div class="a">A13. <b>정유는 「대체로 상쇄된다」고 답했음</b>.
+  <b>크랙 스프레드가 높아 가동률이 매우 높고</b> 그 흐름이 <b>2월 말부터</b> 이어졌음.
+  정기보수는 <b>「얇게 줄인」</b> 형태이며, 대신 <b>긴급 지출과 예비 부품 축적</b> 이 늘어난다고 했음.
+  <b>「MRO 와 애프터마켓이 3분기에 느려지는 나쁜 그림은 보이지 않습니다」</b>,
+  크랙 스프레드가 내려가면 <b>2027년에 더 활발한 정기보수 시즌</b> 이 올 수 있다고 봤음.
+  LNG 일정은 <b>펌프 약 18개월</b>, 다만 올해 받은 두 건은 <b>증설이라 12~14개월</b>,
+  <b>밸브는 보통 12개월</b> 이라고 밝혔음.</div>
+</div>
+
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>원자력 발주의 실제 진입</b> — <b>「아시아의 신규 대형 원자로 수주」</b> 와
+  <b>「북미의 수명 연장」</b> 으로 분기 원자력 수주가 <b>$1.1억</b> 을 넘었고 상반기 <b>+34%</b> 임.
+  기자재 발주가 실제로 나오기 시작했다는 뜻임.</li>
+<li><b>LNG 기자재의 시차</b> — 회사가 <b>「펌프 약 18개월, 증설이면 12~14개월, 밸브는 보통 12개월」</b>
+  이라고 밝혔음. 2026년 수주가 언제 매출이 되는지의 눈금임.</li>
+<li><b>중동 배관·저장 설비의 이중화</b> — <b>「배관을 이중으로 깔고 저장 설비를 늘리고 용량을 더 갖춰야 하는 상황」</b>
+  이며 <b>「아주 큰 상」</b> 이라고 했음. 다만 <b>금액은 제시하지 않았음</b>.</li>
+<li><b>정유 정기보수의 2027년 이월</b> — <b>「크랙 스프레드가 결국 내려가면 2027년에 더 활발한 정기보수 시즌」</b>
+  이 온다고 봤음. 정비용 기자재 수요의 시점이 미뤄진다는 뜻임.</li>
+<li><b>애프터마켓이 마진의 축</b> — <b>「애프터마켓 사업은 언제나 신규 장비보다 이익에 더 보탬이 됩니다」</b>.
+  기자재 업체의 이익도 신규 납품이 아니라 부품·수리에서 갈린다는 같은 구조임.</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">플로우서브의 <b>수주</b> 는 플랜트 기자재 발주가 <b>어느 전방에서 살아나는지</b> 를 먼저 보여 줌.
+  ⚠ <b>한국 기업·기관 이름은 이 통화에 한 번도 나오지 않았음</b>.
+  ⚠ <b>「데이터센터」라는 말도 한 번도 나오지 않았음</b> — 발전 수요를 원자력·전통 발전으로만 설명했음.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>원자력 기자재 — 수혜</b>: 분기 원자력 수주 <b>$1.1억 초과</b>, 상반기 <b>+34%</b>,
+  <b>아시아 신규 대형 원자로 + 북미 수명 연장</b> 이라는 내역까지 나왔음.
+  회사가 <b>원자로 한 기당 받을 수 있는 몫을 $1.0억(자체) → $1.15억(트릴리움 포함)</b> 으로 밝힌 것은
+  <b>원자로 한 기에서 유체 기기가 가져가는 금액의 크기</b> 를 알려 주는 드문 숫자임.
+  국내 원전 주기기·보조기기·밸브 계열의 발주 규모를 가늠할 때 쓸 수 있는 눈금임.</li>
+<li><b>LNG·중류 기자재 — 수혜, 다만 시차가 김</b>: 중동과 캐나다에서 대형 LNG 두 건이 나왔고
+  회사가 <b>「앞으로 LNG 가 더 나올 수 있다」</b>, <b>「중류 부문의 건설도 얼마간」</b> 이라고 밝혔음.
+  ⚠ 시차가 명확함 — <b>펌프 18개월(증설이면 12~14개월) · 밸브 12개월</b>.
+  <b>2026년 수주는 2027~2028년 매출</b> 이라는 뜻임.</li>
+<li><b>정유 정비 기자재 — 중립, 시점이 2027년으로 밀림</b>: 크랙 스프레드가 높아
+  <b>정기보수를 「얇게 줄이는」</b> 국면임. 대신 <b>긴급 지출과 예비 부품 축적</b> 이 늘어 회사는
+  <b>「대체로 상쇄된다」</b> 고 봤음. ⚠ <b>「2027년에 더 활발한 정기보수 시즌」</b> 이라는 발언이
+  정비 물량의 시점을 알려 주는 대목임.</li>
+<li><b>중동 향 기자재 — 부담(단기) · 기회(중기)</b>: 반복 매출이 <b>−20%</b> 이고
+  <b>선적 승인 자체가 막혀 있음</b>. 취소가 아니라 인도 시점의 문제라고 회사가 못 박았으므로
+  <b>중동 수출 비중이 큰 국내 기자재 업체도 매출 인식이 밀리는 형태</b> 로 걸릴 개연성이 있음.
+  중기로는 <b>복구 $5,000만</b> 과 <b>배관·저장 설비 이중화</b>(금액 미제공)가 기회임.</li>
+<li><b>화학 플랜트 — 중립</b>: 네 전방 시장 가운데 <b>유일하게 「대체로 보합」</b> 임.
+  중동 대형 건 하나를 빼면 <b>「안정적」</b> 이라고만 밝혔음.</li>
+<li><b>⚠ 데이터센터 연결은 이 통화에 없음</b>: 회사는 발전 수요를
+  <b>원자력과 전통 발전</b> 으로만 설명했고 데이터센터를 원인으로 들지 않았음.
+  <b>데이터센터가 발전 수주를 끌었다고 읽는 것은 이 자료로는 뒷받침되지 않음</b>.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (품목군 기준)</h3>
+<p class="sub" style="font-size:12.5px">⚠ <b>국내 상장 종목명을 이번 회차에는 넣지 않았음</b> —
+  플로우서브 자료에 국내 기업이 전혀 나오지 않고, 이번 작업은 <b>웹 검색 없이</b>
+  로컬 자료만으로 진행했기 때문에 <b>관계와 출처를 댈 수 있는 종목이 없었음</b>.
+  규격대로 <b>지어내는 대신 품목군 층위로만</b> 적었음.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>원전 밸브 · 펌프 · 주기기</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel"><b>신규 대형 원자로 수주가 실제로 나왔음</b>(아시아 1건) —
+    발표가 아니라 <b>수주</b> 단계임. <b>수명 연장</b> 도 북미에서 여러 건임.
+    회사가 <b>원자로 한 기당 유체 기기 몫 $1.0~1.15억</b> 을 밝혀
+    <b>기당 발주 규모의 자릿수</b> 를 알 수 있게 됐음</td>
+  <td>회사가 수주·금액을 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>LNG · 중류 배관 기자재</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel"><b>대형 LNG 두 건</b>(중동·캐나다)이 한 분기에 나왔고
+    <b>「앞으로 LNG 가 더 나올 수 있다」</b> 고 밝혔음.
+    ⚠ <b>시차가 12~18개월</b> 이라 <b>2027~2028년 매출</b> 임</td>
+  <td>회사가 건수·시차를 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>중동 향 밸브 · 피팅</td><td><span class="badge b-red">부담(단기)</span></td>
+  <td class="rel"><b>받아서 바로 실어 보내는 영업이 멈춤</b> — 반복 매출 <b>−20%</b>,
+    <b>선적 승인 대기</b>. ⚠ 다만 <b>「취소율에는 변화가 없으며 여전히 미미한 수준」</b>
+    이므로 <b>사라진 수요가 아니라 밀린 인도</b> 임</td>
+  <td>회사가 비중·감소율을 명시 · 국내 연결은 추정</td></tr>
+<tr><td>정유 정비용 부품 · 수리</td><td><span class="badge b-amber">중립 · 시점 이월</span></td>
+  <td class="rel"><b>「정기보수를 얇게 줄인」</b> 국면이며 대신 <b>긴급 지출·예비 부품 축적</b> 이 늚.
+    회사는 <b>「대체로 상쇄된다」</b> 고 봤고 <b>「2027년에 더 활발한 정기보수 시즌」</b> 을 제시했음</td>
+  <td>회사가 국면·시점을 명시 · 국내 연결은 추정</td></tr>
+<tr><td>산업용 펌프 · 밸브 완제품</td><td><span class="badge b-amber">경쟁 심화</span></td>
+  <td class="rel">⚠ 플로우서브가 <b>80/20 으로 제품군을 덜어내고</b>(밸브 소규모 제품군 매각 3분기 예정)
+    <b>공장 통합</b> 을 밀고 있음. <b>버리는 품목이 생긴다는 뜻</b> 이므로
+    그 자리를 놓고 <b>후발 공급사의 기회와 가격 경쟁</b> 이 함께 생김</td>
+  <td>회사가 매각·통합을 명시 · 국내 연결은 추정</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ <b>거론하지 않은 것</b>: 국내 상장 밸브·피팅·펌프 업체를 실명으로 넣으려면
+  <b>플로우서브 또는 그 고객과의 관계를 확인할 수 있는 출처</b> 가 필요한데
+  이번 회차 자료(트랜스크립트 + 재무 집계)에는 없었음 — <b>「확인 불가」</b> 로 남겼음.
+  ⚠ 위 품목군 판정은 <b>플로우서브가 밝힌 전방 수요의 방향</b> 을 옮긴 것이며,
+  개별 국내 업체의 노출도는 <b>각사 사업보고서로 따로 확인해야 함</b>.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 강도 판정 근거</th></tr></thead>
+<tbody>
+<tr><td>원전 기자재</td><td>A. 전방 발주 확대</td><td>●●●</td>
+  <td class="rel">분기 수주 <b>$1.1억 초과</b> · 상반기 <b>+34%</b> 로 <b>숫자가 이미 나왔음</b>.
+    <b>기당 몫 $1.0~1.15억</b> 이라는 금액 눈금까지 회사가 밝혔음</td></tr>
+<tr><td>LNG · 중류 기자재</td><td>A. 전방 발주 확대</td><td>●●●</td>
+  <td class="rel">한 분기에 <b>대형 두 건</b>. 다만 <b>매출은 12~18개월 뒤</b> 라
+    <b>수주 통계로 먼저, 실적으로는 나중에</b> 나타남</td></tr>
+<tr><td>중동 향 기자재</td><td>C. 제도·지정학(역방향)</td><td>●●</td>
+  <td class="rel">반복 매출 <b>−20%</b> · 연초 이후 <b>−$6,000만</b>.
+    ⚠ 취소가 아니라 <b>인도 지연</b> 이므로 <b>사라지지 않고 이월되는 형태</b> 임</td></tr>
+<tr><td>정유 정비 부품</td><td>A. 전방 발주(시점 이동)</td><td>●●</td>
+  <td class="rel">지금은 <b>「얇게 줄인」 정기보수</b> 이고 <b>긴급 지출로 상쇄</b>.
+    본 물량은 <b>2027년</b> 으로 미뤄진다고 회사가 밝혔음</td></tr>
+<tr><td>애프터마켓 부품·수리</td><td>B. 사업 구조 이동</td><td>●●</td>
+  <td class="rel">애프터마켓 수주 <b>사상 최대 $7.0억</b> · <b>9분기 연속 $6억 초과</b>.
+    <b>「언제나 신규 장비보다 이익에 더 보탬」</b> 이라는 구조는 국내 기자재에도 같음</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">엔진: A. 전방 발주 / B. 사업 구조 이동 / C. 제도·지정학.
+  <b>시차</b>: 회사가 직접 밝힌 값으로 <b>LNG 펌프 18개월(증설 12~14개월) · LNG 밸브 12개월</b> 임.
+  원자력은 시차를 밝히지 않아 <b>「확인 불가」</b> 임.</p>
+<div class="note"><b>다음 분기 체크포인트</b>:
+  ① <b>3분기 수주가 실제로 높게 나오는가</b> — 회사가 <b>「3분기의 높은 수주」</b> 를 미리 예고했음.
+  ② <b>하반기 유기적 매출이 +5% 로 돌아서는가</b> — 상반기가 −7%였고 <b>4분기에 몰려 있음</b>.
+  ③ <b>중동 반복 매출이 −20%에서 움직이는가</b> — 회사는 <b>움직이지 않는 것으로 전제</b> 했음.
+  ④ <b>복구 수주 $5,000만이 실제로 잡히기 시작하는가</b> — 회사가 하반기부터로 봤음.
+  ⑤ <b>FCD 조정 영업이익률이 하반기에 튀어 오르는가</b> — 통합 두 건의 효과가 하반기에 나옴.</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub"><b>매출은 낮추고 이익은 올린 갱신</b> 임. 아래는 콜에서 나온 값을 그대로 옮긴 것임.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 1Q</text><rect x="109" y="123.18" width="42" height="132.82" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="118.18" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,145</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 2Q</text><rect x="241" y="118.19200000000001" width="42" height="137.808" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="113.19200000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,188</text><text x="394" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 3Q</text><rect x="373" y="119.816" width="42" height="136.184" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="114.816" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,174</text><text x="526" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 4Q</text><rect x="505" y="114.24799999999999" width="42" height="141.752" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="109.24799999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,222</text><text x="658" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 1Q</text><rect x="637" y="132.112" width="42" height="123.888" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="127.112" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,068</text><text x="790" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 2Q</text><rect x="769" y="120.39599999999999" width="42" height="135.604" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="115.39599999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,169</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>분기 매출</label></div>
+<p class="cap">최근 6개 분기 매출($백만). 회사는 분기 매출 금액을 제시하지 않아 3분기 이후 칸은 두지 않았음.</p>
+
+<h3>2026년 연간 전망 (회사 제시)</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>항목</th><th>직전 전망</th><th>이번 전망</th><th>방향</th></tr></thead>
+<tbody>
+<tr class="hl"><td>유기적 매출 성장률</td><td>범위 제시</td><td><b>약 −1%</b> (종전 범위의 아래쪽)</td>
+  <td class="dn"><b>하향</b></td></tr>
+<tr class="hl"><td>조정 주당순이익</td><td>아래쪽이 더 낮았음</td><td><b>$4.05~4.20</b></td>
+  <td class="up"><b>아래쪽 상향</b></td></tr>
+<tr><td>전체 매출 성장률</td><td>—</td><td><b>약 +3%</b></td>
+  <td>인수·매각 +300bp · 환율 +100bp</td></tr>
+<tr><td>유기적 수주 성장률</td><td>한 자릿수 중반</td><td><b>한 자릿수 중반</b> (연초 이후 +8%)</td><td>유지</td></tr>
+<tr><td>조정 영업이익률</td><td>약 +100bp</td><td><b>약 +100bp</b> (연간 약 16%)</td><td>유지</td></tr>
+<tr><td>잉여현금흐름 전환율</td><td>약 90%</td><td><b>조정 순이익의 약 90%</b></td><td>유지</td></tr>
+<tr class="hl"><td>하반기 유기적 매출</td><td>—</td><td><b>약 +5%</b></td>
+  <td class="up">상반기 −7%에서 전환</td></tr>
+<tr><td>3분기 유기적 매출</td><td>—</td><td><b>대체로 보합</b></td><td>전체 매출은 한 자릿수 중반 성장</td></tr>
+<tr><td>3분기 조정 영업이익률</td><td>—</td><td>2분기보다 <b>소폭 확대</b></td><td class="up">확대</td></tr>
+<tr><td>3분기 순이익</td><td>—</td><td>2분기와 <b>비슷</b></td><td>세율 상승 반영</td></tr>
+<tr><td>트릴리움 기여</td><td>—</td><td>조정 영업이익 <b>금액 증가</b></td>
+  <td>조정 주당순이익에는 <b>대체로 중립</b></td></tr>
+<tr><td>2030년 목표</td><td>—</td><td>조정 영업이익률 <b>20%</b></td>
+  <td>유기적 매출 <b>한 자릿수 중반</b> 성장</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>회사 발언 원문의 뉘앙스</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>매출을 낮춘 이유를 한 갈래로 못 박았음</b> — <b>「정확히는 하반기 중동에서 실현되지 않을 것으로 보는
+  그 받아서 바로 실어 보내는 매출을 반영하기 위한 것」</b>.
+  <b>수요가 사라진 것이 아니라 인도가 막힌 것</b> 이라는 주장임.</li>
+<li><b>하반기 회복의 근거를 수치로 나눠 제시했음</b> — 걷히는 역풍
+  <b>80/20 200bp · 북미 MRO 200bp</b>, 남는 <b>약 400bp</b> 는
+  <b>「이미 수주잔고 안에 있다」</b> 고 밝혔음. 검증 가능한 형태로 말한 셈임.</li>
+<li><b>4분기 상승이 예년 범위 안이라고 방어했음</b> —
+  <b>「지난해에도 3분기에서 4분기로 유기적 매출이 4% 올라갔다」</b> 는 실측을 들었음.
+  질문자가 <b>「예전 플로우서브의 모습」</b> 이라고 표현한 것에 대한 답이었음.</li>
+<li><b>중동 개선을 전망에 넣지 않았음</b> — <b>「중동의 반복 매출이 좋아지는 것을 전제로 놓지 않고 있습니다」</b>.
+  개선되면 그만큼이 <b>전망 밖의 여유</b> 라는 뜻임.</li>
+<li><b>트릴리움은 2027년 매출에 역풍이 있다고 미리 밝혔음</b> —
+  <b>「80/20 조치 때문에 2027년 트릴리움 매출에는 얼마간 역풍이 있을 가능성이 큽니다」</b>.
+  <b>매출을 깎아 마진을 얻는 거래</b> 임을 스스로 말한 것임.</li>
+<li><b>이중화 기회의 금액은 끝내 제시하지 않았음</b> —
+  <b>「아직 숫자를 드릴 준비가 되지 않았습니다」</b> 로 갈음했음.</li>
+</ul>
+<p class="note">⚠ <b>회사는 분기별 매출·이익 «금액» 전망을 주지 않음</b> — 위 표는 증감률과 방향뿐임.
+  ⚠ <b>부문별(FPD·FCD) 전망 수치도 제시하지 않았음</b> — FCD 마진이 FPD 를 넘어서는지에 대한
+  질문에도 직접 답하지 않았음.
+  ⚠ <b>2027년 전망은 제시하지 않았음</b> — 한 자릿수 중반 매출 성장이라는 방향만 언급했음.</p>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜 전문</b>: 2026-07-30 플로우서브 2026년 2분기 실적 컨퍼런스콜.
+  발언자는 브라이언 에젤(투자자 관계 담당 부사장) · 스콧 로우(사장 겸 최고경영자) ·
+  에이미 슈웨츠(최고재무책임자)이며 애널리스트 <b>7명</b> 이 <b>13문항</b> 을 물었음</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>회사 IR</b>: <a href="https://www.flowserve.com/en/investors" target="_blank" rel="noopener">flowserve.com/en/investors</a></li>
+<li><b>제약</b>:
+  ① <b>컨센서스 수치를 확보하지 못했음</b> — 매출·주당순이익의 시장 예상 대비 상회·하회를
+  판정하지 않았고 억지로 만들지 않았음.
+  ② <b>회사 조정(non-GAAP) 값과 집계 GAAP 값이 다름</b> — 2분기 영업이익률 15.3%(회사) 대 13.9%(집계),
+  매출총이익률 35.9%(회사) 대 35.7%(집계), 주당순이익 $0.95(회사) 대 $0.77(집계).
+  본문 판정은 회사 값을, ②③ 시계열은 집계 값을 썼음.
+  <b>조정 항목의 내역을 콜에서 밝히지 않아 차이의 구성은 「확인 불가」</b> 임.
+  ③ <b>전방 시장별 수주 금액을 공개하지 않음</b> — 증감률만 나왔고 금액은 원자력 $1.1억 초과 하나뿐임.
+  ④ <b>중동 이중화 기회의 규모를 제시하지 않았음</b> — 「아직 숫자를 드릴 준비가 되지 않았습니다」.
+  ⑤ <b>애프터마켓의 가격·물량 구분과 지역별 내역을 밝히지 않았음</b> — 질문을 받았으나 답하지 않았음.
+  ⑥ <b>가격 정책에 대한 질문에 답하지 않았음</b>(Q6).
+  ⑦ <b>FCD 마진 개선 폭이 FPD 를 넘어서는지에 답하지 않았음</b>(Q2).
+  ⑧ <b>2025년 3분기 순이익 급등과 4분기 적자의 사유가 이번 콜의 대상이 아니라 확인 불가</b> 임.
+  ⑨ <b>「IEPA 관세 환급」은 트랜스크립트 표기를 그대로 옮긴 것임</b> —
+  회사가 정식 명칭을 풀어 말하지 않아 제도 명칭은 확인 불가로 두었음.
+  ⑩ <b>⑤ 5.2 에 국내 상장 종목을 넣지 않았음</b> — 플로우서브 자료에 국내 기업이 전혀 나오지 않고
+  이번 작업이 웹 검색 없이 로컬 자료만으로 진행돼 <b>관계와 출처를 댈 수 있는 종목이 없었음</b>.
+  지어내는 대신 품목군 층위로만 적었음.
+  ⑪ <b>「데이터센터」는 이 통화에 한 번도 나오지 않았음</b> — 발전 수요를 원자력·전통 발전으로만
+  설명했으므로 데이터센터를 발전 수주의 원인으로 읽을 근거가 이 자료에는 없음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 컨퍼런스콜 전문</h2>
+<p class="sub">2026-07-30 통화의 <b>한국어 축어 전문</b>과 영문 원문을 나란히 실음. 준비발언과 질의응답 13문항을 모두 담았음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 플로우서브 (Flowserve Corporation) 2026년 2분기 실적 컨퍼런스콜 — 2026년 7월 30일 · 분기종료 2026년 6월 30일</p>
+<p>사회자: 여러분 안녕하십니까. 플로우서브의 2026년 2분기 실적 컨퍼런스콜에 오신 것을 환영합니다. 오늘 통화는 녹음되고 있습니다. 이제 투자자 관계 담당 부사장이신 브라이언 에젤 님께 순서를 넘기겠습니다. 말씀해 주십시오.</p>
+<p>브라이언 에젤: 고맙습니다. 여러분 안녕하십니까. 플로우서브의 2026년 2분기 사업 현황 설명회에 오신 것을 환영합니다. 오늘은 플로우서브 사장 겸 최고경영자 스콧 로우, 그리고 최고재무책임자 에이미 슈웨츠가 함께합니다. 스콧과 에이미의 준비된 발언이 끝나면 질문을 받겠습니다. 두 번째 장을 봐 주십시오. 오늘 논의에는 현재 확보한 정보에 근거한 미래 전망 발언이 들어갑니다. 실제 결과는 위험과 불확실성 때문에 달라질 수 있습니다. 보도자료, 실적 발표 자료, 그리고 SEC 제출 서류에 담긴 비회계기준(non-GAAP) 지표에 관한 설명을 포함해 추가 정보는 저희 웹사이트에서 보실 수 있습니다. 그럼 스콧에게 넘기겠습니다.</p>
+<p>스콧 로우: 브라이언, 고맙습니다. 여러분 안녕하십니까. 세 번째 장을 봐 주십시오. 먼저 여전히 변화가 심한 환경에서 열심히 일하고, 원칙대로 실행하고, 흔들리지 않아 준 전 세계 동료들에게 감사를 드리고 싶습니다. 2분기는 뜻있는 고객 수주와 탄탄한 실행, 그리고 강한 재무 성과로 특징지어진 분기였습니다. 플로우서브 비즈니스 시스템이 만들어 온 힘과 튼튼한 전방 수요 위에 쌓아 올린 결과입니다. 몇 가지 핵심을 먼저 말씀드리겠습니다. 이번 분기에 가장 두드러진 것은 수주였습니다. 전년 대비 두 자릿수로 늘어 13억 5,000만 달러를 기록했습니다. 애프터마켓 수주는 거의 7억 달러로 사상 최대였고, 조정 영업이익률은 70bp 올라 15.3%가 됐습니다. 그 성과가 조정 주당순이익 0.95달러로 이어졌으며, 이는 저희가 이번 분기에 예상한 것보다 좋은 값입니다. 매출은 4월에 말씀드린 것보다 조금 위에서 나왔습니다. 전년 동기 대비 보고 기준 2% 감소, 유기적 기준 3% 감소인데, 진행 중인 80/20 조치와 중동에서 이어지는 분쟁이 반영된 결과입니다.</p>
+<p>이 결과는 지난 3년 동안 저희가 쌓아 온 이익 창출 능력을 그대로 보여 줍니다. 조정 영업이익률은 2023년 9.5%에서 올해 약 16%까지 올라올 것으로 보며, 2030년 목표인 20%를 향해 잘 가고 있습니다. 이 확대는 운영 우수성, 80/20 프로그램, 상업 우수성이 함께 만들어 낸 것이며, 세 가지 모두 실행력을 높이고 복잡성을 줄이며 지속 가능한 마진 확대를 이끌고 있습니다. 반년을 지나온 지금 저희는 연간 전망을 갱신합니다. 중동 분쟁의 영향이 예상되는 만큼 매출 전망을 소폭 낮추고, 연초부터 지금까지의 강한 실적과 하반기 이익에 대한 확신을 담아 조정 주당순이익 전망의 아래쪽을 올렸습니다. 종합하면 저는 2분기 성과에 매우 만족하며 저희가 계속 만들어 가는 진전에 힘을 얻습니다.</p>
+<p>네 번째 장의 수주를 보겠습니다. 2분기 수주는 13억 5,000만 달러로 전년 동기 대비 26% 늘었고 book-to-bill 은 1.15배였습니다. 특히 신규 장비(OE)와 애프터마켓 양쪽에서 뜻있는 성장을 본 것이 반가웠습니다. 2분기 성과는 연간 유기적 수주가 한 자릿수 중반으로 늘어난다는 저희 확신을 더 단단하게 만들어 줍니다. 애프터마켓 수주는 거의 7억 달러로 사상 최대였고 전년 대비 12% 늘었으며, 6억 달러를 넘긴 것이 아홉 분기 연속입니다. 애프터마켓 사업을 넓히는 데 집중해 온 것이 계속 결과로 돌아오고 있고, 저희가 가진 방대한 설치 기반에서 수주를 잡아내는 비율이 올라가고 있습니다. 신규 장비 수주는 약 6억 5,000만 달러로 44% 늘었습니다. 활발한 영업 활동, 건강한 프로젝트 잠재 목록, 예상에 부합한 MRO 수주, 그리고 발전과 원자력에서 이어지는 힘이 뒷받침했습니다. 중동에서 겪는 어려움에도 이만한 성장을 낸 것입니다.</p>
+<p>이번 분기 수주의 힘과 폭은 저희 전방 시장이 건강하다는 것과 비즈니스 시스템, 그중에서도 상업 우수성을 통해 저희가 쌓아 온 영업 규율을 함께 보여 줍니다. 이 흐름의 바탕에는 신규 장비와 애프터마켓에 고루 걸친 튼튼한 프로젝트 파이프라인이 있으며, 이는 3분기와 하반기의 높은 수주를 미리 내다볼 수 있게 해 줍니다. 그 힘이 한 자릿수 중반의 유기적 매출 성장이라는 저희 장기 목표에 확신을 줍니다. 중요한 것은 수주잔고 또한 계속 늘고 있다는 점이며, 이것이 앞으로의 매출 성장을 위한 활주로를 만들어 줍니다. 트릴리움 인수분을 뺀 수주잔고는 직전 분기 대비 6%, 전년 동기 대비 9% 늘었습니다.</p>
+<p>다섯 번째 장으로 넘어가겠습니다. 성장은 전방 시장 전반에서 고르게 나왔습니다. 에너지에서는 수주가 이번 분기 48%, 연초 이후 17% 늘었습니다. 중동의 대형 액화천연가스(LNG) 프로젝트와 캐나다의 또 다른 대형 LNG 프로젝트를 포함한 대형 엔지니어드 프로젝트 수주가 뒷받침했습니다. 세계 곳곳의 여러 대형 공정 설비에서 가동률과 정비 활동이 더 강해진 것도 봤습니다. 일반 산업 수주는 이번 분기 11%, 연초 이후 3% 늘었고 제약과 물 같은 분야가 계속 힘을 냈습니다. 앞으로는 식품·음료, 제약, 광업, 농업 같은 영역에서 성장이 더 나올 것으로 봅니다. 화학 수주는 이번 분기 7%, 연초 이후 5% 늘어 저희가 예상했던 완만하고 점진적인 개선과 맞아떨어졌으며, 여기에는 중동의 대형 화학 프로젝트 수주 한 건이 들어 있습니다.</p>
+<p>발전 수주는 이번 분기 39%, 연초 이후 7% 늘었습니다. 원자력과 전통 발전 양쪽에서 이어지는 힘이 이끌었습니다. 특히 원자력 수주가 이번 분기에 1억 1,000만 달러를 넘었는데, 여기에는 아시아의 신규 대형 원자로 수주와 북미의 여러 수명 연장 수주가 들어 있습니다. 기존 원자로와 신규 건설 양쪽에 걸친 고른 수요를 보여 주는 성과라서 힘이 납니다. 저희는 앞으로 여러 해 동안 원자력 분야의 성장에 대해 낙관하고 있습니다. 전방 시장의 바탕은 여전히 건강합니다. 12개월 프로젝트 잠재 목록은 이번 분기에도 직전 분기 대비, 전년 동기 대비 모두 늘었습니다. 세계 애프터마켓이 계속 성장하기에도 우호적인 환경이 이어지고 있습니다. 이런 흐름은 수요가 오래갈 것이라는 저희 확신을 다지고, 2030년 목표를 이룰 좋은 자리에 저희를 놓아 줍니다.</p>
+<p>지난 분기에도 말씀드렸듯이 저희는 넓은 환경 변화와 최근 중동의 불안정이 전 세계적으로 에너지 안보와 다변화 투자를 늘리는 쪽으로 작용할 수 있다고 봅니다. 플로우서브에는 또 하나의 장기 순풍이 될 수 있는 대목입니다. 추가로 들어올 에너지 안보 투자의 규모를 정확히 가늠하기에는 아직 이르지만, 앞으로 몇 해 동안 하류 정유, 저장 설비, LNG, 배관처럼 플로우서브가 역사적으로 강했던 영역에 지출이 더 늘어날 수 있다고 봅니다. 3D 전략 안에서 이룬 다변화 덕분에 저희는 변화가 심한 시장 상황을 더 잘 헤쳐 나갈 자리에 있습니다. 2분기의 수주 흐름은 저희에게 힘을 줍니다.</p>
+<p>여섯 번째 장에서 중동을 보겠습니다. 1분기 말에 말씀드린 상황과 마찬가지로 이 지역의 여건은 2분기에도 역풍이었습니다. 주로 고객 현장의 작업 활동, 그리고 고객이 장비 인도를 받아들이는 시점에 영향을 줬습니다. 장에 실린 사진은 중동 지역으로 실어 보낼 승인을 기다리며 플로우서브 공장에 서 있는 펌프와 밸브입니다. 이 지역의 취소율에는 변화가 없으며 여전히 미미한 수준입니다. 사진에서 보시듯 제품 인도가 정확히 언제 이뤄질지 가늠하기가 더 어려워졌습니다. 연초 이후 중동 매출은 약 6,000만 달러 줄었고, 이는 유기적 매출에 약 3%포인트의 역풍입니다.</p>
+<p>이 지역에 저희가 가진 설치 기반의 성격상 이 역풍은 FCD 에 유난히 크게 걸립니다. 받아서 바로 실어 보내는 밸브 영업이 느려졌기 때문입니다. FPD 도 부품과 수리에서 얼마간 부정적인 영향을 받았지만, 이 부문의 더 큰 프로젝트 수주잔고는 계속 매출로 바뀌고 있습니다. 저희의 첫 번째 우선순위는 이 지역 동료의 안전입니다. 저희는 이 변화무쌍한 환경을 헤쳐 나가는 고객을 계속 돕고 있습니다. 분쟁이 시작된 뒤로 그래 왔듯이 저희는 이 지역을 지원하는 데 민첩하게 움직이며, 세계 곳곳의 거점을 활용해 중동 고객을 가장 잘 모실 방법을 찾고 있습니다.</p>
+<p>2026년 하반기를 보면 중동에서 건강한 프로젝트 수주가 이어질 것으로 봅니다. 다만 그 대부분은 2026년 안에 매출로 바뀌지 않는 프로젝트에서 나올 것으로 봅니다. 원래 2026년으로 잡혀 있던 대형 프로젝트 일부가 2027년으로 밀릴 가능성도 있습니다. 파손된 자산의 복구와 관련해서는 일부 고객 현장에서 완만한 복구 활동을 봤습니다. 지금까지의 규모는 제한적입니다. 저희 팀은 고객과 함께 일하고 있고, 어떤 곳에서는 현장 실사를 해서 어느 정도의 복구 작업이 필요한지 알아보고 있습니다. 확실히 알기에는 아직 이르지만, 저희는 복구를 2026년 말과 2027년에 걸친 약 5,000만 달러의 추가 수주 기회로 계속 보고 있습니다. 저희는 고객이 자산을 되살리고 다시 돌릴 수 있도록 최대한 빨리 돕겠습니다.</p>
+<p>2026년 하반기 너머의 중동을 보면 2027년부터 2030년 사이에 상당한 규모의 추가 기회가 보입니다. 저희는 이미 배관이나 저장 설비 같은 자산의 용량을 늘리고 이중화를 갖추는 문제를 고객과 논의하고 있으며, 이는 플로우서브에 추가 성장의 순풍이 될 수 있습니다. 이 지역에서 유체 제어 해법을 공급하는 선두 기업의 하나로서, 방대한 설치 기반과 오랜 고객 관계를 가진 저희는 이런 기회가 모습을 갖출 때 빠르게 응답하고 고객을 도울 준비가 돼 있다고 봅니다.</p>
+<p>일곱 번째 장의 자본 배분으로 넘어가겠습니다. 저희의 의도된 규율이라는 틀이 자본 배분 결정을 계속 이끌고 있으며, 사업 재투자와 전략적 인수합병, 그리고 주주에게 직접 돌려주는 것 사이에서 균형을 잡고 있습니다. 저희는 인수합병을 사업을 키우고 전방 시장을 다변화하며 마진을 넓혀 주주가치를 만드는 중요하고 매력적인 길로 계속 보고 있습니다. 6월 30일에 트릴리움 밸브 사업부 인수를 마쳤고, 전 세계 트릴리움 동료들을 따뜻하게 맞이하고 싶습니다. 여러분이 플로우서브의 일원이 된 것이 기쁩니다. 트릴리움 인수는 저희 3D 전략과 완전히 맞아떨어지며, 발전이라는 거대한 흐름을 붙잡을 저희 능력을 한층 단단하게 만들어 줍니다. 임무에 결정적인 유체 제어 해법에서의 선두 자리를 넓히고, 서비스 능력을 키우며, 애프터마켓 잠재 몫이 큰 세계적 설치 기반을 넓혀 줍니다.</p>
+<p>트릴리움 밸브의 통합은 80/20 운영 원칙을 포함한 플로우서브 비즈니스 시스템을 써서 진행되고 있습니다. 이를 통해 운영 성과를 높이고 마진을 넓히며, 제품과 서비스, 애프터마켓 능력을 아우르는 더 강력한 포트폴리오로 고객을 모실 수 있으리라 봅니다. 실제로 저희는 이미 80/20 자료 분석을 모두 마쳤습니다. 이 분석에 따라 트릴리움의 수주잔고를 살펴본 결과, 2027년으로 가면서 뜻있는 마진 개선을 이끌어 내고 저희 가치 창출 목표를 뒷받침할 수 있으리라 봅니다. 다만 80/20 조치 때문에 2027년 트릴리움 매출에는 얼마간 역풍이 있을 가능성이 큽니다. 이번 분기에는 중동 합작회사의 남은 지분을 사들이는 거래도 마무리했습니다. 크지 않은 자본 투입이지만 이 지역에서 고객을 직접 모실 수 있는 능력을 한층 강하게 만들어 줍니다.</p>
+<p>인수합병 말고도 저희는 주가와 저희가 보는 내재가치 사이에 어긋남이 있을 때 자사주 매입을 매력적인 현금 사용처로 봅니다. 건전한 재무 상태, 크지 않은 부채 비율, 좋아지는 현금 창출력 덕분에 저희는 사업에 계속 투자하면서도 과감하게 움직일 여유가 있습니다. 저희 현금흐름이 오래간다는 확신을 담은 꾸준하고 믿을 만한 배당과 더불어, 주주에게 자본을 돌려주는 것은 저희 틀의 핵심 축입니다. 연초 이후 저희는 주주에게 8,000만 달러를 돌려줬습니다. 배당 5,500만 달러와 이번 분기에 주당 평균 67달러로 사들인 자사주 2,500만 달러가 그것입니다. 여기에 더해 7월에 2,500만 달러어치의 자사주를 추가로 사들였습니다. 저희의 모든 자본 배분 결정은 주주를 위한 장기 가치 창출에 온전히 맞춰져 있습니다.</p>
+<p>정리하겠습니다. 저는 이번 분기와 지난 몇 해의 성과에 더없이 만족합니다. 저희는 힘을 얻고 있고 2030년 장기 재무 목표에 대한 확신을 키우고 있습니다. 비즈니스 시스템은 계속 결과를 만들어 내며 저희 의사결정을 이끕니다. 상업 우수성은 이제 막 실행 2년 차에 들어섰는데 그 효과가 보이기 시작했습니다. 운영 우수성은 계속 순풍이며, 저희 공장은 플로우서브 역사상 가장 높은 수준으로 돌아가고 있습니다. 생산성이 좋아진 덕분에 앞으로 몇 해에 걸쳐 공장 통합을 더 밀고 나갈 기회가 생겼습니다. 포트폴리오 우수성은 이제 3년 차이며 여러 사업 단위가 80/20 2년 차에 있습니다. 저희는 포트폴리오를 두고 신중한 결정을 하고 있고, 3분기에 마무리될 것으로 보는 밸브 부문의 소규모 제품군 매각도 그 하나입니다. 2026년 하반기와 그 뒤로도 복잡성을 줄이는 진전을 계속 보시게 될 것이며, 동시에 전방 시장의 순풍을 활용해 더 강한 포트폴리오로 사업을 키워 가겠습니다. 저는 플로우서브가 하고 있는 일에 들떠 있으며, 변화가 심한 환경에서도 뜻있는 진전을 계속 만들어 낼 수 있다고 확신합니다. 그럼 재무 실적과 전망을 더 자세히 설명하도록 에이미에게 넘기겠습니다.</p>
+<p>에이미 슈웨츠: 스콧, 고맙습니다. 여러분 안녕하십니까. 여덟 번째 장의 손익계산서 요약을 보겠습니다. 보고 매출은 12억 달러로 2025년 2분기 대비 2% 줄었습니다. 애프터마켓 매출은 7% 늘었고, 신규 장비는 11% 줄었는데 주로 매출로 바꿀 수 있는 대형 엔지니어드 프로젝트 수주잔고가 적었기 때문입니다. MRO 매출은 이번 분기 저희 예상에 부합했습니다. 전년 대비 매출 변동을 나눠 보면, 바탕이 되는 성장은 1%포인트였고 여기에 중동 혼란에서 온 약 2%포인트 역풍과 80/20 포트폴리오 조치에서 온 2%포인트 역풍이 겹쳐 유기적 매출이 3% 줄었습니다. 보고 매출에는 인수 효과 90bp 와 환율 효과 80bp 가 보탬이 됐습니다. 유기적 매출과 보고 매출 모두 이번 분기 저희 예상을 조금 웃돌았습니다.</p>
+<p>마진 목표에서도 계속 진전을 내고 있습니다. 조정 매출총이익률은 100bp 올라 35.9%가 됐는데, 전년 대비 조정 매출총이익률이 늘어난 것이 14개 분기 연속입니다. 조정 영업이익률은 70bp 올라 15.3%가 됐습니다. 이번 분기의 마진 확대는 다시 한번 플로우서브 비즈니스 시스템의 규율 있는 실행이 이끌었습니다. 80/20 과 탄탄한 운영 실행에서 온 마진 개선, 좋아진 영업 규율, 그리고 제품 구성 효과가 낮아진 물량을 넘어서고도 남았습니다. 전체적으로 이 성과는 저희 예상을 웃돌았으며, 매출이 줄어든 상황에서도 증분 이익이 플러스였다는 것을 보여 줍니다. 이 결과가 조정 주당순이익 0.95달러로 이어졌고 2025년 2분기 대비 4% 늘었습니다.</p>
+<p>아홉 번째 장으로 넘어가겠습니다. 두 부문 모두 탄탄하게 실행했고 연간 목표를 향해 손에 잡히는 진전을 냈습니다. FPD 의 수주는 9억 3,800만 달러로 전년 대비 30% 늘었습니다. 에너지 안보와 산업 투자를 포함한 강한 프로젝트 활동, 그리고 방대한 설치 기반에서 더 많은 일감을 잡아내면서 이어진 애프터마켓의 기세가 만든 뛰어난 결과입니다. 매출은 8억 1,400만 달러로 전년 동기 대비 1% 줄었습니다. 조정 매출총이익률은 100bp 올라 37.8%가 됐는데 제품 구성 효과, 80/20 조치, 좋아진 프로젝트 실행이 이끌었습니다. 조정 영업이익은 4% 늘어 1억 7,300만 달러였고 조정 영업이익률은 100bp 올라 21.3%였습니다.</p>
+<p>FCD 의 수주는 18% 늘어 4억 1,700만 달러였고 신규 장비와 애프터마켓 모두에서 성장했습니다. FCD 는 특히 원자력과 에너지 프로젝트 수주에서 힘을 냈습니다. 매출은 4% 줄어 3억 5,700만 달러였는데, 주로 중동의 반복 매출 사업에서 온 역풍과 예상했던 80/20 역풍이 반영된 결과입니다. 조정 매출총이익률은 30bp 올라 31.1%였습니다. 조정 영업이익은 4,500만 달러였고 조정 영업이익률은 40bp 올라 12.6%였습니다. 분쟁이 잦아들면 돌아올 것으로 보는 중동의 반복 매출 물량이 이번 분기에 낮았던 데다 이 지역의 실행 여건이 까다로웠던 탓에 FCD 의 마진 확대 폭이 눌렸습니다.</p>
+<p>열 번째 장으로 넘어가겠습니다. 이번 분기 영업활동 현금흐름은 1억 2,900만 달러였습니다. 늘어난 이익, 탄탄한 운전자본 관리, 그리고 1분기에 계상한 IEPA 관세 환급 청구분의 현금 수령이 이끌었습니다. 2분기 잉여현금흐름은 조정 순이익의 92%였고, 저희는 연간 잉여현금흐름 전환율이 조정 순이익의 약 90%가 될 것으로 계속 봅니다. 현금흐름은 늘 보던 계절성을 따라, 그리고 운전자본 규율에 집중한 결과로 2026년 남은 기간에 좋아질 것으로 봅니다. 하반기 현금흐름에는 공장 통합을 포함한 생산 거점 재편을 앞당기는 데 쓰는 크지 않은 현금 지출이 들어갑니다. 이는 시간이 지나면서 구조적인 원가 절감과 운영 성과 개선을 이끌어 낼 것으로 봅니다. 여기에 더해 7월에는 1분기 실적에 인식하고 신청했던 IEPA 관세 환급 현금의 나머지를 받았습니다. 5월에는 2036년 만기 5.7% 선순위 채권 5억 달러를 발행했고, 그 자금은 6월 30일에 마무리된 트릴리움 인수 대금으로 썼습니다. 부채가 늘었는데도 저희 재무 상태는 매우 건전하며 순부채비율은 1.8배로 자본 배분에 여유를 줍니다.</p>
+<p>열한 번째 장의 연간 전망으로 넘어가겠습니다. 스콧이 앞서 말씀드렸듯이 저희는 2분기에 뛰어난 수주 성장을 냈고, 연간 유기적 수주 성장률이 한 자릿수 중반이 되리라는 전망을 그대로 유지합니다. 다만 수주의 구성은 달라졌습니다. 중동에서 이어지는 분쟁이 이 지역의 반복 매출, 곧 받아서 바로 실어 보내는 사업에 부정적인 영향을 줬기 때문입니다. 또한 2분기 신규 장비 수주의 힘은 앞으로의 매출 성장을 뒷받침합니다. 다만 분쟁 탓에 프로젝트 착수 시점이 밀리면서 올해 하반기에 미치는 영향은 그만큼 제한적입니다. 이 구도가 단기 매출 전환을 눌러 놓고 있는 반면, 저희 수주잔고는 계속 커지고 하반기와 2027년으로 가는 힘은 쌓이고 있습니다.</p>
+<p>이런 갱신을 바탕으로 저희는 매출 전망을 종전 범위의 아래쪽으로 소폭 낮춥니다. 이제 유기적 매출은 약 1% 줄고, 인수와 매각에서 오는 순효과가 약 300bp, 환율 효과가 약 100bp 보태져 전체 매출 성장률은 약 3%가 될 것으로 봅니다. 또한 조정 주당순이익 전망의 아래쪽을 올려 4.05~4.20달러로 제시하며, 이는 올해도 두 자릿수 조정 주당순이익 성장을 낼 수 있다는 저희 확신을 담은 것입니다. 연간 조정 영업이익률은 약 100bp 확대될 것으로 계속 봅니다. 트릴리움 인수는 2026년 조정 영업이익 금액을 키울 것으로 보며, 늘어난 금융비용까지 감안하면 조정 주당순이익에는 대체로 중립일 것으로 봅니다. 트릴리움 매출의 약 85%는 FCD 에 들어가고, 나머지 15%인 펌프 애프터마켓 사업은 3분기부터 FPD 에 들어갑니다.</p>
+<p>열두 번째 장으로 넘어가겠습니다. 전년 대비 성과는 하반기에 더 빨라질 것으로 봅니다. 유기적 매출은 약 5% 늘 것으로 보는데, 커진 수주잔고, 이어지는 애프터마켓의 힘, 꾸준한 MRO 실적, 그리고 늘어나는 프로젝트 활동이 이끕니다. 상반기의 80/20 역풍은 남은 기간에 걷힐 것으로 봅니다. 하반기 매출 전망은 분쟁이 이어지는 만큼 중동이 상반기와 비슷한 모습일 것을 전제로 합니다. 트릴리움 매출 또한 인수한 수주잔고에서 물건을 내보내면서 하반기 보고 기준 성장에 보탬이 될 것으로 보며, 동시에 80/20 포트폴리오 조치를 실행하겠습니다. 하반기에는 조정 영업이익률이 확대될 것으로 봅니다. 매출 성장과 그에 따른 영업 레버리지, 그리고 플로우서브 비즈니스 시스템의 효과가 이끌고, 하반기에 매출로 바뀔 트릴리움 수주잔고의 마진 특성이 그 일부를 상쇄합니다. 3분기 전망을 보면 유기적 매출은 대체로 보합, 전체 매출 성장률은 한 자릿수 중반으로 봅니다. 3분기 조정 영업이익률은 2분기보다 소폭 확대될 것으로 보며, 순이익은 높아진 세율의 영향까지 감안해 2분기와 비슷할 것으로 봅니다.</p>
+<p>열세 번째 장으로 넘어가겠습니다. 마무리하겠습니다. 저희는 강한 2분기 실적, 특히 앞으로의 매출 성장을 떠받칠 수주를 확보한 것과 사업 전반의 탄탄한 실행을 자랑스럽게 여깁니다. 저희는 2026년에 두 자릿수 조정 주당순이익 성장을 내는 길 위에 확실히 서 있고, 2030년 재무 목표를 향해 계속 나아가고 있습니다. 전 세계 동료의 한결같은 헌신에 감사드립니다. 저희는 사업 전반의 단기·장기 기회에 대해, 그리고 이해관계자를 위해 가치를 만들어 낼 저희 능력에 대해 확신하고 있습니다. 그럼 사회자님, 질문을 받겠습니다.</p>
+<p>사회자: 고맙습니다. 전화로 연결하신 분 가운데 질문하실 분은 전화기 자판의 별표와 숫자 1을 눌러 신호를 보내 주십시오. 스피커폰을 쓰시는 분은 신호가 저희 장비에 닿도록 음소거 기능을 꺼 주십시오. 다시 말씀드립니다. 질문하시려면 별표와 숫자 1을 눌러 주십시오. 잠시 순서를 정리하겠습니다. 첫 번째 질문은 씨티그룹의 앤드루 카플로위츠 님께 받겠습니다.</p>
+<p>앤드루 카플로위츠: 여러분 안녕하십니까.</p>
+<p>스콧 로우: 앤디, 안녕하십니까.</p>
+<p>앤드루 카플로위츠: 스콧, 상반기 수주 성장률이 실제로는 한 자릿수 후반으로 나왔으니 하반기에 한 자릿수 중반을 맞추기 위한 문턱은 그리 높지 않아 보입니다. 다만 2분기에 발전과 에너지, 일반 산업에서 보신 가속이 실제로 무엇이었는지 뜯어봐 주시면 좋겠습니다. 발전은 다들 이해하고 있습니다만, 에너지의 가속은 대체로 말씀하신 LNG 프로젝트 두 건에서 온 것입니까, 아니면 에너지 사업 전반에서 고르게 나온 것이라고 보십니까. 일반 산업의 힘은 이어질 수 있다고 보십니까. 만약 중동 분쟁이 해결된다면 플로우서브가 2026년에 한 자릿수 중반을 넘는 수주 성장을 낼 수도 있겠습니까.</p>
+<p>스콧 로우: 좋은 질문입니다, 앤디. 맨 끝부터 답하자면 저희는 연간 한 자릿수 중반 수주 성장에 확신을 갖고 있습니다. 연초 이후 지금 8%에 와 있고, 3분기와 4분기를 그 선에 맞춰 낼 준비가 아주 좋아 보입니다. 이번 분기 수주를 뜯어보면 저는 사상 최대인 애프터마켓 수주부터 말씀드리고 싶습니다. 거의 7억 달러입니다. 저희 팀에게 대단한 결과입니다. 실적 발표 때마다 계속 말씀드리고 있는데, 애프터마켓에 쏟은 팀의 집중은 정말 훌륭했고, 저희는 「속도가 이긴다」는 말을 되뇌며 고객에게 빠르게 견적을 낼 수 있도록 챙기고 있습니다. 저희 QRC(신속 대응 센터) 망은 고객을 지원하고 운영하는 면에서 있어야 할 자리에 거의 와 있습니다. 저희는 대단히 빠르게 인도합니다. 앞으로도 그 과정을 계속 다듬겠습니다. 고객을 위한 서비스와 해법을 더 많이 만들어 내겠습니다. 애프터마켓 사업과 그 프랜차이즈의 성장을 계속 이어 갈 수 있다고 봅니다. 아마 이것이 가장 큰 이야깃거리일 것입니다.</p>
+<p>말씀하신 전방 시장과 프로젝트를 조금 더 짚어 보겠습니다. 이번 분기에 저희는 조금 큰 프로젝트 네 건을 받았습니다. 크다는 것은 대체로 2,000만 달러가 넘는 것을 말합니다. 그 가운데 두 건이 중동이었습니다. LNG 프로젝트가 두 건이었고 하나는 중동, 하나는 캐나다였습니다. 아시아 지역에서 대형 원자력 수주가 있었고, 저희는 원자력에서 1억 달러가 넘는 규모를 계속 이어 가는 것에 들떠 있습니다. 네 번째 수주는 또 다른 중동 프로젝트였습니다. 대형 프로젝트에서 건강했다고 말씀드리겠습니다만, 결코 한쪽으로 쏠린 것은 아닙니다. 그 점이 앤디가 짚으신 대목과 이어집니다. 저희는 전방 시장 전반이 계속 유지될 것으로 꽤 좋게 봅니다. 이번 분기에 저희 전방 시장 부문 전체가 전년 대비, 직전 분기 대비 모두 성장했습니다. 앞을 내다보는 데 정말 자신이 있습니다. 덧붙여 저희 프로젝트 잠재 목록은 연초 이후로도, 직전 분기 대비로도 늘었고 이것이 3분기와 4분기를 내다볼 좋은 시야를 줍니다. 오늘 저희는 2026년 한 자릿수 중반 성장에 확신이 있습니다. 그것은 당연히 2027년에 한 자릿수 중반 매출 성장을 이루기에도 아주 좋은 바탕이 됩니다.</p>
+<p>앤드루 카플로위츠: 잘 알겠습니다. 아시다시피 FCD 의 마진 개선은 FPD 에 계속 뒤처지고 있고, 중동의 약세가 FCD 의 고정비 흡수를 해치고 있다는 것은 이해합니다. FCD 에는 단순한 고정비 흡수 부진 말고 바로잡아야 할 다른 문제가 있습니까. 하반기 FCD 의 매출 회복과 마진에 대한 확신은 어느 정도입니까. FCD 의 마진 개선 폭이 FPD 를 넘어설 수 있다는 가정은 여전히 유효합니까, 아니면 이제 전망에서 빠진 것입니까.</p>
+<p>에이미 슈웨츠: FCD 의 마진 개선에 대해서는 마진을 좋게 만드는 데 필요한 조치를 저희가 이미 했다고 계속 확신하고 있습니다. 중동이 없었다면 이번 분기 FCD 에서 100bp 넘는 개선을 봤을 것입니다. 하반기에 대한 확신을 말씀드리자면, 하반기의 마진 확대를 실제로 이뤄 내고 FCD 가 과거에 머물던 자리를 넘어서기 시작하도록 하는 조치가 이미 이뤄졌거나 순조롭게 진행 중이라는 점을 짚어 드리고 싶습니다. 80/20 생산 거점 재편을 앞당긴 것을 들 수 있는데, 실제로 상당한 규모의 통합 두 건이 이뤄졌고 하반기에 효과를 낼 것입니다. 또 수주잔고에 확보해 둔 물량 덕분에 매출이 올라옵니다. FCD 전반에 대한 확신과 관련해 마지막으로 말씀드릴 것은, 이 사업이 역사적으로 계절성이 더 컸다는 점입니다. 상반기에 더 보고 싶었던 것은 사실이지만 그래도 전년 대비 마진을 넓혔습니다. 지난해는 FCD 에 개선의 해였고 영업이익률이 15%를 넘겼습니다. 하반기의 준비 상태가 마음에 듭니다.</p>
+<p>앤드루 카플로위츠: 자세히 설명해 주셔서 고맙습니다.</p>
+<p>사회자: 다음 질문은 RBC 캐피털 마켓의 딘 드레이 님께 받겠습니다.</p>
+<p>딘 드레이: 고맙습니다. 여러분 안녕하십니까.</p>
+<p>스콧 로우: 딘, 안녕하십니까.</p>
+<p>딘 드레이: 지금까지의 중동 혼란에 대해, 그리고 무엇보다 거기서 어떤 기회가 나오는지에 대해 구체적으로 말씀해 주신 것이 정말 좋았습니다. 물론 그 기회가 실현되려면 평화가 와야 하겠지요. 이어서 여쭙겠습니다. 고객 현장의 피해에 따른 복구에 대해 추가로 설명해 주셨는데, 5,000만 달러라는 추정은 어떻게 나온 것입니까. 그리고 그 결과로 나올 에너지 안보 확충, 곧 배관과 저장 설비와 관련해 플로우서브가 어디에서 어떻게 참여할지 시장 규모를 가늠해 보신 것이 있습니까. 여기서부터 시작해 보시죠. 고맙습니다.</p>
+<p>스콧 로우: 딘, 그 말씀을 하시니 재미있군요. 저는 지금 당장 휴전을 바라고 있습니다. 중동의 평화는 좀 멀어 보이고, 수십 년, 어쩌면 수백 년 동안 사람들이 바라고 기도해 온 일이지요. 우선 모두를 위해 맥락을 말씀드리겠습니다. 중동은 플로우서브에 중요한 곳입니다. 대략 12~13%입니다. 저희는 제조와 서비스 양쪽에서 이 지역에 큰 거점을 두고 있습니다. 오늘의 상황은 대단히 변화무쌍하다고 말씀드리겠습니다. 지난밤에도 봤고 오늘 아침에도 봤으며 지난 몇 주 동안 계속 봤습니다. 그리고 저희는 이것이 한때의 일이라고 믿으며, 장기적으로는 플로우서브에 엄청난 기회라고 믿는다는 점도 말씀드리고 싶습니다.</p>
+<p>구체적인 질문에 답하자면 저는 이것을 네 가지로 나누고 싶습니다. 첫째는 반복 매출 사업입니다. QRC 망과 이 지역에 걸친 방대한 설치 기반 덕분에 저희에게는 상당한 규모의 반복 매출 사업이 있습니다. 그것이 지금 약 20% 줄어 있습니다. 현장에 갈 수 있는지, 평소처럼 작업을 할 수 있는지에서 영향을 받고 있고, 솔직히 말해 고객이 다른 일과 다른 우선순위에 정신이 팔려 있는 탓도 있습니다. 앞선 설명에서 들으셨듯이 저희는 그것이 하반기까지 이어질 것으로 봅니다. 정확히 어떻게 풀릴지는 저나 여러분이나 비슷한 처지라고 말씀드리겠습니다. 하반기 전제에서 저희는 이 항목이 대체로 지금과 같을 것으로 놓고 있습니다.</p>
+<p>둘째, 대형 프로젝트입니다. 연초에 저희에게는 대형 프로젝트와 기회로 이뤄진 상당한 잠재 목록이 있었습니다. 그 가운데 두 건이 2분기에 결실을 봤고 저희는 이 점이 무척 기쁩니다. 저희는 그 일을 시작하게 되며, 매출은 2027년 쪽에 더 잡힐 것입니다. 이제 그 프로젝트를 실행해 나가겠습니다. 프로젝트 잠재 목록은 여전히 건강하고, 하반기에도 다른 수주가 나올 것으로 봅니다. 더 큰 프로젝트 가운데 일부는 2027년으로 밀릴 가능성이 큽니다.</p>
+<p>셋째, 복구입니다. 준비된 발언에서 5,000만 달러 규모의 복구 활동을 말씀드렸습니다. 저희는 어느 현장이 피해를 입었는지 온전히 파악하고 있고, 어떤 장비를 수리하거나 교체하게 될지도 알아 가고 있습니다. 그 작업은 더디게 진행돼 왔지만 매주 그림이 조금씩 또렷해집니다. 현재로서는 5,000만 달러로 봅니다. 이번 주 상황에 따라 그 숫자는 올라갈 수도 있습니다. 지금 저희가 아는 것과 제한된 현장 접근을 감안하면 꽤 괜찮은 추정이라고 말씀드리겠습니다. 그 가운데 일부를 올해 하반기부터, 그리고 2027년에 걸쳐 수주로 잡기 시작할 것으로 봅니다.</p>
+<p>가장 큰 상은 저희가 이중화라고 부르는 항목에 있습니다. 중동이 배관을 이중으로 깔고 저장 설비를 늘리고 용량을 더 갖춰야 하는 상황을 떠올려 보십시오. 저희는 이런 종류의 일에 아주 큰 상이 걸려 있다고 봅니다. 추정치를 물으셨는데, 그런 종류의 일에 대해서는 아직 숫자를 드릴 준비가 되지 않았습니다. 저희는 고객과 대화하고 있습니다. 이중 배관에 관해서는 이미 공개된 이야기도 있으니 저희가 그 대화 안에 있다고 보셔도 됩니다. 저희는 방대한 설치 기반, 중동에서의 거점, 고객 관계, 그리고 이 지역에서 이미 가진 시장 점유율 덕분에 여기서 이길 자격이 있다고 봅니다. 이중화가 모습을 갖추고 건설이 시작되면 플로우서브가 앞으로의 활동에서 큰 역할을 할 것이라고 확신합니다.</p>
+<p>딘 드레이: 그 기회의 크기를 짚어 주신 방식이 정말 좋습니다. 두 번째 질문은 애프터마켓입니다. 스콧, 애프터마켓이 좋지 않은 신규 장비 프로젝트는 넘기는 방식으로 조직을 만들어 오셨고, 저희는 그것을 프로젝트 선별이라고 불렀습니다. 몇 해째 해 오신 일이고 이제 애프터마켓이 살아나는 것이 보입니다. 이 애프터마켓 성장 가운데 얼마나 많은 부분이 그동안의 선별 작업 덕분입니까. 그리고 그것은 앞으로의 애프터마켓 기회나 지속 가능성에 대해 무엇을 말해 줍니까.</p>
+<p>스콧 로우: 그러겠습니다. 저희가 쓰는 개념은 선별 입찰입니다. 대형 신규 장비 일감을 볼 때 저희는 그런 일이 보통 MRO 반복 애프터마켓 사업보다 마진이 조금 낮다는 것을 알고 있습니다. 저희가 확실히 하고 싶은 것은, 이기게 될 신규 장비 프로젝트가 자산의 수명 내내 저희의 지원을, 그리고 부품과 서비스와 수리를 제공하는 능력을 소중히 여기는 고객과 함께하는 일이어야 한다는 점입니다. 바로 거기서 저희는 아주 까다로워집니다. 긴 애프터마켓 꼬리가 따라올 것을 아는 프로젝트를 이기도록 챙깁니다. 저희는 전체 대형 프로젝트 잠재 목록에서 조금 물러선 셈입니다. 그렇지만 저희가 이기는 일감은 분명히 방대한 설치 기반을 만들어 낼 것이고 앞으로의 강한 애프터마켓을 만들어 낼 것입니다. 중동은 애프터마켓에서 원제작사의 몫을 인정하고 존중하는 지역입니다. 저희가 중동 일감에 정말 힘을 싣는 것은 그들이 그 관계를 소중히 여긴다는 것을 알기 때문입니다.</p>
+<p>앤디의 질문에서 조금 말씀드렸습니다만, 저희는 이번 분기에 애프터마켓에서 7억 달러의 수주를 냈고 이는 사상 최대입니다. 그 상당 부분은 사실 저희 과정에 대한 집중에서 나옵니다. 「속도가 이긴다」가 대단히 중요합니다. 빠르게 견적을 내고, 빠르게 인도하고, 가까이에서 지원하는 것입니다. 저희가 알게 된 것은 그렇게 하면 수주를 잡아내는 비율이 올라가고 방대한 설치 기반을 활용하는 능력이 좋아진다는 점입니다. 다시 말씀드리지만 저는 팀이 만들어 내는 일에 정말 들떠 있고, 시간이 지나면서 애프터마켓 사업을 계속 위로 끌어올릴 수 있다고 확신합니다.</p>
+<p>딘 드레이: 모두 반가운 이야기입니다. 고맙습니다.</p>
+<p>스콧 로우: 딘, 고맙습니다.</p>
+<p>사회자: 다음 질문은 베어드의 마이클 핼로런 님께 받겠습니다.</p>
+<p>마이클 핼로런: 여러분 안녕하십니까.</p>
+<p>스콧 로우: 마이크, 안녕하십니까.</p>
+<p>마이클 핼로런: 전망에 관한 질문입니다. 안녕하십니까. 고맙습니다. 하반기 전망에 대한 질문입니다. 먼저 확인하고 싶은 것은, 상반기에 중동에서 온 6,000만 달러의 역풍이 하반기에도 대략 그만큼으로 보고 계신 금액인지입니다. 그리고 4분기로 가는 순차적인 상승에 대해 말씀해 주시겠습니까. 성장률로 보면 3분기에서 4분기로 가는 가속이 확실히 더 가파른데, 그 정도의 상승은 예전 플로우서브의 모습을 떠올리게 하는 면이 있습니다. 4분기 전망에 대한 확신 뒤에 어떤 요소가 있는지 알고 싶습니다.</p>
+<p>에이미 슈웨츠: 상반기에서 하반기로 넘어가는 부분을 먼저 말씀드리겠습니다. 짚어 주신 몇 가지 가운데 6,000만 달러라는 중동 영향은 역풍의 크기를 가늠하기에 맞는 자리라고 봅니다. 저희는 상반기에 눌려 있던 그 반복 매출 사업의 흐름이 하반기에도 이어지는 것으로 사실상 놓고 있습니다. 반면 상반기에 있었다가 걷히는 것이 몇 가지 있습니다. 첫째는 주로 밸브에 있었던 80/20 역풍입니다. 그 비교 구간을 지나왔고 하반기에는 그것이 저희에게서 멀어지는 것이 보입니다. 상반기 기준으로 매출에 약 200bp 의 역풍이었습니다. 둘째는 연초에 북미에서 있었던 MRO 부진입니다. 그 흐름 역시 잦아들었습니다. 하반기로 가면서 걷힙니다.</p>
+<p>3분기에서 4분기로 가는 상승을 말씀하셨는데, 그것이 저희가 과거에도 봐 온 계절성이라는 점에서 정확한 지적입니다. 지난해만 해도 저희가 실어 보낼 수 있는 수주잔고를 한 해에 걸쳐 소진하면서 3분기에서 4분기로 유기적 매출이 4% 올라가는 것을 실제로 봤습니다. 저희가 보는 3분기에서 4분기로의 상승은 과거에 저희가 낸 결과의 범위를 벗어나지 않습니다. 짚어 드리자면 올해는 2분기 말 기준 수주잔고가 전년 대비 9% 늘었습니다. 여기에는 4분기에 매출로 도움이 될 신규 장비 프로젝트가 들어 있습니다. 저희는 애프터마켓의 힘에 계속 큰 확신을 갖고 있습니다. 4분기의 상승은 상당히 잘 떠받쳐져 있습니다.</p>
+<p>마이클 핼로런: 잘 알겠습니다. 두 번째로, 고객 쪽에서 이런 프로젝트를 밀고 나가는 데 주저함이 있다면 어느 정도입니까. 중동에 대한 말씀은 충분히 이해가 됩니다. 저는 중동 밖에서 고객이 비교적 평소 속도로 움직이고 있는지, 1분기에 있었던 일과 관련해 2분기 수주에 따라잡기가 있었는지, 그리고 이런 환경에서 가격을 어떻게 생각하고 계신지가 궁금합니다.</p>
+<p>스콧 로우: 그러겠습니다, 마이크. 산업별로 나눠 봐야 합니다. 산업별로 짚어 보겠습니다. 에너지 쪽에서 저희가 보고 있는 것은 중동 밖의 에너지 안보입니다. 추가 활동이 보입니다. 캐나다의 LNG 수주는 저희 예상보다 조금 빨리 왔습니다. 저희는 그 가속의 일부가 중동에서 벌어지는 일의 결과일 수 있다고 봅니다. 프로젝트 잠재 목록을 보면 에너지를 지역 단위로 다시 짜고 여러 나라나 여러 지역이 안전한 에너지 공급원을 확보하려는 성격의 다른 기회가 더 있습니다. 앞으로 LNG 가 더 나올 수 있다고 보시면 됩니다. 중류 부문의 건설도 얼마간 보이고, 정유 쪽에서도 자본 지출이 나올 수 있습니다만, 정유는 신규 장비보다는 정유 자산을 아주 높은 수준으로 계속 돌릴 수 있게 하는 쪽이 더 크다고 말씀드리겠습니다.</p>
+<p>발전으로 가면 그 전방 시장, 그 거대한 흐름은 계속 크게 작동하고 있습니다. 지금 저희는 거기서 어떤 둔화도 보지 못하고 있으며, 이는 전통 발전과 원자력 모두 그렇습니다. 발전에 대한 저희 전망은 대단히 강합니다. 저희는 원자력이라는 판에서 좋은 자리에 있고, 새 수주가 나오기 시작할 때 이길 자격이 있다고 봅니다. 이번 분기에 아시아에서 원자로 두 기 수주를 받아 무척 반가웠고, 저희는 신규 원자로 건설과 수명 연장, 전통적인 애프터마켓, 그리고 궁극적으로는 SMR(소형 모듈 원자로) 영역까지 계속 참여할 것으로 봅니다. 일반 산업은 좋게 봅니다. 이번 분기에 제약도 있었고 물도 있었고, 저희에게 꼭 큰 시장은 아니지만 수요가 아주 건강하게 늘어난 다른 영역의 일감도 있었습니다. 하반기를 봐도 그것이 느려질 것 같지 않습니다. 마지막은 화학입니다. 이번 분기에 중동에서 대형 화학 수주가 한 건 있었습니다. 그 대형 수주를 빼면 화학 사업은 안정적이라고 말씀드리겠습니다. 저희 전방 시장 가운데 대체로 보합인 곳은 화학 하나이고 나머지 셋에 대해서는 정말 낙관합니다.</p>
+<p>사회자: 다음은 스티펠의 네이선 존스 님입니다.</p>
+<p>애덤 팔리: 안녕하십니까. 네이선을 대신해 애덤 팔리가 질문드립니다.</p>
+<p>스콧 로우: 애덤, 안녕하십니까.</p>
+<p>애덤 팔리: 안녕하십니까. 중동에 관해 하나 더 여쭙겠습니다. 중동 선적이 밀리고 회수가 느려지는 상황에서 2026년 운전자본을 어떻게 봐야 합니까.</p>
+<p>스콧 로우: 제가 먼저 말씀드리고 에이미가 이어 가겠습니다. 저희는 중동으로 실어 보낼 승인을 기다리며 공장에 묶여 있는 밸브와 펌프 사진을 장에 실었습니다. 분명히 영향이 있습니다. 그곳 상황이 풀리면 저희는 당연히 그 물건을 실어 보내고 더 평소에 가까운 자리로 돌아갈 것으로 봅니다. 에이미, 더 자세히 설명해 주시겠습니까.</p>
+<p>에이미 슈웨츠: 그러겠습니다. 이번 분기 운전자본 성과를 보면 저희는 계속 나아지고 있습니다. 이 영역에서 더 보고 싶고, 중동이 분명히 역풍이었습니다. 스콧이 짚어 주신 두 가지 경로, 아니 저희가 보고 있는 한 가지는 중동으로 가는 선적이 늦어지는 것이며 이는 저희 현금 전환 주기를 늦춥니다. 특히 반복 매출 사업이 그렇습니다. 이 사업은 물건을 실어 보낸 뒤에 매출을 인식하고 대금을 받기 때문입니다. 진행기준으로 인식하는 대형 프로젝트 매출, 특히 이 지역에서 나오는 것에 대해서는 중동 프로젝트와 관련해 일부 고객의 대금 지급 주기가 조금 길어지는 것이 보입니다. 저희는 이를 계속 주의 깊게 지켜보며, 회수를 관리하고 대금이 제대로 들어오도록 내부 규율을 갖추고 있습니다. 운전자본은 지금까지도 그랬듯 앞으로도 저희가 집중할 영역입니다. 많이 좋아진 영역이고 계속 지켜보겠습니다. 중동은 저희가 관리하고 넘어설 또 하나의 상황일 뿐입니다.</p>
+<p>애덤 팔리: 자세히 설명해 주셔서 고맙습니다. 이번에는 FPD 마진으로 넘어가겠습니다. 이번 분기에 전년 대비 100bp 올라 아주 강했습니다. 이번 분기 FPD 마진을 이끈 주된 요인은 무엇이었습니까. 특별한 제품 구성 효과가 있었습니까. 하반기 기대치도 함께 말씀해 주시면 좋겠습니다. 고맙습니다.</p>
+<p>에이미 슈웨츠: 그러겠습니다. 저희는 FPD 에서 계속 마진 확대를 내고 있는 것을 아주 자랑스럽게 여깁니다. 이번 분기에 특이 항목은 없었습니다. 제품 구성을 짚어 주셨는데, 애프터마켓의 힘이 계속 보입니다. 애프터마켓 관점의 사상 최대 수주가 제품 구성에 도움이 될 것입니다. 더 큰 프로젝트가 돌아오면 하반기에 전년 대비로는 그 폭이 다소 완만해질 수 있습니다. 저희가 보고 있는 것은 프로젝트 쪽에서도 실행이 아주 좋다는 점입니다. 이번 분기에 저희가 본 인도의 일부가 그것이었습니다. 이것이 저희 각본입니다. 솔직히 말해 마진을 넓히려고 FPD 에서 돌리고 있는 각본과 같은 것이며, 운영 우수성에 집중하고 80/20 과정의 규율을 지키며 공장을 효율적으로 써서 고객을 만족시키는 것입니다. 앞으로도 같은 일을 더 해 나가겠습니다.</p>
+<p>애덤 팔리: 질문을 받아 주셔서 고맙습니다.</p>
+<p>사회자: 다음은 UBS 의 아밋 메로트라 님입니다.</p>
+<p>아밋 메로트라: 고맙습니다. 안녕하십니까. 애프터마켓으로 다시 돌아가고 싶습니다. 수주 7억 달러에 12% 성장입니다. 그 힘의 상당 부분이 여러분이 일을 더 잘하신 데서 온 것처럼 들렸습니다만, 가격과 물량을 나눠 보면 어떤지, 어느 지역과 어느 시장에서 가장 강한 성장이 나왔는지 알고 싶습니다. 그와 관련해서, 상반기 유기적 성장이 7% 감소였는데 하반기에는 5% 증가로 돌아섭니다. 수주는 확보하셨습니다. 그 전환 가운데 얼마나 많은 부분이 이미 일정이 잡힌 수주잔고로 뒷받침되는지 알고 싶습니다. 그 전환을 실제로 이루는 데 저희가 감안해야 할 변수나 실행 전제가 있습니까.</p>
+<p>스콧 로우: 그러겠습니다. 제가 애프터마켓부터 말씀드리고 하반기 매출의 전환은 에이미가 이어 가겠습니다. 다시 말씀드리지만 7억 달러입니다. 팀이 이뤄 낸 일이 정말 자랑스럽습니다. 앞서 말씀드리지 못했는데, 저희는 애프터마켓 사업에서 계속 큰 진전을 내고 있고 이제 6억 달러를 넘긴 것이 아홉 분기 연속입니다. 저희는 여기서 바닥을 하나 만든 셈이며, 6억에서 6억 5,000만 달러가 저희가 받을 수 있는 몫이라고 보고 그 위에서 정말로 키워 가고 싶습니다. 아시다시피 애프터마켓은 마진에서 계속 웃돈을 유지합니다. 저희 애프터마켓의 상당 부분은 펌프이거나 펌프 부품입니다. 펌프 부품은 밸브 부품과 마찬가지로 대단히 높은 마진 잠재력을 갖고 있습니다. 수리는 저희가 계속 더 잘해 온 영역인데, 그 사업을 키우면서 고객을 위해 수리를 효율적으로 해내고 동시에 그 수리 작업에서 저희가 받을 만하다고 보는 마진을 챙기도록 하고 있습니다. 팀이 전반적인 수리를 개선하는 데 정말 훌륭한 일을 해냈습니다.</p>
+<p>가격과 원가 관점에서 말씀드리면 애프터마켓 사업은 계속 빛나고 있습니다. 저희는 마진을 계속 넓히며 그 사업을 키우고 있습니다. 몇 해 전으로 돌아가 보면, 2023년에 저희는 펌프와 밸브 양쪽에 걸쳐 전담 집중 조직을 두는 조직 설계 변경을 했습니다. 그 노력과 집중이 저희 성공을 돕고 있습니다. 다른 하나는 상업 우수성입니다. 상업 우수성 프로그램에 들어선 지 1년이 됐는데, 예전부터 말씀드렸듯이 저희는 판매 조직이 영업의 기본기를 지키도록 투자하고 있습니다. 그 일부가 시장을 지도로 그리고 고객을 지도로 그리는 것, 거래처별 계획을 갖추는 것, 설치 기반을 눈으로 볼 수 있게 하는 것, 그리고 저희 영업 엔지니어가 받을 수 있는 몫과 걸린 상이 무엇인지 알게 하는 것입니다. 저희는 그들에게 일할 도구를 더 주고 있습니다. 상업 우수성은 아직 초기입니다만 애프터마켓 성장을 떠받치는 아주 좋은 성과가 나오기 시작했습니다.</p>
+<p>에이미 슈웨츠: 하반기 유기적 성장 전제로 넘어가겠습니다. 먼저 상반기에 있었고 걷힌 것을 아는 두 가지 역풍을 다시 말씀드리겠습니다. 첫째는 상반기에 본 80/20 영향이며 주로 밸브에 있었습니다. 약 200bp 의 역풍이었습니다. 저희가 내린 제품 결정에 따른 그 파급 효과는 하반기로 가면서 사라집니다. 둘째는 연초 북미 MRO 부진에서 온 약 200bp 입니다. 그 상황 역시 잦아들었습니다. 저희는 이 영역에서 계속 강한 수주를 보고 있고, 그 수준으로 해낼 수 있다는 확신을 얻었습니다. 저희는 중동의 반복 매출이 좋아지는 것을 전제로 놓지 않고 있습니다. 그것이 저희가 연간 유기적 성장 전망을 낮춘 이유이며, 정확히는 하반기 중동에서 실현되지 않을 것으로 보는 그 받아서 바로 실어 보내는 매출을 반영하기 위한 것입니다.</p>
+<p>그렇게 놓고 나면 나머지, 곧 하반기 유기적 성장의 약 400bp 는 트릴리움을 뺀 기준으로 9% 늘어난 수주잔고가 떠받칩니다. 저희는 그 유기적 성장의 상당 부분이 이미 수주잔고 안에 있다는 것을 높은 확신을 갖고 봅니다. 여기에는 2분기에 받은 프로젝트 수주의 일부가 들어 있는데, 자재를 받고 필요한 설계 작업을 시작하면서 4분기부터 매출로 바뀌기 시작합니다. 이런 요소가 저희 하반기 유기적 성장 전망을 만들어 냈습니다.</p>
+<p>아밋 메로트라: 완벽한 답변입니다. 에이미, 고맙습니다. 이어서 하나만 더 여쭙겠습니다. 대형 에너지, LNG, 원자력 같은 더 크고 긴 주기의 제품이 매출로 바뀔 때 고정비 흡수 측면에서 마진에 도움이 되리라는 것은 알겠습니다만, 저는 그 계약의 경제성이 지금 손익계산서의 마진 구조와 견줘 어떤지가 더 궁금합니다. 이런 대형 에너지와 LNG 프로젝트가 매출로 바뀔 때 마진이 좋아진다고 봐도 되겠습니까. 설명해 주시면 좋겠습니다.</p>
+<p>에이미 슈웨츠: 물론입니다. 물량과 거기서 오는 레버리지는 시간이 지나면서 도움이 됩니다. 애프터마켓 사업은 언제나 신규 장비보다 이익에 더 보탬이 됩니다. 여러 산업을 살펴봐도 그런 구도일 것입니다. 그렇지만 저희는 2030년 마진 목표를 이루는 데 걸림돌이 된다고 보는 프로젝트는 받지 않습니다. 저희가 받아서 수주잔고에 넣는 것은 모두 저희에게 도움이 되고 2030년 마진 목표로 가는 걸음이 된다고 전제하고 있습니다. 그것은 신규 장비에서 얻는 마진을 통해서이기도 하고, 주기 초반에 빠르게 실현하려고 하는 애프터마켓이라는 연금을 통해서이기도 합니다.</p>
+<p>아밋 메로트라: 훌륭합니다. 정말 고맙습니다.</p>
+<p>스콧 로우: 고맙습니다.</p>
+<p>사회자: 다음 질문은 TD 카우언의 조 조르다노 님께 받겠습니다.</p>
+<p>크리스 그렌가: 안녕하십니까. 조를 대신해 크리스 그렌가가 질문드립니다. 질문을 받아 주셔서 고맙습니다. 4분기 성장 상승을 이뤄 내는 데 가장 큰 실행 위험은 무엇이라고 보십니까. 진행을 가로막는 요소입니까, 고객 프로젝트 일정입니까, 수주잔고를 실어 보내는 능력입니까, 아니면 다른 것입니까.</p>
+<p>스콧 로우: 그러겠습니다. 에이미가 앞서 조금 짚었다고 봅니다. 저는 이 일을 해낼 수 있다는 저희 확신을 다시 말씀드리겠습니다. 저희가 실어 보낼 수 있는 수주잔고를 보고 수주잔고 전환율을 볼 때, 이것은 특별한 일이 아닙니다. 저희는 실행하기만 하면 됩니다. 팀은 지난 서너 해 동안 한결같은 실행을 이끌어 내는 데 정말 좋은 일을 해냈습니다. 이를 흔들 수 있는 한 가지는 3분기나 4분기 초의 받아서 바로 실어 보내는 사업일 것입니다. 현재로서는 그 사업의 수준이 어떤지 잘 보이고, 저희는 그것을 정기적으로 추적하고 있습니다. 3월 이후로 정말 뚜렷한 계단식 변화를 봤습니다. 3월, 4월, 5월, 6월에 걸쳐 그 반복 매출과 즉시 처리 사업의 흐름이 좋아지는 것을 봤습니다. 하반기의 바탕에 대해 꽤 좋게 느끼고 있습니다.</p>
+<p>크리스 그렌가: 고맙습니다. 원자력을 언급하셨습니다. 중동 혼란에도 장기 성장 계획을 이룰 수 있다는 확신의 근거를 볼 때, 성장 축 가운데 원자력은 어디쯤에 놓입니까. 지난 몇 달 사이에 고객의 의사결정 속도나 프로젝트 수주, 자금 조달에서 달라진 것이 있어 원자력 전망을 더 좋게 보시게 됐습니까.</p>
+<p>스콧 로우: 그러겠습니다. 저는 원자력에 대해 여전히 대단히 낙관한다고 말씀드리겠습니다. 상반기 원자력 수주는 34% 늘었습니다. 거기에는 신규 원자로 수주가 있고, 북미의 수명 연장이 있고, 일반 애프터마켓이 있습니다. 앞으로도 그 세 가지 지렛대가 계속 작동할 것으로 봅니다. 언론에 나오고 사람들이 늘 읽는 것은 새 전통 원자로에 관한 큰 발표입니다. 거기에는 이해관계자가 아주 많습니다. 정부가 있고, 미국에서는 주정부가 있고 전력회사가 있고 연방정부가 있습니다. 세계 다른 곳에서도 마찬가지로, 이런 프로젝트가 성공하고 앞으로 나아가려면 여러 별이 자리를 맞춰야 합니다. 2분기에 여러 고객과 이야기하고 여러 나라를 다녀 본 결과, 저희는 새 대형 원자로를 둘러싼 바탕에 대해 여전히 대단히 긍정적으로 봅니다.</p>
+<p>미국에는 원자로 열 기라는 구상이 있습니다. 미국 에너지부가 잠재적인 대출 구조에 힘을 실었습니다. 저는 어느 시점에 전력회사든 민간 쪽의 누군가든 연방정부의 대출 구조를 받아들여 앞으로 나아가리라고 봅니다. 첫 번째가 움직이고 나면 앞으로 열 기의 원자로가 발표되는 데까지 꽤 빠르게 갈 것으로 봅니다. 유럽도 에너지와 원자력이 이미 검증된 무대입니다. 동유럽과 유럽 본토에서 새 건설이 어떤 모습일지에 관한 구상이 있습니다. 저희 기대치와 견줘 대체로 순조롭다고 말씀드리겠습니다. 인도는 원자력 계획을 앞으로 밀고 나가는 데서 아주 빠르게 움직이고 있습니다. 인도 시장에서 저희가 참여하고 기여할 수 있는 능력에 대해 아주 좋게 봅니다. 최근에 미국과 사우디아라비아가 원자력 기술을 공유하기로 했다는 발표를 보셨을 것입니다. 그것을 제 단기 각본에 넣어 두지는 않았습니다만, 성과이고 결국은 앞으로 나아갈 일입니다.</p>
+<p>정리하자면 대형 원자로와 수명 연장은 대체로 저희 기대대로 흘러가고 있습니다. 지난해 3분기에 10년에 걸쳐 100억 달러라는 숫자를 말씀드린 것을 기억하신다면, 그것이 시장 규모를 가늠한 값입니다. 저희는 거기서 이길 자격이 있다고 봅니다. 그 궤적이 어떤 모습일지에 들떠 있습니다. 오히려 좋은 쪽으로 놀라운 것은 소형 모듈 원자로(SMR)가 1년 전에 제가 예상했던 것보다 더 빠르게 움직이고 있다는 점입니다. GE 히타치가 건설로 넘어간 것을 보셨을 것입니다. 7월에는 SMR 기업이 일정한 기술 이정표를 달성했다는 발표가 여럿 있었습니다. 다시 한번 말씀드리자면 플로우서브는 앞으로의 SMR 시장에서 대단히 좋은 자리에 있습니다. 마지막으로 덧붙이자면 트릴리움 인수도 있습니다. 트릴리움은 원자력 분야에서 아주 잘합니다. 그 덕분에 저희가 원자로 한 기에서 받을 수 있는 몫이 올라갑니다. 자체적으로는 원자로 한 기당 약 1억 달러의 상이었는데, 트릴리움과 함께라면 1억 1,500만 달러쯤으로 올라갑니다. 저희는 이 시장을 가장 잘 뒷받침하도록 제품과 기술을 계속 맞춰 가고 있으며, 원자력에서의 성장과 세계 무대에서 크게 참여할 능력에 대해 여전히 대단히 낙관합니다.</p>
+<p>크리스 그렌가: 정말 고맙습니다.</p>
+<p>사회자: 오늘 마지막 질문은 뱅크오브아메리카의 앤드루 오빈 님께 받겠습니다.</p>
+<p>앤드루 오빈: 정말 고맙습니다. 두 가지를 밀어 넣겠습니다. 첫째, 하반기 미국 정유 부문의 MRO 와 정기보수 시즌에 대해 어느 정도 시야를 갖고 계십니까. 이 구도가 좀 이상합니다. 정유사가 돈을 워낙 많이 벌고 있어서 한계까지 돌리고 있다는 이야기가 들리는데, 결국 언젠가는 정비를 해야 하지 않겠습니까. 여기에 대해 설명해 주시면 좋겠습니다. 둘째로 LNG 의 일정을 다시 짚어 주시겠습니까. 수주에서 선적까지 어떻게 진행되고 매출은 어떻게 잡히는지, 그리고 잠재 목록에 대한 시야는 어느 정도인지 궁금합니다. 정말 고맙고, 질문을 받아 주셔서 고맙습니다.</p>
+<p>스콧 로우: 그러겠습니다. 앤드루, 미국, 아니 북미 정유에 관해서는 정말 좋은 질문입니다. 저희는 대단히 높은 가동률을 보고 있습니다. 크랙 스프레드가 높아서 돈을 많이 벌고 있습니다. 그 흐름은 사실상 2월 말부터 지금까지 이어졌습니다. 2분기에도 그 구도를 봤습니다. 연초에 실제로 밀린 정기보수를 한두 건 봤습니다. 더 현실적인 표현은 정기보수를 얇게 줄인 것이라고 말씀드리겠습니다. 활동을 줄이고 기간을 짧게 하고 어쩌면 일을 덜 하는 것입니다. 반대편에는 한계까지 돌리면서 정기보수를 하지 않으면 어떤 형태로든 긴급 지출이 나오거나 사업을 빠르게 돌리기 위해 예비 부품을 더 쌓아 두는 일이 생긴다는 점이 있습니다. 저희에게는 이것이 대체로 상쇄된다고 봅니다. MRO 와 애프터마켓이 3분기에 느려지는 나쁜 그림은 보이지 않습니다. 크랙 스프레드가 결국 내려가면 2027년에 더 활발한 정기보수 시즌이 올 수 있다고 봅니다. 저희는 2025년에 그것을 봤고, 그래서 정유사가 장기 계획을 위태롭게 하지 않으면서 2026년에는 꽤 강하게 돌릴 수 있다고 보는 것입니다. 좋은 정유사는 그 일을 해야 한다는 것을 압니다. 저희는 그런 정기보수에 참여하고 있고, 그들이 장비를 다시 올려 계속 돌리려고 급할 때 웃돈을 받고 긴급 작업을 맡게 됩니다. 두 번째로는—</p>
+<p>앤드루 오빈: 그—</p>
+<p>스콧 로우: LNG 는—</p>
+<p>앤드루 오빈: 예, 고맙습니다.</p>
+<p>스콧 로우: LNG 일정은 수주에서 인도까지인데 펌프냐 밸브냐에 따라 다릅니다. 펌프 일정은 대략 18개월입니다. 설계가 더 많이 들어갑니다. 올해 저희가 받은 프로젝트 두 건은 증설이어서 설계 작업의 상당 부분이 이미 돼 있습니다. 그래서 18개월이 아니라 12~14개월쯤으로 보시면 됩니다. 밸브는 LNG 프로젝트에서 보통 12개월입니다.</p>
+<p>앤드루 오빈: 정말 고맙습니다. 좋은 분기를 축하드립니다.</p>
+<p>스콧 로우: 앤드루, 고맙습니다.</p>
+<p>사회자: 고맙습니다. 이것으로 질의응답을 마치겠습니다. 에젤 님, 마무리 말씀을 위해 순서를 돌려드리겠습니다.</p>
+<p>브라이언 에젤: 고맙습니다. 오늘 통화에 함께해 주신 모든 분께 감사드립니다. 저희 2분기 실적에 관해 더 궁금한 점이 있으시면 투자자 관계 팀으로 연락해 주십시오. 3분기가 끝나면 사업 현황을 다시 알려 드리겠습니다. 모두 고맙고 좋은 하루 보내십시오.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good day everyone. Welcome to the Flowserve second quarter 2026 earnings call. Today&#x27;s conference is being recorded. At this time, I would like to turn the conference over to Mr. Brian Ezzell, Vice President of Investor Relations. Please go ahead, sir.
+
+Brian Ezzell: Thank you. Good morning, everyone. Welcome to Flowserve&#x27;s second quarter 2026 business update. I&#x27;m joined by Scott Rowe, Flowserve&#x27;s President and Chief Executive Officer, and Flowserve Chief Financial Officer, Amy Schwetz. Following Scott and Amy&#x27;s prepared remarks, we&#x27;ll open the call for questions. Turning to slide two, our discussion will contain forward-looking statements that are based upon information available as of today. Actual results may differ due to risks and uncertainties. Refer to additional information, including our note on non-GAAP measures in our press release, earnings presentation, and SEC filings, which are available on our website. With that, I will turn it over to Scott.
+
+R. Scott Rowe: Thank you, Brian. Good morning, everyone. Turning to slide three. I&#x27;d like to begin by thanking our associates around the world for their hard work, disciplined execution, and resilience in what remains a dynamic environment. The second quarter was marked by meaningful customer bookings, solid execution, and strong financial performance, building on the momentum of the Flowserve Business System and durable end market demand. Starting off with some key highlights. Bookings were a standout in the quarter, growing double digits year-over-year to $1.35 billion. With record bookings of almost $700 million and adjusted operating margin expanded 70 basis points to 15.3%. That performance drove adjusted earnings per share of $0.95, ahead of our expectations for the quarter. Sales came in modestly ahead of what we outlined in April, down 2% on a reported basis and down 3% on an organic basis versus the prior year period, reflecting ongoing 80/20 actions and the continuing conflict in the Middle East. These results reflect the earnings power we have built over the last three years. Adjusted operating margin has expanded from 9.5% in 2023 to an expected roughly 16% this year, well on the way to our 2030 target of 20%. This expansion has been enabled through operational excellence, the 80/20 program and commercial excellence, all of which are strengthening execution, reducing complexity, and driving sustainable margin expansion. With half the year behind us, we are updating our full year guidance, including modestly lowering our sales outlook due to the expected impact of the conflict in the Middle East, and raising the low end of our adjusted EPS guidance range to reflect strong year-to-date performance and confidence in the back half earnings. Taken together, I am incredibly pleased with the performance in the second quarter and encouraged by the continued progress we are making. Let&#x27;s turn to bookings on slide four. Bookings in the second quarter were $1.35 billion, up 26% versus the prior year period, with a book-to-bill of 1.15 times. We were particularly pleased to see substantial growth in both original equipment and aftermarket bookings in the quarter. The second quarter performance builds our confidence in delivering mid-single-digit organic bookings growth for the full year. Record aftermarket bookings of nearly $700 million grew 12% year-over-year and marked our ninth consecutive quarter above $600 million, as our focus on expanding the aftermarket business continues to deliver results and we drive higher capture rates across our large installed base. Original equipment bookings of roughly $650 million were up 44%, supported by strong commercial activity, a healthy project funnel, MRO bookings in line with expectations, and continued momentum in power and nuclear. We delivered this growth despite the ongoing challenges in the Middle East. The strength and breadth of our bookings this quarter reflect both the health of our end markets and the commercial discipline we are building through the business system and particularly commercial excellence. Underpinning this momentum, our overall project pipeline remains robust and well-balanced across original equipment and aftermarket, giving us good visibility into elevated third quarter bookings and the back half of the year. That strength gives us confidence toward our long-term ambition of mid-single-digit organic sales growth. Importantly, our backlog also continues to grow, creating a runway for future sales growth. Backlog grew 6% sequentially and 9% versus the prior year period, excluding backlog from the Trillium acquisition. Moving to slide five. Growth was broad-based across end markets. In energy, bookings grew 48% in the quarter and 17% year to date, supported by large engineered project awards, including a large LNG project in the Middle East and another large LNG project in Canada. We saw stronger utilization and maintenance activity across many large process facilities around the world. General Industries bookings grew 11% in the quarter and 3% year to date, with continued strength in sectors such as pharmaceuticals and water. We anticipate seeing further growth in areas like food and beverage, pharmaceuticals, mining and agriculture. Chemical bookings grew 7% in the quarter and 5% year to date, consistent with the modest gradual improvement we anticipated, including one large chemical project award in the Middle East. Power bookings grew 39% in the quarter and 7% year to date, driven by continued strength in both nuclear and traditional power generation. Notably, nuclear bookings were over $110 million in the quarter, including an award for new large reactors in Asia and several life extension awards in North America. We are encouraged by this performance, which reflects broad-based demand across existing reactors and new build activity that we expect to continue. We remain optimistic about the growth in the nuclear sector for years to come. The underlying fundamentals across our end markets remain healthy. Our 12-month project funnel expanded again this quarter, both sequentially and year-over-year. The operating environment also remains favorable for continued global aftermarket growth. These trends reinforce our confidence in the durability of demand and keep us well-positioned to deliver on our 2030 targets. As noted last quarter, we believe the broader environment and recent volatility in the Middle East has the potential to drive increased investment in energy security and diversification activities globally, providing another potential long-term tailwind for Flowserve. While it&#x27;s too early to accurately gauge the potential size of incremental energy security investments, we believe the next few years could see more spending in areas of historical Flowserve strength, like downstream refining, storage facilities, LNG, and pipelines. Our diversification within the 3D strategy has positioned the company to manage through dynamic market conditions more effectively. We are encouraged by the bookings trends from the second quarter. Turning to the Middle East on slide six. Consistent with the situation we described at the end of the first quarter, conditions in the region were a headwind in the second quarter, primarily affecting operational activity at customer sites and the timing of customers&#x27; willingness to accept equipment deliveries. The pictures on the slide show pumps and valves at Flowserve facilities awaiting approval to ship into the Middle East region. We have seen no change in cancellation rates in the region, which remains immaterial. As you can see from the pictures, it has become more challenging to determine exactly when product deliveries may occur. Year-to-date, Middle East sales have declined approximately $60 million, an approximate three percentage point headwind to organic sales. Given the nature of our installed base in the region, these headwinds are having a disproportionate impact on FCD as book and ship valve activity has slowed. While FPD has seen some negative impact related to parts and repairs, the larger project backlog in this segment continues to convert to sales. Our number 1 priority remains the safety of our associates across the region. We continue to support our customers as they manage in this dynamic environment. As we have done since the conflict began, we continue to be nimble in our support of our region, leveraging our global presence to best serve our Middle Eastern customers. Looking to the second half of 2026, we continue to anticipate healthy project bookings in the Middle East, though the majority is expected to come from projects that will not convert to sales in 2026. There is also further potential for some large projects originally anticipated in 2026 to push into 2027. Regarding the rebuilding of damaged assets, we have seen some modest restoration activity in certain customer sites. The magnitude thus far has been limited. Our teams are working with customers and, in some cases, performing site assessments to determine the level of restoration activity that may be needed. While it&#x27;s too early to know with certainty, we continue to view rebuild as an incremental bookings opportunity of approximately $50 million in late 2026 and into 2027. We will continue to work with our customers to help them restore and restart their assets as quickly as possible. Looking beyond the second half of 2026 for the Middle East, we see sizable incremental opportunities in the 2027 to 2030 timeframe. We&#x27;re already having discussions with customers about expanding capacity and building redundancy in assets like pipelines and storage facilities, which have the potential to provide additional growth tailwinds for Flowserve. As one of the leading suppliers of flow control solutions in the region, with a large installed base and a long legacy of customer relationships, we believe we are prepared to respond quickly and support our customers as these opportunities develop. Let&#x27;s move to capital allocation on slide seven. Our intentional discipline framework continues to guide our capital allocation decisions, balancing reinvestment in business, strategic M&amp;A, and direct returns to shareholders. We continue to see M&amp;A as an important and attractive way to create shareholder value by growing the business, diversifying our end markets, and expanding our margins. We closed the Trillium Valves Division acquisition on June 30th, and I would like to extend a warm welcome to the Trillium associates around the world. We&#x27;re excited for you to be part of the Flowserve team. The Trillium acquisition is fully aligned with our 3D strategy and further solidifies our ability to capitalize on the power generation megatrend. It extends our leadership in mission-critical flow control solutions, enhances our service capabilities, and expands our global installed base with high aftermarket entitlement. Integration of Trillium Valves is underway using the Flowserve Business System, including our 80/20 operating principles, which we anticipate will enhance operational performance, expand margins, and allow us to serve customers with an even more powerful portfolio of products, services, and aftermarket capabilities. In fact, we have already completed the full 80/20 data analysis. Based on this analysis, in reviewing our Trillium backlog, we expect to drive meaningful margin enhancement and support our value creation objectives moving into 2027. Though there will likely be some headwind to Trillium sales in 2027, given the 80/20 actions. In the quarter, we also completed an acquisition for the remaining equity of a joint venture company in the Middle East. This modest deployment of capital further strengthens our ability to serve customers directly in the region. Beyond M&amp;A, we also view share repurchases as an attractive use of cash when we see dislocation between our share price and our view of the company&#x27;s intrinsic value. Our healthy balance sheet, modest leverage, and improving cash generation give us the flexibility to act decisively while continuing to invest in the business. Combined with the consistent and reliable dividend that reflects our confidence in the durability of our cash flow, returning capital to shareholders is a core discipline component of our framework. Year to date, we returned $80 million to shareholders, including $55 million of dividends and $25 million of share repurchases in the quarter at an average price of $67 per share. Additionally, we repurchased an incremental $25 million of shares in July. Across all of our capital allocation decisions, our focus remains squarely on creating long-term value for our shareholders. In summary, I could not be more pleased with our performance in the quarter and over the last several years. We are gaining momentum and confidence in our long-term 2030 financial targets. The Business System continues to drive results and guide our decision-making. We are beginning to see the benefits of commercial excellence as we have just entered year two of execution. Operational excellence continues to be a tailwind, and our facilities are performing at the highest levels in Flowserve history. This improved productivity gives us the opportunity to drive further roofline consolidation in the years to come. We are now in the third year of portfolio excellence, with many of our business units in year two of 80/20. We are making thoughtful decisions around the portfolio, including the divestiture of a small product line in valves that we expect to close in Q3. You can expect more progress in the second half of 2026 and beyond as we continue to drive complexity reduction while leveraging the tailwinds in our end markets to grow the business with a stronger portfolio. I&#x27;m excited about what we are doing at Flowserve and confident in our ability to continue to make significant progress in a dynamic environment. With that, I&#x27;ll turn the call over to Amy to walk through our financial results and guidance in more detail.
+
+Amy B. Schwetz: Thank you, Scott, and good morning, everyone. Turning to income statement highlights on slide eight. Reported sales were $1.2 billion, down 2% versus the second quarter of 2025, with aftermarket sales growth of 7%, while original equipment was down 11%, primarily due to lower convertible backlog of large engineered projects. MRO sales were in line with our expectations during the quarter. Walking through the sales bridge versus the prior year, we delivered underlying growth of one percentage point, which was offset by an estimated two-point headwind from disruption in the Middle East and a two-point headwind from our 80/20 portfolio actions, resulting in organic sales down 3%. Reported sales benefited 90 basis points from acquisitions and 80 basis points from foreign exchange rates. Both organic and reported sales modestly exceeded our expectations for the quarter. We continue to make progress on our margin objectives, with adjusted gross margin expanding 100 basis points to 35.9%, our 14th consecutive quarter of year-over-year adjusted gross margin expansion, and adjusted operating margin expanding 70 basis points to 15.3%. Margin expansion in the quarter was again driven by the disciplined execution of the Flowserve Business System, with improved margins from 80/20 and strong operational execution, improved commercial discipline, and mix benefits more than offsetting lower volume. Overall, this performance was ahead of our expectation and reflects positive incrementals on lower sales. These results drove adjusted earnings per share of $0.95, up 4% versus the second quarter of 2025. Turning to slide nine. Both segments delivered strong execution and tangible progress on our full year objectives. In FPD, bookings of $938 million were up 30% versus the prior year, an exceptional result driven by strong project activity, including energy security and industrial investments, and continued aftermarket momentum as we capture more business from our large installed base. Sales were $814 million, down 1% versus the prior year period. Adjusted gross margin expanded 100 basis points to 37.8%, driven by mix benefits, 80/20 actions, and improved project execution. Adjusted operating income grew 4% to $173 million, with adjusted operating margins up 100 basis points to 21.3%. In FCD, bookings were up 18% to $417 million, with growth across both original equipment and aftermarket. FCD saw particular strength in nuclear and energy project bookings. Sales were $357 million, down 4%, largely reflecting headwinds from the Middle East run rate business and anticipated 80/20 headwinds. Adjusted gross margin expanded 30 basis points to 31.1%. Adjusted operating income was $45 million, with adjusted operating margin up 40 basis points to 12.6%. Lower Middle East run rate volumes in the quarter, which we anticipate will return when the conflict subsides, along with the challenging executional environment in the region, moderated FCD margin expansion. Moving to Slide 10. We generated $129 million of cash from operations in the quarter, driven by higher earnings, strong working capital management, and cash receipts related to IEPA tariff refund claims accrued in the first quarter. Second quarter free cash flow was 92% of adjusted net earnings, and we continue to expect full-year free cash flow conversion of approximately 90% of adjusted net earnings. We expect cash flow to improve through the balance of 2026, following our typical seasonal patterns and reflecting focused working capital discipline. Our second half cash flow will include modest use of cash for our accelerated footprint realignment, including roofline consolidation, which we expect will drive structural cost savings and improved operating performance over time. Additionally, in July, we received the remaining IEPA tariff cash refunds that were submitted and recognized in our first quarter results. In May, we issued $500 million of 5.7% senior notes due in 2036, with the net proceeds used to fund the Trillium acquisition, which closed on June 30th. Even with the incremental debt, our balance sheet remains very healthy, with net leverage of 1.8 times, providing flexibility for capital allocation. Turning to our full-year outlook on Slide 11. As Scott covered earlier, we delivered exceptional bookings growth in the second quarter, and we continue to expect organic bookings growth of mid-single digits for the year. The complexion of our bookings has evolved. As the ongoing conflict in the Middle East has negatively impacted our run rate, book and ship business in the region. Additionally, the strength in original equipment bookings in Q2 positions us for future sales growth. Though the impact to the second half of this year is more muted based on project start dates impacted by the conflict. This dynamic is muting near-term sales conversion, even as we continue to expand the backlog and build momentum in the back half of the year and into 2027. Based on these updates, we are modestly lowering our sales outlook to the low end of our previous range. We now expect organic sales growth to be down approximately 1%, with roughly 300 basis points of net benefit from acquisitions and divestitures, and an estimated 100 basis point benefit from foreign exchange for total sales growth of approximately 3%. We are also raising the low end of our adjusted earnings per share guidance to $4.05-$4.20, reflecting our continued confidence in delivering another year of double-digit adjusted EPS growth. We continue to expect full-year adjusted operating margin expansion of approximately 100 basis points. The Trillium acquisition is expected to expand adjusted operating profit dollars in 2026 and be roughly neutral to adjusted earnings per share when factoring in incremental financing costs. Approximately 85% of Trillium sales will reside in FCD, with the remaining 15% of pump aftermarket business in FPD starting in the third quarter. Transitioning to Slide 12. We expect year-over-year performance to accelerate in the second half of the year, with organic sales growth of approximately 5%, driven by a larger backlog, continued aftermarket strength, and steady MRO performance and increasing project activity. We anticipate the 80/20 headwind in the first half will abate through the remainder of the year. Our back half sales outlook also contemplates similar performance in the Middle East, given the ongoing conflict. We anticipate Trillium sales will also benefit back half reported growth as we deliver from the acquired backlog while implementing 80/20 portfolio actions. We expect to expand adjusted operating margins in the back half, driven by top-line growth and the associated operating leverage and the ongoing benefits from the Flowserve Business System, partially offset by the margin profile of the Trillium business backlog, expected to convert to sales in the second half of the year. Looking at the third quarter outlook, we anticipate roughly flat organic sales growth and mid-single digit total sales growth. Third quarter adjusted operating margins are expected to expand modestly from Q2, while net earnings are expected to be similar to Q2, including the impact of the higher tax rate. Turning to Slide 13. In closing, we are proud of our strong second quarter results, particularly securing orders to underpin future revenue growth and the solid execution across the business. We remain firmly on track to deliver double-digit adjusted EPS growth in 2026 and make continued progress towards our 2030 financial targets. I want to thank our associates around the world for their continued dedication. We are confident in the near and long-term opportunities across our business and in our ability to create value for our stakeholders. With that, operator, please open the line for questions.
+
+Operator: Thank you. If you are dialed in via the telephone and would like to ask a question, please signal by pressing star one on your telephone keypad. If you are using a speakerphone, please make sure your mute function is turned off to allow your signal to reach our equipment. Once again, press star one to ask a question. We&#x27;ll pause for just a moment to assemble the queue. We will take our first question from Andrew Kaplowitz with Citigroup.
+
+Andrew Kaplowitz: Good morning, everyone.
+
+R. Scott Rowe: Morning, Andy.
+
+Andrew Kaplowitz: Scott, first half bookings growth actually turned out to be high single digits, the bar for the second half to get to mid-single digits isn&#x27;t that high, but maybe you could help us dissect what actually happened in Q2 in terms of the acceleration you saw in power, energy, and general industrial. I think we all understand power, but was the energy acceleration mostly the two LNG projects you mentioned, or would you call it more broad-based across your energy businesses? Do you think your general industrial momentum is sustainable? Could Flowserve actually end up delivering, let&#x27;s call it, mid-single digit plus bookings growth in 2026 if the Middle East conflict were to be resolved?
+
+R. Scott Rowe: Great question, Andy, let me just start. I&#x27;ll start at the very end there saying that we are confident on the mid-single digit bookings growth for the full year. We&#x27;re currently at 8% year to date, our setup looks really good to deliver Q3 and Q4 in line with that. Just breaking down the quarter on bookings, I really want to start with record aftermarket bookings. Nearly $700 million. It&#x27;s a great outcome for our teams. I&#x27;ve continued to say this on earnings calls. The team focus on aftermarket has been fantastic, and we use the mantra of speed wins and making sure that we can quote our customers quickly. Our QRCs are in the neighborhood of where they need to be in terms of operating and supporting our customers. We deliver incredibly fast. We&#x27;re going to continue to refine those processes. We&#x27;re going to continue to do more to drive services and solutions for our customers. We feel good about our ability to continue to sustain growth of the aftermarket business and that franchise. I think that&#x27;s probably the single biggest highlight. Maybe go into some of the end markets and projects that you asked about specifically. In the quarter, we had four larger projects, and larger being kind of greater than $20 million. Two of those were in the Middle East. We had two LNG projects, one Middle East, one in Canada. We had a large nuclear award in Asia region, we&#x27;re excited about continuing to do over $100 million of nuclear. We had the fourth award was another Middle Eastern project. I&#x27;d say, healthy on the large projects, but definitely not an over-rotation. That goes back to your point. We feel reasonably good about the sustainability of the end markets across the board. All of our end market sectors showed growth in the quarter and both year-on-year and sequentially. We feel really good about our ability to look forward. With that said, our project pipeline is up year-to-date and sequentially, that gives us good visibility into Q3 and Q4. Today, we feel confident about the mid-single digit growth into 2026. That obviously provides a really nice backdrop for 2027 in achieving that mid-single digit revenue growth in the 2027 timeframe.
+
+Andrew Kaplowitz: Good color. FCD margin improvement, as you know, continues to lag FPD improvement, and I think we understand the weakness in the Middle East is hurting absorption FCD. Is there anything else going on in FCD besides just under absorption that needs correcting? What&#x27;s your confidence level on the second half FCD ramp and margin? Are you still assuming FCD margin improvement could exceed FPD, or is that now not in guidance?
+
+Amy B. Schwetz: I think that in terms of FCD margin improvement, we remain confident that we&#x27;ve taken the actions that are necessary to improve their margins. Absent the Middle East, we would&#x27;ve seen over 100 basis points of improvement from FCD in the quarter. In terms of confidence in the second half, I&#x27;d just point out that actions have been taken or are well underway to really achieve that margin expansion in the second half and start to see that overdrive in terms of where we&#x27;ve been at historically in FCD. I&#x27;d point out 80-20 footprint acceleration, we actually have two relatively significant consolidations that have taken place and will benefit the second half of the year. Also just volume elevated from what we&#x27;ve secured in the backlog. The last point I&#x27;d make with FCD just overall in terms of our confidence is we have seen more seasonality historically in this business, we&#x27;ve expanded margins year-over-year, albeit we would&#x27;ve liked to have seen more in the first half of the year, but we have expanded margins over last year. Last year was a year of improvement for FCD, where we saw operating margins at over 15%. We like our setup for the back half of the year.
+
+Andrew Kaplowitz: Appreciate all the color.
+
+Operator: We&#x27;ll take our next question from Deane Dray with RBC Capital Markets.
+
+Deane Dray: Thank you. Good morning, everyone.
+
+R. Scott Rowe: Hey, Deane. Good morning.
+
+Deane Dray: Hey, I really appreciate the specifics you provided on both the Middle East disruption so far, also importantly, on what kind of opportunities come out of it. Obviously, we need peace to break out for those opportunities to read through. If we can just follow up, you provided some additional color on the rebuild based upon damage to customer sites. How&#x27;d you land on that $50 million estimate? And then on the energy security build-out that as a consequence of this, the pipelines and storage, do you have any estimate on a TAM of where and how Flowserve would participate in that? Maybe we can start there. Thanks.
+
+R. Scott Rowe: Yeah, Deane, it&#x27;s funny you say that. I&#x27;m hoping for a ceasefire right now. Peace in the Middle East seems like a stretch and something that people have been hoping and praying for decades, if not centuries. Maybe just context for everyone. The Middle East is significant for Flowserve, right? It&#x27;s roughly 12%-13%. We&#x27;ve got a large presence in the region, both from a manufacturing standpoint and a service standpoint. I&#x27;d say, today&#x27;s situation is incredibly dynamic. We saw that over the evening. We&#x27;ve seen it this morning. We&#x27;ve seen it over the last couple of weeks. I also want to just say, we believe that this is temporary or transitory, and we do believe over the long term that this is a massive opportunity for Flowserve. Maybe to hit your specific question, I want to break the kind of categories into four things. One is our run rate business. With our QRC network, with our large installed base across the region, we do have a substantial run rate business. That currently is down about 20%. We&#x27;re being impacted by the ability to go to sites, the ability to conduct our work as we normally would, just quite frankly, our customers being distracted with other things and other priorities. You&#x27;ve heard in the preliminary commentary, that we expect that to continue into the second half of the year. I would say your guess is as good as mine of exactly how that plays out. In our assumptions for the second half, we&#x27;re saying that we&#x27;re roughly going to be the same in that category. On the large projects coming into the year, we had a significant funnel of large projects and opportunities. We saw two of those projects come to fruition in the second quarter, which we&#x27;re super excited about. We&#x27;re going to begin to start some work on that with revenue more in the 2027 timeline. We&#x27;ll begin executing on those projects. The project funnel is still healthy, and I would expect other awards in the second half of the year. Some of those bigger projects will most likely slip into 2027 as well. Getting to restoration. In the prepared remarks, we talked about a $50 million restoration activity. We have a full understanding of what sites have been damaged, and we&#x27;re starting to get an understanding of what equipment will either get repaired or replaced. That work has been slow to develop, but every week we start to get a little bit clearer picture. At this point, we believe it&#x27;s $50 million. Activities this week, that number may go up. I would say that&#x27;s a relatively good estimate given what we know right now and with the limited site access that we have. I would expect to start booking some of that in the second half of this year and then into 2027. The biggest prize is on what we&#x27;re calling the category of redundancy. Think of the Middle East needing to build out redundant pipelines, incremental storage, incremental capacity. We think there&#x27;s a very significant prize for this type of work. You asked for an estimate. We&#x27;re not ready to provide an estimate on that type of work. We are in conversations with our customers. There&#x27;s some public commentary out there about redundant pipelines already, so you could expect that we&#x27;re in those conversations. We believe we have the right to win there because of our large installed base, because of our presence in the Middle East, because of our customer relationships, and because of our existing market share in the region. As this redundancy begins to shape up and the build-out begins, I&#x27;m confident that Flowserve plays a major role in the activities in the future.
+
+Deane Dray: I really like how you&#x27;ve sized that opportunity. My second question is on aftermarket. Scott, you&#x27;ve been working and getting the organization, we called it project selectivity, where you were passing on OE projects that didn&#x27;t have a good aftermarket. You&#x27;ve done this for a couple of years. Now we&#x27;re seeing aftermarket pick up. How much of this growth in aftermarket is a result of prior work in selectivity? What does that say about the opportunity or the sustainability aftermarket going forward?
+
+R. Scott Rowe: Sure. I think the concept that we talk about is selective bidding. When we look at the large original equipment work, we&#x27;re cognizant that typically you&#x27;re going to get a little bit of lower margin on that versus some of the MRO run rate aftermarket business. What we want to make sure is the OE project work that we&#x27;re going to win, we want to make sure it&#x27;s with customers that value our ability to provide support for the life of their asset and our ability to provide the parts, service, and repairs. That&#x27;s where we get really selective is we make sure that we&#x27;re winning projects that we know will have a long aftermarket tail. I&#x27;d say we&#x27;ve kind of pulled back a little bit on our overall large project funnel. With that said, the work that we win is definitely going to drive large installed base. And strong aftermarket for the future. The Middle East is a region that does acknowledge and respect the OEM in terms of that aftermarket pull-through. We really are leaning into the work in the Middle East because we know they value that relationship. I said this in Andy&#x27;s question a little bit earlier. We delivered $700 million of bookings in the aftermarket in the quarter, which is a record. A lot of that is really just on our process focus. The speed wins is super important, quoting fast, delivering fast, and being local to provide that support. What we&#x27;re finding is when we do those things, that our capture rate moves up and our ability to capitalize on our large installed base improves. Again, really excited about what&#x27;s happening with the teams and confident that we can continue to, over time, walk up that aftermarket business on a go-forward basis.
+
+Deane Dray: This is all good to hear. Thank you.
+
+R. Scott Rowe: Thanks, Deane.
+
+Operator: Michael Halloran with Baird has our next question.
+
+Michael Halloran: Hi, everybody.
+
+R. Scott Rowe: Hey, Mike. Morning.
+
+Michael Halloran: Guidance question. Morning. Thank you. Guidance question on the back half of the year. Just confirming that the $60 million headwind in the front half of the year from the Middle East is the dollar number you&#x27;re roughly anticipating back half. Could you talk about the sequential ramp into the fourth quarter? Obviously it&#x27;s the sharper acceleration from a growth perspective, 3Q to 4Q. There&#x27;s elements of Flowserve of old in how sharp that ramp is. Just would like to understand the moving pieces behind the confidence in that kind of 4Q outlay.
+
+Amy B. Schwetz: Let&#x27;s first half to second half, a few things that you pointed out, I think that $60 million of Middle East impact is the right ZIP code to be working with in terms of the headwind. We&#x27;re essentially assuming that that run rate business that we&#x27;ve seen be muted in the first half of the year, that dynamic continues as we look at the second half. A couple of things that abate that we saw in the first half. The first is really that 80/20 headwind that was primarily in valves. We worked through those comps, and we see that move away from us in the second half. That was about 200 basis points over the first half of the year in terms of a sales headwind. The second is really around the North American MRO softness that we saw in the first quarter of the year. That dynamic has subsided as well. It abates as we go into the second half. You commented really on that third to fourth quarter ramp for Flowserve, and you&#x27;re absolutely right that it is seasonality that we&#x27;ve seen in the past. I think even last year, as we actually consumed shippable backlog over the course of the year, we actually saw organic sales ramp 4% from the third quarter to the fourth quarter. The ramp that we&#x27;re expecting to see from 3Q to 4Q is not out of the range of results that we&#x27;ve delivered in the past. I&#x27;d point out that this year we actually have seen a 9% year-over-year increase in our backlog at the end of Q2. That includes OE projects that will give us some revenue benefit in the fourth quarter of the year. We continue to have a lot of confidence in the strength of our aftermarket. The ramp in the fourth quarter is pretty well supported.
+
+Michael Halloran: Yeah. Appreciate that. Secondarily, just customers, how much hesitancy, if there is any, to move forward on some of these projects? The Middle East commentary makes a lot of sense. I&#x27;m curious outside the Middle East, if customers are moving forward at a relatively normal pace, if there&#x27;s been any catch-up in some of the orders in the second quarter for what happened in the first quarter, how they&#x27;re thinking about and how you are thinking about pricing in the context of the environment.
+
+R. Scott Rowe: Sure, Mike. You&#x27;d have to break it by industry. I&#x27;ll just start on the different industries. On the energy side, what we&#x27;re seeing is energy security outside of the Middle East. We are seeing incremental activity. The LNG award in Canada came a little bit faster than we thought. We believe that some of that acceleration is possibly as a result of what&#x27;s happening in the Middle East. When we look at the project funnel, there&#x27;s other opportunities like that that really are trying to regionalize energy and making sure that different countries or different regions has a secure source of energy. I think you can see incremental LNG on a go-forward basis. You see some midstream kind of build out, potentially some capital on the refining side, but I would say less OE on refining and more about making sure that they can continue to run refining assets at a really high level. If you go to power, I would say that end market or that mega trend continues to work in a big way. Right now we don&#x27;t see any slowdown there, that would be both for traditional power and for nuclear. Our outlook on power remains incredibly strong. We&#x27;re well positioned on the nuclear kind of backdrop, we feel good about our right to win as new awards start to move through the system. We were very excited to get awards for two reactors in Asia in this quarter, we expect to continue to be involved in the new reactor build out, the life extension, traditional aftermarket, then ultimately in the space of SMRs. On general industries, we feel good about general industries. We saw work in the quarter Around some, you had some pharmaceutical, we had water, we had other kind of not necessarily large markets for us, but really healthy growth in demand there. I don&#x27;t see that slowing down as we look at the second half of the year. The last one is chemical. We did have a large chemical award in the quarter that was in the Middle East. The rest of outside of that large order, I would say chemical business is stable. Of all our end markets, that&#x27;s the one that&#x27;s roughly flat, and we feel really optimistic about the other three.
+
+Operator: All right. Moving next to Nathan Jones with Stifel.
+
+Adam Farley: Good morning. This is Adam Farley on for Nathan.
+
+R. Scott Rowe: Hey, Adam.
+
+Adam Farley: Good morning. One more on the Middle East. How should we think about working capital in 2026 from the delayed Middle East shipments and slower collections?
+
+R. Scott Rowe: Yeah, I&#x27;ll start, Amy can hit that. We put some pictures on the slide there of valves and pumps that are tied up at our facilities awaiting to get approval to ship to the Middle East. It&#x27;s definitely having an impact. As the situation evolves there, we certainly expect to ship that and get back to a more normal place. Amy, maybe you can provide more details there.
+
+Amy B. Schwetz: Yeah, I think, if we look at our working capital performance in the quarter, we continue to make improvements. We want to see more in this area, the Middle East has certainly been a headwind. Scott&#x27;s pointed out really two ways that we&#x27;re seeing that, or one way that we&#x27;re seeing that in terms of shipments just being slowed into the Middle East, which slows our cash conversion cycle, overall, particularly on that run rate business, where we&#x27;re recognizing revenue and getting payments after shipment. With our POC or our sort of large project revenue, particularly out of the region, we are seeing a little bit elongated payment cycles from some of our customers as it relates to the Middle East projects. We continue to watch that carefully and ensure that we have the appropriate discipline internally to manage those collections and make sure that they&#x27;re coming through overall. Working capital is going to be a focus for us, as it has been. It&#x27;s an area that we&#x27;ve made a lot of improvements in, we continue to watch. The Middle East is just another situation that we&#x27;ll manage and overcome.
+
+Adam Farley: All right. Thank you for that color. Maybe switching gears to FPD margins, really strong in the quarter up 100 basis points year-over-year. What were the primary drivers of FPD margins in the quarter? Were there any discrete mix benefits? Maybe just expectations in the back half. Thank you.
+
+Amy B. Schwetz: Yeah. We&#x27;re super proud of what we&#x27;ve been able to continue to deliver in FPD in terms of margin expansion. No unusual items in the quarter. You pointed out mix. We continue to see that strength in aftermarket. The record bookings from an aftermarket perspective are going to assist with mix. As we see the return of larger projects, that could be a year-over-year moderation that we see in the back half of the year. What we&#x27;re seeing is great execution on the project side as well. That was some of the delivery that we saw in the quarter. This is the playbook. Frankly, it&#x27;s the same playbook that we&#x27;re running for FPD as we look to expand margins, which is the focus on operational excellence, the discipline of the 80/20 process and making our customers happy, in terms of efficient use through our facilities. We&#x27;re going to continue to do more of the same.
+
+Adam Farley: All right. Thank you for taking my questions.
+
+Operator: Moving next to Amit Mehrotra with UBS.
+
+Amit Mehrotra: Thank you. Morning. I just wanted to circle back on the aftermarket, $700 million bookings up 12%. It sounded like a lot of that strength is sort of you guys just doing things better, but I&#x27;d be curious to get a perspective on maybe price versus volume and regions and markets that kind of produce the strongest growth there. Just related to that, obviously, organic growth down 7% in the first half, inflecting to +5 in the back half. You have the bookings. I&#x27;d just be curious to understand how much of that inflection is already supported by that scheduled backlog. Any sort of variables or execution assumptions we have to make to get our confidence around basically hitting that inflection?
+
+R. Scott Rowe: Yeah. I&#x27;ll start with aftermarket, then Amy can talk about the inflection in the back half of the year on the sales number. Again, $700 million. We&#x27;re super proud of what the team&#x27;s able to accomplish there. I didn&#x27;t say this earlier, but we continue to make great progress with that aftermarket business, and we&#x27;re now in the ninth consecutive quarter greater than $600 million. I think we kind of established a floor here, $600 million, $650 million is kind of what we think is our entitlement and we really want to grow on the back of that. As you know, right after market continues to hold a premium in terms of margin, right? We&#x27;ve got a substantial portion of our aftermarket is pumps or pump parts. Pump parts come at a really high margin entitlement as well as the valve parts. Repairs is an area that we&#x27;ve continued to do a much better job at growing that business and making sure that we can do the repairs efficiently for our customers, but also making sure that we can get the margin we believe that we&#x27;re entitled to as we do that repair work. The teams have done a really nice job in improving the overall repair. I&#x27;d say from a price cost standpoint, the aftermarket business continues to shine. We continue to expand our margins and grow that business. I&#x27;ll just go back a few years. In 2023, we made the org design change to really have a dedicated focus team across both pumps and valves. Really, that effort, that focus, is helping us drive success. The other thing would be commercial excellence. As we&#x27;re a year into our Commercial Excellence program, as I&#x27;ve described it historically, we&#x27;re really investing in our sales force to do the good hygiene of selling. Part of that is mapping our markets, mapping our customers, making sure we have account plans, making sure that we have visibility to that installed base, and making sure our sales engineers know what that entitlement and what that prize is. We&#x27;re giving them more tools to do their job. We&#x27;re early days in Commercial Excellence, but we&#x27;re starting to see some really nice wins which support the aftermarket growth.
+
+Amy B. Schwetz: Maybe turning to the organic growth assumptions in the second half of the year, I&#x27;d start by saying, just reiterating those two headwinds that we have in the first half that we know have abated and the first real around the 80/20 impact that we saw in the first half of the year, that was primarily in valves. That was about 200 basis points of headwind. That wraparound effect goes away as we look at the second half of the year in terms of those product decisions that we&#x27;ve made. The second is around 200 basis points of the MRO slowness that we had to start the year in North America. That situation has abated as well. We continue to see strong bookings in this area, and have gained confidence in our ability to perform at those levels. We&#x27;re not assuming that the Middle East improves in terms of run rate, that&#x27;s one of the reasons why we moderated, or the main reason why we moderated our organic growth guidance for the full year to accommodate those run rate book-to-ship sales that we don&#x27;t expect to materialize in the back half of the year in the Middle East. That said, as we look at the remainder, which is, call it 400 basis points of organic growth in the back half of the year, are supported by a backlog that&#x27;s grown 9%, excluding Trillium. We have a high degree of confidence that we have a large amount of that organic growth in the backlog already. That includes some of these project orders that we saw in the second quarter that start to convert to revenue in the fourth quarter of the year as we begin to receive materials and do the necessary engineering associated with these projects. Those are the factors that led to where we&#x27;re at organically in the back half.
+
+Amit Mehrotra: Great. That&#x27;s a perfect answer. Thank you, Amy. Just as a follow-up, as we think about some of these larger, longer cycle products in large energy, LNG, nuclear, et cetera, as they convert to revenue, obviously I assume there&#x27;s an absorption benefit to the margin, but I&#x27;m more interested in kind of the economics of those contracts relative to kind of the P&amp;L margin structure you have today. Is the assumption that there&#x27;s a margin accretion as some of these larger energy LNG products projects kind of convert to revenue? If you could talk about that.
+
+Amy B. Schwetz: Yeah, absolutely. The volume and the leverage that we get from that is a benefit over time. Aftermarket business is always going to be more accretive than original equipment. You can look across a number of industries and that&#x27;s going to be the setup. That said, we&#x27;re not taking projects that we think put a drag on our ability to achieve those 2030 margin targets. Everything that we&#x27;re taking or putting into the backlog is assumed to provide us a benefit and steps towards that 2030 margin target. It&#x27;s through both the margins that we achieve on that original equipment, but also that aftermarket annuity that we look to deliver on quickly in the cycle.
+
+Amit Mehrotra: Wonderful. Thank you so much. Appreciate it.
+
+R. Scott Rowe: Thank you.
+
+Operator: We&#x27;ll take our next question from Joe Giordano with TD Cowen.
+
+Chris Grenga: Hi. Good morning. This is Chris Grenga on for Joe. Thank you for taking the question. What do you view as the biggest execution risk to achieving that 4Q growth ramp? Is it gating factor, customer project timing, ability to ship against backlog, or something else?
+
+R. Scott Rowe: Yeah, I think Amy hit this a little bit earlier. I&#x27;ll just reiterate our confidence in our ability to do this. When we look at our shippable backlog, we look at our backlog conversion rates, this isn&#x27;t something that&#x27;s unusual. We just need to execute. I think the teams have done a really good job over the last three or four years of driving consistent execution. The one thing that could disrupt this is the book and ship business, potentially in the Q3 or early Q4. At this point, we&#x27;ve got good visibility into what the book and ship levels look like, and we track that on a regular basis. We&#x27;ve seen really nice step change really since March. March, April, May, and June, we&#x27;ve seen a nice trajectory of that run rate and in and out business. We feel pretty good about the backdrop in the second half.
+
+Chris Grenga: Thank you. You noted nuclear. When you look at the drivers behind the confidence in achieving the long-term growth plan despite Middle East disruption, where does nuclear rank among those growth vectors? Has anything changed in the pace of customer decision-making or project awards or funding over the last prior month that makes you incrementally more constructive on the outlook for nuclear?
+
+R. Scott Rowe: Sure. Yeah, I would say I&#x27;m still incredibly optimistic about nuclear. Our first half awards for nuclear are up 34%. You&#x27;ve got some new reactor awards in there. You&#x27;ve got some life extensions in North America. We&#x27;ve got our general aftermarket. I&#x27;d say, those three levers will continue to work as we go forward. What&#x27;s in the press and what people read all the time are the big kind of announcements of new traditional reactors. I would say there&#x27;s a lot of stakeholders in those, right? You&#x27;ve got governments. In the U.S., it&#x27;s states, it&#x27;s utilities, it&#x27;s the government. Also around the world, it&#x27;s just a lot of stars have to align to make these projects successful and move forward. I would say, talking to a lot of customers and visiting several countries in the second quarter, we still feel incredibly constructive about the backdrop for new large reactors. There&#x27;s a concept in the U.S. of 10 reactors. The U.S. Department of Energy has leaned in on potential loan structure. I feel like at some point, either a utility or somebody in a private space will take the federal government up on the loan structure and move forward. Once the first one goes, I think you move pretty quickly to getting to 10 announced reactors on a go-forward basis. You&#x27;ve also got Europe that&#x27;s a proven ground for energy and nuclear. There&#x27;s some concepts in Eastern Europe and Europe proper in terms of what those new builds look like. I&#x27;d say we&#x27;re relatively on track to our expectations on that. India is moving very quickly in terms of we&#x27;re moving their nuclear program forward. I feel very good about our participation and ability to serve the Indian market. You recently saw an announcement with the United States and Saudi about sharing of nuclear technology. While I don&#x27;t have that in my short-term playbook, that is a win in something that will ultimately go forward. I would just say in summary, large reactors and life extensions are largely playing out like our expectations. If you remember in Q3 last year, we talked about a $10 billion number over 10 years. That&#x27;s that market ability or market sizing. We believe we&#x27;ve got the right to win there. We&#x27;re excited about what that trajectory looks like. Maybe on the upside, the Small Modular Reactors are probably moving faster than what I expected a year ago. You&#x27;ve seen GE Hitachi move forward into construction. There were several announcements in July with SMR companies and the ability to meet certain technical milestones. I&#x27;d just remind people, Flowserve is incredibly well-positioned in the SMR community as we go forward. Lastly, I&#x27;d just add with the Trillium acquisition, they do really well in the nuclear space. That allows us to move up our entitlement on a reactor. We were organically about $100 million a prize per reactor. With Trillium, that moves up to kind of a $115 million number per reactor. We continue to make sure that we&#x27;re aligning our product and our technology to best support this in market, and I remain very optimistic about our growth in nuclear and our ability to participate in a large way on a global scale.
+
+Chris Grenga: Thanks very much.
+
+Operator: We&#x27;ll take our final question today from Andrew Obin with Bank of America.
+
+Andrew Obin: Thanks so much. I&#x27;ll squeeze in two. First one, just how much visibility do you have on MRO and turnaround sort of outage season in second half in U.S. refining? The dynamic here is weird. We&#x27;re hearing they&#x27;re running all out because they&#x27;re making so much money, but effectively, they have to do maintenance eventually. Just color there. Second, can you remind us just timeline on LNG? How does it progress? How do your revenues progress from order until shipment, and how much visibility do you have in the funnel? Thank you so much, and thank you for taking my question.
+
+R. Scott Rowe: Sure. Yeah. Andrew, on the U.S., I&#x27;ll say North America refineries, a really good question. We&#x27;re seeing incredibly high utilization rates. The crack spreads are high, so they&#x27;re making a lot of money. That really happened from the end of February to now. We saw that dynamic in the second quarter as well. We saw one or two turnarounds that actually got pushed in the early part of the year. I&#x27;d say more realistic is just call it a skinny down turnaround, so just doing less activity, shortening the window for that, and maybe doing less work. The counter to that is if they&#x27;re running flat out and don&#x27;t do a turnaround, what we see is some kind of emergency spending or stacking up more spare parts in the event that they can service their business quickly. I&#x27;d say for us, I think it&#x27;s net neutral. I don&#x27;t see a negative or any negative scenario where the MRO and aftermarket slows in Q3. I think when the crack spreads ultimately do subside, you&#x27;ll see a more robust turnaround season potentially in 2027. We did see that in 2025, and this is why I feel like a lot of the refineries can run pretty hard in 2026 without jeopardizing their long-term program. The good refineries know that they have to do that work. We&#x27;re participating in those turnarounds, and then we&#x27;ll pick up the emergency type work at a premium as they&#x27;re desperate to get equipment on and make sure they can keep running. Secondly-
+
+Andrew Obin: On the-
+
+R. Scott Rowe: On the LNG-
+
+Andrew Obin: Yeah, thanks, Andrew.
+
+R. Scott Rowe: Yeah, on the LNG timeline, kind of book to award, and it depends pumps versus valves. The pump timeline&#x27;s probably 18 months. They are more engineered. The two projects that we booked this year are extensions, and so a lot of that engineering work is done. Maybe you see, call it 12 to 14 months versus an 18-month there. The valves would typically be 12 months on an LNG project.
+
+Andrew Obin: Thank you very much, and congratulations on good quarter.
+
+R. Scott Rowe: Yeah. Thank you, Andrew.
+
+Operator: Thank you. That does conclude the question and answer session. Mr. Ezzell, I will turn things back over to you for any closing comments.
+
+Brian Ezzell: Great. Thank you. Thank you to everyone for joining the call today. If you do have any further questions regarding our second quarter results, please feel free to reach out to the investor relations team, we will look forward to providing another update on our business performance at the end of the third quarter. Thanks to everyone, have a great day.</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 플로우서브 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021','FY2022','FY2023','FY2024','FY2025'];
+const QS=['25년 1Q','25년 2Q','25년 3Q','25년 4Q','26년 1Q','26년 2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[3541,3615,4321,4558,4729]},
+    {name:'영업이익',color:PAL[1],data:[285,222,399,514,636]},
+    {name:'순이익',color:PAL[4],data:[126,189,187,283,346]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[30.1,27.8,30.0,32.2,34.6]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[30.1,27.8,30.0,32.2,34.6]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[8.1,6.1,9.2,11.3,13.5]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[3.6,5.2,4.3,6.2,7.3]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[1145,1188,1174,1222,1068,1169]},
+    {name:'영업이익',color:PAL[1],data:[135,158,160,175,144,163]},
+    {name:'순이익',color:PAL[4],data:[74,82,220,-29,82,99]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[33.1,34.7,34.6,35.9,37.1,35.7]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[33.1,34.7,34.6,35.9,37.1,35.7]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[11.8,13.3,13.6,14.4,13.4,13.9]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[6.5,6.9,18.7,-2.4,7.6,8.5]}
+  ]});
+
+createToggleBarChart($('ch-end'),{labels:['에너지','발전','일반 산업','화학'],
+  legendId:'lg-end',h:300,unit:'%',
+  series:[
+    {name:'2분기 수주 증감',color:PAL[0],unit:'%',data:[48,39,11,7]},
+    {name:'연초 이후 수주 증감',color:PAL[2],unit:'%',data:[17,7,3,5]}
+  ]});
+
+createToggleBarChart($('ch-seg'),{labels:['FPD (펌프)','FCD (밸브)'],
+  legendId:'lg-seg',h:300,unit:'$M',
+  series:[
+    {name:'수주',color:PAL[0],data:[938,417]},
+    {name:'매출',color:PAL[2],data:[814,357]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:QS,legendId:'lg-guide',h:300,unit:'$M',
+  series:[
+    {name:'분기 매출',color:PAL[0],unit:'$M',data:[1145,1188,1174,1222,1068,1169]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='FLS_FY26Q2_20260730_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

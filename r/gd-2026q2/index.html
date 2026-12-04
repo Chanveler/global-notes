@@ -1,0 +1,1801 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  제너럴다이내믹스 (GD) 2026년 2분기 실적 리뷰 — 2026-07-29 컨퍼런스콜
+  · 스켈레톤_V0.html 복제본 · 빌더 빌드/build_gd.py
+  · 12월 결산. 2026Q2 = 2026년 4~6월
+  · 매출 $140.9억(+8.1%) · 영업이익률 10.4%(+40bp) · 주당순이익 $4.24(+13.4%)
+  · 수주잔고 $1,365억 사상 최대(+32%) · 전사 수주 비율 1.4배 · 전투차량 2.1배
+  · 연간 주당순이익 전망 $16.80~16.90 (1월 16.10~16.20 → 4월 16.45~16.55 → 상향)
+  · 질의응답 26문항 전부 수록
+  · 통화에 한국·한국 조선소·함정 정비 언급 «없음» — 확인 불가로 명시
+════════════════════ -->
+<title>제너럴다이내믹스 (GD) 2026년 2분기 실적 리뷰 — 2026-07-29</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">제너럴다이내믹스</span>
+  <span class="tb-code">GD · 뉴욕증권거래소</span>
+  <span class="tb-price">매출 $140.9억</span>
+  <span class="tb-chg">전년 대비 +8.1%</span>
+  <span class="tb-badge">수주잔고 $1,365억 사상 최대</span>
+  <span class="tb-date">콜 <b>2026-07-29</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>제너럴다이내믹스 (GD) 2026년 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+방산 4개 부문 + 걸프스트림 민항기 — <b>수주잔고와 잠수함 건조 속도</b> 가 실적을 정하는 회사 |
+실적 이벤트 리포트 | 콜 <b>2026-07-29</b> · 분기종료 <b>2026-06-30</b> |
+회계 <b>US GAAP</b> · 통화 <b>USD</b> · <b>12월 결산</b> |
+데이터: 컨퍼런스콜 전문 · stockanalysis 재무 집계
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 긍정</span>
+    <span class="badge b-green">수주잔고 $1,365억 · 전년 대비 +32%</span>
+    <span class="badge b-green">네 부문 모두 수주 비율 1배 초과</span>
+    <span class="badge b-green">연간 주당순이익 전망 두 번째 상향</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적 (2026년 2분기 · 분기종료 2026-06-30 · US GAAP)</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출액 $140.94억</b> (<span class="up">+8.1%</span> 전년 대비,
+            <span class="up">+4.5%</span> 전분기 대비) — 회사 표기 <b>141억 달러</b>.
+            상반기 누계 <b>$275.75억</b> 으로 <span class="up">+9.1%</span></li>
+        <li><b>영업이익 $14.60억</b>, 영업이익률 <b>10.4%</b>
+            (<span class="up">+40bp</span> 전년 대비) — 회사가 이익 증가의 축으로
+            <b>매출 성장과 이익률 개선이 겹친 것</b> 을 들었음</li>
+        <li><b>주당순이익 $4.24</b> (<span class="up">+$0.50 · +13.4%</span> 전년 대비) —
+            회사가 <b>시장 예상치를 $0.28 웃돌았다</b> 고 직접 밝혔음</li>
+        <li><b>수주잔고 $1,365억</b> (<span class="up">+32%</span> 전년 대비) —
+            <b>사상 최대</b> 이며 <b>네 부문 각각도 사상 최대</b>.
+            옵션·부정수량계약을 포함한 총 추정 계약 가치는 <b>$1,869억</b></li>
+        <li><b>연간 전망 상향</b> — 주당순이익 <b>$16.80~16.90</b>.
+            1월 $16.10~16.20 → 4월 $16.45~16.55 → 이번이 <b>세 번째 제시이자 두 번째 상향</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>버지니아급 블록 6 계약이 아직 나오지 않았음</b> — 해군장관 승인 소식은 나왔으나
+            회사는 <b>「계약이 곧 나올 것이라고 전해 들었다」</b> 까지만 말했음.
+            계약 조건과 회계 처리는 <b>수주 확정 뒤로 미뤘음</b>.
+            증권가가 이 계약을 <b>1년 가까이</b> 기다려 왔다는 지적이 질의응답에서 나왔음</li>
+        <li><b>하반기 현금은 상반기보다 가벼움</b> — 회사가 네 가지를 미리 짚었음.
+            <b>설비투자 확대 · 연금 납입 약 $5억 · 하반기 현금 납세 $5억 초과 ·
+            유럽 지상시스템 선수금 소진</b>. 연간 잉여현금흐름 전환율은 <b>약 105%</b> 로 제시</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">매출액</div><div class="kpi-val">$140.9억</div><div class="kpi-sub"><span class="up">전년 대비 +8.1%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">영업이익률</div><div class="kpi-val">10.4%</div><div class="kpi-sub"><span class="up">+40bp</span></div></div>
+    <div class="kpi"><div class="kpi-lab">주당순이익</div><div class="kpi-val">$4.24</div><div class="kpi-sub"><span class="up">+13.4%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">수주잔고</div><div class="kpi-val">$1,365억</div><div class="kpi-sub"><span class="up">+32% · 사상 최대</span></div></div>
+    <div class="kpi"><div class="kpi-lab">수주 비율</div><div class="kpi-val">1.4배</div><div class="kpi-sub">전투차량 2.1배</div></div>
+    <div class="kpi"><div class="kpi-lab">잉여현금흐름</div><div class="kpi-val">$16.4억</div><div class="kpi-sub">전환율 142%</div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — <b>이번 분기의 실체는 이익이 아니라 수주잔고임</b>.
+    매출·이익 증가는 매끄러웠으나 놀랄 대목은 아니고, <b>수주잔고가 1년 만에 32% 불어난 것</b> 이
+    앞으로 몇 해의 매출을 미리 정해 놓았음.</div>
+  <p class="note">회계기준은 <b>US GAAP 단일</b> 임. 회사는 별도 비회계기준 주당순이익을 제시하지 않음.
+    <b>컨센서스 수치를 직접 확보하지 못했음</b> — 회사가 「예상치를 $0.28 웃돌았다」고 밝혔으므로
+    역산하면 주당순이익 컨센서스는 <b>약 $3.96</b> 이나, 이는 회사 발언에서 되짚은 값이지
+    별도 자료로 확인한 값이 아님. 매출 컨센서스는 <b>「확인 불가」</b> 로 남김.
+    ⚠ 회사가 밝힌 분기 영업이익 <b>$14.60억</b> 과 stockanalysis 집계 <b>$14.63억</b> 이 다름 —
+    본문 판정은 <b>회사 값</b> 을 쓰고 ②③ 시계열은 집계 값을 그대로 두었음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2021~FY2025)</h2>
+<p class="sub">US GAAP · <b>12월 결산</b>. 아래는 <b>2026년 2분기 이전까지의 확정 연도</b> 임.
+  회사가 제시한 2026년 연간 전망은 ⑥ 에 따로 실었음.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">40,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><rect x="88.17599999999999" y="121.6072" width="34.016" height="174.3928" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="116.6072" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">38,469</text><rect x="126.19199999999998" y="276.1394666666667" width="34.016" height="19.860533333333308" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="271.1394666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,381</text><rect x="164.20799999999997" y="281.23493333333334" width="34.016" height="14.765066666666655" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="276.23493333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,257</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><rect x="246.57600000000002" y="117.35493333333332" width="34.016" height="178.64506666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="112.35493333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">39,407</text><rect x="284.59200000000004" y="275.14213333333333" width="34.016" height="20.857866666666666" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="270.14213333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,601</text><rect x="322.608" y="280.632" width="34.016" height="15.367999999999995" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="275.632" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,390</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="404.976" y="104.36693333333332" width="34.016" height="191.63306666666668" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="99.36693333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42,272</text><rect x="442.992" y="279.1949333333333" width="34.016" height="16.805066666666676" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="274.1949333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,707</text><rect x="481.008" y="280.972" width="34.016" height="15.02800000000002" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="275.972" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,315</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="563.3760000000001" y="79.68746666666667" width="34.016" height="216.31253333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="74.68746666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">47,716</text><rect x="601.392" y="274.38053333333335" width="34.016" height="21.619466666666654" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="269.38053333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,769</text><rect x="639.4080000000001" y="278.85493333333335" width="34.016" height="17.14506666666665" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="273.85493333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,782</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="721.7760000000001" y="57.77333333333334" width="34.016" height="238.22666666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="52.77333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">52,550</text><rect x="759.792" y="271.4293333333333" width="34.016" height="24.570666666666682" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="266.4293333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,420</text><rect x="797.8080000000001" y="276.9146666666667" width="34.016" height="19.085333333333324" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="271.9146666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,210</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="164" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="143.2,140.95999999999998 301.6,136.88 460,176.32 618.4000000000001,160 776.8000000000001,155.92" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="140.95999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="136.88" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="176.32" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="160" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="155.92" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($백만) / 우축 점선 = 영업이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><polyline points="66,62.28 262,61.119999999999976 458,72.72 654,77.35999999999999 850,80.84" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="62.28" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="61.119999999999976" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="72.72" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="77.35999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="80.84" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,123.75999999999999 262,120.28 458,153.92 654,140 850,136.51999999999998" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="123.75999999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="120.28" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="153.92" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="140" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="136.51999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,157.4 262,156.24 458,165.51999999999998 654,164.36 850,163.2" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="157.4" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="156.24" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="165.51999999999998" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="164.36" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="163.2" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>38,469</td><td>39,407</td><td>42,272</td><td>47,716</td><td><b>52,550</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>4,381</td><td>4,601</td><td>3,707</td><td>4,769</td><td><b>5,420</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>3,257</td><td>3,390</td><td>3,315</td><td>3,782</td><td><b>4,210</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>16.7</td><td>16.8</td><td>15.8</td><td>15.4</td><td><b>15.1</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>11.4</td><td>11.7</td><td>8.8</td><td>10.0</td><td><b>10.3</b></td></tr>
+<tr><td>순이익률 (%)</td><td>8.5</td><td>8.6</td><td>7.8</td><td>7.9</td><td><b>8.0</b></td></tr>
+<tr><td>주당순이익 ($)</td><td>11.55</td><td>12.19</td><td>12.02</td><td>13.63</td><td><b>15.45</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>3,364</td><td>3,485</td><td>3,802</td><td>3,190</td><td><b>3,949</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>매출은 두 해 사이에 $423억 → 526억</b> 으로 뛰었고
+  영업이익률도 <b>8.8% → 10.3%</b> 로 되돌아왔음. 이익률 바닥이 FY2023 이었다는 점이
+  이 표에서 가장 또렷하게 보임.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.
+  ⚠ <b>집계 기준 영업이익은 회사 발표와 조금 다름</b> — 회사가 밝힌 2026년 2분기 영업이익이
+  $14.60억인 반면 집계는 $14.63억이고, 회사 기준 2025년 2분기 영업이익률은 10.0%인 반면
+  집계로 계산하면 10.2%임. 두 값의 차이는 <b>산정 범위</b> 에서 오며, 본문 판정은 회사 값을 씀.
+  ⚠ 회사는 <b>부문별 연간 금액을 콜에서 나열하지 않았음</b> — 위 표는 전사 합계뿐임.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 (최근 6개 분기)</h2>
+<p class="sub">2025년 1분기부터 2026년 2분기까지. <b>12월 결산이므로 2026년 2분기 = 4~6월</b> 임.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="130" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 1Q</text><rect x="84.48" y="129.7672" width="27.679999999999996" height="166.2328" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="98.32000000000001" y="124.7672" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,223</text><rect x="116.16" y="278.4968" width="27.679999999999996" height="17.503199999999993" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="130" y="273.4968" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,287</text><rect x="147.84" y="282.4816" width="27.679999999999996" height="13.518399999999986" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="161.68" y="277.4816" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">994</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 2Q</text><rect x="216.48000000000002" y="118.64240000000001" width="27.679999999999996" height="177.3576" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="230.32000000000002" y="113.64240000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13,041</text><rect x="248.16000000000003" y="277.98" width="27.679999999999996" height="18.019999999999982" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="272.98" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,325</text><rect x="279.84000000000003" y="282.2096" width="27.679999999999996" height="13.790399999999977" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="293.68" y="277.2096" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,014</text><text x="394" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 3Q</text><rect x="348.48" y="120.4648" width="27.679999999999996" height="175.5352" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="362.32" y="115.4648" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,907</text><rect x="380.16" y="277.64" width="27.679999999999996" height="18.360000000000014" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="394" y="272.64" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,350</text><rect x="411.84000000000003" y="281.5976" width="27.679999999999996" height="14.4024" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="425.68" y="276.5976" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,059</text><text x="526" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 4Q</text><rect x="480.48" y="100.44560000000001" width="27.679999999999996" height="195.5544" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="494.32" y="95.44560000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,379</text><rect x="512.1600000000001" y="276.1712" width="27.679999999999996" height="19.8288" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="526" y="271.1712" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,458</text><rect x="543.84" y="280.4552" width="27.679999999999996" height="15.54480000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="557.6800000000001" y="275.4552" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,143</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 1Q</text><rect x="612.48" y="112.6584" width="27.679999999999996" height="183.3416" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="626.32" y="107.6584" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13,481</text><rect x="644.16" y="276.6744" width="27.679999999999996" height="19.32560000000001" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="271.6744" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,421</text><rect x="675.84" y="280.7" width="27.679999999999996" height="15.300000000000011" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="689.6800000000001" y="275.7" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,125</text><text x="790" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 2Q</text><rect x="744.48" y="104.32159999999999" width="27.679999999999996" height="191.6784" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="758.32" y="99.32159999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,094</text><rect x="776.16" y="276.1032" width="27.679999999999996" height="19.896799999999985" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="790" y="271.1032" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,463</text><rect x="807.84" y="280.224" width="27.679999999999996" height="15.77600000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="821.6800000000001" y="275.224" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,160</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="164" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="130,153.2 262,157.28 394,153.2 526,158.64 658,153.2 790,154.56" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="130" cy="153.2" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="157.28" r="3.5" fill="#fbbf24"></circle><circle cx="394" cy="153.2" r="3.5" fill="#fbbf24"></circle><circle cx="526" cy="158.64" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="153.2" r="3.5" fill="#fbbf24"></circle><circle cx="790" cy="154.56" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($백만) / 우축 점선 = 영업이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 1Q</text><text x="222.8" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 2Q</text><text x="379.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 3Q</text><text x="536.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25년 4Q</text><text x="693.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26년 2Q</text><polyline points="66,76.19999999999999 222.8,83.16 379.6,79.68 536.4000000000001,83.16 693.2,71.56 850,76.19999999999999" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="76.19999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="83.16" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="79.68" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="83.16" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="71.56" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="76.19999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,134.2 222.8,137.68 379.6,134.2 536.4000000000001,138.84 693.2,134.2 850,135.36" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="134.2" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="137.68" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="134.2" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="138.84" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="134.2" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="135.36" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,162.04000000000002 222.8,165.51999999999998 379.6,160.88 536.4000000000001,164.36 693.2,159.72 850,160.88" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="162.04000000000002" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="222.8" cy="165.51999999999998" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="379.6" cy="160.88" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="536.4000000000001" cy="164.36" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="693.2" cy="159.72" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="160.88" r="3.8" fill="#22d3ee" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25년 1Q</th><th>25년 2Q</th><th>25년 3Q</th><th>25년 4Q</th><th>26년 1Q</th><th>26년 2Q</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>12,223</td><td>13,041</td><td>12,907</td><td>14,379</td><td>13,481</td><td><b>14,094</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td>1,287</td><td>1,325</td><td>1,350</td><td>1,458</td><td>1,421</td><td><b>1,463</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>994</td><td>1,014</td><td>1,059</td><td>1,143</td><td>1,125</td><td><b>1,160</b></td></tr>
+<tr><td>매출총이익률 (%)</td><td>15.5</td><td>14.9</td><td>15.2</td><td>14.9</td><td>15.9</td><td><b>15.5</b></td></tr>
+<tr><td>영업이익률 (%)</td><td>10.5</td><td>10.2</td><td>10.5</td><td>10.1</td><td>10.5</td><td><b>10.4</b></td></tr>
+<tr><td>주당순이익 ($)</td><td>3.66</td><td>3.74</td><td>3.88</td><td>4.17</td><td>4.10</td><td><b>4.24</b></td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>−292</td><td>1,397</td><td>1,894</td><td>950</td><td>1,949</td><td><b>1,643</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>주당순이익이 여섯 분기 내리 올라갔음</b>.
+  영업이익률은 10.1~10.5% 사이에서 거의 움직이지 않았으므로,
+  <b>이익 증가의 대부분은 매출 규모</b> 에서 나왔다고 읽는 편이 맞음.</div>
+<p class="note"><b>출처</b>: stockanalysis 집계. ⚠ 집계 영업이익률(10.4%)과 회사 표기(10.4%)는 같으나
+  <b>전년 동기 기준선이 다름</b> — 회사는 2025년 2분기를 10.0%로 놓고 40bp 개선이라 했고,
+  집계로 계산하면 10.2%여서 개선 폭이 20bp가 됨.
+  ⚠ 1분기 잉여현금흐름이 해마다 음수·소폭인 것은 이 회사의 계절성임 —
+  2025년 1분기는 −$2.92억이었고 2026년 1분기는 $19.49억으로 크게 달랐음.
+  ⚠ <b>수주잔고 시계열은 회사가 콜에서 이번 분기 값과 전년 대비 증감률만 밝혔음</b> —
+  분기별 시계열은 「확인 불가」임.</p>
+</div>
+</section>
+<section id="s-mix">
+<div class="card">
+<h2>🧩 부문별 실적 &amp; 수주</h2>
+<p class="sub">방산 3개 부문(전투차량·해양·기술)과 민항기(항공)를 함께 가진 구조임.
+  이번 분기는 <b>항공과 해양이 끌고 전투차량과 기술이 제자리</b> 였음.</p>
+<div class="chart" id="ch-seg" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#252d3a" stroke-width="1"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-10</text><line x1="64" x2="856" y1="198" y2="198" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="140" y2="140" stroke="#252d3a" stroke-width="1"></line><text x="56" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="64" x2="856" y1="82" y2="82" stroke="#252d3a" stroke-width="1"></line><text x="56" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><text x="14" y="16" font-size="11" fill="#b9c2d0">%</text><text x="163" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">항공</text><rect x="119" y="110.41999999999999" width="42" height="87.58000000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="140" y="105.41999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">15</text><rect x="165" y="43.72" width="42" height="154.28" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="186" y="38.72" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">27</text><text x="361" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전투차량</text><rect x="317" y="196.26" width="42" height="1.740000000000009" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="338" y="191.26" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">0.3</text><rect x="363" y="198" width="42" height="11.02000000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="384" y="222.02" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-1.9</text><text x="559" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">해양</text><rect x="515" y="137.68" width="42" height="60.31999999999999" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="536" y="132.68" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">10</text><rect x="561" y="96.5" width="42" height="101.5" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="582" y="91.5" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">18</text><text x="757" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">기술</text><rect x="713" y="174.22" width="42" height="23.78" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="734" y="169.22" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4.1</text><rect x="759" y="185.82" width="42" height="12.180000000000007" fill="#fbbf24" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="780" y="180.82" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2.1</text></svg></div><div class="legend" id="lg-seg" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출 증감</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(251, 191, 36);"></span>영업이익 증감</label></div>
+<p class="cap">2026년 2분기 부문별 매출·영업이익 증감(전년 대비 %).</p>
+
+<h3>부문별 손익</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>부문</th><th>매출</th><th>영업이익</th><th>영업이익률</th><th class="rel">회사 발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>항공 (걸프스트림·제트에이비에이션)</td><td>$35억 <span class="up">+15.1%</span></td>
+  <td>$5.10억 <span class="up">+26.6%</span></td><td>14.5% <span class="up">+130bp</span></td>
+  <td class="rel">인도 <b>41대</b> 로 전년 동기·전분기보다 각각 <b>3대</b> 많고 <b>계획보다도 많았음</b>.
+    회사가 <b>「특별히 언급할 만한 일회성 항목은 없다」</b> 고 못 박았음</td></tr>
+<tr><td>전투차량</td><td>$23억 <span style="color:var(--muted)">소폭 증가</span></td>
+  <td>$3.18억 <span class="dn">−$0.06억</span></td><td>13.9% <span class="dn">−30bp</span></td>
+  <td class="rel">병기·전술시스템과 유럽 지상시스템의 증가를 <b>지상시스템 감소</b> 가 상쇄.
+    이익률 하락은 <b>제품 구성</b> 탓이라고 밝혔음</td></tr>
+<tr class="hl"><td>해양 (일렉트릭보트·배스·나스코)</td><td><span class="up">+10.4%</span></td>
+  <td><span class="up">+17.5%</span></td><td><span class="up">+40bp</span></td>
+  <td class="rel">컬럼비아급·버지니아급이 끌었고, <b>성장률로는 나스코와 배스가 처음으로 일렉트릭보트를 앞질렀음</b>.
+    회사가 <b>「뚜렷하고 측정 가능한 생산성 향상」</b> 이라고 표현</td></tr>
+<tr><td>기술 (미션시스템·GDIT)</td><td>$36억 <span class="up">+4.1%</span></td>
+  <td>$3.39억 <span class="up">+2.1%</span></td><td>9.4% <span class="dn">−20bp</span></td>
+  <td class="rel">미션시스템이 앞장섰고 해외 사업이 <b>2024년 이후 35% 이상</b> 커졌음.
+    정보기술 서비스는 <b>조달 주기 장기화</b> 가 이어짐</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ <b>해양 부문의 매출·이익 금액을 회사가 콜에서 밝히지 않았음</b> — 증감률만 제시했음.
+  전사 매출에서 나머지 세 부문을 빼면 <b>약 $46.8억</b> 이 나오나 이는 반올림된 부문 금액에서
+  되짚은 값이므로 참고용임. 부문 영업이익 금액은 「확인 불가」로 남김.</p>
+
+<h3>수주와 수주잔고</h3>
+<div class="chart" id="ch-bb" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="256" y2="256" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">1</text><line x1="64" x2="856" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">2</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">3</text><text x="14" y="16" font-size="11" fill="#b9c2d0">배</text><text x="143.2" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전사</text><rect x="122.19999999999999" y="147.73333333333335" width="42" height="108.26666666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="142.73333333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1.4</text><text x="301.6" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">항공</text><rect x="280.6" y="140" width="42" height="116" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="135" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1.5</text><text x="460" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">방산 3개 부문</text><rect x="439" y="147.73333333333335" width="42" height="108.26666666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="142.73333333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1.4</text><text x="618.4000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전투차량</text><rect x="597.4000000000001" y="93.6" width="42" height="162.4" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="88.6" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2.1</text><text x="776.8000000000001" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">기술</text><rect x="755.8000000000001" y="170.93333333333334" width="42" height="85.06666666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="165.93333333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1.1</text></svg></div><div class="legend" id="lg-bb" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>수주 비율</label></div>
+<p class="cap">2026년 2분기 수주 비율(book-to-bill, 배). 해양 부문 개별 값은 회사가 밝히지 않았음.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>이번 분기</th><th class="rel">회사 발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>총 수주</td><td><b>약 $200억</b></td>
+  <td class="rel"><b>「200억 달러에 조금 못 미치는」</b> 수주. 전사 수주 비율 <b>1.4배</b>,
+    <b>네 부문 모두 1배 초과</b></td></tr>
+<tr class="hl"><td>수주잔고</td><td><b>$1,365억</b> <span class="up">+32%</span></td>
+  <td class="rel"><b>사상 최대</b> 이며 <b>네 부문 각각도 사상 최대</b></td></tr>
+<tr><td>총 추정 계약 가치</td><td><b>$1,869억</b></td>
+  <td class="rel">옵션과 부정수량계약(IDIQ)을 포함한 값</td></tr>
+<tr><td>항공 수주 비율</td><td>1.5배</td>
+  <td class="rel">항공기 주문이 전년 동기보다 <b>16대</b>, 전분기보다 <b>20대</b> 많음.
+    <b>2022년 이후 가장 강한 상반기 수주</b>. 최근 12개월 기준 1.3배</td></tr>
+<tr class="hl"><td>전투차량 수주 비율</td><td><b>2.1배</b></td>
+  <td class="rel">캐나다군 <b>장갑전투지원차량(ACSV)</b> 을 비롯한 대형 계약.
+    수주의 상당 부분이 <b>지상시스템</b> 에서 나왔음</td></tr>
+<tr><td>기술 수주 비율</td><td>1.1배</td>
+  <td class="rel">최근 12개월 기준 1.3배. GDIT의 <b>기타거래권한(OTA) 수주가 상반기에만
+    지난해 한 해 전체보다 많았음</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>수주잔고 +32%는 매출 증가율(+8.1%)의 네 배임</b>.
+  당장의 손익보다 <b>앞으로 몇 해의 매출 바닥이 올라간 것</b> 이 이번 분기의 실제 내용임.</div>
+<p class="note"><b>출처</b>: 2026-07-29 컨퍼런스콜 준비발언. ⚠ 회사는 <b>해양 부문의 개별 수주 비율과
+  수주잔고 금액을 밝히지 않았음</b> — 「네 부문 모두 1배를 넘었고 각각 사상 최대」라는 표현뿐임.
+  ⚠ <b>버지니아급 블록 6 계약은 이번 수주에 들어 있지 않음</b> — 회사가 「계약이 곧 나온다고
+  전해 들었다」고만 밝혔음.</p>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜 · 주요 코멘트 + 주요 Q&amp;A</h2>
+<p class="sub">2026-07-29 · 발언자 피비 노바코빅(회장 겸 최고경영자) · 대니 딥(사장) ·
+  킴 커리아(최고재무책임자). <b>질의응답 26문항 전부</b> 를 실었음. 원문 전문은 부록에 있음.</p>
+
+<h3>4.1 ▶️ 주요 코멘트 (준비발언 핵심)</h3>
+<div class="comment">
+  <div class="h">수주잔고 $1,365억 · 전년 대비 +32%</div>
+  이번 분기 수주는 <b>「200억 달러에 조금 못 미치는」</b> 규모였고 전사 수주 비율은 <b>1.4배</b> 임.
+  <b>네 개 사업 부문 모두 1배를 넘었고, 네 부문 각각이 사상 최대 수주잔고</b> 를 기록했음.
+  옵션과 부정수량계약을 포함한 총 추정 계약 가치는 <b>$1,869억</b> 임.
+  항공은 금액 기준 <b>1.5배</b> 로 <b>2022년 이후 가장 강한 상반기</b> 였고,
+  방산 쪽은 1.4배, 그중 전투차량이 <b>2.1배</b> 로 앞장섰음.
+</div>
+<div class="comment">
+  <div class="h">잠수함 건조 속도 · 컬럼비아 인정 공수 상반기 +37%</div>
+  일렉트릭보트의 컬럼비아 사업에서 <b>투입 공수 인정분이 전년 동기·전분기 대비 모두 크게 늘었고
+  상반기 누계로 37% 많았음</b>. 공정 순서상 결정적인 자재의 입고도 <b>전년 동기 대비 65% 증가</b> 했음.
+  배스아이언웍스는 최근 인도한 <b>DDG 51 구축함을 계획보다 거의 석 달 앞당겨</b> 인도했음.
+  회사는 이 부문을 <b>「잠수함과 수상전투함, 지원함의 인도를 앞당겨 주주 가치를 앞당길 수 있는 곳」</b>
+  이라고 표현했음.
+</div>
+<div class="comment">
+  <div class="h">조선 인력 · 「해군이 도왔다」</div>
+  인력 확보 질문에 회사는 <b>「조선소에 필요한 인원을 확보하고 유지하는 능력에 아주 만족한다」</b> 고
+  답했고, 피비 노바코빅이 <b>「해군이 그 부분에서 도움을 주었다」</b> 고 덧붙였음.
+  증산 관점에서도 <b>「인력 확보에서 맞춰야 할 목표를 정확히 맞추고 있다」</b> 고 밝혔음.
+  <b>병목은 인력이 아니라 「크고 복잡한 구성품의 공급원이 하나뿐인 경우」</b> 라고 두 차례 짚었음.
+</div>
+<div class="comment">
+  <div class="h">항공 · 인도 41대와 이익률 14.5%</div>
+  분기 인도 <b>41대</b> 는 전년 동기·전분기보다 각각 3대 많고 <b>계획보다도 많았음</b>.
+  매출은 <b>+15.1%</b>, 영업이익은 <b>+26.6%</b>, 이익률은 <b>130bp</b> 올랐음.
+  회사가 <b>「특별히 언급할 만한 일회성 항목은 없다」</b> 고 밝힌 점이 중요함.
+  다만 전분기 대비 전체 이익률이 낮아진 것은 <b>제품 구성과 판매관리비·연구개발비 증가</b> 탓임.
+</div>
+<div class="comment">
+  <div class="h">현금 · 상반기 영업현금흐름 $40억 초과</div>
+  분기 영업현금흐름 <b>$19억</b>, 1분기 $22억을 합쳐 상반기 <b>$40억 초과</b> 임.
+  영업 운전자본을 2025년 말보다 <b>$10억 넘게</b> 줄였음. 분기 잉여현금흐름은 <b>$16억</b>,
+  전환율 <b>142%</b>, 상반기는 <b>$36억</b> 에 전환율 150% 초과임.
+  다만 연간 전환율은 <b>약 105%</b> 로 제시했고, 하반기가 가벼운 이유로
+  <b>설비투자 확대 · 연금 약 $5억 납입 · 현금 납세 $5억 초과 · 유럽 지상시스템 선수금 소진</b>
+  네 가지를 들었음.
+</div>
+<div class="comment">
+  <div class="h">재무구조 · 순차입금 $32억으로 축소</div>
+  분기 말 현금 <b>$43억</b>, 순차입금 <b>$32억</b> 으로 전분기보다 <b>$12억</b> 줄었음.
+  6월 만기 채권 <b>$5억</b> 을 상환했고 8월 만기 <b>$5억</b> 도 보유 현금으로 갚을 계획이며
+  <b>올해 차환 계획은 없다</b> 고 밝혔음. 배당 <b>$4.3억</b>, 자사주 매입은
+  <b>희석 방어 목적의 약 $1억</b> 뿐임. 순이자비용은 분기 <b>$0.49억</b> 으로
+  전년 동기 $0.88억보다 줄었는데, <b>2026년에는 기업어음 시장을 이용하지 않았기 때문</b> 임.
+</div>
+<div class="comment">
+  <div class="h">전투차량 · 「미국의 동맹국들이 수요를 끌고 있음」</div>
+  회사가 <b>「전투차량 제품 수요는 강하고, 주로 미국의 동맹국들이 끌고 있다」</b> 고 밝혔음.
+  이번 분기 대형 수주에는 <b>캐나다군 장갑전투지원차량(ACSV)</b> 이 들어 있음.
+  앞으로도 <b>유럽 지상시스템은 두 자릿수 성장</b>, 병기·전술시스템은
+  <b>야포·미사일 구성품·155밀리 탄약</b> 으로 두 자릿수 성장을 이어가 부문 전체를
+  <b>한 자릿수 후반 성장</b> 으로 끌 것으로 봤음.
+</div>
+<div class="comment">
+  <div class="h">2026년 전망 · 주당순이익 $16.80~16.90</div>
+  부문별로 <b>항공 매출 약 $138억·이익률 14.7%</b>(걸프스트림 인도 약 <b>160대</b>),
+  <b>전투차량 약 $98억·13.8%</b>, <b>해양 약 $180억·7.4%</b>, <b>기술 $141억·9.4%</b> 임.
+  전사로는 <b>매출 약 $557억, 영업이익률 10.5%</b> 이고 주당순이익은
+  <b>$16.80~16.90</b> 임. 1월 $16.10~16.20, 4월 $16.45~16.55에서 <b>두 번째 상향</b> 임.
+</div>
+
+<h3>4.2 ▶️ 주요 Q&amp;A (전 26문항)</h3>
+
+<div class="qa">
+<div class="q">Q1. 데이비드 스트라우스 (웰스파고) — 항공 수주잔고가 생산 연수로 몇 년 치인지, 잔고를 줄이려면 생산을 얼마나 더 올릴 수 있는지.</div>
+<div class="a">A1. <b>기종별 연수는 밝히지 않겠다고 선을 그었음</b>. 피비 노바코빅은
+  <b>「얼마 전부터 기종별로 몇 년 치인지 같은 세부 사항을 알려 드리지 않는다」</b> 며
+  <b>경쟁상 민감한 문제</b> 가 되었기 때문이라고 답했음. 대신 <b>공급망은 안정됐고
+  모든 제품에서 학습곡선을 타고 내려가는 중</b> 이며 <b>완성 작업은 속도의 문제</b> 라고 밝혔음.
+  구체적인 계획은 <b>내년에</b> 제시하겠다고 했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q2. 데이비드 스트라우스 (웰스파고) — 해양의 하반기 성장이 거의 없어 보이는데, 성장이 뚜렷하게 꺾일 이유가 있는지.</div>
+<div class="a">A2. <b>하반기 둔화는 자재 입고 시점의 문제라고 답했음</b>. 대니 딥은
+  <b>「상반기에 받은 자재를 이제 실제로 장착하고 있는 국면」</b> 이라며,
+  2026년 해양 매출을 2025년보다 <b>거의 $13억</b> 늘렸고 이는 회사 예상마저 넘어선 값이라고 밝혔음.
+  앞으로도 커지되 그 속도 그대로는 아닐 수 있다고 했고,
+  <b>「실행해야 할 물량이 그저 쌓여 있어 크게 느려질 것으로 보지 않는다」</b> 고 못 박았음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q3. 론 엡스타인 (뱅크오브아메리카 메릴린치) — 버지니아급 잠수함 건조 속도가 지금 어디까지 왔는지, 아직 연 1.3~1.4척 수준인지.</div>
+<div class="a">A3. <b>정확한 건조 속도는 해군에 맡긴다며 밝히지 않았음</b>. 다만
+  <b>「2030년대 초에 버지니아급 두 척과 컬럼비아급 한 척을 만드는 것을 목표」</b> 로 하고 있으며
+  <b>「그 길 위에 있고 지금 시점에서 있어야 할 자리에 정확히 와 있다」</b> 고 답했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q4. 론 엡스타인 (뱅크오브아메리카 메릴린치) — 공급망에서 진전을 보고 있는지. 그것이 걸림돌 가운데 하나였다는 이해가 맞는지.</div>
+<div class="a">A4. <b>공급업체의 속도와 납품 주기가 눈에 띄게 좋아졌다고 확인했음</b>.
+  다만 <b>「공급원이 하나뿐인 품목처럼 아직 까다로운 영역이 남아 있다」</b> 고 덧붙였고,
+  전반적으로는 좋아지고 있으며 <b>앞으로도 좋아질 것으로 보고 그에 기대고 있다</b> 고 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q5. 론 엡스타인 (뱅크오브아메리카 메릴린치) — 2027 회계연도 예산 과정을 어떻게 보는지.</div>
+<div class="a">A5. <b>「예산에 영향을 주는 요인이 과거보다 훨씬 많아졌다」</b> 고 답했음.
+  회사 사업 상당수가 <b>기본 예산</b> 에 잡혀 있다고 했고, 조정 절차가 중요한 이유로
+  <b>「무기 생산이 꽤 오랫동안 아주 낮은 속도로만 이뤄져 왔고, 지금의 위협 환경에 맞춰
+  생산을 끌어올리려면 추가 재원이 필요하다」</b> 는 점을 들었음.
+  <b>산업 전체에 해당하는 이야기</b> 라고 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q6. 마일스 월턴 (울프리서치) — 인수합병 환경을 어떻게 보는지. 재무구조가 탄탄한데 다시 나설 뜻이 있는지.</div>
+<div class="a">A6. <b>「늘 들여다보되 절대 말하지 않는 사안」</b> 이라고 답했음.
+  피비 노바코빅은 <b>「잘 던지셨다」</b> 면서도 말하는 것이 현명하지 않다고 봤고,
+  <b>「늘 염두에 두고 있으니 안심해도 된다」</b> 는 선에서 마무리했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q7. 마일스 월턴 (울프리서치) — 말할 수 없더라도 인수를 보는 방식 자체가 달라진 부분이 있는지.</div>
+<div class="a">A7. <b>「아니다. 늘 같은 방식으로 봐 왔다」</b> 고 잘라 답했음.
+  판단 시점으로 <b>「현금과 관련한 다른 의무를 어느 정도 마쳤을 때」</b> 와
+  <b>「특별히 매력적인 소규모 보완 인수 건이 나왔을 때」</b> 두 가지를 들었음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q8. 마일스 월턴 (울프리서치) — 고체 로켓 모터 이원화 흐름에서 병기·전술시스템 쪽으로 물량이 들어오고 있는지.</div>
+<div class="a">A8. <b>주계약자가 아니라 협력업체 위치임을 분명히 했음</b>. 대니 딥은
+  병기·전술시스템에서 <b>구동장치와 모터 케이스</b>, 미션시스템에서 <b>유도장치와 부품</b> 을
+  대부분의 미사일에 넣고 있다고 밝혔고, <b>주계약자들이 맺은 기본계약에 맞춰
+  증산을 위한 대응 계약을 함께 맺어 두었다</b> 고 했음.
+  다만 <b>「저희는 공급망의 일부이지 그쪽의 주계약자는 아니다」</b> 라고 못 박았음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q9. 로버트 스탈라드 (버티컬리서치) — 그룹 전체의 공급망이 나아지고 있는지, 남은 걱정 영역이 있는지.</div>
+<div class="a">A9. <b>납품 주기가 눈에 띄게 좋아졌다고 확인했음</b>. 대니 딥은
+  <b>「걱정되는 영역은 사실 달라지지 않았다」</b> 며 <b>크고 복잡한 구성품의 공급원이 하나뿐인 경우</b> 를
+  다시 지목했고, 그것이 <b>진행 속도를 정하는 요인</b> 이 될 수 있다고 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q10. 로버트 스탈라드 (버티컬리서치) — 해군장관이 버지니아급 블록 6을 승인했다는데, 블록 5와 계약 조건이나 회계 처리가 어떻게 달라질지.</div>
+<div class="a">A10. <b>답을 수주 확정 뒤로 미뤘음</b>. 피비 노바코빅은
+  <b>「저희도 그 소식을 보았다」</b> 며 <b>「계약이 곧 나올 것이라고 전해 들었다」</b> 고 밝혔고,
+  <b>「수주가 확정된 뒤에 말씀드리는 편이 낫다」</b> 고 했음.
+  이번 분기 수주잔고에는 아직 들어 있지 않음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q11. 더그 하네드 (번스타인) — 전투차량 수주가 유럽 바깥에서 크게 늘었는데, 지역별 성장을 앞으로 어떻게 보는지.</div>
+<div class="a">A11. <b>두 축을 제시했음</b>. <b>유럽 지상시스템</b> 은 위협 환경과 전투지원차량 수요로
+  <b>두 자릿수 성장</b>, <b>병기·전술시스템</b> 은 <b>야포·미사일 구성품·155밀리 탄약</b> 으로
+  두 자릿수 성장을 볼 것으로 답했음. 미국 <b>지상시스템</b> 은 <b>「지금이 전환기」</b> 라고 했고,
+  앞의 두 축이 부문 전체를 <b>한 자릿수 후반 성장</b> 으로 끌 것으로 봤음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q12. 더그 하네드 (번스타인) — G400에서 G800까지 갖추는 제품군 구성을 어떻게 보는지, 어떤 고객에게 통하고 가격 면의 이익률 기회가 있는지.</div>
+<div class="a">A12. <b>가격 이야기는 하지 않겠다고 선을 그었음</b>. 다만
+  <b>「고객이 실제로 수행하는 임무를 만족시키려고 이 제품군을 만들었다」</b> 며,
+  여러 기종을 갖추려는 고객과 <b>대형 캐빈만 필요한 고객</b> 이 나뉜다고 답했음.
+  <b>「신제품이 수요를 만들어 왔다」</b> 는 견해를 되풀이했고
+  <b>「이것은 아주 건강한 제품군」</b> 이라고 표현했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q13. 실라 카야오글루 (제프리스) — 항공 이익률이 상반기에 100bp 올랐는데 여기서부터의 기준선을 어떻게 봐야 하는지.</div>
+<div class="a">A13. <b>3분기는 2분기와 비슷하고 4분기가 가장 좋다고 답했음</b>. 대니 딥은
+  이유로 <b>모든 기종의 학습곡선 하락</b> 과 <b>유리한 제품 구성</b> 두 가지를 들었고,
+  <b>「이익률은 대체로 그 근처에 머물 것이고 제품 구성에 따라 약간씩 오르내릴 것」</b>
+  이라고 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q14. 실라 카야오글루 (제프리스) — 해양의 인력과 공급망 상황, 위험 요인, 그리고 지금 이익률을 기준선으로 봐도 되는지.</div>
+<div class="a">A14. <b>인력은 걱정거리가 아니라고 답했음</b>. 대니 딥은
+  <b>「필요한 인원을 확보하고 유지하는 능력에 아주 만족한다」</b> 고 했고
+  피비 노바코빅이 <b>「해군이 그 부분에서 도움을 주었다」</b> 고 덧붙였음.
+  이익률 개선의 요인으로는 <b>처리량 증가, 현장 개선, 공급망 개선</b> 을 들었고
+  <b>「이 느리고 꾸준한 북소리가 이어질 것」</b> 이라고 표현했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q15. 세스 사이프먼 (JP모건) — 잠수함이 아닌 수상함 쪽의 성장 여지를 가늠할 방법이 있는지.</div>
+<div class="a">A15. <b>배스와 나스코를 나눠 답했음</b>. <b>배스</b> 는 처리량과 생산성 개선으로 성장을 잇고,
+  <b>나스코</b> 는 수요 증가와 <b>급유함·지원함·보급함의 학습곡선 하락</b> 이 끌 것으로 봤음.
+  나스코에 대해 <b>「급유함이나 잠수함 모함 같은 복잡한 보조함을 설계하고 만들 수 있는 역량」</b> 과
+  <b>여유 생산능력</b> 을 함께 짚었음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q16. 세스 사이프먼 (JP모건) — 확정가 계약으로 옮기려는 행정부 방침이 GDIT에 얼마나 빨리 영향을 줄지.</div>
+<div class="a">A16. <b>확정가 확대를 환영한다고 답했음</b>.
+  <b>「적절하고 고객이 원할 때 확정가 계약을 늘 권해 왔다」</b> 고 했고,
+  아울러 <b>민첩한 획득 사업과 조달 경로</b> 에도 큰 관심이 있다고 밝혔음.
+  <b>「GDIT는 실행이 아주 빠르다」</b> 며 최근 몇 해의 투자가 자리를 잡아 주었다고 했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q17. 가우탐 칸나 (TD코웬) — 몇 해 뒤의 항공 이익률 여지에 대한 의견을 줄 수 있는지.</div>
+<div class="a">A17. <b>앞선 해의 이익률은 말하지 않겠다고 답을 끊었음</b>. 피비 노바코빅은
+  <b>「지금 경영진 임기를 통틀어 몇 해 앞의 수치를 드린 적이 거의 없다」</b> 며,
+  <b>제트에이비에이션과 걸프스트림 모두 성적이 좋고 앞으로도 나아질 것</b> 이라고만 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q18. 가우탐 칸나 (TD코웬) — 과거 최고 이익률을 앞으로 24개월의 기준선으로 삼아도 되는지.</div>
+<div class="a">A18. <b>과거 최고치와의 비교 자체를 물리쳤음</b>.
+  <b>「과거 최고치는 사실상 제품 하나에서 나온 것이었고 지금은 대형 캐빈부터 중형 캐빈까지 아우르는
+  제품군」</b> 이며 <b>기종마다 이익률이 다를 수밖에 없다</b> 고 답했음.
+  <b>「얼마나 좋아질 수 있는지를 말씀드리는 일은 하지 않겠다」</b> 고 못 박았음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q19. 가우탐 칸나 (TD코웬) — 잠수함 계약 발주를 서두르게 만드는 힘이 무엇인지, 한 분기 더 미뤄지면 무엇을 잃는지.</div>
+<div class="a">A19. <b>「고객과 잠수함 산업기반이 뜻을 같이하고 있다」</b> 고 답했음.
+  이유로 <b>산업기반 안정</b> 과 <b>장기 개발 사업에 앞선 장납기 자재의 사전 계약</b> 을 들었고,
+  계약이 나오면 <b>「저희가 예상한 모습일 것이며 특히 공급망이 크게 반길 것」</b> 이라고 밝혔음.
+  ⚠ <b>미뤄질 때의 손실은 구체적으로 답하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q20. 크리스틴 리왁 (모건스탠리) — 인공지능의 역할과 GDIT의 자리를 어떻게 보는지. 이것이 이익 성장을 앞당기는지, 아니면 효율이 시장 규모를 줄이는지.</div>
+<div class="a">A20. <b>축소가 아니라 확장 쪽으로 답했음</b>. GDIT가 이른바
+  <b>「디지털 가속기」</b> 에 투자하며 <b>인공지능과 자동화에 일찍 집중</b> 해 왔고,
+  지금은 <b>인공지능이 사이버보안과 아주 촘촘히 엮이며 그 기회가 사실상 GDIT 사업 대부분에 걸쳐
+  있다</b> 고 밝혔음. ⚠ <b>시장 규모 축소 가능성에 대해서는 직접 답하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q21. 크리스틴 리왁 (모건스탠리) — 비즈니스 제트기가 명품 시장을 닮아 가는데, 가격 결정력이 명품 수준 이익률까지 갈 여지가 있는지.</div>
+<div class="a">A21. <b>「명품」이라는 규정을 정면으로 물리쳤음</b>. 피비 노바코빅은
+  <b>「그것은 이 제품의 성격을 잘못 짚은 표현」</b> 이라며 <b>「이것은 도구」</b> 이고
+  포춘 500대 기업에게 <b>업무용 도구</b> 라고 답했음. 고액 자산가조차
+  <b>효율·안전·일의 성사</b> 를 이유로 든다고 했고
+  <b>「지중해를 도는 호화 요트가 아니다」</b> 라고 못 박았음.
+  ⚠ <b>이익률 수치는 끝내 제시하지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q22. 스콧 도이슐 (도이체방크) — G700 이익률이 성숙 단계에 가까워졌는지, 아직 간격이 남아 있는지.</div>
+<div class="a">A22. <b>아직 곡선을 타고 내려가는 중이라고 답했음</b>. 대니 딥은
+  특히 <b>완성 작업</b> 쪽에 여지가 있다고 했고 <b>G700과 G800 양쪽에서 그것이 보인다</b> 며
+  <b>「두 기종 모두 더 나아질 여지가 있다」</b> 고 밝혔음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q23. 스콧 도이슐 (도이체방크) — G300과 G400의 개발 일정과 취항 시점 전망.</div>
+<div class="a">A23. <b>취항 시점 추정은 하지 않겠다고 답했음</b> — <b>「속도는 규제 당국이 정한다」</b> 는 이유임.
+  다만 <b>생산 공백을 스스로 밝혔음</b>: <b>G280 마지막 기체가 내년 2분기 인도</b> 이고
+  <b>G300 시작은 2027년 말이나 2028년 초</b> 여서 <b>계획된 생산 공백</b> 이 생김.
+  <b>대형 캐빈 이야기는 내년에</b> 더 하겠다고 했고, G400은 개발에 속도를 냈으며
+  <b>앞으로 몇 분기 안에</b> 더 밝히겠다고 했음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q24. 스콧 도이슐 (도이체방크) — 그 생산 공백이 고정비 배부에 부담을 만드는지.</div>
+<div class="a">A24. <b>「없다」고 잘라 답했음</b>. 근거로 <b>협력사와 맺은 합의</b> 를 들었고,
+  그 협력사가 <b>「이런 환경에서도 훌륭하게 해내고 있고 품질에 대한 집요한 집중을 이어 가고 있다」</b>
+  고 덧붙였음. 다만 <b>올해 말에 일부 생산이 조금 늦어질 수 있다</b> 고 했음.
+  ⚠ <b>협력사 이름은 밝히지 않았음</b>.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q25. 존 고딘 (시티그룹) — 항공 공급망이 잘 돌아가는 것이 특별한 무언가 덕인지, 다른 곳의 문제가 그 회사들만의 사정인지.</div>
+<div class="a">A25. <b>다른 회사 사정은 말하지 않겠다면서 자사 방식만 설명했음</b>. 대니 딥은
+  <b>「필요한 기간만큼 저희 생산 계획을 공급망에 열어 보여 주고 있다」</b> 며
+  핵심 공급업체와 <b>아주 촘촘히 엮여 있다</b> 고 밝혔음. 피비 노바코빅은
+  <b>「공급망이 일정대로 만들어 낼 수 있었던 것이 주문을 끌어가는 데 큰 도움이 되었다」</b> 고 덧붙였음.</div>
+</div>
+
+<div class="qa">
+<div class="q">Q26. 존 고딘 (시티그룹) — 기술 부문이 예산 임시 편성 장기화나 반대로 요구안에 가까운 예산에 얼마나 민감한지.</div>
+<div class="a">A26. <b>「회전이 빠른 사업이라 임시 편성을 꽤 잘 관리해 왔다」</b> 고 답했음.
+  다만 <b>「너무 길게 이어지지만 않는다면」</b> 이라는 단서를 달았음.
+  <b>미션시스템</b> 이 오래된 체계에서 신규 사업·신제품 투자로 탈바꿈해 결과가 나타나기 시작했다고 했고,
+  <b>GDIT는 검증된 사업 후보군이 $1,200억을 넘는다</b> 고 밝혔음.</div>
+</div>
+
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>동맹국 지상장비 수요</b> — 회사가 <b>「전투차량 제품 수요는 강하고, 주로 미국의 동맹국들이
+  끌고 있다」</b> 고 밝혔고 <b>캐나다군 장갑전투지원차량</b> 대형 수주를 들었음.
+  K-방산의 수출 전선과 겹치는 자리임.</li>
+<li><b>유럽 지상시스템 두 자릿수</b> — <b>「위협 환경과 전투지원차량 수요를 감안할 때
+  두 자릿수 성장을 이어 갈 것」</b> 이라고 밝혔음. 유럽 물량이 유럽 내 생산 거점으로 흡수되는 방향임.</li>
+<li><b>155밀리 탄약 증산</b> — 병기·전술시스템이 <b>「탄약에서 특히 강한 성장」</b> 을 이어 가며
+  <b>「야포와 미사일 구성품, 155밀리 탄약」</b> 이 성장 축이라고 밝혔음.</li>
+<li><b>미 조선소 증설과 인력</b> — <b>「조선소에 계속 투자해 생산을 앞당기고 앞으로의 수요를
+  맞추려 한다」</b> 며 하반기 설비투자 확대를 예고했고, 인력은
+  <b>「필요한 인원을 확보하고 유지하는 능력에 아주 만족한다」</b> 고 밝혔음.</li>
+<li><b>⚠ 한국·한국 조선소·함정 정비는 통화에 한 번도 나오지 않았음</b> —
+  국내 조선의 미 해군 물량을 이번 통화로는 읽을 수 없음. ⑤ 에 「확인 불가」로 명시했음.</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">⚠ 먼저 밝힐 것 — <b>이번 통화에 한국·한국 기업·한국 조선소·함정 정비(MRO)·동맹국 조달은
+  한 번도 나오지 않았음</b>. 아래는 회사가 스스로 말한 사실이 <b>국내 산업과 겹치는 자리</b> 를
+  짚은 것이지 회사가 국내를 언급한 것이 아님.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>지상장비 수출 — 경쟁 강화</b>: 회사가 <b>「전투차량 제품 수요는 강하고, 주로 미국의 동맹국들이
+  끌고 있다」</b> 고 밝혔고 수주 비율이 <b>2.1배</b> 였음. 캐나다군 <b>장갑전투지원차량</b> 대형 수주가
+  그 실체임. <b>동맹국 지상장비 발주가 미국 프라임 쪽으로 흘러가는 국면</b> 이라는 뜻임.</li>
+<li><b>유럽 물량의 현지 흡수 — 경쟁 강화</b>: <b>유럽 지상시스템의 두 자릿수 성장</b> 을 앞으로도
+  이어 갈 것으로 봤음. 유럽 수요가 <b>유럽 내 생산 거점</b> 으로 빨려 들어가는 구조가 한 번 더 확인됨.</li>
+<li><b>탄약 — 업황 확인</b>: 병기·전술시스템이 <b>「탄약에서 특히 강한 성장」</b> 을 이어 가고
+  <b>「야포와 미사일 구성품, 155밀리 탄약」</b> 이 두 자릿수 성장 축이라고 밝혔음.
+  <b>포탄 증산 국면이 여전하다는 것</b> 을 미국 쪽 숫자로 확인한 셈임.</li>
+<li><b>미사일 구성품 — 협력 구조</b>: 회사가 <b>「저희는 공급망의 일부이지 주계약자는 아니다」</b> 라며
+  <b>구동장치·모터 케이스·유도장치</b> 를 댄다고 밝혔음. <b>고체 로켓 모터 이원화 흐름에서
+  구성품 협력업체 자리가 넓어지고 있다</b> 는 신호임.</li>
+<li><b>미 해군 조선 — 확인 불가</b>: 회사는 <b>자사 조선소 증설과 인력 확보</b> 만 말했고
+  <b>해외 조선소나 함정 정비 위탁은 언급하지 않았음</b>. 인력도 <b>병목이 아니라고</b> 밝혔음
+  (<b>「해군이 도움을 주었다」</b>). 병목은 <b>공급원이 하나뿐인 크고 복잡한 구성품</b> 임.
+  <b>국내 조선의 미 해군 물량은 이번 통화로 읽을 수 없음</b>.</li>
+<li><b>민항기 — 국내 노출 확인 불가</b>: 걸프스트림 인도 <b>약 160대</b>, 공급망 안정이 확인됐으나
+  <b>협력사 이름을 한 곳도 밝히지 않았음</b>. 국내 항공 부품사와의 관계는 확인하지 못했음.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위 (수혜 / 중립 / 부담)</h3>
+<p class="sub" style="font-size:12.5px">⚠ 아래 종목은 <b>제너럴다이내믹스가 언급한 것이 아님</b> —
+  회사가 밝힌 <b>고객·품목·지역</b> 이 국내 종목의 사업 영역과 겹치는 자리를 짚은 것임.
+  겹침을 댈 수 없는 종목은 넣지 않았음.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거</th></tr></thead>
+<tbody>
+<tr class="hl"><td>한화에어로스페이스 (012450)</td><td><span class="badge b-amber">경쟁</span></td>
+  <td class="rel"><b>같은 고객군을 놓고 겨루는 자리</b>. 회사가 <b>「미국의 동맹국들이 전투차량 수요를
+    끌고 있다」</b> 고 밝혔고 <b>캐나다군 장갑전투지원차량</b> 대형 수주로 그것이 숫자가 됐음.
+    <b>유럽 지상시스템 두 자릿수 성장</b> 전망도 같은 방향임.
+    ⚠ 회사는 국내 업체를 언급하지 않았고 <b>개별 사업의 경쟁 구도도 밝히지 않았음</b></td>
+  <td>회사가 고객·지역 명시 · 경쟁 관계는 판단</td></tr>
+<tr class="hl"><td>현대로템 (064350)</td><td><span class="badge b-amber">경쟁</span></td>
+  <td class="rel"><b>장갑차·전투지원차량 수출에서 겹침</b>. 회사가 <b>지상시스템에서 나온 대형 수주</b> 와
+    <b>유럽·캐나다 수요</b> 를 이번 분기 수주의 축으로 들었음.
+    ⚠ 다만 회사가 <b>미국 지상시스템을 「전환기」</b> 로 규정했으므로
+    <b>미국 본토 물량이 아니라 수출 물량에서 겹치는</b> 구조임</td>
+  <td>회사가 사업·지역 명시 · 경쟁 관계는 판단</td></tr>
+<tr><td>풍산 (103140)</td><td><span class="badge b-gray">업황 확인</span></td>
+  <td class="rel"><b>탄약 증산 국면의 확인</b>. 회사가 병기·전술시스템에 대해
+    <b>「탄약에서 특히 강한 성장」</b>, <b>「야포와 미사일 구성품, 155밀리 탄약」</b> 을 명시했음.
+    <b>같은 품목의 수요가 이어지고 있다는 업황 신호</b> 이며 직접 거래 관계는 아님</td>
+  <td>회사가 품목 명시 · 거래 관계 없음</td></tr>
+<tr><td>한화오션 (042660) · HD현대중공업 (329180)</td><td><span class="badge b-gray">연결 없음 · 확인 불가</span></td>
+  <td class="rel">⚠ <b>이번 통화에 한국 조선소도 함정 정비 위탁도 나오지 않았음</b>.
+    회사는 <b>자사 조선소 증설·인력 확보·자재 입고 개선</b> 만 말했고
+    인력을 <b>병목이 아니라고</b> 밝혔음. <b>미 해군 물량이 국내로 흘러갈 여지를 이번 통화로는
+    가늠할 수 없음</b> — 지어내지 않고 그대로 둠</td>
+  <td>회사 언급 없음 · 「확인 불가」</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ <b>거론하지 않은 것</b>: LIG넥스원·한국항공우주 등은 이번 통화에서 겹치는 사업이나
+  품목을 짚을 수 없어 넣지 않았음. 항공 부품·소재도 회사가 <b>협력사를 한 곳도 밝히지 않아</b> 뺐음.
+  ⚠ 위 표의 「경쟁」은 <b>같은 고객군과 같은 품목에서 겹친다</b> 는 뜻이지
+  개별 사업에서 실제로 맞붙었다는 확인이 아님 — 회사가 그런 정보를 주지 않았음.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 강도 판정 근거</th></tr></thead>
+<tbody>
+<tr><td>장갑차·전투지원차량 수출</td><td>A. 전방 발주(경쟁 흡수)</td><td>●●●</td>
+  <td class="rel">회사 스스로 <b>「미국의 동맹국들이 수요를 끌고 있다」</b> 고 밝혔고
+    <b>수주 비율 2.1배</b> 로 확인됨. 캐나다 물량이 실제 계약으로 잡혔음</td></tr>
+<tr><td>유럽 지상장비</td><td>A. 전방 발주(현지 흡수)</td><td>●●●</td>
+  <td class="rel"><b>유럽 지상시스템 두 자릿수 성장</b> 을 앞으로도 이어 갈 것으로 봄.
+    유럽 수요가 <b>역내 생산 거점</b> 으로 흡수되는 구조가 한 번 더 확인됨</td></tr>
+<tr><td>포탄·추진제</td><td>B. 품목 수요 확인</td><td>●●</td>
+  <td class="rel"><b>「탄약에서 특히 강한 성장」</b> 과 <b>155밀리</b> 명시.
+    직접 거래는 없으나 <b>같은 품목의 수요가 이어진다는 확인</b> 임</td></tr>
+<tr><td>미사일 구성품</td><td>B. 기술·사양 강도 상승</td><td>●●</td>
+  <td class="rel">주계약자 기본계약에 맞춘 <b>대응 증산 계약</b> 이 협력업체 단계까지 내려왔음.
+    <b>구성품 이원화가 넓어지는 국면</b> 임</td></tr>
+<tr><td>미 해군 함정·정비</td><td>C. 제도·조달 경로</td><td>확인 불가</td>
+  <td class="rel">회사가 <b>자사 조선소 증설과 인력 확보만</b> 말했고
+    <b>해외 위탁·동맹국 조달은 언급하지 않았음</b>. 이번 통화로는 판정할 근거가 없음</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">엔진: A. 전방 발주(넓고 얕게) / B. 기술·사양 강도 상승(좁고 깊게) / C. 제도 변화.
+  <b>시차</b>: 방산 수주는 매출로 넘어오기까지 <b>여러 해</b> 가 걸림 —
+  이번 분기의 수주잔고 <b>+32%</b> 는 당장의 손익이 아니라 <b>앞으로 몇 해의 매출 바닥</b> 임.</p>
+<div class="note"><b>다음 분기 체크포인트</b>:
+  ① <b>버지니아급 블록 6 계약이 실제로 나왔는가</b> — 회사가 「곧 나온다고 전해 들었다」까지만 말했음.
+  ② <b>해양 하반기 매출이 회사 말대로 자재 장착 국면에 그쳤는가</b> — 연간 약 $180억 전망의 진위.
+  ③ <b>전투차량 수주 비율 2.1배 뒤에 「더 나올 것이 있다」</b> 던 발언이 3분기에 확인되는가.
+  ④ <b>G280 마지막 기체(내년 2분기)와 G300 시작(2027년 말~2028년 초) 사이 생산 공백</b> 의 관리.</div>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">회사는 <b>부문별 연간 매출과 영업이익률, 전사 주당순이익</b> 을 숫자로 제시함.
+  분기 단위 수치는 주지 않고 방향만 밝혔음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 320" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="276" y2="276" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="280" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="150" y2="150" stroke="#252d3a" stroke-width="1"></line><text x="56" y="154" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">200</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$억</text><text x="163" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">항공</text><rect x="142" y="102.12" width="42" height="173.88" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="97.12" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">138</text><text x="361" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">전투차량</text><rect x="340" y="152.51999999999998" width="42" height="123.48000000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="147.51999999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">98</text><text x="559" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">해양</text><rect x="538" y="49.19999999999999" width="42" height="226.8" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="44.19999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">180</text><text x="757" y="294" text-anchor="middle" font-size="11.5" fill="#e6eaf2">기술</text><rect x="736" y="98.34" width="42" height="177.66" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="93.34" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">141</text><text x="864" y="280" font-size="11" fill="#fbbf24">0%</text><text x="864" y="154" font-size="11" fill="#fbbf24">10%</text><text x="864" y="28" font-size="11" fill="#fbbf24">20%</text><polyline points="163,90.78 361,102.11999999999998 559,182.76 757,157.56" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="163" cy="90.78" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="102.11999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="559" cy="182.76" r="3.5" fill="#fbbf24"></circle><circle cx="757" cy="157.56" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>2026년 매출 전망</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>영업이익률 전망</label></div>
+<p class="cap">2026년 부문별 매출 전망($억)과 영업이익률(%). 회사가 콜에서 제시한 값임.</p>
+
+<h3>주당순이익 전망의 이동</h3>
+<div class="chart" id="ch-eps" data-prerendered="1"><svg viewBox="0 0 920 280" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="236" y2="236" stroke="#252d3a"></line><text x="58" y="240" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="130" y2="130" stroke="#252d3a"></line><text x="58" y="134" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><text x="10" y="16" font-size="11" fill="#b9c2d0">$</text><text x="66" y="254" text-anchor="middle" font-size="11.5" fill="#e6eaf2">1월 제시</text><text x="458" y="254" text-anchor="middle" font-size="11.5" fill="#e6eaf2">4월 제시</text><text x="850" y="254" text-anchor="middle" font-size="11.5" fill="#e6eaf2">7월 제시</text><polyline points="66,65.34 458,61.629999999999995 850,57.91999999999999" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="65.34" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="61.629999999999995" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="57.91999999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,64.28 458,60.56999999999999 850,56.860000000000014" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="64.28" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="60.56999999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="56.860000000000014" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-eps" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>전망 하단</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>전망 상단</label></div>
+<p class="cap">2026년 연간 주당순이익 전망의 하단·상단($). 1월·4월·7월 세 차례 제시.</p>
+
+<h3>2026년 전망 (회사 제시)</h3>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>항목</th><th>매출</th><th>영업이익률</th><th class="rel">회사 발언</th></tr></thead>
+<tbody>
+<tr><td>항공</td><td>약 $138억</td><td>14.7%</td>
+  <td class="rel">걸프스트림 <b>약 160대</b> 인도. <b>대형 캐빈은 인도를 더 늘릴 여지</b>,
+    <b>G280은 위험</b>. 3분기 이익률은 2분기와 비슷, <b>4분기가 가장 좋음</b></td></tr>
+<tr><td>전투차량</td><td>약 $98억</td><td>13.8%</td>
+  <td class="rel">유럽 지상시스템·병기전술시스템 두 자릿수 성장이 부문을
+    <b>한 자릿수 후반 성장</b> 으로 끌 것으로 봄</td></tr>
+<tr class="hl"><td>해양</td><td>약 $180억</td><td>7.4%</td>
+  <td class="rel">2025년 대비 <b>거의 $13억</b> 증가로 <b>회사 예상마저 넘어선 값</b> 이라고 밝혔음.
+    하반기가 상반기보다 가벼운 것은 <b>자재 장착 국면</b> 이기 때문</td></tr>
+<tr><td>기술</td><td>$141억</td><td>9.4%</td>
+  <td class="rel">미션시스템이 성장을 끌고 정보기술 서비스는 <b>조달 주기 장기화</b> 가 이어짐</td></tr>
+<tr class="hl"><td><b>전사</b></td><td><b>약 $557억</b></td><td><b>10.5%</b></td>
+  <td class="rel">주당순이익 <b>$16.80~16.90</b>. 1월 $16.10~16.20 → 4월 $16.45~16.55에서
+    <b>두 번째 상향</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>현금과 재무 항목</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>연간 전망</th><th class="rel">단서</th></tr></thead>
+<tbody>
+<tr><td>잉여현금흐름 전환율</td><td><b>약 105%</b></td>
+  <td class="rel">상반기 실적은 150% 초과였으나 <b>하반기가 가볍다</b> 고 미리 짚었음</td></tr>
+<tr><td>설비투자</td><td>매출의 <b>3.5~4%</b></td>
+  <td class="rel">상반기는 1.7% 수준에 그쳤고 <b>하반기에 크게 늘어남</b> —
+    <b>「특히 조선소에 계속 투자해 생산을 앞당기려」</b> 하기 때문</td></tr>
+<tr><td>연금 납입</td><td>약 <b>$5억</b></td>
+  <td class="rel">적립 상태가 완전 적립에 가까워져 <b>위험을 덜고 변동을 없애려는</b> 결정</td></tr>
+<tr><td>현금 납세</td><td>하반기 <b>$5억 초과</b></td>
+  <td class="rel">납부가 <b>하반기에 몰려 있음</b></td></tr>
+<tr><td>순이자비용</td><td>약 <b>$2.70억</b></td>
+  <td class="rel">2026년에는 <b>기업어음 시장을 이용하지 않았음</b>. 8월 만기 $5억은 현금 상환,
+    <b>올해 차환 계획 없음</b></td></tr>
+<tr><td>실효세율</td><td>약 <b>17.5%</b></td>
+  <td class="rel">상반기 실적은 17.7%로 <b>전망보다 조금 높음</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>회사 발언의 뉘앙스</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>앞선 해의 숫자는 끝까지 주지 않았음</b> — 항공 이익률의 몇 해 뒤 여지를 두 번 물었으나
+  <b>「지금 경영진 임기를 통틀어 몇 해 앞의 수치를 드린 적이 거의 없다」</b> 며 물렸음.
+  항공 수주잔고의 연수도 <b>「경쟁상 민감하다」</b> 는 이유로 밝히지 않았음.</li>
+<li><b>블록 6 계약은 전망에 들어 있지 않음</b> — <b>「계약이 곧 나올 것이라고 전해 들었다」</b> 까지만
+  말했고 계약 조건과 회계 처리는 <b>수주 확정 뒤로 미뤘음</b>.</li>
+<li><b>생산 공백을 스스로 먼저 밝혔음</b> — <b>G280 마지막 기체 내년 2분기</b>,
+  <b>G300 시작 2027년 말~2028년 초</b> 사이의 계획된 공백임. 고정비 배부 부담은
+  <b>협력사와의 합의로 없다</b> 고 했으나 <b>협력사 이름은 밝히지 않았음</b>.</li>
+<li><b>자사주 매입은 희석 방어 수준에 머물렀음</b> — 분기 매입액이 <b>약 $1억</b> 뿐임.
+  질의응답에서 <b>국방부가 자사주 매입에 부정적이라는 지적</b> 이 나왔으나
+  회사는 그에 대해 <b>직접 답하지 않았음</b>.</li>
+</ul>
+<p class="note">⚠ <b>2027년 전망은 제시하지 않았음</b> — 예산 질문에도 방향만 밝혔음.
+  ⚠ <b>부문별 수주잔고 금액과 해양 부문 손익 금액을 주지 않았음</b>.
+  ⚠ <b>인수합병 계획은 「말하지 않는다」</b> 로 일관했음.</p>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜 전문</b>: 2026-07-29 제너럴다이내믹스 2026년 2분기 실적 컨퍼런스콜.
+  화자별 전문을 받아 썼음. 발언자는 니콜 셸턴(투자자관계 담당 부사장) ·
+  피비 노바코빅(회장 겸 최고경영자) · 대니 딥(사장) · 킴 커리아(최고재무책임자)이며
+  애널리스트 <b>11명</b> 이 <b>26문항</b> 을 물었음</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>회사 IR</b>: <a href="https://investorrelations.gd.com/" target="_blank" rel="noopener">investorrelations.gd.com</a>
+  — 회사가 콜에서 직접 안내한 주소임</li>
+<li><b>제약</b>:
+  ① <b>컨센서스 수치를 별도로 확보하지 못했음</b> — 회사가 「예상치를 $0.28 웃돌았다」고
+  밝혔으므로 주당순이익 컨센서스는 역산하면 약 $3.96이나 이는 <b>회사 발언에서 되짚은 값</b> 이며,
+  매출 컨센서스는 「확인 불가」임.
+  ② <b>회사 발표와 집계가 다름</b> — 분기 영업이익 $14.60억(회사) 대 $14.63억(집계),
+  전년 동기 영업이익률 10.0%(회사) 대 10.2%(집계). 본문 판정은 회사 값을 쓰고
+  ②③ 시계열은 집계 값을 그대로 두었음.
+  ③ <b>해양 부문의 매출·영업이익 금액을 회사가 밝히지 않았음</b> — 증감률만 제시했음.
+  전사에서 되짚은 매출 약 $46.8억은 반올림된 부문 금액에서 나온 참고값이며
+  부문 영업이익 금액은 「확인 불가」임.
+  ④ <b>부문별 수주잔고 금액과 해양 부문 수주 비율을 밝히지 않았음</b> —
+  「네 부문 모두 1배 초과·각각 사상 최대」라는 표현뿐임.
+  ⑤ <b>버지니아급 건조 속도를 밝히지 않았음</b> — 「해군에 맡긴다」는 답이었고
+  2030년대 초 목표선 위에 있다는 진술만 있음.
+  ⑥ <b>항공 수주잔고의 생산 연수를 밝히지 않았음</b> — 「경쟁상 민감하다」는 이유임.
+  ⑦ <b>G300·G400의 취항 시점을 밝히지 않았음</b> — 「속도는 규제 당국이 정한다」는 이유임.
+  ⑧ <b>G280·G300 생산 공백에서 협력사 이름을 밝히지 않았음</b>.
+  ⑨ <b>2027년 전망과 인수합병 계획을 제시하지 않았음</b>.
+  ⑩ <b>한국·한국 기업·한국 조선소·함정 정비(MRO)·동맹국 조달이 통화에 한 번도 나오지 않았음</b> —
+  ⑤ 의 국내 연결은 회사가 밝힌 고객·품목·지역과 겹치는 자리를 짚은 것이지
+  회사가 국내를 언급한 것이 아님. 미 해군 물량의 국내 유입 여지는 「확인 불가」로 남겼음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 컨퍼런스콜 전문</h2>
+<p class="sub">2026-07-29 통화의 <b>한국어 축어 전문</b>과 영문 원문을 나란히 실음. 준비발언과 질의응답 26문항을 모두 담았음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>사회자: 안녕하십니까. 제너럴다이내믹스 2026년 2분기 실적 컨퍼런스콜에 오신 것을 환영합니다. 참가자 여러분은 모두 듣기 전용으로 연결되어 있습니다. 이 행사는 녹음되고 있음을 알려 드립니다. 이제 진행을 투자자관계 담당 부사장 니콜 셸턴 님께 넘기겠습니다. 시작해 주십시오.</p>
+<p>니콜 셸턴: 사회자님 감사합니다. 여러분 안녕하십니까. 제너럴다이내믹스 2026년 2분기 컨퍼런스콜에 오신 것을 환영합니다. 오늘 말씀드리는 미래 예측 진술은 회사 전망에 대한 저희 추정치이며, 여기에는 여러 위험과 불확실성이 따릅니다. 관련 요인에 대한 추가 정보는 회사의 10-K, 10-Q, 8-K 공시에 담겨 있습니다. 또한 일부 비회계기준(non-GAAP) 재무 지표를 언급하겠습니다. 이 지표에 대한 추가 설명과 비교 가능한 회계기준 지표와의 조정표는 이번 웹캐스트와 함께 제공되는 발표 자료를 참고해 주시기 바랍니다. 자료는 저희 홈페이지 투자자관계 페이지 investorrelations.gd.com 에 올라가 있습니다. 오늘 통화에는 회장 겸 최고경영자 피비 노바코빅, 사장 대니 딥, 최고재무책임자 킴 커리아가 참석했습니다. 이제 피비에게 넘기겠습니다.</p>
+<p>피비 노바코빅: 니콜 고맙습니다. 여러분 안녕하십니까. 함께해 주셔서 감사합니다. 지난 1분기 말에 대니 딥이 발언을 시작하면서 그 분기를 대단히 강력한 분기라고 표현했던 것을 기억하실 겁니다. 이번 분기는 거의 모든 면에서 그보다 더 좋습니다. 오늘 아침 저희는 매출 141억 달러, 영업이익 14억 6,000만 달러, 순이익 11억 6,000만 달러, 희석주당순이익 4.24달러를 발표했습니다. 이 결과는 전년 동기와 비교해도, 전분기와 비교해도 상당히 좋습니다. 예를 들어 전년 동기 대비 매출은 8.1% 늘었고 영업이익은 거의 12%, 순이익은 14.4% 늘었습니다. 그 결과 희석주당순이익은 0.50달러, 13.4% 올랐습니다. 전사 영업이익률은 10.4%로 전년 동기보다 40베이시스포인트 좋아졌고, 여기에 매출 성장이 더해지면서 이익이 크게 늘었습니다. 매출 증가는 항공과 해양이 이끌었지만 나머지 두 부문도 각각 매출이 늘었습니다. 영업이익 쪽에서는 항공이 26.6% 개선으로 앞장섰고 해양이 17.5%라는 강한 증가로 뒤를 이었습니다. 전분기와 견주면, 이미 아주 좋았던 1분기 대비 매출은 4.5%, 영업이익은 2.8% 늘었고 희석주당순이익은 0.14달러, 3.4% 올랐습니다. 상반기 누계로는 매출 276억 달러로 9.1% 늘었고, 영업이익은 거의 29억 달러로 11.9% 늘었으며, 주당순이익은 0.95달러, 12.8% 올랐습니다. 이번 분기 저희는 시장 예상치를 0.28달러 웃돌았는데, 매출도 더 많았고 영업이익도 더 많았으며 영업이익률도 증권가 예상보다 좋았습니다. 한마디로 훌륭한 분기이자 상반기였습니다. 이제 최고재무책임자 킴 커리아에게 강한 수주 활동, 빠르게 늘어나는 수주잔고, 뛰어난 현금 창출을 비롯한 재무 사항을 자세히 설명해 달라고 하겠습니다.</p>
+<p>킴 커리아: 피비 고맙습니다. 여러분 안녕하십니까. 이번 분기의 뛰어난 현금 성과부터 말씀드리겠습니다. 저희는 영업현금흐름 19억 달러를 만들어 냈고, 1분기의 강한 22억 달러와 합치면 상반기에 40억 달러가 넘는 영업현금흐름을 기록했습니다. 각 부문이 고르게 기여해 계획했던 현금흐름을 모두 넘어섰고, 영업 운전자본을 2025년 말 대비 10억 달러 넘게 줄였습니다. 설비투자는 2억 3,400만 달러로 분기 매출의 1.7%였습니다. 2025년 상반기와 견주면 설비투자는 거의 30% 늘어난 4억 3,700만 달러입니다. 연간으로는 여전히 매출의 3.5~4% 수준을 예상합니다. 하반기에는 투자 규모가 크게 커질 것으로 보시면 됩니다. 특히 조선소에 계속 투자해 생산을 앞당기고 앞으로의 수요를 맞추려 하기 때문입니다. 설비투자를 뺀 잉여현금흐름은 분기 16억 달러로 현금 전환율 142%였고, 상반기로는 36억 달러, 전환율 150%를 넘었습니다. 지금까지의 강한 현금 성과를 볼 때 연간 잉여현금흐름 전환율은 순이익의 100%를 조금 웃도는 수준, 대략 105% 정도로 봅니다. 다만 하반기는 상반기보다 가벼울 것입니다. 앞서 말씀드린 설비투자 확대 때문이기도 하고, 지금 말씀드릴 세 가지 요인 때문이기도 합니다. 첫째는 연금입니다. 저희는 연금 제도에 약 5억 달러를 납입하기로 결정했습니다. 최근 몇 해 시장 수익률이 좋았던 덕에 여러 제도의 적립 상태가 완전 적립에 가까워졌고, 이번 납입으로 그 제도들의 위험을 덜어 앞으로의 큰 변동을 없앨 수 있습니다. 둘째, 현금 납세가 하반기에 몰려 있어 5억 달러가 넘는 납부가 예정되어 있습니다. 셋째, 하반기에는 유럽 지상시스템(ELS)의 신규 사업에서 받은 선수금 일부를 소진하게 됩니다. 현금 이야기를 마무리하겠습니다. 자본 배분 측면에서 이번 분기에 배당으로 약 4억 3,000만 달러를 지급했고 희석 방어를 위해 자사주를 약 1억 달러 사들였습니다. 마지막으로 6월에 만기가 온 채권 5억 달러를 상환했습니다. 8월에도 5억 달러 만기가 있는데 보유 현금으로 갚을 생각입니다. 현재로서는 올해 안에 이 만기를 차환할 계획이 없습니다만, 시장 상황과 차입 필요를 계속 살펴보겠습니다. 이렇게 해서 분기 말 현금은 약 43억 달러, 순차입금은 32억 달러로 전분기보다 12억 달러 줄었습니다. 다음은 수주와 수주잔고입니다. 이번 분기에도 200억 달러에 조금 못 미치는 수주로 강한 흐름을 이어 갔고, 전사 수주잔고 대비 수주 비율(book-to-bill)은 1.4대 1이었습니다. 네 개 사업 부문 모두 이 비율이 1대 1을 넘었습니다. 항공은 금액 기준 1.5배였습니다. 항공으로서는 2022년 이후 가장 강한 상반기 수주였고, 걸프스트림 전 제품군에 걸쳐 아주 탄탄한 수요가 나타났습니다. 방산 쪽은 1.4배였고 전투차량 부문이 2.1배로 앞장섰습니다. 전투차량은 캐나다군에 납품할 신형 장갑전투지원차량(ACSV) 생산을 비롯해 여러 대형 계약을 따냈습니다. 분기 말 수주잔고는 1,365억 달러로 사상 최대이며 1년 전보다 32% 많습니다. 네 부문 모두 각각 사상 최대 수주잔고를 기록했습니다. 옵션과 부정수량계약(IDIQ)을 포함한 총 추정 계약 가치는 분기 말 기준 1,869억 달러입니다. 이자로 넘어가겠습니다. 2분기 순이자비용은 4,900만 달러로 2025년 같은 기간의 8,800만 달러보다 줄었고, 상반기로는 1억 1,800만 달러로 2025년 상반기 1억 7,700만 달러보다 줄었습니다. 이자비용이 줄어든 것은 거의 전적으로 2025년에 기업어음 차입에 이자를 냈기 때문입니다. 2026년에는 기업어음 시장을 이용하지 않았습니다. 여기에 현금 잔액이 늘면서 이자수익도 늘었습니다. 현시점에서 연간 순이자비용은 약 2억 7,000만 달러로 봅니다. 마지막으로 분기 실효세율은 17.6%였고 상반기 세율은 17.7%가 되었습니다. 연간 전망인 17.5% 안팎보다는 조금 높습니다. 피비, 제 발언은 여기까지입니다. 다시 넘겨 드리겠습니다.</p>
+<p>피비 노바코빅: 킴 고맙습니다. 이제 부문별 실적을 간단히 짚겠고, 대니가 중간중간 세부 사항을 덧붙이겠습니다. 먼저 항공입니다. 항공은 매출 35억 달러, 영업이익 5억 1,000만 달러, 영업이익률 14.5%로 아주 좋은 분기를 보냈습니다. 매출은 전년 동기보다 4억 6,300만 달러, 15.1% 많습니다. 감을 잡으시라고 말씀드리면, 이 증가는 인도 대수가 세 대 늘어난 것과 걸프스트림과 제트에이비에이션 양쪽의 서비스 매출이 늘어난 데서 왔습니다. 분기 인도 41대는 계획보다 다소 많은 숫자입니다. 영업이익 5억 1,000만 달러는 1억 700만 달러 늘어난 값인데, 매출 증가도 한몫했지만 무엇보다 영업이익률이 130베이시스포인트 좋아진 덕입니다. 특별히 언급할 만한 일회성 항목은 없습니다. 그러니까 전년 동기 대비 개선은 사업 전반에서 눈에 잡히는 개선이 두루 쌓인 결과입니다.</p>
+<p>대니 딥: 운영 측면에서 보면 올해 출발이 강합니다. 피비가 말씀드린 대로 분기 인도가 41대였습니다. 전년 동기보다 세 대 많고 전분기보다도 세 대 많습니다. 신형 기종 전체에서 오래갈 생산성 개선이 보이고 이익률도 전년 대비, 전분기 대비 모두 조금씩 좋아졌습니다. 걸프스트림과 제트에이비에이션 양쪽에서 모든 서비스 항목의 성적이 좋았고, 두 회사 모두 영업이익이 전년 대비, 전분기 대비 모두 늘었습니다. 2분기 전체 영업이익률이 전분기보다 낮아진 점을 눈여겨보셨을 텐데, 사업 부문별 영업이익률은 모두 좋아졌습니다. 전체가 낮아진 것은 제품 구성이 다소 불리했던 데다 판매관리비와 연구개발비가 조금 늘었기 때문입니다. 피비.</p>
+<p>피비 노바코빅: 시장 수요로 넘어가면, 항공의 분기 수주 비율은 1.5배였고 항공기 주문은 전년 동기보다 16대, 올해 1분기보다 20대 많았습니다. 최근 12개월 기준 수주 비율은 1.3배입니다. 미국과 아시아에서는 모든 기종에 걸쳐 아주 활발한 관심이 보이고, 중동 고객 쪽에서는 다소 조심스러운 기색이 있습니다만 그래도 상담은 계속 이어지고 있습니다. 정리하면 항공팀은 운영으로 보나 수주로 보나 특별한 분기를 보냈습니다. 방산 사업으로 넘어가겠습니다. 먼저 전투차량입니다. 전투차량은 매출 23억 달러로 전년 동기보다 소폭 늘었습니다. 이익은 3억 1,800만 달러로 600만 달러 줄었습니다. 이익률은 13.9%로 전년 동기보다 30베이시스포인트 낮은데, 주로 제품 구성 탓입니다. 병기·전술시스템(OTS)과 유럽 지상시스템에서 매출이 늘었지만 지상시스템의 감소가 이를 상쇄했습니다. 전분기와 견주면 매출은 소폭 늘었고 이익은 영업이익률 30베이시스포인트 개선에 힘입어 2.6% 늘었습니다. 여기서 정말 좋은 소식은 수주입니다. 1대 1 대비 2.1배라는 수주 비율이 크고 든든한 수주잔고를 계속 쌓고 있습니다. 이번 분기 수주의 상당 부분은 지상시스템에서 나왔습니다. 전투차량 제품 수요는 강하고, 주로 미국의 동맹국들이 끌고 있습니다. 여기에 더해 병기·전술시스템은 탄약에서 특히 강한 성장을 이어 가고 있습니다.</p>
+<p>대니 딥: 지난 분기에 드렸던 말씀을 다시 드리고 싶습니다. 이번 분기 실적이 전투차량 포트폴리오의 힘과 폭을 한 번 더 보여 주었기 때문인데, 특히 해외용 차량과 탄약 사업이 그렇습니다. 미국 지상군 고객이 차세대 플랫폼으로 넘어가며 전력을 재정비하는 이 시기에도 부문 전체가 건강한 성장 전망과 아주 좋은 이익률을 함께 내고 있다는 점은 고무적입니다. 분기 수주 비율 2.1배를 이미 보셨습니다. 더 나올 것이 있다고 확신합니다. 피비.</p>
+<p>피비 노바코빅: 해양으로 넘어가겠습니다. 저희 조선소는 이번에도 저마다 강한 매출 성장을 보여 주었습니다. 이번 분기 10.4% 성장은 컬럼비아급과 버지니아급 사업이 끌었고, 금액 증가로 보면 나스코와 배스가 그 뒤를 이었습니다. 다만 매출 대비 성장률로 보면 나스코와 배스가 제 기억으로는 처음으로 일렉트릭보트를 앞질렀습니다. 이익은 영업이익률 40베이시스포인트 개선에 힘입어 17.5% 늘었습니다. 뚜렷하고 측정 가능한 생산성 향상을 짚을 수 있습니다. 아시다시피 이 성장을 뒷받침하려고 저희는 조선소마다, 특히 일렉트릭보트에 큰 투자를 해 왔습니다. 미국의 국가안보 이익에서 보이는 추가 수요를 뒷받침하기 위해 앞으로도 계속 투자하겠습니다. 운영 성과로 넘어가겠습니다.</p>
+<p>대니 딥: 피비가 말씀드린 대로 조선소마다 탄력이 계속 붙고 있고, 건조 속도를 끌어올리려는 노력도 잘 나아가고 있습니다. 좋은 예가 배스아이언웍스입니다. 가장 최근 인도한 DDG 51 구축함이 해상 시운전에서 아주 좋은 성적을 낸 덕에 계획보다 거의 석 달 앞당겨 인도되었습니다. 일렉트릭보트의 컬럼비아 사업에서는 투입 공수 인정분이 전년 동기 대비, 전분기 대비 모두 크게 늘었습니다. 올해 상반기 인정 공수는 지난해 같은 기간보다 37% 많습니다. 자재 입고도 계속 좋아져서 공정 순서상 결정적인 자재의 입고가 지난해 2분기보다 65% 늘었습니다. 당연한 말씀을 드리자면, 수주잔고와 생산성 개선을 놓고 볼 때 잠수함과 수상전투함, 지원함의 인도를 앞당겨 주주 가치를 앞당길 수 있는 곳이 바로 이 부문입니다. 끊임없는 운영 개선에 온 신경을 쏟고 있습니다. 피비에게 넘기겠습니다.</p>
+<p>피비 노바코빅: 마지막으로 기술입니다. 이 부문도 매출과 이익이 늘고 있습니다만 항공이나 해양만큼 빠르지는 않습니다. 매출 36억 달러는 2025년 2분기보다 4.1% 많습니다. 두 사업 모두 괜찮게 성장했고 그중에서도 미션시스템이 앞장섰습니다. 영업이익 3억 3,900만 달러는 전년 동기보다 2.1% 늘었습니다. 영업이익률은 9.6%에서 9.4%로 20베이시스포인트 낮아졌습니다. 이 부문의 수주도 고무적이어서 분기 수주 비율은 1.1배, 최근 12개월 기준으로는 1.3배였습니다.</p>
+<p>대니 딥: 미션시스템의 성장은 포트폴리오 전체에서 나왔습니다만, 특히 지상시스템과 항공시스템, 그리고 해외 사업이 두드러졌습니다. 해외 포트폴리오는 2024년 이후 35% 넘게 커졌고, 올해와 그 이후에도 성장의 핵심 축으로 이어질 것으로 봅니다. 정보기술 서비스 쪽에서는 조달 주기가 길어졌다는 말씀을 드려 왔는데 그 상황이 계속되고 있습니다. 정말 밝은 대목은 GDIT가 기타거래권한(OTA) 같은 민첩한 계약 방식으로 사업을 따내고 있다는 점입니다. GDIT는 2026년 상반기에 제안하고 수주한 OTA 건수가 지난해 한 해 전체보다 많습니다.</p>
+<p>피비 노바코빅: 올해 남은 기간의 전망으로 넘어가겠습니다. 먼저 지금까지 말씀드린 내용을 되짚겠습니다. 1월에는 주당순이익 16.10~16.20달러를 가정하시라고 말씀드렸습니다. 4월에는 2026년 전망을 16.45~16.55달러로 올렸습니다. 이를 전제로, 2026년 남은 기간에 대한 부문별 전망과 전사 합산을 말씀드리겠습니다. 2026년 항공 매출은 약 138억 달러로 봅니다. 걸프스트림은 여전히 약 160대를 인도할 것입니다. 대형 캐빈 기종은 인도를 더 늘릴 여지가 있고, G280 인도에는 잘 아시는 이유로 위험이 있습니다. 연간 영업이익률은 14.7%로 봅니다. 3분기 영업이익률은 이번 분기와 비슷하고 4분기가 더 좋을 것입니다. 전투차량은 매출 약 98억 달러에 영업이익률 13.8%로 봅니다. 앞서 말씀드린 대로 해양은 놀라운 성장 여정을 걸어 왔습니다. 올해 전망은 매출 약 180억 달러, 연간 영업이익률 7.4%입니다. 기술은 매출 141억 달러에 영업이익률 9.4%로 봅니다. 2026년 전사로는 매출 약 557억 달러, 영업이익률 10.5%로 봅니다. 현금흐름과 세율, 이자비용에 대한 킴의 설명은 이미 들으셨습니다. 이를 모두 합치면 연간 주당순이익 전망은 16.80~16.90달러로 올라갑니다. 정리하면, 아주 강한 상반기를 마치고 하반기에 들어서면서 하반기와 연간 성과에 대해 아주 좋게 보고 있습니다. 니콜, 넘기겠습니다.</p>
+<p>니콜 셸턴: 피비 고맙습니다. 다시 말씀드리지만 모든 분께 기회가 돌아가도록 질문은 한 개와 후속 질문 한 개로 부탁드립니다. 사회자님, 질문 참여 방법을 다시 안내해 주시겠습니까.</p>
+<p>사회자: 지금부터 질의응답을 시작하겠습니다. 질문하실 분은 별표와 숫자 1을 눌러 손을 들어 주십시오. 질문을 취소하시려면 별표와 숫자 1을 다시 눌러 주십시오. 음질을 위해 질문하실 때는 수화기를 들고 말씀해 주시기 바랍니다. 단말기에서 음소거를 하셨다면 해제해 주십시오. 첫 질문은 웰스파고의 데이비드 스트라우스 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>데이비드 스트라우스: 감사합니다. 안녕하십니까.</p>
+<p>피비 노바코빅: 안녕하세요, 데이비드.</p>
+<p>데이비드 스트라우스: 피비, 이번 분기 항공 수주잔고가 늘었는데, 생산 연수로 따지면 몇 년 치까지 뻗어 있는지, 그리고 그 잔고를 줄여 나가려면 지금보다 생산을 얼마나 더 올릴 수 있는지 말씀해 주시겠습니까.</p>
+<p>피비 노바코빅: 저희를 오래 지켜보셨으니 아시겠지만, 얼마 전부터 저희는 기종별로 몇 년 치인지 같은 세부 사항을 알려 드리지 않습니다. 그것이 경쟁상 아주 민감한 문제가 되었기 때문입니다. 다만 이렇게는 말씀드릴 수 있습니다. 공급망은 안정되었습니다. 모든 제품에서 학습곡선을 타고 내려가고 있습니다. 완성 작업 쪽에는 아직 풀어야 할 과제가 남아 있는데 결국 속도의 문제입니다. 이 모든 것을 충분히 감안해서 내년에 무엇을 기대하시면 되는지 분명하게 말씀드리겠습니다.</p>
+<p>데이비드 스트라우스: 알겠습니다. 해양에 대해 짧게 이어 여쭙겠습니다. 해양은 계속 기대를 넘어섰는데, 이번에 제시하신 하반기 전망을 보면 성장이 거의 없는 것처럼 보입니다. 좀 더 긴 흐름을 말씀해 주시겠습니까. 이제 규모가 커져서 그렇다는 점은 압니다만, 해양의 성장이 지금까지의 속도에서 뚜렷하게 꺾일 이유가 있습니까. 감사합니다.</p>
+<p>대니 딥: 제가 답변드리겠습니다. 하반기가 상반기와 비교해 그렇게 보이는 것은 사실 자재 입고 시점의 문제입니다. 상반기에 받은 자재를 이제 실제로 장착하고 있는 국면입니다. 짚어 주신 대로 저희는 2026년 매출을 2025년보다 거의 13억 달러 늘렸는데, 이는 저희 예상마저 넘어선 수치입니다. 앞으로도 계속 커질 것으로 봅니다. 다만 그 속도가 그대로는 아닐 수 있고, 말씀하신 대로 규모가 커지는 구간에 들어가고 있습니다. 실행해야 할 물량이 그저 쌓여 있기 때문에 크게 느려질 것으로 보지는 않습니다. 상반기와 견주어 하반기가 자연스럽게 잦아드는 정도입니다.</p>
+<p>사회자: 다음 질문은 뱅크오브아메리카 메릴린치의 론 엡스타인 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>론 엡스타인: 안녕하십니까.</p>
+<p>피비 노바코빅: 안녕하세요, 론.</p>
+<p>론 엡스타인: 해양 이야기를 이어 가겠습니다. 버지니아급 잠수함 건조 속도는 지금 어디까지 왔습니까. 아직 연 1.3척, 1.4척 수준입니까. 감을 잡을 만한 숫자를 주실 수 있겠습니까.</p>
+<p>대니 딥: 저희는 보통 정확한 건조 속도를 밝히지 않습니다. 그 부분은 해군에 맡깁니다. 아시다시피 2030년대 초에 버지니아급 두 척과 컬럼비아급 한 척을 만드는 것을 목표로 하고 있습니다. 그 길 위에 있고, 지금 시점에서 있어야 할 자리에 정확히 와 있습니다.</p>
+<p>론 엡스타인: 공급망에서도 진전을 보고 계시는군요. 제가 알기로는 그것이 걸림돌 가운데 하나였습니다.</p>
+<p>대니 딥: 그렇습니다. 공급업체의 속도와 납품 주기가 눈에 띄게 좋아졌습니다. 지난번 통화에서도 말씀드린 것 같은데, 공급원이 하나뿐인 품목처럼 아직 까다로운 영역이 남아 있습니다. 전반적으로 공급망은 좋아지고 있고, 앞으로도 계속 좋아질 것으로 보고 그에 기대고 있습니다.</p>
+<p>론 엡스타인: 좋습니다. 피비께 하나 여쭙겠습니다. 2027 회계연도로 넘어가는 예산 과정을 어떻게 보고 계십니까. 워싱턴에서 예산 절차를 누구보다 잘 아시는 분이시니 여쭙습니다. 어떻게 보시고, 저희는 어떻게 봐야 합니까. 조정 절차가 있다 없다, 기준선이 있다 없다, 중간선거까지 겹쳐 변동이 무척 큰 것 같습니다. 크게 봐서 어떻게 생각하십니까.</p>
+<p>피비 노바코빅: 예산에 영향을 주는 요인이 과거보다 훨씬 많아졌다고 말씀드리겠습니다. 저희 관점에서 보면 저희 사업 상당수는 기본 예산에 잡혀 있습니다. 조정 절차가 중요한 이유는 이렇습니다. 생각해 보시면 무기 생산은 꽤 오랫동안 아주 낮은 속도로, 혹은 겨우 유지되는 수준으로만 이뤄져 왔습니다. 지금의 위협 환경에 맞춰 생산을 끌어올리려면 추가 재원이 필요합니다. 저희만이 아니라 산업 전체가 그렇습니다. 국가안보 관점에서 보면 마땅한 일이라고 생각합니다. 움직이는 변수가 아주 많고, 저희는 고객과 의회를 최선을 다해 뒷받침하겠습니다.</p>
+<p>론 엡스타인: 알겠습니다. 감사합니다.</p>
+<p>사회자: 다음 질문은 울프리서치의 마일스 월턴 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>마일스 월턴: 감사합니다. 안녕하십니까. 피비, 인수합병 환경에 대해 말씀해 주실 수 있을까요. 최근 몇 해 동안 활발하지 않으셨는데, 재무구조가 탄탄하고 국방부가 자사주 매입 전반에 부정적인 시각을 보이는 상황에서 다시 나설 뜻이 있는지 궁금합니다. 인수 후보군은 어떻게 보이며, 지금 시점에서 어떤 자산이 매력적이겠습니까.</p>
+<p>피비 노바코빅: 잘 던지셨습니다. 하지만 이건 저희가 늘 들여다보되 절대 말하지 않는 사안입니다. 말하는 것이 현명하지 않다고 봅니다. 늘 염두에 두고 있으니 그 점은 안심하셔도 됩니다. 다른 질문 하시겠습니까.</p>
+<p>마일스 월턴: 말씀은 못 하시더라도, 보는 방식 자체가 달라진 부분이 있습니까.</p>
+<p>피비 노바코빅: 아닙니다. 늘 같은 방식으로 봐 왔습니다. 현금과 관련한 다른 의무를 어느 정도 마쳤을 때, 혹은 특별히 매력적인 소규모 보완 인수 건이 나왔을 때 말입니다. 늘 해 온 대로 시장을 파악하고 무엇이 말이 되는지 살피고 있습니다. 정말이지 이 이야기는 절대 하지 않습니다.</p>
+<p>마일스 월턴: 알겠습니다. 그럼 대니께, 혹은 피비께 여쭙겠습니다. 미사일 기본계약과 관련해서, 특히 고체 로켓 모터를 적극적으로 이원화하려는 움직임이 있는데 병기·전술시스템 쪽 전투차량 사업에 그 물량이 많이 들어오고 있습니까.</p>
+<p>대니 딥: 저희는 병기·전술시스템과 미션시스템 양쪽에서 여러 미사일 주계약자의 협력업체로 참여하고 있습니다. 대부분의 미사일에 저희 구성품이 들어가는데, 병기·전술시스템에서는 구동장치와 모터 케이스 같은 것들, 미션시스템에서는 유도장치와 그 밖의 부품입니다. 주계약자가 맺은 기본계약에 맞춰 저희도 증산을 위한 대응 계약을 함께 맺어 두었습니다. 다시 말씀드리면 저희는 공급망의 일부이지 그쪽의 주계약자는 아닙니다.</p>
+<p>마일스 월턴: 감사합니다.</p>
+<p>사회자: 다음 질문은 버티컬리서치의 로버트 스탈라드 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>로버트 스탈라드: 대단히 감사합니다. 안녕하십니까.</p>
+<p>피비 노바코빅: 안녕하세요.</p>
+<p>로버트 스탈라드: 피비나 대니 어느 분이든 좋습니다. 그룹 전체에서 공급망이 나아지고 있는 것으로 들립니다. 그 점을 확인해 주실 수 있는지, 그리고 올해 남은 기간을 볼 때 여전히 걱정되는 영역이 있는지 궁금합니다.</p>
+<p>대니 딥: 크게 보면 과거에 어려움을 준다고 짚어 드렸던 영역들에서 납품 주기가 눈에 띄게 좋아졌습니다. 걱정되는 영역은 사실 달라지지 않았습니다. 크고 복잡한 구성품의 공급원이 하나뿐인 경우인데, 이것이 진행 속도를 정하는 요인이 될 수 있습니다. 전사와 각 사업장을 두루 놓고 보면 공급망이 눈에 띄게 좋아졌고, 이는 정말 반가운 일입니다.</p>
+<p>로버트 스탈라드: 알겠습니다. 감사합니다. 짧게 이어 여쭙겠습니다. 밤사이에 해군장관이 버지니아급 잠수함 블록 6을 승인했다는 소식이 있었습니다. 다음 블록의 잠수함이 블록 5와 계약 조건이나 회계 처리 같은 면에서 어떻게 달라질지 예비적인 생각을 들려주실 수 있겠습니까.</p>
+<p>피비 노바코빅: 저희도 그 소식을 보았습니다. 계약이 곧 나올 것이라고 전해 들었습니다. 계약을 받고 나면 궁금해하시는 부분을 분명히 말씀드리겠습니다. 수주가 확정된 뒤에 말씀드리는 편이 낫다고 봅니다.</p>
+<p>로버트 스탈라드: 알겠습니다. 감사합니다, 피비.</p>
+<p>사회자: 다음 질문은 번스타인의 더그 하네드 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>더그 하네드: 안녕하십니까. 감사합니다.</p>
+<p>피비 노바코빅: 안녕하세요, 더그.</p>
+<p>더그 하네드: 전투차량에서 수주잔고가 아주 잘 늘었습니다. 전에는 성장의 상당 부분이 유럽 지상시스템에서 온다고 봤는데, 이번 수주는 유럽 바깥이 훨씬 많습니다. 앞으로 지역별 성장을 어떻게 보십니까. 미국에서 오는 성장에 대해 좀 더 낙관하게 되셨습니까.</p>
+<p>피비 노바코빅: 저희가 보는 그림은 이렇습니다. 유럽 지상시스템은 위협 환경과 전투지원차량을 비롯한 여러 체계의 수요를 감안할 때 두 자릿수 성장을 이어 갈 것으로 봅니다. 병기·전술시스템은 야포와 미사일 구성품, 155밀리 탄약 덕분에 그렇습니다. 지상시스템 안에서는 앞서 말씀드린 대로 지금이 전환기입니다만, 병기·전술시스템과 유럽 지상시스템의 두 자릿수 성장이 부문 전체를 한 자릿수 후반 성장으로 끌고 갈 것으로 봅니다.</p>
+<p>더그 하네드: 걸프스트림으로 넘어가겠습니다. 수요 상황이 아주 좋고 공급망도 다잡고 계십니다. 앞으로 G400에서 G800까지 전 제품군이 곧 시장에 나오게 되는데, 부품을 공유하는 이런 제품군 구성을 어떻게 보십니까. 이 폭넓은 라인업이 특히 어떤 고객에게 통합니까. 앞으로 가격 면에서 이익률 기회가 생기겠습니까.</p>
+<p>피비 노바코빅: 저희는 고객이 실제로 수행하는 임무를 만족시키려고 이 제품군을 만들었고, 그 임무는 아주 다양합니다. 어떤 고객은 어디를, 어떻게, 누구와 함께 비행하느냐에 따라 대형기부터 중형기까지 여러 기종을 갖추고 싶어 합니다. 반대로 임무 성격상 대형 캐빈만 필요한 고객도 있습니다. 이것이 이 제품군 전체를 만든 뜻입니다. 학습곡선을 계속 타고 내려가면서 얻는 이점도 분명 있습니다. 다만 아시다시피 저희는 가격 이야기는 하지 않습니다. 제 생각에는 지금 갖춘, 그리고 300과 400이 나오면 갖추게 될 폭넓은 제품 구성을 볼 때 신제품이 수요를 만들어 왔습니다. 늘 그렇게 봐 왔고 지금도 그렇게 봅니다. 이것은 아주 건강한 제품군입니다.</p>
+<p>더그 하네드: 잘 알겠습니다. 감사합니다.</p>
+<p>사회자: 다음 질문은 제프리스의 실라 카야오글루 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>실라 카야오글루: 감사합니다. 피비, 대니 안녕하십니까. 이익률에 대해 두 가지를 여쭙겠습니다. 먼저 항공입니다. 2025년 상반기보다 이익률이 100베이시스포인트 올랐는데, 여기서부터의 기준선은 어떻게 봐야 합니까. 기종 구성의 문제입니까. 피비께서 3분기가 2분기와 비슷할 것이라고 하셨는데 판매관리비와 연구개발비 시점 때문으로 이해했습니다. 여기서 항공 이익률이 더 올라갈 여지는 어떻게 보십니까.</p>
+<p>대니 딥: 이익률 관점에서는 피비가 발언에서 말씀드린 대로 3분기가 2분기와 아주 비슷하고 4분기가 이익률로는 가장 좋을 것으로 봅니다. 피비가 말씀드린 대로 모든 기종에서 학습곡선을 타고 내려가고 있기 때문이기도 하고, 제품 구성이 유리하기 때문이기도 합니다. 이익률은 대체로 그 근처에 머물 것으로 보시면 되고, 제품 구성에 따라 약간씩 오르내릴 것입니다.</p>
+<p>실라 카야오글루: 알겠습니다. 해양은 이익률 전망을 10베이시스포인트 올리셨습니다. 작아 보이지만 지금까지 걸어온 길을 생각하면 큰일입니다. 해양의 인력과 공급망은 여기서부터 어떤 상황인지 말씀해 주시겠습니까. 위험 요인이 있습니까. 지금 수준을 기준선으로 봐도 되겠습니까.</p>
+<p>대니 딥: 인력 측면에서는 조선소에 필요한 인원을 확보하고 유지하는 능력에 아주 만족하고 있습니다.</p>
+<p>피비 노바코빅: 해군이 그 부분에서 도움을 주었습니다.</p>
+<p>대니 딥: 해군이 여러 방식으로 큰 도움을 주었습니다. 증산 관점에서 보면 인력 확보에서 맞춰야 할 목표를 정확히 맞추고 있습니다. 그 점에서 아주 긍정적입니다. 그리고 말씀하신 이익률 쪽은, 개선이 처리량 증가와 현장에서의 개선, 그리고 좋아지고 있는 공급망에서 나옵니다. 실행에 계속 집중하는 한 이 느리고 꾸준한 북소리가 이어질 것으로 봅니다.</p>
+<p>실라 카야오글루: 좋습니다. 감사합니다.</p>
+<p>사회자: 다음 질문은 JP모건의 세스 사이프먼 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>피비 노바코빅: 안녕하세요, 세스.</p>
+<p>세스 사이프먼: 감사합니다. 안녕하십니까. 저희 대화가 대체로 잠수함을 맴돌게 되는데, 이번에 수상함의 높은 성장률을 말씀하셨고 1분기에도 성장이 꽤 좋았습니다. 최근 조선 예산에 담긴 내용과 앞으로 나올 내용을 감안할 때, 잠수함이 아닌 쪽의 성장 여지를 몇 년 단위로 가늠해 볼 방법이 있겠습니까.</p>
+<p>피비 노바코빅: 배스는 처리량과 생산성을 개선하면서 성장을 이어 갈 것입니다. 실제로 최근 몇 해 동안 눈에 띄게 개선해 왔습니다. 나스코는 수요 증가와 급유함을 비롯한 지원함·보급함의 학습곡선 하락이 성장을 끌 것입니다. 나스코는 오래전부터 아주 좋은 자리에 있었습니다. 성적이 좋은 조선소이고, 급유함이나 잠수함 모함 같은 복잡한 보조함을 설계하고 만들 수 있는 설계·제조 역량을 갖추고 있습니다. 나스코가 놓인 자리를 아주 좋게 보고 있고, 여유 생산능력이 있어서 물량이 더 들어오면 그쪽에서도 성장이 나올 것으로 봅니다.</p>
+<p>세스 사이프먼: 아주 좋습니다. 감사합니다. 기술과 GDIT에 대해 하나 더 여쭙겠습니다. 현 행정부가 확정가 계약으로 옮기려는 뜻을 아주 분명히 밝혀 왔습니다. GDIT에 미칠 영향을 생각할 때 그 변화가 얼마나 빨리 올 것으로 보십니까.</p>
+<p>피비 노바코빅: 저희는 적절하고 고객이 원할 때 확정가 계약을 늘 권해 왔습니다. 확정가에 대한 관심이 커지는 것을 보고 있고 환영합니다. 아울러 제품을 고객에게 빠르게 가져다줄 수 있는 민첩한 획득 사업과 조달 경로에도 큰 관심이 있습니다. GDIT는 실행이 아주 빠릅니다. 최근 몇 해 동안 해 온 투자 덕에 시장에서 좋은 자리를 잡았습니다.</p>
+<p>세스 사이프먼: 감사합니다.</p>
+<p>사회자: 다음 질문은 TD코웬의 가우탐 칸나 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>가우탐 칸나: 안녕하십니까. 피비, 몇 해 뒤의 항공 이익률 여지에 대해 의견을 주실 수 있을까요. 한두 해 전에는 말씀해 주신 적이 있어서요.</p>
+<p>피비 노바코빅: 안녕하세요, 가우탐.</p>
+<p>가우탐 칸나: 추세가 좋아 보여서 여쭙습니다.</p>
+<p>피비 노바코빅: 말씀 중에 끊어서 죄송합니다. 지금 경영진 임기를 통틀어 몇 해 앞의 수치를 드린 적이 거의 없습니다. 한두 번 앞선 해에 대한 색을 드린 적은 있습니다만 이익률로는 그렇게 하지 않겠습니다. 제트에이비에이션과 걸프스트림 모두 성적이 좋은 회사이고 앞으로도 계속 나아질 것이라고만 말씀드리겠습니다.</p>
+<p>가우탐 칸나: 제가 여쭙고 싶은 것은.</p>
+<p>피비 노바코빅: 다른 질문 하시겠습니까.</p>
+<p>가우탐 칸나: 과거 최고치와 견주어서 말입니다. 기종을 새로 내놓고 계신 점을 감안할 때 앞으로 24개월 안에 과거 최고 이익률을 기준선으로 삼아도 되겠습니까.</p>
+<p>피비 노바코빅: 또 끊어서 죄송합니다만, 과거 최고치는 사실상 제품 하나에서 나온 것이었고 지금은 대형 캐빈부터 중형 캐빈까지 아우르는 제품군입니다. 이 제품은 저마다 다른 이익률을 갖습니다. 성격상 그럴 수밖에 없습니다. 지금이 더 복잡하고 더 탄탄하며, 솔직히 시장이 골라 쓸 수 있는 더 풍부한 제품 구성이라고 봅니다. 그것이 실제로 보이고 있습니다. 지금 시점에서 얼마나 좋아질 수 있는지를 말씀드리는 일은 하지 않겠습니다. 이 제품군에 해 온 투자의 결과로 갖게 된 새로운 사업 구조 안에서 성과가 계속 나아지는 것을 보시게 될 것입니다.</p>
+<p>가우탐 칸나: 좋습니다. 기다리고 계신 조선 계약, 잠수함 계약에 대해 여쭙겠습니다. 고객 쪽에서 발주를 서두르게 만드는 힘은 무엇입니까. 미루면 무엇을 잃게 되는지 궁금합니다. 꽤 오래 기다려 왔고, 증권가가 이 계약을 1년쯤 기다려 왔다는 것도 아실 텐데요.</p>
+<p>피비 노바코빅: 네, 저는.</p>
+<p>가우탐 칸나: 한 분기 더 지나면 어떤 결과가 생깁니까.</p>
+<p>피비 노바코빅: 고객과 잠수함 산업기반은 이 계약을 내보내야 한다는 데 뜻을 같이하고 있습니다. 특히 산업기반을 안정시키고, 이 장기 개발 사업에 앞서 장납기 자재를 미리 계약해 두려면 그렇습니다. 앞서 말씀드린 대로 계약이 곧 나올 것이라고 전해 들었고, 나오면 저희가 예상한 모습일 것이며 특히 공급망이 크게 반길 것으로 확신합니다.</p>
+<p>가우탐 칸나: 감사합니다.</p>
+<p>사회자: 다음 질문은 모건스탠리의 크리스틴 리왁 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>크리스틴 리왁: 안녕하십니까.</p>
+<p>피비 노바코빅: 안녕하세요.</p>
+<p>크리스틴 리왁: 피비, GDIT를 조금 더 깊이 들여다보고 싶습니다. 최근 몇 분기 동안 인공지능이 수요를 키우는 큰 힘이라고, 특히 방산에서 그렇다고 말씀해 오셨습니다. 인공지능 모델이 성숙해지고 시범 사업이 더 큰 실제 도입으로 넘어가는 흐름을 볼 때, 인공지능의 역할과 그 생태계에서 제너럴다이내믹스의 자리를 어떻게 보십니까. 결국 이것이 지금으로서는 이익 성장을 앞당기는 일입니까, 아니면 인공지능이 만든 운영 효율이 오히려 시장 규모를 줄일 수도 있다고 보십니까.</p>
+<p>피비 노바코빅: 회사 전체를 말씀하시는 겁니까, GDIT를 말씀하시는 겁니까.</p>
+<p>크리스틴 리왁: 이 질문은 GDIT로 좁혀 주시면 좋겠습니다.</p>
+<p>피비 노바코빅: 잠깐 물러서서, GDIT가 최근 몇 해 동안 혁신 전반을 어떻게 전략적으로 생각해 왔는지 되짚어 보겠습니다. GDIT는 전에도 말씀드린 이른바 디지털 가속기에 투자해 왔고, 여기에는 인공지능과 자동화에 대한 이른 집중이 포함되어 있습니다. 그 집중 덕분에 최신 기술을 만들고, 안전하게 하고, 이어 붙여서 점점 더 많은 기관과 시스템에 적용할 수 있는 역량을 갖추게 되었습니다. 지금 보이는 것은 인공지능이 사이버보안과 아주 촘촘히 엮이는 모습이고, 그 기회가 사실상 GDIT 사업 대부분에 걸쳐 있다는 점입니다. 여러 장비 제조사와 협력사와 깊고 두터운 관계를 맺고 있는 것도 도움이 됩니다. GDIT는 전략 수립에서나 인공지능과 자동화를 비롯한 중요한 기술 개선의 실행에서나 아주 민첩했습니다.</p>
+<p>크리스틴 리왁: 대단히 도움이 됩니다. 피비, 후속 질문은 좀 더 긴 시야의 이야기라 답을 안 주실 수도 있겠습니다만 그래도 여쭙고 싶습니다. 항공의 가격 구조를 보면 지난 10년쯤 사이에 비즈니스 제트기의 최고급 영역이 명품 시장을 훨씬 닮아 갔습니다. 명품 시장에서는 시간이 지나면서 영업이익률이 20%를 넘는 곳이 있습니다. 가장 강한 브랜드를 가지신 데다 제품군까지 새로 갈아 끼우신 지금의 포트폴리오는 시장에서 정말 독보적입니다. 시간이 지나면서 가격 결정력이 더 올라가 그런 명품 수준의 이익률에 다가갈 여지가 있습니까. 물론 항공기를 만드는 일이 핸드백을 만드는 일보다 훨씬 어렵습니다만, 그쪽이 대개 이익률이 더 높습니다.</p>
+<p>피비 노바코빅: 무슨 말씀인지 알겠습니다. 다만 명품이라는 낱말 하나는 짚고 넘어가겠습니다. 저는 그것이 이 제품의 성격을 잘못 짚은 표현이라고 봅니다. 이것은 도구입니다. 포춘 500대, 포춘 100대 기업, 상장사든 비상장사든 그들에게 이 비행기는 업무용 도구입니다. 시장에 참여하는 고액 자산가도 일부 있습니다만, 그분들조차 이것이 결국 효율과 안전, 그리고 일을 제대로 해내는 문제라고 말씀하실 겁니다. 그 점이 중요하다고 생각합니다. 이것은 지중해를 도는 호화 요트가 아닙니다. 고객이 어떤 임무를 맡았든 그 일을 해내게 해 주는 비행기입니다. 저희는 크게 투자해 만든 신제품을 모두 갖추고 있고, 늘 지켜 온 품질과 안전에 대한 집중을 유지하며 규모 있게 잘 만들어 내고 있기에 시장에서 좋은 자리에 있습니다. 앞선 해의 이익률을 구체적으로 말씀드리지 않더라도, 그 자체가 저희를 시장에서 유리한 자리에 놓는다고 봅니다. 제트에이비에이션과 걸프스트림이 이 제품군으로 계속 나아지고 계속 만들어 낼 역량이 있다고 믿습니다. 도움이 되셨습니까.</p>
+<p>크리스틴 리왁: 도움이 되었습니다. 감사합니다, 피비.</p>
+<p>피비 노바코빅: 감사합니다.</p>
+<p>사회자: 다음 질문은 도이체방크의 스콧 도이슐 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>피비 노바코빅: 안녕하세요, 스콧.</p>
+<p>스콧 도이슐: 안녕하십니까. 대니, G700의 이익률은 지금 성숙 단계에 가까워졌습니까. 아니면 현재 G700 이익률과 최종적으로 도달할 성숙 이익률 사이에 아직 의미 있는 간격이 남아 있습니까.</p>
+<p>대니 딥: 아직 곡선을 타고 내려가는 중이라고 봅니다. 특히 완성 작업 쪽이 그렇습니다. 여지가 더 있다고 보고, G700과 G800 양쪽에서 그것이 보입니다. 두 기종 모두 더 나아질 여지가 있습니다.</p>
+<p>스콧 도이슐: 알겠습니다. 피비, G300과 G400의 개발 일정, 그리고 두 기종의 취항 시점에 대한 최신 전망을 말씀해 주시겠습니까. 감사합니다.</p>
+<p>피비 노바코빅: 아시다시피 저는 취항 시점을 추정하는 일에서 손을 뗐습니다. 그 속도는 규제 당국이 정하기 때문입니다. 300에 대해 말씀드리면, 짚어 주셔서 감사합니다만 생산에 공백이 생긴다는 점을 알아 두시는 것이 중요합니다. G280의 마지막 기체는 내년 2분기에 인도될 예정이고 300의 시작은 2027년 말이나 2028년 초 언저리입니다. 그래서 계획된 생산 공백이 생깁니다. 여기서 내년에 대형 캐빈 이야기를 더 하게 되리라고 짐작하셨다면 정확합니다. 400에 대해서는 개발에 속도를 냈고, 400의 위치에 대해 앞으로 몇 분기 안에 더 말씀드릴 것이 있을 것입니다. 새 비행기가 오고 있고, 저희는 꽤 들떠 있습니다.</p>
+<p>스콧 도이슐: 감사합니다. 그 생산 공백이 고정비 배부에서 부담을 만들어 주의해야 할 부분이 있습니까.</p>
+<p>피비 노바코빅: 없습니다. 협력사와 맺은 합의를 감안하면 그렇습니다. 덧붙이자면 그 협력사는 이런 환경에서도 훌륭하게 해내고 있고 품질에 대한 집요한 집중을 이어 가고 있습니다. 잘 아시는 이유로 올해 말에 일부 생산이 조금 늦어질 수 있고, 그다음에 300에서 이 정도의 공백이 생깁니다.</p>
+<p>스콧 도이슐: 감사합니다, 피비.</p>
+<p>니콜 셸턴: 다라, 한 분 더 질문받을 시간이 있는 것 같습니다.</p>
+<p>사회자: 감사합니다. 마지막 질문은 시티그룹의 존 고딘 님입니다. 회선이 열렸습니다. 말씀해 주십시오.</p>
+<p>존 고딘: 질문 기회를 주셔서 감사합니다. 항공 공급망을 조금 더 파고들고 싶습니다. 보시다시피 제너럴다이내믹스는 아주 잘 돌아가고 있는데 다른 업체는 꽤 애를 먹고 있습니다. 뭔가 특별한 것을 하고 계신다고 보십니까. 실행을 잘하시는 것은 분명합니다만 그것 말고 특별한 것 말입니다. 아니면 다른 곳에서 보이는 문제가 그 회사만의 사정입니까.</p>
+<p>대니 딥: 다른 회사 사정은 말씀드릴 수 없습니다. 다만 주요 구성품에 대해서는 걸프스트림이 아주 분명한 관계를 맺고 있어서, 필요한 기간만큼 저희 생산 계획을 공급망에 열어 보여 주고 있고 지금 그쪽이 속도를 맞추고 있으며 앞으로도 맞출 것으로 봅니다. 다른 곳이 어떤 상황인지는 모르겠습니다만, 저희는 핵심 공급업체와 아주 촘촘히 엮여 있고 그쪽이 속도를 맞추고 있습니다.</p>
+<p>피비 노바코빅: 공급망이 계속 만들어 내고 일정대로 만들어 낼 수 있었던 것이 주문을 계속 끌어가는 데 큰 도움이 되었습니다. 물론 주문은 이번 분기 현금의 큰, 아주 중요한 구성 요소였습니다. 이것은 걸프스트림과 그 공급업체가 함께 만든 결과입니다.</p>
+<p>존 고딘: 훌륭합니다. 하나만 더 여쭙겠습니다. 앞서 론이 방산 전망을 물었고 포트폴리오의 견고함을 말씀하셨습니다. 같은 질문을 기술 부문에 초점을 맞춰 다시 여쭙고 싶습니다. 예산 임시 편성이 길어지는 상황, 반대로 트럼프 행정부 요구안에 가까운 예산 환경이 되는 상황에 그 포트폴리오가 얼마나 민감한지 말씀해 주시겠습니까. 감사합니다.</p>
+<p>피비 노바코빅: 기술 부문의 두 사업은 저희 전체 포트폴리오에 견주면 회전이 빠른 사업입니다. 임시 편성 국면을 꽤 잘 관리해 왔으니 앞으로도 그럴 수 있을 것으로 봅니다. 너무 길게 이어지지만 않는다면 말입니다. 두 사업 모두 성장할 준비가 되어 있다고 보는데, 특히 미션시스템은 기억하시는 대로 오래된 체계 중심에서 신규 사업과 신제품에 대한 투자로 탈바꿈했고 그 결과가 이제 나타나기 시작했습니다. 그쪽에서 강한 성장이 이어질 것으로 보고, GDIT에서는 지금까지 봐 온 꾸준한 성장, 조금씩 쌓이는 성장이 이어질 것으로 봅니다. GDIT는 1,200억 달러가 넘는 상당히 탄탄한 사업 후보군을 갖고 있습니다. 검증된 후보군이어서 수백 개 사업에 걸쳐 계속 성과를 낼 수 있는 자리에 있습니다. 미션시스템과 GDIT 모두 마찬가지입니다. 결국 고객의 요구를 빠르게, 훌륭한 제품과 품질로, 제때 맞춰 주는 능력의 문제입니다.</p>
+<p>존 고딘: 알겠습니다. 의견 감사합니다.</p>
+<p>니콜 셸턴: 감사합니다. 오늘 통화에 참여해 주신 모든 분께 감사드립니다. 다시 말씀드리지만 2분기 실적 발표 자료와 요약 발표 자료는 제너럴다이내믹스 홈페이지를 참고해 주십시오. 마지막으로 3분기 실적 통화는 10월 30일 금요일 오전 9시에 열 예정임을 알려 드립니다. 4분기 통화는 평소 일정으로 돌아가겠습니다. 추가로 궁금한 점이 있으시면 703-876-3152로 연락 주십시오.</p>
+<p>사회자: 이것으로 통화를 마칩니다. 참석해 주셔서 감사합니다. 이제 연결을 끊으셔도 됩니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Good morning, welcome to the General Dynamics second quarter 2026 earnings conference call. All participants will be in listen-only mode. Please note this event is being recorded. I would now like to turn the conference over to Nicole Shelton, vice president of investor relations. Go ahead.
+
+Nicole Shelton: Thank you operator, good morning everyone. Welcome to the General Dynamics second quarter 2026 conference call. Any forward-looking statements made today represent our estimates regarding the company&#x27;s outlook. These estimates are subject to some risks and uncertainties. Additional information regarding these factors is contained in the company&#x27;s 10-K, 10-Q, and 8-K filings. We will also refer to certain non-GAAP financial measures. For additional disclosures about these non-GAAP measures, including reconciliations to comparable GAAP measures, please see the slides that accompany this webcast, which are available on the investor relations page of our website, investorrelations.gd.com. On the call today are Phebe Novakovic, Chairman and Chief Executive Officer, Danny Deep, President, and Kim Kuryea, Chief Financial Officer. I will now turn the call over to Phebe.
+
+Phebe Novakovic: Thank you, Nicole. Good morning everyone, thanks for being with us. You may recall that at the outset of his remarks at the end of the first quarter, Danny Deep described it as a very powerful quarter. This quarter is even better in almost all respects. Earlier today, we reported earnings of $4.24 per diluted share on revenue of $14.1 billion, operating earnings of $1.460 billion, and net earnings of $1.160 billion. These results compare quite favorably to the year-ago quarter as well as sequentially. For example, against the year-ago quarter, revenue is up 8.1%, operating earnings are up almost 12%, and net earnings are up 14.4%. As a result, earnings per diluted share are up $0.50 or 13.4%. The operating margin for the entire company is 10.4%, a 40 basis-point improvement over the year-ago quarter, which coupled with the revenue growth, led to very strong earnings growth. While Aerospace and Marine led the way on revenue increases, each of the other two segments had revenue increases as well. With respect to operating earnings, Aerospace led the way with a 26.6% improvement, followed by Marine Systems with a strong 17.5% increase. Sequentially, against a very good first quarter, revenue is up 4.5%, operating earnings are up 2.8%, and diluted earnings per share are up $0.14 or 3.4%. On a year-to-date basis, revenue of $27.6 billion is up 9.1%. Operating earnings of nearly $2.9 billion are up 11.9%, and earnings per share are up $0.95 or 12.8%. We beat consensus by $0.28 in the quarter on more revenue, more operating earnings, and better operating margins than is expected by the sell side. In short, it was a superb quarter and first half. Let me ask our CFO, Kim Kuryea, to provide some detail on our strong order activity, rapidly growing backlog, and superb cash generation, as well as other relevant financial data.
+
+Kim Kuryea: Thank you, Phebe, and good morning. I&#x27;ll start with our outstanding cash performance for the quarter. We generated $1.9 billion of operating cash flow, which when combined with the strong $2.2 billion from the first quarter, yields over $4 billion of operating cash flow in the first half of the year. Each of our segments contributed nicely, exceeding their planned cash flows and driving operating working capital down over $1 billion from the end of 2025. Capital expenditures totaled $234 million, or 1.7% of sales in the quarter. Compared to the first half of 2025, capital expenditures were up nearly 30% to $437 million. We continue to expect capital expenditures between 3.5% and 4% of sales for the full-year. You should expect the profile of our investment to grow significantly in the back half of the year as we continue to invest, especially in our shipyards, to accelerate production and meet future demand. After capital expenditures, our free cash flow was $1.6 billion for the quarter, yielding a cash conversion rate of 142%, and $3.6 billion for the first half, a cash conversion rate in excess of 150%. Given our strong cash performance so far, we now expect a free cash flow conversion rate a little north of 100% of net income for the year. Let&#x27;s say around 105%. That said, we will have a lighter second half than the first, which is due to higher planned capital expenditures, which I&#x27;ve already discussed, and three other factors I&#x27;ll address now. First, pension. We have decided to contribute approximately $500 million to our pension plans. Given favorable market returns over the last few years, the funded status of many of our plans are near full funding, and this contribution will allow us to de-risk those plans and eliminate significant volatility going forward. Second, our cash taxes are weighted toward the back half of the year, with over $500 million of payments expected. Third, we will be working down some advanced payments on new programs at European Land Systems during the second half. To round out the cash discussion. From a capital deployment perspective, in the quarter, we paid dividends of approximately $430 million and repurchased about $100 million of our common stock to cover dilution. Finally, we repaid $500 million of notes that matured in June We have another $500 million of notes coming due in August that we anticipate repaying with cash on hand. At this time, we don&#x27;t anticipate refinancing these maturities during the year, but we will continue to evaluate market conditions and potential borrowing needs as the year progresses. All in all, we ended the quarter with a cash balance of approximately $4.3 billion and a net debt position of $3.2 billion, down $1.2 billion from last quarter. Next, on to orders and backlog. We had another strong quarter with just shy of $20 billion of orders, yielding an overall book-to-bill ratio of 1.4x to 1x for the company. Book-to-bill in all four of our operating segments was greater than 1x to 1x. In aerospace, our dollar-based book-to-bill was 1.5 x. This is the strongest first half for orders for aerospace since 2022 and reflected very solid demand across the entire Gulfstream product line. In the defense segment, book-to-bill was 1.4 x, led by the combat systems segment at 2.1 x, which received several large contracts, including the production of new Armored Combat Support Vehicles, ACSVs, for the Canadian Armed Forces. We ended the quarter with a record level of backlog of $136.5 billion, up 32% from a year ago. Backlog was also a record high for each of our segments. Our total estimated contract value, which includes options and IDIQ contracts, ended the quarter at $186.9 billion. Turning to interest. Our net interest expense in the second quarter was $49 million compared to $88 million in the respective 2025 period, and $118 million for the first half of 2026, compared to $177 million in the first half of 2025. The decrease in our interest expense is due almost entirely to the interest we paid for commercial paper borrowings in 2025. We have not been in the commercial paper market in 2026. Further, our interest income increased in 2026 as we held higher cash balances. At this point, our expectation for net interest expense for the year is approximately $270 million. Finally, the effective tax rate in the quarter was 17.6%, bringing the tax rate for the first half to 17.7%. This rate is a little higher than our outlook for the full-year, which remains around 17.5%. Phebe, that concludes my remarks. I&#x27;ll turn it back over to you.
+
+Phebe Novakovic: Thanks, Kim. Now I will briefly review the financial performance for each of the groups, and Danny will interject additional details. First, aerospace. Aerospace had a very good quarter with revenue of $3.5 billion and operating earnings of $510 million, with a 14.5% operating margin. Revenue is $463 million more than last year&#x27;s second quarter, a 15.1% increase. To give you a little perspective here, the increase is attributable to three more deliveries and higher service revenue at both Gulfstream and Jet Aviation. The 41 deliveries in the quarter are somewhat more than planned. Operating earnings of $510 million are up $107 million, driven in part by the increased revenue, but most importantly by 130 basis points improvement in operating margin. There are no unusual items of significance. As a result, the improvement quarter-over-quarter comes from a lot of measurable improvements across the entire business.
+
+Danny Deep: From an operational perspective, we&#x27;re off to a strong start to the year. Phebe mentioned 41 deliveries in the quarter. This is three more than the year-ago quarter and sequentially as well. We see durable productivity improvements on all new aircraft types with modestly improved margins both year-over-year and sequentially. We performed quite well across all service categories at both Gulfstream and Jet Aviation, with improved operating earnings at each, both quarter-over-quarter and sequentially. You might note that the second quarter overall operating margins are down sequentially, despite the fact that operating margins by line of business all improved. This is attributable to a slightly disadvantageous mix plus a modest increase in both G&amp;A and R&amp;D. Phebe.
+
+Phebe Novakovic: Turning to market demand, aerospace had a 1.5x book-to-bill in the quarter with 16 more airplane orders than the year-ago quarter and 20 more than the first quarter of this year. The book-to-bill over the trailing 12 months is 1.3x . We see very active interest across all models in the U.S. and Asia, with some cautious concern from customers in the Mideast, but they&#x27;re still active in the pipeline. In summary, the aerospace team had a special quarter, both operationally and in terms of order activity. Let&#x27;s move on to the defense businesses. First, Combat Systems. Combat Systems had revenue of $2.3 billion, up marginally over the year-ago quarter. Earnings of $318 million are down $6 million. Margins at 13.9% are down 30 basis points against the year-ago quarter, due largely to mix. There was increased revenue performance at Ordnance and Tactical Systems and European Land Systems, offset by a decline at Land Systems. Sequentially, revenue is up modestly, but earnings are up 2.6% on a 30 basis point improvement in operating margin. The real good news story here is the order performance at 2.1x to 1x book-to-bill continues to build strong, significant backlog. A large portion of the order activity in the quarter was at Land Systems. Demand for Combat Systems products is strong, primarily driven by US allies. In addition, OTS continues to have particularly strong growth in munitions.
+
+Danny Deep: I want to repeat what I said last quarter because performance this quarter further demonstrates the strength and breadth of the combat portfolio, particularly with international vehicles as well as our munitions group. It&#x27;s encouraging during this period of transition and recapitalization to next generation platforms for our U.S. land force customers that the overall group continues to provide a healthy growth outlook with very nice margins. You have seen the 2.1 book-to-bill in the quarter. We&#x27;re confident there is more to come. Phebe.
+
+Phebe Novakovic: Turning to Marine Systems. Once again, our shipyards are each demonstrating strong revenue growth. This quarter&#x27;s growth at 10.4% was driven by the Columbia-class and Virginia-class programs, followed by NASSCO and Bath expressed in dollar increases. However, in growth expressed as a percentage of revenue, both NASSCO and Bath outpaced Electric Boat for the first time in my memory. Earnings improved 17.5% on a 40-basis-point improvement in operating margin. We can point to clear and measurable productivity gains. As you know, to support this growth, we have made significant investments in each of our shipyards, particularly at Electric Boat. We will continue to invest as we go forward to support the additional demand we see in the national security interests of the United States. Turning to operating performance.
+
+Danny Deep: As Phebe mentioned, momentum continues to build at each of our shipyards, and we are making good progress with our efforts to accelerate build rates. A great example of this is at Bath Iron Works, where our most recent DDG 51 destroyer delivery was accelerated by almost three months versus plan due to the excellent performance of the ship in its sea trial. At Electric Boat on the Columbia program, we had a significant increase in the number of hours earned as compared to both the year ago quarter and sequentially. In the first half of this year, the hours earned are up 37% versus the same period last year. Material deliveries also continue to improve with a 65% increase in sequence-critical material this quarter over the second quarter last year. Let me state the obvious. This is the segment, given its backlog and improving productivity, where we can accelerate value for our shareholders as we accelerate delivery of submarines, surface combatants, and auxiliary ships. Continuous operational improvement has our undivided attention and focus. Back to you, Phebe.
+
+Phebe Novakovic: Finally, Technologies. This group is also experiencing growth in revenue and earnings, albeit not at the pace experienced by Aerospace and Marine Systems. Revenue of $3.6 billion is an increase of 4.1% over the second quarter of 2025. Both businesses contributed respectable growth, but Mission Systems led the way. Operating earnings of $339 million are up 2.1% over the year ago quarter. Operating margin decreased 20 basis points from 9.6% to 9.4%. The group&#x27;s order activity was also encouraging with the book-to-bill of 1.1 x for the quarter and 1.3 times for the trailing 12 months.
+
+Danny Deep: Growth in Mission Systems came from across the portfolio, but most notably in Land Systems and air systems and in their international portfolio. The international portfolio is up more than 35% since 2024, and we expect that to continue to be a key driver of growth for the year and beyond. In IT services, we&#x27;ve discussed elongated procurement cycles, and that continues. A real bright spot has been GDIT&#x27;s success capturing programs under agile contracting mechanisms such as Other Transaction Authorities or OTAs. GDIT has submitted and won more OTAs in the first half of 2026 than for all of last year.
+
+Phebe Novakovic: Let&#x27;s turn to guidance for the rest of the year. At the outset, I want to review what we&#x27;ve told you to date. In January, we told you to assume an EPS range of $16.10-$16.20. In April, our updated guidance for 2026 was an EPS range of $16.45-$16.55. With that as a predicate, let me proceed to provide our operating forecast for the remainder of 2026 with some specifics around our outlook for each business group and then a company-wide roll-up. For 2026, we now expect aerospace revenue of around $13.8 billion. Gulfstream will still deliver about 160 airplanes. There is some potential upside delivering large cabin aircraft and some risk on the G280 deliveries for obvious reasons. We anticipate a 14.7% operating margin for the year. The third quarter operating margin will be about the same as this quarter with a better fourth quarter. In Combat, we expect revenue of about $9.8 billion, coupled with a 13.8% operating margin. As noted earlier, the Marine Group has been on a remarkable growth journey. Our outlook for the year now anticipates revenue around $18 billion with an operating margin for the year of 7.4%. In Technologies, we expect revenue of $14.1 billion and an operating margin of 9.4%. For 2026 company-wide, we expect to see revenue of approximately $55.7 billion and operating margin of 10.5%. You&#x27;ve already heard Kim&#x27;s commentary about our estimates for cash flow for the year, tax rate, and interest expense. All this rolls up to an increased EPS forecast of $16.80-$16.90 for the year. To wrap up, as we go into the second half, coming off a very strong first half, we feel very good about the potential for the second half and the full-year. Nicole, back to you.
+
+Nicole Shelton: Thank you, Phebe. As a reminder, we ask participants to ask one question and one follow-up so that everyone has a chance to participate. Operator, could you please remind participants how to enter the queue?
+
+Operator: We will now begin the question and answer session. If you would like to ask a question, please press star one to raise your hand. If you would like to withdraw your question, press star one again. We ask you to pick up your handset when asking a question to allow for optimum sound quality. If you are muted locally, please remember to unmute your device. Your first question comes from David Strauss from Wells Fargo. Your line is open. Please go ahead.
+
+David Strauss: Thanks. Good morning.
+
+Phebe Novakovic: Hi, David.
+
+David Strauss: Hi, Phebe. Maybe if you, Phebe, with the backlog increase that we saw this quarter at Aerospace, could you talk maybe in terms of years of production, how far out that extends, and how much you could take production up from current levels to start to eat into that backlog?
+
+Phebe Novakovic: You&#x27;ve followed us long enough to know that some time ago, we ceased giving you the details about model and years out. That became a very competitive issue. Look, the supply chain has stabilized. We&#x27;re coming down our learning curves on all of our products. We&#x27;re still working through some of the challenges on completion, it&#x27;s just a question of pace. We&#x27;ll take all of this into due consideration and give you some real clarity next year what to expect.
+
+David Strauss: Okay. A quick follow-up on Marine. It&#x27;s consistently exceeded expectations and the growth outlook that you&#x27;ve outlined, it looks like for the rest of the year, you&#x27;re forecasting minimal growth in the second half of the year. Maybe if you could just talk about the longer term trajectory here. I know it&#x27;s law of large numbers at this point, is there a reason to believe that Marine growth meaningfully decelerates from the levels that we&#x27;ve seen? Thanks.
+
+Danny Deep: Yeah, let me take that one. I think the second half, as compared to the first half, is really just a function of material receipts, stuff that we received in the first half that we&#x27;re actually now installing. As you note, it&#x27;s important to reflect that we&#x27;ve increased sales for 2026 over 2025 by almost $1.3 billion, which exceeded even what we thought. I think we&#x27;ll see it continue to grow. Maybe not quite at that pace, certainly, we&#x27;re getting up into, as you say, the law of large numbers. We don&#x27;t have any expectation that it will slow down much because there&#x27;s just volume out there that we have to execute on. It&#x27;s natural tail off in the second half of the year compared to the first.
+
+Operator: Your next question comes from Ron Epstein from Bank of America Merrill Lynch. Your line is open. Please go ahead.
+
+Ron Epstein: Yeah. Hey, good morning.
+
+Phebe Novakovic: Hi, Ron.
+
+Ron Epstein: On Marine. Just following up on Marine. On Marine, where are we on build rate on Virginia-class submarine now? Are we still at 1.3x a year, 1.4x? Can you maybe put something around that?
+
+Danny Deep: Yeah. We don&#x27;t typically give the exact build rate. We leave that to the Navy. As you know, we&#x27;re trying to get to two Virginia-class and one Columbia-class in the early 2030s timeframe. We&#x27;re on that path, and we&#x27;re actually where we expect to be at this point in the process.
+
+Ron Epstein: Okay. You&#x27;re making strides with the supply chains. My understanding was that was one of the hurdles.
+
+Danny Deep: Yeah. We have seen significant improvements in their pace and the cadence of delivery. There are still some challenging areas, as I think we mentioned in the last call, where we have single sources of supply. Generally, the supply chain is improving, and we&#x27;re counting on it to continue to improve.
+
+Ron Epstein: Great. Then, Phebe, one for you. How are you thinking about the budget process now as we go into fiscal 2027? You probably know the budget process better than anybody in Washington. How are you thinking about it? How should we think about it? It seems like there&#x27;s so much volatility in terms of there&#x27;s going to be reconciliation, there isn&#x27;t, there&#x27;s a baseline, there&#x27;s not, there&#x27;s midterm. Kind of broadly, how do you think about it?
+
+Phebe Novakovic: I would say that there are a lot more factors today influencing the budget than there have been historically. From our perspective, a lot of our programs are funded in the base budget. The reconciliation&#x27;s important because if you stop and think about it, weapons production has been on very low rate production or fairly minimally sustaining production for quite some time. In order to gear up production to meet the current threat environment, we need additional funds. The entire industry does. This is, I think, from a national security perspective, meritorious. There are a lot of moving parts on all of this, and we&#x27;ll continue to support our customer and the Congress as best we can.
+
+Ron Epstein: Got you. Thank you.
+
+Operator: Your next question comes from Myles Walton at Wolfe Research. Your line is open. Please go ahead.
+
+Myles Walton: Thanks. Good morning. Phebe, I was wondering if you can maybe talk about the M&amp;A backdrop, which you haven&#x27;t been as active in the last several years. I&#x27;m curious if there&#x27;s any interest in reengaging, given obvious balance sheet strength. The DoD&#x27;s relatively negative view on share repurchase overall. What does your M&amp;A pipeline look like? What kind of properties would even be attractive to you at this point?
+
+Phebe Novakovic: Nice try. Hey, look, this is something we always look at and something we never talk about. I just think that&#x27;s imprudent. It&#x27;s always on our mind, so you can rest assured about that. You want to ask another question?
+
+Myles Walton: Would you say there&#x27;s any shift in the way you look at it, even if you can&#x27;t speak to it?
+
+Phebe Novakovic: No. We&#x27;ve consistently looked at it this way. When we have met some of our other obligations with respect to cash, or if there&#x27;s a particularly attractive bolt-on out there. We are doing what we always have done, is understand the marketplace and see what, if anything, makes sense. Golly geez, we just never talk about it.
+
+Myles Walton: Okay. Maybe one that maybe Danny, you can talk to, or Phebe. On the missile framework agreements, have you seen in combat with OTS, much of that coming your way on second source solid rocket motors, particularly with some of the interest of aggressive dual sourcing?
+
+Danny Deep: We are a subcontractor, both at OTS and Mission Systems to a number of the missile primes. We have some content on all of the missiles, for the most part, with things like actuators and motor cases at OTS, and guidance systems and other components at Mission Systems. The framework agreements that the primes have signed up to, we have mirrored agreements with them to ramp up. We&#x27;re, again, a part of the supply chain, but certainly not a prime there.
+
+Myles Walton: Thank you.
+
+Operator: Your next question comes from Robert Stallard of Vertical Research. Your line is open. Please go ahead.
+
+Robert Stallard: Thanks very much. Good morning.
+
+Phebe Novakovic: Morning.
+
+Robert Stallard: This might be for you, Phebe, or for Danny. It sounds like the supply chain across the group is getting better. I was wondering if you could confirm that, and if there are any areas of concern that still exist as you look forward to the rest of the year.
+
+Danny Deep: Yeah. I would say broadly speaking, when we look across the areas that maybe we highlighted in the past that were causing some difficulties, there has been a noticeable improvement in the cadence. Areas of concern haven&#x27;t really changed, where we have single sources of supply for large, complex components, and that can be somewhat of a pacing item. When we look across the entire enterprise in each of the operating units, there has been a noticeable improvement in the supply chain, and that&#x27;s a really good thing.
+
+Robert Stallard: Okay. Thanks for that. A quick follow-up. There was some news overnight about the Virginia-class submarine Block VI being approved by the Secretary of the Navy. I was wondering if you could give us some sort of preliminary thoughts on how the next block of submarines could differ from Block V in terms of contractual terms or accounting or something like that.
+
+Phebe Novakovic: We saw that as well. We&#x27;re told that these contracts will be coming soon. When we get those, let&#x27;s give you the clarity that you&#x27;re seeking here. I think that&#x27;s best done after the awards are granted.
+
+Robert Stallard: Okay. Thanks, Phebe.
+
+Operator: Your next question comes from Doug Harned from Bernstein. Your line is open. Please go ahead.
+
+Doug Harned: Good morning. Thank you.
+
+Phebe Novakovic: Hi, Doug.
+
+Doug Harned: On combat, you&#x27;ve gotten some really good increases in backlog. As we had looked at this before, we saw a lot of the growth coming from European Land Systems, but now these awards are much outside of Europe. When you go forward, how do you see growth now across geographies? Do you have more optimism in a sense about growth coming from the U.S.?
+
+Phebe Novakovic: I think, what we expect to see is double-digit growth continuing at European Land Systems, given the threat environment and the demand for combat support vehicles, as well as other systems. OTS, because of artillery, missile components, 155s. Within Land Systems, this is a transition period, as we talked about before, but the double-digit growth at OTS and ELS ought to drive high single-digit growth for the group going forward.
+
+Doug Harned: Switching over to Gulfstream. You&#x27;re in a great demand situation, certainly working on the supply chain. As you go forward, you soon have the full portfolio G400 to G800 out there. How do you think of having that portfolio of aircraft with commonality? Which customers does that portfolio breadth particularly appeal to? Does it give you some margin opportunities ahead in pricing?
+
+Phebe Novakovic: We built this family of aircraft to satisfy the missions that we knew that our customers flew, and they&#x27;re varied. Some customers want a suite of airplanes, from the large ones to the medium-size ones, depending on where they fly, how they fly, and who they fly. There are others who are primarily driven by large cabin, given their missions. We see this is the intent of this whole family of aircraft. There are certainly some benefits as we continue to come down our learning curve. Of course, as you know, we never discuss pricing. From my point of view, given the broad spectrum of offerings that we have and will have once the 300 and 400 are out in the market, new product has driven demand. That&#x27;s always been our view, and it continues to remain our view. This is a wholesome portfolio.
+
+Doug Harned: Very good. Thank you.
+
+Operator: Your next question comes from Sheila Kahyaoglu with Jefferies. Your line is open. Please go ahead.
+
+Sheila Kahyaoglu: Thanks. Good morning, Phebe, Danny. I wanted to ask two questions on margins, one on aerospace. On aerospace, as we think about margins up 100 basis points from first half of 2025, how do we think about the margin baseline from here, whether it&#x27;s model mix? Phebe, I think you mentioned Q3 will look similar to Q2, given timing of higher G&amp;A and R&amp;D. How do you think about opportunities for upside for aerospace margins from here?
+
+Danny Deep: Yeah, I think from a margin standpoint, as Phebe mentioned in her remarks, I think the third quarter will look a lot like the second quarter, with the fourth quarter being the strongest from a margin standpoint. That is, as Phebe mentioned, the fact that we&#x27;re coming down the learning curve on all of the airplanes, but also due to favorable mix. I think the margins, you can expect them to continue to be in that neighborhood, with some slight variability all associated with mix.
+
+Sheila Kahyaoglu: Okay. Then on Marine, you raised the margins up 10 basis points. Seems small, but a big deal from where you guys have come from. I guess, can you provide an update on where the workforce supply chain is from here on Marine? Any risks? Is this a good baseline to work off of?
+
+Danny Deep: Yeah. From a workforce standpoint, we&#x27;ve been really pleased with our ability to attract and retain the necessary number of workers in our shipyards.
+
+Phebe Novakovic: The Navy&#x27;s been a help with that.
+
+Danny Deep: The Navy&#x27;s been a great help with that in a lot of different ways. From a ramping standpoint, we are hitting exactly what we need to hit from a resource standpoint on that front. Very positive from that perspective. Then as you mentioned, from a margin standpoint, the improvement in margin is a function of throughput and improvements on the deck plates and with the supply chain improving. We can expect that that will continue slow, steady drumbeat as we continue to focus on executing.
+
+Sheila Kahyaoglu: Great. Thanks.
+
+Operator: Your next question comes from Seth Seifman with JP Morgan. Your line is open. Please go ahead.
+
+Phebe Novakovic: Hey, Seth.
+
+Seth Seifman: Yeah, thanks very much, and good morning. Wanted to ask about, I feel like, of course, most of our conversations on tend to revolve around subs. You talked about the high percentage growth in surface ships, and it was pretty nice growth in the first quarter as well. When we think about the growth potential for that portion of the business over the next several years, given what&#x27;s been in recent shipbuilding budgets and what may be ahead of us, is there any way to dimensionalize the growth opportunity outside of the submarine portion of the business?
+
+Phebe Novakovic: At Bath, growth will continue as we improve our throughput and productivity, which they are doing and have done materially over the last few years. At NASSCO, again, it&#x27;ll be driven by increased demand and coming down our learning curves on the oilers and other support and supply ships. NASSCO is very well-positioned and has been for some time. It&#x27;s a high-performing shipyard, and it has the design and manufacturing capability to design and produce complex auxiliary ships, sub tenders, oilers. We like very much the positioning that NASSCO is in, and we see some growth there as well with additional product coming in because they have additional capacity, by the way.
+
+Seth Seifman: Excellent. Very good. Thanks. Then one follow-up on technologies and GDIT. We&#x27;ve seen the administration be very vocal about a desire to shift to fixed-price contracting. When you think about the impact there for GDIT, how quickly do you see that change happening?
+
+Phebe Novakovic: We&#x27;ve always encouraged fixed-price contracting when it&#x27;s appropriate and the customer is interested. We see additional interest in fixed price, which we welcome. We&#x27;re also very interested in agile acquisition programs and pipelines that allow us to bring product quickly to our customers. GDIT is very fast in what they execute. Their investments that they&#x27;ve made over the last few years have well-positioned them in the marketplace.
+
+Seth Seifman: Thanks very much.
+
+Operator: Your next question comes from Gautam Khanna with TD Cowen. Your line is open. Please go ahead.
+
+Gautam Khanna: Yes, good morning. I was wondering, Phebe, if you could opine on aerospace margin potential a couple of years out. I know about a year or two ago you did opine.
+
+Phebe Novakovic: Hey, Gautam.
+
+Gautam Khanna: I mean, we see a good trend. W e have.
+
+Phebe Novakovic: I&#x27;m going to interrupt you because we haven&#x27;t given you, I think in the whole tenure of this leadership team, any kind of out-year. I think once or twice we&#x27;ve given you some out-year color. We&#x27;re not going to go there on margin. Let&#x27;s just say both Jet Aviation and Gulfstream are high-performing companies, and they&#x27;ll continue to improve over time.
+
+Gautam Khanna: I guess I&#x27;m asking.
+
+Phebe Novakovic: May I ask another question?
+
+Gautam Khanna: Relative to prior peak. Yeah. Just relative to prior peak, given the model introductions you&#x27;re doing, et cetera, is that a reasonable baseline, the prior peak margins in the next 24 months?
+
+Phebe Novakovic: Okay, look, Yeah, I&#x27;m again going to interrupt you because the prior peak was really all around one product, and this is now a portfolio of products from large cabin to mid-size cabin. They carry different margins with them. By definition, they do. It&#x27;s a more complicated, more robust, and I think frankly, a richer product offering for the market to avail itself of, and we&#x27;re seeing that. We&#x27;re not going to get into the business of how good can it get at the moment. You will see continued performance within this construct of this new business model that we&#x27;ve got as a result of the investments we&#x27;ve made in these family of aircraft.
+
+Gautam Khanna: Great. Just on the shipbuilding contracts, the submarine contracts you&#x27;re awaiting, what forces the urgency on the customer side to place the order? I just wonder what capabilities are lost if they delay, just because we&#x27;ve been waiting for quite some time. I&#x27;m sure you guys have been aware that the street has been expecting these for about a year now, and I just wondered what
+
+Phebe Novakovic: Well, I
+
+Gautam Khanna: consequence happens if we go another quarter.
+
+Phebe Novakovic: Yeah. I think the customer and the submarine industrial base are aligned around the need for getting these contracts out, particularly to stabilize the industrial base and to ensure that we continue to have long-lead material for these contracted in advance of these long-term development programs. As I noted, we&#x27;re told that the contracts will be coming soon, and so we&#x27;re confident that when they come out, I think it&#x27;ll be as we expected and very welcome by the supply chain in particular.
+
+Gautam Khanna: Thank you.
+
+Operator: Your next question comes from Kristine Liwag with Morgan Stanley. Your line is open. Please go ahead.
+
+Kristine Liwag: Hey, good morning, everyone.
+
+Phebe Novakovic: Good morning.
+
+Kristine Liwag: You know what, Phebe, I want to dive in a little bit deeper into GDIT. In the past few quarters, you&#x27;ve talked about how AI was a big driver of growing demand, particularly in defense. When we think about these AI models maturing and pilot programs going through larger product deployments, how do you think about the role of AI and how is GD positioned in that ecosystem? Ultimately, is this more of an acceleration of earnings growth for now? Or do you think operational efficiencies in AI could potentially shrink the addressable market?
+
+Phebe Novakovic: Are you asking across the company as a whole or GDIT?
+
+Kristine Liwag: Maybe GDIT in particular for this question.
+
+Phebe Novakovic: Let&#x27;s step back a minute and remember how GDIT has been strategically thinking about innovation in general for the last few years. They&#x27;ve invested in what they call their digital accelerators, which we&#x27;ve talked about before, including an early focus on AI and automation. That focus has provided them the skills to build and secure and connect the latest technologies and apply them to a growing number of agencies and systems. What we&#x27;re seeing is AI tightly integrated in with cybersecurity and opportunities that frankly are spanning most of GDIT&#x27;s portfolio. It also helps to have deep and rich relationships with a number of the OEMs and partners. GDIT has been very agile in its strategic, I think, planning as well as implementation of AI and automation as well as other important technology improvements.
+
+Kristine Liwag: Great. Super helpful. Phebe, my follow-up question I know is longer term, so maybe you won&#x27;t answer it, but I hope you would. When we look at the pricing model for aerospace, it&#x27;s clear that in the past decade or so, we&#x27;ve seen the premium end of the business jet market really more look like the luxury market. In the luxury market, you see margins north of 20% EBIT over time. I guess with your portfolio, which is arguably the strongest brand and also with a refresh of the portfolio, it&#x27;s really unique in the market. Is there upside to your pricing power over time where you can get towards those luxury-type margins? It is much harder to build an aircraft versus handbags and Louis Vuitton, but those guys are usually higher margin.
+
+Phebe Novakovic: I gotcha. I&#x27;m going to quarrel with you on one word, luxury. I would argue that is a misapprehension or characterization of these what really are tools and for all of our Fortune 500, Fortune 100 companies, and both public and private, they are business tools. There are some high-net-worth individuals who participate in the market, but even they will tell you, even in those cases, they&#x27;ll tell you, this is really about efficiency, safety, efficiency, and efficacy in doing their jobs. I think that&#x27;s important. These are not luxury yachts that sail around the Mediterranean. These are airplanes that get the job done for our customers, whatever their mission is. Look, we are well-positioned in the marketplace because we have all these new products that we&#x27;ve heavily invested in and that we are producing and producing at scale and well with the attention we&#x27;ve always had on quality and safety. I think by definition, that positions us well in the market without getting into any specificity about out-year margin performance. We believe in the capability of both Jet Aviation and Gulfstream to continue to improve and continue to produce with this family of airplanes. Does that help you?
+
+Kristine Liwag: It does. Thank you, Phebe.
+
+Phebe Novakovic: Thanks.
+
+Operator: Your next question comes from Scott Deuschle with Deutsche Bank. Your line is open. Please go ahead.
+
+Phebe Novakovic: Hi, Scott.
+
+Scott Deuschle: Hi, good morning. Danny, are G700 margins approaching mature levels at this point? Or is there still a meaningful gap between where margins are today on G700 and where mature margins might ultimately land?
+
+Danny Deep: Yeah, I think we&#x27;re still coming down the curve, specifically around completion. I think there&#x27;s still more opportunity, and we&#x27;re seeing that both on the G700 as well as the G800. I think there&#x27;s still more room for them.
+
+Scott Deuschle: Okay. Then Phebe, can you share an update on the G300 and G400 development timelines and your latest expectations as to the timing of EIS for each of those aircraft? Thank you.
+
+Phebe Novakovic: Yes. Well, as you know, I&#x27;m no longer in the business of estimating EIS, given that the regulators set the pace. With respect to the 300, and thank you for raising that because I think it&#x27;s important to recognize that we&#x27;re going to have a gap in production from the end of the G280, which the final G280 ought to deliver in the second quarter of next year. The onset of that of the 300, which late 2027, early 2028, somewhere in that. So we&#x27;ll have a planned production break for that. If you infer from that quite correctly, that we&#x27;ll talk more about large cabins next year. On the 400, we&#x27;ve whipped up our efforts on the 400, we&#x27;ll have more to say over the next couple of quarters about where we think the 400 will be. These new airplanes are coming, and we&#x27;re pretty excited about it.
+
+Scott Deuschle: Thank you. Does that production break create any kind of absorption pressure that we should be aware of?
+
+Phebe Novakovic: No. Not given the agreement we have with our partner, who by the way has, in this environment, continued to perform beautifully and have its relentless excellence emphasis on quality. For obvious reasons, some production may lag a little bit at the end of this year, and then we have this bit of a gap on the 300.
+
+Scott Deuschle: Thank you, Phebe.
+
+Nicole Shelton: Dara, I think we have time for one more question.
+
+Operator: Thank you very much. Our last question comes from John Godyn with Citigroup. Your line is open. Please go ahead.
+
+John Godyn: Hey, thanks for taking my question. I wanted to just double-click on aerospace supply chain, if you don&#x27;t mind. Obviously, it&#x27;s humming for you guys. There are other players out there that have been struggling a bit. Do you feel like you guys are doing something special? Obviously executing well, but special, or perhaps the issues that we&#x27;re seeing elsewhere are idiosyncratic to those companies?
+
+Danny Deep: Yeah. I can&#x27;t speak to the situation at some of these other companies. I can tell you that for the major components, Gulfstream has a very clear relationship that has really given the supply chain visibility into our production plans for whatever period is appropriate and they are able to keep up now, and our expectation is they will be in the future as well. I don&#x27;t know what the others are seeing, but we&#x27;re pretty tightly integrated with these key suppliers, and they&#x27;re keeping up.
+
+Phebe Novakovic: The supply chain&#x27;s ability to continue to produce and produce on schedule has been very helpful in ensuring that we can continue to drive our orders. Orders were, of course, a big component of our, a significant component of our cash for this quarter. It&#x27;s really a team effort between Gulfstream and its suppliers.
+
+John Godyn: Excellent. If I could just ask a follow-up. Earlier, Ron Phebe asked about the outlook for defense, and you mentioned resiliency in the portfolio. I just wanted to re-ask that, but with a focus on the technologies portfolio specifically. Maybe you can speak a bit about the sensitivity of that portfolio to extended CRs or alternatively to the upside, a budget environment that&#x27;s more in the direction of Trump&#x27;s request. Thanks.
+
+Phebe Novakovic: We have handled in the technologies group, which are both fairly relative to our portfolio writ large, faster cycle businesses. We&#x27;ve managed the CRs pretty well, so I would expect it to be able to do so, as long as they&#x27;re not too extended. I think both businesses are poised for some growth, particularly Mission Systems, as you recall, has gone through a transformation from a lot of legacy systems into investments in new programs and new products, and that is beginning to take off. We continue to see continued strong growth there and the steady growth that we have seen, steady incremental growth we have seen at GDIT. Look, they&#x27;ve got a pretty robust pipeline at about $120+ billion. That&#x27;s a qualified pipeline out there, so that positions them well to continue to perform across their hundreds of programs. That&#x27;s both for Mission Systems and GDIT. It&#x27;s all about your ability to meet your customers&#x27; needs quickly and with excellent products and quality on time.
+
+John Godyn: All right. Thank you for the thoughts.
+
+Nicole Shelton: Great. Well, thank you everyone for joining our call today. As a reminder, please refer to the General Dynamics website for the second quarter earnings release and highlights presentation. Finally, we want to let you know that we expect to hold our Q3 earnings call on Friday, October 30th at 9:00 A.M. We will resume our normal schedule for the fourth quarter call. If you have additional questions, I can be reached at 703-876-3152.
+
+Operator: This concludes this call. Thank you for attending. You may now disconnect.</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 제너럴다이내믹스 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2021','FY2022','FY2023','FY2024','FY2025'];
+const QS=['25년 1Q','25년 2Q','25년 3Q','25년 4Q','26년 1Q','26년 2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[38469,39407,42272,47716,52550]},
+    {name:'영업이익',color:PAL[1],data:[4381,4601,3707,4769,5420]},
+    {name:'순이익',color:PAL[4],data:[3257,3390,3315,3782,4210]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[11.4,11.7,8.8,10.0,10.3]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[16.7,16.8,15.8,15.4,15.1]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[11.4,11.7,8.8,10.0,10.3]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[8.5,8.6,7.8,7.9,8.0]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[12223,13041,12907,14379,13481,14094]},
+    {name:'영업이익',color:PAL[1],data:[1287,1325,1350,1458,1421,1463]},
+    {name:'순이익',color:PAL[4],data:[994,1014,1059,1143,1125,1160]}
+  ],
+  overlayLines:[{name:'영업이익률',color:C.warn,unit:'%',data:[10.5,10.2,10.5,10.1,10.5,10.4]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[15.5,14.9,15.2,14.9,15.9,15.5]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[10.5,10.2,10.5,10.1,10.5,10.4]},
+    {name:'순이익률',color:PAL[4],unit:'%',data:[8.1,7.8,8.2,7.9,8.3,8.2]}
+  ]});
+
+createToggleBarChart($('ch-seg'),{labels:['항공','전투차량','해양','기술'],
+  legendId:'lg-seg',h:300,unit:'%',
+  series:[
+    {name:'매출 증감',color:PAL[0],unit:'%',data:[15.1,0.3,10.4,4.1]},
+    {name:'영업이익 증감',color:PAL[2],unit:'%',data:[26.6,-1.9,17.5,2.1]}
+  ]});
+
+createToggleBarChart($('ch-bb'),{labels:['전사','항공','방산 3개 부문','전투차량','기술'],
+  legendId:'lg-bb',h:300,unit:'배',
+  series:[
+    {name:'수주 비율',color:PAL[0],unit:'배',data:[1.4,1.5,1.4,2.1,1.1]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['항공','전투차량','해양','기술'],
+  legendId:'lg-guide',h:320,unit:'$억',
+  series:[
+    {name:'2026년 매출 전망',color:PAL[0],unit:'$억',data:[138,98,180,141]}
+  ],
+  overlayLines:[{name:'영업이익률 전망',color:C.warn,unit:'%',data:[14.7,13.8,7.4,9.4]}]});
+
+createLineChart($('ch-eps'),{labels:['1월 제시','4월 제시','7월 제시'],legendId:'lg-eps',h:280,unit:'$',
+  series:[
+    {name:'전망 하단',color:PAL[0],unit:'$',data:[16.10,16.45,16.80]},
+    {name:'전망 상단',color:PAL[1],unit:'$',data:[16.20,16.55,16.90]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='GD_FY26Q2_20260729_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

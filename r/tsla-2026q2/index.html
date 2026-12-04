@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  Tesla (TSLA) FY26Q2 실적 리뷰 — 2026-07-23 발표
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 원천: 회사 업데이트 자료·10-Q + 2026-07-23 컨퍼런스콜 전문(부록)
+════════════════════ -->
+<title>Tesla (TSLA) FY26Q2 실적 리뷰 — 2026-07-23</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">Tesla</span>
+  <span class="tb-code">TSLA · NASDAQ</span>
+  <span class="tb-price">FY26Q2 매출 US$282.4억</span>
+  <span class="tb-chg">영업이익률 1.4% · EPS US$0.32</span>
+  <span class="tb-badge">매출 사상 최대 · 이익 급감</span>
+  <span class="tb-date">발표일 <b>2026-07-23</b> · 분기종료 2026-06-30</span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>Tesla (TSLA) FY26Q2 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+전기차·에너지저장·자율주행 — 가격과 물량을 방어할수록 셀 구매단가 압박이 배터리 협력사로 전가됨 |
+실적 이벤트 리포트 | 발표일 <b>2026-07-23</b> · 분기종료 <b>2026-06-30</b> |
+회계 <b>US GAAP</b> · 통화 <b>USD</b> |
+데이터: 회사 업데이트 자료 · 2026-07-23 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 중립</span>
+    <span class="badge b-green">분기 매출 사상 최대</span>
+    <span class="badge b-red">영업이익률 1.4%</span>
+    <span class="badge b-red">잉여현금흐름 적자</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>매출</b> US$282.4억 (<span class="up">전분기 대비 +26.1%</span>,
+            <span class="up">전년 대비 +25.5%</span>) — <b>분기 사상 최대</b></li>
+        <li><b>영업이익</b> US$3.98억 (<span class="down">전년 대비 −56.9%</span>) ·
+            <b>영업이익률 1.4%</b> — 이 시계열의 <b>최저</b></li>
+        <li><b>순이익</b> US$11.16억 · EPS US$0.32 —
+            다만 <b>SpaceX 지분 평가익 US$10억</b>이 들어 있고 환손실 −US$3억, 비트코인 −US$1억이 상쇄함</li>
+        <li><b>잉여현금흐름</b> <span class="down">−US$10.92억</span> —
+            설비투자가 전분기 대비 <b>두 배 넘게</b> 늘어 적자 전환</li>
+        <li><b>에너지저장 13.5GWh 배치</b> (<span class="up">전분기 대비 +53%</span>, 역대 2위)
+            — 다만 부문 매출총이익률이 39.5%에서 <b>20.4%</b>로 급락함</li>
+        <li><b>가이던스</b>: 정식 수치 가이던스 없음. 2026년 설비투자 <b>US$250억 이상</b>,
+            향후 2~3년 계속 증가. 최대 <b>US$300억</b> 차입 한도 확보 중</li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>순이익의 질</b> — 순이익 US$11.16억 가운데 <b>US$10억이 SpaceX 지분 평가익</b>임.
+            영업에서 나온 이익은 US$3.98억뿐이며, 이 구조를 모르고 EPS 를 보면 실적을 크게 오독함</li>
+        <li><b>에너지 마진 붕괴의 원인</b> — 「특정 <b>공급사 셀 문제</b>」로 워런티 약 US$2.4억을 쌓았음.
+            ⚠ <b>공급사 이름은 거명되지 않았음</b>. 국내 셀 업체로 단정할 근거가 자료에 없음</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">매출</div><div class="kpi-val">US$282.4억</div><div class="kpi-sub"><span class="up">전년 대비 +25.5%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">영업이익률</div><div class="kpi-val">1.4%</div><div class="kpi-sub"><span class="down">전년 4.1%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">EPS</div><div class="kpi-val">US$0.32</div><div class="kpi-sub">SpaceX 평가익 포함</div></div>
+    <div class="kpi"><div class="kpi-lab">잉여현금흐름</div><div class="kpi-val"><span class="down">−US$10.9억</span></div><div class="kpi-sub">설비투자 2배</div></div>
+    <div class="kpi"><div class="kpi-lab">에너지 배치</div><div class="kpi-val">13.5GWh</div><div class="kpi-sub"><span class="up">전분기 대비 +53%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">FSD 유료 고객</div><div class="kpi-val">약 150만</div><div class="kpi-sub">북미 인도의 55%</div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — <b>매출과 이익이 정반대로 움직인 분기</b>임.
+    매출은 사상 최대인데 영업이익률 1.4%는 시계열 최저이고 잉여현금흐름은 적자로 돌아섰음.
+    회사는 이를 「투자 사이클」로 설명하며 설비투자를 <b>2~3년 더</b> 늘리겠다고 밝혔음.</div>
+  <p class="note">회계기준 US GAAP · 통화 USD. ⚠ 컨센서스 수치는 확보하지 못해 「확인 불가」로 두었음.
+    자동차 마진은 회사가 제시한 「규제 크레딧 제외」 기준을 병기했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (2021~2025)</h2>
+<p class="sub">US GAAP 기준. 2023년 순이익에는 이연법인세 자산 인식에 따른 대규모 일회성이 들어 있어
+전년 대비로 읽으면 왜곡됨.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="228" y2="228" stroke="#252d3a" stroke-width="1"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">60,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">90,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">120,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">US$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2021</text><rect x="88.17599999999999" y="174.00119999999998" width="34.016" height="121.99880000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="169.00119999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">53,823</text><rect x="126.19199999999998" y="281.21453333333335" width="34.016" height="14.78546666666665" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="276.21453333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">6,523</text><rect x="164.20799999999997" y="283.4789333333333" width="34.016" height="12.521066666666684" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="278.4789333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">5,524</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022</text><rect x="246.57600000000002" y="111.3528" width="34.016" height="184.6472" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="106.3528" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">81,462</text><rect x="284.59200000000004" y="264.9648" width="34.016" height="31.035199999999975" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="259.9648" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">13,692</text><rect x="322.608" y="267.47853333333336" width="34.016" height="28.52146666666664" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="262.47853333333336" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">12,583</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023</text><rect x="404.976" y="76.64786666666669" width="34.016" height="219.3521333333333" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="71.64786666666669" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">96,773</text><rect x="442.992" y="275.84706666666665" width="34.016" height="20.15293333333335" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="270.84706666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">8,891</text><rect x="481.008" y="262.0022666666667" width="34.016" height="33.997733333333315" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="257.0022666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">14,999</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024</text><rect x="563.3760000000001" y="74.56933333333333" width="34.016" height="221.43066666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="69.56933333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">97,690</text><rect x="601.392" y="278.6396" width="34.016" height="17.360400000000027" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="273.6396" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,659</text><rect x="639.4080000000001" y="279.83866666666665" width="34.016" height="16.161333333333346" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="274.83866666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,130</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025</text><rect x="721.7760000000001" y="81.05880000000002" width="34.016" height="214.94119999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="76.05880000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">94,827</text><rect x="759.792" y="286.1286666666667" width="34.016" height="9.871333333333325" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="281.1286666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">4,355</text><rect x="797.8080000000001" y="287.40026666666665" width="34.016" height="8.599733333333347" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="282.40026666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,794</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">10%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="143.2,66.61333333333332 301.6,63.89333333333332 460,130.98666666666665 618.4000000000001,133.7066666666667 776.8000000000001,132.8" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="66.61333333333332" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="63.89333333333332" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="130.98666666666665" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="133.7066666666667" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="132.8" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익(US$백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2021</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2022</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2023</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2024</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">2025</text><polyline points="66,60.346666666666664 262,58.02666666666664 458,115.25333333333333 654,117.57333333333335 850,116.80000000000001" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="60.346666666666664" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="58.02666666666664" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="115.25333333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="117.57333333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="116.80000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,162.42666666666668 262,126.07999999999998 458,184.85333333333335 654,195.68 850,220.42666666666668" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="162.42666666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="126.07999999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="184.85333333333335" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="195.68" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="220.42666666666668" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,176.34666666666664 262,136.90666666666667 458,136.13333333333333 654,199.54666666666668 850,225.06666666666666" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="176.34666666666664" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="136.90666666666667" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="136.13333333333333" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="199.54666666666668" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="225.06666666666666" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+<tbody>
+<tr><td>매출 (US$M)</td><td>53,823</td><td>81,462</td><td>96,773</td><td>97,690</td><td>94,827</td></tr>
+<tr><td>영업이익 (US$M)</td><td>6,523</td><td>13,692</td><td>8,891</td><td>7,659</td><td>4,355</td></tr>
+<tr><td>순이익 (US$M)</td><td>5,524</td><td>12,583</td><td>14,999</td><td>7,130</td><td>3,794</td></tr>
+<tr><td>매출총이익률 (%)</td><td>25.3</td><td>25.6</td><td>18.2</td><td>17.9</td><td>18.0</td></tr>
+<tr><td>영업이익률 (%)</td><td>12.1</td><td>16.8</td><td>9.2</td><td>7.8</td><td>4.6</td></tr>
+<tr><td>순이익률 (%)</td><td>10.3</td><td>15.4</td><td>15.5</td><td>7.3</td><td>4.0</td></tr>
+<tr><td>잉여현금흐름 (US$M)</td><td>4,983</td><td>7,561</td><td>4,357</td><td>3,581</td><td>6,220</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> <b>2022년이 이익의 정점</b>이었고 그 뒤로 3년 연속 내려왔음.
+  매출은 2022년 US$815억에서 2025년 US$948억으로 늘었는데 영업이익은 US$137억에서 US$44억으로 <b>3분의 1</b>이 됐음.
+  가격을 내려 물량을 지킨 대가이며, 이 구조가 셀 구매단가 압박으로 협력사에 전가되는 경로임.</div>
+<p class="note"><b>출처</b>: 회사 IR 재무제표 및 stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 부문별 마진</h2>
+<p class="sub">2023Q1~2026Q2 14개 분기. 2023Q4 순이익은 이연법인세 일회성으로 크게 튐.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#252d3a" stroke-width="1"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">US$M</text><text x="92.28571428571428" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q1</text><rect x="73.91999999999999" y="84.48373333333333" width="9.577142857142855" height="211.51626666666667" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="78.70857142857142" y="79.48373333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">23,329</text><rect x="87.49714285714285" y="271.8464" width="9.577142857142855" height="24.153599999999983" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="92.28571428571428" y="266.8464" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,664</text><rect x="101.0742857142857" y="273.17013333333335" width="9.577142857142855" height="22.829866666666646" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.86285714285712" y="268.17013333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,518</text><text x="148.85714285714286" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q2</text><rect x="130.49142857142857" y="69.99520000000001" width="9.577142857142855" height="226.0048" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="135.28" y="64.99520000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">24,927</text><rect x="144.06857142857143" y="274.24906666666664" width="9.577142857142855" height="21.750933333333364" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="148.85714285714286" y="269.24906666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,399</text><rect x="157.6457142857143" y="271.4928" width="9.577142857142855" height="24.50720000000001" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="162.43428571428572" y="266.4928" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,703</text><text x="205.42857142857142" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q3</text><rect x="187.06285714285713" y="84.29333333333335" width="9.577142857142855" height="211.70666666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="191.85142857142856" y="79.29333333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">23,350</text><rect x="200.64" y="280.0064" width="9.577142857142855" height="15.993600000000015" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="205.42857142857142" y="275.0064" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,764</text><rect x="214.21714285714285" y="279.2176" width="9.577142857142855" height="16.782399999999996" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="219.00571428571428" y="274.2176" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,851</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q4</text><rect x="243.6342857142857" y="67.8192" width="9.577142857142855" height="228.1808" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="248.42285714285714" y="62.819199999999995" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,167</text><rect x="257.21142857142854" y="277.2864" width="9.577142857142855" height="18.713599999999985" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="262" y="272.2864" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,064</text><rect x="270.7885714285714" y="224.12853333333334" width="9.577142857142855" height="71.87146666666666" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="275.5771428571428" y="219.12853333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">7,927</text><text x="318.57142857142856" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q1</text><rect x="300.2057142857143" y="102.87093333333334" width="9.577142857142855" height="193.12906666666666" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="304.9942857142857" y="97.87093333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">21,301</text><rect x="313.78285714285715" y="285.3829333333333" width="9.577142857142855" height="10.617066666666688" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="318.57142857142856" y="280.3829333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,171</text><rect x="327.36" y="283.0165333333333" width="9.577142857142855" height="12.983466666666686" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="332.1485714285714" y="278.0165333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,432</text><text x="375.1428571428571" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q2</text><rect x="356.77714285714285" y="64.80000000000001" width="9.577142857142855" height="231.2" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361.56571428571425" y="59.80000000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,500</text><rect x="370.3542857142857" y="276.1621333333333" width="9.577142857142855" height="19.837866666666685" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="375.1428571428571" y="271.1621333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,188</text><rect x="383.93142857142857" y="283.3066666666667" width="9.577142857142855" height="12.693333333333328" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="388.71999999999997" y="278.3066666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,400</text><text x="431.7142857142857" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q3</text><rect x="413.34857142857146" y="67.6832" width="9.577142857142855" height="228.3168" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="418.13714285714286" y="62.6832" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,182</text><rect x="426.9257142857143" y="270.8672" width="9.577142857142855" height="25.132799999999975" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="431.7142857142857" y="265.8672" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,772</text><rect x="440.5028571428572" y="276.29813333333334" width="9.577142857142855" height="19.70186666666666" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="445.2914285714286" y="271.29813333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,173</text><text x="488.2857142857143" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q4</text><rect x="469.92" y="62.92320000000001" width="9.577142857142855" height="233.0768" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="474.7085714285714" y="57.92320000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,707</text><rect x="483.4971428571429" y="281.6474666666667" width="9.577142857142855" height="14.352533333333326" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="488.2857142857143" y="276.6474666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,583</text><rect x="497.07428571428574" y="276.73333333333335" width="9.577142857142855" height="19.26666666666665" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="501.86285714285714" y="271.73333333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,125</text><text x="544.8571428571429" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q1</text><rect x="526.4914285714286" y="120.696" width="9.577142857142855" height="175.304" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="531.2800000000001" y="115.696" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">19,335</text><rect x="540.0685714285714" y="291.5301333333333" width="9.577142857142855" height="4.4698666666666895" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="544.8571428571429" y="286.5301333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">493</text><rect x="553.6457142857143" y="292.29173333333335" width="9.577142857142855" height="3.7082666666666455" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="558.4342857142858" y="287.29173333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">409</text><text x="601.4285714285714" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q2</text><rect x="583.0628571428572" y="92.03626666666668" width="9.577142857142855" height="203.96373333333332" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="587.8514285714286" y="87.03626666666668" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">22,496</text><rect x="596.64" y="287.63146666666665" width="9.577142857142855" height="8.368533333333346" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="601.4285714285714" y="282.63146666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">923</text><rect x="610.2171428571429" y="285.3738666666667" width="9.577142857142855" height="10.626133333333314" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="615.0057142857144" y="280.3738666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,172</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q3</text><rect x="639.6342857142857" y="41.27199999999999" width="9.577142857142855" height="254.728" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="644.4228571428572" y="36.27199999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,095</text><rect x="653.2114285714285" y="279.11786666666666" width="9.577142857142855" height="16.882133333333343" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="658" y="274.11786666666666" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,862</text><rect x="666.7885714285715" y="283.55146666666667" width="9.577142857142855" height="12.44853333333333" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="671.5771428571429" y="278.55146666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,373</text><text x="714.5714285714286" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q4</text><rect x="696.2057142857143" y="70.23093333333335" width="9.577142857142855" height="225.76906666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="700.9942857142858" y="65.23093333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">24,901</text><rect x="709.7828571428571" y="285.3829333333333" width="9.577142857142855" height="10.617066666666688" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="714.5714285714286" y="280.3829333333333" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,171</text><rect x="723.36" y="288.384" width="9.577142857142855" height="7.6159999999999854" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="728.1485714285715" y="283.384" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">840</text><text x="771.1428571428572" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q1</text><rect x="752.777142857143" y="93.02453333333335" width="9.577142857142855" height="202.97546666666665" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757.5657142857144" y="88.02453333333335" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">22,387</text><rect x="766.3542857142858" y="287.4682666666667" width="9.577142857142855" height="8.531733333333307" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="771.1428571428572" y="282.4682666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">941</text><rect x="779.9314285714287" y="291.6752" width="9.577142857142855" height="4.324799999999982" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="784.7200000000001" y="286.6752" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">477</text><text x="827.7142857142858" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q2</text><rect x="809.3485714285715" y="39.993600000000015" width="9.577142857142855" height="256.0064" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.137142857143" y="34.993600000000015" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,236</text><rect x="822.9257142857143" y="292.39146666666664" width="9.577142857142855" height="3.608533333333355" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="827.7142857142858" y="287.39146666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">398</text><rect x="836.5028571428572" y="285.8816" width="9.577142857142855" height="10.118400000000008" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="841.2914285714287" y="280.8816" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,116</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="209.33333333333334" font-size="11" fill="#fbbf24">10%</text><text x="864" y="118.66666666666669" font-size="11" fill="#fbbf24">20%</text><text x="864" y="28" font-size="11" fill="#fbbf24">30%</text><polyline points="92.28571428571428,121.01333333333335 148.85714285714286,130.98666666666665 205.42857142857142,133.7066666666667 262,136.42666666666668 318.57142857142856,138.24 375.1428571428571,132.8 431.7142857142857,116.47999999999999 488.2857142857143,148.21333333333334 544.8571428571429,148.21333333333334 601.4285714285714,140.0533333333333 658,132.8 714.5714285714286,113.75999999999999 771.1428571428572,104.69333333333333 827.7142857142858,143.67999999999998" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="92.28571428571428" cy="121.01333333333335" r="3.5" fill="#fbbf24"></circle><circle cx="148.85714285714286" cy="130.98666666666665" r="3.5" fill="#fbbf24"></circle><circle cx="205.42857142857142" cy="133.7066666666667" r="3.5" fill="#fbbf24"></circle><circle cx="262" cy="136.42666666666668" r="3.5" fill="#fbbf24"></circle><circle cx="318.57142857142856" cy="138.24" r="3.5" fill="#fbbf24"></circle><circle cx="375.1428571428571" cy="132.8" r="3.5" fill="#fbbf24"></circle><circle cx="431.7142857142857" cy="116.47999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="488.2857142857143" cy="148.21333333333334" r="3.5" fill="#fbbf24"></circle><circle cx="544.8571428571429" cy="148.21333333333334" r="3.5" fill="#fbbf24"></circle><circle cx="601.4285714285714" cy="140.0533333333333" r="3.5" fill="#fbbf24"></circle><circle cx="658" cy="132.8" r="3.5" fill="#fbbf24"></circle><circle cx="714.5714285714286" cy="113.75999999999999" r="3.5" fill="#fbbf24"></circle><circle cx="771.1428571428572" cy="104.69333333333333" r="3.5" fill="#fbbf24"></circle><circle cx="827.7142857142858" cy="143.67999999999998" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익(US$백만) / 우축 점선 = 매출총이익률(%).
+  2026Q2 매출 US$28,236M 은 분기 사상 최대임.</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">10</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">30</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q1</text><text x="126.3076923076923" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q2</text><text x="186.6153846153846" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q3</text><text x="246.9230769230769" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q4</text><text x="307.2307692307692" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q1</text><text x="367.53846153846155" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q2</text><text x="427.8461538461538" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q3</text><text x="488.15384615384613" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q4</text><text x="548.4615384615385" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q1</text><text x="608.7692307692307" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q2</text><text x="669.0769230769231" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q3</text><text x="729.3846153846154" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q4</text><text x="789.6923076923076" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q1</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q2</text><polyline points="66,144.06 126.3076923076923,150.44 186.6153846153846,152.18 246.9230769230769,153.92 307.2307692307692,155.08 367.53846153846155,151.6 427.8461538461538,141.16 488.15384615384613,161.45999999999998 548.4615384615385,161.45999999999998 608.7692307692307,156.24 669.0769230769231,151.6 729.3846153846154,139.42 789.6923076923076,133.61999999999998 850,158.56" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="144.06" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="126.3076923076923" cy="150.44" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="186.6153846153846" cy="152.18" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="246.9230769230769" cy="153.92" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="307.2307692307692" cy="155.08" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="367.53846153846155" cy="151.6" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="427.8461538461538" cy="141.16" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="488.15384615384613" cy="161.45999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="548.4615384615385" cy="161.45999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="608.7692307692307" cy="156.24" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="669.0769230769231" cy="151.6" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="729.3846153846154" cy="139.42" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="789.6923076923076" cy="133.61999999999998" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="158.56" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,189.88 126.3076923076923,200.32 186.6153846153846,211.92000000000002 246.9230769230769,208.44 307.2307692307692,224.1 367.53846153846155,206.12 427.8461538461538,192.2 488.15384615384613,220.04 548.4615384615385,241.5 608.7692307692307,232.22 669.0769230769231,217.72 729.3846153846154,228.74 789.6923076923076,231.64 850,247.88" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="189.88" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="126.3076923076923" cy="200.32" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="186.6153846153846" cy="211.92000000000002" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="246.9230769230769" cy="208.44" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="307.2307692307692" cy="224.1" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="367.53846153846155" cy="206.12" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="427.8461538461538" cy="192.2" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="488.15384615384613" cy="220.04" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="548.4615384615385" cy="241.5" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="608.7692307692307" cy="232.22" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="669.0769230769231" cy="217.72" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="729.3846153846154" cy="228.74" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="789.6923076923076" cy="231.64" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="247.88" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,193.36 126.3076923076923,193.36 186.6153846153846,210.18 246.9230769230769,73.30000000000001 307.2307692307692,217.14 367.53846153846155,224.1 427.8461538461538,206.12 488.15384615384613,207.86 548.4615384615385,243.82 608.7692307692307,225.84 669.0769230769231,227.57999999999998 729.3846153846154,236.28 789.6923076923076,243.82 850,232.8" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="193.36" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="126.3076923076923" cy="193.36" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="186.6153846153846" cy="210.18" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="246.9230769230769" cy="73.30000000000001" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="307.2307692307692" cy="217.14" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="367.53846153846155" cy="224.1" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="427.8461538461538" cy="206.12" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="488.15384615384613" cy="207.86" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="548.4615384615385" cy="243.82" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="608.7692307692307" cy="225.84" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="669.0769230769231" cy="227.57999999999998" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="729.3846153846154" cy="236.28" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="789.6923076923076" cy="243.82" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="232.8" r="3.8" fill="#fbbf24" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(251, 191, 36);"></span>순이익률</label></div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출이 사상 최대인 분기에 <b>영업이익률이 1.4%로 최저</b>를 찍었음.
+  매출총이익률(16.8%)과 영업이익률(1.4%)의 간격이 <b>15.4%p</b> 로 벌어졌는데,
+  연구개발비와 신제품 양산 준비 비용이 그만큼 커졌다는 뜻임.</div>
+
+<h3>부문별 매출총이익률 (전분기 대비)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>부문</th><th>2026Q1</th><th>2026Q2</th><th class="rel">변화의 원인</th></tr></thead>
+<tbody>
+<tr class="hl"><td>자동차 (규제 크레딧 제외)</td><td>19.2%</td><td class="down">16.3%</td>
+  <td class="rel">1분기의 워런티 환입 US$2.3억과 관세 경감이 반복되지 않음.
+    <b>이를 통제하면 대체로 평탄</b>했다는 것이 회사 설명임. 금리 상승에 따른 이자 보전 비용도 매출 차감으로 선반영됨</td></tr>
+<tr class="hl"><td>에너지</td><td>39.5%</td><td class="down">20.4%</td>
+  <td class="rel">① <b>특정 공급사 셀 문제</b> 관련 워런티 약 US$2.4억 ② 1분기 관세 환입 US$2억+ 미반복
+    ③ 산업용 저장 판가 하락. 회사는 장기 정상 마진을 <b>20%대 중저</b>로 제시함</td></tr>
+<tr><td>서비스·기타</td><td>9.2%</td><td class="up">14.1%</td>
+  <td class="rel"><b>사상 최고</b>. 중고차·수퍼차저·서비스센터·보험의 물량 증가와 원가 관리</td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> 에너지 마진이 반토막 난 원인 셋 가운데 둘은 <b>일회성</b>이고
+  하나(판가 하락)는 구조적임. 회사가 장기 정상 마진을 20%대 중저로 제시했으므로
+  39.5%가 비정상이었고 20.4%가 과도했던 것으로 보는 편이 타당함.</div>
+
+<h3>수요 지표</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>지표</th><th>2026Q2</th><th class="rel">세부</th></tr></thead>
+<tbody>
+<tr><td>인도량</td><td class="up">2분기 사상 최대</td>
+  <td class="rel">전분기 대비 미주 <b>+60%</b> · 아시아태평양 +27% · 유럽·중동 +12%.
+    모델 Y 가 네덜란드·호주·뉴질랜드에서 기록 경신</td></tr>
+<tr><td>수주잔고</td><td class="up">2023년 이후 최대</td>
+  <td class="rel">회사는 「생산 증가가 <b>공급망에 제약</b>된다」고 밝힘 — 배터리만이 아니라 전자부품도 포함</td></tr>
+<tr><td>FSD 유료 고객</td><td>약 150만</td>
+  <td class="rel">북미 인도의 <b>약 55%</b>가 인도 시점에 FSD 활성. 일시불 55% · 구독 45%.
+    대부분 시장에서 일시불 구매 선택지를 없애 앞으로는 구독이 성장을 이끔</td></tr>
+<tr><td>로보택시</td><td>미국 7개 시장</td>
+  <td class="rel">무감독 주행 <b>38만 마일 초과</b>, 2개 주 6개 도시에서 <b>중대 사고 0건</b>.
+    주당 주행거리가 10% 넘는 속도로 증가</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 컨퍼런스콜</h2>
+<p class="sub">2026-07-23 · 4.1 준비발언 핵심 · 4.2 질의응답 전 문항. 원문은 부록 참조.</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">생산 제약은 수요가 아니라 공급망</div>
+  2023년 이후 최대 수주잔고를 안고 분기를 마쳤고 모든 공장의 생산을 늘리는 데 집중하고 있음.
+  다만 <b>생산 증가는 공급망에 제약</b>되며 여기에는 배터리만이 아니라 <b>전자부품</b>도 포함됨.
+  공급사와 전략적 계약을 맺어 병목을 푸는 중임.
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 「수요가 아니라 공급이 문제」라는 진술이 국내 배터리·부품사에는
+  가장 직접적인 신호임. 다만 뒤에서 보듯 <b>이번 콜에서 거명된 배터리 협력사는 파나소닉뿐</b>임.</div>
+<div class="comment">
+  <div class="h">삼성 텍사스 팹 — 옵티머스·로보택시용 AI 컴퓨트</div>
+  CEO 가 「삼성과 TSMC 가 팹을 짓고 있다. TSMC 는 애리조나에, 삼성은 텍사스에 수백억 달러를 넣어
+  옵티머스와 로보택시를 위한 AI 컴퓨트를 만든다」고 밝힘. 구매 담당 임원은
+  「삼성 팹은 앞으로의 프로젝트에 상당 부분 전용될 것이며 수십억 달러 규모의 대형 투자」라고 덧붙임.
+  CEO 는 마무리에서도 TSMC·삼성·마이크론에 사의를 표함.
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 이번 분기 <b>한국과 가장 직접 닿는 대목</b>임.
+  삼성전자 테일러 팹의 물량이 테슬라 AI 칩에 상당 부분 배정된다는 것을 CEO 와 구매 임원이 함께 확인했음.
+  다만 금액·비중·기간은 밝히지 않았음.</div>
+<div class="comment">
+  <div class="h">메모리 — 마이크론에서 「상당한 배정」 확보</div>
+  CEO 가 「마이크론이 어려운 배정 결정을 하면서 테슬라에 자리를 내줬고,
+  요즘 메모리 가격이 미친 수준인데도 합리적인 조건에 아주 상당한 배정을 줬다」고 밝힘.
+</div>
+<div class="interp"><span class="tag">🔎 의견</span> 메모리 확보처로 <b>마이크론만 거명</b>됐고 국내 2사는 언급이 없음.
+  「메모리 가격이 미친 수준」이라는 표현은 뒤집으면 <b>메모리 공급자의 협상력이 정점</b>이라는 뜻이라
+  국내 메모리에는 우호적으로 읽히나, 테슬라향 물량 자체는 확인되지 않음.</div>
+<div class="comment">
+  <div class="h">에너지 마진 급락 — 「특정 공급사 셀 문제」</div>
+  에너지 매출총이익률이 39.5%에서 20.4%로 내려온 원인의 하나로
+  기존 배치분의 특정 공급사 셀 문제와 관련한 워런티 약 US$2.4억을 들었음.
+  ⚠ <b>해당 공급사는 거명되지 않았음.</b>
+</div>
+<div class="comment">
+  <div class="h">투자 사이클 — 설비투자 US$250억 이상, 차입 한도 US$300억</div>
+  잉여현금흐름이 적자로 돌아선 주된 이유는 <b>설비투자가 전분기 대비 두 배 넘게</b> 늘었기 때문이며
+  하반기에 더 늘어남. 2026년 설비투자는 US$250억을 넘고 로보택시 선단, 옵티머스 생산능력,
+  반도체 팹, 태양광 제조, AI 컴퓨트 확충으로 <b>앞으로 2~3년 계속 증가</b>함.
+  이를 앞당기려 최대 <b>US$300억</b> 차입 한도를 확보하는 중임.
+</div>
+<div class="comment">
+  <div class="h">옵티머스 — 공급망이 아예 없어 대부분 내재화</div>
+  CEO 가 「전기차는 비전동 부품에 기존 공급망이 있었지만 옵티머스에는 공급망이 없다」며
+  상당 부분을 내재화했다고 밝힘. 프리몬트의 옛 모델 S·X 라인을 옵티머스 라인으로 바꾸는 중이며,
+  <b>양산 램프의 초기 구간이 길고 평탄할 것</b>이라고 미리 못박음.
+  오스틴에서 만들 <b>옵티머스 4</b>는 훨씬 수직통합적이며 <b>연 1,000만 대</b>를 지향함(옵티머스 3는 100만 대).
+</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">애널리스트 6명 · 10문항. 사전 접수 질문(say.com)은 준비발언에서 다뤄 별도 표기했음.
+  문항을 고르지 않고 전부 실음. 원문은 부록 참조.</p>
+
+<h3>사전 접수 질문 · 로보택시 (Ashok Elluswamy, AI 부문 부사장)</h3>
+<div class="qa"><div class="q">Q1. 로보택시 배치와 확장의 현황과 앞으로의 계획.</div>
+<div class="a">(Elluswamy) 로보택시는 아주 잘 돌아가고 있고 특히 안전 면에서 흠잡을 데 없는 기록임.
+  2개 주 6개 도시에서 무감독 주행 38만 마일을 넘겼고 중대 사고가 0건임.
+  보고된 건은 정차 중에 다른 주체가 부딪힌 경우뿐임. 전문가들은 안전한 주행에 라이다·레이더·정밀지도가
+  모두 필요하다고 해 왔으나 카메라만으로도 안전하고 편안하며 저렴한 자율주행이 된다는 것을 보였음.
+  작년 오스틴에서 조수석 안전요원을 두고 시작해 작년 말 완전 무감독으로 넘어갔고,
+  올해 들어 주당 무감독 주행거리가 <b>두 자릿수 성장률</b>로 늘고 있음.</div></div>
+<div class="qa"><div class="q">Q2. 옵티머스 학습용 데이터 수집은 어떻게 하는지.</div>
+<div class="a">(Elluswamy) 옵티머스 3세대는 사람의 겉모습만이 아니라 <b>기능과 손재주</b>까지 닮도록 설계했음.
+  사람 형태와 기능을 가지면 <b>사람에게서 배울 수 있기</b> 때문임. 공장 작업자들의 작업이 그대로 학습 데이터가 되고,
+  전담 수집팀이 소량이지만 아주 질 좋은 시연을 만들어 후속 학습에 씀. 인터넷의 시연 영상도 더해짐.
+  두 번째 순환은 다수의 옵티머스가 「옵티머스 아카데미」에서 스스로 연습하며 쌓는 데이터이며,
+  여기서 강화학습 고리가 돌아감.</div></div>
+
+<h3>Andrew (소속 미상)</h3>
+<div class="qa"><div class="q">Q3. 옵티머스에는 공급망이 없어 대부분 내재화했다고 했는데, 미국 내 생산을 함께 세우려고
+  <b>투자에 나서는 공급사</b>가 보이는지. 파트너를 두면 자본 효율이 나을 텐데 어떻게 보는지.</div>
+<div class="a">(Musk) 공급사들이 훌륭했고 옵티머스와 로보택시를 위해 엄청난 투자를 하고 있음.
+  <b>특히 삼성과 TSMC 가 팹을 짓고 있음</b> — TSMC 는 애리조나, <b>삼성은 텍사스</b>에 수백억 달러를 넣어
+  옵티머스와 로보택시용 AI 컴퓨트를 만듦. <b>파나소닉</b>도 배터리 셀 생산을 늘리는 데 수십억 달러를 투자했음.
+  (Budhiraj) 보태자면 <b>삼성 팹은 앞으로의 프로젝트에 상당 부분 전용</b>될 것이고 수십억 달러 규모의 대형 투자임.
+  메모리에도 같은 수준의 투자가 들어가고 있고, 금속분말사출 부품·연성인쇄회로처럼 로봇에 특화된
+  비선형 기술에도 그러함. 좋은 파트너를 못 찾으면 주저 없이 내재화해 왔음.
+  (Musk) <b>마이크론</b>에도 감사하고 싶음. 어려운 배정 결정을 하면서 테슬라에 자리를 내줬고,
+  요즘 메모리 가격이 미친 수준인데도 <b>합리적인 조건에 아주 상당한 배정</b>을 줬음.</div></div>
+<div class="interp"><span class="tag">🔎 해석</span> 이 답변이 이번 콜의 <b>한국 최대 대목</b>임.
+  삼성전자 텍사스 팹이 테슬라 AI 칩에 상당 부분 전용된다는 것을 CEO 와 구매 임원이 함께 확인했음.
+  반면 <b>배터리 셀은 파나소닉만, 메모리는 마이크론만</b> 거명됐음.</div>
+<div class="qa"><div class="q">Q4. 로보택시 규제와 관련해 주 단위 센서 요건 등이 바뀌는 중인데
+  무엇을 보고 싶은지, 무엇이 필요한지.</div>
+<div class="a">(Moravy) 미국에서는 상당히 진전이 있었음. 연방 차원에서 순수 자율주행차 수용으로 가는
+  안전기준 정비가 좋은 흐름이고 도로교통안전국의 지원에 감사함. 주 단위로는 뉴저지 상황이 다소 실망스러움.
+  결국은 <b>차량의 성능</b>이 규제당국과 대중의 수용을 이끌 것이라고 봄. 가장 좋은 규제는
+  기업과 혁신가에게 <b>목표를 주고 해법은 스스로 찾게</b> 하는 것이며, 문제를 규정하기도 전에
+  해법을 정해 주는 규제는 반갑지 않음.</div></div>
+
+<h3>Alexander Perry — Bank of America</h3>
+<div class="qa"><div class="q">Q5. 로보택시 선단 확대를 앞당길 만한 <b>이정표</b>는 무엇인지.
+  마일당 사고 같은 안전 검증인지 다른 것인지. 그리고 승차공유 업체 같은 <b>제3자 유통 제휴</b>를 검토하는지,
+  아니면 계속 수직통합으로 가는지.</div>
+<div class="a">(Musk) 나머지 사업과 마찬가지로 로보택시도 <b>수직통합</b>으로 갈 것으로 봄.
+  로보택시에 수요 문제는 없을 것임. 경제성이 워낙 좋아 <b>수요가 공급 능력을 넘어설</b> 것으로 봄.
+  결국 제약은 <b>신뢰성의 자릿수</b>를 올리는 일뿐임 — 99.999999% 수준까지 가야 함.</div></div>
+
+<h3>Colin Langan — Wells Fargo</h3>
+<div class="qa"><div class="q">Q6. SpaceX 와 테슬라를 어떤 식으로 <b>합치는</b> 이야기가 많음.
+  이미 협업이 많은데 장기적으로 합병 시너지를 보는지.</div>
+<div class="a">(Musk) 여러 방면의 협업에서 보시듯 겹치는 부분이 점점 늘고 있고 특히 테라팹이 그러함.
+  다만 회사 합병 같은 이야기는 <b>실적 발표에서 할 수 없고</b> 적절한 절차를 거쳐야 함.
+  (Ehrhart, 법무총괄) 맞음. SpaceX 와의 관계에서 계속 이득을 보고 있고 여러 유익한 거래가 있음.
+  올해 초 투자와 기본계약으로 관계를 더 깊게 했고, 테라팹과 디지털 옵티머스 같은 과제를 함께할 수 있게 됨.
+  (Musk) 그 밖에도 많음. 차 안의 Grok, 디지털 옵티머스를 돌리는 Grok,
+  그리고 <b>사이버캡에 스타링크를 넣는 것</b>이 있음. 로보택시는 어디서나 연결돼야 하는데
+  실리콘밸리에도 통신이 거의 안 되는 구간이 있음. 로보택시가 그런 곳에서 실종되면 안 됨.</div></div>
+<div class="qa"><div class="q">Q7. 로보택시가 도시를 늘리고는 있으나 대수는 보도로 보면 수십 대 수준임.
+  왜 한두 도시를 먼저 키우지 않고 도시를 늘리는지, 대수를 늘리는 데 걸림돌이 무엇인지.</div>
+<div class="a">(Elluswamy) 한 도시에 집중하지 않고 여러 도시로 넓히는 이유는 저희 스택이 <b>일반적</b>임을
+  스스로에게도 남에게도 보이기 위함임. 도시마다 큰 손질 없이 작동하는 것이 내부에서 확인됨.
+  그리고 <b>대수보다 무감독 주행거리</b>를 추적함. 로보택시 차량은 사람이 하루 두어 시간 쓰는 것과 달리
+  거의 연속으로 달리므로 적은 대수로도 많은 거리가 나옴.
+  (Taneja) 소프트웨어만이 아니라 <b>운영</b>에서도 이런저런 문제가 나오므로, 크게 늘리기 전에
+  작은 선단에서 통제된 방식으로 정리하려는 것임.
+  (Musk) 사이버캡은 <b>새 차대</b>라 그에 맞는 주행 데이터를 쌓아야 많이 투입할 수 있음.
+  모델 3·Y 는 수백만 대가 도로에 있지만 사이버캡은 그렇지 않음. 스티어링과 페달을 붙인 사이버캡으로
+  주행거리를 쌓아 차대에 맞게 보정하는 중이며, 확신이 서면 도시별 대수가 크게 늘어남.
+  (Moravy) 한 가지 더 짚으면, 교통 규제 상황이 <b>도시·주마다 다르고</b> 연방 틀이 없음.
+  각 도시의 요구를 하나씩 맞추려면 도시별로 들어가야 함.</div></div>
+
+<h3>Walter Piecyk — LightShed Partners</h3>
+<div class="qa"><div class="q">Q8. 도로교통안전국장이 페달과 스티어링을 없애려는 것으로 보임. 사이버캡 램프를 풀려면
+  <b>연방 차원에서 더 필요한 것</b>이 있는지.</div>
+<div class="a">(Moravy) 짧게 답하면 <b>없음</b>. 도로교통안전국, 특히 국장과 관계가 좋음.
+  대중이 원하고 세상이 오는 줄 아는 방향을 그쪽이 앞서 준비하는 것으로 봄.
+  지난 몇 년 계획을 솔직하게 공유해 왔고 <b>파트너</b>가 있다고 느낌.</div></div>
+<div class="qa"><div class="q">Q9. 사이버캡이 스타링크 모바일의 <b>이동 핫스팟</b>이 될 수 있는지.
+  그리고 <b>세미 트럭의 자율주행</b>은 언제로 보는지.</div>
+<div class="a">(Musk) 트럭 운전자 부족이 심각해 <b>자율주행 세미</b>가 그 문제를 푸는 데 아주 중요해질 것임.
+  다만 세미의 총 대수가 아직 적고 연말까지도 전체 선단에서 아주 작은 비중이라,
+  <b>모델 3·Y 와 사이버캡</b>의 자율주행을 일반화하는 데 힘을 모으는 것이 타당함.
+  세미 자율주행은 <b>올해 말이나 내년 초</b>쯤 작동할 것으로 보되, 앞으로 6개월은 뒤로 미룸.
+  통신 쪽은 차 안의 스타링크 단말을 활용하는 흥미로운 각도가 있다고 봄.</div></div>
+
+<h3>William Stein — Truist Securities</h3>
+<div class="qa"><div class="q">Q10. 옵티머스용 <b>반도체</b>를 직접 만들 생각이 어느 정도인지.
+  상용품을 쓸 수도, 설계만 하고 외부 팹에 맡길 수도, 직접 설계·생산할 수도 있는데 어떻게 보는지.</div>
+<div class="a">(Musk) 옵티머스에는 특화된 전력 전자와 회로기판이 많음. <b>전부 테슬라 설계</b>이나 제조는 공급사가 함.
+  오스틴에서 만들 <b>옵티머스 4</b>는 훨씬 수직통합적이며 인쇄회로 작업도 상당 부분 내재화할 것으로 봄.
+  옵티머스 3의 연 100만 대에 견줘 <b>연 1,000만 대</b>를 지향함 — 다만 양산 확대가 엄청나게 어렵다는 단서를 붙임.</div></div>
+<div class="qa"><div class="q">Q11. 옵티머스 4 양산 시점은. 그리고 FSD 신버전을 돌리려고 <b>하드웨어 3을 4로 업그레이드</b>하는
+  계획은 그대로인지.</div>
+<div class="a">(Musk) 하드웨어 4 미만인 차는 전부 업그레이드하는 것이 타당하다고 봄.
+  카메라가 달린 차라면 어느 시점에 업그레이드하는 것이 재무적으로도 합리적임.
+  다음 세대 AI 보드로 올릴 텐데, AI4 를 적당히 개선한 칩이 내년 중반쯤 양산에 들어가거나
+  <b>AI5</b> 가 내년 중반 양산에 들어감. AI5 는 먼저 옵티머스에 들어감. 칩 팀이 아주 잘하고 있음.
+  <b>AI6</b> 설계가 특히 기대되며 세계 최고의 엣지 컴퓨팅 칩이 될 것으로 봄.
+  다시 한번 <b>TSMC 와 삼성, 마이크론</b>의 지원에 감사함.</div></div>
+
+<h3>Dan Levy — Barclays</h3>
+<div class="qa"><div class="q">Q12. 설비투자의 속도와 경로가 궁금함. 「쓸 수 있는 만큼 쓴다」고 해 왔는데
+  지금 속도가 <b>효율 때문에 묶여</b> 있는 것인지, 아니면 설비투자 속도가 공급 제약을 푸는 핵심 변수인지.</div>
+<div class="a">(Musk) 팀에 요청한 것은 <b>지나치게 낭비하지 않는 선에서 최대한 빨리</b> 쓰라는 것임.
+  극단적으로 높은 자본 효율을 노리면 일이 느려지므로 <b>자본 효율과 시간의 균형</b> 문제임.
+  조금 덜 효율적이어도 더 빨리 끝내는 편이 회사에는 순현재가치가 높은 결과임.
+  동시에 이렇게 많은 영역에서 건설과 생산 확대를 하는 회사는 없었다고 보며,
+  <b>2차 대전 이후 미국에서 가장 빠른 산업 확대</b>일 것으로 봄.
+  (Taneja) 설비투자가 전부 <b>생산 자산</b>에 들어감 — 옵티머스·사이버캡·연초 가동한 리튬인산철 공장·
+  세미 공장·반도체 팹, 그리고 미국 내 태양광 제조임. 공장을 지으려면 맨땅에서 시작해야 하고,
+  건설이 워낙 많아 <b>사실상 저희가 종합건설사 역할</b>을 하고 있음.</div></div>
+<div class="qa"><div class="q">Q13. <b>에너지저장</b>이 앞으로도 공급 제약을 받는지.
+  지금 배치가 통상적인 피크 저감인지, 아니면 데이터센터 전력 품질 문제를 겨냥한 것인지.</div>
+<div class="a">(Musk) 피크 저감만이 아니라 <b>계통 균형</b>이기도 함. 풍력·태양광 출력을 고르게 하는 데 배터리가 훌륭함.
+  태양광과 배터리의 조합이 앞으로 세계 에너지의 대부분을 만들 것으로 봄.
+  전력 제약은 이미 AI 의 큰 문제임. 하이퍼스케일러조차 AI 컴퓨트를 켤 전력을 찾고 <b>전력을 고르게 하는</b> 데
+  애를 먹고 있음. 학습 구간에서는 100밀리초 사이에 소비 전력이 70% 떨어지기도 하므로
+  빠르게 반응하는 고급 전력 전자가 필요함. SpaceX 가 데이터센터용으로 메가팩을 많이 산 것도
+  대부분 <b>학습 구간의 전력 평활</b>을 위해서임.</div></div>
+
+<p class="note">발언 수치는 회사 업데이트 자료로 교차검증했음. 확보하지 못한 항목(컨센서스 등)은 지어내지 않고 「확인 불가」로 표기함.
+  ④ 는 압축해 다시 쓴 글이라 음/함 문체를 쓰고, 경영진의 말 그대로는 <b>부록 전문</b>에 존댓말로 실음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">이번 콜은 국내 기업을 <b>직접 거명</b>한 드문 사례임. 거명된 것과 추정을 엄격히 나눴음.</p>
+
+<h3>5.1 섹터 층위</h3>
+<ul class="blt" style="font-size:13.5px">
+<li><b>반도체 파운드리</b>: 우호적이며 <b>이번 분기 유일하게 직접 확인된 연결</b>임.
+  CEO 가 삼성 텍사스 팹을 거명하며 옵티머스·로보택시용 AI 컴퓨트에 수백억 달러가 들어간다고 했고,
+  구매 임원이 <b>「앞으로의 프로젝트에 상당 부분 전용」</b>이라고 못박았음.
+  다만 금액·비중·기간은 밝히지 않았음.</li>
+<li><b>배터리 셀</b>: 중립임. 「생산이 배터리에 제약된다」는 진술은 우호적이나
+  <b>이번 콜에서 거명된 셀 협력사는 파나소닉뿐</b>임. 여기에 에너지 부문의
+  <b>「특정 공급사 셀 문제」 워런티 US$2.4억</b>이 겹치는데 공급사가 밝혀지지 않아
+  국내사 관련 여부를 판단할 근거가 없음.</li>
+<li><b>양극재·소재</b>: 부담 쪽임. 자동차 매출총이익률이 16.3%까지 내려온 국면이라
+  셀 구매단가 압박이 소재로 전가되는 구간임. 회사가 「가격과 원가 관리」를 성과로 내세운 것이 그 증거임.</li>
+</ul>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>삼성전자</td><td><span class="badge b-green">수혜</span></td>
+  <td class="rel"><b>CEO 가 직접 거명.</b> 텍사스 팹에 수백억 달러를 넣어 옵티머스·로보택시용 AI 컴퓨트를 만들고,
+    구매 임원이 「앞으로의 프로젝트에 상당 부분 전용」이라고 확인. 마무리 인사에도 재차 거명됨</td>
+  <td><b>콜에서 직접 명시</b></td></tr>
+<tr><td>LG에너지솔루션</td><td><span class="badge b-gray">중립</span></td>
+  <td class="rel">원통형 셀 공급 관계. 「생산이 배터리에 제약된다」는 진술은 물량에 우호적이나
+    <b>이번 콜에서 거명되지 않았고 파나소닉만 언급</b>됐음</td>
+  <td>거래 관계 · 이번 자료에 언급 없음</td></tr>
+<tr><td>엘앤에프 · 에코프로비엠</td><td><span class="badge b-red">부담</span></td>
+  <td class="rel">양극재. 자동차 마진이 16.3%까지 내려온 국면이라 셀 구매단가 압박이 소재로 전가되는 구조임.
+    테슬라 자료에 직접 명시된 관계는 아님</td>
+  <td>밸류체인 추정</td></tr>
+<tr><td>한온시스템</td><td><span class="badge b-gray">중립</span></td>
+  <td class="rel">열관리 부품. 인도량 증가는 물량에 우호적이나 원가 절감 압박도 같은 방향으로 작용함.
+    이번 자료에 언급 없음</td>
+  <td>밸류체인 추정</td></tr>
+<tr><td>SK하이닉스</td><td><span class="badge b-gray">중립</span></td>
+  <td class="rel">메모리. CEO 가 <b>마이크론만 거명</b>하며 「메모리 가격이 미친 수준」이라고 했음.
+    가격 국면은 우호적이나 테슬라향 물량은 확인되지 않음</td>
+  <td>직접 관계 미확인 · 가격 국면만 시사</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">⚠ 「특정 공급사 셀 문제」 워런티 US$2.4억의 공급사는 자료에 거명되지 않았음.
+  국내 셀 업체로 단정할 근거가 없으므로 이 리포트는 그 연결을 짓지 않음.
+  다만 다음 분기에 공급사가 드러날 수 있어 ⑥ 점검 항목에 남겨 뒀음.</p>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>AI 칩 파운드리</td><td>B. 기술·사양 강도</td><td>●●●</td>
+  <td class="rel">삼성 텍사스 팹이 옵티머스·로보택시 물량에 전용. <b>콜에서 직접 확인된 유일한 연결</b>.
+    옵티머스 4가 연 1,000만 대를 지향하므로 물량의 크기가 아직 열려 있음</td></tr>
+<tr><td>배터리 셀</td><td>A. 전방 물량</td><td>●●</td>
+  <td class="rel">인도량 증가와 「배터리가 생산 제약」이라는 진술은 우호적이나 국내사 거명은 없었음</td></tr>
+<tr><td>양극재</td><td>C. 원가 전가(역방향)</td><td>●●</td>
+  <td class="rel">자동차 마진 16.3%. 판가를 지키려 원가를 누르는 국면이라 소재로 압박이 내려감</td></tr>
+<tr><td>메모리</td><td>A. 전방 수요</td><td>●</td>
+  <td class="rel">「메모리 가격이 미친 수준」이라는 진술은 공급자 협상력의 방증. 테슬라향 직접 물량은 미확인</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">엔진: A. 전방 설비투자·물량 / B. 기술·사양 강도 상승 / C. 고부가 제품 사이클 증폭.
+  ⚠ 삼성전자를 뺀 나머지는 테슬라 자료에 직접 명시되지 않은 <b>밸류체인 추정</b>임.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">테슬라는 <b>정식 수치 가이던스를 제시하지 않음.</b> 콜에서 밝힌 정성 안내와 투자 계획만 정리했음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-10,000</text><line x1="64" x2="856" y1="228" y2="228" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">10,000</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">20,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">30,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">US$M</text><text x="92.28571428571428" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q1</text><rect x="73.91999999999999" y="69.3628" width="16.365714285714283" height="158.6372" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="82.10285714285713" y="64.3628" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">23,329</text><rect x="94.28571428571428" y="225.00799999999998" width="16.365714285714283" height="2.9920000000000186" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="102.46857142857142" y="220.00799999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">440</text><text x="148.85714285714286" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q2</text><rect x="130.49142857142857" y="58.496399999999994" width="16.365714285714283" height="169.5036" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="138.6742857142857" y="53.496399999999994" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">24,927</text><rect x="150.85714285714286" y="221.166" width="16.365714285714283" height="6.834000000000003" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="159.04" y="216.166" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,005</text><text x="205.42857142857142" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q3</text><rect x="187.06285714285713" y="69.22" width="16.365714285714283" height="158.78" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="195.24571428571426" y="64.22" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">23,350</text><rect x="207.42857142857142" y="222.2268" width="16.365714285714283" height="5.773200000000003" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="215.61142857142855" y="217.2268" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">849</text><text x="262" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">23Q4</text><rect x="243.6342857142857" y="56.86439999999999" width="16.365714285714283" height="171.1356" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="251.81714285714284" y="51.86439999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,167</text><rect x="264" y="213.97160000000002" width="16.365714285714283" height="14.028399999999976" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="272.18285714285713" y="208.97160000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,063</text><text x="318.57142857142856" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q1</text><rect x="300.2057142857143" y="83.1532" width="16.365714285714283" height="144.8468" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="308.3885714285714" y="78.1532" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">21,301</text><rect x="320.57142857142856" y="228" width="16.365714285714283" height="17.238" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="328.7542857142857" y="258.238" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-2,535</text><text x="375.1428571428571" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q2</text><rect x="356.77714285714285" y="54.60000000000002" width="16.365714285714283" height="173.39999999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="364.96" y="49.60000000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,500</text><rect x="377.1428571428571" y="218.888" width="16.365714285714283" height="9.111999999999995" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="385.32571428571424" y="213.888" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,340</text><text x="431.7142857142857" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q3</text><rect x="413.34857142857146" y="56.762399999999985" width="16.365714285714283" height="171.23760000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.5314285714286" y="51.762399999999985" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,182</text><rect x="433.7142857142857" y="209.3544" width="16.365714285714283" height="18.6456" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="441.89714285714285" y="204.3544" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,742</text><text x="488.2857142857143" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">24Q4</text><rect x="469.92" y="53.19239999999999" width="16.365714285714283" height="174.8076" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="478.10285714285715" y="48.19239999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">25,707</text><rect x="490.2857142857143" y="214.1688" width="16.365714285714283" height="13.831199999999995" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.4685714285714" y="209.1688" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">2,034</text><text x="544.8571428571429" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q1</text><rect x="526.4914285714286" y="96.52199999999999" width="16.365714285714283" height="131.478" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="534.6742857142858" y="91.52199999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">19,335</text><rect x="546.8571428571429" y="223.4848" width="16.365714285714283" height="4.515199999999993" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="555.0400000000001" y="218.4848" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">664</text><text x="601.4285714285714" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q2</text><rect x="583.0628571428572" y="75.0272" width="16.365714285714283" height="152.9728" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="591.2457142857144" y="70.0272" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">22,496</text><rect x="603.4285714285714" y="227.0072" width="16.365714285714283" height="0.9927999999999884" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="611.6114285714286" y="222.0072" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">146</text><text x="658" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q3</text><rect x="639.6342857142857" y="36.95400000000001" width="16.365714285714283" height="191.046" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="647.8171428571429" y="31.954000000000008" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,095</text><rect x="660" y="200.868" width="16.365714285714283" height="27.132000000000005" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="668.1828571428572" y="195.868" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,990</text><text x="714.5714285714286" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25Q4</text><rect x="696.2057142857143" y="58.67320000000001" width="16.365714285714283" height="169.3268" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="704.3885714285715" y="53.67320000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">24,901</text><rect x="716.5714285714286" y="218.344" width="16.365714285714283" height="9.656000000000006" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="724.7542857142857" y="213.344" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,420</text><text x="771.1428571428572" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q1</text><rect x="752.777142857143" y="75.76839999999999" width="16.365714285714283" height="152.23160000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="760.9600000000002" y="70.76839999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">22,387</text><rect x="773.1428571428572" y="218.18079999999998" width="16.365714285714283" height="9.819200000000023" fill="#34d399" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="781.3257142857144" y="213.18079999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,444</text><text x="827.7142857142858" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26Q2</text><rect x="809.3485714285715" y="35.99520000000001" width="16.365714285714283" height="192.0048" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="817.5314285714287" y="30.99520000000001" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">28,236</text><rect x="829.7142857142858" y="228" width="16.365714285714283" height="7.425600000000003" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="837.897142857143" y="248.4256" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-1,092</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>잉여현금흐름</label></div>
+<p class="cap">막대 = 분기 매출 실적(US$백만). 회사가 매출 가이던스를 주지 않아 전망 막대는 두지 않았음.</p>
+
+<h3>회사가 밝힌 안내</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>안내</th><th class="rel">단서</th></tr></thead>
+<tbody>
+<tr class="hl"><td>2026년 설비투자</td><td>US$250억 이상</td>
+  <td class="rel">하반기에 더 증가. 로보택시 선단·옵티머스 생산능력·반도체 팹·태양광 제조·AI 컴퓨트</td></tr>
+<tr class="hl"><td>설비투자 기간</td><td>향후 2~3년 계속 증가</td>
+  <td class="rel">「자본 효율보다 <b>시간</b>을 택한다」는 것이 CEO 의 명시적 방침임</td></tr>
+<tr><td>차입 한도</td><td>최대 US$300억 확보 중</td>
+  <td class="rel">투자를 앞당기려는 목적. 실행 여부와 조건은 밝히지 않았음</td></tr>
+<tr><td>영업비용</td><td>2026년과 그 이후 계속 증가</td>
+  <td class="rel">연구개발 중심. 세미·옵티머스·사이버캡 양산 준비 비용 포함</td></tr>
+<tr><td>에너지 마진</td><td>장기 20%대 중저로 정상화</td>
+  <td class="rel">이번 분기 20.4%는 일회성이 겹친 수치이고 직전 39.5%도 비정상이었다는 뜻임</td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 가이던스라 부를 만한 수치가 없고 <b>투자 계획만 있는</b> 분기임.
+  회사는 이익 훼손을 「투자 사이클」로 설명했고 그 사이클이 <b>2~3년 더 간다</b>고 밝혔음.
+  즉 영업이익률 1.4%와 잉여현금흐름 적자는 일회성이 아니라 <b>당분간 이어질 상태</b>로 봐야 함.</div>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>「특정 공급사 셀 문제」의 정체</b> — 워런티 US$2.4억을 부른 공급사가 드러나는지.
+  국내 셀 업체 여부에 따라 ⑤의 판단이 뒤집힐 수 있는 유일한 변수임.</li>
+<li><b>자동차 마진(크레딧 제외)의 방향</b> — 16.3%가 바닥인지. 회사는 1분기 일회성을 통제하면 평탄했다고 했으나
+  금리 상승에 따른 이자 보전 비용이 계속 매출을 깎음.</li>
+<li><b>삼성 텍사스 팹 물량의 구체화</b> — 「상당 부분 전용」이 금액이나 기간으로 확인되는지.
+  옵티머스 4의 연 1,000만 대 목표가 유지되는지도 함께 봐야 함.</li>
+<li><b>잉여현금흐름</b> — 설비투자가 하반기에 더 늘어난다고 했으므로 적자 폭이 어디까지 가는지.
+  US$300억 차입 한도의 실제 집행 여부가 재무 부담의 신호임.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차</b>: 테슬라 2026년 2분기 업데이트 자료 및 10-Q —
+  <a href="https://ir.tesla.com/" target="_blank" rel="noopener">ir.tesla.com</a></li>
+<li><b>컨퍼런스콜</b>: 2026-07-23 2026년 2분기 질의응답 웹캐스트 전문 —
+  <a href="https://stockanalysis.com/stocks/tsla/transcripts/" target="_blank" rel="noopener">stockanalysis.com/stocks/tsla/transcripts</a>
+  (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① <b>컨센서스 수치를 확보하지 못했음</b> — 시장 예상 대비 상회·하회를 판단하지 않았음.
+  ② 테슬라는 정식 수치 가이던스를 내지 않으므로 ⑥은 <b>정성 안내와 투자 계획</b>만 담았음.
+  ③ 부문별 매출총이익률은 콜에서 회사가 말한 수치이며 부문 매출액은 별도 공시를 확인해야 함.
+  ④ 「특정 공급사 셀 문제」의 공급사는 거명되지 않았음 — 이 리포트는 국내사와의 연결을 짓지 않았음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 컨퍼런스콜 트랜스크립트 전문</h2>
+<p class="sub">2026-07-23 질의응답 웹캐스트. 한국어 전문과 영문 원문을 나란히 실음.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>진행 — Travis Axelrod (IR 총괄)<br>
+여러분 안녕하십니까. 테슬라 2026년 2분기 질의응답 웹캐스트에 오신 것을 환영합니다. IR 총괄 트래비스 액설로드입니다. 오늘은 일론 머스크, 바이바브 타네자를 비롯한 여러 임원이 함께합니다. 2분기 실적은 미국 중부시간 오후 3시경 이 웹캐스트와 같은 링크에 올린 업데이트 자료로 공시했습니다. 오늘 통화에서는 사업 전망을 논의하고 전망성 발언을 합니다. 이는 오늘 시점의 예측과 기대에 근거하며, SEC 제출 서류에 적은 위험과 불확실성 탓에 실제 결과는 크게 달라질 수 있습니다. 질의응답 시간에는 <b>질문 하나와 후속 하나</b>로 제한해 주시고, 손들기 버튼으로 대기열에 들어와 주십시오. 질의응답에 앞서 일론이 모두 발언을 하겠습니다.</p>
+<p><b>CEO — Elon Musk · 모두 발언</b><br>
+고맙습니다. 아주 좋은 분기였습니다. <b>2분기 기준 사상 최대 인도</b>를 달성했습니다. 모델 Y 는 종류를 불문하고 세계에서 가장 많이 팔리는 차이고 여기저기서 기록을 세우고 있습니다. 인기가 대단히 빠르게 올라가고 있습니다. FSD 가 승인된 지역에서는 <b>FSD 채택률이 아주 높게</b> 나옵니다. 사실 많은 분이 차에 딸린 FSD 를 사는 게 아니라 <b>FSD 를 사는데 차가 딸려 오는</b> 쪽에 가깝습니다. 미국 매장에 와서 저에게 「풀 셀프 드라이빙을 원한다, 차는 딸려 오는 걸로 하겠다」고 말합니다. 분명한 수요 동인이고, 나라마다 FSD 승인을 받으면 비슷한 수요 상승이 나타날 것으로 봅니다.</p>
+<p>에너지 사업도 믿기 어려울 만큼 빠르게 크고 있고 <b>인공지능 데이터센터의 확장에 결정적</b>일 것으로 봅니다. 핵심 사업을 키우는 데 많이 투자하면서 미래를 준비하고 있습니다. <b>설비투자가 아주 큰 해</b>입니다. 지금 투자하는 모든 것이 놀라운 수익을 낼 것으로 확신하며, 어쩌면 저희가 본 것 중 가장 좋은 설비투자 수익일 수도 있습니다.</p>
+<p>사이버트럭 생산을 시작했고, 곧 <b>옵티머스</b> 생산도 시작합니다. <b>테슬라 세미</b> 트럭 생산을 시작했고 <b>메가팩 3</b> 생산도 곧 시작합니다. 리튬 정제소와 양극재 정제소 생산을 시작했고 배터리 셀 생산을 늘리고 있습니다. 대규모 태양광 셀·패널 생산도 준비 중인데, 실리콘 정제부터 태양광 셀 제조, 그리고 태양광 설치까지 이어집니다. 앞으로 교통의 전동화와 AI 때문에 전기 수요가 엄청나게 커질 것입니다. 저희는 역사상 가장 야심 찬 첨단 인프라·제조 능력 구축이라고 믿는 일을 하고 있습니다.</p>
+<p><b>로보택시</b>는 목표가 아주 야심 차지만 사고를 내거나 누군가를 다치게 하는 일은 조심해야 합니다. 미국에서만 연간 3만~4만 명이 자동차 사고로 숨지지만 대부분 기사가 되지 않습니다. 저희가 <b>단 한 명이라도 다치게 하면 전 세계 헤드라인</b>이 되고 규제당국이 즉시 활동을 옥죌 것입니다. 아무도 다치게 하고 싶지 않습니다. 사람이 할 수 있는 최대한 빠르게 로보택시를 확장하되 누구도 다치지 않게, 이상적으로는 반려동물조차 치지 않게 하려는 것이 제약입니다. 도시를 열 때마다 X 에 실시간으로 알리고 있습니다. 플로리다와 텍사스의 여러 도시, 그리고 베이 지역에서 열었고 계속 아주 빠르게 확장할 것으로 봅니다. <b>주당 주행거리가 10% 넘게</b> 늘고 있어 복리 성장률이 아주 높습니다.</p>
+<p><b>옵티머스</b>는 전에도 말씀드렸듯 <b>역사상 가장 큰 제품</b>이 될 것으로 봅니다. 아주 복잡한 문제이고, 시키거나 영상만 보여 줘도 프로그래밍 없이 일을 해내는 자율 휴머노이드를 만드는 것은 가장 어려운 축에 듭니다. 충분한 손재주를 내고, 아주 신뢰성 있고, 오래 견디게 하는 전기·기계 설계에 난제가 많습니다. 현장에서 고장 나면 안 됩니다. 안 그러면 바퀴도 없는 70kg 로봇이 쓰러진 채 사람처럼 들어 내와야 합니다.</p>
+<p>여기서 꼭 강조하고 싶은 것은 <b>양산 확대의 어려움</b>입니다. 테슬라가 만든 제품 가운데 <b>양산이 가장 어려운 제품</b>이 될 것입니다. 로봇의 모든 것이 새롭기 때문입니다. 램프의 난도는 부품의 새로움에 비례합니다. 전기차만 해도 비전동 부분에는 기존 공급망이 있어 바퀴·사이드미러·유리·차체 패널을 기존 공급사에서 살 수 있었습니다. <b>옵티머스에는 공급망이 없습니다.</b> 통째로 새로 세우거나 내재화해야 했고 실제로 엄청나게 많이 내재화했습니다. 프리몬트에서 예전 모델 S·X 라인 자리에 짓고 있는 옵티머스 라인은 정말 대단합니다. 다만 눈금을 정확히 맞춰 드리고 싶습니다. 옵티머스도 통상적인 S 곡선을 따르되 <b>초기 구간이 꽤 평탄하고 길</b> 것입니다.</p>
+<p>인터넷에서 인상적인 로봇 시연을 많이 보셨겠지만 그것들은 <b>미리 프로그래밍됐거나 원격 조종</b>입니다. 일반적인 작업을 실제로 해내는 휴머노이드는 없습니다. 옵티머스가 첫 사례가 될 것이고, 시연이 아니라 일상에서 진짜 쓸모 있을 것입니다. 옵티머스는 <b>사람 수준, 나아가 그 이상의 손재주</b>를 갖도록 설계했습니다. 사람 손은 놀랍습니다. 들여다볼수록 더 놀랍습니다.</p>
+<p><b>테라팹</b>은 곧 부지를 발표하고 계획을 더 알려 드리겠습니다. 아주 큰 발표라 실적 발표에 끼워 넣기보다 <b>별도의 자리</b>를 갖는 것이 맞습니다. 테라팹은 놀라운 시도이자 반드시 필요한 일입니다. 이것을 풀지 못하면 <b>AI 칩이 모자라 옵티머스 양산이 묶입니다.</b> 옵티머스를 확장하려면 메모리, 로직, 패키징을 모두 풀어야 합니다.</p>
+<p>오스틴의 <b>개발용 팹</b>에는 장비 발주를 넣었습니다. 리소그래피 마스크 제작부터 로직·메모리·패키징·칩 테스트까지 <b>한 지붕 아래</b>에 두려는 것이라 아주 흥미롭습니다. 반복 주기를 아주 빠르게 돌려 새 칩 설계를 금방 시험해 볼 수 있습니다. 지구상에 이런 건물은 없다고 봅니다. 위험이 크지만 보상도 큰 AI 칩 시도를 하는 데 정말 큰 도움이 될 것입니다.</p>
+<p><b>디지털 옵티머스</b>는 말하자면 컴퓨터 화면을 운전하는 것입니다. 차에서는 광자가 들어가고 제어가 나옵니다. 옵티머스와 디지털 옵티머스도 똑같습니다. 자율주행차에 쓴 테슬라 AI 기술을 <b>화면을 운전하는 데</b> 그대로 옮길 수 있다고 확신합니다. 실시간 영상으로 높은 프레임률로 화면을 다룹니다. 물리적 옵티머스가 터치스크린 앞에서 뭘 할지 몰라서는 안 되므로 디지털 옵티머스가 중요합니다. <b>SpaceX 와 함께</b> 하는 일이며, SpaceX 의 Grok 이 디지털 옵티머스를 관리하는 큰 모델 역할을 합니다.</p>
+<p><b>메가팟</b> 설계도 짓고 있습니다. 테슬라 AI 컴퓨터와 x86 컴퓨터를 한 상자에 짝지어 넣은 것으로, 메가팩 포장처럼 <b>아주 많은 조합을 거대한 상자</b>에 담습니다. 이 상자는 나라 안팎 어디에도 놓을 수 있어 <b>분산된 전력으로 AI 컴퓨트를 확장</b>할 수 있습니다. 저희 수퍼차저만 해도 7GW 정도의 전력이 있고 계속 늘고 있어, 그곳에 메가팟을 놓을 수 있습니다. 꽤 큰 일이 될 수 있다고 봅니다.</p>
+<p>정리하면 자율성과 로보틱스 로드맵에 아주 들떠 있습니다. 실적 발표에 다 담기 어려울 만큼 멋진 것들이 오고 있습니다. 제품 발표가 많을 것이고 올해는 테슬라에 아주 좋은 해, 어쩌면 최고의 해 가운데 하나가 될 것입니다. 내년은 더 좋을 것으로 봅니다. 훌륭하게 실행해 준 테슬라 팀과 이 여정에 함께해 주신 모든 분께 감사드립니다.</p>
+<p>CFO — Vaibhav Taneja · 모두 발언<br>
+고맙습니다, 트래비스. 2분기는 1분기 말에 본 흐름이 이어졌습니다. 전 세계에서 차량 수요가 되살아났습니다. <b>2분기 기준 사상 최대 인도</b>를 달성했고 전분기 대비 미주 <b>60%</b>, 아시아태평양 27%, 유럽·중동 12% 성장했습니다. 모델 Y 는 네덜란드·호주·뉴질랜드를 비롯한 여러 핵심 시장에서 기록을 세웠습니다. 합리적인 가격에 자율주행 능력을 갖춘 매력적인 제품을 만들려는 팀의 노력이 결실을 맺고 있습니다.</p>
+<p><b>2023년 이후 가장 큰 수주잔고</b>를 안고 분기를 마쳤습니다. 그래서 모든 공장의 생산을 늘리는 데 집중하고 있습니다. <b>생산 증가는 공급망에 제약</b>됩니다. 배터리만이 아니라 <b>전자부품</b>도 포함됩니다. 늘 그렇듯 팀이 공급사와 전략적 계약을 맺어 앞의 장애물을 치우고 있습니다.</p>
+<p>일론이 말한 대로 차량 수요의 핵심 요인 하나가 <b>FSD</b> 입니다. 판매 자료를 보면 고객이 차를 보러 오는 주된 이유 가운데 하나가 FSD 입니다. 2분기 북미에서 인도의 <b>약 55%</b> 가 인도 시점에 FSD 구독이 활성화돼 있었습니다. 전체 FSD 부착률이 계속 좋아져 <b>전 세계 유료 고객이 약 150만</b> 에 이르렀고, 이 가운데 55%가 일시불, 45%가 구독입니다. 대부분 시장에서 일시불 구매 선택지를 없앴기 때문에 앞으로 FSD 수익화 성장의 대부분은 <b>구독</b>에서 나올 것으로 봅니다.</p>
+<p><b>자동차 매출총이익률</b>은 규제 크레딧을 빼고 전분기 19.2%에서 <b>16.3%</b> 로 내려왔습니다. 1분기에 워런티 환입 <b>US$2.3억</b>과 일부 관세 경감이 있었다고 말씀드렸는데 2분기에는 반복되지 않았습니다. 그 효과를 통제하면 크레딧 제외 자동차 매출총이익률은 <b>대체로 평탄</b>했을 것입니다. 수요를 끌어올리면서도 가격과 원가를 효과적으로 관리했다는 뜻입니다. 원자재 가격 상승과 금리 변화가 계속 원가를 더합니다. <b>이자 보전 비용은 매출 차감으로 선반영</b>되는데, 올해 금리가 오르면서 그 비용이 함께 올라 자동차 마진에 부정적으로 작용했습니다.</p>
+<p>전에 말씀드린 대로 <b>에너지 사업은 본질적으로 들쭉날쭉</b>합니다. 배치는 고객 일정에 묶여 있어 저희 통제 밖입니다. 2분기에 <b>13.5GWh</b> 를 배치해 전분기 대비 53% 늘었고 에너지 사업 <b>역대 두 번째</b>로 큰 분기였습니다. 그럼에도 에너지 매출총이익률은 39.5%에서 <b>20.4%</b> 로 내려왔습니다. 몇 가지가 겹쳤습니다. 첫째, 기존 배치분의 <b>특정 공급사 셀 문제</b>와 관련해 이번 분기에 약 <b>US$2.4억</b> 의 워런티를 반영했습니다. 둘째, 1분기에 인식한 <b>US$2억 넘는 관세 경감</b>이 반복되지 않았습니다. 셋째, 앞서 안내한 대로 경쟁이 커지며 산업용 저장의 판가가 내려오고 있습니다. 길게 보면 에너지 사업의 매출총이익률은 <b>20%대 중저</b> 로 정상화될 것으로 봅니다. 이 사업의 수주잔고는 탄탄하고, 기존 수요와 데이터센터 성장·경제 전반의 전동화에서 나올 미래 수요를 함께 보고 만들고 있습니다.</p>
+<p><b>서비스·기타</b> 매출총이익률은 9.2%에서 <b>14.1%</b> 로 좋아져 <b>사상 최고</b>입니다. 중고차·수퍼차저·서비스센터·보험 같은 사업을 받치는 차량 선단의 물량 증가와 원가 관리가 주된 이유입니다. 아직 미미하지만 앞으로 로보택시를 확장할 인프라에 대한 <b>의도적인 투자</b>도 여기에 들어 있습니다. 로보택시 선단을 계속 키워 <b>미국 7개 시장</b>으로 넓혔습니다. 올해 내내 선단 램프가 빨라지고 새 시장으로도 확장할 것으로 봅니다.</p>
+<p>앞서 안내한 대로 <b>영업비용이 전분기 대비 늘었습니다.</b> 주로 연구개발 관련 활동에서 왔고 테슬라 세미·옵티머스·사이버캡 같은 신제품의 양산 준비 비용, 그리고 새로 가동한 컴퓨트의 감가상각이 포함됩니다. 이번 분기에는 소송 비용도 있었습니다. 저희는 <b>큰 투자 사이클</b>에 있고 연구개발이 이끄는 영업비용은 <b>2026년과 그 이후로도 계속 늘어날</b> 것으로 봅니다.</p>
+<p>순이익에는 <b>SpaceX 지분의 평가익 US$10억</b> 이 긍정적으로 작용했고, 환손실 약 US$3억과 비트코인 손실 약 US$1억이 이를 상쇄했습니다. 앞서 안내한 대로 <b>이번 분기 잉여현금흐름은 적자</b>였습니다. 가장 큰 이유는 <b>설비투자가 전분기 대비 두 배 넘게</b> 늘었기 때문이며 2026년 하반기에 더 늘어날 것으로 봅니다. 올해 설비투자는 <b>US$250억</b> 을 넘을 것으로 계속 봅니다. 로보택시 선단 확대, 옵티머스 생산능력, 반도체 팹 투자, 태양광 제조 설비, AI 컴퓨트 인프라, 그 밖의 자동차 제조 확장까지 더해져 <b>앞으로 2~3년 설비투자가 계속 늘어납니다.</b></p>
+<p>이런 투자에 현금을 쓰는 것에 더해, 투자를 앞당길 수 있도록 <b>최대 US$300억까지 차입</b>할 수 있는 여신을 기회주의적으로 확보하고 있습니다. 다음 시대를 준비하는 데 이것이 옳은 전략이라고 봅니다. 이런 투자는 늘 <b>자본 효율적인 방식</b>으로 하겠습니다. 놀라운 풍요로 가는 길은 늘 도전적이고 과감한 베팅을 요구합니다. 저희의 진전은 선형이 아닐 것입니다. 미래는 훌륭할 것이고 저희는 그 순간에 응할 준비가 돼 있습니다. 테슬라 팀과 고객, 투자자, 공급사 여러분의 신뢰에 감사드리며 마치겠습니다.</p>
+<p>사전 접수 질문 — 로보택시 (Ashok Elluswamy, AI 부문 부사장)<br>
+고맙습니다, 트래비스. 사전 질문 상당수가 로보택시 배치와 확장에 관한 것이라 지금 어디에 있고 어디로 가는지 종합해 말씀드리겠습니다.</p>
+<p>먼저 로보택시 프로그램은 대단히 잘 돌아가고 있습니다. 특히 안전 면에서 <b>흠잡을 데 없는 기록</b>입니다. 두 개 주 여섯 개 도시에서 무감독 로보택시 주행 38만 마일을 넘겼고 중대 사고가 0건입니다. 보고된 건은 저희가 정차해 있을 때 다른 주체가 부딪힌 경우뿐입니다. 지금까지의 운영이 얼마나 안전했는지 강조하고 싶습니다. 이른바 전문가들은 안전한 주행에 라이다·레이더·정밀지도까지 전부 필요하다고 해 왔습니다. 여기서 <b>그렇지 않다</b>는 것을 보였습니다. 카메라만으로도 안전하고 편안하며 저렴한 자율주행이 됩니다. 이 기록은 테슬라 AI 접근법 전체에 대한 큰 검증입니다.</p>
+<p>둘째로 확장입니다. 약 1년 전 오스틴에서 조수석에 안전요원을 두고 시작했습니다. 작년 말쯤 오스틴에서 <b>완전 무감독</b> 로보택시가 처음 나왔습니다. 올해 들어 선단이 매주 달리는 무감독 주행거리가 <b>두 자릿수 성장률</b>로 늘고 있습니다. 다시 말씀드리지만 그렇게 높은 복리 속도로 커지고 있습니다.</p>
+<p>사전 접수 질문 — 옵티머스 학습 데이터 (Elluswamy)<br>
+옵티머스, 특히 3세대는 사람의 겉모습만이 아니라 <b>기능과 손재주</b>까지 닮도록 설계했습니다. 그렇게 한 주된 이유는 사람 형태와 기능을 가지면 <b>사람에게서 다양한 작업 수행법을 배울 수 있기</b> 때문입니다. 이렇게 하면 세상 전체가 옵티머스 학습 데이터의 원천이 됩니다. FSD 와 마찬가지로 저희 공장의 모든 작업자가 데이터를 주는 넓은 선단이 됩니다. 옵티머스는 그들이 공장에서 일하는 것을 보며 꽤 많이 배울 수 있습니다. 전담 수집팀이 양은 적어도 <b>아주 질 좋은 시연</b>을 제공해 모델의 후속 학습을 합니다. 그 위에 산업 현장과 가정에서 사람들이 하는 일을 담은 인터넷 데이터로도 학습합니다.</p>
+<p>두 번째 순환은 다수의 옵티머스가 저희가 <b>옵티머스 아카데미</b>라 부르는 곳에서 작업을 연습할 때입니다. 로봇이 직접 겪으며 쌓는 데이터는 값을 매길 수 없고, 로봇과 사람 사이의 작은 형태 차이를 메워 줍니다. 여기서 <b>강화학습 고리</b>가 돌아가는데, 로봇이 처음에 시도하고 때로 실패하면서 성공과 실패 양쪽에서 배워 결국 숙달합니다.</p>
+<p>Q. Andrew — 옵티머스 공급망과 파트너 투자<br>
+질문 받아 주셔서 감사합니다. 옵티머스는 공급망이 없어 대부분 직접 내재화했다고 하셨는데, 이 과정을 거치면서 미국 내 생산을 함께 세우려고 투자에 나서는 공급사가 보이십니까. 스스로 운명을 통제하고 최대한 빨리 램프하고 싶으신 맥락은 이해합니다만, 투자 사이클 관점에서는 파트너가 도우면 자본 효율이 나을 수도 있습니다. 어떻게 보고 계시는지, 외부 공급사와 어떤 대화를 나누셨는지 궁금합니다.</p>
+<p><b>A. Musk</b><br>
+공급사들이 훌륭했습니다. 옵티머스와 로보택시 등을 뒷받침하려고 엄청난 투자를 했고 지금도 하고 있습니다. <b>특히 삼성과 TSMC 가 팹을 짓고 있습니다.</b> TSMC 는 애리조나에, <b>삼성은 텍사스</b>에 수백억 달러를 넣어 옵티머스와 로보택시를 위한 AI 컴퓨트를 만들고 있습니다. <b>파나소닉</b>도 배터리 셀 생산을 늘리는 데 수십억 달러를 투자했습니다. 죄송합니다, 제가 오늘 몸이 좀 안 좋아서 목소리가 이상하면 양해해 주십시오. 파트너들이 훌륭했고 그들의 지원과 투자, 노고에 감사드리고 싶습니다.</p>
+<p><b>A. Karn Budhiraj (구매)</b><br>
+일론의 말에 보태겠습니다. 삼성 팹은 앞으로의 프로젝트에 상당 부분 전용될 것입니다. 수십억 달러 규모의 대형 투자입니다. <b>메모리</b>에도 같은 수준의 투자가 들어가고 있고, 전통적인 차량 공급망과 달리 로봇에 맞춘 <b>금속분말사출 부품, 연성인쇄회로</b> 같은 비선형 기술에도 그렇습니다. 좋은 파트너를 찾지 못하는 경우에는 <b>주저 없이 내재화</b>해 왔습니다. 저희에게는 아주 유능한 제조 엔지니어링 팀과 설계 팀이 있어 그런 것을 확장할 수 있습니다.</p>
+<p><b>A. Musk (보충)</b><br>
+<b>마이크론</b>에도 감사하고 싶습니다. 메모리 배정을 두고 아주 어려운 결정을 해야 했을 텐데 앞으로 몇 년 테슬라에 자리를 내줬습니다. 요즘 메모리 가격이 꽤 미친 수준인데도 <b>합리적인 조건에 아주 상당한 배정</b>을 준 것에 정말 감사합니다.</p>
+<p><b>Q. Andrew (후속) — 로보택시 규제</b><br>
+좋습니다. 로보택시 관련해 후속으로 여쭙겠습니다. 준비발언에서 많은 정보를 주셨는데, 주 단위에서 센서 요건 같은 규제가 바뀌는 중인 것 같습니다. 직접 전개하실 때 규제당국에서 <b>무엇을 보고 싶고 무엇이 필요하신지</b> 궁금합니다. 어느 정도 규제는 좋겠지만 과도한 규제는 원치 않으실 텐데요.</p>
+<p><b>A. Lars Moravy (차량공학)</b><br>
+미국의 규제를 말하면 상당한 진전이 있었습니다. 연방정부가 순수 자율주행차의 수용과 채택으로 가는 안전기준을 정비한 것은 좋은 시도이고 도로교통안전국의 지원에 정말 감사합니다. 주 단위로 보면 뉴저지 상황은 다소 실망스럽습니다. 다만 아쇽이 모두 발언에서 말했듯 저희는 결국 <b>차량의 성능</b>에 집중하며, 그것이 규제당국과 대중의 채택을 이끌 것입니다. 가장 좋은 규제는 기업과 혁신가에게 <b>목표나 과제를 주고 해법은 스스로 찾게</b> 하는 것입니다. 문제를 규정하기도 전에 해법을 정해 주는 규제는 반갑지 않습니다. 테슬라는 늘 그랬듯 성과로 말하겠습니다.</p>
+<p>Q. Alexander Perry (Bank of America)<br>
+로보택시에 관해 몇 가지 후속으로 여쭙겠습니다. 선단 확대나 시장 전개를 앞당길 만한 <b>이정표</b>로 투자자가 무엇을 봐야 합니까. 마일당 사고 같은 추가 안전 검증입니까, 아니면 다른 것입니까. 그리고 가동률을 높이기 위해 승차공유 업체 같은 <b>제3자 유통 제휴</b>를 고려하신 적이 있습니까, 아니면 계속 완전 수직통합으로 가실 계획입니까.</p>
+<p><b>A. Musk</b><br>
+나머지 사업과 마찬가지로 로보택시도 <b>수직통합</b>으로 갈 것으로 봅니다. 로보택시에 수요 문제는 없을 것입니다. 경제성이 워낙 좋아서 서비스를 쓰고 싶어 하는 마음이 저희가 감당할 능력을 넘어설 것으로 봅니다. 그런 상황이라면 그냥 수직으로 가면 됩니다. 결국은 저희가 <b>신뢰성의 자릿수 행진</b>이라 부르는 과정을 지나는 문제입니다. 확장하려면 몇 자릿수의 신뢰성이 필요한가 — 이상적으로는 99.999999% 여야 합니다. 로보택시 성장을 제약하는 것은 <b>그 자릿수 행진뿐</b>이라고 봅니다.</p>
+<p>Q. Colin Langan (Wells Fargo)<br>
+질문 받아 주셔서 감사합니다. SpaceX 와 테슬라를 어떤 식으로 <b>합치는</b> 이야기가 많이 돕니다. 이미 협업도 많은데, 일론 님은 시간이 지나면 두 회사를 합치는 데서 시너지가 나온다고 보십니까.</p>
+<p><b>A. Musk</b><br>
+여러 방면의 SpaceX 협업에서 보시듯 겹치는 부분이 점점 늘고 있고, 특히 <b>테라팹</b>은 정말 거대한 사업이 될 것입니다. 다만 회사 합병 같은 이야기는 <b>실적 발표에서 할 수 있는 것이 아니고</b> 적절한 절차를 거쳐야 합니다. 법무총괄 브랜던에게 넘기겠습니다.</p>
+<p><b>A. Brandon Ehrhart (법무총괄)</b><br>
+일론 말이 정확합니다. SpaceX 와의 관계에서 계속 이득을 보고 있고 유익한 거래가 여럿 있습니다. 올해 초 투자와 기본계약으로 관계를 더 깊게 했습니다. 이를 통해 일론이 말한 <b>테라팹과 디지털 옵티머스</b> 같은 과제를 함께할 수 있습니다.</p>
+<p><b>A. Musk (보충)</b><br>
+다른 것도 많습니다. 차 안의 <b>Grok</b>, 디지털 옵티머스를 돌리는 Grok, 그리고 <b>사이버캡에 스타링크를 넣는 것</b>이 있습니다. 스타링크가 활성화된 시장에서는 모든 차량에 넣을 것입니다. 로보택시는 <b>어디서나 연결</b>돼야 하기 때문입니다. 실리콘밸리에도 통신이 형편없거나 아예 안 되는 곳이 있습니다. 제가 출근길 첫 10~15분은 통화가 안 됩니다. 로보택시가 그런 「통신의 버뮤다 삼각지대」에 갇혀서는 안 됩니다. 스타링크는 어디서나 연결되므로 로보택시가 실종되지 않게 하는 데 꽤 중요합니다. 그리고 차 안에 계신 분이 생산적인 일을 하거나 오락을 즐기고 싶을 때, 스타링크로는 <b>4K 라이브 스포츠</b>도 볼 수 있고 기가바이트당 비용도 아주 낮습니다. 셀룰러로는 사실상 불가능합니다.</p>
+<p><b>A. Vaibhav Taneja (보충)</b><br>
+아쇽이 사이버캡을 이야기한 것처럼 생각해 보시면 됩니다. 운전에 집중할 필요가 없는 세상에서는 차 안의 시간을 전부 회의든 영화든 무엇에든 쓸 수 있습니다. 그래서 사이버캡 설계에 <b>큰 화면</b>이 있는 것입니다. 오스틴 공장에서 사이버캡 탑승을 시작했는데, 그 경험을 해 보시면 왜 연결성이 그토록 중요한지 이해하시게 될 것입니다.</p>
+<p>Q. Colin Langan (후속) — 로보택시 대수<br>
+로보택시 출시를 보면 도시는 늘리고 계신데 보도로 보면 대수는 수백이 아니라 <b>수십 대</b> 수준으로 보입니다. 왜 오스틴이나 한두 도시를 먼저 키우지 않고 도시를 늘리십니까. 주요 도시에서 대수를 크게 늘리려면 무엇이 필요합니까. 차량을 더 투입하는 데 걸림돌이 무엇입니까.</p>
+<p><b>A. Ashok Elluswamy</b><br>
+한 도시에 집중하지 않고 여러 도시로 넓히는 이유는 저희 스택이 <b>아주 일반적</b>이라는 것을 확인하기 위해서입니다. 실제로 일반적입니다. 도시마다 큰 손질 없이 작동한다는 것을 저희에게도 다른 분들에게도 보이고 싶습니다. 내부에서는 그렇게 보고 있습니다. 일론이 말했듯 성장률은 말 그대로 <b>지수적</b>이며 지수의 초입이라 다른 분들이 이해하기 어려운 것입니다. 대수 대신 주행거리를 보는 이유는, 로보택시 차량이 사람이 하루 두어 시간 쓰는 것과 달리 <b>거의 연속으로</b> 달리기 때문입니다. 적은 대수로도 많은 거리가 나옵니다. 효율적인 선단을 굴리려 하고 있고, 그 효율 덕에 차량당 주행거리가 더 늘어납니다.</p>
+<p><b>A. Taneja (보충)</b><br>
+보태자면 저희는 이것을 확장하는 중이고 소프트웨어만이 아니라 <b>운영</b> 쪽에서도 여러 문제가 나옵니다. 크게 늘리기 전에 <b>작은 선단에서 통제된 방식</b>으로 그런 것들을 정리하려고 넓은 발판을 두는 것입니다.</p>
+<p><b>A. Musk (보충)</b><br>
+사이버캡에서 짚어 둘 것은 <b>새 차대</b>라는 점입니다. 많이 투입하기 전에 사이버캡 고유의 주행 데이터를 쌓아야 합니다. 모델 3·Y 는 수백만 대가 도로에 있지만 사이버캡은 그렇지 않습니다. 스티어링과 가감속 페달을 붙인 사이버캡으로 주행거리를 쌓아 차대에 맞게 보정하고 있습니다. 확신이 서면 도시별 사이버캡 대수가 <b>크게 늘어날</b> 것입니다.</p>
+<p><b>A. Lars Moravy (보충)</b><br>
+한 가지만 더 짚겠습니다. 교통 규제 상황이 <b>도시마다 주마다 다르고</b> 연방 틀이 없습니다. 도시별로 넓히는 이유는 그 요건을 하나씩 맞추고 각 도시의 요청을 모두 충족하기 위해서입니다. 요건을 맞추려면 도시마다 들어가야 하고 앞으로도 그렇게 할 것입니다.</p>
+<p>Q. Walter Piecyk (LightShed Partners)<br>
+방금 라스 답변에 짧게 후속으로 여쭙겠습니다. 도로교통안전국장이 방금 방송에 나와 페달을 없애려 하고 <b>스티어링도 없애고 싶다</b>는 뜻으로 말했습니다. 사이버캡 램프를 풀려면 연방 차원에서 더 필요한 것이 있습니까.</p>
+<p><b>A. Moravy</b><br>
+짧게 답하면 <b>없습니다.</b> 도로교통안전국, 특히 국장과 아주 좋은 관계입니다. 대중이 원하고 세상이 오는 줄 아는 방향을 그쪽이 앞서 준비하며 옳은 일을 하려는 것으로 봅니다. 지난 몇 년 저희 계획을 솔직하게 공유해 왔고, 발을 맞춘다고까지는 말하지 않겠지만 <b>파트너가 있다</b>고 느끼며 함께 일하고 있습니다.</p>
+<p>Q. Piecyk (후속) — 스타링크와 세미 자율주행<br>
+알겠습니다. 로드맵 질문입니다. 스타링크가 사이버캡에 들어가고 영화 시청 이야기도 하셨는데, 반대로 <b>사이버캡이 스타링크 모바일의 이동 핫스팟</b>이 될 수 있습니까. 그리고 <b>세미</b>의 자율주행은 언제로 보십니까. 자율주행 트럭도 지금 상황을 보면 꽤 큰 시장인 것 같습니다.</p>
+<p><b>A. Musk</b><br>
+말씀하신 대로 <b>트럭 운전자 부족이 아주 심각</b>합니다. 미국 전역의 수송에 결정적인데 트럭을 몰려는 사람이 충분하지 않습니다. 자율주행 세미가 그 부족을 푸는 데 아주 중요해질 것입니다. 안전에도 좋고 테슬라 세미를 쓰는 운전자의 안전과 편의를 크게 개선할 것입니다. 다만 세미의 총 대수가 아직 적고 연말까지도 전체 선단에서 아주 작은 비중이라, <b>물량이 큰 차량</b>인 모델 3·Y 와 사이버캡의 자율주행을 일반화하는 데 힘을 모으는 것이 타당합니다. 세미 자율주행은 <b>올해 말이나 내년 초</b>쯤 작동할 것으로 봅니다. 다만 3·Y·사이버캡의 안전 자릿수 행진에 방해가 되지 않게 앞으로 6개월쯤은 뒤로 미룹니다. 세미가 대량 생산으로 올라갈 때에 맞춰 분명히 작동할 것입니다. 통신 쪽은 차 안의 스타링크 단말을 셀처럼 쓰는 흥미로운 각도가 있다고 봅니다.</p>
+<p>Q. William Stein (Truist Securities)<br>
+질문 받아 주셔서 감사합니다. 옵티머스 공급망이 얼마나 어려울지 살짝 말씀해 주셨는데, <b>반도체를 직접 만들 생각</b>이 어느 정도인지 궁금합니다. 마이크로프로세서, 마이크로컨트롤러, 액추에이터, 그 밖의 반도체를 생각하면 상용품을 쓸 수도 있고, 설계만 하고 외부 팹에 맡길 수도 있고, 직접 설계·생산할 수도 있습니다. 어느 쪽으로 기울어 계십니까.</p>
+<p><b>A. Musk</b><br>
+옵티머스에는 <b>특화된 전력 전자와 회로기판</b>이 아주 많습니다. 전부 테슬라 설계이지만 제조는 공급사가 합니다. 오스틴에서 만들 <b>옵티머스 4</b> 는 훨씬 수직통합적인 공급 체계가 될 것입니다. 옵티머스 3의 연 100만 대에 견줘 <b>연 1,000만 대</b> 를 지향합니다. 다만 양산 확대가 미친 듯이 어렵다는 단서를 붙이겠습니다. 옵티머스 4는 인쇄회로 작업도 상당 부분 사내에서 하게 될 것으로 봅니다.</p>
+<p>Q. Stein (후속) — 하드웨어 업그레이드<br>
+옵티머스 4 양산 시점을 말씀해 주시겠습니까. 그리고 실제 후속 질문은, FSD 신버전을 돌리기 위해 <b>하드웨어 3을 4로 업그레이드</b>하는 계획이 그대로인지입니다.</p>
+<p><b>A. Musk</b><br>
+하드웨어 4 미만인 차는 전부 업그레이드하는 것이 타당하다고 봅니다. 기본적으로 카메라가 달린 차라면 그렇습니다. 그렇지 않으면 손볼 것이 너무 많아집니다. 카메라를 갖춘 차라면 어느 시점에 업그레이드하는 것이 재무적으로도 합리적입니다. 다음 세대 AI 보드로 올리고 싶습니다. AI4 를 적당히 개선한 칩이 내년 중반쯤 양산에 들어가거나, <b>AI5</b> 가 내년 중반 양산에 들어갑니다. AI5 는 먼저 옵티머스에 들어갑니다. 테슬라 칩 팀이 정말 잘하고 있고 AI5 진척이 아주 빠릅니다. <b>AI6</b> 설계가 특히 기대되며 <b>세계 최고의 엣지 컴퓨팅 칩</b>이 될 것으로 봅니다. 더 좋은 것을 가진 분이 있다면 만나서 악수하고 싶습니다. 칩 쪽은 아주 잘 되고 있습니다. 다시 한번 <b>TSMC 와 삼성, 마이크론</b>의 지원에 감사드립니다.</p>
+<p><b>Q. Dan Levy (Barclays)</b><br>
+감사합니다. <b>설비투자의 속도와 경로</b>를 여쭙고 싶습니다. 일론 님은 예전에 「쓸 수 있는 만큼 쓴다」고 하셨는데 실제로는 효율이 제약인 것으로 보입니다. 지금 이 설비투자 사이클에서 속도가 <b>더 쓰면 비효율이 되기 때문에</b> 묶여 있는 정도가 어느 만큼입니까. 그리고 설비투자 속도가 지금 겪는 여러 공급 제약을 푸는 <b>주된 변수</b>입니까.</p>
+<p><b>A. Musk</b><br>
+좋은 질문입니다. 제가 팀에 요청한 것은 <b>지나치게 낭비하지 않는 선에서 최대한 빨리</b> 설비투자를 하라는 것입니다. 극단적으로 높은 자본 효율을 노리지는 않습니다. 그러면 일이 느려지기 때문입니다. <b>자본 효율과 시간의 균형</b> 문제입니다. 조금 덜 효율적이어도 더 빨리 끝내는 편이 회사에는 <b>순현재가치가 높은</b> 결과입니다. 전반적으로 지금 상황에 꽤 만족합니다. 이렇게 많은 영역에서 동시에 건설과 생산 확대를 하는 회사는 없었다고 봅니다. 비율로 따지면 헨리 포드가 모델 T 를 만들던 때나 2차 대전 때 무기 생산을 확대하던 때 정도일 것입니다. <b>2차 대전 이후 미국에서 가장 빠른 산업 확대</b>일 것으로 봅니다.</p>
+<p><b>A. Taneja (보충)</b><br>
+조금 보태겠습니다. 저희 설비투자는 전부 <b>생산 자산</b>에 들어갑니다. 옵티머스든 사이버캡이든, 올해 초 가동한 리튬인산철 공장이든 세미 공장이든, 반도체 팹이든 그렇습니다. 미국 내 <b>태양광 제조</b>도 크게 들이려 하고 있습니다. 미국에서 이뤄지는 태양광 제조 규모를 <b>한 자릿수 배로 키울</b> 것입니다. 어느 것도 쉽지 않습니다. 공장을 지으려면 맨땅에서 시작해야 합니다. 이건 공유한 적이 없는 것 같은데, 건설이 워낙 많아 <b>사실상 저희가 거의 모든 시설의 종합건설사</b> 역할을 하고 있습니다. 일론 말대로 아주 빠른 속도로 가고 있습니다. 그러다 보니 많은 일을 동시에 합니다. 그래서 인간적으로 가능한 한 빨리 가야 하고 현실에서 작동하게 만들어야 합니다.</p>
+<p><b>Q. Levy (후속) — 에너지저장</b><br>
+<b>에너지저장</b>에 관해 짧게 여쭙겠습니다. 여기가 핵심 주제라고 봅니다. 에너지저장이 당분간 <b>공급 제약</b>을 받습니까. 그리고 지금의 배치가 유틸리티의 통상적인 <b>피크 저감</b>입니까, 아니면 자료에서 언급하신 대로 전력 사용이 급변하는 <b>데이터센터의 전력 품질</b> 문제를 겨냥한 것입니까. 소프트웨어나 전력 전자에서 강점이 있으실 텐데, 데이터센터와 유틸리티 피크 저감 사이의 수요 곡선이 지금 어떻습니까.</p>
+<p><b>A. Musk</b><br>
+피크 저감만이 아니라 <b>계통 균형</b>이기도 합니다. 팩이 잠깐 켜지는 것이 아니라 풍력·태양광 발전의 전력을 고르게 하는 데 배터리가 훌륭합니다. <b>태양광과 배터리의 조합</b>이 앞으로 세계 에너지의 대부분을 만드는 방식이 될 것입니다. 스타링크 위성이 전부 태양광 패널과 배터리로 돌아갑니다. 지구를 거대한 위성이라고 생각하시면 됩니다. 태양에서 얻을 수 있는 전력이 다른 무엇보다 압도적으로 많습니다.</p>
+<p><b>전력 제약은 이미 AI 의 큰 문제</b>라고 봅니다. AI 컴퓨트 수요가 워낙 커서 하이퍼스케일러조차 컴퓨트를 켤 전력을 찾고 그 전력을 <b>고르게 만드는</b> 데 애를 먹고 있습니다. 특히 학습 구간에서는 전력이 아주 짧은 시간에 극적으로 오르내립니다. 학습 도중 100밀리초 사이에 소비 전력이 70% 떨어지기도 합니다. 그런 큰 변화를 매끄럽게 하려면 빠르게 반응하는 고급 전력 전자가 정말 필요합니다. SpaceX 가 데이터센터용으로 메가팩을 그렇게 많이 산 것도 대부분 학습 구간의 전력 평활을 위해서입니다. 그리고 최악의 시간대나 최악의 날에는 전력을 받지 않겠다고 유틸리티에 말할 수 있으면 계통에서 더 많은 전력을 끌어올 수도 있습니다.</p>
+<p>여러분 모두 감사합니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Travis Axelrod: Good afternoon, everyone, and welcome to Tesla&#x27;s Q2 2026 Q&amp;A webcast. My name is Travis Axelrod, Head of Investor Relations, and I&#x27;m joined today by Elon Musk, Vaibhav Taneja, and a number of other executives. Our Q2 results were announced at about 3:00 P.M. Central Time in the update deck we published at the same link as this webcast. During this call, we will discuss our business outlook and make forward-looking statements. These comments are based on our predictions and expectations as of today. Actual events or results could differ materially due to a number of risks and uncertainties, including those mentioned in our most recent filings with the SEC. During the question and answer portion of today&#x27;s call, please limit yourself to one question and one follow-up. Please use the raise hand button to join the question queue. Before we jump into Q&amp;A, Elon has some opening remarks. Elon?
+
+Elon Musk: Thank you. Yeah, it&#x27;s been a great quarter. We achieved record Q2 deliveries. Model Y, I think it&#x27;s the best-selling car of any kind in the world and is setting records across the board. Its popularity is increasing tremendously. We&#x27;re seeing in locations that have FSD approved, we&#x27;re seeing a very high take rate of FSD. In fact, I think for a lot of people, they&#x27;re actually buying Tesla Full Self-Driving with a car attached, as opposed to a car with FSD. They&#x27;re coming into our stores in the U.S. and telling me they want the Full Self-Driving and with whatever car it comes with, essentially. Clearly this is a significant demand driver and as we get approval for FSD in different countries, I think we&#x27;ll see a similar uptick in demand. Yeah, it&#x27;s looking very good on that front. The energy business is also growing incredibly fast and, I think will be crucial for the scale-up of artificial intelligence data centers. We&#x27;re investing a lot in growing the core business and really preparing for the future. This is a massive CapEx year. I&#x27;m confident that all the things that we&#x27;re investing in will yield incredible returns. Really, maybe the best CapEx returns that we&#x27;ve ever seen. Just the Tesla team has performed incredibly well. The Cybertruck has started production, and we also have started production. Well, we will soon start production with Optimus. We have started production with the Tesla Semi truck. We will soon start production with Megapack 3 . We&#x27;ve started production with the lithium refinery, the cathode refinery. We&#x27;re scaling up battery cell production. We&#x27;re also preparing to do a massive solar panel, like solar cells and panel production. Actually, this is going all the way from silicon refinement to producing the solar cell, and then deployment of solar. There&#x27;s going to be tremendous need for electricity in the future due to electrification of transport and AI, obviously. We&#x27;re working on what we believe is the most ambitious build-out of advanced infrastructure and manufacturing capacity ever in history. It&#x27;s a big deal. With Robotaxi, our goals are very ambitious for Robotaxi, but we do need to be cautious about causing any accidents or causing any harm to anyone. Although there are, I think, 30,000 - 40,000 automotive deaths per year in the U.S. alone, most of those do not generate any press or maybe, you never really read about almost any of those. If we injure even one person, it&#x27;ll be worldwide headline news, and regulators will immediately clamp down on our activities. We don&#x27;t want to injure anyone. We&#x27;re going as fast as humanly possible in scaling Robotaxi, but while trying to ensure that we do not harm anyone at all, and ideally do not even run over a pet. That&#x27;s really the constraint is we want to grow as fast as possible with Robotaxi without harm to anyone. We&#x27;re providing live updates for Robotaxi launch as we open up in the city. We immediately post that on X. If you just follow the Tesla account on X, but we&#x27;ll keep you informed as we scale to new cities. We&#x27;ve opened up in a number of cities in Florida and in Texas, obviously in the Bay Area. We&#x27;ll continue to scale, I think, very rapidly with more than 10% a week in terms of miles driven. It&#x27;s a very high compound growth rate. Let&#x27;s see, Optimus. As you&#x27;ve heard me say before, I think Optimus will be the biggest product ever. It is a very complex problem to solve. It&#x27;s one of the hardest things to solve, to make an autonomous humanoid robot that can do tasks that if you simply ask it to do something or show it a video, it can do the task without any programming. No one&#x27;s ever achieved this. There are many challenges in the electromechanical design of the robot to achieve sufficient dexterity, also to be very reliable and have long wear and tear. Meaning, it needs to be out in the field and not break down. Otherwise, you&#x27;ve got a 70-kg robot that just flopped over and you&#x27;ve got to carry it out like a body. It doesn&#x27;t have wheels. We don&#x27;t want Optimus to go haywire. It&#x27;s a lot of work to scale, to get the design right, and to scale production. I really want to emphasize here that the production scaling challenge is very substantial. This is going to be the hardest product to scale manufacturing that we&#x27;ve ever made at Tesla, because everything on the robot is new. The difficulty of scaling the production ramp is proportionate to the newness of the parts in the robot. At least with electric cars, the non-electric powertrain portions of the cars had an existing supply chain. You could go to existing suppliers for wheels and side mirrors and windshield glass and that kind of thing, body panels. With Optimus, there is no supply chain. We&#x27;ve had to build up a supply chain in its entirety, or in-house the production. We actually have in-housed a tremendous amount. The Optimus production line that we&#x27;re building out in Fremont, in place of what used to be the Model S, X production, it looks incredible. It&#x27;s quite stunning to see. I just want to make sure to calibrate people correctly. Optimus will follow the normal S-curve of a manufacturing ramp, but the initial portion of the S-curve will be quite flat and long because of the newness of the parts in the robot. You&#x27;ve probably seen lots of impressive demonstrations of robots on the internet, but those demonstrations you&#x27;re seeing are pre-programmed or remote controlled. There is no humanoid robot that is actually able to do generalized tasks. Optimus will be the first one that is capable of doing that, where it&#x27;s not just a demo, it&#x27;s genuinely useful in day-to-day life. An Optimus is designed to have full human dexterity. A hand that has the same level of dexterity, if not higher, than a human hand. The human hand is an incredible thing. The more you study the human hand, the more you realize how amazing hands are. It&#x27;s more than just opposable thumbs. The nuances of how human hands work are amazing. The closer you look, the more amazed you are. Optimus will have that capability. It will have human and then superhuman dexterity. It&#x27;s really going to be quite something. Let&#x27;s see, Terafab. The Terafab, we expect to announce a location soon, and provide more details about our plans in that regard. We&#x27;ll leave that to the product, the launch announcement rather than try to squeeze it into an earnings call. I think this is a very big announcement and it deserves to have its own day in the spotlight and not be squeezed into an earnings call. I do think Terafab is going to be an amazing initiative and a necessary one, and one without which we will be constrained in our ability to scale Optimus production, because we simply won&#x27;t have enough AI chips. It&#x27;s crucial to solve that, and we&#x27;ll have to solve memory, logic, and packaging in order to scale Optimus. If anyone likes it, we&#x27;ll leave that to its own announcement. We&#x27;ve placed equipment orders for our development fab in Austin. That development fab, I think, is pretty cool because it&#x27;s intended to have lithography mask production, and then logic, memory and packaging and chip testing all under one roof. You can have a very fast iterative cycle, and try out new chip designs very quickly and see if they work. I don&#x27;t think such a building exists anywhere on Earth. This is really going to be super helpful as we try some exciting, adventurous, high-risk, high-payoff bets on AI chips. It&#x27;s focused, like I said, primarily on Optimus, like how do we make Optimus as useful as possible. We have Digital Optimus, which is basically driving a computer screen, I guess you could call it computer use or something like that, but driving a computer screen in the same way you drive a car. For the car, it&#x27;s pixels in or photons in and controls out. The same thing is true for Optimus and Digital Optimus. It&#x27;s photons in, controls out. We feel confident we can adapt the same Tesla AI technology that we developed for self-driving cars to have a self-driving computer screen or self-driving computer, essentially. The self-driving computer, where the very low cost, Tesla AI computer can handle all of the sort of real-time tasks. They&#x27;re doing real-time video control of the screen of the computer. It&#x27;s not like screenshots type of thing, it&#x27;s real-time video, at high frame rate. Digital Optimus will be important, obviously, for physical Optimus because physical Optimus needs to be able to operate computers. It can&#x27;t come up to a touch screen and not know what to do. It&#x27;s got to have a generalized touch screen and computer use capability. That&#x27;s looking promising and this is in partnership with SpaceX. SpaceX&#x27;s Grok, sort of the big model that is the manager of Digital Optimus and tells Digital Optimus what to do, provides it with a series of tasks, then Digital Optimus goes and does those tasks. We&#x27;re also building out a Megapod design that has Tesla AI computer with x86. It&#x27;s a pairing, an x86 computer with a Tesla AI computer in a box, and it&#x27;s got this Digital Optimus in a box, and in a Megapod, kind of like the Megapack packaging. Where we put just a large number of AI full plus x86 combos in a giant box, essentially. These boxes can be placed anywhere in the country or outside the country. This allows us to scale AI compute using disaggregated electricity production. Because there&#x27;s lots of places all around the world, including at our Superchargers. I think we&#x27;ve got something like seven gigawatts of power at our Superchargers and growing. We can place Megapods at many of these Superchargers and have distributed power for AI. I think that could be quite a big deal. In conclusion, we&#x27;re super excited about our autonomy and robotics roadmap. There&#x27;s so much awesome stuff coming. It&#x27;s, like I said, hard to squeeze into an earnings call. We&#x27;ll have a lot of product announcements. This is going to be a great year for Tesla, I think one of our best years ever. Then I think next year will be even better. In conclusion, I want to thank the Tesla team for their excellent execution and all of our supporters for joining us on this journey. Thank you.
+
+Travis Axelrod: Great. Thanks so much, Elon. Now Vaibhav has some opening remarks.
+
+Vaibhav Taneja: Thanks, Travis. Q2 continued the trend that we saw at the end of Q1, a resurgence in demand for our vehicles across the globe. We achieved record Q2 deliveries globally with sequential growth across the Americas, APAC and EMEA of 60%, 27% and 12% respectively. Additionally, Model Y set records in several key markets, including the Netherlands, Australia and New Zealand. The efforts of the Tesla team to create compelling products at a reasonable price with the capability of autonomous driving are coming to fruition. We exited Q2 with our largest order backlog since 2023. We are therefore focused on increasing production at all our factories to meet this growing demand. Production growth will be limited by our supply chain. This includes not just batteries, but also electronic components. Like always, our Tesla team is working actively to unblock the obstacles ahead by securing strategic deals with suppliers. Like Elon mentioned, one of the key factors for our vehicle demand has been FSD. Our sales data suggests one of the main reasons customers are coming and looking at the car is because of FSD. In Q2, we had, in North America, about 55% of our deliveries had FSD subscription at the time of delivery enabled. Overall, FSD attach rates continue to improve, reaching nearly 1.5 million paid customers globally, of which 55% is upfront purchases and the remaining 45% is subscriptions. We expect that the bulk of the growth in FSD monetization will come from subscriptions as we&#x27;ve removed the purchase option in most markets. Automotive margins, excluding regulatory credits, declined sequentially from 19.2% to 16.3%. As a reminder, we had highlighted in Q1 that we had a $230 million benefit from warranty true-downs and some tariff relief, which did not repeat in Q2. Controlling for the impact of those benefits from the prior quarter, our automotive gross margins, excluding credits, would have been approximately flat. This demonstrates the effective pricing and cost management done by the Tesla team as we continue to drive demand. Commodity price increases and interest rate changes all continue to add to our costs. Note that interest rate subvention costs are recognized upfront as revenue offset. As interest rates have risen this year, the cost of subvention has risen along with them, which had a negative impact on automotive margins. As we have previously noted, energy business is inherently lumpy. Deployments are tied to customer timelines and largely out of our control. In Q2, we deployed 13.5 GWh of energy storage, a 53% sequential increase, and the second-largest quarter for energy business. Despite this growth, energy gross margins declined from 39.5% to 20.4%. This margin decline was a result of several dynamics. First, there was a warranty true-up in the quarter of about $240 million related to certain vendor cell issues for our legacy deployments. Also, the tariff benefits we recognized in Q1 of more than $200 million did not repeat. Lastly, we had previously guided that ASPs for industrial storage is coming down amidst growing competition. Long term, we believe the energy business should normalize at a gross margin rate in the mid to low 20% range. Our order backlog of this business is robust, we are doing our best to build based on both existing demand and future demand we expect from data center growth and overall electrification of the economy. Service and other margins improved sequentially from 9.2% to 14.1%, an all-time high. This was mainly driven by an uptick in volume and better cost management of our vehicle fleet that supports businesses such as used car, Supercharging, service centers, and insurance. While marginal today, also included in this business are deliberate investments we are making in infrastructure that will help scale Robotaxi in the future. We continue to grow the Tesla Robotaxi fleet and have expanded to a total of seven markets in the U.S. We expect the ramp of the fleet to accelerate throughout the year, along with expansion into new U.S. markets. As previously guided, operating expenses increased sequentially. The increase came primarily from significant R&amp;D-related activities, including pre-production ramp costs for new products like the Tesla Semi, Optimus, Cybercab, and other AI initiatives, as well as the appreciation for an additional compute that we brought online. Additionally, we had charges related to litigation expenses in the quarter. Note that we are in a big investment cycle and expect our operating expenses, largely driven by R&amp;D, to continue to grow in 2026 and beyond. Net income was positively impacted by a mark-to-market gain of $1 billion on our SpaceX holdings, which was offset by losses on FX of approximately $300 million and on Bitcoin of about $100 million. As previously guided, our free cash flow ended up being negative for the quarter. Most of the reason for it going negative is because CapEx more than doubled sequentially. We expect it to increase further in the second half of 2026. We continue to expect that CapEx for this year will be more than $25 billion. CapEx will grow for the next two or three years as we expand our Robotaxi fleet, expand our production capacity for Optimus, make investments for semiconductor fab, install solar manufacturing capacity, and AI compute infrastructure, in addition to all the other expansions we&#x27;ll do for other manufacturing for automotive. In addition to using our cash for such investments, we are being opportunistic in securing certain debt facilities that will give us the capacity to borrow up to $30 billion to help accelerate such investments. We believe this is the right strategy to position the company for the next era. We&#x27;ll always make such investments in a very capital-efficient manner. The path to amazing abundance is ever challenging and requires making bold bets. Our progress will be non-linear. The future is going to be great. We are ready to rise to the occasion. I would like to end by thanking the Tesla team, our customers, investors, and suppliers for their confidence in us on this journey.
+
+Travis Axelrod: Thanks so much, Vaibhav. As everyone on the call may have noticed, we&#x27;ve covered several of the say.com questions already in opening remarks, including Optimus production, Terafab, and Digital Optimus. Ashok is joining us today, our VP of AI. He&#x27;s going to cover questions related to Robotaxi. Ashok?
+
+Ashok Elluswamy: Thank you, Travis. Many of the questions on say.com relate to Robotaxi deployment and scaling, so we thought we&#x27;d provide a comprehensive view of where we are now and where we are going in the future. First of all, I&#x27;d like to state that the Robotaxi program has been operating extremely well. Especially in terms of safety, the program has had an impeccable safety record. We have driven more than 380,000 miles of unsupervised Robotaxi, now across six cities in two different states. We have had zero notable incidents. Any reports have been of other actors impacting us when we were stationary. I like to emphasize how safe the operation has been so far. Zero notable incidents over 380,000 miles. Historically, the so-called experts have always claimed that you need LiDARs, radars, HD maps, and the entire kitchen sink to drive safely. Here we show that such is not true. You can have safe, comfortable, and affordable autonomy with just cameras. This record should be a huge validation of Tesla&#x27;s entire AI approach. Second, I&#x27;d like to discuss scaling. We started the Robotaxi program roughly a year ago in Austin. We had safety monitors in the passenger seats of the cars back then. Around the end of last year, we had the first fully unsupervised Robotaxis in Austin. Since the beginning of this year, we have grown at double-digit growth rates to the number of unsupervised miles that the fleet drives every week. I repeat, we have grown at such a high compounding rate on a week-over-week basis over the last several months. Not only that, we expect to continue growing at such a large rate through the rest of this year. The other thing to note is that for expanding to new cities, it has been relatively less effort on our front. We expect that the time to launch to a new city will continue to trend towards zero, towards an end where we operate in entire states as a whole instead of going city by city. Such growth was only possible because we have a world-class engineering team on the frontier AI development here at Tesla. The currently operating Robotaxi fleet is already running early versions of the V15 FSD software that we had referred to in the past. For V15, we had planned roughly about seven major improvement tracks, and they&#x27;re all happening in parallel. The early V15 builds that are running on Robotaxi have already 40% of those tracks merged together, and that&#x27;s what&#x27;s running in the fleet right now. As we continue to complete our work on V15, we will see that the car is going to be ridiculously safe and capable. We are already seeing internal signs that all of these bets that we have made for technology improvements are all starting to work. We expect that the payoff will be huge, and that&#x27;s what is going to help us sustain the same growth rate through the rest of this year and so on. Finally, regarding the Cybercab, first of all, it&#x27;s a phenomenal product. Anyone who rides in it instantly falls in love with the experience. We have aligned our manufacturing targets to roughly match the projected growth rate of the unsupervised miles. The same V15 models that power the Model Y and other platforms will also work on Cybercabs. In conclusion, Robotaxi growth so far has been literally exponential while keeping an impeccable safety record. Our technology bets are paying off, helping us sustain the exponential growth for the foreseeable future. The Cybercab is going to be awesome.
+
+Travis Axelrod: That&#x27;s great. Thanks so much, Ashok. There was one remaining question on data collection for Optimus training. Would you mind covering that as well?
+
+Ashok Elluswamy: Yeah, definitely. Regarding Optimus, especially Gen 3, Optimus has been designed to not just match the appearance of human beings, but also the functionality and dexterity of humans. One of the main reasons for this approach is that having the human form factor and function allows us to learn from humans on how to perform a wide variety of tasks. This opens up the entire world to provide data for training Optimus. Just like FSD, we have access to a broad fleet of humans giving us data from all of the workers at our factory. Optimus can learn quite a bit from observing them perform their tasks at the factories. We also have a dedicated data collection team who can provide relatively small amount but of very high-quality demonstrations to do the post-training of these models. This is all on top of any training we can do off of the entire internet of data that shows demonstrations of people doing various tasks, both in industrial settings and home settings. The second flywheel is when we have a large number of Optimus robots practicing their tasks in what we call the Optimus Academy. The data from the bots experiencing the task themselves will be invaluable and help us close any minor form factor gaps that may exist between the bot and the humans. This is also when the reinforcement learning loop kicks in, where the bot initially attempts some tasks, fails sometimes, learns from both the successes and failures of those tasks, and eventually learns to master those tasks at perhaps a superhuman level. Our AI strategy for Optimus is aligned the same. It&#x27;s the same end-to-end strategy that drives FSD, pixels in, controls out. Just like FSD, we expect it to work broadly. In FSD, you can get in the car, type in an address, and then hit start, and it just handles all of driving from park to park. The same thing is going to be true for Optimus as well. You&#x27;re going to just ask it to do anything, and then it should just perform the entire task on its own without you having to do anything along the way. It&#x27;s the same team that produced the FSD, the V12, 13, 14, and now V15 software that now works on Optimus as well. Hence, I&#x27;m very confident that Optimus will be an extremely capable robot.
+
+Travis Axelrod: Great. Thank you so much, Ashok. That covers the say.com questions. Now we will move over to analyst questions. The first question comes from Tom from RBC. Tom, please feel free to unmute yourself when you&#x27;re ready. Tom, you&#x27;re still on mute, so please unmute yourself and go ahead and ask your question. All right. We&#x27;re not getting any audio from Tom at the moment, so we will try to move on to Andrew, and we&#x27;ll add Tom back to the queue to come in next. Andrew, as soon as you can, please unmute yourself and ask your question.
+
+Speaker 5: Hey, can you hear me?
+
+Travis Axelrod: Yes, we can.
+
+Speaker 5: Awesome. Thanks so much for taking the question. Maybe just to start out on Optimus. Elon, you mentioned that there&#x27;s really no supply chain today for Optimus, so you&#x27;ve had to mostly insource a lot of that yourself. I&#x27;m just curious, as you&#x27;ve gone through this exercise, are you seeing any suppliers willing to invest alongside you to set up domestic manufacturing to potentially help you scale more quickly in the U.S.? Asking that in the context of, obviously, you want to control your own destiny to some extent and ramp as quickly as possible. From an investment cycle standpoint, potentially more capital efficient to have some partners help you along the way. I&#x27;m just curious how you&#x27;re thinking about that and some of the dialogue you&#x27;ve had with potentially some external suppliers.
+
+Travis Axelrod: Elon, you may be on mute right now. We can&#x27;t hear you.
+
+Elon Musk: Sorry. Our suppliers have been great, they have made and are making tremendous investments in support of Optimus and Robotaxi and whatnot. Samsung and TSMC, in particular, are building fabs, TSMC in Arizona and Samsung in Texas, and putting in $ tens of billions to build AI compute for Optimus and Robotaxi. Panasonic has also invested $ many billions in increasing battery cell production. Pardon me, I&#x27;m a little under the weather here. I&#x27;m a bit ill, so if I sound a little off, I&#x27;m a little bit ill today. Our partners have been great. I&#x27;d like to thank them for their support and their investment and their hard work.
+
+Speaker 5: Great. Thanks for that. Maybe just as a follow-up.
+
+Travis Axelrod: Sorry, Andrew. We&#x27;re going to have Karn hop in here for additional color briefly.
+
+Karn Budhiraj: Yeah. Just to add to Elon&#x27;s point, the Samsung fab, that&#x27;s going to be pretty significantly dedicated to future projects. That&#x27;s a massive investment, multi-billion dollar. We&#x27;re seeing the same level of investment going to memory and also new specific items like metal injection molded parts, flexible printed circuits, and all sorts of nonlinear technologies that are more based for the robot as opposed to the traditional vehicle supply chain we&#x27;ve had. In certain cases where we don&#x27;t find a great partner, we&#x27;ve never hesitated from insourcing it. We have a very capable manufacturing engineering team and a design team that helps us scale those things.
+
+Elon Musk: Yeah. I&#x27;d actually also like to thank Micron for giving us memory allocation. They&#x27;ve got to make some very tough decisions on memory allocation. We really appreciate Micron making room for Tesla in the years to come and giving us actually a very significant allocation on reasonable terms given the pretty insane pricing of memory these days.
+
+Speaker 5: Great. Really appreciate that color. Maybe just my follow-up on Robotaxis. You guys gave a lot of great information in your prepared remarks. There seems to be some evolving regulations at the state level, potentially around sensor requirements. I&#x27;m just curious, as you think about your own rollout, what do you want to see or what do you need to see from regulators to make sure that obviously, some regulation might be good, but you don&#x27;t want it to be over-regulated. What are you expecting to see? What do you want to see to make sure that this is done in a proper way?
+
+Travis Axelrod: We&#x27;ve got Lars on the line. Lars, if you wouldn&#x27;t mind covering this one, if you can.
+
+Lars Moravy: Yeah, sure, Travis. I think when we talk about regulation, particularly in the U.S., we&#x27;ve made a lot of headway. Just good initiatives from the federal government in terms of FMVSS rules, moving towards acceptance and adoption of purely built AVs, and I really appreciate the support from NHTSA on that. When it comes to a state-to-state level, obviously, the stuff in New Jersey is a little bit disheartening. I think ultimately, as Ashok said in his opening remarks, we really focus on the performance of the vehicle, and ultimately, that&#x27;s what&#x27;s going to drive regulators and the public to adopt it. I think the best regulations are those that provide companies and innovators with a goal or a task and allow us to figure out the solution. When we see regulations that provide a solution before identifying the problem, we really don&#x27;t appreciate those. As Tesla always has and will continue to do, we&#x27;ll let our performance speak for itself, and I think Ashok played that out really clearly, and that&#x27;ll be the foundation of our expansion moving forward.
+
+Speaker 5: Great. Thanks for the questions.
+
+Travis Axelrod: Thanks so much. We&#x27;re going to try Tom again from RBC. Tom, can you unmute and try to speak, please? Unfortunately, Tom, we see you unmuted, but we&#x27;re not hearing you, so we&#x27;re going to have to send you back into the queue. Next is Alex from Bank of America. Alex, as soon as you can, please unmute yourself.
+
+Alexander Perry: Hey, thanks for the questions here. Just a few follow-ups on Robotaxi, actually. I guess, what milestones should investors be watching from here that would cause you to accelerate your fleet scaling or market deployments? Is it the further safety validation, like a miles driven per incident or something else? Then, would you ever consider third-party distribution partnerships, such as with rideshare providers, to increase utilization? Is the plan for now to keep Robotaxi fully vertically integrated? Thanks.
+
+Elon Musk: Yeah. We expect to be vertically integrated with Robotaxi as we are in the rest of our business. I don&#x27;t think we&#x27;re going to have any demand challenges with Robotaxi. The economics will be so compelling that I think we will really have a lot more desire to use the service than I think demand will outstrip our ability to service the demand. Obviously, you can just go vertical in that situation. It&#x27;s really just about going through what we call the march of nines of reliability, where you need, how many nines of reliability do you need to scale? Ideally, you want 99.999999% reliable. It&#x27;s just the march of nines of reliability is, I think, the only thing really constraining our growth in Robotaxi.
+
+Travis Axelrod: Great. Thanks, Elon. The next question is going to come from Colin at Wells Fargo. Colin, please unmute yourself when you&#x27;re ready.
+
+Colin Langan: Oh, great. Thanks for taking my questions. There&#x27;s been a lot of chatter about SpaceX and Tesla combining in some way. I mean, a lot of collaboration already today. Elon, do you see synergies eventually from combining the companies? Does that make sense for you from your perspective over time?
+
+Elon Musk: Well, as you can tell from all the many collaborations on so many fronts with SpaceX, there&#x27;s more and more overlap, especially with Terafab, that&#x27;s really going to be a gigantic project. Obviously, we can&#x27;t talk about combining companies and that kind of thing on an earnings call. It&#x27;s got to be done with the appropriate process. With that, I&#x27;ll turn it over to Brandon, our General Counsel.
+
+Brandon Ehrhart: Yeah. No, thanks, Elon, that&#x27;s exactly right. We continue to benefit from our relationship with SpaceX, they&#x27;ve been a great partner, we have numerous beneficial transactions with them. Earlier this year, we deepened our relationship through an investment and a framework agreement. This will allow us to continue to work with them on projects that Elon mentioned, like Terafab and Digital Optimus.
+
+Elon Musk: Yeah. There&#x27;s many other things, too. Obviously, you&#x27;ve got Grok in the car. Grok helping drive Digital Optimus. You also got Starlink being integrated into the Cybercab, Starlink will be integrated into all our car vehicles, at least for markets that Starlink is active. Because for a Robotaxi situation, you need to have coverage everywhere. There are many places, even in Silicon Valley, where the cellular coverage is terrible or sometimes non-existent, which is surprising for Silicon Valley. I know when I drive to work, those first 10, 15 minutes, I can&#x27;t actually do any calls because the cellular connectivity is so bad. We can&#x27;t have Robotaxis getting stuck in these Bermuda Triangles of lack of cellular connectivity. Starlink with its ability to do connectivity anywhere is actually quite important, so we don&#x27;t have Robotaxis missing in action. Obviously if people are sitting in the car, they go, &quot;Blip,&quot; and want to do high productivity stuff or want entertainment. With Starlink, you can watch 4K live sports in the car and with very low cost per gigabyte of data, as that&#x27;s really not feasible via the cellular system. There&#x27;s many other situations.
+
+Vaibhav Taneja: Yeah. I would say, think of it like Ashok was mentioning about Cybercab, right? That the experience is great. In a world when you don&#x27;t have to focus on driving, you have all the time in the car to do whether it&#x27;s a conference call, watch a movie, or anything. That&#x27;s why if you look at the Cybercab design, it has a big screen. We&#x27;ve started doing Cybercab rides in our factory in Austin. When you go through that experience, soon customers will be able to do it in not too distant future, then you&#x27;ll understand why that connectivity becomes so important.
+
+Alexander Perry: Great. Colin, do you have a follow-up?
+
+Colin Langan: Yeah, just if I follow up on Robotaxi. If I look at the launches, you&#x27;ve been adding cities, the number of units is still, it looks like based on media reports, sort of in the dozens as opposed to hundreds. Why not just sort of scale up Austin or one or two cities before adding cities, what do you need to sort of get that higher volume numbers in a major city? What sort is the roadblock to start adding more vehicles on the ground?
+
+Ashok Elluswamy: Yeah. The reason we have been expanding across different cities instead of just doubling down on a single city, is that we want to make sure that our stack is a very general one. It is a general one. We just want to both prove to ourselves and to other folks that it is working across a lot of different cities without too much effort per city. That&#x27;s what we see internally. As Elon mentioned earlier, the growth rate has been literally exponential, just it&#x27;s in the early part of the exponential. That&#x27;s why it&#x27;s hard for others to comprehend. In terms of miles versus vehicles, since these vehicles operating the Robotaxi fleet drive basically continuously as opposed to human drivers who use vehicles for maybe a couple of hours a day or something like that. These vehicles are in mostly continuous operation, which means that even for a few vehicles, you can get a lot of miles out of them, that&#x27;s why we are tracking the amount of unsupervised miles or just the number of vehicles or something like that. We want to be operating in a very efficient fleet, so all of the work that goes into the efficiency makes it even more so that we get a lot of miles per vehicle available in the fleet.
+
+Vaibhav Taneja: Yeah, just to add further to this. Think of it, we&#x27;re trying to scale this, and we&#x27;re trying to make sure that there are different kinks which would be there, and there are things not just on the software front, on the operation front, which we&#x27;re also trying to tackle. That&#x27;s why we&#x27;re trying to have a broader footprint to try and make sure before we go really high in terms of deployment, that we are able to sort these things out in a smaller fleet in a controlled manner.
+
+Elon Musk: Yeah. One of the things for Cybercab that should be noted is because it is a new vehicle chassis, we need to accumulate driving data that is specific to the Cybercab before we can put a lot of them on the road. Unlike, say, Model three and Model Y and our other vehicles where we&#x27;ve got a lot of vehicles on the road, millions of vehicles on the road, we don&#x27;t have that for Cybercabs. We actually have to accumulate miles with Cybercabs that are retrofitted with steering wheels and acceleration, braking pedals, that kind of thing, to calibrate to the Cybercab chassis. You&#x27;ll see as we are confident about that, the number of Cybercabs in cities will increase dramatically.
+
+Travis Axelrod: Great. Our next question is from-
+
+Lars Moravy: Travis.
+
+Colin Langan: Oh, yeah. Go ahead, Lars.
+
+Lars Moravy: If I can just add one thought here. The other reason I just want to point out is TCO, transportation regulatory situations are different city by city, state by state. There&#x27;s not a federal framework to do that. The reason we&#x27;re expanding city by city is to make sure that we&#x27;re meeting all of those one at a time and we&#x27;re satisfying all of the requests of each individual city and in every way we can. We have to expand to each city to meet those requirements, and we&#x27;ll continue to do so until all of what Ashok and Vaibhav and Ashok said, we&#x27;ll follow with the scaling.
+
+Travis Axelrod: Thanks, Lars. The next question is coming from Walt, from LightShed. Walt, please unmute yourself.
+
+Walter Piecyk: Thanks. Just a quick follow-up for that Lars comment. The NHTSA Administrator, Jonathan Morrison, was just on CNBC. He already is trying to get rid of the pedal and said, I forget his exact term, but it seemed like he wanted to get rid of the steering wheel. It seemed like that would be a gating factor, is there other things that you need at the federal level to really unlock your ability to ramp Cybercab?
+
+Lars Moravy: The short answer is no. I think we have a great relationship with NHTSA and Administrator Morrison especially. I think they&#x27;re just following through with what the public wants, and the world knows is coming, and they&#x27;re trying to stay ahead of it and make sure that they&#x27;re doing the right things in place. We&#x27;ve been open and honest with them for the last couple of years about what our plans were and what we&#x27;re doing, and I don&#x27;t want to say we&#x27;re in lockstep, but I feel like we have a partner there, and we&#x27;re working together on it.
+
+Walter Piecyk: Got it. Elon, just a roadmap question, I guess. Starlink obviously is integrated in Cybercab, and you guys just talked about the connectivity for watching movies, but what about the flip side of that? Can the Cybercabs become remote hotspots for Starlink Mobile? Similarly, roadmap question on the Semi, when do you anticipate looking at autonomy for the Semi? That seems like a pretty sizable market as well in terms of autonomous trucking and the need for it given what&#x27;s going on in our country right now.
+
+Elon Musk: Yeah, absolutely. As you allude to, there is a really serious shortage of truckers. There just aren&#x27;t enough people around who want to drive trucks, which are crucial for transport throughout America. An autonomous Semi is actually going to be very important to address the shortage of truck drivers. Obviously will be great for improving safety, and making it easier on truck drivers to have a self-driving Semi is going to dramatically improve safety and comfort for truck drivers that use the Tesla Semi. Since the total number of units of the Tesla Semi is still low, and will continue to be a very small percentage, even by the end of this year, of our total vehicle fleet. It makes sense for us to focus our self-driving efforts on our high-volume vehicles. Model three and Y, and solving self-driving for, and really getting to the point where it&#x27;s generalized, unsupervised self-driving for those vehicles, and Cybercab. We expect to get self-driving working on the Tesla Semi probably around the end of this year or early next year. I just don&#x27;t want it to be a distraction on the march of nines of safety for self-driving on three, Y, and Cybercab. It&#x27;s taking a bit of a backseat for the next six months or so for autonomous Semi. It will definitely be working next year and in time for the scale-up to high production of the Tesla Semi. For communications, I think there&#x27;s an interesting angle there where you could use the Starlink terminals that are in the Tesla cars as cell towers, I suppose, or connectivity towers for providing relays on the ground to cell phones and to anyone who would like Wi-Fi. This is a different subject, but obviously one could do that with the stationary Starlink terminals, too.
+
+Travis Axelrod: Our next question is going to come from Will at Truist. Will, please unmute yourself.
+
+William Stein: Thanks so much for taking my question. Elon, you teased us a little bit about the supply chain relative to Optimus, highlighting how difficult it&#x27;s going to be, we&#x27;d be really interested to understand what your propensity is to manufacture semis for this yourself. When we think about microprocessors, microcontrollers, actuators, and other semiconductors that are going to be used, it occurs to me that you have many that are commercially available. You have an option to design some, but have them made at third-party fabs. You also have the option, potentially, to design and make them yourself. What should we think about your propensity to source these components in these different manners?
+
+Elon Musk: You&#x27;re talking about making microcontrollers and the various computers that are in the car that operate the steering system and the braking system and all that kind of.
+
+William Stein: No. I&#x27;m talking about for Optimus, not for.
+
+Elon Musk: Yeah. Oh. Yeah. Optimus has a lot of really specialized power electronics and circuit boards. It&#x27;s all Tesla design stuff, but it is fabricated by suppliers. For Optimus four, which will be built in Austin, that will be a much more vertically integrated supply system for Optimus four. That would aim to have an order of magnitude more production of Optimus four than Optimus three. Sort of aspirationally 10 million units a year versus 1 million units a year of Optimus three. With all the caveats there, which is insanely difficult to scale production. Yeah, Optimus four will be much more vertically integrated, so probably doing a lot of the sort of PCB work in-house for that.
+
+William Stein: As a follow-up. Well, first, maybe you could talk about the timing as to when Optimus four should, let&#x27;s say, start production. The actual follow-up I wanted to ask was the plan to upgrade Hardware three to Hardware four in order to be able to process, I suppose it&#x27;s Version 15 and future versions of FSD. Is that still the plan to do hardware upgrades on the cars?
+
+Elon Musk: I think it&#x27;s going to make sense to upgrade all cars that have less than Hardware four. Any cars that have cameras, basically, because otherwise it would be probably too many modifications. Anything that&#x27;s set up for cameras, it&#x27;ll be financially sensible at some point to upgrade them. I think we&#x27;d want to upgrade them to the next generation of AI board. It&#x27;ll be either-- We have an upgraded AI4 chip that&#x27;s a moderate improvement over AI4, probably reaches production around the middle of next year. We&#x27;ll say AI5, which hopefully is in volume production around the middle of next year. AI5 will initially go into Optimus. We&#x27;re actually making very good progress. The Tesla chip team is really doing great work and making incredibly fast progress on AI5. I&#x27;m very excited about the design of the Tesla AI6 chip. I think it&#x27;s going to be the best edge computing chip in the world. If somebody&#x27;s got a better one, I&#x27;d like to meet that person and shake their hand because the AI6 chip is just so good. I think things are going really well on the chip front. Yeah. Again, I&#x27;d like to thank TSMC and Samsung, and Micron for their support.
+
+Travis Axelrod: Great. We are coming up on the hour, but we&#x27;re going to try to squeeze Dan in, from Barclays. Dan, please unmute yourself.
+
+Dan Levy: Great. Thank you, appreciate it. I&#x27;d like to ask about the pace and path of CapEx. Elon, in the past, you&#x27;ve said that you&#x27;ll spend as much as you can, but really efficiency seems like it&#x27;s the gating factor. To what extent right now in this CapEx cycle is your pace of CapEx effectively capped simply because spending any more would be done in an inefficient manner? To what extent is the pace of CapEx really the primary determinant right now in unlocking the different supply constraints that you have?
+
+Elon Musk: Yeah, it&#x27;s a good question. What I&#x27;ve asked the Tesla team to do is really, we should be spending on CapEx as fast as we can without it being too wasteful. We&#x27;re not trying to aim for some extremely high efficiency capital spend, because that would slow things down. It&#x27;s a balance between capital efficiency versus time. It&#x27;s okay to be a little less capital efficient if we get things done sooner, because that&#x27;s actually going to be the higher NPV outcome for the company. Overall, I&#x27;m pretty happy with how things are going. We&#x27;re doing an incredible amount of construction and production growth in so many different arenas simultaneously. I don&#x27;t think there&#x27;s ever been a company that&#x27;s done this at the scale, maybe proportionately back when Henry Ford did the Model T or something like that, or World War II, when companies were making attempts to sort of scale up weapons production. I think probably this is the fastest industrial scale-up since World War II in America.
+
+Vaibhav Taneja: Yeah, I will just add a little bit on that. Basically, if you look at it, all our spend on CapEx is trying to do productive assets, right? We&#x27;re basically scaling factories, whether it&#x27;s Optimus, whether it&#x27;s Cybercab, whether it&#x27;s LFP factory, which went into operation earlier this year, or the Semi factory, or even putting in a semiconductor fab in there. As well as, we are trying to get a lot of solar manufacturing in the U.S.
+
+Elon Musk: Yeah, very important to try.
+
+Vaibhav Taneja: That&#x27;s-
+
+Elon Musk: Yeah. This is underrated, by the way.
+
+Vaibhav Taneja: Yeah.
+
+Elon Musk: Please go ahead.
+
+Vaibhav Taneja: Yeah.
+
+Elon Musk: If I was going to-
+
+Vaibhav Taneja: Yeah. Basically, the amount of solar manufacturing which happens in the U.S., we are just going to multiply it with an order of magnitude. None of these things are easy, right? What you have to do is in order to build a factory, you have to start from ground zero. Just so you know, again, I don&#x27;t think we have shared this, we end up being the general contractor for almost all our construction facilities because we are doing that much construction.
+
+Elon Musk: Yeah.
+
+Vaibhav Taneja: Going back to what Elon was saying, we&#x27;re going at a very rapid scale. Yes, this means that we are doing a lot of things all at the same time. That&#x27;s why we just have to go as fast as we can, humanly possible, make things work in the real world.
+
+Elon Musk: Our CapEx efficiency, I think, is off-scale good.
+
+Travis Axelrod: All righty. Dan, yeah, did you have a follow-up that we can wrap up with?
+
+Dan Levy: Maybe just a quick question on energy storage, which I think is a key topic here. Maybe you can just address to what extent is energy storage going to be supply constrained for the foreseeable future? Just to what extent are the deployments right now the typical peak shaving that you&#x27;d see at utilities versus you&#x27;ve talked about in some of your materials for battery storage, addressing the quality of power issue for data centers, given the sharp fluctuations in power use.
+
+Elon Musk: Yeah
+
+Dan Levy: where you have an advantage given software or power electronics. Just what is that demand curve right now between data centers versus broader peak shaving for utilities?
+
+Elon Musk: Well, it&#x27;s not just peak shaving, but it&#x27;s also grid balancing. It&#x27;s not just like the packs are on briefly, but for balancing power from wind generation and solar generation, batteries are awesome. The solar battery combination will be how the vast majority of energy in the world is produced in the future. That&#x27;s really, of course, how all of the Starlink satellites are powered, is with solar panels and batteries. You can just think of Earth like a giant satellite. There&#x27;s far more power available from the sun than anything else, by far. We think power constraints are going to be, they already are a major issue for AI. Just turning on the AI computers, the AI compute demand is so high that even the hyperscalers are having trouble turning on their AI compute and finding the power, and then smoothing the power, especially for the training runs where the power cycles dramatically in a very short period of time. You can have, during a training run, the power consumption can drop by 70% for 100 milliseconds. You really need fast-acting, advanced power electronics to be able to smooth out the massive changes in power, especially during their training runs. That&#x27;s why SpaceX has bought so many Megapacks for the data centers. It&#x27;s actually mostly for smoothing out the power for the training runs. Will also be useful for being able to tap more power from the grid by, if you tell utilities that they will not need to supply power during the worst hours or the worst days of the year because the batteries can handle it, then that makes it much easier for them to give you power. In fact, probably the best way to scale total energy production in the United States is simply using batteries. Because there&#x27;s, I think, around 1.2 or 1.3 terawatts of power production in the U.S., but the average power usage is only half a terawatt. You&#x27;ve got two and a half times as much power generation as the average usage. That means you could potentially double the energy output of the United States just with batteries. Really we see demand for Megapack being very, very high in the future.
+
+Travis Axelrod: All righty. That is all the time we have for today for Q&amp;A. We appreciate everyone&#x27;s questions, and we look forward to talking to you next quarter. Thank you very much.
+
+Elon Musk: All right. Thanks, everyone.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — TSLA 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['2021','2022','2023','2024','2025'];
+const QTRS=['23Q1','23Q2','23Q3','23Q4','24Q1','24Q2','24Q3','24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'US$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[53823,81462,96773,97690,94827]},
+    {name:'영업이익',color:PAL[1],data:[6523,13692,8891,7659,4355]},
+    {name:'순이익',color:PAL[4],data:[5524,12583,14999,7130,3794]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[25.3,25.6,18.2,17.9,18.0]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[25.3,25.6,18.2,17.9,18.0]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[12.1,16.8,9.2,7.8,4.6]},
+    {name:'순이익률',color:PAL[2],unit:'%',data:[10.3,15.4,15.5,7.3,4.0]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QTRS,legendId:'lg-quarter',h:340,unit:'US$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[23329,24927,23350,25167,21301,25500,25182,25707,19335,22496,28095,24901,22387,28236]},
+    {name:'영업이익',color:PAL[1],data:[2664,2399,1764,2064,1171,2188,2772,1583,493,923,1862,1171,941,398]},
+    {name:'순이익',color:PAL[4],data:[2518,2703,1851,7927,1432,1400,2173,2125,409,1172,1373,840,477,1116]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',
+    data:[19.3,18.2,17.9,17.6,17.4,18.0,19.8,16.3,16.3,17.2,18.0,20.1,21.1,16.8]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QTRS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[19.3,18.2,17.9,17.6,17.4,18.0,19.8,16.3,16.3,17.2,18.0,20.1,21.1,16.8]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[11.4,9.6,7.6,8.2,5.5,8.6,11.0,6.2,2.5,4.1,6.6,4.7,4.2,1.4]},
+    {name:'순이익률',color:PAL[2],unit:'%',data:[10.8,10.8,7.9,31.5,6.7,5.5,8.6,8.3,2.1,5.2,4.9,3.4,2.1,4.0]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:QTRS,legendId:'lg-guide',h:340,unit:'US$M',
+  series:[
+    {name:'매출',color:PAL[0],unit:'US$M',
+     data:[23329,24927,23350,25167,21301,25500,25182,25707,19335,22496,28095,24901,22387,28236]},
+    {name:'잉여현금흐름',color:PAL[1],unit:'US$M',
+     data:[440,1005,849,2063,-2535,1340,2742,2034,664,146,3990,1420,1444,-1092]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='TSLA_FY26Q2_20260723_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>

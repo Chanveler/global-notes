@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ════════════════════
+  네비우스 그룹 (NBIS) 2026 2분기 실적 리뷰 — 2026-08-12 컨퍼런스콜
+  · 리포트_스켈레톤_템플릿.html 복제본
+  · 첫 생산능력 경매 — 블랙웰 최고가 대비 +15%, 파이프라인 대비 +20%
+  · 「2027년 생산능력 전부를 오늘 팔 수 있지만 팔지 않는다」
+  · 거래 세 갈래 — 중기 MW당 $2,000~2,500만 · 단기 MW당 $4,000~5,000만 · 장기(조달용)
+  · 선급금이 설비투자 50~60% 커버 · 올해 $90억 초과
+  · 계약 전력 5GW 로 상향 · 한 해 1GW 이상 건설
+  · ⚠ 분기 설비투자 $57억 · 잉여현금흐름 −$34억 · 바인랜드 공청회 표결 없이 종료
+════════════════════ -->
+<title>네비우스 그룹 (NBIS) 2026 2분기 실적 리뷰 — 2026-08-12</title>
+<style>
+:root{
+  /* ── 팔레트: `10. 국내 기업 분석` 리포트와 동일 (SK하이닉스_종합리포트.html) ──
+     ⚠ 등락색만 다르다. 국내는 상승 빨강이지만 해외는 미국식 상승 초록.
+     근거: _철학과_비전_Version0.md 205행 "국내는 빨강=상승, 해외는 미국식 초록=상승"
+     ⛔ 회색은 3단계까지. --muted(#b9c2d0, 대비 9.6)가 하한이다. 그 아래를 새로 만들지 말 것. */
+  --primary:#8ab4ff; --violet:#c4a5fd; --accent:#34d399; --warn:#fbbf24; --danger:#ff6b6b;
+  --ink:#eef1f7; --ink2:#d4dae5; --muted:#b9c2d0;
+  --line:#2a323f; --line2:#3a4453;
+  --bg:#0f1319; --card:#161b23; --inner:#1c222c; --tint:#1a2536;
+  --up:#34d399; --down:#ff6b6b;
+  --th:#232b36; --zebra:#1a2029; --hover:#212936;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg); color-scheme:dark}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.68; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;}
+.num,table td,table th,.kpi-val{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2); border-radius:5px}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+#topbar{position:sticky; top:0; z-index:100; background:rgba(15,19,25,.92);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line2);
+  padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+#topbar .tb-name{font-weight:800; font-size:17px; letter-spacing:-.02em; color:var(--ink)}
+#topbar .tb-code{color:var(--muted); font-size:13px; font-weight:600}
+#topbar .tb-price{font-weight:800; font-size:16px; color:var(--ink)}
+#topbar .tb-chg{font-size:13px; font-weight:700; color:var(--up)}
+#topbar .tb-date{margin-left:auto; color:var(--muted); font-size:12.5px}
+#topbar .tb-badge{padding:3px 10px; border-radius:7px; font-size:12px; font-weight:800;
+  background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41;}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 80px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px 20px; box-shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 28px -22px rgba(0,0,0,.5);
+  transition:.15s ease;}
+.card:hover{border-color:var(--line2)}
+/* 제목 규격 — 국내 리포트와 동일: h2 왼쪽 파란 4px 바, h3 위쪽 실선 */
+.card h2{margin:0 0 5px; font-size:17px; font-weight:800; letter-spacing:-.025em;
+  padding-left:11px; border-left:4px solid var(--primary); line-height:1.35;
+  display:flex; align-items:center; gap:8px; color:var(--ink)}
+.card h3{margin:20px 0 6px; font-size:14px; font-weight:800; color:var(--ink);
+  padding-top:14px; border-top:1px solid var(--line)}
+.card .sub{color:var(--ink2); font-size:12.6px; margin:0 0 14px; padding-left:15px}
+h1{font-size:20.5px; letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.44}
+#nav{position:sticky; top:52px; z-index:90; background:rgba(15,19,25,.92);
+  backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:24px; font-size:12.5px;}
+#nav details summary{cursor:pointer; font-weight:800; padding:4px; list-style:none; color:var(--primary)}
+#nav ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; gap:4px}
+#nav a{text-decoration:none; color:var(--muted); padding:4px 9px; border-radius:8px;
+  border:1px solid transparent; transition:.15s ease; display:block;}
+#nav a:hover{background:var(--tint); color:var(--primary)}
+#nav a.active{background:var(--primary); color:#0f1319; font-weight:800; border-color:var(--primary)}
+.hero{background:linear-gradient(180deg,var(--card) 0%,#13211c 100%); border:1px solid var(--line);
+  border-top:3px solid var(--accent); border-radius:4px 4px 14px 14px; padding:22px 24px;
+  box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.5)}
+.hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.verdict{padding:6px 16px; border-radius:8px; font-weight:800; font-size:15px;
+  background:#0e2218; color:#5ee9a8; border:2px solid var(--accent);}
+.hero-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.risk-box{background:#241315; border:1px solid #5c2e32; border-left:4px solid var(--down);
+  border-radius:0 10px 10px 0; padding:14px 16px; color:var(--ink2)}
+.risk-box b{color:#ff8a8a}
+.risk-box ul{margin:8px 0 0; padding-left:18px}
+.risk-box li{margin-bottom:6px; font-size:13px}
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+.kpi{background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.kpi-lab{font-size:10.8px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.kpi-val{font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.kpi-sub{font-size:11.2px; color:var(--muted); margin-top:3px; line-height:1.5}
+.up{color:var(--up)} .down{color:var(--down)} .neg{color:var(--down)}
+.judge{background:#0e2218; border:1px solid #2e5a41; border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px; color:var(--ink2)}
+.judge b{color:#5ee9a8}
+.judge ul{margin:6px 0 0; padding-left:18px}
+.judge li{margin-bottom:5px; font-size:13px}
+/* 🔎 해석 박스 — 컨콜 원문(사실)과 구분되는 '우리 판단' */
+.interp{background:#241d10; border:1px solid #4a3a1a; border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0; padding:11px 14px; margin:10px 0 4px; font-size:12.8px; color:#fde68a}
+.interp b{color:#fde68a}
+.interp .tag{display:inline-block; font-weight:800; color:var(--warn); margin-right:6px}
+/* 컨콜 코멘트/Q&A — 전문 수록이 규격이다. 본문은 요약, 전문은 부록 details 로 */
+.qa{border-left:3px solid var(--line2); padding:4px 0 4px 14px; margin:14px 0; font-size:13px}
+.qa .q{font-weight:800; color:var(--primary); margin-bottom:4px}
+.qa .a{color:var(--ink2)}
+.comment{margin:14px 0; font-size:13px}
+.comment .h{font-weight:800; color:var(--ink)}
+.tbl-wrap{overflow-x:auto; margin:10px 0}
+.tbl-wrap::-webkit-scrollbar{height:7px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.8px; line-height:1.6;
+  border:1px solid var(--line); border-radius:9px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:right;
+  white-space:nowrap; color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th); font-weight:800; color:var(--ink2); position:sticky; top:0;
+  font-size:11.3px; letter-spacing:.01em; border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{text-align:left; font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+tr.total td{font-weight:800; border-top:2px solid var(--line2); background:var(--tint)}
+tr.hl td{background:#0e2218 !important; font-weight:700; border-bottom-color:#2e5a41}
+td.rel,th.rel{text-align:left; white-space:normal; min-width:200px}
+.badge{display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800}
+.b-blue{background:var(--tint); color:var(--primary); border:1px solid #2c3d5c}
+.b-green{background:#0e2218; color:#5ee9a8; border:1px solid #2e5a41}
+.b-amber{background:#241d10; color:var(--warn); border:1px solid #4a3a1a}
+.b-red{background:#241315; color:var(--down); border:1px solid #5c2e32}
+.b-gray{background:#1e242e; color:var(--muted); border:1px solid var(--line)}
+ul.blt{margin:8px 0; padding-left:18px} ul.blt li{margin-bottom:7px; color:var(--ink2)}
+ul.blt li b{color:var(--ink)}
+.chart{width:100%; margin:10px 0}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; font-size:12px}
+.legend label{display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; color:var(--muted)}
+.legend input{cursor:pointer; margin:0; accent-color:var(--primary)}
+.swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+.cap{font-size:12px; color:var(--muted); margin-top:6px}
+.note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+.note b{color:var(--ink2)}
+/* 플레이스홀더(교체 대상) 표시 — 완성 시 .ph 스타일 제거하면 평범한 텍스트 */
+details.src{margin-top:8px; border-top:1px dashed var(--line2); padding-top:10px}
+details.src summary{cursor:pointer; font-weight:800; color:var(--primary); font-size:12.5px; list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:before{content:"▸ "; font-size:9px}
+details.src[open] summary:before{content:"▾ "}
+#tooltip{position:fixed; pointer-events:none; z-index:999; opacity:0; transition:opacity .1s;
+  background:rgba(22,27,35,.94); backdrop-filter:blur(4px); color:var(--ink);
+  border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-size:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55); max-width:280px; line-height:1.5;}
+/* 형광펜은 밝은 파스텔을 유지하고 글자만 어둡게 — 다크 배경에서도 '칠한 것'으로 읽힌다 */
+mark{padding:1px 2px; border-radius:2px; cursor:pointer; color:#0f1319}
+mark.hl-y{background:#fde68a} mark.hl-g{background:#a7f3d0}
+mark.hl-p{background:#f9a8d4} mark.hl-b{background:#bfdbfe}
+mark.flag{border-bottom:2px dashed var(--warn)}
+#anno-tool{position:fixed; z-index:998; display:none; gap:5px; padding:6px;
+  background:var(--card); border:1px solid var(--line2); border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.6);}
+#anno-tool button{width:24px; height:24px; border-radius:6px; border:1px solid var(--line2);
+  cursor:pointer; font-size:11px; padding:0; background:var(--inner); color:var(--ink2);}
+#anno-panel{position:fixed; right:0; bottom:0; z-index:997; width:340px; max-height:70vh;
+  background:var(--card); border:1px solid var(--line2); border-radius:12px 0 0 0;
+  box-shadow:-6px -6px 24px rgba(0,0,0,.55); display:flex; flex-direction:column;
+  transform:translateY(calc(100% - 42px)); transition:transform .2s ease;}
+#anno-panel.open{transform:translateY(0)}
+#anno-head{padding:10px 14px; font-weight:800; font-size:13px; cursor:pointer; color:var(--ink);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px;}
+#anno-body{overflow-y:auto; padding:10px 12px; flex:1}
+.anno-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px;
+  font-size:12px; background:var(--inner); color:var(--ink2)}
+.anno-item .q{color:var(--muted); font-style:italic; margin-bottom:4px; cursor:pointer}
+.anno-item textarea{width:100%; border:1px solid var(--line2); border-radius:6px; font-size:12px;
+  padding:5px; resize:vertical; font-family:inherit; background:var(--card); color:var(--ink)}
+.anno-btns{display:flex; gap:6px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap}
+.anno-btns button{font-size:11.5px; padding:5px 9px; border-radius:7px; border:1px solid var(--line2);
+  background:var(--inner); color:var(--ink2); cursor:pointer}
+.anno-btns button:hover{background:var(--tint); color:var(--primary)}
+@media(max-width:820px){#anno-panel{width:100%} .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{
+  body{background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #nav,#anno-tool,#anno-panel,#topbar,.legend{display:none!important}
+  .card,section{break-inside:avoid; box-shadow:none} .wrap{max-width:100%}}
+/* ══ 읽기 손질 (도구/polish.py) ══ */
+/* 목록·판단이 본문 15px 를 물려받아 소제목(h3 14px)보다 커지는 역전이 있었다. */
+.blt, .blt li{font-size:13.5px}
+.judge{font-size:13.5px}
+/* 「출처 & 제약」은 기본으로 접어 둔다. */
+details.srcbox>summary{font-size:17px; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); margin:0; padding:0; list-style:none; cursor:pointer}
+details.srcbox>summary::-webkit-details-marker{display:none}
+details.srcbox>summary::after{content:'  ▾ 펼치기'; font-size:12px; font-weight:600; color:var(--muted)}
+details.srcbox[open]>summary::after{content:'  ▴ 접기'}
+details.srcbox>summary:hover{color:var(--primary)}
+details.srcbox[open]>summary{margin-bottom:10px}
+/* ══ 국내에 걸리는 대목 ══ */
+/* ④ 컨퍼런스콜 끝에 두는 «국내 연결» 블록. ⑤ 의 결론을 콜 내용 «바로 옆»에서 보여 준다. */
+.krbox{background:#101c2b; border:1px solid #24405e; border-left:4px solid var(--primary);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin:18px 0 4px; color:var(--ink2); font-size:13.5px}
+.krbox>b{display:block; color:var(--ink); font-size:13.8px; margin-bottom:8px; letter-spacing:-.02em}
+.krbox ul{margin:0; padding-left:17px}
+.krbox li{margin:6px 0; line-height:1.82}
+.krbox .to{color:var(--muted); font-size:12.2px; white-space:nowrap}
+
+/* ══ THEME-V1 시작 — 도구/theme.py 가 넣음. 직접 고치지 말 것 ══ */
+/* 다크가 기본. 아래는 라이트로 뒤집을 때만 쓰는 덮어쓰기다.
+   ⛔ :root 의 --bg:#0f1319 는 그대로 둔다 — 린터의 「다크 스켈레톤 복제본인가」 검사가 그것을 본다. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0d4099; --violet:#5b21b6; --accent:#046c4e; --warn:#8a5a00; --danger:#b3261e;
+  --ink:#10151c; --ink2:#333d4b; --muted:#4a5563;
+  --line:#dde2ea; --line2:#c3ccd9;
+  /* --primary 는 #nav a.active 처럼 «흰 글자를 얹는 알약»에도 쓰인다.
+     그래서 밝은 바탕 대비(8.9)뿐 아니라 흰 글자 대비(9.5)도 하한을 넘겨야 한다. */
+  --bg:#f6f7f9; --card:#ffffff; --inner:#eef1f5; --tint:#eaf1fd;
+  --up:#046c4e; --down:#b3261e;
+  --th:#eef1f5; --zebra:#f8fafc; --hover:#eef3fa;
+}
+[data-theme="light"] html,[data-theme="light"] body{background:var(--bg); color:var(--ink)}
+[data-theme="light"] #topbar{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav{background:rgba(246,247,249,.92)}
+[data-theme="light"] #nav a.active{color:#ffffff}
+[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,21,28,.06), 0 10px 28px -22px rgba(16,21,28,.18)}
+[data-theme="light"] .hero{background:linear-gradient(180deg,var(--card) 0%,#eef7f2 100%);
+  box-shadow:0 1px 2px rgba(16,21,28,.06), 0 8px 24px -18px rgba(16,21,28,.18)}
+/* 초록 계열 — 판정 배지·핵심 판단 */
+/* ⚠ 묶음 선택자는 «한 줄»로 쓴다. lint_overseas.py 의 _css_rules 가
+   선택자의 «마지막 줄»만 진짜로 보기 때문에, 줄바꿈으로 묶으면 앞쪽 선택자가
+   검사에서 통째로 사라진다(화면은 멀쩡한데 검사만 못 보는 «조용한 구멍»). */
+[data-theme="light"] #topbar .tb-badge,[data-theme="light"] .verdict,[data-theme="light"] .judge,[data-theme="light"] .b-green{background:#e7f6ee; color:#05603a; border-color:#a7d8c0}
+[data-theme="light"] .judge b{color:#05603a}
+[data-theme="light"] tr.hl td{background:#e7f6ee !important; border-bottom-color:#a7d8c0}
+/* 노랑 계열 — 🔎 해석 */
+[data-theme="light"] .interp,[data-theme="light"] .b-amber{background:#fdf6e7; color:#4a3b1a; border-color:#e2c88f}
+/* ⚠ 아래 선택자는 클래스 이름과 여는 괄호 사이에 «공백»이 있어야 한다.
+   도구/_build.py 가 신규 리포트에서 플레이스홀더 규칙을 정규식으로 지우는데,
+   공백이 없으면 이 줄까지 함께 지워지고 다음 줄과 이어붙어
+   `[data-theme="light"] [data-theme="light"] .interp b` 라는 깨진 선택자가 된다(실측).
+   ⛔ 이 주석에도 그 패턴을 «그대로» 적지 말 것 — 주석 자체가 정규식에 걸린다. */
+[data-theme="light"] .ph {background:#fdf6e7; border-color:#e2c88f}
+[data-theme="light"] .interp b{color:#7a5200}
+/* 빨강 계열 — 리스크 */
+[data-theme="light"] .risk-box,[data-theme="light"] .b-red{background:#fdecec; border-color:#f0b4b4}
+[data-theme="light"] .risk-box b{color:#b3261e}
+/* 나머지 배지 */
+[data-theme="light"] .b-blue{border-color:#bcd3f7}
+[data-theme="light"] .b-gray{background:#eef1f5}
+[data-theme="light"] #tooltip{background:rgba(255,255,255,.96); border:1px solid var(--line2);
+  box-shadow:0 6px 24px -8px rgba(16,21,28,.25)}
+/* 하우스 리포트 고유 규칙 — `.key`(밑줄 강조)는 하우스에만 있어 다른 리포트엔 무해하다 */
+[data-theme="light"] .key{color:#7a5200; border-bottom-color:#d9b866}
+[data-theme="light"] .card .interp .key,[data-theme="light"] .hero .key{color:#6b4700; border-bottom-color:#cbae72}
+[data-theme="light"] .risk-box .key{color:#9f1e18; border-bottom-color:#e0a3a3}
+[data-theme="light"] .badge.b-amber{color:#7a5200}
+/* 「국내에 걸리는 대목」 — 도구/polish.py 가 넣는 블록 */
+[data-theme="light"] .krbox{background:#eef4fd; border-color:#c2d6f5}
+/* 형광펜은 두 테마 공통 — 밝은 바탕에 어두운 글자라 그대로 둔다 */
+
+/* 전환 단추 */
+#theme-btn{margin-left:8px; cursor:pointer; border:1px solid var(--line2); background:var(--inner);
+  color:var(--ink2); border-radius:8px; padding:4px 10px; font:inherit; font-size:12.5px;
+  font-weight:700; line-height:1.4; white-space:nowrap; transition:.15s ease}
+#theme-btn:hover{border-color:var(--primary); color:var(--primary)}
+@media print{#theme-btn{display:none}}
+
+/* 구워진 차트 SVG — 표시 속성을 CSS 로 덮는다 */
+[data-theme="light"] svg [fill="#e6eaf2"]{fill:#111827}
+[data-theme="light"] svg [stroke="#e6eaf2"]{stroke:#111827}
+[data-theme="light"] svg [fill="#b9c2d0"]{fill:#4a5563}
+[data-theme="light"] svg [stroke="#b9c2d0"]{stroke:#4a5563}
+[data-theme="light"] svg [fill="#5a6472"]{fill:#8a94a3}
+[data-theme="light"] svg [stroke="#5a6472"]{stroke:#8a94a3}
+[data-theme="light"] svg [fill="#252d3a"]{fill:#dde2ea}
+[data-theme="light"] svg [stroke="#252d3a"]{stroke:#dde2ea}
+[data-theme="light"] svg [fill="#161b23"]{fill:#ffffff}
+[data-theme="light"] svg [stroke="#161b23"]{stroke:#ffffff}
+[data-theme="light"] svg [fill="#0f1319"]{fill:#f6f7f9}
+[data-theme="light"] svg [stroke="#0f1319"]{stroke:#f6f7f9}
+[data-theme="light"] svg [fill="#8ab4ff"]{fill:#1a5fd0}
+[data-theme="light"] svg [stroke="#8ab4ff"]{stroke:#1a5fd0}
+[data-theme="light"] svg [fill="#34d399"]{fill:#047857}
+[data-theme="light"] svg [stroke="#34d399"]{stroke:#047857}
+[data-theme="light"] svg [fill="#fbbf24"]{fill:#a16207}
+[data-theme="light"] svg [stroke="#fbbf24"]{stroke:#a16207}
+[data-theme="light"] svg [fill="#c4a5fd"]{fill:#6d28d9}
+[data-theme="light"] svg [stroke="#c4a5fd"]{stroke:#6d28d9}
+[data-theme="light"] svg [fill="#22d3ee"]{fill:#0e7490}
+[data-theme="light"] svg [stroke="#22d3ee"]{stroke:#0e7490}
+[data-theme="light"] svg [fill="#f472b6"]{fill:#be185d}
+[data-theme="light"] svg [stroke="#f472b6"]{stroke:#be185d}
+[data-theme="light"] svg [fill="#ff6b6b"]{fill:#be123c}
+[data-theme="light"] svg [stroke="#ff6b6b"]{stroke:#be123c}
+/* 범례 색 견본 — 인라인 style 을 덮는다 */
+[data-theme="light"] .swatch[style*="background: rgb(230, 234, 242)"]{background:#111827 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(230, 234, 242)"]{border-top-color:#111827 !important}
+[data-theme="light"] .swatch[style*="background: rgb(185, 194, 208)"]{background:#4a5563 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(185, 194, 208)"]{border-top-color:#4a5563 !important}
+[data-theme="light"] .swatch[style*="background: rgb(90, 100, 114)"]{background:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(90, 100, 114)"]{border-top-color:#8a94a3 !important}
+[data-theme="light"] .swatch[style*="background: rgb(37, 45, 58)"]{background:#dde2ea !important}
+[data-theme="light"] .swatch[style*="dashed rgb(37, 45, 58)"]{border-top-color:#dde2ea !important}
+[data-theme="light"] .swatch[style*="background: rgb(22, 27, 35)"]{background:#ffffff !important}
+[data-theme="light"] .swatch[style*="dashed rgb(22, 27, 35)"]{border-top-color:#ffffff !important}
+[data-theme="light"] .swatch[style*="background: rgb(15, 19, 25)"]{background:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(15, 19, 25)"]{border-top-color:#f6f7f9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(138, 180, 255)"]{background:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(138, 180, 255)"]{border-top-color:#1a5fd0 !important}
+[data-theme="light"] .swatch[style*="background: rgb(52, 211, 153)"]{background:#047857 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(52, 211, 153)"]{border-top-color:#047857 !important}
+[data-theme="light"] .swatch[style*="background: rgb(251, 191, 36)"]{background:#a16207 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(251, 191, 36)"]{border-top-color:#a16207 !important}
+[data-theme="light"] .swatch[style*="background: rgb(196, 165, 253)"]{background:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(196, 165, 253)"]{border-top-color:#6d28d9 !important}
+[data-theme="light"] .swatch[style*="background: rgb(34, 211, 238)"]{background:#0e7490 !important}
+[data-theme="light"] .swatch[style*="dashed rgb(34, 211, 238)"]{border-top-color:#0e7490 !important}
+[data-theme="light"] .swatch[style*="background: rgb(244, 114, 182)"]{background:#be185d !important}
+[data-theme="light"] .swatch[style*="dashed rgb(244, 114, 182)"]{border-top-color:#be185d !important}
+[data-theme="light"] .swatch[style*="background: rgb(255, 107, 107)"]{background:#be123c !important}
+[data-theme="light"] .swatch[style*="dashed rgb(255, 107, 107)"]{border-top-color:#be123c !important}
+/* ══ THEME-V1 끝 ══ */
+</style>
+<!-- ══ THEME-V1 스크립트 시작 ══ -->
+<script>
+/* 테마 — 기본 다크. 고른 값만 저장한다. 깜빡임을 막으려고 <style> 바로 뒤에서 먼저 적용한다. */
+(function(){
+  var KEY='report-theme', r=document.documentElement;
+  try{ if(localStorage.getItem(KEY)==='light') r.setAttribute('data-theme','light'); }catch(e){}
+  function label(){ return r.getAttribute('data-theme')==='light' ? '\u25D0 \uB2E4\uD06C' : '\u25D1 \uBC1D\uAC8C'; }
+  function mount(){
+    if(document.getElementById('theme-btn')) return;
+    var b=document.createElement('button');
+    b.id='theme-btn'; b.type='button'; b.textContent=label();
+    b.setAttribute('aria-label','\uD654\uBA74 \uBC1D\uAE30 \uC804\uD658');
+    b.onclick=function(){
+      var light=r.getAttribute('data-theme')==='light';
+      if(light){ r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme','light'); }
+      try{ localStorage.setItem(KEY, light?'dark':'light'); }catch(e){}
+      b.textContent=label();
+    };
+    var host=document.getElementById('topbar');
+    if(host){ var d=host.querySelector('.tb-date'); if(d) d.after(b); else host.appendChild(b); }
+    else { b.style.cssText='position:fixed;top:10px;right:12px;z-index:1000'; document.body.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<!-- ══ THEME-V1 스크립트 끝 ══ -->
+</head>
+<body>
+<!-- ══ 스티키 상단바 (교체) ══ -->
+<div id="topbar">
+  <span class="tb-name">네비우스 그룹</span>
+  <span class="tb-code">NBIS · 나스닥</span>
+  <span class="tb-price">분기 매출 $5.82억</span>
+  <span class="tb-chg">+454%</span>
+  <span class="tb-badge">경매가 +15%</span>
+  <span class="tb-date">발표일 <b>2026-08-12</b> · <b>12월 결산</b></span>
+</div>
+
+
+<div class="wrap">
+
+<nav id="nav">
+<details open>
+<summary>목차</summary>
+<ul>
+  <li><a href="#s-summary">① 실적 요약</a></li>
+  <li><a href="#s-annual">② 연간 재무</a></li>
+  <li><a href="#s-quarter">③ 분기 재무</a></li>
+  <li><a href="#s-call">④ 컨퍼런스콜</a></li>
+  <li><a href="#s-korea">⑤ 한국 밸류체인</a></li>
+  <li><a href="#s-guide">⑥ 가이던스</a></li>
+  <li><a href="#s-src">출처</a></li>
+  <li><a href="#s-appendix">부록·트랜스크립트</a></li>
+</ul>
+</details>
+</nav>
+
+<h1>네비우스 그룹 (NBIS) 2026 2분기 실적 리뷰</h1>
+<p class="sub" style="color:var(--muted); font-size:13px; margin:0 0 22px">
+인공지능 클라우드 — <b>매출 +454%</b>,
+첫 생산능력 경매가 블랙웰 최고가보다 15% 높게 낙찰됨 |
+실적 이벤트 리포트 | 컨퍼런스콜 <b>2026-08-12</b> · <b>12월 결산</b> |
+회계 <b>IFRS</b>(회사 강조 지표는 조정 기준) · 통화 <b>USD</b> |
+데이터: 회사 컨퍼런스콜 전문 · stockanalysis
+</p>
+
+<!-- ══════════ ① 실적 요약 ══════════ -->
+<section id="s-summary">
+<div class="hero">
+  <div class="hero-top">
+    <span class="verdict">결론 · 매우 강한 성장 · 자본 부담 큼</span>
+    <span class="badge b-green">매출 +454%</span>
+    <span class="badge b-green">경매가 +15%</span>
+    <span class="badge b-red">잉여현금 −$34억</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h2 style="font-size:17px; margin:0 0 10px">한눈에 보는 실적</h2>
+      <ul class="blt" style="font-size:13.5px">
+        <li><b>2분기 그룹 매출 $5.82억</b>
+            (<span class="up">전년 대비 +454%</span>, <span class="up">전분기 대비 +46%</span>).
+            <b>네비우스 인공지능 사업 $5.75억</b>(<span class="up">+514%</span>, <b>그룹의 98%</b>)</li>
+        <li><b>연 환산 실행 매출 6월 말 $30억</b>
+            (<span class="up">전년 대비 +598%</span>, <b>3월 말 $19억에서 +56%</b>)</li>
+        <li><b>그룹 조정 EBITDA $2.36억</b>(한 해 전 −$0.21억),
+            <b>마진 41%</b>(1분기 32%).
+            인공지능 사업만 보면 $2.86억, 마진 50%</li>
+        <li><b>거래가 세 갈래로 갈렸음</b> —
+            중기(1~3년) 메가와트당 $2,000만~2,500만,
+            단기(6개월까지) 메가와트당 $4,000만~5,000만,
+            <b>장기(투자 적격, 조달용)</b>.
+            <b>단기가 중기의 두 배</b> 임</li>
+        <li><b>이번 분기에만 10억 달러급 거래 4건</b> —
+            <b>리플렉션·코히어</b>, <b>미국 신생 연구소 1곳</b>, <b>미국 계량 거래 회사 1곳</b>.
+            <b>선급금이 설비투자의 50~60%</b> 를 덮음</li>
+        <li><b>계약 전력 목표를 5기가와트로 상향</b>.
+            <b>연말 연결 전력 800메가와트~1기가와트</b> 유지.
+            <b>2027년에 한 해 1기가와트 초과 건설</b> 계획</li>
+        <li>⚠ <b>분기 설비투자 $57억</b>, <b>잉여현금흐름 −$34억</b>.
+            <b>시장가 지분 발행으로 $28억</b>(주당 $224) 조달.
+            <b>현금 $80억</b></li>
+      </ul>
+    </div>
+    <div class="risk-box">
+      <b>⚠ 최대 관전 포인트</b>
+      <ul>
+        <li><b>인공지능 연산의 값이 경매로 공개됐음</b> —
+            「저희는 첫 생산능력 경매를 열었습니다. …
+            블랙웰 세대 칩에 대해 저희가 본 가장 높은 값에 낙찰되었습니다.
+            저희가 전에 받아 본 가장 높은 값보다 15% 위입니다」,
+            <b>「블랙웰 파이프라인보다 20% 높았습니다」</b>.
+            「그래픽 처리 장치 하나에 사려는 사람이 여럿인 시장에서
+            저희는 시장이 직접 말해 주게 합니다」</li>
+        <li>2027년 생산능력을 오늘 다 팔 수 있는데 일부러 안 판다고 밝혔음 —
+            「무엇보다 중요한 것은, 원한다면 저희가 오늘 이 조건으로
+            2027년 생산능력 전부를 팔 수 있다는 점입니다.
+            저희는 그렇게 하고 있지 않습니다.
+            생산능력의 얼마를 남겨 두고 더 짧은 기간과 당장의 고객 필요를 채우는 편이
+            더 큰 값어치를 낸다고 보기 때문입니다」.
+            「저희는 생산능력을 얼마나 미리 파는지를 전술적으로 줄였습니다. …
+            배치에 더 가까워서 파는 것이고, 그것이 … 얻을 수 있는 가격을 개선했습니다」</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lab">분기 매출</div><div class="kpi-val">$5.82억</div><div class="kpi-sub"><span class="up">+454%</span></div></div>
+    <div class="kpi"><div class="kpi-lab">연 환산 실행 매출</div><div class="kpi-val">$30억</div><div class="kpi-sub">+598%</div></div>
+    <div class="kpi"><div class="kpi-lab">단기 거래 단가</div><div class="kpi-val">MW당 $4~5천만</div><div class="kpi-sub">중기의 두 배</div></div>
+    <div class="kpi"><div class="kpi-lab">계약 잔고</div><div class="kpi-val">$400억 초과</div><div class="kpi-sub">담보 여력</div></div>
+    <div class="kpi"><div class="kpi-lab">계약 전력</div><div class="kpi-val">5GW</div><div class="kpi-sub">연말 목표</div></div>
+    <div class="kpi"><div class="kpi-lab">분기 설비투자</div><div class="kpi-val">$57억</div><div class="kpi-sub">연간 $200~250억</div></div>
+  </div>
+  <div class="judge">💡 <b>핵심 판단</b> — 이 회사는 하이퍼스케일러와 겨루지 않는다고 스스로 규정했음 —
+    「하이퍼스케일러가 그 많은 것을 짓지만 그들조차 전부를 지을 수는 없고,
+    누군가 그들을 도와 지어야 합니다」.</div>
+  <p class="note">「그것은 저희가 아닙니다.
+    누군가 시장의 나머지를 지어야 하고 그것이 저희입니다」,
+    「시장 전체는 한 해에 수십 기가와트씩 자라고 있습니다」.</p>
+  <div class="judge">💡 <b>핵심 판단</b> — 「연결 전력」과 「매출」 사이에 몇 달의 시차가 있음 —
+    「연결 전력이 데이터센터를 뜻하고, 데이터센터에서 매출까지는 몇 단계가 더 있다는 점입니다.
+    … 그것이 몇 달 걸리고」.</div>
+  <p class="note">「시운전하고, 망을 짓고, 클러스터를 짓고, 플랫폼을 배치하고,
+    그다음 고객을 태우고, 그다음 매출이 나기 시작합니다」.
+    연말 800메가와트~1기가와트는 「실제로 도는 것은 2027년 상반기 내내」 임.</p>
+  <p class="note">⚠ <b>회사 강조 지표는 조정 EBITDA</b> 이며
+    <b>②③ 의 IFRS 영업이익과 다름</b> —
+    2분기 조정 EBITDA $2.36억 대 IFRS 영업이익 −$0.013억.
+    ⚠ 2021년 이전 재무는 분할 전 얀덱스 실적이라 이어 보면 안 됨.
+    ⚠ 2분기 순이익 −$1.90억, 1분기 +$6.21억 은
+    <b>비영업 손익이 크게 흔들린 결과</b> 로 보이며 회사는 설명하지 않았음.
+    ⚠ <b>메가와트당 단가는 회사가 밝힌 수익률 개념</b> 이며 산정 방식을 밝히지 않았음.
+    ⚠ <b>바인랜드 공청회가 표결 없이 끝났음</b>.
+    ⚠ <b>컨센서스 수치는 확보하지 못했음</b>.</p>
+</div>
+</section>
+
+<!-- ══════════ ② 연간 재무 (최근 5개 연도) ══════════ -->
+<section id="s-annual">
+<div class="card">
+<h2>📊 ② 연간 재무 추이 (FY2023~FY2025 · 12개월 이동)</h2>
+<p class="sub">⚠ 2021년 이전은 분할 전 얀덱스 실적이라 이어 보면 안 됨.
+  FY2023 매출 $980만 → 12개월 이동 $13.6억 으로 <b>두 해 반 만에 138배</b> 가 됐음.</p>
+<div class="chart" id="ch-annual" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-1,000</text><line x1="64" x2="856" y1="205.33333333333334" y2="205.33333333333334" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="209.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="114.66666666666669" y2="114.66666666666669" stroke="#252d3a" stroke-width="1"></line><text x="56" y="118.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="163" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><rect x="96" y="204.4448" width="42" height="0.8885333333333563" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="117" y="199.4448" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">9.8</text><rect x="142" y="205.33333333333334" width="42" height="25.903466666666674" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="244.23680000000002" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-286</text><rect x="188" y="183.45546666666667" width="42" height="21.877866666666677" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="209" y="178.45546666666667" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">241</text><text x="361" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><rect x="294" y="197.03733333333332" width="42" height="8.29600000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="315" y="192.03733333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">92</text><rect x="340" y="205.33333333333334" width="42" height="36.2304" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="254.56373333333335" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-400</text><rect x="386" y="205.33333333333334" width="42" height="58.15360000000001" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="407" y="276.48693333333335" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-641</text><text x="559" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><rect x="492" y="157.29813333333334" width="42" height="48.0352" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="513" y="152.29813333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">530</text><rect x="538" y="205.33333333333334" width="42" height="55.46079999999998" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="273.7941333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-612</text><rect x="584" y="197.85333333333332" width="42" height="7.480000000000018" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="605" y="192.85333333333332" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">83</text><text x="757" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><rect x="690" y="82.47999999999999" width="42" height="122.85333333333335" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="711" y="77.47999999999999" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">1,355</text><rect x="736" y="205.33333333333334" width="42" height="45.99519999999998" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="264.3285333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-507</text><rect x="782" y="201.48906666666664" width="42" height="3.844266666666698" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="803" y="196.48906666666664" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">42</text><text x="864" y="300" font-size="11" fill="#fbbf24">-100%</text><text x="864" y="164" font-size="11" fill="#fbbf24">0%</text><text x="864" y="28" font-size="11" fill="#fbbf24">100%</text><polyline points="163,296 361,89.00800000000004 559,66.70400000000001 757,59.087999999999994" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="163" cy="296" r="3.5" fill="#fbbf24"></circle><circle cx="361" cy="89.00800000000004" r="3.5" fill="#fbbf24"></circle><circle cx="559" cy="66.70400000000001" r="3.5" fill="#fbbf24"></circle><circle cx="757" cy="59.087999999999994" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-annual" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).
+  마지막 칸은 12개월 이동(2026년 6월말 기준).</p>
+
+<h3>마진율 추이</h3>
+<div class="chart" id="ch-annual-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-3,000</text><line x1="66" x2="850" y1="198" y2="198" stroke="#252d3a"></line><text x="58" y="202" text-anchor="end" font-size="11" fill="#b9c2d0">-2,000</text><line x1="66" x2="850" y1="140" y2="140" stroke="#252d3a"></line><text x="58" y="144" text-anchor="end" font-size="11" fill="#b9c2d0">-1,000</text><line x1="66" x2="850" y1="82" y2="82" stroke="#252d3a"></line><text x="58" y="86" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2023</text><text x="327.3333333333333" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2024</text><text x="588.6666666666666" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">FY2025</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">12개월 이동</text><polyline points="66,87.80000000000001 327.3333333333333,78.9724 588.6666666666666,78.0212 850,77.69640000000001" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="87.80000000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="327.3333333333333" cy="78.9724" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="588.6666666666666" cy="78.0212" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="77.69640000000001" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,251.07 327.3333333333333,107.32859999999997 588.6666666666666,88.69899999999998 850,84.16919999999999" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="251.07" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="327.3333333333333" cy="107.32859999999997" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="588.6666666666666" cy="88.69899999999998" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="84.16919999999999" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-annual-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>12개월 이동</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>9.8</td><td class="up">91.5</td><td class="up">529.8</td><td class="hl up"><b>1,355</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td class="dn">−9.8</td><td class="up">47.8</td><td class="up">363.6</td><td class="hl up"><b>1,006</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td class="dn">−285.7</td><td class="dn">−399.6</td><td class="dn">−611.7</td><td class="hl"><b>−507.3</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>241.3 ⚠</td><td class="dn">−641.4</td><td>82.5 ⚠</td><td class="hl"><b>42.4</b> ⚠</td></tr>
+<tr><td>매출총이익률 (%)</td><td class="dn">−100.0</td><td>52.2</td><td class="up">68.6</td><td class="hl up"><b>74.2</b></td></tr>
+<tr><td>영업이익률 (%)</td><td class="dn">−2,915</td><td class="dn">−436.7</td><td class="dn">−115.5</td><td class="hl"><b>−37.4</b></td></tr>
+<tr><td>EPS ($)</td><td>0.65 ⚠</td><td class="dn">−2.28</td><td>0.33 ⚠</td><td class="hl"><b>0.16</b> ⚠</td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td>746.9 ⚠</td><td class="dn">−561.9</td><td class="dn">−3,681</td><td class="hl dn"><b>−5,884</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출총이익률이 −100% → 74.2%로 뒤집혔음.
+  영업이익률도 −2,915% → −37.4%로 빠르게 좁혀지고 있음.
+  ⚠ <b>그런데 잉여현금흐름은 12개월 −$58.8억</b> —
+  이익 구조가 세워지는 속도보다 생산능력 투자가 훨씬 빠른 국면 임.</div>
+<p class="note">⚠ 순이익과 주당순이익은 비영업 손익이 크게 섞여 있어 해석에 쓰기 어려움 —
+  FY2023 과 FY2025 는 자산 매각·평가 손익이 들어간 것으로 보임.
+  실제 사업의 흐름은 <b>매출·매출총이익률·조정 EBITDA</b> 로 봐야 함.
+  <b>출처</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산했음.</p>
+</div>
+</section>
+
+<!-- ══════════ ③ 분기 재무 (최근 5년 ≈ 20분기) ══════════ -->
+<section id="s-quarter">
+<div class="card">
+<h2>📅 ③ 분기 재무 추이 및 사업·기술</h2>
+<p class="sub">집계 기준 분기 시계열. <b>다섯 분기 만에 매출이 5.5배</b> 가 됐고
+  <b>영업이익이 −$1.11억에서 사실상 손익분기</b> 로 올라왔음.</p>
+<div class="chart" id="ch-quarter" data-prerendered="1"><svg viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="296" y2="296" stroke="#252d3a" stroke-width="1"></line><text x="56" y="300" text-anchor="end" font-size="11" fill="#b9c2d0">-300</text><line x1="64" x2="856" y1="228" y2="228" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="232" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="160" y2="160" stroke="#252d3a" stroke-width="1"></line><text x="56" y="164" text-anchor="end" font-size="11" fill="#b9c2d0">300</text><line x1="64" x2="856" y1="92" y2="92" stroke="#252d3a" stroke-width="1"></line><text x="56" y="96" text-anchor="end" font-size="11" fill="#b9c2d0">600</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">900</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="143.2" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><rect x="88.17599999999999" y="204.17733333333334" width="34.016" height="23.822666666666663" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="105.18399999999998" y="199.17733333333334" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">105</text><rect x="126.19199999999998" y="228" width="34.016" height="25.20533333333333" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="143.2" y="266.20533333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-111</text><rect x="164.20799999999997" y="95.536" width="34.016" height="132.464" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="181.21599999999998" y="90.536" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">584</text><text x="301.6" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><rect x="246.57600000000002" y="194.884" width="34.016" height="33.116000000000014" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="263.584" y="189.884" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">146</text><rect x="284.59200000000004" y="228" width="34.016" height="29.512" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="301.6" y="270.512" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-130</text><rect x="322.608" y="228" width="34.016" height="27.109333333333325" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="339.616" y="268.1093333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-120</text><text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="404.976" y="176.38799999999998" width="34.016" height="51.61200000000002" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="421.984" y="171.38799999999998" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">228</text><rect x="442.992" y="228" width="34.016" height="56.666666666666686" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="297.6666666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-250</text><rect x="481.008" y="228" width="34.016" height="60.928" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="498.01599999999996" y="301.928" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-269</text><text x="618.4000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="563.3760000000001" y="137.56" width="34.016" height="90.44" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="580.3840000000001" y="132.56" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">399</text><rect x="601.392" y="228" width="34.016" height="29.01333333333332" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="618.4000000000001" y="270.0133333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-128</text><rect x="639.4080000000001" y="87.19466666666665" width="34.016" height="140.80533333333335" fill="#22d3ee" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="656.4160000000002" y="82.19466666666665" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">621</text><text x="776.8000000000001" y="314" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="721.7760000000001" y="96.012" width="34.016" height="131.988" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="738.7840000000001" y="91.012" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">582</text><rect x="759.792" y="228" width="34.016" height="0.2946666666666715" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="776.8000000000001" y="241.29466666666667" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-1.3</text><rect x="797.8080000000001" y="228" width="34.016" height="43.15733333333333" fill="#ff6b6b" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="814.8160000000001" y="284.1573333333333" text-anchor="middle" font-size="9.5" fill="#ff6b6b" font-weight="600">-190</text><text x="864" y="300" font-size="11" fill="#fbbf24">0%</text><text x="864" y="232" font-size="11" fill="#fbbf24">20%</text><text x="864" y="164" font-size="11" fill="#fbbf24">40%</text><text x="864" y="96" font-size="11" fill="#fbbf24">60%</text><text x="864" y="28" font-size="11" fill="#fbbf24">80%</text><polyline points="143.2,53.23999999999998 301.6,55.96000000000001 460,58.34 618.4000000000001,44.39999999999998 776.8000000000001,33.860000000000014" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"></polyline><circle cx="143.2" cy="53.23999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="301.6" cy="55.96000000000001" r="3.5" fill="#fbbf24"></circle><circle cx="460" cy="58.34" r="3.5" fill="#fbbf24"></circle><circle cx="618.4000000000001" cy="44.39999999999998" r="3.5" fill="#fbbf24"></circle><circle cx="776.8000000000001" cy="33.860000000000014" r="3.5" fill="#fbbf24"></circle></svg></div><div class="legend" id="lg-quarter" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익</label><label><input type="checkbox" data-i="2"><span class="swatch" style="background: rgb(34, 211, 238);"></span>순이익</label><label><input type="checkbox" data-i="3"><span class="swatch" style="background: transparent; border-top: 2px dashed rgb(251, 191, 36); height: 0px; border-radius: 0px;"></span>매출총이익률</label></div>
+<p class="cap">막대 = 분기 매출·영업이익·순이익($백만) / 우축 점선 = 매출총이익률(%).</p>
+
+<h3>분기 마진율</h3>
+<div class="chart" id="ch-quarter-mgn" data-prerendered="1"><svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"><line x1="66" x2="850" y1="256" y2="256" stroke="#252d3a"></line><text x="58" y="260" text-anchor="end" font-size="11" fill="#b9c2d0">-200</text><line x1="66" x2="850" y1="178.66666666666669" y2="178.66666666666669" stroke="#252d3a"></line><text x="58" y="182.66666666666669" text-anchor="end" font-size="11" fill="#b9c2d0">-100</text><line x1="66" x2="850" y1="101.33333333333334" y2="101.33333333333334" stroke="#252d3a"></line><text x="58" y="105.33333333333334" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="66" x2="850" y1="24" y2="24" stroke="#252d3a"></line><text x="58" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">100</text><text x="10" y="16" font-size="11" fill="#b9c2d0">%</text><text x="66" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.2Q</text><text x="262" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.3Q</text><text x="458" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><text x="654" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><text x="850" y="274" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><polyline points="66,46.117333333333335 262,46.73599999999999 458,47.27733333333333 654,44.106666666666655 850,41.70933333333332" fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="46.117333333333335" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="46.73599999999999" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="47.27733333333333" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="44.106666666666655" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="41.70933333333332" r="3.8" fill="#8ab4ff" stroke="#161b23" stroke-width="1.2"></circle><polyline points="66,183.152 262,170.2373333333333 458,186.24533333333332 654,126.15733333333333 850,101.488" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline><circle cx="66" cy="183.152" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="262" cy="170.2373333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="458" cy="186.24533333333332" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="654" cy="126.15733333333333" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle><circle cx="850" cy="101.488" r="3.8" fill="#34d399" stroke="#161b23" stroke-width="1.2"></circle></svg></div><div class="legend" id="lg-quarter-mgn" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>매출총이익률</label><label><input type="checkbox" data-i="1"><span class="swatch" style="background: rgb(52, 211, 153);"></span>영업이익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>지표</th><th>25.2분기</th><th>25.3분기</th><th>25.4분기</th><th>26.1분기</th><th>26.2분기</th></tr></thead>
+<tbody>
+<tr><td>매출 ($백만)</td><td>105.1</td><td class="up">146.1</td><td class="up">227.7</td><td class="up">399.0</td><td class="hl up"><b>582.3</b></td></tr>
+<tr><td>매출총이익 ($백만)</td><td>75.0</td><td class="up">103.2</td><td class="up">159.2</td><td class="up">295.2</td><td class="hl up"><b>448.7</b></td></tr>
+<tr><td>영업이익 ($백만)</td><td class="dn">−111.2</td><td class="dn">−130.2</td><td class="dn">−250.0</td><td class="up">−128.0</td><td class="hl up"><b>−1.3</b></td></tr>
+<tr><td>순이익 ($백만)</td><td>584.4 ⚠</td><td class="dn">−119.6</td><td class="dn">−268.8</td><td>621.2 ⚠</td><td class="hl dn"><b>−190.4</b> ⚠</td></tr>
+<tr><td>매출총이익률 (%)</td><td>71.4</td><td>70.6</td><td class="dn">69.9</td><td class="up">74.0</td><td class="hl up"><b>77.1</b></td></tr>
+<tr><td>영업이익률 (%)</td><td class="dn">−105.8</td><td class="dn">−89.1</td><td class="dn">−109.8</td><td class="up">−32.1</td><td class="hl up"><b>−0.2</b></td></tr>
+<tr><td>EPS ($)</td><td>2.38 ⚠</td><td class="dn">−0.50</td><td class="dn">−1.11</td><td>2.11 ⚠</td><td class="hl dn"><b>−0.68</b> ⚠</td></tr>
+<tr><td>잉여현금흐름 ($백만)</td><td class="dn">−682.2</td><td class="dn">−1,036</td><td class="dn">−1,222</td><td>−214.9</td><td class="hl dn"><b>−3,411</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="interp"><span class="tag">🔎 해석</span> 매출총이익률이 69.9% → 77.1%로 두 분기 만에 720bp 올랐음.
+  회사가 밝힌 이유는 가동률 상승과 자산 경량 모델·토큰 팩토리 같은 높은 마진 매출 임.
+  ⚠ 잉여현금흐름 −$34.1억은 설비투자 $57억이 만든 것 이며
+  <b>영업활동 현금흐름 자체는 +$23억</b> 임.</div>
+<p class="note"><b>고객 선급금이 사상 최고</b> 이며 <b>2분기 거래의 70%쯤에 선급금이 담겼음</b>.
+  <b>올해 선급금이 $90억 초과</b> 로 들어옴.
+  <b>현금·현금성 자산 $80억</b>.
+  <b>7월 첫 자산 담보부 차입 $7.75억</b>(<b>SOFR + 250bp</b>, 「한 자릿수 중반 퍼센트」),
+  담보는 <b>배치된 기반과 투자 적격 고객의 계약 현금흐름</b>.
+  ⚠ <b>2분기 시장가 지분 발행 1,270만 주</b>(가중평균 <b>$224</b>) <b>= $28억</b>,
+  <b>1,230만 주가 남아 있음</b>.</p>
+
+<h3>거래 세 갈래 · 회사가 직접 나눈 구조</h3>
+<div class="chart" id="ch-seg" data-prerendered="1"><svg viewBox="0 0 920 290" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="246" y2="246" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="250" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="172" y2="172" stroke="#252d3a" stroke-width="1"></line><text x="56" y="176" text-anchor="end" font-size="11" fill="#b9c2d0">20</text><line x1="64" x2="856" y1="98" y2="98" stroke="#252d3a" stroke-width="1"></line><text x="56" y="102" text-anchor="end" font-size="11" fill="#b9c2d0">40</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">60</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$백만/MW</text><text x="196" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">중기 계약 (1~3년)</text><rect x="175" y="162.75" width="42" height="83.25" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="196" y="157.75" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">23</text><text x="460" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">단기 계약 (6개월) 하단</text><rect x="439" y="98" width="42" height="148" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="460" y="93" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">40</text><text x="724" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">단기 계약 (6개월) 상단</text><rect x="703" y="61" width="42" height="185" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="724" y="56" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">50</text></svg></div><div class="legend" id="lg-seg" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>메가와트당 수익률</label></div>
+<div class="tbl-wrap">
+<table class="wide">
+<thead><tr><th>형태</th><th>기간</th><th>단가 (MW당)</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td><b>① 중기<br>(핵심 사업)</b></td>
+  <td><b>1~3년</b></td><td class="up"><b>$2,000만~2,500만</b></td>
+  <td class="rel"><b>이번 분기에만 4건, 각각 평균 $10억 초과</b> —
+    리플렉션 · 코히어 · 미국 신생 연구소 1곳 · 미국 계량 거래 회사 1곳.
+    <b>선급금이 설비투자의 50~60%</b> 를 덮고 <b>회수 기간 2년 미만</b>.
+    「네 건 모두 … 경쟁 수주… 모든 경우에 고객에게 이미 기존 공급사가 있었고,
+    어떤 경우에는 하이퍼스케일러였으며」</td></tr>
+<tr class="hl"><td><b>② 단기<br>(웃돈)</b></td>
+  <td><b>6개월까지</b></td><td class="up"><b>$4,000만~5,000만<br>(때로 그 위)</b></td>
+  <td class="rel"><b>중기의 두 배</b>.
+    「모델 발표를 앞둔 시간이 정해진 대규모 학습, 또는
+    강화학습 후행 학습 집중 작업」 용 <b>GB300 클러스터</b>.
+    「모델 세계에서는 몇 주가 중요하다는 말을 거듭 듣고 …
+    이 고객은 정해진 기간 동안의 속도와 확실함에 값을 낼 뜻이 있습니다」.
+    <b>최근 1건 체결</b></td></tr>
+<tr class="hl"><td><b>③ 장기<br>(조달용)</b></td>
+  <td><b>다년</b></td><td><b>확인 불가</b></td>
+  <td class="rel"><b>투자 적격 고객</b> 과의 계약.
+    「저희가 구축을 더 빠르고 더 효율적으로 조달하도록 도와줍니다」 —
+    <b>7월 자산 담보부 차입이 이 거래 하나를 바탕</b> 으로 함.
+    <b>비슷한 조건의 약정이 $400억 초과</b></td></tr>
+<tr><td>경매<br>(가격 발견)</td>
+  <td><b>중기 계약</b></td><td class="up"><b>블랙웰 최고가 +15%</b></td>
+  <td class="rel"><b>「블랙웰 파이프라인보다 20% 높았습니다」</b>.
+    「낙찰자가 그 경험에 대단히 만족… 다음 회차에도 참여할 계획」.
+    ⚠ 「전체 생산능력의 작은 몫을 써서 가격을 발견하고 값어치를 확인하는 활동」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>생산능력 · 전력 · 조달</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>계약 전력</td>
+  <td class="rel"><b>연말 목표를 5기가와트로 상향</b>(전망을 훨씬 이르게 넘어섬).
+    「거의 모두가 앞으로 세 해, 어쩌면 두 해에서 세 해 반 사이에 가동」.
+    <b>계통 전력 + 계량기 뒤쪽 전력 배합</b>, <b>수백 메가와트의 계량기 뒤쪽 발전 확보</b>.
+    「부지를 넉넉히 잡고 생산능력을 넉넉히 잡는 것이 오늘 저희의 가장 높은 우선순위」</td></tr>
+<tr class="hl"><td>⚠ 연결 전력 → 매출</td>
+  <td class="rel">⚠ 「연결 전력이 데이터센터를 뜻하고, 데이터센터에서 매출까지는
+    몇 단계가 더 있다는 점입니다. 시운전하고, 망을 짓고, 클러스터를 짓고,
+    플랫폼을 배치하고, 그다음 고객을 태우고, 그다음 매출이 나기 시작합니다.
+    그것이 몇 달 걸리고」.
+    연말 800메가와트~1기가와트는 「실제로 도는 것은 2027년 상반기 내내」</td></tr>
+<tr class="hl"><td>자산 경량 모델</td>
+  <td class="rel">「이 모델은 우리 산업의 두 가지 제약, 곧 자본과 생산능력을 다룹니다.
+    협력사가 시설을 조달하고 짓고 운영합니다. 반면 네비우스는 온전한 플랫폼과 수요를
+    가져옵니다」, 「높은 마진의 매출을 주며 재무상태표의 자본은 최소로」 씀.
+    「수십 건의 문의… 상당한 생산능력과 충분한 자본이 있지만
+    어떻게 짓고 어떻게 팔지 모르는 잠재 협력사」</td></tr>
+<tr class="hl"><td>조달 구조</td>
+  <td class="rel"><b>① 영업활동 현금흐름</b>(이미 양) <b>② 고객 선급금</b>(설비투자의 50~60%,
+    올해 $90억 초과) <b>③ 자산 담보부</b>(약정 잔고 $400억 담보 가능)
+    <b>④ 회사 차입</b>(<b>「지금 거의 없다」</b>) <b>⑤ 지분·전환사채</b>.
+    「그래픽 처리 장치를 독립된 자산으로 조달하려는 반응과 관심이 늘어나는 것을
+    보았고 … 또 하나의 매력적인 자금 원천이 될 수 있습니다」</td></tr>
+<tr><td>⚠ 바인랜드 (뉴저지)</td>
+  <td class="rel">⚠ <b>공청회가 표결 없이 끝났음</b> —
+    전력원을 블룸으로 바꾸며 부지 배치 계획을 수정했기 때문.
+    「건물 자체의 건설은 올여름 초에 끝났고 설비 공사가 꽤 잘 진행」,
+    <b>「사업 일정에 뜻있는 영향은 없을 것」</b>.
+    ⚠ 「미국에서 데이터센터를 둘러싼 더 넓은 쟁점과 논쟁이 있습니다」</td></tr>
+<tr><td>베라 루빈</td>
+  <td class="rel">「저희 실험실에는 이미 꽤 오래전부터 베라 루빈이 있습니다.
+    이미 기대한 결과를 얻고」 있음.
+    「그레이스 블랙웰에서 베라 루빈으로 가는 단계가 … 이전 세대에서
+    그레이스 블랙웰로 가는 단계보다 다소 쉽다」.
+    <b>올해 늦게나 내년 초 배치 시작 → 내년 내내</b></td></tr>
+<tr><td>소프트웨어 층</td>
+  <td class="rel"><b>토큰 팩토리</b> — 열린 모델을 <b>나온 날부터 대응</b>
+    (최근 4주에 네모트론 3 울트라·GLM-5.2·키미 K3·딥시크 V4 플래시·미니맥스 M3).
+    <b>GLM-5.2 구현이 품질 점수 100%</b>.
+    <b>타빌리</b> — 개발자 <b>2월 100만 → 250만 초과</b>.
+    「행위형 조율과 도구 호출, 데이터 준비가 중앙처리장치를 많이 쓰기 때문…
+    Arm 과 중앙처리장치 배치도 늘리고」 있음</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ④ 컨퍼런스콜 ══════════ -->
+<section id="s-call">
+<div class="card">
+<h2>🗣️ ④ 실적 컨퍼런스콜</h2>
+<p class="sub">2026-08-12 · 4.1 발표 핵심 · 4.2 질의응답 전 문항.
+  <b>아르카디 볼로시 최고경영자</b>, <b>다도 알론소 최고재무책임자</b>,
+  <b>마크 보로디츠키 최고매출책임자</b>, <b>로만 체르닌 최고사업책임자</b>,
+  <b>안드레이 코롤렌코 최고기반책임자</b>, <b>톰 블랙웰</b>,
+  <b>길리 나프탈로비치 투자자관계 총괄</b>.
+  ⚠ 질문을 화면으로 제출받아 투자자관계 총괄이 읽어 주는 방식 이었음.</p>
+
+<h3>4.1 주요 코멘트</h3>
+<div class="comment">
+  <div class="h">「계약보다 앞서 짓고, 미리 팔지는 않는다」</div>
+  「저희는 계약보다 앞서 생산능력을 짓고, 여러 고객이 함께 쓰는 클라우드와
+  저희 소프트웨어 층으로 고객을 뒷받침합니다」.
+  「저희 모델은 생산능력을 미리 짓되 미리 팔지는 않도록 만들어졌습니다.
+  그래서 지금 남아 있는 생산능력이 있고,
+  그것을 더 짧은 기간의 훨씬 높은 마진 계약에 배정할 수 있습니다」.
+</div>
+<div class="comment">
+  <div class="h">첫 생산능력 경매</div>
+  「대단히 성공적이었고 블랙웰 세대 칩에 대해 저희가 본 가장 높은 값에 낙찰되었습니다.
+  저희가 전에 받아 본 가장 높은 값보다 15% 위입니다.
+  이것은 이 생산능력의 시장 값어치에 대한 강한 신호를 실시간으로 줍니다」.
+</div>
+<div class="comment">
+  <div class="h">자산 경량 협력 모델 (신설)</div>
+  「이 모델은 우리 산업의 두 가지 제약, 곧 자본과 생산능력을 다룹니다.
+  협력사가 시설을 조달하고 짓고 운영합니다. 반면 네비우스는 온전한 플랫폼과 수요를
+  가져옵니다. … 높은 마진의 매출을 주며 재무상태표의 자본은 최소로 씁니다」.
+</div>
+<div class="comment">
+  <div class="h">생산능력과 전력</div>
+  <b>연말 계약 전력 목표 5기가와트</b>,
+  「한 해에 1기가와트가 넘는 새 생산능력을 지을 수 있는
+  세계에서 몇 안 되는 회사… 2027년에 그렇게 할 계획」.
+</div>
+<div class="comment">
+  <div class="h">재무와 가이던스</div>
+  <b>그룹 매출 $5.82억(+454%)</b>, <b>연 환산 실행 매출 $30억(+598%)</b>,
+  그룹 조정 EBITDA $2.36억(마진 41%), <b>인공지능 사업 $2.86억(마진 50%)</b>.
+  <b>설비투자 $57억</b>, <b>영업활동 현금흐름 $23억</b>, <b>현금 $80억</b>.
+  <b>2026년 가이던스 전 지표 재확인</b> — <b>연 환산 실행 매출 $70억~90억</b>,
+  <b>그룹 매출 $30억~34억</b>, <b>조정 EBITDA 마진 40% 안팎</b>,
+  <b>설비투자 $200억~250억</b>.
+</div>
+
+<h3>4.2 질의응답 전 문항</h3>
+<p class="cap">애널리스트·투자자 15문항. 문항을 고르지 않고 전부 실음. 전문은 부록 참조.</p>
+
+<h3>라이언 랜츠 (모건스탠리)</h3>
+<div class="qa"><div class="q">Q1. <b>바인랜드 공청회가 표결 없이 끝난</b> 것이 부지 계획에 어떤 영향인지.</div>
+<div class="a">(블랙웰) 「당연히 미국에서 데이터센터를 둘러싼 더 넓은 쟁점과 논쟁이 있습니다. …
+  일찍 들어가고 … 열려 있고 투명하며, 지역사회와 대화하고」 하는 접근을 씀.
+  「그 수정은 사업의 전력원을 블룸으로 바꾸기로 한 결정에서 비롯되었습니다. …
+  현장 전력 해법이고, 조용하고 배출이 대단히 낮으면서 안정된 전력」.
+  <br>(코롤렌코) 「건물 자체의 건설은 올여름 초에 끝났고 설비 공사가 꽤 잘 진행…
+  사업 일정에 뜻있는 영향은 없을 것」.</div></div>
+
+<h3>투자자관계 창구 질문</h3>
+<div class="qa"><div class="q">Q2. <b>이정표 거래 4건</b> 이 어떻게 진행됐고 왜 네비우스를 골랐는지.</div>
+<div class="a">(보로디츠키 CRO) 「네 건 모두 비슷한 양상을 따른 경쟁 수주였습니다.
+  저희 규모와 성능, 안정성이 차별점이었습니다. …
+  모든 경우에 고객에게 이미 기존 공급사가 있었고, 어떤 경우에는 하이퍼스케일러였으며」.
+  「그 고객은 대규모의 이어진 GB300 클러스터를 찾고 있었습니다. …
+  지금의 미국 배치 필요와 앞으로의 주권 확장을 함께 뒷받침할 수 있는 능력을 핵심 차별점으로」.
+  「이 수주는 모두 걸어 들어온 문의가 아니라 벌어 낸 수주였습니다. …
+  그 가운데 한 곳은 그야말로 지금까지 겪은 최고의 개념 검증이었다고」 함.</div></div>
+
+<h3>알렉스 뒤발 (골드만삭스)</h3>
+<div class="qa"><div class="q">Q3. <b>생산능력 상승</b> 에 대한 자신은 어디서 오는지.</div>
+<div class="a">(코롤렌코) 「저희는 이제 계약 전력을 2026년 말까지 5기가와트로 올립니다.
+  … 거의 모두가 앞으로 세 해, 어쩌면 두 해에서 세 해 반 사이에 가동」.
+  「저희 계약의 대다수가 클라우드 계약이라는 점… 그 지역 안에서라면
+  어디서 인도할지 유연함이 있어 어느 한 곳에 대한 의존을 줄여」 줌.
+  「부지를 넉넉히 잡고 생산능력을 넉넉히 잡는 것이 오늘 저희의 가장 높은 우선순위」.</div></div>
+
+<h3>투자자관계 창구 질문</h3>
+<div class="qa"><div class="q">Q4. <b>새 활동</b> 이 장기 전략에 어떻게 들어맞는지.</div>
+<div class="a">(볼로시 CEO) 「모두 보시다시피 값이 빠르게 바뀌고 있고 오르고 있습니다.
+  저희 모델은 생산능력을 미리 짓되 미리 팔지는 않도록 만들어졌습니다.
+  그래서 지금 남아 있는 생산능력이 있고, 그것을
+  더 짧은 기간의 훨씬 높은 마진 계약에 배정할 수 있습니다」.
+  「저희 플랫폼이 보편적이고 어떤 제3자 생산능력 위에서도 돌아갈 수 있다는 사실이
+  더 빠르게 자랄 기회를 주며, 그것이 바로 자산 경량 모델」.</div></div>
+
+<h3>아르세니예 마토비치 (울프 리서치)</h3>
+<div class="qa"><div class="q">Q5. 채권 시장이 출렁이는데 차입에 기대는 것이 편한지.</div>
+<div class="a">(알론소 CFO) 「저희 접근은 시장을 점치는 것이 아닙니다. …
+  자본 비용, 주주 희석 최소화, 그리고 튼튼하고 건강한 재무상태표 유지」.
+  「7억 7,500만 달러 한도는 SOFR 에 250bp… 담보는
+  배치된 기반과 투자 적격 고객의 계약된 현금흐름… 더 출렁이는 시장에서도
+  … 강한 수요가 있음을 보여 주었습니다」.
+  「지금 회사 차원의 차입이 거의 없으므로 그것이 …
+  추가 자본 원천」.</div></div>
+
+<h3>타일러 래드키 (씨티)</h3>
+<div class="qa"><div class="q">Q6. <b>2027년 생산능력</b> 을 단기와 다년 거래 사이에 어떻게 나누는지.</div>
+<div class="a">(보로디츠키 CRO) 「지금 저희 무게는 기존 고객을 챙기는 것에,
+  그다음 새 고객에, 그다음 조건에 있습니다. 조건은 우선순위로
+  가격, 그다음 선급금, 그다음 기간」.
+  「저희는 또 생산능력을 얼마나 미리 파는지를 전술적으로 줄였습니다.
+  사실상 배치에 더 가까워서 파는 것이고, 그것이 결국
+  민첩함을 지키면서 얻을 수 있는 가격을 개선했습니다」.
+  「생산능력의 일부를 짧은 기간과 당장의 필요에 일부러 배정… 그곳의 잠재력이
+  가장 높기 때문」.</div></div>
+
+<h3>제임스 키스너 (워터타워)</h3>
+<div class="qa"><div class="q">Q7. <b>xAI 가 웃돈을 받고 연산을 파는 것</b> 이 시장 가격에 대해 무엇을 말하는지.</div>
+<div class="a">(볼로시 CEO) 「저희는 사실상 세 곳의 큰 하이퍼스케일 클라우드와 같은 시장에서
+  뛰고 있습니다. 인공지능 클라우드 시장 전체가 한 해 수천억 달러에서
+  아마 수조 달러로 엄청나게 자라고 있습니다」.
+  「시장 전체는 한 해에 수십 기가와트씩 자라고 있습니다. 몇 자릿수는 더 큰 규모…
+  하이퍼스케일러가 그 많은 것을 짓지만 그들조차 전부를 지을 수는 없고…
+  누군가 시장의 나머지를 지어야 하고 그것이 저희입니다」.
+  「시장에 오는 새 참여자는 … 오히려 시장을 확인해 준다」.</div></div>
+
+<h3>롭 올리버 (베어드)</h3>
+<div class="qa"><div class="q">Q8. <b>열린 가중치 모델</b> 에서의 자리가 고객 관심을 늘리는지.</div>
+<div class="a">(체르닌 CBO) 「규모가 커지면 경제성이 중요해집니다. …
+  「인공지능이 과제를 풀기만 하는 것이 아니라 규모를 키울 수 있는 경제성으로
+  풀 수 있는가」를 묻고」 있음.
+  「다들 데이터가 해자이고 어쩌면 유일한 해자라고 말합니다.
+  이 모든 것이 기업을 더 특화된 모델 쪽으로」 밀고 있음.
+  「지난 네 주만 봐도 네모트론 3 울트라, GLM-5.2, 키미 K3, 새 딥시크 V4 플래시,
+  미니맥스 M3가 나왔습니다」, <b>GLM-5.2 구현이 품질 점수 100%</b>.</div></div>
+<div class="qa"><div class="q">Q9. <b>자산 경량 제공물</b> 의 초기 반응과 경제성은 어떤지.</div>
+<div class="a">(볼로시 CEO) 「저희는 세계로 자라고 있지만 여전히 신생 기업이고,
+  저희 자본을 어디에 넣을지 아주 조심해야 합니다」.
+  「수십 건의 문의를 받았습니다. … 상당한 생산능력과 충분한 자본이 있지만
+  어떻게 짓고 어떻게 팔지 모르는 잠재 협력사」.
+  「그래픽 처리 장치가 갈수록 투자할 수 있는 자산이 되면서 …
+  저희 도움이 필요한 회사가 갈수록 많아질 것」.</div></div>
+
+<h3>라이언 랜츠 (모건스탠리) · 후속</h3>
+<div class="qa"><div class="q">Q10. <b>2027년</b> 을 생산능력·가격·매출로 어떻게 그려야 하며 언제 공식화하는지.</div>
+<div class="a">(알론소 CFO) 「이번 분기에 맺은 메가와트당 2,000만 달러가 넘고
+  회수 기간이 두 해가 안 되는 거래가 4분기 늦게부터 가동에 들어갈 것으로 …
+  이것이 내년 초 가격의 기준선이 될 수 있습니다」.
+  「저희가 오늘 이미 계획한 생산능력을 다 팔 수도 있었기 때문입니다.
+  다만 저희는 그렇게 하지 않기로 했고, 그것은 앞으로의 가격 흐름에 대한 자신을
+  나타냅니다」.
+  <b>「공식 가이던스는 올해 안에」</b>.</div></div>
+
+<h3>브렛 크노블라우흐 (캔터)</h3>
+<div class="qa"><div class="q">Q11. <b>연말 800메가와트~1기가와트</b> 를 그대로 보는지.</div>
+<div class="a">(코롤렌코) ⚠「연결 전력이 데이터센터를 뜻하고, 데이터센터에서 매출까지는
+  몇 단계가 더 있다는 점입니다. 시운전하고, 망을 짓고, 클러스터를 짓고,
+  플랫폼을 배치하고, 그다음 고객을 태우고, 그다음 매출이 나기 시작합니다.
+  그것이 몇 달 걸리고… 연결 전력과 매출 사이에 시차가 생깁니다」.
+  「실제로 도는 것은 2027년 상반기 내내로 보시는 것이 맞겠습니다」.
+  <b>바인랜드는 2026년 생산능력의 일부</b> 임.</div></div>
+
+<h3>스테판 슬로윈스키 (BNP 파리바)</h3>
+<div class="qa"><div class="q">Q12. <b>메가와트당 $4,000만</b> 이 베라 루빈 초기 가격인지.</div>
+<div class="a">(코롤렌코) 「저희 실험실에는 이미 꽤 오래전부터 베라 루빈이 있습니다.
+  이미 기대한 결과를 얻고 있습니다」.
+  「그레이스 블랙웰에서 베라 루빈으로 가는 단계가 기술 관점에서
+  이전 세대에서 그레이스 블랙웰로 가는 단계보다 다소 쉽다」.
+  「올해 늦게나 내년 초에 베라 루빈 배치를 시작해 내년 내내」.</div></div>
+
+<h3>투자자관계 창구 질문</h3>
+<div class="qa"><div class="q">Q13. <b>경매와 단기 거래</b> 의 전략과 그것이 가격에 대해 말해 준 것은 무엇인지.</div>
+<div class="a">(보로디츠키 CRO) 「오늘 환경에서는 판매 주기를 지나는 동안에도
+  시장 가격이 말 그대로 바뀔 수 있습니다. …
+  경쟁사 가격, 애널리스트 의견, 심지어 예측 시장 같은 표준적인 참조점이 다 제각각입니다.
+  … 저희는 시장이 직접 말해 주게 합니다」.
+  「경매 결과는 저희가 전에 본 적 없는 15% 높은 값이었고,
+  블랙웰 파이프라인보다 20% 높았습니다」.
+  단기 거래는 「모델 발표를 앞둔 시간이 정해진 대규모 학습, 또는
+  강화학습 후행 학습 집중 작업」 용.</div></div>
+
+<h3>투자자관계 창구 질문</h3>
+<div class="qa"><div class="q">Q14. <b>1기가와트 초과 설비투자</b> 를 어떻게 조달하며 우선순위는 무엇인지.</div>
+<div class="a">(알론소 CFO) 「① 영업활동 현금흐름… 이미 양의 영업활동 현금흐름을 내고 …
+  ② 고객 선급금… 설비투자의 50%에서 60%를 덮습니다.
+  앞으로 이 비율을 더 높이는 것이 저희 목표…
+  ③ 자산 담보부 조달… 약정 잔고 400억 달러…
+  ④ 회사 차원의 차입… ⑤ 지분 성격의 조달」.
+  「그래픽 처리 장치를 독립된 자산으로 조달하려는 반응과 관심이 늘어나는 것을
+  보았고 … 또 하나의 매력적인 자금 원천이 될 수」 있음.</div></div>
+
+<h3>투자자관계 창구 질문</h3>
+<div class="qa"><div class="q">Q15. <b>토큰 팩토리와 타빌리</b> 의 사용과 채택은 어떤지.</div>
+<div class="a">(체르닌 CBO) 「분명한 흐름은 인공지능 시스템이 실제 운영으로 들어가고 있다는 것…
+  레볼루트와 마스터카드… 쇼피파이… 소드 헬스」.
+  「고객이 겪는 어려움은 여러 모델과 추론 엔진, 도구를 엮은 복잡한 시스템의 규모를
+  키우는 일」.
+  <b>타빌리 개발자 2월 100만 → 250만 초과</b>.
+  「강화학습 실행과 평가, 합성 데이터 생성, 근거를 댄 학습 작업 흐름 모두
+  상당한 추론 생산능력과 안정된 접근을」 필요로 함.
+  「행위형 조율과 도구 호출, 데이터 준비가 중앙처리장치를 많이 쓰기 때문 …
+  Arm 과 중앙처리장치 배치도 늘리고」 있음.</div></div>
+
+<p class="note">발언 수치는 회사 발표자료로 교차검증했음. 확보하지 못한 항목(장기 계약 단가,
+  고객별 계약 금액, 경매 절대 가격, 컨센서스 등)은 지어내지 않고 「확인 불가」로 표기함.
+  ④ 는 압축해 다시 쓴 글이라 음/함 문체를 쓰고, <b>축어 전문은 부록</b> 에 실음.</p>
+<div class="krbox">
+<b>🇰🇷 이 통화에서 국내에 걸리는 대목</b>
+<ul>
+<li><b>메모리 3사 · HBM</b> <span class="to">· 수요 확인</span> — 인공지능 연산 값이 오르고 있다는 것을 경매로 공개 확인했음 — 블랙웰 최고가 +15%, 파이프라인 +20%. 연산 값이 오르면 가속기와 메모리에 더 낼 여지 가 생김. 이 회사만 2026년 설비투자 $200억~250억 이며 2027년에는 「 훨씬 많이 」 배치한다고 했음.</li>
+<li><b>전력 기기 · 연료전지</b> <span class="to">· 직접 확인</span> — 계약 전력 5기가와트 이며 「 계통 전력과 계량기 뒤쪽 전력의 배합 」, 수백 메가와트의 계량기 뒤쪽 발전 확보. 블룸 연료전지로 전력원을 바꾸며 부지 승인까지 다시 받는 선택 을 했음 — 계통 연결을 기다리느니 현장 발전으로 가는 흐름의 실례 임.</li>
+<li>⚠ <b>데이터센터 EPC · 부지</b> <span class="to">· 양면</span> — 한 해 1기가와트 초과 건설 계획이며 「 부지를 넉넉히 잡고 생산능력을 넉넉히 잡는 것이 가장 높은 우선순위 」. ⚠ 동시에 「 데이터센터를 둘러싼 더 넓은 쟁점과 논쟁 」 이 있고 바인랜드 공청회가 표결 없이 끝났음 — 인허가가 일정 위험으로 실제로 나타나고 있음</li>
+<li><b>인공지능 클라우드 사업자</b> <span class="to">· 모델 확인</span> — 「 계약보다 앞서 짓되 미리 팔지 않는 」 모델이 실제로 돈을 벌었음 — 남겨 둔 생산능력을 두 배 값 에 팔았고 경매로 값을 발견 했음.</li>
+</ul>
+<div class="to" style="margin-top:9px">위는 ⑤ 한국 밸류체인 함의에서 간추린 길잡이임 — 근거와 단서는 ⑤ 에 다 있음.</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ ⑤ 한국 밸류체인 함의 ══════════ -->
+<section id="s-korea">
+<div class="card" style="border-left:4px solid var(--primary)">
+<h2>🇰🇷 ⑤ 한국 밸류체인 함의</h2>
+<p class="sub">인공지능 연산의 값이 경매로 공개됐고 블랙웰 최고가보다 15% 높았음.
+  <b>단기 생산능력이 중기의 두 배 값에 팔림</b>.
+  ⚠ <b>한국 기업·기관 이름은 나오지 않았음</b>.</p>
+
+<h3>5.1 회사가 직접 밝힌 사실</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>주제</th><th class="rel">발언</th></tr></thead>
+<tbody>
+<tr class="hl"><td>값 발견</td>
+  <td class="rel"><b>첫 경매가 블랙웰 최고가보다 +15%</b>, <b>파이프라인 대비 +20%</b>.
+    「사려는 사람이 여럿인 시장에서 저희는 시장이 직접 말해 주게 합니다」.
+    ⚠ <b>「표준적인 참조점이 다 제각각」</b> 이라서 경매를 열었다고 밝혔음</td></tr>
+<tr class="hl"><td>단가 격차</td>
+  <td class="rel">중기(1~3년) MW당 $2,000만~2,500만 대
+    단기(6개월) MW당 $4,000만~5,000만 — <b>두 배</b>.
+    「몇 주가 중요하다… 정해진 기간 동안의 속도와 확실함에 값을 낼 뜻」.
+    <b>회수 기간은 두 해 미만</b></td></tr>
+<tr class="hl"><td>판매 시점 전략</td>
+  <td class="rel">「오늘 이 조건으로 2027년 생산능력 전부를 팔 수 있다.
+    저희는 그렇게 하고 있지 않다」.
+    「생산능력을 얼마나 미리 파는지를 전술적으로 줄였습니다.
+    사실상 배치에 더 가까워서 파는 것이고, 그것이 … 가격을 개선했습니다」 —
+    <b>값이 오를 것을 전제로 한 공급 조절</b> 임</td></tr>
+<tr class="hl"><td>자본 구조</td>
+  <td class="rel"><b>선급금이 설비투자의 50~60%</b> 를 덮고 <b>올해 $90억 초과</b>.
+    <b>거래의 70%쯤에 선급금</b>.
+    <b>자산 담보부 차입 SOFR+250bp</b>, <b>담보 여력 $400억</b>.
+    ⚠ <b>그럼에도 시장가 지분 발행으로 $28억</b> 을 조달했음</td></tr>
+<tr class="hl"><td>전력</td>
+  <td class="rel"><b>계약 전력 5기가와트</b>(2~3.5년 내 가동),
+    <b>연말 연결 전력 800MW~1GW</b>.
+    ⚠ <b>「연결 전력에서 매출까지 몇 달」</b> —
+    <b>실제 가동은 2027년 상반기</b>.
+    <b>계량기 뒤쪽 발전 수백 메가와트 확보</b>, <b>블룸 연료전지</b></td></tr>
+<tr><td>시장 구조</td>
+  <td class="rel">「시장 전체는 한 해에 수십 기가와트씩 자라고」 있음.
+    「하이퍼스케일러가 … 그들조차 전부를 지을 수는 없고…
+    누군가 시장의 나머지를 지어야」 함.
+    <b>「새 참여자는 … 오히려 시장을 확인해 준다」</b></td></tr>
+<tr><td>자산 경량</td>
+  <td class="rel">「협력사가 시설을 조달하고 짓고 운영… 네비우스는 온전한 플랫폼과 수요」.
+    <b>수십 건의 문의</b>. 「그래픽 처리 장치가 갈수록 투자할 수 있는 자산이 되면서」</td></tr>
+<tr><td>베라 루빈</td>
+  <td class="rel">「그레이스 블랙웰에서 베라 루빈으로 가는 단계가 …
+    이전 세대에서 그레이스 블랙웰로 가는 단계보다 다소 쉽다」.
+    <b>올해 늦게나 내년 초 배치 → 내년 내내</b></td></tr>
+<tr><td>⚠ 지역 저항</td>
+  <td class="rel">⚠ 「미국에서 데이터센터를 둘러싼 더 넓은 쟁점과 논쟁이 있습니다」.
+    <b>바인랜드 공청회가 표결 없이 끝남</b>.
+    다만 블룸 연료전지로의 전환이 「지역사회 관점을 포함해 사업을 크게 낫게」 한다고 밝혔음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 하위 밸류체인 층위</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>종목</th><th>구분</th><th class="rel">연결 관계</th><th>근거 등급</th></tr></thead>
+<tbody>
+<tr class="hl"><td>메모리 3사 · HBM</td><td><span class="badge b-green">수요 확인</span></td>
+  <td class="rel">인공지능 연산 값이 오르고 있다는 것을 경매로 공개 확인했음 —
+    <b>블랙웰 최고가 +15%</b>, <b>파이프라인 +20%</b>.
+    연산 값이 오르면 가속기와 메모리에 더 낼 여지 가 생김.
+    이 회사만 2026년 설비투자 $200억~250억 이며
+    <b>2027년에는 「훨씬 많이」</b> 배치한다고 했음.
+    <b>베라 루빈은 올해 말~내년 초 배치</b></td>
+  <td>회사가 값·투자·시점을 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>전력 기기 · 연료전지</td><td><span class="badge b-green">직접 확인</span></td>
+  <td class="rel"><b>계약 전력 5기가와트</b> 이며
+    <b>「계통 전력과 계량기 뒤쪽 전력의 배합」</b>,
+    <b>수백 메가와트의 계량기 뒤쪽 발전 확보</b>.
+    블룸 연료전지로 전력원을 바꾸며 부지 승인까지 다시 받는 선택 을 했음 —
+    계통 연결을 기다리느니 현장 발전으로 가는 흐름의 실례 임.
+    블룸에너지(07-28)의 「파는 것은 전력이 아니라 전력까지 걸리는 시간」 과
+    <b>정확히 맞물림</b></td>
+  <td>회사가 전환·이유를 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>⚠ 데이터센터 EPC · 부지</td><td><span class="badge b-amber">양면</span></td>
+  <td class="rel"><b>한 해 1기가와트 초과 건설</b> 계획이며
+    「부지를 넉넉히 잡고 생산능력을 넉넉히 잡는 것이 가장 높은 우선순위」.
+    ⚠ 동시에 「데이터센터를 둘러싼 더 넓은 쟁점과 논쟁」 이 있고
+    <b>바인랜드 공청회가 표결 없이 끝났음</b> —
+    <b>인허가가 일정 위험으로 실제로 나타나고</b> 있음</td>
+  <td>회사가 계획·위험을 모두 명시 · 국내 연결은 추정</td></tr>
+<tr class="hl"><td>인공지능 클라우드 사업자</td><td><span class="badge b-green">모델 확인</span></td>
+  <td class="rel">「계약보다 앞서 짓되 미리 팔지 않는」 모델이 실제로 돈을 벌었음 —
+    남겨 둔 생산능력을 <b>두 배 값</b> 에 팔았고 <b>경매로 값을 발견</b> 했음.
+    국내 인공지능 데이터센터 사업자에게 선판매 대 후판매의 실증 사례 임.
+    ⚠ 다만 <b>이 전략은 값이 오르는 국면에서만 성립</b> 함</td>
+  <td>회사가 전략·결과를 명시 · 국내 연결은 추정</td></tr>
+<tr><td>자산 경량 협력</td><td><span class="badge b-green">새 구조</span></td>
+  <td class="rel">「상당한 생산능력과 충분한 자본이 있지만 어떻게 짓고 어떻게 팔지
+    모르는 잠재 협력사」 에게서 <b>수십 건의 문의</b>.
+    데이터센터를 지을 수 있으나 수요와 소프트웨어가 없는 쪽에
+    새 사업 구조가 열렸다 는 뜻임 — <b>국내 통신사·건설사·자산운용에 시사</b></td>
+  <td>회사가 모델·반응을 명시 · 국내 연결은 추정</td></tr>
+<tr><td>⚠ 서버 · 네트워크</td><td><span class="badge b-green">발주 확인</span></td>
+  <td class="rel"><b>분기 설비투자 $57억</b> 이 「주로 그래픽 처리 장치와 관련 하드웨어 구매,
+    그리고 데이터센터 확장」.
+    <b>연간 $200억~250억</b>, <b>2027년에는 더 많이</b>.
+    「행위형 조율과 도구 호출, 데이터 준비가 중앙처리장치를 많이 쓰기 때문…
+    Arm 과 중앙처리장치 배치도 늘리고」 있음 —
+    <b>가속기 옆의 CPU 수요가 새로 언급됐음</b></td>
+  <td>회사가 투자·구성을 명시 · 국내 연결은 추정</td></tr>
+<tr><td>⚠ 자금 조달 구조</td><td><span class="badge b-amber">주시</span></td>
+  <td class="rel">⚠ <b>선급금·자산 담보부·지분을 모두 쓰고 있음</b>.
+    「그래픽 처리 장치를 독립된 자산으로 조달하려는 … 관심이 늘어나는 것」 —
+    <b>가속기가 담보 자산이 되는 시장이 형성 중</b> 임.
+    ⚠ 이 구조가 흔들리면 인공지능 설비투자 전체가 함께 흔들림</td>
+  <td>회사가 조달 구조를 명시 · 국내 연결은 추정</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>전이 지도</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>품목군</th><th>전이 엔진</th><th>강도</th><th class="rel">위치 · 근거</th></tr></thead>
+<tbody>
+<tr><td>메모리 · 가속기</td><td>A. 값 확인</td><td>●●●</td>
+  <td class="rel"><b>경매가 블랙웰 최고가 +15%</b> · <b>설비투자 $200~250억</b></td></tr>
+<tr><td>전력 기기 · 연료전지</td><td>A. 현장 발전</td><td>●●●</td>
+  <td class="rel"><b>계약 전력 5GW</b> · <b>블룸으로 전환하며 부지 재승인</b></td></tr>
+<tr><td>AI 클라우드 사업 모델</td><td>A. 전략 실증</td><td>●●●</td>
+  <td class="rel">「미리 짓되 미리 팔지 않는다」가 두 배 값을 만듦</td></tr>
+<tr><td>서버 · CPU</td><td>A. 발주 확인</td><td>●●</td>
+  <td class="rel"><b>분기 $57억</b> · <b>행위형 작업이 CPU 수요를 만듦</b></td></tr>
+<tr><td>자산 경량 협력</td><td>A. 새 구조</td><td>●●</td>
+  <td class="rel"><b>수십 건 문의</b> · <b>짓는 쪽과 파는 쪽의 분업</b></td></tr>
+<tr><td>⚠ 인허가 · 지역 저항</td><td>D. 일정 위험</td><td>●●</td>
+  <td class="rel">⚠ <b>바인랜드 공청회 표결 없이 종료</b></td></tr>
+<tr><td>⚠ 조달 구조</td><td>D. 구조 위험</td><td>●●</td>
+  <td class="rel">⚠ <b>선급금·담보부·지분 총동원</b> · <b>잉여현금 −$34억</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">인공지능 클라우드: A. 값 확인·현장 발전·전략 실증·발주 확인·새 구조 /
+  D. 일정 위험·구조 위험.
+  시차: <b>이번 분기 거래는 4분기 늦게부터 가동</b>,
+  연말 연결 전력은 2027년 상반기에 실제 가동,
+  <b>베라 루빈은 올해 말~내년 초</b>, <b>2027년 공식 가이던스는 올해 안</b> 임.
+  ⚠ 이 통화에 한국 기업·기관 이름은 한 번도 나오지 않았음.</p>
+</div>
+</section>
+
+<!-- ══════════ ⑥ 가이던스 ══════════ -->
+<section id="s-guide">
+<div class="card">
+<h2>🎯 ⑥ 가이던스 및 전망</h2>
+<p class="sub">2026년 가이던스를 전 지표에서 다시 확인했음.
+  <b>2027년 공식 가이던스는 올해 안</b> 에 준다고 했음.</p>
+<div class="chart" id="ch-guide" data-prerendered="1"><svg viewBox="0 0 920 290" preserveAspectRatio="xMidYMid meet"><line x1="64" x2="856" y1="246" y2="246" stroke="#5a6472" stroke-width="1.2"></line><text x="56" y="250" text-anchor="end" font-size="11" fill="#b9c2d0">0</text><line x1="64" x2="856" y1="172" y2="172" stroke="#252d3a" stroke-width="1"></line><text x="56" y="176" text-anchor="end" font-size="11" fill="#b9c2d0">1,000</text><line x1="64" x2="856" y1="98" y2="98" stroke="#252d3a" stroke-width="1"></line><text x="56" y="102" text-anchor="end" font-size="11" fill="#b9c2d0">2,000</text><line x1="64" x2="856" y1="24" y2="24" stroke="#252d3a" stroke-width="1"></line><text x="56" y="28" text-anchor="end" font-size="11" fill="#b9c2d0">3,000</text><text x="14" y="16" font-size="11" fill="#b9c2d0">$M</text><text x="163" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">25.4Q</text><rect x="142" y="229.1502" width="42" height="16.849799999999988" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="163" y="224.1502" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">228</text><text x="361" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.1Q</text><rect x="340" y="216.474" width="42" height="29.52600000000001" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="361" y="211.474" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">399</text><text x="559" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">26.2Q</text><rect x="538" y="202.90980000000002" width="42" height="43.09019999999998" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="559" y="197.90980000000002" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">582</text><text x="757" y="264" text-anchor="middle" font-size="11.5" fill="#e6eaf2">연 환산 실행 매출</text><rect x="736" y="24" width="42" height="222" fill="#8ab4ff" rx="3" opacity="0.92" style="transition:.15s"></rect><text x="757" y="19" text-anchor="middle" font-size="9.5" fill="#e6eaf2" font-weight="600">3,000</text></svg></div><div class="legend" id="lg-guide" data-prerendered="1"><label><input type="checkbox" data-i="0"><span class="swatch" style="background: rgb(138, 180, 255);"></span>분기 매출 · 6월말 ARR</label></div>
+<p class="cap">막대 = 분기 매출 추이와 연 환산 실행 매출($백만).</p>
+
+<h3>2026년 가이던스 (재확인)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>전망</th><th class="rel">내용</th></tr></thead>
+<tbody>
+<tr class="hl"><td>연 환산 실행 매출</td><td class="up"><b>$70억~90억</b></td>
+  <td class="rel"><b>6월 말 실적 $30억</b> 에서 <b>연말까지 2.3~3배</b>.
+    「2분기 늦게 배치한 생산능력이 3분기부터 매출에 이바지」</td></tr>
+<tr class="hl"><td>그룹 매출</td><td class="up"><b>$30억~34억</b></td>
+  <td class="rel"><b>상반기 누계 $9.8억</b> — <b>하반기에 $20억~24억</b> 이 나와야 함</td></tr>
+<tr class="hl"><td>조정 EBITDA 마진</td><td class="up"><b>40% 안팎</b></td>
+  <td class="rel"><b>2분기 실적 41%</b>(1분기 32%).
+    「자체 데이터센터에서 가동에 들어가는 생산능력이 내년 하반기부터
+    마진을 개선하기 시작」</td></tr>
+<tr><td>⚠ 설비투자</td><td class="dn"><b>$200억~250억</b></td>
+  <td class="rel">⚠ <b>2분기까지 누계로 크게 못 미침</b> —
+    <b>하반기에 대부분이 집행돼야 함</b></td></tr>
+<tr><td>연결 전력</td><td class="up"><b>800MW~1GW</b></td>
+  <td class="rel">⚠ <b>「실제로 도는 것은 2027년 상반기 내내」</b></td></tr>
+<tr class="hl"><td>계약 전력</td><td class="up"><b>5GW (상향)</b></td>
+  <td class="rel">「거의 모두가 앞으로 세 해, 어쩌면 두 해에서 세 해 반 사이에 가동」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2027년 · 회사가 밝힌 근거</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>항목</th><th>내용</th><th class="rel">근거</th></tr></thead>
+<tbody>
+<tr class="hl"><td>가격 기준선</td><td class="up"><b>MW당 $2,000만 초과</b></td>
+  <td class="rel">「이번 분기에 맺은 … 거래가 4분기 늦게부터 가동…
+    내년 초 가격의 기준선이 될 수 있습니다」.
+    <b>단기 거래는 MW당 $4,000만~5,000만</b></td></tr>
+<tr class="hl"><td>생산능력</td><td class="up"><b>2026년보다 훨씬 많이</b></td>
+  <td class="rel">「2027년에 2026년까지 이미 한 것과 2026년에 앞으로 할 것보다
+    훨씬 많은 생산능력을 배치할 것」.
+    <b>한 해 1기가와트 초과 건설</b></td></tr>
+<tr><td>마진</td><td class="up"><b>내년 하반기부터 개선</b></td>
+  <td class="rel"><b>자체 데이터센터 가동</b> + <b>자산 경량 모델</b> +
+    <b>행위형·추론 해법</b> 이 <b>「매출에서 갈수록 큰 몫… 마진도 더 높게」</b></td></tr>
+<tr><td>조달</td><td><b>다섯 갈래</b></td>
+  <td class="rel">영업 현금흐름 · 선급금(50~60%, 더 높일 계획) ·
+    자산 담보부($400억 담보) · 회사 차입(거의 안 씀) · 지분</td></tr>
+<tr><td>공식 가이던스</td><td><b>올해 안</b></td>
+  <td class="rel"><b>「공식 가이던스는 올해 안에 드리겠습니다」</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="judge">💡 <b>핵심 판단</b> — 이 통화의 가장 큰 정보는 값이 오르고 있다는 실증임.
+  경매가 블랙웰 최고가보다 15% 높았고 파이프라인보다 20% 높았음.
+  그 위에 「2027년 생산능력을 오늘 다 팔 수 있는데 안 판다」 는 것은
+  <b>값이 더 오를 것이라는 회사의 내기</b> 임.</div>
+<div class="judge">💡 <b>핵심 판단</b> — ⚠ <b>이 성장은 남의 돈으로 짓고 있음</b>.
+  선급금 $90억 초과 + 자산 담보부 + 지분 발행 $28억 이며
+  <b>분기 잉여현금흐름이 −$34억</b> 임.</div>
+<p class="note">「그래픽 처리 장치를 독립된 자산으로 조달하려는 관심이 늘고 있다」 는 말은
+  <b>이 구조가 더 넓어진다는 뜻</b> 이자 <b>같이 흔들릴 수 있다는 뜻</b> 이기도 함.</p>
+
+<h3>다음 분기 점검 항목</h3>
+<ul class="blt">
+<li><b>경매</b> — <b>다음 회차 낙찰가</b> 가 더 오르는지.</li>
+<li><b>단기 거래</b> — <b>MW당 $4,000만~5,000만</b> 이 이어지는지.</li>
+<li><b>3분기 매출</b> — <b>「2분기 늦게 배치한 생산능력이 이바지」</b> 가 실제로 나오는지.</li>
+<li><b>연 환산 실행 매출</b> — <b>$70억~90억</b> 궤도에 오르는지.</li>
+<li><b>2027년 가이던스</b> — <b>올해 안</b> 에 나오는지, 어떤 수준인지.</li>
+<li><b>자산 경량</b> — <b>수십 건 문의</b> 가 계약으로 바뀌는지.</li>
+<li><b>베라 루빈</b> — <b>올해 말~내년 초 배치</b> 가 시작되는지.</li>
+<li>⚠ <b>바인랜드</b> — <b>공청회 승인</b> 이 나오는지.</li>
+<li>⚠ <b>조달</b> — <b>지분 발행</b> 이 더 나오는지, <b>희석</b> 이 얼마나 되는지.</li>
+</ul>
+</div>
+</section>
+
+<!-- ══════════ 출처 ══════════ -->
+<section id="s-src">
+<div class="card">
+<details class="srcbox">
+<summary>📚 출처 &amp; 제약</summary>
+<ul class="blt">
+<li><b>1차 · 컨퍼런스콜</b>: 2026-08-12 「네비우스 그룹 2026년 2분기 실적 통화」 전문.
+  <b>아르카디 볼로시 최고경영자</b>, <b>다도 알론소 최고재무책임자</b>,
+  <b>마크 보로디츠키 최고매출책임자</b>, <b>로만 체르닌 최고사업책임자</b>,
+  <b>안드레이 코롤렌코 최고기반책임자</b>, <b>톰 블랙웰</b>,
+  <b>길리 나프탈로비치 투자자관계 총괄</b>.
+  ⚠ <b>질문을 화면으로 제출받아 읽어 주는 방식</b> 이라 <b>즉석 되묻기가 거의 없었음</b> (전문은 부록)</li>
+<li><b>연간·분기 재무</b>: stockanalysis 집계(2차 자료). 마진은 원자료에서 직접 계산·검산했음</li>
+<li><b>제약</b>: ① ⚠ <b>2021년 이전 재무는 분할 전 얀덱스 실적</b> 이라
+  <b>이어 보면 안 되며 ② 의 표에서 뺐음</b>.
+  ② ⚠ 순이익과 주당순이익이 비영업 손익으로 크게 흔들림 —
+  <b>1분기 +$6.21억, 2분기 −$1.90억</b> 이며 <b>회사가 설명하지 않았음</b>.
+  ③ ⚠ <b>회사 강조 지표는 조정 EBITDA</b> 이며
+  IFRS 영업이익(2분기 −$0.013억)과 다름 — <b>조정 항목을 통화에서 밝히지 않았음</b>.
+  ④ ⚠ <b>메가와트당 단가는 회사가 밝힌 수익률 개념</b> 이며 <b>산정 방식을 밝히지 않았음</b>.
+  ⑤ ⚠ <b>경매의 절대 낙찰가를 밝히지 않았음</b> — <b>상대 비교(+15%, +20%)만</b> 밝혔음.
+  ⑥ ⚠ 거래 4건 가운데 두 곳(미국 신생 연구소·계량 거래 회사) 이름을 밝히지 않았음.
+  ⑦ ⚠ <b>장기 계약의 단가와 조건을 밝히지 않았음</b>.
+  ⑧ ⚠ 바인랜드 공청회가 표결 없이 끝났고 승인 시점이 정해지지 않았음.
+  ⑨ ⚠ 질문이 화면 제출 방식이라 되묻기가 거의 없었음 —
+  <b>수치의 검증 강도가 통상 컨퍼런스콜보다 낮음</b>.
+  ⑩ <b>컨센서스 수치를 확보하지 못했음</b>.
+  ⑪ ⚠ 이 통화에 한국 기업·기관 이름이 한 번도 나오지 않았음</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ══════════ 부록 ══════════ -->
+<section id="s-appendix">
+<div class="card">
+<h2>📎 부록 · 실적 컨퍼런스콜 전문</h2>
+<p class="sub">한국어 전문과 영문 원문을 나란히 실음. 발표와 질의응답을 모두 담은 <b>축어 전문</b> 임.</p>
+<details class="src" open>
+<summary>A. 컨퍼런스콜 전문 (한국어)</summary>
+<div class="note" style="margin-top:10px; font-size:13.5px; line-height:1.85">
+<p>■ 네비우스 그룹 2026년 2분기 컨퍼런스콜 — 2026년 8월 12일</p>
+<p>사회자: 네비우스 그룹 2026년 2분기 실적 컨퍼런스콜에 오신 것을 환영합니다. 발표 뒤에 질의응답을 진행합니다. 질문하시려면 생중계 화면 오른쪽 위의 「질문하기」 탭을 누르고 질문을 적어 제출해 주십시오. 발표 중 언제든 제출하실 수 있고, 네비우스 경영진이 질의응답 시간에 답해 드리겠습니다.</p>
+<p>이제 통화를 시작할 투자자관계 총괄 길리 나프탈로비치 님께 넘기겠습니다.</p>
+<p>길리 나프탈로비치: 여러분, 안녕하십니까. 네비우스 2026년 2분기 실적 컨퍼런스콜에 오신 것을 환영합니다.</p>
+<p>오늘 통화에는 최고경영자 아르카디와 최고재무책임자 다도, 그리고 네비우스 경영진이 함께합니다.</p>
+<p>시작하기 전에 안전 규정을 짧게 짚겠습니다. 오늘 저희가 사업 운영과 재무 실적에 대해 드리는 말씀 가운데 얼마는 미래 예측으로 볼 수 있습니다. 그런 진술은 여러 위험과 불확실성의 영향을 받는 지금의 기대와 가정에 근거합니다. 실제 결과는 크게 다를 수 있습니다. 위험 요인 목록은 저희 20-F 서식을 참고해 주십시오. 저희는 미래 예측 진술을 갱신할 의무를 지지 않습니다.</p>
+<p>이번 통화에서 저희는 회계기준과 비회계기준 재무 지표를 모두 제시합니다. 비회계기준과 회계기준의 조정표는 오늘 실적 보도자료에 담겨 있습니다. 실적 관련 문서는 모두 nebius.com 의 투자자관계 웹사이트에서 공개하고 있습니다.</p>
+<p>그럼 아르카디에게 넘기겠습니다.</p>
+<p>아르카디 볼로시: 길리, 고맙습니다. 오늘 통화에 오신 모든 분을 환영합니다.</p>
+<p>저희 사업 모델을 투자자 여러분이 더 잘 이해하시도록 말씀드리고자 합니다.</p>
+<p>훌륭한 분기였습니다. 저희가 짓고 있는 것에 대한 수요가 계속 엄청나고, 그것을 붙잡을 알맞은 사업 모델을 갖고 있습니다. 저희는 계약보다 앞서 생산능력을 짓고, 여러 고객이 함께 쓰는 클라우드와 저희 소프트웨어 층으로 고객을 뒷받침합니다. 인공지능 원생 기업과 행위형 인공지능 선도 기업, 신생 연구소, 그리고 가장 정교한 기업 고객입니다.</p>
+<p>저희 전략이 통하고 있습니다. 저희는 언제 팔지, 누구에게 팔지, 어떤 조건으로 팔지, 그리고 모든 것을 어떻게 조달할지 고릅니다. 이 유연함 덕분에 독립적인 인공지능 개발자의 필요를 채우고 열려 있고 다양하며 경쟁적인 시장을 뒷받침할 수 있습니다.</p>
+<p>저희는 세 가지 거래 형태로 고객의 필요를 다룹니다. 각각 기간과 가격, 사업에서의 몫이 다릅니다.</p>
+<p>첫째, 핵심 인공지능 클라우드 사업입니다. 세계에서 가장 야심 있는 인공지능 회사와 한 해에서 세 해짜리 중기 계약을 맺습니다. 이번 분기만 해도 저희는 리플렉션과 코히어, 그리고 미국의 큰 신생 연구소 한 곳과 미국에 근거를 둔 큰 계량 거래 회사 한 곳과 네 건의 이정표가 될 거래를 맺었습니다. 각각 평균 10억 달러가 넘는 거래였습니다.</p>
+<p>이 거래는 메가와트당 2,000만에서 2,500만 달러의 수익률을 내고, 선급금이 관련 설비투자의 50%에서 60%를 덮습니다. 무엇보다 중요한 것은, 원한다면 저희가 오늘 이 조건으로 2027년 생산능력 전부를 팔 수 있다는 점입니다. 저희는 그렇게 하고 있지 않습니다. 생산능력의 얼마를 남겨 두고 더 짧은 기간과 당장의 고객 필요를 채우는 편이 더 큰 값어치를 낸다고 보기 때문입니다.</p>
+<p>여기서 두 번째 거래 형태가 나옵니다. 대개 여섯 달까지의 더 짧은 기간 생산능력으로, 값어치 요구가 높고 시간이 정해진 당장의 필요가 있는 고객을 위한 것입니다. 이를 위해 그들은 상당한 웃돈을 낼 준비가 되어 있습니다. 저희는 이 방식으로 메가와트당 4,000만에서 5,000만 달러 범위, 때로는 그 위의 거래를 협의하고 있습니다. 그 가운데 하나가 최근에 체결되었습니다.</p>
+<p>방금 말씀드린 두 거래 조건은 모두 올해 뒤늦게 가동에 들어가므로 2026년 매출 가이던스에는 뜻있는 영향을 주지 않습니다. 다만 2027년과 그 뒤의 매출에는 분명히 영향을 줄 것입니다.</p>
+<p>세 번째 거래 형태는 과거에 여러 번 말씀드린 대로 투자 적격 고객과의 장기 계약입니다. 이것은 중요한 몫을 합니다. 저희가 구축을 더 빠르고 더 효율적으로 조달하도록 도와줍니다. 7월에 조달한 담보부 차입 한도가 그런 거래 하나를 바탕으로 한 것이고, 400억 달러의 계약 잔고가 있으니 이런 조달을 더 할 것입니다.</p>
+<p>저희는 소프트웨어 층과 활기찬 제공물, 서비스를 계속 짓고 혁신하고 개발하고 있습니다. 오늘은 이번 분기의 다른 종류의 혁신을 짚고 싶습니다.</p>
+<p>저희는 첫 생산능력 경매를 열었습니다. 대단히 성공적이었고 블랙웰 세대 칩에 대해 저희가 본 가장 높은 값에 낙찰되었습니다. 저희가 전에 받아 본 가장 높은 값보다 15% 위입니다. 이것은 이 생산능력의 시장 값어치에 대한 강한 신호를 실시간으로 줍니다. 시장 접근 쪽의 일종의 혁신이었습니다.</p>
+<p>생산능력 쪽에서도 저희는 짓는 방식을 혁신하고 있습니다. 예를 들어 이번 분기에 내놓은 자산 경량 협력 모델은 규모를 키울 또 하나의 길을 줍니다. 이 모델은 우리 산업의 두 가지 제약, 곧 자본과 생산능력을 다룹니다. 협력사가 시설을 조달하고 짓고 운영합니다. 반면 네비우스는 온전한 플랫폼과 수요를 가져옵니다. 저희는 협력사의 기반 위에 얹히는 부가가치 서비스를 제공하고, 그것이 높은 마진의 매출을 주며 재무상태표의 자본은 최소로 씁니다. 이 모델은 2027년과 그 뒤로 저희에게 새 생산능력을 열어 줄 잠재력이 있습니다.</p>
+<p>저희는 자체 부지와 공동 배치 부지를 통해 앞으로의 생산능력 파이프라인을 계속 짓고 있으며, 오늘 연말 계약 전력 목표를 5기가와트로 올립니다. 저희 앞으로의 생산능력 파이프라인 덕분에 네비우스는 한 해에 1기가와트가 넘는 새 생산능력을 지을 수 있는 세계에서 몇 안 되는 회사가 되며, 2027년에 그렇게 할 계획입니다.</p>
+<p>마무리하면, 이번 분기에 하기로 한 것을 저희는 모두 해냈고 대부분의 경우 그보다 더 했습니다. 핵심 시장에서 예상보다 나은 조건의 이정표 거래를 맺었습니다. 생산능력이 수요를 맞추려 올라가고 있고, 플랫폼이 산업의 필요를 채우고 있습니다.</p>
+<p>저희는 지나간 강한 분기를 보고드리는 것만이 아닙니다. 그보다 훨씬 큽니다. 저희는 수요를 보고, 공급을 보고, 2027년과 그 뒤의 거래 조건을 봅니다. 2027년을 포함한 앞으로의 생산능력 계획까지 보면 앞날에 이보다 더 들뜰 수 없습니다.</p>
+<p>이 밝은 이야기로 다도에게 넘기겠습니다.</p>
+<p>다도 알론소: 아르카디, 고맙습니다.</p>
+<p>저희는 상반기에 전략을 잘 실행해 강한 힘을 안고 하반기에 들어갑니다. 2026년 생산능력의 대부분이 하반기에 가동되기도 전에 2분기에 다시 세 자릿수 매출과 연 환산 실행 매출 성장을 냈습니다. 여기에 조정 EBITDA 마진의 뜻있는 확대가 함께했고, 그러면서 상당한 고객 선급 조건과 넓어진 자본 원천이 뒷받침해 자금 상황도 튼튼해졌습니다.</p>
+<p>출발이 강하고 올해의 전략 목표와 재무 목표를 모두 이룰 궤도에 있습니다.</p>
+<p>2분기에 이룬 진전을 짚고 재무 실적을 자세히 나눈 뒤, 오늘 다시 확인하는 연간 가이던스로 마무리하겠습니다. 따로 말씀드리지 않는 한 모든 비교는 전년 대비입니다.</p>
+<p>매출과 연 환산 실행 매출부터 말씀드리겠습니다. 2분기에 그룹 매출을 454% 키워 5억 8,200만 달러가 되었고 전분기 대비 46% 올랐습니다. 네비우스 인공지능 사업은 더 빠르게 자라 전년 대비 514% 늘어 5억 7,500만 달러가 되었고 그룹 매출의 98%를 냈습니다.</p>
+<p>연 환산 실행 매출은 6월 말 30억 달러에 이르러 598% 늘었고, 3월 말 19억 달러에서 56% 올랐습니다.</p>
+<p>매출은 1분기에 더한 생산능력과 높아진 가동률, 그리고 새 자산 경량 사업 모델과 토큰 팩토리, 최근 인수한 사업에서 온 높은 마진 매출이 이끌었습니다. 가동률 상승은 바탕 기반의 효율 개선이 이끌었습니다. 다시 한번 저희는 생산능력을 다 팔았습니다. 생산능력을 가동하는 속도만큼 팔 수 있기 때문입니다.</p>
+<p>수익성으로 넘어가겠습니다. 그룹 조정 EBITDA 는 2억 3,600만 달러로 한 해 전 2,100만 달러 손실, 지난 분기 1억 2,950만 달러와 견줍니다. 그룹 조정 EBITDA 마진은 41%로 1분기 32%에서 올랐습니다. 네비우스 인공지능 사업은 조정 EBITDA 2억 8,600만 달러에 마진 50%를 냈습니다. 그룹과 네비우스 인공지능 사업의 마진 차이는 아브라이드와 트리플텐에 대한 투자를 나타냅니다. 둘 다 아직 이른 단계의 회사이며, 네비우스 인공지능 사업이 그룹 조정 EBITDA 의 상당한 다수를 계속 차지할 것으로 봅니다.</p>
+<p>수익성 상승은 높아진 매출과 자산 경량 모델의 이른 이바지, 그리고 토큰 팩토리와 최근 인수한 사업의 결과입니다. 성장에 계속 투자하면서도 저희는 마진을 더 가져올 분명한 길을 봅니다. 올해만이 아니라 2027년과 그 한참 뒤까지입니다. 가격에 대한 가시성이 있고, 자체 데이터센터에서 가동에 들어가는 생산능력이 내년 하반기부터 마진을 개선하기 시작할 것으로 봅니다.</p>
+<p>이제 재무상태표로 넘어가겠습니다. 고객 선급금이 이번 분기에 사상 최고에 이르렀습니다. 2분기에 맺은 거래의 70%쯤에 선급금이 담겼습니다. 모두 합해 고객 선급금이 올해 90억 달러가 넘는 선행 자금을 가져올 것이며, 이는 차입과 지분에서 필요한 자본을 곧바로 줄여 줍니다.</p>
+<p>분기 영업활동 현금흐름은 23억 달러였고, 기말 현금과 현금성 자산은 80억 달러였습니다.</p>
+<p>2분기에 저희는 시장가 지분 발행 제도도 썼습니다. A종 주식 1,270만 주를 가중평균 224달러에 발행해 총 28억 달러쯤을 받았습니다. 6월 30일 기준으로 이 제도에서 1,230만 주가 남아 있습니다. 저희는 이 제도를 유연한 조달 수단으로 보며, 약속이라기보다 선택지로 남아 있습니다.</p>
+<p>7월에 저희는 첫 자산 담보부 차입 한도 7억 7,500만 달러를 알렸습니다. 이 한도는 계약된 현금흐름을 담보로 하며 기준금리 위에 크지 않은 가산금리로 값이 매겨졌습니다. 오늘 기준 그 금리는 한 자릿수 중반 퍼센트에 해당합니다. 저희는 투자 적격 회사와 맺은 전략적 거래에 근거해 비슷한 조건의 고객 약정을 400억 달러 넘게 더 갖고 있습니다.</p>
+<p>저희는 차입과 지분의 균형 잡힌 배합을 지키면서 자금 원천을 계속 넓히겠습니다. 추가 자산 담보부 조달을 진행하고 있고 회사 차원의 차입과 다른 조달 수단도 계속 살피고 있습니다.</p>
+<p>다음은 설비투자입니다. 2분기 설비투자는 57억 달러쯤이었고, 주로 그래픽 처리 장치와 관련 하드웨어 구매, 그리고 데이터센터 확장이 이끌었습니다. 지금까지의 자본 투자로 올해 생산능력 계획을 이룰 자리에 있습니다.</p>
+<p>전망으로 넘어가겠습니다. 상반기에 이룬 든든한 진전이 2026년 전망에 대한 자신을 키워 줍니다. 그래서 저희는 모든 지표에서 2026년 연간 가이던스를 다시 확인합니다. 저희는 계속 연 환산 실행 매출 70억에서 90억 달러, 그룹 매출 30억에서 34억 달러, 그룹 조정 EBITDA 마진 40% 안팎, 설비투자 200억에서 250억 달러를 봅니다.</p>
+<p>저희는 하반기에 생산능력 배치를 빠르게 할 수 있다고 계속 자신하며, 2분기 늦게 배치한 생산능력이 3분기부터 매출에 이바지하기 시작할 것으로 봅니다.</p>
+<p>아르카디가 말한 대로 저희는 이제 2027년 수요를 위한 생산능력을 짓고 있으며, 이미 확보한 고객 약정이 뒷받침하고 이 투자와 이어진 매출에 대한 가까운 시점의 가시성을 줍니다.</p>
+<p>끝으로 저희는 새 모델과 경매, 짧은 기간 생산능력 거래, 그리고 자산 경량 사업에서 추가로 높은 마진 매출을 낼 기회를 적극 쫓고 있습니다.</p>
+<p>정리하면 강한 2분기 실적은 사업을 수익성 있게 키우기 위한 엄정한 실행을 나타냅니다. 저희는 든든한 매출 성장을 냈고, 수익성을 높였으며, 생산능력으로 가는 자본 효율적인 새 길을 열었고, 자금 조달의 선택지를 넓혔습니다.</p>
+<p>앞을 보면 저희는 앞에 놓인 기회를 붙잡기 위해 빠르게 규모를 키우면서도 균형 있고 규율 있게, 그리고 주주를 위한 장기 값어치를 내는 데 집중하겠습니다.</p>
+<p>그럼 질의응답을 위해 길리에게 넘기겠습니다.</p>
+<p>■ 질의응답</p>
+<p>사회자: 질문하시려면 생중계 화면 오른쪽 위의 「질문하기」 탭을 누르고 질문을 적어 제출해 주십시오. 이제 질의응답을 위해 네비우스 경영진에게 넘기겠습니다.</p>
+<p>길리 나프탈로비치: 사회자님 고맙고, 다도도 고맙습니다. 첫 질문은 모건스탠리의 라이언 랜츠 님입니다.</p>
+<p>【Q1】 라이언 랜츠 (모건스탠리): 뉴저지주 바인랜드 데이터센터 부지 공청회가 표결 없이 끝났는데, 그 부지 상황을 갱신해 주시겠습니까. 생산능력은 계획대로입니까. 아직 표결이 없었다면 이 부지를 올리는 계획에 어떤 영향이 있습니까. 톰, 답해 주시겠습니까.</p>
+<p>톰 블랙웰: 예, 물론입니다. 기꺼이 하겠습니다.</p>
+<p>공청회 쪽부터 짚겠습니다. 먼저 전반적인 말씀을 짧게 드리면, 당연히 미국에서 데이터센터를 둘러싼 더 넓은 쟁점과 논쟁이 있습니다. 저희가 아주 가까이서 지켜보는 것이며, 저희는 새 지역에 들어가는 데 효과적인 접근을 갖고 있다고 대체로 느낍니다. 일찍 들어가고, 저희가 하는 일에 대해 아주 열려 있고 투명하며, 지역사회와 대화하고, 나오는 질문에 실제로 답하는 것에 근거합니다. 이것이 효과적인 접근이라고 보고, 바인랜드를 둘러싸고 뉴저지에서도 같은 접근을 해 왔습니다.</p>
+<p>바인랜드에 대해 구체적으로 말씀드리면, 전체적으로 저희는 인도 계획대로 가고 있습니다. 건설과 구축 쪽은 안드레이가 조금 더 자세히 말씀드리게 하겠습니다.</p>
+<p>공청회와 관련해 지금 무엇이 벌어지고 있는지 말씀드리면, 처음에 승인받은 부지 배치 계획의 수정에 대해 최종 승인을 구하고 있고, 그 수정은 사업의 전력원을 블룸으로 바꾸기로 한 결정에서 비롯되었습니다. 대체로 블룸으로의 전환은 지역사회 관점을 포함해 이 사업을 크게 낫게 한다고 봅니다. 현장 전력 해법이고, 조용하고 배출이 대단히 낮으면서 안정된 전력을 줍니다.</p>
+<p>이런 종류의 공청회는 모두 통상 절차의 일부이며 저희 일정에 이 단계를 넣어 두고 짭니다. 배치 계획에 대한 이번 공청회와 관련해서는, 저희 배치가 관련된 지역과 주, 연방의 모든 법과 규정을 지킨다고 자신합니다. 대중의 의견을 들은 뒤 빠르게 승인으로 갈 것으로 낙관합니다. 새 소식이 있으면 반드시 알려 드리겠습니다.</p>
+<p>이제 구축 쪽에서 몇 가지 덧붙이도록 안드레이에게 부탁드리겠습니다.</p>
+<p>안드레이 코롤렌코: 예, 톰, 그러겠습니다. 여러분, 안녕하십니까.</p>
+<p>저희는 지금까지 계약에 따라 인도해야 할 모든 분할분을 인도했습니다. 남은 분할분도 계약대로 계속 인도할 것이라 믿을 만한 근거가 다 있습니다. 덧붙이자면 건물 자체의 건설은 올여름 초에 끝났고 설비 공사가 꽤 잘 진행되고 있습니다. 블룸 연료전지 배치는 빠를 것입니다. 전체적으로 블룸으로의 전환은 이 사업에 좋은 방향 전환이었다고 봅니다. 사업 일정에 뜻있는 영향은 없을 것으로 봅니다. 톰?</p>
+<p>길리 나프탈로비치: 예, 고맙습니다. 다음 질문은 사실 문의 창구로 많이 들어온 것입니다. 마크, 이정표가 될 거래 발표를 짚어 주시겠습니까. 그 과정이 어떻게 진행되었고 이 고객이 왜 네비우스를 골랐습니까.</p>
+<p>【Q2】 마크 보로디츠키 (최고매출책임자): 물론입니다. 질문 고맙습니다. 이 수주에 대단히 들떠 있습니다.</p>
+<p>핵심 인공지능 클라우드 사업에서 10억 달러짜리 거래를 맺은 것은 시장 접근 여정에서 중요한 이정표입니다. 규모 있게 다변화된 고객 기반을 지을 수 있다는 저희 근본적인 믿음을 확인해 줍니다.</p>
+<p>네 건 모두 비슷한 양상을 따른 경쟁 수주였습니다. 저희 규모와 성능, 안정성이 차별점이었습니다. 또 각 고객이 저희를 함께 자랄 수 있는 장기 협력자로 봅니다. 모든 경우에 고객에게 이미 기존 공급사가 있었고, 어떤 경우에는 하이퍼스케일러였으며, 다음 세대 생산능력과 플랫폼으로 협력하고 넓히려 하고 있었습니다.</p>
+<p>그 수주 하나를 말씀드리겠습니다. 그 고객은 1분기 늦게 핵심 전략 협력사를 통해 저희에게 소개되었습니다. 그 고객은 대규모의 이어진 GB300 클러스터를 찾고 있었습니다. 또 앞으로 넓힐 유연성과 강한 기술 지원, 장기 전략 협력도 원했습니다. 5월에 계약을 맺을 때 그들은 저희의 빠른 대응과 투명함, 받은 세심한 지원, 그리고 지금의 미국 배치 필요와 앞으로의 주권 확장을 함께 뒷받침할 수 있는 능력을 핵심 차별점으로 꼽았습니다.</p>
+<p>저희는 지금 그들과 추가 생산능력을 논의하고 있고, 그들은 저희 추론 해법인 토큰 팩토리도 살펴보고 있습니다.</p>
+<p>이 수주는 모두 걸어 들어온 문의가 아니라 벌어 낸 수주였습니다. 계약 전에 여러 차례 대화가 있었습니다. 고객은 직접 해 보는 개념 검증으로 저희 기술을 확인했습니다. 그 가운데 한 곳은 그야말로 지금까지 겪은 최고의 개념 검증이었다고 말했습니다.</p>
+<p>저희는 이미 그 가운데 여럿과 매출 계획과 성장을 뒷받침할 후행 학습과 추론을 논의하고 있고, 그들 모두와 상당한 추가 생산능력과 베라 루빈을 비롯한 다음 세대 칩을 논의하고 있습니다.</p>
+<p>예, 이와 같은 거래가 더 있습니다. 저희 파이프라인 생성이 2분기에 다시 한 단계 올라갔고, 인공지능 원생 기업과 신생 연구소, 기업 고객에 걸쳐 10억 달러가 넘는 기회가 여럿 담겨 있습니다.</p>
+<p>길리 나프탈로비치: 마크, 고맙습니다. 다음 질문은 골드만삭스의 알렉스 뒤발 님입니다.</p>
+<p>【Q3】 알렉스 뒤발 (골드만삭스): 안드레이, 저희가 맺은 거래의 상당 몫이 2026년 말과 2027년에 들어오는 생산능력에 걸려 있습니다. 기가와트급 데이터센터 구축을 둘러싼 분위기를 감안할 때 생산능력 상승에 대한 자신은 어디서 옵니까. 개발 일정을 갱신해 주시겠습니까.</p>
+<p>안드레이 코롤렌코: 길리, 고맙습니다.</p>
+<p>저희는 올해 계약 전력에서 아주 좋은 진전을 냈고, 2026년 연말 전망을 훨씬 이르게 넘어서고 있습니다. 저희는 이제 계약 전력을 2026년 말까지 5기가와트로 올립니다. 말씀드린 계약 전력 가운데 거의 모두가 앞으로 세 해, 어쩌면 두 해에서 세 해 반 사이에 가동에 들어갈 것입니다.</p>
+<p>저희는 멈추지 않고 있습니다. 이것은 지역 확장과, 계통 전력과 계량기 뒤쪽 전력의 배합으로 이루고 있습니다. 저희는 또 오늘 이미 수백 메가와트의 계량기 뒤쪽 발전에 접근할 수 있게 확보해 두었습니다. 저희 부지를 많이 열고 앞당길 수 있게 해 주는 블룸과의 협력에도 들떠 있습니다.</p>
+<p>저희 계약의 대다수가 클라우드 계약이라는 점을 말씀드리고 싶습니다. 그 지역 안에서라면 어디서 인도할지 유연함이 있어 어느 한 곳에 대한 의존을 줄여 줍니다.</p>
+<p>부지를 넉넉히 잡고 생산능력을 넉넉히 잡는 것이 오늘 저희의 가장 높은 우선순위이며, 내일도 그럴 것이라고 봅니다. 전반적인 태도는 최대한 많은 생산능력을 배치하고 최대한 미리 지으려 한다는 것입니다.</p>
+<p>길리 나프탈로비치: 안드레이, 고맙습니다. 아르카디, 전략에 대한 질문이 여럿 들어왔습니다. 시장이 빠르게 움직이고 있습니다. 값이 오르고 있다고 하셨고 한 해에 1기가와트가 넘게 생산능력을 넓힐 계획이라고 하셨습니다. 이번 분기에 새 활동도 여럿 알리셨습니다. 이것이 더 넓은 장기 전략에 어떻게 들어맞는지 이해를 도와주시겠습니까.</p>
+<p>【Q4】 아르카디 볼로시 (최고경영자): 예, 맞습니다. 시장이 빠르게 바뀌고 있고, 사실 모두가 예상한 것보다도 빠릅니다. 저희 사업 모델과 플랫폼의 좋은 점은 둘 다 시장과 함께 빠르게 바뀔 수 있다는 것입니다.</p>
+<p>이번 분기에서만 두 가지 예를 들겠습니다.</p>
+<p>먼저 모두 보시다시피 값이 빠르게 바뀌고 있고 오르고 있습니다. 저희 모델은 생산능력을 미리 짓되 미리 팔지는 않도록 만들어졌습니다. 그래서 지금 남아 있는 생산능력이 있고, 그것을 더 짧은 기간의 훨씬 높은 마진 계약에 배정할 수 있습니다.</p>
+<p>두 번째 예는 말씀드린 대로 이번 분기에 첫 경매를 연 것입니다. 중기 계약에 대한 경매입니다. 왜 그럴 수 있었느냐 하면, 다시 말씀드리지만 배정하지 않은 자유로운 생산능력이 있었고 여러 고객이 함께 쓰는 플랫폼이 있었기 때문입니다. 저희는 이제 그 이득을 실현하고 있습니다.</p>
+<p>생산능력 쪽에서도 비슷한 유연함이 있습니다. 다시 말씀드리지만 그것이 저희가 가진 플랫폼의 전략적 우위입니다. 저희 플랫폼이 보편적이고 어떤 제3자 생산능력 위에서도 돌아갈 수 있다는 사실이 더 빠르게 자랄 기회를 주며, 그것이 바로 자산 경량 모델입니다.</p>
+<p>저희는 온전한 플랫폼의 보편성을 소프트웨어와 하드웨어 양쪽에서 수익으로 바꿀 길이 여럿 있다고 봅니다.</p>
+<p>이 모든 것을 저희는 간단하게 생각합니다. 이 시장은 계속 빠르게 움직이고 빠르게 자랄 것입니다. 저희는 사업 모델과 플랫폼이 유연하게 남아 이 모든 성장을 살릴 수 있게 하겠습니다.</p>
+<p>길리 나프탈로비치: 아르카디, 고맙습니다. 다음 질문은 울프 리서치의 아르세니예 마토비치 님이며 문의 창구에서도 여러 분이 강조하셨습니다.</p>
+<p>【Q5】 아르세니예 마토비치 (울프 리서치): 새 7억 7,500만 달러 자산 담보부 조달과 관련된 것입니다. 채권 시장이 출렁였고 전체 비용이 대체로 올랐습니다. 여기서부터도 차입에 기대는 것이 편하십니까, 아니면 시장가 지분 발행이나 어쩌면 전환사채를 통해 지분을 더 쓰실 것으로 보아야 합니까. 다도?</p>
+<p>다도 알론소: 아르세니예, 고맙습니다.</p>
+<p>저희 접근은 시장을 점치는 것이 아닙니다. 정말로 저희 접근은 알맞은 조달 수단을 알맞은 자산에 맞추면서 세 가지에 규율을 지키는 것입니다. 자본 비용, 주주 희석 최소화, 그리고 튼튼하고 건강한 재무상태표 유지입니다.</p>
+<p>저희의 첫 자본 원천은 여전히 고객 선급금과 영업활동 현금흐름입니다. 2026년에 90억 달러가 넘는 고객 선급금을 봅니다. 규모를 키워 가면서 이것이 필요한 외부 조달 금액을 곧바로 줄여 줍니다.</p>
+<p>그 너머로 자산 담보부 조달이 저희 전략의 중요한 부분입니다. 7월에 마무리한 7억 7,500만 달러 한도는 SOFR 에 250bp 를 얹은 값이었고, 배치된 기반과 투자 적격 고객의 계약된 현금흐름이 담보였습니다. 더 출렁이는 시장에서도 이런 계약된 현금흐름을 매력적인 조건으로 조달하려는 강한 수요가 있음을 보여 주었습니다.</p>
+<p>400억 달러가 넘는 약정 잔고가 있으니 이것이 크게 넓힐 수 있고 되풀이할 수 있는 조달 방식이라고 봅니다. 당연히 생산능력을 더 배치하면서 이 시장에 계속 들어갈 것으로 봅니다.</p>
+<p>자산 담보부 조달 너머로도 상당한 유연함이 있습니다. 지금 회사 차원의 차입이 거의 없으므로 그것이 사업이 커질 때 살펴볼 수 있는 추가 자본 원천입니다. 시장가 지분 발행이나 어쩌면 전환사채 같은 지분·지분 연계 조달도 추가 원천입니다. 저희는 자본을 조달할 때 그것을 다른 모든 선택지와 나란히 살핍니다.</p>
+<p>저희는 지분 연계와 자산 담보부 조달을 적극 살피고 있고 회사 차원의 차입과 다른 대안도 계속 살피고 있습니다. 전체적으로 저희 자금 상황에 아주 편하게 느낍니다. 여러 자본 원천이 있고, 자본 비용과 희석 억제, 규율 있는 재무상태표에 초점을 두고 그 사이에서 계속 최적을 찾겠습니다.</p>
+<p>길리 나프탈로비치: 다도, 고맙습니다. 다음 질문은 씨티의 타일러 래드키 님입니다. 마크에게 드리는 질문입니다.</p>
+<p>【Q6】 타일러 래드키 (씨티): 2027년 생산능력을 짧은 기간과 여러 해짜리 거래 사이에 어떻게 나눌 것으로 생각하십니까. 더 긴 거래에 서명하기 위해 기다리는 메가와트당 연 계약금액의 문턱이 있습니까.</p>
+<p>마크 보로디츠키: 타일러, 고맙습니다.</p>
+<p>들어가기 전에 저희가 하는 거래 종류를 조금 더 세밀하게 분명히 하겠습니다. 중기 계약 기간은 대체로 저희 인공지능 클라우드 고객 계약이고 그것이 사업의 핵심입니다. 세계에서 가장 야심 있는 인공지능 회사와 강한 단위 경제를 묶어 두는 곳입니다.</p>
+<p>그다음 따로, 짚어 주신 대로 더 짧은 기간의 기회가 있고 이것은 웃돈 거래입니다. 오늘 말씀드린 경매, 그리고 말씀드린 짧은 기간의 대규모 계약을 붙잡는 능력이 여기 들어갑니다.</p>
+<p>실제로 저희가 하려는 것은 하나의 변수나 하나로 묶은 지표만 보는 것이 아니라 고객 종류와 가격, 지불 구조, 기간, 거래 크기에 걸쳐 최적을 찾는 것입니다. 지금 저희 무게는 기존 고객을 챙기는 것에, 그다음 새 고객에, 그다음 조건에 있습니다. 조건은 우선순위로 가격, 그다음 선급금, 그다음 기간입니다. 그러니 순수한 메가와트당 연 계약금액보다 조금 넓습니다.</p>
+<p>저희는 또 생산능력을 얼마나 미리 파는지를 전술적으로 줄였습니다. 사실상 배치에 더 가까워서 파는 것이고, 그것이 결국 민첩함을 지키면서 얻을 수 있는 가격을 개선했습니다.</p>
+<p>저희는 생산능력의 일부를 짧은 기간과 당장의 필요에 일부러 배정하고 있습니다. 지금 실현되는 값어치를 합쳐 볼 때 그곳의 잠재력이 가장 높기 때문입니다.</p>
+<p>정리하면 올해 하반기와 내년으로 생산능력을 배치하면서 앞서 말씀드린 고객과 조건의 잣대로 중기와 단기 거래 양쪽에 걸쳐 배정하겠습니다.</p>
+<p>길리 나프탈로비치: 마크, 고맙습니다. 다음 질문은 워터타워의 제임스 키스너 님입니다.</p>
+<p>【Q7】 제임스 키스너 (워터타워): xAI 가 웃돈을 받고 연산을 팔기 시작했습니다. 그것이 인공지능 생산능력의 시장 가격에 대해 무엇을 말해 줍니까. 새 계약과 갱신에서도 비슷한 힘이 보이십니까. 네비우스에는 어떤 뜻입니까.</p>
+<p>아르카디 볼로시: 제가 받겠습니다. 아르카디입니다.</p>
+<p>분명히 저희는 네비우스에게 어떤 변화도 보지 않고 저희 계획을 바꿀 생각도 없습니다.</p>
+<p>저희는 사실상 세 곳의 큰 하이퍼스케일 클라우드와 같은 시장에서 뛰고 있습니다. 인공지능 클라우드 시장 전체가 한 해 수천억 달러에서 아마 수조 달러로 엄청나게 자라고 있습니다. 더 크게 보는 사람도 있습니다. 기존의 주요 참여자가 시장과 함께 계속 자랄 것은 의심의 여지가 없습니다. 그리고 저희 같은 독립적인 새 참여자에게도 분명히 자리가 열려 있습니다.</p>
+<p>예, 저희는 한 해에 1기가와트 생산능력을 짓고 싶습니다. 예, 그렇게 하는 회사는 많지 않습니다. 숫자가 크고 대단해 보입니다. 그런데 시장 전체는 한 해에 수십 기가와트씩 자라고 있습니다. 몇 자릿수는 더 큰 규모입니다.</p>
+<p>하이퍼스케일러가 그 많은 것을 짓지만 그들조차 전부를 지을 수는 없고, 누군가 그들을 도와 지어야 합니다. 그것은 저희가 아닙니다. 누군가 시장의 나머지를 지어야 하고 그것이 저희입니다. 그것이 저희 몫입니다. 저희에게 가장 큰 기회가 보이는 곳입니다.</p>
+<p>질문으로 돌아오면, 시장에 오는 새 참여자는 저희에게 시장을 바꾸지 않습니다. 오히려 시장을 확인해 준다고 봅니다.</p>
+<p>길리 나프탈로비치: 아르카디, 고맙습니다. 다음 질문은 베어드의 롭 올리버 님입니다.</p>
+<p>【Q8】 롭 올리버 (베어드): 열린 가중치에서의 강한 자리가 고객 사이에서 관심을 늘리고 있습니까. 로만, 이건 로만에게 드리는 질문 같습니다.</p>
+<p>로만 체르닌: 예, 길리 고맙고, 질문 고맙습니다.</p>
+<p>먼저 저희는 고객과 기업, 나아가 사회가 경쟁과 다양함에서 이득을 본다고 믿습니다. 저희는 회사를 시작할 때부터 열린 인공지능 생태계와, 묶어 두지 않는 열린 기반을 제공하는 데 뜻을 두었습니다. 그래서 고객은 유연함과 자기 데이터·모델에 대한 통제, 배치 방식의 자유를 얻습니다.</p>
+<p>규모가 커지면 경제성이 중요해집니다. 인공지능 도입의 최전선에 있는 기업이 토큰 소비 비용을 보면서 「인공지능이 과제를 풀기만 하는 것이 아니라 규모를 키울 수 있는 경제성으로 풀 수 있는가」를 묻고 있습니다.</p>
+<p>또 하나 중요한 물음은 기업과 그 구성원이 가진 전문 지식과 데이터에서 어떻게 값어치를 뽑아내 더 잘 작동하는 인공지능 시스템으로 바꾸느냐입니다. 다들 데이터가 해자이고 어쩌면 유일한 해자라고 말합니다. 이 모든 것이 기업을 더 특화된 모델 쪽으로 밀고 있습니다.</p>
+<p>열린 소스 모델은 단지 쓸 수 있어서 값진 것이 아니라, 특정 고객과 특정 기업의 특정 용도에 맞게 조율하고 학습시키고 결국 최적화할 수 있어서 값집니다.</p>
+<p>달라진 것은 열린 모델의 품질이 빠르게 좋아지고 있다는 점입니다. 동시에 산업이 저희가 처음부터 지은 유연함과 통제 쪽으로 옮겨 가고 있습니다.</p>
+<p>토큰 팩토리는 최전선 열린 모델을 나온 날부터 뒷받침하며, 그 속도가 그야말로 대단합니다. 지난 네 주만 봐도 네모트론 3 울트라, GLM-5.2, 키미 K3, 새 딥시크 V4 플래시, 미니맥스 M3 가 나왔습니다. 오늘은 새 네모트론 3.5 라이트닝이 나왔습니다.</p>
+<p>다만 쓸 수 있다는 것만으로는 모자랍니다. 저희는 품질과 비용, 성능을 해치지 않고 이 모델을 제공할 능력을 짓고 있습니다. GLM-5.2 를 예로 들면, 이 모델이 나온 순간을 「두 번째 딥시크 순간」이라고 부른 사람도 있습니다. 저희 구현은 독립적인 성능 평가와 아티피셜 애널리시스가 확인한 대로 품질 점수 100%와 앞서는 성능을 이뤘습니다. 그것이 저희를 지금 시장에서 보이는 열린 소스 모델 수요를 키우고 이끌 훌륭한 자리에 놓아 줍니다.</p>
+<p>길리 나프탈로비치: 로만, 고맙습니다. 롭의 후속 질문입니다.</p>
+<p>【Q9】 롭 올리버 (베어드): 자산 경량 제공물에 대해 이른 소식을 짚어 주시겠습니까. 고객의 초기 반응과 경제성이 핵심 사업과 견주어 어떻습니까. 아르카디, 받아 주시겠습니까.</p>
+<p>아르카디 볼로시: 예. 먼저 저희는 세계로 자라고 있지만 여전히 신생 기업이고, 저희 자본을 어디에 넣을지 아주 조심해야 합니다. 모든 시장에 한꺼번에 곧바로 들어갈 수는 없습니다. 그래서 저희는 협력사와 일하는 데 아주 열려 있고, 저희 플랫폼이 그것을 가능하게 합니다.</p>
+<p>자산 경량 모델을 알린 뒤 상당한 생산능력과 충분한 자본이 있지만 어떻게 짓고 어떻게 팔지 모르는 잠재 협력사에게서 수십 건의 문의를 받았습니다.</p>
+<p>그래픽 처리 장치가 갈수록 투자할 수 있는 자산이 되면서, 최근 소식을 보십시오, 저희는 시장에 오고 싶지만 이 생산능력을 고객에게 전달하려면 저희 도움이 필요한 회사가 갈수록 많아질 것으로 봅니다. 알맞은 기술 플랫폼과 시장 접근을 갖고 있으니 저희가 그들을 도울 수 있습니다. 그것이 바로 저희가 그들에게 쉽게 내놓을 수 있는 것이고, 그래서 자산 경량 모델입니다.</p>
+<p>이 모델은 아직 대단히 이른 단계입니다만 이른 신호에 크게 고무되어 있고 큰 잠재력이 있다고 봅니다.</p>
+<p>길리 나프탈로비치: 아르카디, 고맙습니다. 다음 질문은 모건스탠리의 라이언 랜츠 님입니다.</p>
+<p>【Q10】 라이언 랜츠 (모건스탠리): 다도, 오늘 2027년 생산능력 전부를 팔 수 있다고 하셨습니다. 투자자가 2027년을 생산능력과 가격, 매출로 어떻게 그려야 합니까. 언제 전망을 공식화하십니까.</p>
+<p>다도 알론소: 라이언, 고맙습니다. 이 통화에서 투자자에게 아마 가장 흥미로운 질문일 것입니다.</p>
+<p>이번 분기에 맺은 메가와트당 2,000만 달러가 넘고 회수 기간이 두 해가 안 되는 거래가 4분기 늦게부터 가동에 들어갈 것으로 보시면 됩니다. 이것이 내년 초 가격의 기준선이 될 수 있습니다. 저희가 오늘 이미 계획한 생산능력을 다 팔 수도 있었기 때문입니다. 다만 저희는 그렇게 하지 않기로 했고, 그것은 앞으로의 가격 흐름에 대한 자신을 나타냅니다.</p>
+<p>그리고 당연히 생산능력도 이 식의 큰 부분이며, 저희는 2027년에 2026년까지 이미 한 것과 2026년에 앞으로 할 것보다 훨씬 많은 생산능력을 배치할 것입니다. 생산능력과 가격 양쪽에서 예상하는 흐름 때문에 2027년에 대단히 들떠 있습니다. 다만 공식 가이던스는 올해 안에 드리겠습니다.</p>
+<p>그리고 여기에 더해 자산 경량 모델과 행위형·추론 해법 같은 값어치 높은 서비스가 매출에서 갈수록 큰 몫을 차지하면서 마진도 더 높게 받쳐 줄 것으로 본다는 점을 잊지 마십시오.</p>
+<p>길리 나프탈로비치: 다도, 고맙습니다. 다음 질문은 캔터의 브렛 크노블라우흐 님입니다.</p>
+<p>【Q11】 브렛 크노블라우흐 (캔터): 연말에 800메가와트에서 1기가와트로 마칠 것으로 계속 보십니까. 안드레이, 받아 주시겠습니까.</p>
+<p>안드레이 코롤렌코: 예, 물론입니다. 예, 저희는 올해 연결 전력 800메가와트에서 1기가와트라는 안내를 그대로 이룰 것으로 봅니다.</p>
+<p>바인랜드가 2027년으로 넘어가느냐는 부분도 있었습니다. 아닙니다. 바인랜드는 2026년 생산능력과 연결 전력의 일부입니다.</p>
+<p>말씀드리고 싶은 것은 연결 전력이 데이터센터를 뜻하고, 데이터센터에서 매출까지는 몇 단계가 더 있다는 점입니다. 데이터센터를 시운전하고, 망을 짓고, 클러스터를 짓고, 플랫폼을 배치하고, 그다음 고객을 태우고, 그다음 매출이 나기 시작합니다. 그것이 몇 달 걸리고, 그래픽 처리 장치의 세대 교체에 따라서도 달라져 연결 전력과 매출 사이에 시차가 생깁니다.</p>
+<p>800메가와트에서 1기가와트라는 안내는 예, 연결 기준으로 맞습니다. 다만 실제로 도는 것은 2027년 상반기 내내로 보시는 것이 맞겠습니다.</p>
+<p>길리 나프탈로비치: 안드레이, 고맙습니다. BNP 파리바의 스테판 슬로윈스키 님에게서도 질문이 왔는데, 특히 3분기의 메가와트당 4,000만 달러 수익화에 대한 것입니다.</p>
+<p>【Q12】 스테판 슬로윈스키 (BNP 파리바): 그것이 베라 루빈 생산능력을 파는 초기 가격을 나타냅니까. 안드레이, 베라 루빈 생산능력의 상승을 말씀해 주시겠습니까.</p>
+<p>안드레이 코롤렌코: 예, 물론입니다.</p>
+<p>저희 실험실에는 이미 꽤 오래전부터 베라 루빈이 있습니다. 이미 베라 루빈에서 기대한 결과를 얻고 있습니다.</p>
+<p>먼저 말씀드리고 싶은 것은, 그레이스 블랙웰에서 베라 루빈으로 가는 단계가 기술 관점에서 이전 세대에서 그레이스 블랙웰로 가는 단계보다 다소 쉽다는 점입니다. 저희는 올해 늦게나 내년 초에 베라 루빈 배치를 시작해 내년 내내 이어 갈 것으로 봅니다.</p>
+<p>길리 나프탈로비치: 예, 그 질문의 앞부분과 관련해 새 시장 접근 방식에 대한 질문이 문의 창구로 많이 들어오고 있습니다. 마크, 좋은 주제일 것 같습니다. 분기가 끝난 뒤 생산능력 경매와 짧은 기간의 대규모 학습 거래를 모두 시험해 보셨습니다. 이 방식 뒤의 전략과 그것이 가격에 대해 말해 준 것을 짚어 주시고, 여전히 인수 확약 방식인지도 말씀해 주십시오.</p>
+<p>【Q13】 마크 보로디츠키 (최고매출책임자): 길리, 고맙습니다.</p>
+<p>이제는 시장이 대단히 역동적이고 빠르게 움직인다는 데 모두 동의하시리라 봅니다. 저희는 인수 확약 사업을 더 낫고 더 온전하게 이해하려고 신호와 실마리를 찾을 길을 늘 찾고 있습니다. 저희는 무엇보다 배우고 확인하면서, 규율 있게 고객 관계를 쌓으려고 이 활동을 시작했습니다.</p>
+<p>앞서 말씀드린 짧은 기간의 대규모 학습 생산능력 거래는, 구체적으로 이 경우 GB300 클러스터를 석 달에서 여섯 달 동안 웃돈을 내고 전용으로 쓰려는 고객입니다. 이 고객에게는 모델 발표를 앞둔 시간이 정해진 대규모 학습, 또는 강화학습 후행 학습 집중 작업 같은 구체적인 요구가 있습니다. 모델 세계에서는 몇 주가 중요하다는 말을 거듭 듣고, 안정되고 성능 좋은 인공지능 연산에 대한 접근도 그렇습니다. 이 고객은 정해진 기간 동안의 속도와 확실함에 값을 낼 뜻이 있습니다.</p>
+<p>한편 경매는 온전히 명확한 가격 발견에 대한 것입니다. 오늘 환경에서는 판매 주기를 지나는 동안에도 시장 가격이 말 그대로 바뀔 수 있습니다. 어려운 것은 어느 순간에든 저희 제공물의 공정한 값어치를 단단하게 가늠하는 일입니다. 경쟁사 가격, 애널리스트 의견, 심지어 예측 시장 같은 표준적인 참조점이 다 제각각입니다. 그래픽 처리 장치 하나에 사려는 사람이 여럿인 시장에서 저희는 시장이 직접 말해 주게 합니다.</p>
+<p>경매 결과는 저희가 전에 본 적 없는 15% 높은 값이었고, 블랙웰 파이프라인보다 20% 높았습니다. 또 낙찰자가 그 경험에 대단히 만족했습니다. 그들은 확인된 가격과 필요한 연산에 대한 접근의 확실함이 함께 온다는 점을 특히 꼽았습니다. 그리고 다음 회차에도 참여할 계획이라고 알려 왔습니다.</p>
+<p>그러니 여기서 가져가실 것은 이것이 고객 값어치를 확인해 주면서 그 자체로도 수익성이 있다는 점입니다. 저희는 전체 생산능력의 작은 몫을 써서 가격을 발견하고 값어치를 확인하는 활동을 밀고 있습니다. 이것이 2027년으로 들어가면서 저희 생산능력과 시장을 가늠하는 데 도움이 될 것입니다. 둘 다 저희 가격과 구성 전략, 거래 협상에 넓게 영향을 줄 것이며, 본래 배치까지의 주기가 더 빠릅니다.</p>
+<p>길리 나프탈로비치: 마크, 고맙습니다. 2027년부터 1기가와트가 넘는 새 생산능력을 배치하는 것에 대한 질문이 많이 들어오고 있습니다. 다도, 이 규모의 설비투자를 어떻게 조달할 계획이고 자금 원천의 우선순위를 어떻게 두는지 짚어 주시겠습니까.</p>
+<p>【Q14】 다도 알론소 (최고재무책임자): 물론입니다.</p>
+<p>이해하실 것은 저희에게 성장을 조달할 여러 자본 웅덩이가 있고, 2027년과 그 너머에 배치할 계획인 생산능력을 조달할 능력에 아주 편하게 느낀다는 점입니다.</p>
+<p>분명히 첫 원천은 영업활동 현금흐름입니다. 저희는 이미 양의 영업활동 현금흐름을 내고 있고 사업이 커지면서 뜻있게 늘어날 것으로 봅니다.</p>
+<p>그다음은 고객 선급금입니다. 2분기에 확보한 조건이 관련 설비투자의 50%에서 60%를 덮습니다. 앞으로 이 비율을 더 높이는 것이 저희 목표의 하나입니다.</p>
+<p>셋째로 투자 적격 고객과의 장기 계약이 매력적인 조건으로 자산 담보부 조달을 할 아주 튼튼한 바탕을 줍니다. 지금 빌릴 수 있는 약정 잔고가 400억 달러쯤이고, 2분기에 이미 이 조달 원천을 쓰기 시작했습니다.</p>
+<p>그 너머로 회사 차원의 차입과 지분 성격의 조달이라는 추가 유연함이 있고, 아직 뜻있게 쓰지 않았습니다. 규모를 키우면서 튼튼한 재무상태표를 지키려고 이 원천 사이의 균형을 계속 규율 있게 잡겠습니다.</p>
+<p>저희는 또 그래픽 처리 장치를 자산군으로 보는 조달 기회가 나타나는 것도 봅니다. 그래픽 처리 장치를 독립된 자산으로 조달하려는 반응과 관심이 늘어나는 것을 보았고, 저희는 이 시장의 잠재력을 굳게 믿습니다. 시간이 지나면 이것이 또 하나의 매력적인 자금 원천이 될 수 있습니다.</p>
+<p>전체적으로 오늘 저희 재무상태표에 정말 편하게 느끼고, 재무 규율을 지키면서 이 다변화된 조달 전략으로 2027년과 그 너머의 성장을 조달할 능력에 자신이 있습니다.</p>
+<p>길리 나프탈로비치: 다도, 고맙습니다. 다음 질문은 문의 창구의 투자자 한 분이 주신 것입니다. 로마, 시장에서 토큰을 최대한 끌어 쓰는 것과 관련해 무엇이 보이며, 그것이 토큰 팩토리와 타빌리의 사용이나 채택에 영향을 주고 있습니까.</p>
+<p>【Q15】 로만 체르닌 (최고사업책임자): 예, 질문 고맙습니다.</p>
+<p>먼저 6월에 연 첫 인플렉션 행사를 다시 말씀드리고 싶습니다. 아마 그때 저희가 제품 전략을 처음 공개적으로 말씀드렸고, 규모 있는 베어메탈 기반부터 행위형 층까지 개발자가 필요로 하는 곳에서 만나기 위해 인공지능 클라우드를 층층이 지었다고 설명드렸습니다.</p>
+<p>분명한 흐름은 인공지능 시스템이 실제 운영으로 들어가고 있다는 것입니다. 코딩이 가장 눈에 띄는 예입니다만 코딩에만 한정되지 않습니다. 저희는 레볼루트와 마스터카드의 활용 사례처럼 금융 서비스에서, 쇼피파이처럼 고객 경험과 절차를 개선하는 전자상거래에서 긴 호흡의 행위형 작업 흐름을 봅니다. 예를 들어 의료의 소드 헬스나 마케팅 자동화 같은 다른 영역에서도 그렇습니다.</p>
+<p>저희는 늘 그렇듯 스스로에게도 첫 고객입니다. 지난 클라우드 출시에 나간 저희 자체 기반 대리자 이호는 토큰 팩토리가 제공하는 열린 소스 모델 위에서 돕니다.</p>
+<p>고객이 겪는 어려움은 여러 모델과 추론 엔진, 도구를 엮은 복잡한 시스템의 규모를 키우는 일입니다. 저희는 안정되고 성능 좋은 추론과 후행 학습을 위한 토큰 팩토리, 그리고 근거를 대는 타빌리를 비롯한 서비스 묶음으로 이를 풀도록 돕습니다. 특히 기업이 검색이 내장된 닫힌 생태계에서 더 열린 생태계로 옮겨 가면서 그렇습니다.</p>
+<p>행위형 인공지능과 클래리파이 팀은 토큰 팩토리 작업에 온전히 합쳐졌고 이미 저희 로드맵 안에서 결과를 내고 있습니다. 저희는 주요 열린 모델 출시에 나온 날부터 대응하고, 출시 뒤 성능을 재서 최적화하며, 앞서 말씀드린 대로 독립 평가에서 계속 앞선 추론 플랫폼으로 꼽힙니다.</p>
+<p>2분기는 또 타빌리가 네비우스 안에서 보낸 첫 온전한 분기였습니다. 개발자 공동체가 2월 100만 명에서 250만 명 넘게 자랐습니다. 자율 대리자가 쓰도록 만든 열쇠 없는 논문 검색을 내놓았고, 기업 배치를 위한 인증도 여럿 받았습니다.</p>
+<p>저희는 또 더 많은 고객이 자기 모델을 후행 학습시키면서, 운영 단계만이 아니라 개발 주기 내내 추론과 근거 대기에 대한 추가 수요가 생기는 것을 봅니다. 강화학습 실행과 평가, 합성 데이터 생성, 근거를 댄 학습 작업 흐름 모두 상당한 추론 생산능력과 외부 정보에 대한 안정된 접근을 필요로 합니다.</p>
+<p>이 흐름은 매력적인 총소유비용을 주고 다양한 작업을 뒷받침하는, 수직으로 통합된 플랫폼을 짓는다는 저희 전략을 확인해 줍니다. 저희는 학습과 후행 학습에서 추론과 근거 대기까지 인공지능의 온전한 생애 주기에 걸쳐 고객을 모시고자 합니다. 여기서 저희 기반과 소프트웨어가 강한 제공물로 만나며, 저희는 이제 겨우 시작했습니다.</p>
+<p>새 작업은 물리적 기반에도 새 요구를 가져옵니다. 다시 말씀드리지만 저희는 온전한 층을 짓기에 그것을 다룰 수 있습니다. 안드레이가 말한 새 세대 그래픽 처리 장치를 들여오는 것만이 아니라, 행위형 조율과 도구 호출, 데이터 준비가 중앙처리장치를 많이 쓰기 때문입니다. 저희는 그래픽 처리 장치 무리와 나란히 Arm 과 중앙처리장치 배치도 늘리고 있습니다.</p>
+<p>길리 나프탈로비치: 고맙습니다. 이것으로 오늘 실적 통화를 마칩니다.</p>
+<p>사회자: 이것으로 오늘 통화를 마칩니다. 함께해 주셔서 고맙습니다. 이제 연결을 끊으셔도 됩니다.</p>
+</div>
+</details>
+<details class="src" data-orig="en">
+<summary>A-1. 원문 (영문 트랜스크립트) — 대조용</summary>
+<pre style='white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink2);font-family:inherit;margin:0'>Operator: Welcome to Nebius Group&#x27;s Q2 2026 earnings conference call. The presentation will be followed by a Q&amp;A session. If you would like to ask a question, you can click on the Ask a Question tab in the top right of the live stream player. Then just type in your question and click submit. You can submit questions at any time during the presentation, and the Nebius management team will try and answer them during the Q&amp;A portion of the call. I will now hand over to Gili Naftalovich, Head of Investor Relations, to start the call.
+
+Gili Naftalovich: Hi everyone, and welcome to Nebius&#x27; second quarter 2026 earnings conference call. Joining us on the call today, we have our CEO, Arkady, our CFO, Dado, and the broader Nebius management team. Before we get started, I&#x27;ll quickly cover the Safe Harbor. Some of the statements that we make today regarding our business operations and financial performance may be considered forward-looking. Such statements are based on current expectations and assumptions that are subject to a number of risks and uncertainties. Actual results could differ materially. Please refer to our Form 20-F for a list of our risk factors. We undertake no obligation to update any forward-looking statements. During this call, we will present both GAAP and non-GAAP financial measures. A reconciliation of non-GAAP to GAAP measures is included in today&#x27;s earnings press release. All earnings- related documents are distributed and available to the public through our investor relations website, which can be found at nebius.com. I&#x27;d like to turn the call over to Arkady.
+
+Arkady Volozh: Thanks, Gili, and welcome everyone to our call today. I would like to provide our investors with a better understanding of our business model. We had an excellent quarter. The demand for what we&#x27;re building continues to be enormous, and we have the right business model to capture it. We build capacity ahead of contracts and use our multi-tenant cloud and our software stack to support our customers, AI natives, agentic AI leaders, Neolabs, and some of the most sophisticated enterprises. Our strategy is working. We choose when to sell, to whom we sell, and on what terms, and how we finance everything. This flexibility allows us to meet the needs of independent AI builders and to support an open, diverse, and competitive market. We address customer needs with three types of deals. Each has a different duration, pricing, and role in our business. First, for our core AI cloud business. We have mid-term contracts of one to three years with the world&#x27;s most ambitious AI companies. This quarter alone, we closed four landmark deals with Reflection, Cohere, as well as with a scale U.S. Neolabs and a large U.S.-based quant trading firm. These deals were for an average of more than $1 billion each. They present a yield of $20 million-$25 million per megawatt, with upfront payments that cover 50%-60% of the associated CapEx. Most importantly, we could sell today our entire 2027 capacity on these terms if we wanted to. We are not doing this. We see that we can achieve higher value by retaining some capacity to serve shorter- term and immediate client needs. Here we come to the second type of deal. This is shorter- duration capacity, typically for up to six months, for customers with an immediate time-bounded need with high-value requirements. For this, they are ready to pay a significant premium. We are negotiating deals for $40 million-$50 million per megawatt range, and sometimes above, under this model. One of such deal has been signed just recently, by the way. Both deal terms I just described are all coming online later this year, so they will not have any material effect on our 2026 revenue guidance. However, they will definitely affect our 2027 revenue and beyond. The third deal type, as we noted many times in the past, is our long-term contracts with investment-grade customers. They serve an important purpose. They help us to finance our build-out faster and more efficiently. The secured debt facility we raised in July was on the back of one of these deals, and with $40 billion in contracted backlog, we will do more of this. We are constantly building, innovating, and developing our software stack, talking energetic offerings and services. Today, I would like to focus on different types of innovations from this quarter. We launched our first capacity auction. It was very successful and cleared at the highest price we have seen for the Blackwell generation of chips, 15% above the highest price we ever charged before. This gives us a strong signal on the value of this capacity in the market in real-time. This was an innovation of sorts on the go-to-market side. On the capacity side, we are also innovating in how we build. For example, our asset-light partnership model, which we introduced this quarter, provides an additional way for us to scale. This model addresses the two constraints of our industry, which is capital and capacity. Partners finance, build, and operate the facilities. Whereas Nebius brings the full- stack platform and the demand. We provide value-added services that sit on top of our partners&#x27; infrastructure, which delivers us with high- margin revenue and requires minimum balance sheet capital. This model has the potential to unlock new capacity for us in 2027 and beyond. We continue to build our future capacity pipeline through our own and co-located sites, and today raise our year-end contracted power target to 5 GW. Our future capacity pipeline effectively makes Nebius one of just a few companies in the world able to build more than 1 GW of new capacity a year, and we plan to do so in 2027. To close, everything we set out to do this quarter, we have done, and in most cases, we have done more. Landmark deals in our core market on better terms than we expected. Capacity is rising to meet demand, and a platform meeting the needs of the industry. We are not just reporting a strong quarter behind us, it is much more than that. We see the demand, we see the supply, we see deal terms for 2027 and beyond. Even our future capacity plans, including for 2027, we cannot be more excited about the future. On this optimistic note, let me hand it over to Dado.
+
+Dado Alonso: Thank you, Arkady. We enter the second half of the year with strong momentum as we successfully executed our strategy in the first half. We again delivered triple- digit revenue and ARR growth in Q2, even before most of our 2026 capacity comes online in the second half of the year. This was coupled with a significant expansion in adjusted EBITDA margin while strengthening our funding position, which was supported by substantial customer prepayment terms and expanded sources of our capital. This start is strong and keeps us on track to achieve both our strategic and financial objectives for the year. I will touch on the progress we achieved in Q2, share details on our financial results, and conclude with our annual guidance, which we are reaffirming today. Please note that all comparisons are year-over-year, unless noted otherwise. Let us start with revenue and ARR. In Q2, we grew group revenue by 454% to $582 million, up 46% from last quarter. Our Nebius AI business grew even faster, increasing 514% from last year to $575 million and generating 98% of group revenue. Annualized run- rate revenue reached $3 billion at the end of June, up 598% and increased 56% from $1.9 billion at the end of March. Revenue was driven by capacity added in Q1, higher utilization, and high- margin revenue from our new asset-light business model, Token Factory, and our recent acquisitions. Higher utilization was driven by improvements in our underlying infrastructure efficiency. Once again, we sold out of capacity because as fast as we bring capacity online, we can sell it. Turning to profitability. Group adjusted EBITDA was $236 million compared to a loss of $21 million a year ago, and $129.5 million last quarter. Group adjusted EBITDA margin was 41%, up from 32% in Q1. Our Nebius AI business generated adjusted EBITDA of $286 million at a margin of 50%. The delta between the group and the Nebius AI business margin reflects our investments in Avride and TripleTen. Both are still early-stage companies, and we expect the Nebius AI business to continue to represent the significant majority of group adjusted EBITDA. The increase in profitability is a result of higher revenue and the early contribution of our asset-light model, as well as Token Factory and our recent acquisitions. Even as we continue to invest in growth, we see a clear path to capturing more margin, not just this year, but in 2027 and well beyond. We have visibility into pricing and expect capacity coming online from our own data center to begin improving margins in the second half of next year. Now, turning to our balance sheet. Prepayments from our customers reached an all-time high in the quarter. Roughly 70% of the deals we closed in Q2 included an up from prepayment. In total, customers&#x27; prepayments will bring in more than $9 billion of up-front funding this year, directly reducing the capital we need from debt and equity. Operating cash flow was $2.3 billion in the quarter, and we ended the period with $8 billion in cash and cash equivalents. In Q2, we also tapped our at- the- market equity program. We issued 12.7 million Class A shares at a weighted average price of $224 per share, generating gross proceeds of approximately $2.8 billion. As of June 30, 12.3 million shares remained available under the program. We view the ATM as a flexible funding tool, and it remains an option in our arsenal rather than a commitment. In July, we announced our first asset-backed debt facility for $775 million. This facility is secured against contracted cash flows and priced at a modest spread over benchmark rates. Its rate today is equivalent to a mid-single-digit percentage. We have more than $40 billion of additional customer commitments at similar terms based on the strategic deals we have entered into with investment-grade companies. We will continue to diversify our funding sources while maintaining a balanced mix of debt and equity. We are progressing on additional asset-backed financing and continue to evaluate corporate-level debt and additional financing instruments. Turning next to CapEx. In Q2, capital expenditures were approximately $5.7 billion, driven primarily by purchases of GPUs, GPU-related hardware, and by our data center expansion. Our capital investments to date position us to achieve our capacity plans for the year. Let me turn to outlook. The solid progress we have achieved in the first half of the year bolsters our confidence in our outlook for 2026. As such, we are reaffirming our full- year 2026 guidance across all metrics. We continue to expect annualized run- rate revenue of $7 billion-$9 billion, group revenue of between $3 billion and $3.4 billion, group adjusted EBITDA margin of approximately 40%, and capital expenditures of $20 billion-$25 billion. We remain confident in our ability to accelerate capacity deployment in the second half of the year and expect capacity deployed late in Q2 to begin contributing to revenue in Q3. As Arkady said, we are now building capacity for 2027 demand, supported by customer commitments already in place and providing near-term visibility into the revenue associated with this investment. Finally, we are actively pursuing opportunities to generate incremental high-margin revenue from our new models, our auction, our short-term capacity deals, as well as our asset-light business. In summary, our strong Q2 performance reflects rigorous execution to scale the business profitability. We delivered solid revenue growth, we increased profitability, we opened a new capital-efficient path to capacity, and we expanded our funding alternatives. As we look ahead, we will continue to scale rapidly to capture the opportunity in front of us while remaining balanced, disciplined, and focused on delivering long-term value for our shareholders. With that, I will turn the call over to Gili for Q&amp;A.
+
+Operator: If you would like to ask a question, please click the Ask a Question tab in the top right of the live stream player. Then just type in your question and click submit. I will now hand back to the Nebius management team for the Q&amp;A session.
+
+Gili Naftalovich: Thank you, operator, and thank you, Dado. Our first question comes in from Ryan Lantz from Morgan Stanley.
+
+Ryan Lantz: With the Vineland, New Jersey data center site hearing adjourning without a vote, can we just get an update on the site? How is capacity tracking? With no vote taking place yet, how could this impact plans to ramp this site? Tom, can you help us answer that?
+
+Tom Blackwell: Yeah, sure. Happy to. I will start by touching on the public hearing side of things. I guess maybe just one quick sort of general comment. Obviously, there is a broader set of issues and debate around data centers in the U.S. These are things that we track very closely, and we have generally found that we have an effective approach to moving into new regions, which is based on coming in early, being very open, transparent about what we are doing, engaging with the community, and actually answering the questions that come up. We find that this is an effective approach and the same approach that we have been applying in New Jersey around Vineland. Specifically around Vineland. Overall, we are on track with our delivery, and I will let Andrey speak in a bit more detail about that from the kind of construction and build outside. With respect to the public hearing, what is happening right now? Data want to seek and final approval for the amendment to their originally approved site layout plan, and the amendment to the site layout plan was a result of the decision to switch from the project&#x27;s power source to Bloom. I would say generally that the switch to Bloom, we think significantly enhances the project, including from a community perspective. It is an on-site power solution, delivering reliable power quietly and ultra-low emissions. I would also say these types of hearings, these are all part of the normal process, and we very much build them into our schedule with these steps in mind. With respect to this hearing on the layout plan. We&#x27;re confident that the layout complies with all the applicable local, state, and federal laws and regulations. We&#x27;re optimistic that once the public has been heard, this will move quickly to approval. We&#x27;ll definitely keep you updated as we have more news. With that, maybe I can ask Andrey to add a couple of points just from the build outside.
+
+Andrey Korolenko: Yeah, sure, Tom. Hello, everyone. Well, we delivered all the tranches that we were required to deliver under the contract up to date. We have all the reasons to believe that we will continue to deliver the remaining tranches as required by the contract. Probably to add color, construction of the building itself finished earlier this summer, and engineering fit-out is progressing fairly well. Bloom fuel cells deployment should be fast. Overall, the switch to Bloom has been a variable and a good pivot for the project, we believe. With no significant impact expected on the project timeline. Tom?
+
+Gili Naftalovich: Okay. Thank you. Our next question is, we&#x27;re getting a lot of questions actually on this from the portal. Marc, maybe you can help us talk through our landmark deal announcements. Can you characterize how those processes ran and why these customers chose Nebius?
+
+Marc Boroditsky: Certainly. Thank you for the question, and we are very excited about these wins. Closing billion-dollar deals in our core AI cloud business is an important milestone in our go-to-market journey. It confirms our fundamental belief that we can build a diversified customer base at scale. All four were competitive wins following a similar pattern. Our scale, performance, and reliability were the differentiators. Also, each customer sees us as a long-term partner they can grow with. In all cases, the customer already had an existing supplier, in some cases a hyperscaler, and they were looking to partner and expand with next-generation capacity and a platform. As a matter of fact, let me tell you about one of these wins. They were introduced to us by a key strategic partner late in Q1. The customer was looking for a large-scale contiguous GB300 cluster. Also, flexibility for future expansion, as well as strong technical support and a long-term strategic partnership. When we closed with them in May, they cited our responsiveness, our transparency, the white- glove support they received, and our ability to provide their current U.S. deployment needs as well as future sovereign expansion as key differentiators. We are now in discussions with them for more capacity, and they are exploring our inference solution, Token Factory. All of these wins were earned wins, not inbound walk-ins. We had multiple engagement cycles before closing. The customers validated our technology through hands-on POCs. One of them told us it was quite literally the best POC they have ever had. We are already in discussions with several of them on post-training and inference to support their revenue plans and growth, and with all of them on significant additional capacity and next-generation chips, including Vera Rubins. Yes, we have more deals just like them. Our pipeline generation stepped up again in Q2 and includes multiple opportunities over $1 billion, spanning AI natives, Neolabs, and enterprises.
+
+Gili Naftalovich: Thank you, Marc. The next question we have comes from Alex Duval, Goldman Sachs.
+
+Alex Duval: Andrey, a large share of the deals we signed are tied to capacity arriving in late 2026 and through 2027. Given the sentiment around gigawatt-scale data center build-out, what gives you the confidence in our capacity ramp, and can you provide an update on our development timeline?
+
+Andrey Korolenko: Thank you, Gili. Well, we made very good progress this year with our contracted power, and we are exceeding our end-of-the-year projections much earlier, for 2026. We will be raising, or we are raising, actually the contracted power to 5 GW now, by the end of 2026. Almost all of that power will come online over the next three, maybe two, three point five years out of the contracted power, that number that we&#x27;ve mentioned. We are not stopping, actually. This is being achieved by different regional expansion and the mix of grid power and behind- the- meter power. We also working and secured to have the access to the hundreds of megawatts of the generation behind the meter power already as of today. We&#x27;re also excited about our partnership with Bloom, which allows us to unlock and expedite a lot of our sites. I wanted to mention that the vast majority of our contracts is the cloud contracts, where we have the flexibility where, within the region, we can deliver it, reducing the dependency on any one location. Over-provisioning the size, over-provisioning the capacity is our highest priority for today, and I believe it will be the case for tomorrow as well. General approach is, we deploy as much capacity as we can, and we try to build in advance as much as we can as well.
+
+Gili Naftalovich: Thank you, Andrey. Arkady, we&#x27;ve had a number of questions come in on our strategy. The market is moving quickly. You mentioned prices are increasing, and you plan to expand capacity by more than 1 GW per year. You also announced a lot of new initiatives this quarter. Help us make sense of how these fit into our broader long-term strategy.
+
+Arkady Volozh: Yes, you&#x27;re right. The market is evolving rapidly, actually, even more rapidly than everybody expected. The good thing about our business model and our platform as well is that they both allow us to evolve rapidly with the market. I will give you a couple of examples from just this quarter. First, as we all see, prices are changing fast, they&#x27;re growing. Our model was built to build capacity in advance, but not to pre-sell it in advance. That is why we have this available capacity now that can allow us to allocate it to shorter- term and much higher- margin contracts. The second example would be, as I mentioned, we also launched our first auction this quarter. This is the auction for the midterm contract. Why were we able to do so? Because again, we had free unallocated capacity, and we had our multi-tenant platform. We are just realizing the benefits from it. We have similar flexibility on the capacity front. Again, it is a strategic advantage of the platform we have. The fact that our platform is universal and able to work on any third-party capacity gives us an opportunity to grow even faster, and this is what our asset-light model is all about. We see there are multiple ways to monetize the universality of our full- stack platform on both the software and hardware parts of it. The way we think about all of this is simple. This market is going to continue to move quickly and to grow quickly. We will be sure that our business model and platform will stay flexible to allow us to capitalize to use all this growth.
+
+Gili Naftalovich: Thanks, Arkady. Our next question comes from Arsenije Matovic from Wolfe Research and was emphasized by many others from our portal.
+
+Arsenije Matovic: It relates to our new $775 million asset-backed financing. Debt markets have been volatile, and all-in costs have generally moved higher. Are you still comfortable leaning on debt from here, or should we expect greater use of equity through the ATM or perhaps a convertible? Dado?
+
+Dado Alonso: Thank you, Arsenije. Our approach is not about making a call on the markets. Really, our approach is to match the right financing instrument with the right asset while remaining disciplined about three things: our cost of capital, minimizing shareholder dilution, and maintaining a strong and healthy balance sheet. Our first sources of capital remain customer prepayments and operating cash flow. We expect more than $9 billion of upfront customer prepayments in 2026. Clearly, this directly reduces the amount of external financing we need as we continue to scale. Beyond that, asset-backed financing is an important part of our strategy. The $775 million facility we completed in July, priced as SOFR plus 250 basis points, was backed by deployed DPUs infrastructure and contracted cash flows from an investment-grade customer. It demonstrated that even in a more volatile market, there is a strong demand to finance these contracted cash flows on attractive terms. Look, with more than $40 billion of committed backlog, we believe this is a highly scalable and repeatable financing model. Obviously, we expect to continue accessing this market as we deploy additional capacity. Also, beyond asset-backed financing, we have significant flexibility. We currently have almost no corporate-level debt, so that represents an additional source of capital that we can evaluate as the business scales. Equity and equity-linked financing, such as the ATM or potentially convertibles, offer additional sources of funding. We evaluate those alongside all of our other funding options as we source of capital. We are actively considering further equity-linked and asset-backed financing options and continue to evaluate corporate-level debt and other financing alternatives. Overall, we remain very comfortable with our funding position. We do have multiple sources of capital available to us, and we will continue to optimize across them with a focus on cost of capital, limiting dilution, and maintaining a disciplined balance sheet.
+
+Gili Naftalovich: Thank you, Dado. Our next question comes from Tyler Radke with Citi. Marc, this one is for you.
+
+Tyler Radke: How do you think about the mix of allocating 2027 capacity between short-dated capacity versus multi-year deals? Is there a threshold of ACV per megawatt you are waiting for on the longer-dated deals to sign into those?
+
+Marc Boroditsky: Thank you, Tyler. Before I dive in, let me just make sure and clarify the deals with a little bit more nuance- the type of deals that we&#x27;re doing with a little bit more nuance. Our medium- term, or midterm, contract durations are, for the most part, our AI cloud customer agreements, and that&#x27;s our core of our business. That&#x27;s where we&#x27;re locking in strong unit economics with some of the world&#x27;s most ambitious AI companies. Then separately, as you called out, we have the shorter- term opportunities and durations, and these are premium deals. That includes, as an example, the auction that we described today, as well as the ability to capture sort of the shorter- term scale contracts that we mentioned. In practice, what we strive to do is to optimize across customer type, price, payment structure, duration, and deal size, rather than strictly looking at a single variable or a compiled metric. Our current emphasis is taking care of existing customers, followed by new logos, and then terms. Terms in order of priority, including price, then upfront prepayment, then duration. So a bit wider than purely ACV per megawatt. We have also, at the same time, tactically shortened how far in advance we sell capacity. In effect, selling closer to deployment, which, at the end of the day, has improved the pricing that we can derive while preserving our agility. We&#x27;re deliberately allocating a portion of capacity for short-term and immediate needs because that is where we currently see the highest potential for combined realized value. To summarize, as we deploy capacity looking towards the latter half of this year and into next year, we will allocate across both medium- and short-term deals, using this with our customer and terms lens that I mentioned earlier.
+
+Gili Naftalovich: Thank you, Marc. This next question comes from James Kisner at Water Tower.
+
+James Kisner: xAI has begun selling compute at premium prices. What does that say about market pricing for AI capacity, and are you seeing similar strength on new contracts and renewals? What does this mean for Nebius?
+
+Arkady Volozh: I will take it. It&#x27;s Arkady. Definitely, we don&#x27;t see any change here for Nebius, or in our plans to change. We are playing basically on the same market as the three big hyperscale clouds. The whole AI cloud market is growing massively from hundreds of billions of dollars per year to probably trillions. Some people say more. There is no doubt that the main existing players will continue to grow with the market, right? There is also definitely an opening for new entrants, for the independent players like us. Yes, we want to build a gigawatt capacity per year. Yes, there is not so many companies doing that. The numbers look great, big, but the market as a whole is growing by 10s of gigawatts per year. It&#x27;s like multiples of order larger. The hyperscalers are those who build a lot of this, but even them, they definitely cannot build all of it, and somebody needs to help them to build. That&#x27;s not us. Somebody needs to build the rest of the market, and that will be us. This is our part. This is where we see the biggest opportunity for us. Coming back to the question, new players coming to the market don&#x27;t change the market for us. They actually just, I think, validate the market.
+
+Gili Naftalovich: Thank you, Arkady. Our next question is from Rob Oliver from Baird.
+
+Rob Oliver: Is your strong positioning in open weight driving an increase in friends among clients? Roman, I think this one&#x27;s for you.
+
+Roman Chernin: Yeah. Thank you, Gili, and thank you for the question. First of all, we believe that customers, businesses, and even society benefit from competition and diversity. We were committed to an open AI ecosystem from the beginning of the company and to providing open infrastructure without locking. So customers get flexibility, control over their data and models, freedom in how they deploy. At scale, the economics matter. Companies at the frontier of VI adoption are seeing the cost of token consumption and asking, &quot;Can AI not only solve the task but do so with economics that allow it to scale?&quot; Another important question is how to extract value from specialized knowledge and data held within enterprises and by their people and convert it into better- performing AI systems. Everybody is saying that data is the mode, and maybe the only mode. All of this is driving companies towards more specialized models. Open- source models are valuable, not simply because they are available, but because they can be tuned, trained, and eventually optimized for a particular use case of a particular customer, a particular business. What has changed is that the quality of open models is improving rapidly. At the same time, the industry is moving toward the flexibility and control that we built from the start. Token Factory provides day- zero support for frontier open models, and the velocity is just crazy. If you look just in the last four weeks, we got Nemotron 3 Ultra, GLM-5.2, Kimi K3, new DeepSeek-V4-Flash, MiniMax-M3. Today, new Nemotron 3.5 Lightning was released. But availability alone is not enough. We are building the capabilities to serve these models without compromising quality, cost, and performance. Let&#x27;s take GLM-5.2 as an example. Some people called the moment when this model was released the DeepSeek Moment 2. Our implementation achieved a 100% quality score and leading performance validated by independent benchmarking and Artificial Analysis. That positions us in a great spot to grow and drive the demand to open- source models that we see at the market now.
+
+Gili Naftalovich: Thank you, Roman. A follow-up from Rob.
+
+Rob Oliver: Can you provide any early color on the asset-light offering, early customer engagement, and how the economics look for you versus your core? Arkady, do you want to take this one?
+
+Arkady Volozh: Yes. First of all, we are growing globally, but we are still a startup, and we should be very mindful about where we invest our own capital. We cannot go into all markets instantly and simultaneously. That is why we are very open to working with partners, and our platform allows us to do so. After we announced our asset-light model, we have had dozens of inquiries from potential partners who have significant capacity and enough capital, but do not know how to build and how to sell it. With GPUs increasingly becoming an investable asset, look at the recent news, we expect more and more companies who will want to come to the market but will need our help to deliver this capacity to customers. By having the right tech platform and access to the market, we can help them. This is actually exactly what we can easily offer to them, and that is why this asset-light model. The model is still in a very early stage, but we are very much encouraged by early signs and think that it has great potential.
+
+Gili Naftalovich: Thank you, Arkady. Our next question is from Ryan Lantz from Morgan Stanley.
+
+Ryan Lantz: Dado, you have said you could sell your entire 2027 capacity today. How should investors frame 2027 across capacity, pricing, and revenue? When will you formalize an outlook?
+
+Dado Alonso: Thank you, Ryan. This is probably one of the more interesting questions for investors on this call. You should expect the deals we closed in this quarter with more than $20 million per megawatt deals and less than two-year payback period to start coming online from late Q4 and onwards. This can serve as the baseline for pricing early next year, as we could have sold out our planned capacity already today. However, we are choosing not to do so, reflecting our confidence with respect to future pricing dynamics. But also capacity, obviously, is a major part of this equation, and we are going to deploy significantly more capacity in 2027 than what we have already done in 2026 and what we are going to do still in 2026. The dynamics we expect across both capacity and pricing make us extremely excited about 2027, although we will provide a formal guidance later this year. And don&#x27;t forget that, in addition, we expect our asset-light model, along with high-value services such as agentic and inference solutions, to contribute an increasing share of revenue while supporting even higher margins.
+
+Gili Naftalovich: Thank you, Dado. Our next question is from Brett Knoblauch at Cantor.
+
+Brett Knoblauch: Do we still expect to end the year with 800 MW to 1 GW? Andrey, do you want to take that for us?
+
+Andrey Korolenko: Yeah, absolutely. Yes. We still expect to meet this guidance from 800 MW to 1 GW of connected power this year. Also, there was a part about the Vineland concluding in 2027. No, the Vineland is the part of the 2026 capacity and connected power. What I wanted to say is that connected power represents the data centers, and there are a few steps coming from the data centers to the revenues. You have to commission the data center, build the network, build the clusters, deploy the platform, then onboarding the customers, and then the revenue generation starts. That takes a few months, and depending also on the generation change of the GPUs, probably there is a gap between the connected power and the revenues coming. In terms of our guidance from 800 MW to 1 GW, yes, that is true about the connected, but I would think that about being active throughout the first half of 2027.
+
+Gili Naftalovich: Thank you, Andrey. We also have a question from BNP Paribas, from Stefan Slowinski, specifically around our $40 million per megawatt monetization in Q3.
+
+Stefan Slowinski: Is this reflective of initial pricing from selling Vera Rubin capacity? Andrey, do you want to talk about the ramp of Vera Rubin capacity?
+
+Andrey Korolenko: Yeah, absolutely. We have Vera Rubins in our labs for quite a while already. We are already getting the expected results with the Vera Rubins. First of all, I wanted to mention that step between the Grace Blackwell and Vera Rubin is somewhat easier from the technical perspective than the step from the previous generations to the Grace Blackwell. We expect to start deploying the Vera Rubin late this year or early next year and continue throughout the full next year.
+
+Gili Naftalovich: Yeah, to the first part of that question, we are getting a lot of questions from the portal on our new go-to-market motions. Marc, I think that will be a good topic for you. You piloted both a capacity auction and short-term scale training deals since quarter- end. Walk us through the strategy behind these motions, what they told you about pricing, and are they still take- or- pay.
+
+Marc Boroditsky: Thank you, Gili. By now, I think we can all agree that the market is incredibly dynamic and moving rapidly. We are constantly looking for ways to discern signal and understanding in order to deliver a better and more complete understanding of our take- or- pay business. We launched these initiatives to first and foremost learn and validate while building our customer relationships in a disciplined way. What we described earlier as short-term scale training capacity deals are specifically customers that are looking for dedicated scale, in this case, GB300 clusters, for three- to six- month engagements at a premium. These customers have specific requirements, like time-boxed large-scale training runs ahead of a model release, or reinforcement learning post-training sprints. In the model world, we hear over and over again, weeks matter, and so does access to reliable, performant AI compute. These customers are willing to pay for speed and certainty for a controlled span of time. On the other hand, the auction is all about clear price discovery. In today&#x27;s environment, the price in the market can change literally as we move through a sales cycle. The challenge is to get a solid gauge on the fair value of our offering at any moment in time. The standard reference points, competitor pricing, analyst opinions, and even prediction markets are all over the place. In a market where we have several buyers for every GPU, we let the market tell us directly. The auction result was a price 15% higher than we have ever seen before, and 20% higher than our pipeline for Blackwells. Also, the winning bidder is thrilled with the experience. They called out specifically the combination of validated pricing and the certainty of access to the compute they need. Also, they told us they plan to participate in future rounds. So what you should take away is that these are both customer value- confirming and independently lucrative. We are using a small portion of our overall capacity to drive price discovery and value-validating initiatives. These will help us to evaluate our capacity and the market as we move into 2027. They will both have a broad impact across our pricing, packaging strategy, deal negotiations, and they inherently have faster close- to- deployment cycles.
+
+Gili Naftalovich: Thank you, Marc. We are getting a lot of questions around the deployment of more than 1 GW of new capacity starting in 2027. Dado, can you talk us through how we are planning on funding this CapEx at scale, and how do we prioritize our funding sources?
+
+Dado Alonso: Absolutely. What is important to understand is actually that we have multiple pools of capital available to fund our growth, and we are very comfortable with our ability to finance the capacity we plan to deploy in 2027 and actually beyond. Clearly, the first source is operating cash flow. We are already generating positive operating cash flow and expect this to increase meaningfully as the business scales. Then we have our customer prepayments. The terms we secured in Q2 cover approximately 50%-60% of associated CapEx. Going forward, one of our objectives is to increase this coverage even further. Third, our long-term contracts with investment-grade customers give us a very strong base to raise asset-backed financing on attractive terms. We currently have approximately $40 billion of committed backlog that we can borrow against, and we began utilizing this source of financing already in Q2. Beyond that, we have additional flexibility through corporate- level debt and equity-like financing, which we have not yet meaningfully tapped. We will continue to balance these sources in a disciplined way to maintain a strong balance sheet as we scale. We also see financing opportunities that are additional to those emerging around GPUs as an asset class. We have seen increasing reactivity and interest in financing GPUs as standalone assets, and we are strong believers in the potential of this market. Over time, this could provide us with another attractive source of funding. Overall, we are really very comfortable with our balance sheet today and confident in our ability to finance our growth in 2027 and beyond through this diversified funding strategy while maintaining financial discipline.
+
+Gili Naftalovich: Thank you, Dado. The next question is from one of our investors on the portal. Roma, what are we seeing in the market around token maxing, and is that having an impact on usage or adoption of Token Factory and Tavily?
+
+Roman Chernin: Yeah. Thank you for the question. First of all, I wanted to start with a reminder about our first inflection event that we held in June. Probably that was the first time when we publicly described our product strategy, where we built layer by layer the AI cloud to meet developers where they need us, from scaled bare- metal infrastructure to the agentic layers. The obvious trend is that AI systems are moving into production. Coding is the most visible example, but this is not limited to coding. We see long- horizon agentic workflows in financial services, such as use cases at Revolut and Mastercard, e-commerce applications improving the customer experience and processes in Shopify and many more. For example, Sword Health in healthcare or [Higg Health] in marketing automation, and other verticals. We also, as always, are customer zero for ourselves. Iho, our own infrastructure agent, shipped at the last cloud release, runs an open- source model served by Token Factory. The challenge that we see for the customers is scaling complex systems that combine multiple models, inference engines, and tools. We help solve this with our suite of services, including Token Factory for reliable high-performance inference and post-training, and Tavily for grounding, particularly as companies move from closed ecosystems with built-in search towards more open ecosystems. Agent AI and Clarify teams are fully integrated into the Token Factory effort and already shipping inside our roadmap. We see day- zero support for the major open model launches, measurable performance optimization post-launch, and independent benchmarks, as I said earlier, continuing to rank us among the leading inference platforms. Q2 was also Tavily&#x27;s first full quarter within Nebius. Its developer community grew to more than 2.5 million developers from 1 million in February. It launched keyless paper search built for autonomous agent consumption. It achieved a set of certifications for enterprise deployments. We also see more customers post-train their own models, creating additional demand for inference and grounding throughout the development cycle, not only in production. Reinforcement learning rollouts, evaluation, synthetic data generation, and grounded training workflows all require significant inference capacity and reliable access to external information. These trends validate our strategy of building a vertically integrated platform that delivers attractive total cost of ownership and supports diversified workloads. We want to serve customers across the full AI life cycle, from training and post-training to inference and grounding. This is where our infrastructure and software come together as a strong offering, and we are only getting started. New workloads are bringing new requirements to the physical infrastructure as well. Again, we can address them as we build the full stack. Not only bringing new generations of GPUs that Andrey mentioned, agentic orchestration, tool calling, and data preparation are CPU- heavy. We are aiding Arm and CPU deployments alongside the GPU fleet.
+
+Gili Naftalovich: Thank you. That concludes our earnings call for today.
+
+Operator: This concludes today&#x27;s call. Thank you, everyone, for joining. You may now disconnect.
+</pre>
+</details>
+</div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- 주석 툴바 -->
+<div id="anno-tool">
+  <button data-c="hl-y" title="노랑" style="background:#fef08a">●</button>
+  <button data-c="hl-g" title="초록" style="background:#bbf7d0">●</button>
+  <button data-c="hl-p" title="분홍" style="background:#fbcfe8">●</button>
+  <button data-c="hl-b" title="파랑" style="background:#bfdbfe">●</button>
+  <button data-c="flag" title="향후확인 🔖">🔖</button>
+  <button data-c="del" title="취소">✕</button>
+</div>
+<div id="anno-panel">
+  <div id="anno-head">📝 주석·메모 <span id="anno-count" style="color:var(--muted);font-weight:500">(0개)</span></div>
+  <div id="anno-body"></div>
+  <div class="anno-btns">
+    <button id="btn-flag-only">🔖 향후확인만</button>
+    <button id="btn-export">내보내기(JSON)</button>
+    <button id="btn-import">불러오기</button>
+    <button id="btn-clear">전체삭제</button>
+    <input type="file" id="file-import" accept="application/json" style="display:none">
+  </div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+/* ═══════════════ 차트 엔진 (인라인 SVG) — 수정 불필요 ═══════════════ */
+const NS='http://www.w3.org/2000/svg';
+/* ⚠ 이 값들은 :root 와 «별개»다. CSS 변수를 읽지 않으므로 여기도 같이 바꿔야 한다. */
+const C={primary:'#8ab4ff', accent:'#34d399', danger:'#ff6b6b', warn:'#fbbf24',
+  ink:'#e6eaf2', muted:'#b9c2d0', line:'#252d3a'};
+const PAL=['#8ab4ff','#34d399','#fbbf24','#c4a5fd','#22d3ee','#f472b6','#a3e635','#ff6b6b'];
+const W=920;
+const tip=document.getElementById('tooltip');
+
+function el(t,a={}){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgIn(host,h){host.innerHTML='';const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  host.appendChild(s); return s;}
+function fmt(v,d=1){if(v===null||v===undefined||isNaN(v))return '—';
+  return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtI(v){if(v===null||v===undefined||isNaN(v))return '—';return Math.round(v).toLocaleString('ko-KR');}
+function nice(max,min=0){if(max===min){max=max||1;min=0;}
+  const r=max-min, p=Math.pow(10,Math.floor(Math.log10(Math.abs(r)||1)));
+  const step=Math.ceil(r/4/p)*p;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step};}
+function showTip(e,html){tip.innerHTML=html; tip.style.opacity=1;
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad; const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+function mkLegend(hostId,items,onChange){const lg=document.getElementById(hostId); if(!lg)return;
+  lg.innerHTML='';
+  items.forEach((it,i)=>{const lab=document.createElement('label');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.on!==false; cb.dataset.i=i;
+    cb.addEventListener('change',onChange);
+    const sw=document.createElement('span'); sw.className='swatch'; sw.style.background=it.color;
+    if(it.dash){sw.style.background='transparent';sw.style.borderTop='2px dashed '+it.color;sw.style.height='0';sw.style.borderRadius='0';}
+    lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(it.name)); lg.appendChild(lab);});
+  return ()=>Array.from(lg.querySelectorAll('input')).map(c=>c.checked);}
+
+/* 그룹 바차트 */
+function createToggleBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,fmtV=fmt}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0];
+    const sc=nice(Math.max(...vals,0),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtV(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.72/Math.max(sOn.length,1),46);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      sOn.forEach((s,j)=>{const v=s.data[i]; if(v===null||v===undefined)return;
+        const bx=cx-(sOn.length*bw)/2+j*bw; const y0=y(0), yv=y(v);
+        const r=el('rect',{x:bx+2,y:Math.min(y0,yv),width:bw-4,height:Math.abs(yv-y0)||1,fill:v<0?C.danger:s.color,rx:3,opacity:.92,style:'transition:.15s'});
+        const hm=`<b>${lb}</b><br>${s.name}: <b style="color:${v<0?C.danger:s.color}">${fmtV(v)}${s.unit||unit}</b>`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,hm);});
+        r.addEventListener('mousemove',e=>showTip(e,hm));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.92);hideTip();}); svg.appendChild(r);
+        const lt=el('text',{x:bx+bw/2,y:v>=0?yv-5:yv+13,'text-anchor':'middle','font-size':9.5,fill:v<0?C.danger:C.ink,'font-weight':600});
+        lt.textContent=fmtV(v,Math.abs(v)<10?1:0); svg.appendChild(lt);});});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmtV(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const cx=M.l+gw*i+gw/2, cy=oy(v);
+          const c=el('circle',{cx,cy,r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmtV(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 누적 바차트 */
+function createStackedBarChart(host,{labels,series,overlayLines=[],h=340,unit='',legendId,showPct=false}){
+  const M={t:24,r:64,b:44,l:64}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...overlayLines.map(o=>({name:o.name,color:o.color,dash:true,on:o.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const oOn=overlayLines.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    const tots=labels.map((_,i)=>sOn.reduce((a,s)=>a+(s.data[i]>0?s.data[i]:0),0));
+    const sc=nice(Math.max(...tots,0),0); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){
+      svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:v===0?'#5a6472':C.line,'stroke-width':v===0?1.2:1}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmt(v,0); svg.appendChild(t);}
+    const yl=el('text',{x:14,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/labels.length, bw=Math.min(gw*0.6,58);
+    labels.forEach((lb,i)=>{const cx=M.l+gw*i+gw/2;
+      const t=el('text',{x:cx,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);
+      let accP=0;
+      sOn.forEach(s=>{const v=s.data[i]; if(v===null||v===undefined||v===0)return;
+        const y0=y(accP); accP+=v; const y1=y(accP);
+        const r=el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0)||1,fill:s.color,opacity:.9,style:'transition:.15s'});
+        const pct=tots[i]?(v/tots[i]*100):0;
+        const html=`<b>${lb}</b><br>${s.name}: <b style="color:${s.color}">${fmt(v)}${unit}</b>`+(showPct?` (${fmt(pct)}%)`:'')+`<br>합계: ${fmt(tots[i])}${unit}`;
+        r.addEventListener('mouseenter',e=>{r.setAttribute('opacity',1);showTip(e,html);});
+        r.addEventListener('mousemove',e=>showTip(e,html));
+        r.addEventListener('mouseleave',()=>{r.setAttribute('opacity',.9);hideTip();}); svg.appendChild(r);
+        const bh=Math.abs(y1-y0);
+        if(bh>15){const lt=el('text',{x:cx,y:(y0+y1)/2+3.5,'text-anchor':'middle','font-size':9.5,fill:'#0f1319','font-weight':700});
+          lt.textContent=showPct?`${fmt(v,0)} (${fmt(pct,0)}%)`:fmt(v,0); svg.appendChild(lt);}});
+      if(accP>0){const tt=el('text',{x:cx,y:y(accP)-5,'text-anchor':'middle','font-size':10.5,fill:C.ink,'font-weight':700}); tt.textContent=fmt(accP,0); svg.appendChild(tt);}});
+    if(oOn.length){let ov=oOn.flatMap(o=>o.data.filter(v=>v!==null));
+      const os=nice(Math.max(...ov,0),Math.min(...ov,0)); const oy=v=>M.t+ih-(v-os.lo)/(os.hi-os.lo)*ih;
+      for(let v=os.lo;v<=os.hi+1e-9;v+=os.step){const t=el('text',{x:M.l+iw+8,y:oy(v)+4,'font-size':11,fill:oOn[0].color}); t.textContent=fmt(v,0)+(oOn[0].unit||'%'); svg.appendChild(t);}
+      oOn.forEach(o=>{const pts=o.data.map((v,i)=>v===null?null:[M.l+gw*i+gw/2,oy(v)]).filter(Boolean);
+        if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:o.color,'stroke-width':2,'stroke-dasharray':'5,4'}));
+        o.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i+gw/2,cy:oy(v),r:3.5,fill:o.color});
+          const hm=`<b>${labels[i]}</b><br>${o.name}: <b style="color:${o.color}">${fmt(v)}${o.unit||'%'}</b>`;
+          c.addEventListener('mouseenter',e=>showTip(e,hm)); c.addEventListener('mousemove',e=>showTip(e,hm));
+          c.addEventListener('mouseleave',hideTip); svg.appendChild(c);});});}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* 라인차트 (좌축 + 우축) */
+function createLineChart(host,{labels,series,h=340,unit='',legendId,rightSeries=[]}){
+  const M={t:24,r:70,b:44,l:66}; let getOn=null;
+  const items=[...series.map(s=>({name:s.name,color:s.color})),
+               ...rightSeries.map(s=>({name:s.name+' (우축)',color:s.color,on:s.on!==false}))];
+  function draw(){
+    const on=getOn?getOn():items.map(i=>i.on!==false);
+    const sOn=series.filter((_,i)=>on[i]); const rOn=rightSeries.filter((_,i)=>on[series.length+i]);
+    const svg=svgIn(host,h); const iw=W-M.l-M.r, ih=h-M.t-M.b;
+    let vals=sOn.flatMap(s=>s.data.filter(v=>v!==null)); if(!vals.length)vals=[0,1];
+    const sc=nice(Math.max(...vals),Math.min(...vals,0)); const y=v=>M.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih;
+    for(let v=sc.lo;v<=sc.hi+1e-9;v+=sc.step){svg.appendChild(el('line',{x1:M.l,x2:M.l+iw,y1:y(v),y2:y(v),stroke:C.line}));
+      const t=el('text',{x:M.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.muted}); t.textContent=fmtI(v); svg.appendChild(t);}
+    const yl=el('text',{x:10,y:M.t-8,'font-size':11,fill:C.muted}); yl.textContent=unit; svg.appendChild(yl);
+    const gw=iw/(labels.length-1||1);
+    labels.forEach((lb,i)=>{const t=el('text',{x:M.l+gw*i,y:h-M.b+18,'text-anchor':'middle','font-size':11.5,fill:C.ink}); t.textContent=lb; svg.appendChild(t);});
+    function plot(list,yf,col){list.forEach(s=>{const pts=s.data.map((v,i)=>v===null?null:[M.l+gw*i,yf(v)]).filter(Boolean);
+      if(pts.length>1)svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-dasharray':col?'5,4':'none','stroke-linejoin':'round'}));
+      s.data.forEach((v,i)=>{if(v===null)return;const c=el('circle',{cx:M.l+gw*i,cy:yf(v),r:3.8,fill:s.color,stroke:'#161b23','stroke-width':1.2});
+        const hm=`<b>${labels[i]}</b><br>${s.name}: <b style="color:${s.color}">${fmtI(v)}${s.unit||unit}</b>`;
+        c.addEventListener('mouseenter',e=>{c.setAttribute('r',5.5);showTip(e,hm);});
+        c.addEventListener('mousemove',e=>showTip(e,hm)); c.addEventListener('mouseleave',()=>{c.setAttribute('r',3.8);hideTip();}); svg.appendChild(c);});});}
+    plot(sOn,y,false);
+    if(rOn.length){let rv=rOn.flatMap(s=>s.data.filter(v=>v!==null)); const rs=nice(Math.max(...rv),Math.min(...rv,0));
+      const ry=v=>M.t+ih-(v-rs.lo)/(rs.hi-rs.lo)*ih;
+      for(let v=rs.lo;v<=rs.hi+1e-9;v+=rs.step){const t=el('text',{x:M.l+iw+8,y:ry(v)+4,'font-size':11,fill:rOn[0].color}); t.textContent=fmtI(v); svg.appendChild(t);}
+      const ru=el('text',{x:M.l+iw+8,y:M.t-8,'font-size':11,fill:rOn[0].color}); ru.textContent=rOn[0].unit||unit; svg.appendChild(ru);
+      plot(rOn,ry,true);}}
+  if(legendId)getOn=mkLegend(legendId,items,draw); draw(); host.__redraw=draw;}
+
+/* ═══════════════ 렌더 — 네비우스 실측 데이터 ═══════════════ */
+function $(id){return document.getElementById(id)||document.createElement("div");}
+const YRS=['FY2023','FY2024','FY2025','12개월 이동'];
+const QS=['25.2Q','25.3Q','25.4Q','26.1Q','26.2Q'];
+
+createToggleBarChart($('ch-annual'),{labels:YRS,legendId:'lg-annual',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[9.8,91.5,529.8,1355]},
+    {name:'영업이익',color:PAL[1],data:[-285.7,-399.6,-611.7,-507.3]},
+    {name:'순이익',color:PAL[4],data:[241.3,-641.4,82.5,42.4]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[-100.0,52.2,68.6,74.2]}]});
+
+createLineChart($('ch-annual-mgn'),{labels:YRS,legendId:'lg-annual-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[-100.0,52.2,68.6,74.2]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[-2915,-436.7,-115.5,-37.4]}
+  ]});
+
+createToggleBarChart($('ch-quarter'),{labels:QS,legendId:'lg-quarter',h:340,unit:'$M',
+  series:[
+    {name:'매출',color:PAL[0],data:[105.1,146.1,227.7,399.0,582.3]},
+    {name:'영업이익',color:PAL[1],data:[-111.2,-130.2,-250.0,-128.0,-1.3]},
+    {name:'순이익',color:PAL[4],data:[584.4,-119.6,-268.8,621.2,-190.4]}
+  ],
+  overlayLines:[{name:'매출총이익률',color:C.warn,unit:'%',data:[71.4,70.6,69.9,74.0,77.1]}]});
+
+createLineChart($('ch-quarter-mgn'),{labels:QS,legendId:'lg-quarter-mgn',h:300,unit:'%',
+  series:[
+    {name:'매출총이익률',color:PAL[0],unit:'%',data:[71.4,70.6,69.9,74.0,77.1]},
+    {name:'영업이익률',color:PAL[1],unit:'%',data:[-105.8,-89.1,-109.8,-32.1,-0.2]}
+  ]});
+
+createToggleBarChart($('ch-seg'),{labels:['중기 계약 (1~3년)','단기 계약 (6개월) 하단','단기 계약 (6개월) 상단'],
+  legendId:'lg-seg',h:290,unit:'$백만/MW',
+  series:[
+    {name:'메가와트당 수익률',color:PAL[0],unit:'$백만/MW',data:[22.5,40,50]}
+  ]});
+
+createToggleBarChart($('ch-guide'),{labels:['25.4Q','26.1Q','26.2Q','연 환산 실행 매출'],
+  legendId:'lg-guide',h:290,unit:'$M',
+  series:[
+    {name:'분기 매출 · 6월말 ARR',color:PAL[0],data:[227.7,399.0,582.3,3000]}
+  ]});
+
+/* ═══════════════ 스크롤 스파이 — 수정 불필요 ═══════════════ */
+const secs=[...document.querySelectorAll('section[id]')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+function spy(){let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s;});
+  navLinks.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id));}
+addEventListener('scroll',spy,{passive:true}); spy();
+
+/* ═══════════════ 주석 기능 — KEY만 리포트별로 교체 ═══════════════ */
+const KEY='NBIS_FY26Q2_20260812_annotations';   // ← 예: 'ASML_Q2FY26_20260715_annotations'
+let annos=[]; const tool=$('anno-tool'), panel=$('anno-panel'), body=$('anno-body');
+let curRange=null, flagOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)annos=JSON.parse(r);}catch(e){annos=[];}}
+function applyMark(a){const walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+  let n, found=false;
+  while(n=walker.nextNode()){if(n.parentElement.closest('#anno-panel,#nav,script,style'))continue;
+    const idx=n.textContent.indexOf(a.text); if(idx<0)continue; if(n.parentElement.tagName==='MARK')continue;
+    try{const r=document.createRange(); r.setStart(n,idx); r.setEnd(n,idx+a.text.length);
+      const m=document.createElement('mark'); m.className=a.color; m.dataset.id=a.id; if(a.note)m.title=a.note;
+      r.surroundContents(m); found=true; break;}catch(e){}}
+  return found;}
+function renderPanel(){const list=flagOnly?annos.filter(a=>a.color==='flag'):annos;
+  $('anno-count').textContent=`(${annos.length}개${flagOnly?' · 🔖필터':''})`;
+  body.innerHTML=list.length?'':'<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px">본문 텍스트를 드래그하면<br>하이라이트·메모를 남길 수 있습니다.</div>';
+  list.forEach(a=>{const d=document.createElement('div'); d.className='anno-item';
+    const q=document.createElement('div'); q.className='q';
+    q.textContent=(a.color==='flag'?'🔖 ':'')+'"'+a.text.slice(0,60)+(a.text.length>60?'…':'')+'"';
+    q.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
+    const ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='메모 입력…'; ta.value=a.note||'';
+    ta.oninput=()=>{a.note=ta.value;save(); const m=document.querySelector(`mark[data-id="${a.id}"]`); if(m)m.title=ta.value;};
+    const del=document.createElement('button'); del.textContent='삭제';
+    del.style.cssText='font-size:11px;margin-top:5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    del.onclick=()=>{const m=document.querySelector(`mark[data-id="${a.id}"]`);
+      if(m){const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();}
+      annos=annos.filter(z=>z.id!==a.id); save(); renderPanel();};
+    d.appendChild(q); d.appendChild(ta); d.appendChild(del); body.appendChild(d);});}
+document.addEventListener('mouseup',e=>{if(e.target.closest('#anno-tool,#anno-panel'))return;
+  const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){tool.style.display='none';return;}
+  const txt=sel.toString().trim(); if(txt.length<2||txt.length>400){tool.style.display='none';return;}
+  const r=sel.getRangeAt(0); if(!r.commonAncestorContainer.parentElement.closest('.wrap')){tool.style.display='none';return;}
+  curRange=txt; const rect=r.getBoundingClientRect(); tool.style.display='flex';
+  tool.style.left=Math.min(rect.left,innerWidth-190)+'px'; tool.style.top=Math.max(8,rect.top-40)+'px';});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#anno-tool'))tool.style.display='none';});
+tool.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const c=b.dataset.c;
+  if(c==='del'){tool.style.display='none';getSelection().removeAllRanges();return;}
+  if(!curRange)return; const a={id:'a'+Date.now()+Math.floor(Math.random()*1000),text:curRange,color:c,note:''};
+  if(applyMark(a)){annos.push(a);save();renderPanel();} tool.style.display='none'; getSelection().removeAllRanges();};});
+$('anno-head').onclick=()=>panel.classList.toggle('open');
+$('btn-flag-only').onclick=()=>{flagOnly=!flagOnly;renderPanel();};
+$('btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({report:KEY,annotations:annos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=KEY+'.json'; a.click();};
+$('btn-import').onclick=()=>$('file-import').click();
+$('file-import').onchange=e=>{const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+  rd.onload=()=>{try{const j=JSON.parse(rd.result); const list=j.annotations||j;
+    document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+    annos=[]; list.forEach(a=>{if(applyMark(a))annos.push(a);}); save(); renderPanel();
+    alert(`주석 ${annos.length}개를 불러왔습니다.`);}catch(err){alert('불러오기 실패: 올바른 JSON이 아닙니다.');}};
+  rd.readAsText(f);};
+$('btn-clear').onclick=()=>{if(!confirm('모든 주석을 삭제할까요?'))return;
+  document.querySelectorAll('mark[data-id]').forEach(m=>{const p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize();});
+  annos=[]; save(); renderPanel();};
+document.addEventListener('click',e=>{const m=e.target.closest('mark[data-id]'); if(!m)return; panel.classList.add('open');
+  const a=annos.find(z=>z.id===m.dataset.id);
+  if(a){flagOnly=false; renderPanel(); const items=Array.from(body.querySelectorAll('.anno-item')); const i=annos.indexOf(a);
+    if(items[i]){items[i].scrollIntoView({block:'center'});items[i].querySelector('textarea').focus();}}});
+load(); annos=annos.filter(a=>applyMark(a)); save(); renderPanel();
+</script>
+<style id="cp-css">.cp-host{position:relative}.cp-btn{position:absolute;top:6px;right:6px;z-index:5;font:12px/1 -apple-system,sans-serif;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.92);color:#222;cursor:pointer;opacity:.85}.cp-btn:hover{opacity:1}.cp-host>.expand-button{right:64px!important}.cp-btn.ok{background:#2b9348;color:#fff;border-color:#2b9348}</style>
+<script id="cp-js">(function(){if(window.__cpBtn)return;window.__cpBtn=1;
+function inlineStyles(src,dst){var a=src.querySelectorAll('*'),b=dst.querySelectorAll('*');var P=['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','marker-end','marker-start'];
+for(var i=0;i<a.length&&i<b.length;i++){var t=a[i].tagName.toLowerCase();if(t==='foreignobject'||a[i].closest('foreignObject'))continue;var cs=getComputedStyle(a[i]);var st='';P.forEach(function(k){var v=cs.getPropertyValue(k);if(v)st+=k+':'+v+';';});if(st)b[i].setAttribute('style',(b[i].getAttribute('style')||'')+';'+st);}}
+function fo2text(src,dst){var A=src.querySelectorAll('foreignObject'),B=dst.querySelectorAll('foreignObject');for(var i=0;i<A.length;i++){var fo=B[i];if(!fo)continue;var w=+fo.getAttribute('width')||0,h=+fo.getAttribute('height')||0,x=+fo.getAttribute('x')||0,y=+fo.getAttribute('y')||0;
+var el=A[i].querySelector('span,div,p')||A[i];var cs=getComputedStyle(el);var fs=parseFloat(cs.fontSize)||14;var tmp=document.createElement('div');tmp.innerHTML=A[i].innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');var lines=(tmp.textContent||'').split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+var NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs);t.setAttribute('font-family',cs.fontFamily);t.setAttribute('font-weight',cs.fontWeight);t.setAttribute('fill',(cs.color&&cs.color.indexOf('255, 255, 255')<0)?cs.color:'#222');
+var lh=fs*1.25,y0=y+h/2-(lines.length-1)*lh/2+fs*0.35;lines.forEach(function(L,k){var s=document.createElementNS(NS,'tspan');s.setAttribute('x',x+w/2);s.setAttribute('y',y0+k*lh);s.textContent=L;t.appendChild(s);});fo.parentNode.replaceChild(t,fo);}}
+function svgPng(svg){return new Promise(function(res,rej){var c=svg.cloneNode(true);inlineStyles(svg,c);fo2text(svg,c);var vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);var r=svg.getBoundingClientRect();var w=vb.length==4&&vb[2]?vb[2]:r.width,h=vb.length==4&&vb[3]?vb[3]:r.height;
+c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.style.maxWidth='none';c.style.color='#222';
+var s=new XMLSerializer().serializeToString(c).replace(/currentColor/g,'#222');var img=new Image();
+img.onload=function(){var k=Math.max(2,Math.min(3,1600/w)),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);try{cv.toBlob(function(b){b?res(b):rej()},'image/png');}catch(e){rej(e)}};
+img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+function imgPng(el){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0);cv.toBlob(function(b){b?res(b):rej()},'image/png');};i.onerror=rej;i.src=el.currentSrc||el.src;});}
+function name(el){var t=(el.getAttribute('aria-label')||el.getAttribute('alt')||document.title||'chart').replace(/[\\/:*?"<>|]/g,'').slice(0,60);return t+'.png';}
+function done(b,txt){b.textContent=txt;b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);}
+function copy(el,b){var p=el.tagName.toLowerCase()==='svg'?svgPng(el):imgPng(el);
+try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){done(b,'복사됨');},function(){dl(p,el,b);});return;}}catch(e){}dl(p,el,b);}
+function dl(p,el,b){p.then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name(el);document.body.appendChild(a);a.click();a.remove();done(b,'저장됨');});}
+function add(host,el){if(host.querySelector(':scope > .cp-btn'))return;host.classList.add('cp-host');var b=document.createElement('button');b.type='button';b.className='cp-btn';b.textContent='복사';b.title='그래프를 이미지로 복사(블로그에 붙여넣기)';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(el,b);});host.appendChild(b);}
+function scan(){var root=document.querySelector('article')||document;
+root.querySelectorAll('pre').forEach(function(p){var m=p.querySelector('code.mermaid svg');if(m){var cb=p.querySelector('.clipboard-button');if(cb)cb.style.display='none';add(p,m);}});
+root.querySelectorAll('figure.nchart-wrap').forEach(function(f){var s=f.querySelector('svg');if(s)add(f,s);});
+root.querySelectorAll('img').forEach(function(i){if(i.closest('.cp-host'))return;var w=i.naturalWidth||i.width;if(w&&w<120)return;var h=i.parentElement;if(h.tagName==='A')h=h.parentElement;
+var wrap=document.createElement('span');wrap.style.display='inline-block';wrap.style.position='relative';i.parentNode.insertBefore(wrap,i);wrap.appendChild(i);add(wrap,i);});}
+function later(){scan();setTimeout(scan,800);setTimeout(scan,2500);}document.addEventListener('nav',later);if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);})();</script></body>
+</html>
